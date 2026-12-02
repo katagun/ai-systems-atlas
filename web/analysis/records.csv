@@ -1155,7 +1155,7 @@ models,model-xai-grok-imagine-video-1-5,reviewed,Grok Imagine Video 1.5,video_ge
 models,model-xai-grok-imagine-video-1-5-lite,imported_source,Grok Imagine Video 1.5 Lite,,,xai/grok-imagine-video-1.5-lite,
 models,model-xai-grok-tts,imported_source,Grok TTS,,,xai/grok-tts,
 models,model-xai-grok-voice-3-0,imported_source,Grok Voice 3.0,,,xai/grok-voice-3.0,
-models,model-xai-grok-voice-stt-1-0,reviewed,Grok Voice Transcribe 1.0,multimodal_language_model,,xai/grok-voice-stt-1.0,2026-09-22
+models,model-xai-grok-voice-stt-1-0,reviewed,Grok Voice Transcribe 1.0,multimodal_language_model,,,2026-12-02
 models,model-xai-grok-voice-transcribe-2-0,imported_source,Grok Voice Transcribe 2.0,,,xai/grok-voice-transcribe-2.0,
 models,model-xiaomi-mimo-v2-5,reviewed,MiMo-V2.5,multimodal_language_model,,xiaomi/mimo-v2.5,2026-09-18
 models,model-xiaomi-mimo-v2-5-asr,imported_source,MiMo-V2.5-ASR,,,xiaomi/mimo-v2.5-asr,
