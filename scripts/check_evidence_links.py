@@ -846,12 +846,12 @@ def _browser_fallback_fetch(
 
 
 def _needs_terms_body(target: LinkTarget, cached: Mapping[str, Any]) -> bool:
-    """True when a terms entry lacks the text behind a stored hash.
+    """True when a terms entry lacks a readable current baseline.
 
     A conditional request can come back 304 with no body, which would leave that text
     missing on every later run, so such an entry must fetch the page in full.
     """
-    if not target.monitor_terms or not cached.get("terms_sha256"):
+    if not target.monitor_terms:
         return False
     return "terms_text" not in cached or (
         bool(cached.get("observed_terms_sha256"))

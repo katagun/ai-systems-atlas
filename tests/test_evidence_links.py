@@ -627,6 +627,11 @@ class EvidenceLinkTests(unittest.TestCase):
     def test_terms_entry_missing_its_text_fetches_a_full_body(self) -> None:
         # A 304 carries no body, so an entry without the text behind its hash would never gain it.
         for cached in (
+            {
+                "etag": '"old"',
+                "last_modified": "yesterday",
+                "terms_baseline_missing": "2026-12-02",
+            },
             {"etag": '"old"', "last_modified": "yesterday", "terms_sha256": "a" * 64},
             {
                 "etag": '"old"',
