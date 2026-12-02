@@ -1861,10 +1861,10 @@ models,model-microsoft-mai-code-1-1-flash,model_access,overall,4.26
 models,model-microsoft-mai-code-1-1-flash,model_access,serving_reach,6
 models,model-microsoft-mai-code-1-flash,model_access,artifact_availability,1
 models,model-microsoft-mai-code-1-flash,model_access,deployment_portability,2
-models,model-microsoft-mai-code-1-flash,model_access,documentation_provenance,8
+models,model-microsoft-mai-code-1-flash,model_access,documentation_provenance,6
 models,model-microsoft-mai-code-1-flash,model_access,license_clarity,4
 models,model-microsoft-mai-code-1-flash,model_access,lifecycle_transparency,7
-models,model-microsoft-mai-code-1-flash,model_access,overall,4.26
+models,model-microsoft-mai-code-1-flash,model_access,overall,3.98
 models,model-microsoft-mai-code-1-flash,model_access,serving_reach,6
 models,model-microsoft-phi-4,model_access,artifact_availability,9
 models,model-microsoft-phi-4,model_access,deployment_portability,7

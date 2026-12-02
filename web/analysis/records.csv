@@ -133,7 +133,7 @@ labs,lab-upstage,reviewed,Upstage,ai_company,,,2026-10-03
 labs,lab-vispark,reviewed,Vispark,technology_company,,,2026-09-25
 labs,lab-vivgrid,reviewed,Vivgrid,ai_company,,,2026-09-25
 labs,lab-writer,reviewed,Writer,ai_company,,,2026-10-03
-labs,lab-xai,reviewed,SpaceXAI (xAI),ai_company,,,2026-09-25
+labs,lab-xai,reviewed,SpaceXAI (xAI),ai_company,,,2026-12-02
 labs,lab-xiaomi,reviewed,Xiaomi,technology_company,,,2026-09-25
 labs,lab-z-ai,reviewed,Z.ai,ai_company,,,2026-09-25
 models,model-abacusai-dracarys-llama-3-1-70b-instruct,imported_source,Dracarys Llama 3.1 70B Instruct,,,abacusai/dracarys-llama-3.1-70b-instruct,
@@ -669,7 +669,7 @@ models,model-meta-muse-voice-transcribe-1-0,imported_source,Muse Voice Transcrib
 models,model-meta-muse-wonder-1-0,imported_source,Muse Wonder,,,meta/muse-wonder-1.0,
 models,model-meta-muse-wonder-full,imported_source,Muse Wonder Full,,,meta/muse-wonder-full,
 models,model-microsoft-mai-code-1-1-flash,reviewed,MAI-Code-1.1-Flash,multimodal_language_model,,microsoft/mai-code-1.1-flash,2026-09-22
-models,model-microsoft-mai-code-1-flash,reviewed,MAI-Code-1-Flash,language_model,,microsoft/mai-code-1-flash,2026-09-22
+models,model-microsoft-mai-code-1-flash,reviewed,MAI-Code-1-Flash,language_model,,microsoft/mai-code-1-flash,2026-12-02
 models,model-microsoft-mai-code-2,imported_source,MAI Code 2,,,microsoft/mai-code-2,
 models,model-microsoft-mai-code-2-flash,imported_source,MAI Code 2 Flash,,,microsoft/mai-code-2-flash,
 models,model-microsoft-mai-image-2-5,imported_source,MAI-Image-2.5,,,microsoft/mai-image-2.5,
@@ -728,7 +728,7 @@ models,model-minimax-speech-2-6-turbo,imported_source,Speech 2.6 Turbo,,,minimax
 models,model-minimax-speech-2-8-hd,imported_source,Speech 2.8 HD,,,minimax/speech-2.8-hd,
 models,model-minimax-speech-2-8-turbo,imported_source,Speech 2.8 Turbo,,,minimax/speech-2.8-turbo,
 models,model-mistral-codestral-22b-v0-1,reviewed,Codestral-22B-v0.1,language_model,,mistral/codestral-22b-v0.1,2026-09-18
-models,model-mistral-codestral-2508,reviewed,Codestral 25.08,language_model,,,2026-10-06
+models,model-mistral-codestral-2508,reviewed,Codestral 25.08,language_model,,,2026-12-02
 models,model-mistral-codestral-embed-2505,imported_source,Codestral Embed,,,mistral/codestral-embed-2505,
 models,model-mistral-codestral-latest,imported_source,Codestral (latest),,,mistral/codestral-latest,
 models,model-mistral-devstral-2512,reviewed,Devstral 2,language_model,,mistral/devstral-2512,2026-09-18

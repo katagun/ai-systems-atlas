@@ -1868,6 +1868,11 @@
       "kind": "proprietary"
     },
     {
+      "id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+      "name": "GitHub Copilot Individual Terms",
+      "kind": "proprietary"
+    },
+    {
       "id": "LicenseRef-Microsoft-API-Terms",
       "name": "Microsoft Product and Service Terms",
       "kind": "proprietary"

@@ -20350,8 +20350,8 @@
       "source_id": "microsoft/mai-code-1-flash",
       "name": "MAI-Code-1-Flash",
       "developer": "Microsoft",
-      "url": "https://microsoft.ai/models/mai-code-1-flash/",
-      "description": "Microsoft's 137-billion-parameter code model with a 5B active set and 256K context, served inside GitHub Copilot and Visual Studio Code, with a knowledge cutoff of December 2025.",
+      "url": "https://microsoft.ai/news/introducingmai-code-1-flash/",
+      "description": "Historical review of Microsoft’s June 2026 MAI Code 1 Flash release. Microsoft announced it in the GitHub Copilot model picker and auto picker for individual users in Visual Studio Code. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -20400,28 +20400,34 @@
         "weights": []
       },
       "licenses": [
-        "LicenseRef-Microsoft-API-Terms"
+        "LicenseRef-GitHub-Copilot-Individual-Terms"
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "The official model card states the model is licensed under the product and service terms where it is deployed, such as the GitHub Copilot terms; no weights are distributed, so no weight-scope license exists. The Microsoft release GitHub repository's MIT license covers repository content only and is not model evidence.",
+      "license_note": "GitHub’s product terms apply its Terms of Service, including Section J on AI features, to the individual Copilot access path covered by this record. Business and Enterprise purchase routes have their own terms. This is a hosted access grant.",
       "license_evidence": [
         {
-          "license_id": "LicenseRef-Microsoft-API-Terms",
-          "scope": "MAI-Code-1-Flash model card terms for the June 2, 2026 release; the model is served, not distributed",
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "Section J and the general GitHub Terms of Service for the individual Copilot offering",
           "kind": "web_terms",
-          "url": "https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF",
-          "verified_at": "2026-09-22"
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "Copilot product terms identifying the governing agreement for individual, direct business, and Microsoft-purchased plans",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents the MAI-Code-1-Flash release of June 2, 2026, served only through Microsoft developer surfaces such as GitHub Copilot and Visual Studio Code. The later MAI-Code-1.1-Flash snapshot and independent hosts are separate boundaries.",
+      "access_boundary": "This record covers the June 2, 2026 MAI Code 1 Flash offering for individual GitHub Copilot users. Scores describe that launch boundary. Microsoft separately announced MAI Code 1.1 Flash.",
       "strengths": [
-        "First-party model card, data card, and dated release announcement establish the identity",
-        "Documented serving path through GitHub Copilot and Visual Studio Code with dated EU availability"
+        "Microsoft’s dated launch notice identifies the model and documents the Copilot picker and auto picker.",
+        "GitHub identifies the applicable individual plan terms in its product policy."
       ],
       "tradeoffs": [
-        "Closed weights served only on Microsoft-owned surfaces with admin-gated enablement",
-        "The public model page has been re-titled for the 1.1 successor, so the June release must be pinned to the model card"
+        "The launch notice documents access through Copilot in Visual Studio Code. The reviewed access path depends on that service."
       ],
       "score_profile": "model_access",
       "score": {
@@ -20430,8 +20436,8 @@
         "deployment_portability": 2,
         "serving_reach": 6,
         "lifecycle_transparency": 7,
-        "documentation_provenance": 8,
-        "overall": 4.26
+        "documentation_provenance": 6,
+        "overall": 3.98
       },
       "evidence": [
         {
@@ -20442,13 +20448,19 @@
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://microsoft.ai/models/mai-code-1-flash/",
-          "verified_at": "2026-09-22"
+          "label": "Microsoft’s dated launch announcement documenting the individual Copilot rollout",
+          "url": "https://microsoft.ai/news/introducingmai-code-1-flash/",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub’s product-specific Copilot terms and purchase-route distinctions",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-microsoft-mai-code-1-1-flash",
@@ -21666,7 +21678,7 @@
       "name": "Codestral 25.08",
       "developer": "Mistral AI",
       "url": "https://docs.mistral.ai/models/codestral-25-08",
-      "description": "Mistral AI's July 2025 Codestral code-completion line, served as the codestral-2508 API model with fill-in-the-middle support, no downloadable weights, and no public weights license.",
+      "description": "Mistral AI’s July 2025 Codestral 25.08 API release for code completion and fill-in-the-middle. Mistral deprecated it on November 30, 2026 and lists retirement for December 31, 2026. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -21718,14 +21730,14 @@
           "verified_at": "2026-10-06"
         }
       ],
-      "access_boundary": "This record represents the July 2025 Codestral 25.08 release served as the codestral-2508 API model (and the Codestral alias that currently resolves to it). The retired codestral-2501 API line, the Codestral-22B-v0.1 weight release, Codestral Embed, and the Mistral API platform itself are separate boundaries.",
+      "access_boundary": "This record covers the July 2025 Codestral 25.08 API release, codestral-2508. The retired Codestral 25.01 release, Codestral-22B-v0.1 weights, and Codestral Embed have separate release boundaries.",
       "strengths": [
         "First-party docs pin the release with an API model ID, a GA status, and the fill-in-the-middle endpoint",
         "Dated release, structured outputs, function calling, and batch support are listed on one docs page"
       ],
       "tradeoffs": [
         "No downloadable weights exist anywhere first-party for this line",
-        "No scrutable license grant of any kind; commercial terms govern entirely, and the docs page states no deprecation horizon"
+        "Commercial terms govern API access. Mistral lists retirement for December 31, 2026."
       ],
       "score_profile": "model_access",
       "score": {
@@ -21742,7 +21754,7 @@
           "kind": "web",
           "label": "Official Codestral 25.08 docs: release date, API ID, tier, and endpoints",
           "url": "https://docs.mistral.ai/models/codestral-25-08",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -21752,13 +21764,13 @@
         },
         {
           "kind": "web",
-          "label": "Official Codestral 25.01 docs: predecessor retirement and replacement",
-          "url": "https://docs.mistral.ai/models/codestral-25-01",
-          "verified_at": "2026-10-06"
+          "label": "Official model lifecycle table giving the Codestral 25.08 deprecation and retirement dates",
+          "url": "https://docs.mistral.ai/models",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-mistral-codestral-22b-v0-1",

@@ -204,14 +204,14 @@
         "terms_of_sale",
         "sdk_license"
       ],
-      "terms_note": "DEEP Robotics' Lite3 shop page carries a Delivery Policy, an after-sales statement that the product does not support returns, and a warranty policy that starts when the buyer receives the goods; its Support page says the after-sales terms apply only in Chinese mainland. The Lite3_rl_deploy and rl_training repositories are released under the BSD 3-Clause License and the Lite3_MotionSDK repository under the MIT License.",
+      "terms_note": "The manufacturer’s published delivery terms specify shipping within 30 business days at the buyer’s expense. The after-sales terms exclude returns and state warranty coverage and exclusions for Mainland China. The BSD 3-Clause licence in the Lite3_rl_deploy repository covers that SDK repository.",
       "terms_evidence": [
         {
           "terms_kind": "terms_of_sale",
-          "scope": "Delivery, after-sales and warranty policy on the Lite3 shop page",
+          "scope": "DEEP Robotics delivery, after-sales, and warranty policy published in the manufacturer’s policy centre",
           "kind": "web_terms",
-          "url": "https://www.deeprobotics.cn/en/index/lite3.html",
-          "verified_at": "2026-10-07"
+          "url": "https://www.deeprobotics.cn/en/help/policy.html",
+          "verified_at": "2026-12-02"
         },
         {
           "terms_kind": "sdk_license",
@@ -257,9 +257,9 @@
         {
           "kind": "web",
           "role": "supporting",
-          "label": "Lite3 shop page",
-          "url": "https://www.deeprobotics.cn/en/index/lite3.html",
-          "verified_at": "2026-10-07"
+          "label": "Delivery, After-Sales & Warranty Terms in the manufacturer’s policy centre",
+          "url": "https://www.deeprobotics.cn/en/help/policy.html",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
