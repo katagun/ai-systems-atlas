@@ -594,6 +594,10 @@ class WebPayloadTests(unittest.TestCase):
         for collection, name, key, _ in COLLECTIONS:
             payload = json.loads(self.payloads[f"app/{collection}.json"])
             records = self.catalog[name][key]
+            if collection == "systems":
+                records = [
+                    record for record in records if record.get("status") == "active"
+                ]
             by_name = sorted(records, key=lambda record: record["name"])
             newest_first = sorted(
                 by_name, key=lambda record: record["verified_at"], reverse=True
