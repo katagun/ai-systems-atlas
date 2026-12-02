@@ -491,6 +491,7 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
         envelope["recent"] = recent_record_ids(document[key])
         if collection == "systems":
             active = [record for record in records if record.get("status") == "active"]
+            envelope["recent"] = recent_record_ids(active)
             dates = sorted(
                 record["verified_at"] for record in active if record.get("verified_at")
             )
