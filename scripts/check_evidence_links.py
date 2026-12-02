@@ -46,6 +46,10 @@ LEGACY_CACHE_NAME = ".evidence-link-cache.json"
 # URL → element id whose section holds a page's terms. Add an entry only after a
 # stored diff shows the page's churn sits outside its terms; a URL fragment needs none.
 TERMS_SECTION_IDS: dict[str, str] = {}
+# This public document is loaded by the manufacturer's policy page with a
+# read-only form request. GET on the container page returns the navigation.
+DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
+DEEP_ROBOTICS_TERMS_ENDPOINT = "https://www.deeprobotics.cn/en/ajax/policyContent"
 MAX_DIFF_SEGMENTS = 12
 MAX_SEGMENT_CHARS = 240
 
@@ -859,12 +863,18 @@ def fetch_target(
 ) -> FetchResult:
     """Fetch one target with conditional requests and bounded rate-limit retries."""
     fetch_url = _fetch_url(target.url) if target.monitor_terms else target.url
+    form = None
+    if target.monitor_terms and target.url == DEEP_ROBOTICS_POLICY_PAGE:
+        fetch_url = DEEP_ROBOTICS_TERMS_ENDPOINT
+        form = b"keyword=&category=13"
     parsed = urllib.parse.urlsplit(fetch_url)
     if parsed.scheme.lower() != "https" or not parsed.hostname:
         raise FetchFailure("target is not an absolute HTTPS URL")
     opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler())
     methods = ("GET",) if target.monitor_terms else ("HEAD", "GET")
-    conditional = not _needs_terms_body(target, cached)
+    if form is not None:
+        methods = ("POST",)
+    conditional = form is None and not _needs_terms_body(target, cached)
     last_failure: FetchFailure | None = None
 
     for method in methods:
@@ -881,7 +891,9 @@ def fetch_target(
                 headers["If-Modified-Since"] = str(cached["last_modified"])
             if token and parsed.hostname == "api.github.com":
                 headers["Authorization"] = f"Bearer {token}"
-            request = urllib.request.Request(fetch_url, headers=headers, method=method)
+            request = urllib.request.Request(
+                fetch_url, data=form, headers=headers, method=method
+            )
             try:
                 with opener.open(request, timeout=30) as response:
                     final_url = response.geturl()
@@ -896,6 +908,10 @@ def fetch_target(
                         if len(body) > MAX_TERMS_BYTES:
                             raise OversizeBody(
                                 f"terms response exceeds {MAX_TERMS_BYTES} bytes"
+                            )
+                        if form is not None and b"Warranty Policy" not in body:
+                            raise FetchFailure(
+                                "delivery policy response lacks warranty text"
                             )
                     elif method == "GET":
                         response.read(1)

@@ -593,6 +593,37 @@ class EvidenceLinkTests(unittest.TestCase):
 
         self.assertEqual(html, result.body)
 
+    def test_deep_robotics_fetches_actual_terms_with_the_public_policy_form(
+        self,
+    ) -> None:
+        policy = check_evidence_links.LinkTarget(
+            url=check_evidence_links.DEEP_ROBOTICS_POLICY_PAGE,
+            kinds=("terms",),
+            references=("robots:deep-robotics-lite3:terms:0",),
+            review_dates=(),
+            monitor_terms=True,
+        )
+        body = b"<p>Warranty Policy</p><p>The buyer provides proof of purchase.</p>"
+        opener = _Opener([_Response(body)])
+        result = check_evidence_links.fetch_target(
+            policy, {"etag": '"old"'}, token=None, opener=opener
+        )
+        self.assertEqual(body, result.body)
+        self.assertEqual("POST", opener.requests[0].get_method())
+        self.assertEqual(
+            check_evidence_links.DEEP_ROBOTICS_TERMS_ENDPOINT,
+            opener.requests[0].full_url,
+        )
+        self.assertEqual(b"keyword=&category=13", opener.requests[0].data)
+        self.assertIsNone(opener.requests[0].get_header("If-none-match"))
+
+        with self.assertRaisesRegex(
+            check_evidence_links.FetchFailure, "lacks warranty text"
+        ):
+            check_evidence_links.fetch_target(
+                policy, {}, token=None, opener=_Opener([_Response(b"Menu")])
+            )
+
     def test_terms_entry_missing_its_text_fetches_a_full_body(self) -> None:
         # A 304 carries no body, so an entry without the text behind its hash would never gain it.
         for cached in (
