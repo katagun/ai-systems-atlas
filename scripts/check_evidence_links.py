@@ -733,6 +733,8 @@ class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
     ) -> urllib.request.Request | None:
         if urllib.parse.urlsplit(newurl).scheme.lower() != "https":
             raise urllib.error.URLError("redirect left HTTPS")
+        if _is_hugging_face(newurl):
+            raise urllib.error.URLError("Hugging Face terms review is pending")
         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
         if (
             redirected is not None
@@ -741,6 +743,11 @@ class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
         ):
             redirected.remove_header("Authorization")
         return redirected
+
+
+def _is_hugging_face(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    return host == "huggingface.co" or host.endswith(".huggingface.co")
 
 
 def _headers(value: Mapping[str, str] | Message) -> dict[str, str]:
@@ -862,6 +869,8 @@ def fetch_target(
     parsed = urllib.parse.urlsplit(fetch_url)
     if parsed.scheme.lower() != "https" or not parsed.hostname:
         raise FetchFailure("target is not an absolute HTTPS URL")
+    if _is_hugging_face(fetch_url):
+        raise FetchFailure("Hugging Face terms review is pending")
     opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler())
     methods = ("GET",) if target.monitor_terms else ("HEAD", "GET")
     conditional = not _needs_terms_body(target, cached)
@@ -1520,6 +1529,12 @@ def _clear_observed(entry: dict[str, Any]) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--directory",
+        type=Path,
+        default=DIRECTORY,
+        help="read catalog files from this directory",
+    )
+    parser.add_argument(
         "--pin",
         metavar="URL",
         help=(
@@ -1667,7 +1682,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if args.pin:
         return _run_pin(args.pin)
-    cache_path = args.cache or default_cache_path()
+    cache_path = args.cache or default_cache_path(args.directory.resolve().parent)
     if args.show_drift:
         return _run_show_drift(cache_path)
     try:
@@ -1682,7 +1697,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
     try:
-        targets = collect_targets()
+        targets = collect_targets(args.directory)
         cache = load_cache(cache_path)
     except (
         FileNotFoundError,
@@ -1694,9 +1709,14 @@ def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
+    # ADR 057 requires a recorded terms review before automated Hub requests.
+    eligible = [target for target in targets if not _is_hugging_face(target.url)]
+    skipped = len(targets) - len(eligible)
+    if skipped:
+        print(f"Hugging Face terms review pending: skipped {skipped} evidence targets")
     token = os.environ.get("GITHUB_TOKEN")
     summary = check_targets(
-        targets,
+        eligible,
         cache,
         lambda target, previous: fetch_target(
             target,

@@ -178,21 +178,18 @@ class GenerationStepsTests(unittest.TestCase):
         ran = [call["command"] for call in run.calls]
         self.assertIn(list(failing), ran)
         # Neither the OpenRouter cross-check, which would match against a stale
-        # snapshot, nor any later step (sync_web_data.py onwards) may run.
+        # snapshot, nor regeneration may run.
         self.assertNotIn(["uv", "run", "python", "scripts/import_openrouter.py"], ran)
-        self.assertNotIn(["uv", "run", "python", "scripts/sync_web_data.py"], ran)
+        self.assertNotIn(["uv", "run", "python", "scripts/regenerate.py"], ran)
         self.assertEqual(2, len(results))
 
-    def test_the_icon_bump_precedes_logo_and_asset_regeneration(self) -> None:
-        """A bumped icon package changes web/logos.json, which the asset stamp
-        versions, so the bump runs before both generators and after every
-        catalog write that logo coverage reads."""
+    def test_the_icon_bump_precedes_canonical_regeneration(self) -> None:
         names = [name for name, _command, _token in refresh.GENERATION_STEPS]
         bump = names.index("bump icon packages")
-        self.assertLess(names.index("regenerate share pages"), bump)
-        self.assertEqual(bump + 1, names.index("regenerate logo coverage"))
-        self.assertEqual(bump + 2, names.index("regenerate asset versions"))
-        self.assertEqual(len(names) - 1, names.index("regenerate asset versions"))
+        self.assertEqual(bump + 1, names.index("regenerate published catalog"))
+        generation = [command for _name, command, _token in refresh.GENERATION_STEPS]
+        self.assertNotIn(("node", "scripts/build_asset_version.mjs"), generation)
+        self.assertIn(("uv", "run", "python", "scripts/regenerate.py"), generation)
         _name, command, needs_token = refresh.GENERATION_STEPS[bump]
         self.assertFalse(needs_token)
         self.assertEqual(("npm", "install"), tuple(command[:2]))
@@ -210,16 +207,18 @@ class GenerationStepsTests(unittest.TestCase):
 
 
 class ChecksTests(unittest.TestCase):
-    def test_all_twelve_checks_run_even_when_one_fails(self) -> None:
+    def test_every_check_runs_even_when_one_fails(self) -> None:
         failing = ("uv", "run", "python", "-m", "compileall", "scripts", "tests")
         run = ScriptedRun(
             clean_matching_tree({failing: (1, "syntax error"), DIFF_QUIET: (1, "")})
         )
         results = refresh.run_checks(run, None)
-        self.assertEqual(12, len(results))
+        self.assertEqual(len(refresh.CHECK_COMMANDS) + 1, len(results))
         names = [name for name, _ok, _output in results]
         self.assertEqual(len(names), len(set(names)))
         self.assertIn("generated diff whitespace", names)
+        self.assertIn("generated tree freshness", names)
+        self.assertIn("asset versions", names)
         outcomes = dict((name, ok) for name, ok, _output in results)
         self.assertFalse(outcomes["compileall"])
         self.assertTrue(
@@ -262,6 +261,12 @@ class StagingTests(unittest.TestCase):
 
 
 class NothingChangedTests(unittest.TestCase):
+    def test_a_failed_check_still_fails_a_run_with_no_changes(self) -> None:
+        check = ("uv", "run", "python", "scripts/regenerate.py", "--check")
+        run = ScriptedRun(clean_matching_tree({check: (1, "stale")}))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(1, refresh.main([], run=run))
+
     def test_nothing_changed_says_so_and_exits_zero(self) -> None:
         run = ScriptedRun(clean_matching_tree())  # DIFF_QUIET is 0: nothing staged
         stdout = io.StringIO()
@@ -399,7 +404,7 @@ class OpenRouterReportTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(len(refresh.GENERATION_STEPS), len(results))
         self.assertIn(
-            ["uv", "run", "python", "scripts/sync_web_data.py"],
+            ["uv", "run", "python", "scripts/regenerate.py"],
             [call["command"] for call in run.calls],
         )
         self.assertIn("warning", stderr.getvalue())

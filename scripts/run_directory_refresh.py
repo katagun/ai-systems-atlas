@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Run the weekly directory refresh locally instead of in GitHub Actions.
 
-This reproduces `.github/workflows/update-directory.yml` (retired alongside this
-script) on the maintainer's own machine: it runs the same six generation steps, the
-same twelve verification checks, stages the same explicit path list, and commits on
-the same `automation/directory-refresh` branch. It adds one generation step the
-workflow never had, the OpenRouter cross-check (ADR 039). A pull request opened with
+This replaces `.github/workflows/update-directory.yml` on the maintainer's own
+machine. It refreshes the catalog, regenerates and verifies the checkout, and commits
+on `automation/directory-refresh`. A pull request opened with
 `GITHUB_TOKEN` never triggers the required `verify` check, so the workflow could never
 reach a mergeable state without an extra repository secret. Running here instead means
 the pull request is opened with the maintainer's own `gh` credentials, so `verify` runs
@@ -97,41 +95,28 @@ GENERATION_STEPS = (
         False,
     ),
     (
-        "synchronize published data after models.dev refresh",
-        ("uv", "run", "python", "scripts/sync_web_data.py"),
-        False,
-    ),
-    (
-        "regenerate app payloads",
-        ("uv", "run", "python", "scripts/build_web_payload.py"),
-        False,
-    ),
-    (
-        "regenerate share pages",
-        ("uv", "run", "python", "scripts/build_share_pages.py"),
-        False,
-    ),
-    (
         "bump icon packages",
         (
             "npm",
             "install",
             "--save-dev",
             "--save-exact",
+            "--ignore-scripts",
             "--no-audit",
             "--no-fund",
             *(f"{package}@latest" for package in ICON_PACKAGES),
         ),
         False,
     ),
-    ("regenerate logo coverage", ("node", "scripts/build_logos.mjs"), False),
-    ("regenerate asset versions", ("node", "scripts/build_asset_version.mjs"), False),
+    (
+        "regenerate published catalog",
+        ("uv", "run", "python", "scripts/regenerate.py"),
+        False,
+    ),
 )
 
-# name, command, whether it reads GITHUB_TOKEN. Every one of these runs even after an
-# earlier check fails, matching the workflow's `check()` helper; the "generated diff
-# whitespace" check is not a fixed command (it stages first) and is appended by
-# run_checks() below, for twelve checks total.
+# Each check runs even after an earlier one fails. run_checks() appends the
+# generated diff whitespace check after staging the refresh.
 CHECK_COMMANDS = (
     (
         "validate_directory",
@@ -154,20 +139,14 @@ CHECK_COMMANDS = (
         True,
     ),
     (
-        "share page freshness",
-        ("uv", "run", "python", "scripts/build_share_pages.py", "--check"),
-        False,
-    ),
-    (
-        "app payload freshness",
-        ("uv", "run", "python", "scripts/build_web_payload.py", "--check"),
+        "generated tree freshness",
+        ("uv", "run", "python", "scripts/regenerate.py", "--check"),
         False,
     ),
     ("asset versions", ("node", "scripts/build_asset_version.mjs", "--check"), False),
     ("app-core.js syntax", ("node", "--check", "web/app-core.js"), False),
     ("app.js syntax", ("node", "--check", "web/app.js"), False),
     ("web behavior tests", ("node", "--test", "tests/test_web.js"), False),
-    ("logo coverage", ("node", "scripts/build_logos.mjs", "--check"), False),
 )
 
 
@@ -244,7 +223,7 @@ def token_env(needs_token: bool, token: str | None) -> dict[str, str] | None:
 def run_generation_steps(
     run, token: str | None
 ) -> tuple[bool, list[tuple[str, int, str]]]:
-    """Run the nine generation steps in order. Stop at the first failure, except in
+    """Run generation in order. Stop at the first failure, except in
     REPORTED_STEPS, whose failure is only reported."""
     results: list[tuple[str, int, str]] = []
     for name, command, needs_token in GENERATION_STEPS:
@@ -282,10 +261,13 @@ def stage_directory_files(run) -> tuple[int, str]:
 
 
 def run_checks(run, token: str | None) -> list[tuple[str, bool, str]]:
-    """Run all twelve verification checks. Every one runs even after an earlier fails."""
+    """Run every verification check, even if an earlier one fails."""
     results: list[tuple[str, bool, str]] = []
     for name, command, needs_token in CHECK_COMMANDS:
+        print(f"== {name} ==")
         code, output = run(list(command), ROOT, token_env(needs_token, token))
+        if code != 0 or needs_token:
+            print(output, end="" if output.endswith("\n") else "\n")
         results.append((name, code == 0, output))
     stage_code, stage_output = stage_directory_files(run)
     diff_code, diff_output = run(["git", "diff", "--cached", "--check"], ROOT)
@@ -477,7 +459,29 @@ def main(argv: list[str] | None = None, *, run=shell) -> int:
         action="store_true",
         help="push automation/directory-refresh and open or update its pull request",
     )
+    parser.add_argument(
+        "--checkout",
+        type=Path,
+        default=ROOT,
+        help="run against a clean checkout of origin/main using this installed runner",
+    )
     args = parser.parse_args(argv)
+
+    checkout = args.checkout.resolve()
+    if checkout != ROOT:
+        execute = run
+
+        def run(command, _cwd=None, env=None):
+            # The installed checker carries the current terms policy while reading
+            # evidence and writing the shared cache for the refresh checkout.
+            if command[-1] == "scripts/check_evidence_links.py":
+                command = [
+                    *command[:-1],
+                    str(ROOT / command[-1]),
+                    "--directory",
+                    str(checkout / "directory"),
+                ]
+            return execute(command, checkout, env)
 
     error = preflight(run)
     if error:
@@ -495,10 +499,9 @@ def main(argv: list[str] | None = None, *, run=shell) -> int:
     any_check_failed = any(not ok for _name, ok, _output in check_results)
 
     openrouter_failed = reported_step_failed(generation_results)
-    stage_directory_files(run)
     if not has_staged_changes(run):
         print("no directory changes; nothing to commit")
-        return 1 if openrouter_failed else 0
+        return 1 if any_check_failed or openrouter_failed else 0
 
     commit_code, commit_output = commit_refresh(run)
     if commit_code != 0:

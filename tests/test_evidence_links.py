@@ -750,6 +750,27 @@ class EvidenceLinkTests(unittest.TestCase):
         assert redirected is not None
         self.assertIsNone(redirected.get_header("Authorization"))
 
+    def test_a_hub_target_waits_for_the_terms_review_without_fetching(self) -> None:
+        hub = check_evidence_links.LinkTarget(
+            url="https://huggingface.co/example/model",
+            kinds=("record",),
+            references=("models:example:url",),
+            review_dates=(),
+            monitor_terms=False,
+        )
+        opener = _Opener([])
+        with self.assertRaisesRegex(check_evidence_links.FetchFailure, "terms review"):
+            check_evidence_links.fetch_target(hub, {}, token=None, opener=opener)
+        self.assertEqual([], opener.requests)
+
+    def test_a_redirect_to_the_hub_waits_for_the_terms_review(self) -> None:
+        handler = check_evidence_links._HTTPSRedirectHandler()
+        request = urllib.request.Request("https://example.com/project")
+        with self.assertRaisesRegex(urllib.error.URLError, "terms review"):
+            handler.redirect_request(
+                request, None, 302, "Found", {}, "https://huggingface.co/example/model"
+            )
+
     def test_redirects_must_remain_https(self) -> None:
         handler = check_evidence_links._HTTPSRedirectHandler()
         request = urllib.request.Request("https://example.com/project")
