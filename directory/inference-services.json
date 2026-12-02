@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "verified_at": "2026-10-12",
+  "verified_at": "2026-12-02",
   "services": [
     {
       "id": "abliteration-ai",
@@ -4495,7 +4495,7 @@
       "operator": "NVIDIA",
       "service_type": "managed_inference_host",
       "url": "https://docs.api.nvidia.com/nim/docs/api-quickstart",
-      "description": "NVIDIA's hosted evaluation and developer API catalog for NIM inference microservices running on NVIDIA-managed DGX Cloud infrastructure.",
+      "description": "NVIDIA's hosted evaluation and developer API catalog for NIM inference microservices running on NVIDIA-managed DGX Cloud infrastructure. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "service_boundary": "Represents hosted APIs invoked from NVIDIA's API Catalog, not self-hosted NIM containers, NVIDIA hardware, downloadable model artifacts, or cloud partners operating their own NIM endpoints.",
       "delivery_modes": [
         "on_demand"
@@ -4548,21 +4548,21 @@
         },
         {
           "kind": "web",
-          "label": "NIM API overview",
-          "url": "https://docs.api.nvidia.com/nim/re/docs/introduction",
-          "verified_at": "2026-08-28"
+          "label": "NVIDIA NIM overview, including hosted endpoints and container deployment",
+          "url": "https://docs.api.nvidia.com/nim/docs/introduction",
+          "verified_at": "2026-12-02"
         }
       ],
       "verified_at": "2026-08-28",
       "trust": {
-        "verified_at": "2026-09-12",
+        "verified_at": "2026-12-02",
         "properties": {
           "response_integrity": {
             "status": "undocumented",
-            "note": "No signature, attestation, or equivalent mechanism for verifying that a response arrived unaltered from the model appears in the API reference or the security documentation.",
-            "url": "https://docs.api.nvidia.com/nim/re/docs/introduction",
+            "note": "The current hosted-endpoint overview describes industry-standard APIs and does not document a response signature or attestation for those endpoints.",
+            "url": "https://docs.api.nvidia.com/nim/docs/introduction",
             "scope": "NVIDIA API Catalog documentation, for the NVIDIA API Catalog",
-            "verified_at": "2026-09-12"
+            "verified_at": "2026-12-02"
           },
           "upstream_disclosure": {
             "status": "documented_yes",
@@ -4580,10 +4580,10 @@
           },
           "cache_isolation": {
             "status": "undocumented",
-            "note": "No prompt or prefix caching scope is documented for the hosted catalogue endpoints; the only cache-reuse documentation found concerns self-hosted NIM containers.",
-            "url": "https://docs.api.nvidia.com/nim/re/docs/introduction",
+            "note": "The current NIM overview describes hosted endpoints and separately describes self-hosted containers. It does not document a prompt- or prefix-cache isolation policy for the hosted endpoints.",
+            "url": "https://docs.api.nvidia.com/nim/docs/introduction",
             "scope": "NVIDIA API Catalog documentation, for the NVIDIA API Catalog",
-            "verified_at": "2026-09-12"
+            "verified_at": "2026-12-02"
           },
           "vulnerability_disclosure": {
             "status": "documented_yes",

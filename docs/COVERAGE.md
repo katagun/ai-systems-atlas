@@ -25,7 +25,7 @@ Every count below is generated, not transcribed. `uv run python scripts/validate
 ```text
 systems: 283
   agent_system 197, assistant_system 19, memory_system 67
-  active-choice 268 (archived 12, superseded 3)
+  active-choice 267 (archived 13, superseded 3)
 specifications: 22
 inference_services: 62
 local_runtimes: 17

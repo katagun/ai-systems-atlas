@@ -5374,7 +5374,7 @@
       "name": "Claude Haiku 4.5",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
-      "description": "A dated, pinned multimodal Claude release available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights.",
+      "description": "A dated, pinned multimodal Claude release available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -5482,8 +5482,8 @@
           "scope": "weights",
           "statement": "Our safety testing also showed that Claude Haiku 4.5 poses only limited risks in terms of the production of chemical, biological, radiological, and nuclear (CBRN) weapons. For that reason, we’ve released it under the AI Safety Level 2 (ASL-2) standard—compared to the more restrictive ASL-3 for Sonnet 4.5 and Opus 4.1.",
           "url": "https://www.anthropic.com/news/claude-haiku-4-5",
-          "content_sha256": "a0c708ac879bc9a51a52d72cb37a310ffbbf582ec33c4074b5ca363028e2f139",
-          "verified_at": "2026-10-07",
+          "content_sha256": "46d484fda08c03c085b958dc34c7b30816fe8caada500070d7b4069f141c0e59",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -6495,7 +6495,7 @@
       "name": "Claude Sonnet 4.5",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/sonnet-4-5/overview",
-      "description": "A dated, pinned multimodal Claude release in legacy status, available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights.",
+      "description": "A dated, pinned multimodal Claude release in legacy status, available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -6603,8 +6603,8 @@
           "scope": "weights",
           "statement": "Claude Sonnet 4.5 is being released under our AI Safety Level 3 (ASL-3) protections, as per our framework that matches model capabilities with appropriate safeguards. These safeguards include filters called classifiers that aim to detect potentially dangerous inputs and outputs—in particular those related to chemical, biological, radiological, and nuclear (CBRN) weapons.",
           "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
-          "content_sha256": "0228e015950e56918ab2be787f04f55dc0515624f96e38a1b537dd78a71f3397",
-          "verified_at": "2026-10-07",
+          "content_sha256": "1b65d088e73d5b12c7508ff2007995b4b20cd636feb26379837f121c952357f6",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -7933,7 +7933,7 @@
       "name": "FLUX.2 [dev]",
       "developer": "Black Forest Labs",
       "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
-      "description": "Black Forest Labs' 32B rectified flow transformer for text-to-image generation and single- or multi-reference image editing, published as gated open weights under the FLUX [dev] Non-Commercial License 2.0, with no first-party developer API for this checkpoint.",
+      "description": "Black Forest Labs' 32B rectified flow transformer for text-to-image generation and single- or multi-reference image editing, published as gated open weights under the FLUX [dev] Non-Commercial License 2.0, with no first-party developer API for this checkpoint. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -7989,7 +7989,7 @@
           "scope": "FLUX.2 [dev] weights, parameters, and inference code, including the content-filter and output-disclosure conditions in sections 2 and 8",
           "kind": "web_terms",
           "url": "https://bfl.ai/legal/non-commercial-license-terms",
-          "verified_at": "2026-10-01"
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the FLUX.2 [dev] open-weight release announced November 25, 2025 and served from the gated black-forest-labs/FLUX.2-dev repository. The FLUX.2 [klein], [flex], [pro], and [max] API tiers, the FLUX 3 image and video models, the FLUX 3 Action world action model, the FLUX 2 [klein] training path, the FLUX Tools endpoints, and third-party derivatives and quantizations are separate boundaries.",
@@ -8022,7 +8022,7 @@
           "kind": "web",
           "label": "FLUX [dev] Non-Commercial License 2.0: the models it covers, the non-commercial purpose, the content-filter condition, and revocability",
           "url": "https://bfl.ai/legal/non-commercial-license-terms",
-          "verified_at": "2026-10-01"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -8038,9 +8038,9 @@
         },
         {
           "kind": "web",
-          "label": "fal's own model page hosting this release as fal-ai/flux-2-dev",
-          "url": "https://fal.ai/models/fal-ai/flux-2-dev",
-          "verified_at": "2026-10-01"
+          "label": "fal’s endpoint page naming Black Forest Labs FLUX.2 [dev]",
+          "url": "https://fal.ai/models/fal-ai/flux-2",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-10-01",
@@ -20455,8 +20455,8 @@
       "source_id": "microsoft/mai-code-1.1-flash",
       "name": "MAI-Code-1.1-Flash",
       "developer": "Microsoft",
-      "url": "https://microsoft.ai/models/mai-code-1.1-flash/",
-      "description": "Microsoft's August 11, 2026 MAI-Code-1.1-Flash, a vision-capable code model with 138B parameters and a 5B active set over 256K context, built on the MAI-Thinking-1 reasoning stack and served in GitHub Copilot.",
+      "url": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/",
+      "description": "Microsoft's August 11, 2026 MAI-Code-1.1-Flash, a vision-capable code model with 138B parameters and a 5B active set over 256K context, built on the MAI-Thinking-1 reasoning stack and served in GitHub Copilot. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -20543,9 +20543,9 @@
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://microsoft.ai/models/mai-code-1.1-flash/",
-          "verified_at": "2026-09-22"
+          "label": "Microsoft’s August 11 launch announcement for MAI Code 1.1 Flash",
+          "url": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-22",
@@ -27795,7 +27795,7 @@
       "name": "GPT Image 2.5 Flare",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
-      "description": "OpenAI's fastest image generation model for everyday use, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights.",
+      "description": "OpenAI's fastest image generation model for everyday use, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -27920,8 +27920,8 @@
           "scope": "weights",
           "statement": "The results indicate that neither GPT-Image-2.5-Sunburst nor GPT-Image-2.5-Flare cross the Bio High threshold or the Cyber High threshold. We, regardless and as done in GPT-Images 2.0, take a precautionary approach and apply mitigations appropriate for a model treated as High capability in the biological-risk domain.",
           "url": "https://deploymentsafety.openai.com/chatgpt-images-2-5/",
-          "content_sha256": "4707244c63d42d903e09d7a0afb42e8f9c52e6fc2da07537e49d7263df057081",
-          "verified_at": "2026-10-09",
+          "content_sha256": "58519b23cea4e4d2ab619c076d5f703e847c6424ef0fb69d47cf3e1d0cf77822",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -27932,7 +27932,7 @@
       "name": "GPT Image 2.5 Sunburst",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-      "description": "OpenAI's most capable image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights.",
+      "description": "OpenAI's most capable image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -28057,8 +28057,8 @@
           "scope": "weights",
           "statement": "The results indicate that neither GPT-Image-2.5-Sunburst nor GPT-Image-2.5-Flare cross the Bio High threshold or the Cyber High threshold. We, regardless and as done in GPT-Images 2.0, take a precautionary approach and apply mitigations appropriate for a model treated as High capability in the biological-risk domain.",
           "url": "https://deploymentsafety.openai.com/chatgpt-images-2-5/",
-          "content_sha256": "4707244c63d42d903e09d7a0afb42e8f9c52e6fc2da07537e49d7263df057081",
-          "verified_at": "2026-10-09",
+          "content_sha256": "58519b23cea4e4d2ab619c076d5f703e847c6424ef0fb69d47cf3e1d0cf77822",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -29071,7 +29071,7 @@
       "name": "GPT-4o",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4o",
-      "description": "A text-and-image model release exposed as the gpt-4o alias over three dated snapshots through OpenAI's managed developer API, without downloadable model weights.",
+      "description": "A text-and-image model release exposed as the gpt-4o alias over three dated snapshots through OpenAI's managed developer API, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -29180,8 +29180,8 @@
           "scope": "weights",
           "statement": "After reviewing the results from the Preparedness evaluations, the Safety Advisory Group recommended classifying GPT‑4o before mitigations as borderline medium risk for persuasion, and low risk in all others.",
           "url": "https://openai.com/index/gpt-4o-system-card/",
-          "content_sha256": "3e61d3a34570bc2f3e9d76e68bb708347f3096c4b3fc925983040fa34cb35be6",
-          "verified_at": "2026-10-09",
+          "content_sha256": "00d27f6cd4f20fee1d9695b1d282aab3ff12e8c66d4e28cf09bb9a60e0bf3a61",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -32169,7 +32169,7 @@
       "name": "GPT-6 Astra",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
-      "description": "A text-and-image model release exposed under a moving alias through OpenAI's managed developer API with documented Azure Foundry hosting, without a fixed dated snapshot or downloadable weights.",
+      "description": "A text-and-image model release exposed under a moving alias through OpenAI's managed developer API with documented Azure Foundry hosting, without a fixed dated snapshot or downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32295,8 +32295,8 @@
           "scope": "weights",
           "statement": "Today, we are releasing GPT-6 Astra, the most capable model we have ever broadly deployed. Astra is our first model to reach the Critical level of cybersecurity capability under our Preparedness Framework.",
           "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
-          "content_sha256": "8f13bca387cc4990574bb106556d3a678b7c17cc6c8df0aa4e83df36a4367a82",
-          "verified_at": "2026-10-09",
+          "content_sha256": "6be7abad85b2c409998759ca376efc8dead8cfbb5be49c181e4dfd1ef7b7297e",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -32307,7 +32307,7 @@
       "name": "GPT-6 Luna",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-      "description": "The efficient GPT-6 tier released September 22, 2026 for focused, high-volume tasks, exposed as the gpt-6-luna name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights.",
+      "description": "The efficient GPT-6 tier released September 22, 2026 for focused, high-volume tasks, exposed as the gpt-6-luna name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32446,8 +32446,8 @@
           "scope": "weights",
           "statement": "Under our Preparedness Framework, we are treating GPT-6 Sol and GPT-6 Luna as High capability in both Cybersecurity and Biological and Chemical domains.",
           "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
-          "content_sha256": "8f13bca387cc4990574bb106556d3a678b7c17cc6c8df0aa4e83df36a4367a82",
-          "verified_at": "2026-10-09",
+          "content_sha256": "6be7abad85b2c409998759ca376efc8dead8cfbb5be49c181e4dfd1ef7b7297e",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -32458,7 +32458,7 @@
       "name": "GPT-6 Sol",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-sol",
-      "description": "The GPT-6 Sol release of September 22, 2026 for complex coding and agentic workflows, exposed as the gpt-6-sol name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights.",
+      "description": "The GPT-6 Sol release of September 22, 2026 for complex coding and agentic workflows, exposed as the gpt-6-sol name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32597,8 +32597,8 @@
           "scope": "weights",
           "statement": "Under our Preparedness Framework, we are treating GPT-6 Sol and GPT-6 Luna as High capability in both Cybersecurity and Biological and Chemical domains.",
           "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
-          "content_sha256": "8f13bca387cc4990574bb106556d3a678b7c17cc6c8df0aa4e83df36a4367a82",
-          "verified_at": "2026-10-09",
+          "content_sha256": "6be7abad85b2c409998759ca376efc8dead8cfbb5be49c181e4dfd1ef7b7297e",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]

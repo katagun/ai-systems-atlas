@@ -1210,9 +1210,9 @@ packs,second-brain-llm-wiki,reviewed,Second Brain LLM Wiki,skills_bundle,active,
 packs,second-brain-starter,reviewed,Second Brain Starter,vault_bundle,active,,2026-09-16
 packs,typesafe-agent-skills,reviewed,TypeSafe Agent Skills,skills_bundle,active,,2026-09-20
 packs,unity-skills,reviewed,Unity Skills,skills_bundle,active,,2026-09-25
-robots,agibot-a2,reviewed,AgiBot A2,humanoid,active,,2026-10-03
+robots,agibot-a2,reviewed,AgiBot A2,humanoid,active,,2026-12-02
 robots,booster-t1,reviewed,Booster T1,humanoid,active,,2026-10-07
-robots,deep-robotics-lite3,reviewed,DEEP Robotics Lite3,quadruped,active,,2026-10-07
+robots,deep-robotics-lite3,reviewed,DEEP Robotics Lite3,quadruped,active,,2026-12-02
 robots,engineered-arts-ameca,reviewed,Ameca,humanoid,active,,2026-10-07
 robots,figure-03,reviewed,Figure 03,humanoid,active,,2026-09-24
 robots,galbot-g1,reviewed,Galbot G1,humanoid,active,,2026-10-07
@@ -1235,7 +1235,7 @@ runtimes,localai,reviewed,LocalAI,compatibility_gateway,,,2026-08-29
 runtimes,mlc-llm,reviewed,MLC LLM,embedded_library,,,2026-09-03
 runtimes,mlx-lm,reviewed,MLX LM,embedded_library,,,2026-08-29
 runtimes,ollama,reviewed,Ollama,desktop_runner,,,2026-08-29
-runtimes,onnxruntime-genai,reviewed,ONNX Runtime GenAI,embedded_library,,,2026-08-29
+runtimes,onnxruntime-genai,reviewed,ONNX Runtime GenAI,embedded_library,,,2026-12-02
 runtimes,openvino-model-server,reviewed,OpenVINO Model Server,server_engine,,,2026-08-29
 runtimes,sglang,reviewed,SGLang,server_engine,,,2026-08-29
 runtimes,tensorflow-serving,reviewed,TensorFlow Serving,server_engine,,,2026-08-30
@@ -1444,7 +1444,7 @@ systems,oh-my-pi,reviewed,oh-my-pi,agent_system,active,,2026-09-01
 systems,okf-agent-memory,reviewed,okf-agent-memory,memory_system,active,,2026-09-28
 systems,om1,reviewed,OM1,agent_system,archived,,2026-09-28
 systems,omnigent,reviewed,Omnigent,agent_system,active,,2026-09-02
-systems,onecli,reviewed,OneCLI,agent_system,active,,2026-10-06
+systems,onecli,reviewed,OneCLI,agent_system,archived,,2026-12-02
 systems,onyx,reviewed,Onyx,memory_system,active,,2026-09-01
 systems,open-deep-research,reviewed,Open Deep Research,agent_system,active,,2026-10-06
 systems,open-design,reviewed,Open Design,agent_system,active,,2026-09-02

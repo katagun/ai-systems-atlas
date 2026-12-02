@@ -3312,13 +3312,13 @@ runtimes,ollama,local_runtime,overall,7.31
 runtimes,ollama,local_runtime,serving_concurrency,6.0
 runtimes,onnxruntime-genai,local_runtime,api_interoperability,4.0
 runtimes,onnxruntime-genai,local_runtime,deployment_operations,5.0
-runtimes,onnxruntime-genai,local_runtime,documentation_transparency,6.5
+runtimes,onnxruntime-genai,local_runtime,documentation_transparency,5.0
 runtimes,onnxruntime-genai,local_runtime,hardware_accelerator_coverage,7.0
 runtimes,onnxruntime-genai,local_runtime,model_format_support,5.5
 runtimes,onnxruntime-genai,local_runtime,model_lifecycle_management,6.0
 runtimes,onnxruntime-genai,local_runtime,observability_control,4.0
-runtimes,onnxruntime-genai,local_runtime,overall,5.46
-runtimes,onnxruntime-genai,local_runtime,serving_concurrency,5.5
+runtimes,onnxruntime-genai,local_runtime,overall,5.12
+runtimes,onnxruntime-genai,local_runtime,serving_concurrency,4.0
 runtimes,openvino-model-server,local_runtime,api_interoperability,8.5
 runtimes,openvino-model-server,local_runtime,deployment_operations,8.5
 runtimes,openvino-model-server,local_runtime,documentation_transparency,8.5

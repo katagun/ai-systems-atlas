@@ -3322,10 +3322,10 @@
       "items": [
         {
           "license_id": "MIT",
-          "scope": "server_team component under the MIT licence (server_team/LICENSE); README asserts MIT repository-wide",
+          "scope": "MIT file published at the root of the server-team development branch. The pinned text is the original reviewed blob.",
           "kind": "git_blob",
-          "path": "server_team/LICENSE",
-          "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/main/server_team/LICENSE",
+          "path": "LICENSE",
+          "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory/blob/b388ad7da4080b0edf1ea26276b0b3727b0ead49/LICENSE",
           "blob_sha": "86fd8a122221fc402da9fd64724172d08c6bbbd3",
           "immutable_url": "https://api.github.com/repos/TencentCloud/TencentDB-Agent-Memory/git/blobs/86fd8a122221fc402da9fd64724172d08c6bbbd3"
         }
@@ -4003,19 +4003,19 @@
       "items": [
         {
           "license_id": "Apache-2.0",
-          "scope": "Whole repository except the three paths enumerated in LICENSE-ENTERPRISE",
+          "scope": "Historical OneCLI v2: Whole repository except the three paths enumerated in LICENSE-ENTERPRISE",
           "kind": "git_blob",
           "path": "LICENSE",
-          "url": "https://github.com/onecli/onecli/blob/main/LICENSE",
+          "url": "https://github.com/onecli/onecli/blob/002948532f2e55627046321c8bea56447220f256/LICENSE",
           "blob_sha": "3107be43cc3f09623ed3651bc677cdb44bbf5efe",
           "immutable_url": "https://api.github.com/repos/onecli/onecli/git/blobs/3107be43cc3f09623ed3651bc677cdb44bbf5efe"
         },
         {
           "license_id": "LicenseRef-Commercial",
-          "scope": "apps/web/src/ee/, packages/api/src/ee/, and apps/gateway/crates/ee/, free for development, testing, and evaluation, with a subscription needed for production",
+          "scope": "Historical OneCLI v2: apps/web/src/ee/, packages/api/src/ee/, and apps/gateway/crates/ee/, free for development, testing, and evaluation, with a subscription needed for production",
           "kind": "git_blob",
           "path": "LICENSE-ENTERPRISE",
-          "url": "https://github.com/onecli/onecli/blob/main/LICENSE-ENTERPRISE",
+          "url": "https://github.com/onecli/onecli/blob/002948532f2e55627046321c8bea56447220f256/LICENSE-ENTERPRISE",
           "blob_sha": "a6394e35d38b3dbd6362a77c89a40608f37a3162",
           "immutable_url": "https://api.github.com/repos/onecli/onecli/git/blobs/a6394e35d38b3dbd6362a77c89a40608f37a3162"
         }
@@ -4716,8 +4716,8 @@
       "repo": "ghuntley/jiti",
       "items": [
         {
-          "blob_sha": "e32b71a180ca4a9eeb56e0d2b0cbb10cea75cf36",
-          "immutable_url": "https://api.github.com/repos/ghuntley/jiti/git/blobs/e32b71a180ca4a9eeb56e0d2b0cbb10cea75cf36",
+          "blob_sha": "e32c71a180ca4a9eeb56e0d2b0cbb10cea75cf36",
+          "immutable_url": "https://api.github.com/repos/ghuntley/jiti/git/blobs/e32c71a180ca4a9eeb56e0d2b0cbb10cea75cf36",
           "kind": "git_blob",
           "license_id": "MIT",
           "path": "LICENSE",
