@@ -53,6 +53,7 @@ ADD_DIRECTORY = (
     "add",
     *refresh.STAGED_DIRECTORY_FILES,
     *refresh.STAGED_TOOLING_FILES,
+    refresh.COVERAGE_PATH,
 )
 CHECKOUT_BRANCH = ("git", "checkout", "-B", refresh.REFRESH_BRANCH)
 REV_PARSE_SHORT = ("git", "rev-parse", "--short", "HEAD")
@@ -249,12 +250,15 @@ class StagingTests(unittest.TestCase):
         ]
         self.assertEqual(1, len(directory_calls))
         self.assertEqual(
-            [*refresh.STAGED_DIRECTORY_FILES, *refresh.STAGED_TOOLING_FILES],
+            [
+                *refresh.STAGED_DIRECTORY_FILES,
+                *refresh.STAGED_TOOLING_FILES,
+                refresh.COVERAGE_PATH,
+            ],
             directory_calls[0][2:],
         )
         self.assertNotIn("directory/hn-signals.json", directory_calls[0])
-        # The icon bump edits the npm manifests; nothing else outside web/ and
-        # directory/ is staged.
+        # The icon bump edits only the npm manifests.
         self.assertEqual(
             ("package.json", "package-lock.json"), refresh.STAGED_TOOLING_FILES
         )

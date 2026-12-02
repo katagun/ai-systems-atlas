@@ -332,10 +332,11 @@ record cannot hide the rest, and prints a pass/fail summary. It uses `regenerate
 A failed OpenRouter cross-check is the one generation step that does not stop the run: the importer leaves its leads unchanged, and the
 failure is reported in the pull-request body rather than costing the week's GitHub and
 models.dev reads. It stages the same explicit path
-list the retired workflow staged (`STAGED_DIRECTORY_FILES` in the script) plus the npm manifests
-its icon-package bump edits (`STAGED_TOOLING_FILES`) — never an unqualified
+list the retired workflow staged (`STAGED_DIRECTORY_FILES` in the script), the npm manifests
+its icon-package bump edits (`STAGED_TOOLING_FILES`), and the generated counts block in
+`docs/COVERAGE.md`. An unqualified
 `git add -A directory`, which once swept the daily attention-source queue into this weekly
-branch — and, if that leaves nothing staged, reports the check outcome without a commit. Otherwise it
+branch. If nothing is staged, the runner reports the check outcome without a commit. Otherwise it
 commits on `automation/directory-refresh` using the maintainer's own git identity, never
 `github-actions[bot]`.
 

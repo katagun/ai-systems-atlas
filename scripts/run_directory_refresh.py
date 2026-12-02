@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -66,6 +67,10 @@ STAGED_DIRECTORY_FILES = (
 # the weekly refresh bumps them here, right before regenerating logo coverage.
 ICON_PACKAGES = ("simple-icons", "@lobehub/icons-static-svg")
 STAGED_TOOLING_FILES = ("package.json", "package-lock.json")
+COVERAGE_PATH = "docs/COVERAGE.md"
+COVERAGE_COUNTS_BLOCK = re.compile(
+    r"(<!-- catalog-counts[^\n]*-->\s*```text\n).*?(^```$)", re.DOTALL | re.MULTILINE
+)
 
 OPENROUTER_STEP = "refresh OpenRouter model leads"
 # Steps whose failure is reported instead of stopping the run. The OpenRouter importer
@@ -111,6 +116,17 @@ GENERATION_STEPS = (
     (
         "regenerate published catalog",
         ("uv", "run", "python", "scripts/regenerate.py"),
+        False,
+    ),
+    (
+        "refresh coverage counts",
+        (
+            "uv",
+            "run",
+            "python",
+            "scripts/run_directory_refresh.py",
+            "--write-coverage-counts",
+        ),
         False,
     ),
 )
@@ -255,7 +271,8 @@ def stage_directory_files(run) -> tuple[int, str]:
     manifests the bump step edits. Never `git add -A directory`."""
     web_code, web_output = run(["git", "add", "-A", "web"], ROOT)
     directory_code, directory_output = run(
-        ["git", "add", *STAGED_DIRECTORY_FILES, *STAGED_TOOLING_FILES], ROOT
+        ["git", "add", *STAGED_DIRECTORY_FILES, *STAGED_TOOLING_FILES, COVERAGE_PATH],
+        ROOT,
     )
     return (web_code or directory_code), web_output + directory_output
 
@@ -450,6 +467,24 @@ def push_and_open_pr(
     return code
 
 
+def write_coverage_counts(checkout: Path) -> None:
+    try:
+        from .validate_directory import catalog_counts, counts_markdown, load_all
+    except ImportError:
+        from validate_directory import catalog_counts, counts_markdown, load_all
+
+    path = checkout / COVERAGE_PATH
+    counts = counts_markdown(catalog_counts(load_all(checkout / "directory")))
+    text = path.read_text(encoding="utf-8")
+    updated, matches = COVERAGE_COUNTS_BLOCK.subn(
+        lambda match: f"{match[1]}{counts}\n{match[2]}", text
+    )
+    if matches != 1:
+        raise ValueError(f"{path}: expected one generated catalog-counts block")
+    if updated != text:
+        path.write_text(updated, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None, *, run=shell) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -465,21 +500,38 @@ def main(argv: list[str] | None = None, *, run=shell) -> int:
         default=ROOT,
         help="run against a clean checkout of origin/main using this installed runner",
     )
+    parser.add_argument(
+        "--write-coverage-counts", action="store_true", help=argparse.SUPPRESS
+    )
     args = parser.parse_args(argv)
 
     checkout = args.checkout.resolve()
+    if args.write_coverage_counts:
+        write_coverage_counts(checkout)
+        return 0
+
     if checkout != ROOT:
         execute = run
 
         def run(command, _cwd=None, env=None):
-            # The installed checker carries the current terms policy while reading
-            # evidence and writing the shared cache for the refresh checkout.
-            if command[-1] == "scripts/check_evidence_links.py":
+            # Use the installed importer and checker with data from this checkout.
+            if command[-1] in (
+                "scripts/import_models_dev.py",
+                "scripts/check_evidence_links.py",
+            ):
                 command = [
                     *command[:-1],
                     str(ROOT / command[-1]),
                     "--directory",
                     str(checkout / "directory"),
+                ]
+            elif command[-1] == "--write-coverage-counts":
+                command = [
+                    *command[:3],
+                    str(ROOT / command[-2]),
+                    command[-1],
+                    "--checkout",
+                    str(checkout),
                 ]
             return execute(command, checkout, env)
 
