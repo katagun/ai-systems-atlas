@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-10-07",
+  "updated_at": "2026-12-02",
   "entries": [
     {
       "project_id": "quivr",
@@ -10,7 +10,7 @@
       ],
       "detected_license": "MIT",
       "reason": "GitHub detects MIT; reviewed evidence records Apache-2.0.",
-      "detected_at": "2026-10-07",
+      "detected_at": "2026-12-02",
       "status": "open"
     }
   ]

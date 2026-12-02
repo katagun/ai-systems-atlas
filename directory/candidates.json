@@ -1,7 +1,42 @@
 {
   "version": "1.0",
-  "updated_at": "2026-10-07",
+  "updated_at": "2026-12-02",
   "candidates": [
+    {
+      "repo": "adongwanai/AgentGuide",
+      "name": "AgentGuide",
+      "url": "https://github.com/adongwanai/AgentGuide",
+      "description": "AI Agent 开发指南 | Agent Harness | 上下文工程 | 高级 RAG | MCP | Agentic RL 强化学习 | LangGraph 实战 | 1.2 万+ 大模型面试题 | 算法岗 / 开发岗求职 | 转行大模型",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 0.83,
+      "github_detected_license": "CC-BY-4.0",
+      "stars": 12462,
+      "topics": [
+        "agentic-rl",
+        "agenticrag",
+        "ai-agent",
+        "claude-code",
+        "crewai",
+        "graphrag",
+        "grpo",
+        "harness",
+        "interview",
+        "job-hunting",
+        "llm",
+        "rag",
+        "sft",
+        "tutorial"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
     {
       "repo": "AFK-surf/open-agent",
       "name": "open-agent",
@@ -106,6 +141,108 @@
       }
     },
     {
+      "repo": "AgnesAI-Labs/agnes-harness",
+      "name": "agnes-harness",
+      "url": "https://github.com/AgnesAI-Labs/agnes-harness",
+      "description": "Agnes Harness: A pluggable agent harness for Forward Deployed Engineering (FDE). Built for trust. Made for the real world.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 0.83,
+      "github_detected_license": "Apache-2.0",
+      "stars": 3706,
+      "topics": [],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "ai-boost/awesome-prompts",
+      "name": "awesome-prompts",
+      "url": "https://github.com/ai-boost/awesome-prompts",
+      "description": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 0.83,
+      "github_detected_license": "GPL-3.0",
+      "stars": 9373,
+      "topics": [
+        "agents",
+        "awesome",
+        "awesome-list",
+        "chatgpt",
+        "context-engineering",
+        "llm",
+        "papers",
+        "prompt",
+        "prompt-engineering"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "alchaincyf/obsidian-ai-orange-book",
+      "name": "obsidian-ai-orange-book",
+      "url": "https://github.com/alchaincyf/obsidian-ai-orange-book",
+      "description": "Obsidian + Claude Code: Rebuild Your Second Brain with AI · 橙皮书系列 · 用AI重建你的第二大脑",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "human_pkm",
+      "classification_confidence": 0.76,
+      "github_detected_license": null,
+      "stars": 1522,
+      "topics": [
+        "claude-code",
+        "ebook",
+        "guide",
+        "knowledge-management",
+        "obsidian",
+        "orange-book",
+        "pdf",
+        "personal-knowledge-management",
+        "pkm",
+        "second-brain",
+        "tutorial"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "amosblomqvist/learnharness",
+      "name": "learnharness",
+      "url": "https://github.com/amosblomqvist/learnharness",
+      "description": "Agent harness for learning difficult things.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 0.83,
+      "github_detected_license": "AGPL-3.0",
+      "stars": 14638,
+      "topics": [],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "browser-use/video-use",
       "name": "video-use",
       "url": "https://github.com/browser-use/video-use",
@@ -152,6 +289,26 @@
         "proposer": "candidate-triage",
         "held_by": "BACKLOG.md: settle the operational boundary for agent skill packs"
       }
+    },
+    {
+      "repo": "cameronfreer/lean4-skills",
+      "name": "lean4-skills",
+      "url": "https://github.com/cameronfreer/lean4-skills",
+      "description": "Lean 4 theorem proving skill and workflow pack for AI coding agents",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "coding_agent_workflow",
+      "classification_confidence": 0.86,
+      "github_detected_license": "MIT",
+      "stars": 512,
+      "topics": [],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "codefuse-ai/codefuse-chatbot",
@@ -489,6 +646,42 @@
       }
     },
     {
+      "repo": "first-fluke/oh-my-agent",
+      "name": "oh-my-agent",
+      "url": "https://github.com/first-fluke/oh-my-agent",
+      "description": "Agent skills and specialist teams for Claude Code, Codex, Cursor and other coding agents. Load one skill or install domain presets, project hooks and parallel workflows with test gates.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "coding_agent_workflow",
+      "classification_confidence": 0.86,
+      "github_detected_license": "MIT",
+      "stars": 1496,
+      "topics": [
+        "agent-harness",
+        "agent-orchestration",
+        "agent-skills",
+        "ai-agents",
+        "antigravity",
+        "claude-code",
+        "claude-code-hooks",
+        "cli",
+        "codex",
+        "cursor",
+        "developer-tools",
+        "github-copilot",
+        "multi-agent",
+        "opencode",
+        "slash-commands"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "frankarobotics/franka_ros",
       "name": "Franka Research 3",
       "url": "https://github.com/frankarobotics/franka_ros",
@@ -647,6 +840,60 @@
       }
     },
     {
+      "repo": "google-research/paper-orchestra",
+      "name": "paper-orchestra",
+      "url": "https://github.com/google-research/paper-orchestra",
+      "description": "PaperOrchestra is a multi-agent framework for automated AI research paper writing.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "Apache-2.0",
+      "stars": 7153,
+      "topics": [
+        "ai-research-assistant",
+        "multi-agent-systems"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "harish-gaggar/mcp-server-gateway",
+      "name": "mcp-server-gateway",
+      "url": "https://github.com/harish-gaggar/mcp-server-gateway",
+      "description": "MCP gateway & OAuth MCP servers. LangGraph agent: memory, eval/tracking, PII guard, context trimming. Docker quick start for enterprise agents.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "agent_memory_service",
+      "classification_confidence": 0.8,
+      "github_detected_license": "NOASSERTION",
+      "stars": 584,
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "context-engineering",
+        "enterprise-ai",
+        "langgraph",
+        "llm-evaluation",
+        "mcp",
+        "mcp-gateway",
+        "mcp-server",
+        "model-context-protocol"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "HarnessMD/munder-difflin",
       "name": "munder-difflin",
       "url": "https://github.com/HarnessMD/munder-difflin",
@@ -783,6 +1030,72 @@
       }
     },
     {
+      "repo": "HelpCode-ai/anythingmcp",
+      "name": "anythingmcp",
+      "url": "https://github.com/HelpCode-ai/anythingmcp",
+      "description": "Enterprise Agent Harness & MCP Gateway: connect APIs, databases, file servers and 600+ connectors (SAP, Odoo, Etsy…) to Claude, ChatGPT, Microsoft Copilot and your agents. Memory, skills, knowledge graph, SSO/RBAC, audit log and governance built in. Your AI company brain.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 1.0,
+      "github_detected_license": "AGPL-3.0",
+      "stars": 852,
+      "topics": [
+        "agent-governance",
+        "agent-harness",
+        "ai-governance",
+        "audit-log",
+        "code-execution",
+        "company-brain",
+        "enterprise-ai",
+        "enterprise-search",
+        "file-search",
+        "harness-engineering",
+        "mcp-gateway",
+        "mcp-proxy",
+        "mcp-security",
+        "model-context-protocol",
+        "odata",
+        "odoo",
+        "openapi-to-mcp",
+        "sap",
+        "scim",
+        "soap"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "hindsightai/hindsight",
+      "name": "hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": "Hindsight: Agent Memory That Learns",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "agent_memory_service",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MIT",
+      "stars": 64547,
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai-memory",
+        "memory"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": null,
       "name": "Aera Browser",
       "url": "https://aerabrowser.com/",
@@ -809,6 +1122,46 @@
     },
     {
       "repo": null,
+      "name": "Agility Digit 5",
+      "url": "https://agilityrobotics.com/solutions/digit-5",
+      "description": "Agility Robotics' fifth-generation humanoid for logistics work, described on the maker's Digit 5 solutions page.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-10",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — condition 3 AI basis",
+        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification",
+        "finding": "Read on 2026-10-10. Conditions 1, 2 and 4 are met on the Digit 5 solutions page, which names the product, describes a humanoid built for facility workflows, and states hardware figures including a 23 kg (50 lb) payload, a 2.2 m reach, and 20 hours of work per 24-hour shift on fast charging. Condition 3 is unmet on what was read. The page claims 'Our physical AI stack will enable Digit to continuously expand its autonomous workflows' and describes Digit working 'autonomously anywhere in your facility', which are autonomy claims, not a named learned model or policy and not a documented route for running the reader's own: the page's only API, ROS and developer hits are leadership biographies. The page ends in a 'Talk to our team' enterprise contact route. Re-review if Agility names a learned model for Digit 5 or documents a model interface.",
+        "evidence": [
+          {
+            "label": "Digit 5 solutions page",
+            "url": "https://agilityrobotics.com/solutions/digit-5",
+            "kind": "web",
+            "content_sha256": "f5b2ca5f84368db3b0e52415c35fc070ae0ef5bf6cc99f3b70bce65474695153",
+            "fetched_at": "2026-10-10"
+          }
+        ],
+        "proposed_at": "2026-10-10",
+        "proposer": "robots batch 5 review"
+      }
+    },
+    {
+      "repo": null,
       "name": "Amp",
       "url": "https://ampcode.com/",
       "description": "Agentic coding tool by Amp, an independent company spun off from Sourcegraph in December 2025: CLI, VS Code/JetBrains/Neovim/Zed extensions, and web/Slack surfaces with subagents for code review and library research. Proprietary; distributed via npm as @ampcode/cli.",
@@ -829,6 +1182,46 @@
         "traits",
         "editorial_score"
       ]
+    },
+    {
+      "repo": null,
+      "name": "Apptronik Apollo",
+      "url": "https://apptronik.com/apollo/apollo-2",
+      "description": "Apptronik's humanoid robot, shown on its product page as Apollo 2 with bipedal and wheeled mobility options.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-07",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — conditions 3, 4 and 5",
+        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
+        "finding": "Read on 2026-10-07. Conditions 1 and 2 are met on the Apollo 2 page, which names the product and describes a humanoid robot with its own actuators and \"A bipedal configuration enables movement through spaces built for people, while a wheeled base offers stability and efficiency for high-throughput environments.\" Three conditions are unmet. Condition 3: the page's one reference to a model is \"Our work with Google DeepMind and Gemini Robotics highlights what becomes possible when frontier AI is paired with purpose-built robotics hardware\", which names Gemini Robotics as the subject of a collaboration and does not say that a model runs on Apollo or what it controls; the descriptions of Apptronik Artemis and Fleet Connect name software layers, not learned models, and nothing on the pages documents a way to run the reader's own model or policy. Condition 4: the page states hardware only in terms such as an actuator platform \"designed for 90%+ energy efficiency\" and \"Swappable batteries help enable 7x22 operation\", with no degrees of freedom, size, weight, payload, compute or sensor list. Condition 5: the only route offered is a \"get started\" contact form, and no page states whether Apollo is orderable, sold to enterprises or taken by reservation. Apptronik's press releases on its own site, which never count, were not used. Re-review if Apptronik publishes a hardware specification, says what Gemini Robotics or another named model controls on Apollo, or documents a developer route; on the pages read this is a hold on absent evidence, not a judgement about the product.",
+        "evidence": [
+          {
+            "label": "Apollo 2 product page",
+            "url": "https://apptronik.com/apollo/apollo-2",
+            "kind": "web",
+            "content_sha256": "f8142ca3c5883b169fac86958811aeb3df8dfde42de3879ef57117d64f41b769",
+            "fetched_at": "2026-10-07"
+          }
+        ],
+        "proposed_at": "2026-10-07",
+        "proposer": "robots batch 4 review"
+      }
     },
     {
       "repo": null,
@@ -877,6 +1270,46 @@
         "traits",
         "editorial_score"
       ]
+    },
+    {
+      "repo": null,
+      "name": "Boston Dynamics electric Atlas",
+      "url": "https://bostondynamics.com/products/atlas/",
+      "description": "Boston Dynamics' electric humanoid for industrial work, described on the maker's Atlas product page.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-10",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — conditions 3 and 5",
+        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
+        "finding": "Read on 2026-10-10. Conditions 1, 2 and 4 are met on the Atlas product page, which names the electric Atlas, describes a humanoid for industrial workspaces, and states 56 degrees of freedom, a 2.3 m reach, continuous range of motion, and autonomous battery swapping at a charging station. Condition 3 is unmet on what was read. The page claims 'unmatched strength and intelligent autonomy' and says 'when one Atlas learns a new skill, that task can be easily deployed across your entire Atlas fleet', which describe fleet learning, not a named learned model or policy and not a documented route for running the reader's own: its 'Train' step is 'Coordinate on-the-job training and application specific skills' with Boston Dynamics, a deployment engagement, and Orbit is described as an enterprise data and metrics platform, not a model interface. Condition 5 is unmet as a stated route: the page says Boston Dynamics 'will be engaging with select customers' and offers a 'Start the Conversation' contact, with no price, order path, or availability statement. Re-review if Boston Dynamics names a learned model for Atlas, documents a model interface, or states how Atlas can be obtained.",
+        "evidence": [
+          {
+            "label": "Atlas product page",
+            "url": "https://bostondynamics.com/products/atlas/",
+            "kind": "web",
+            "content_sha256": "0585edcb01515968edac50911657302f865047fad6feb8dc9da94784fa3906e0",
+            "fetched_at": "2026-10-10"
+          }
+        ],
+        "proposed_at": "2026-10-10",
+        "proposer": "robots batch 5 review"
+      }
     },
     {
       "repo": null,
@@ -1201,6 +1634,161 @@
     },
     {
       "repo": null,
+      "name": "PAL Robotics TIAGo",
+      "url": "https://pal-robotics.com/robot/tiago/",
+      "description": "PAL Robotics' modular research mobile manipulator, sold with no, one or two arms on a differential or omnidirectional base.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "mobile-manipulator",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-07",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — condition 3 AI basis",
+        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification, on open_model_interface",
+        "finding": "Read on 2026-10-07. Conditions 1, 2, 4, 5 and 6 are met on the product page, which names the TIAGo as \"The mobile manipulator robot that adapts to your research needs.\", states a height of 110-145 cm, a footprint of ø 54 cm, an arm payload of 3 Kg, a battery autonomy of 4-5h and an Ubuntu LTS real-time operating system, sells it through a \"Request a quote\" form, and says in its FAQ that \"The mobile manipulator robot has 1 year warranty on hardware.\" Condition 3 is unmet on what was read. The page names no learned model or policy. Its FAQ says \"The different motors of the mobile manipulator robot can be controlled using ROS interfaces.\" and offers ros_control plugins for new controllers, which is programmability, and an NVIDIA Jetson add-on is described as \"Take your AI and ML tasks to the next level with NVIDIA Jetson™.\", an accessory rather than a documented model interface. PAL OS documentation carries a tutorial on building an LLM-enabled chatbot, but it runs in a Docker social-interaction simulator, does not name the TIAGo, and does not document running a model on the robot; its Jetson page is a care guide. The separate TIAGo Pro page says \"From integrating large language models, to leveraging perception, teleoperation and data analysis for adaptive behavior\" and was not reviewed here; it is a different product. Re-review if PAL documents a model or policy route for the TIAGo itself.",
+        "evidence": [
+          {
+            "label": "TIAGo product page",
+            "url": "https://pal-robotics.com/robot/tiago/",
+            "kind": "web",
+            "content_sha256": "7e4f3b625a1d10a5959dae4a667f803cb7b674271d1b6bf5ded11ec02807df61",
+            "fetched_at": "2026-10-07"
+          },
+          {
+            "label": "PAL OS documentation: LLM-enabled interactive app tutorial",
+            "url": "https://docs.pal-robotics.com/25.01/reasoning/zero-to-llm.html",
+            "kind": "web",
+            "content_sha256": "0bee45b485ed6b0b9cdea093ada76685dbccbed2baba0edce1b49bfaf2c74c5b",
+            "fetched_at": "2026-10-07"
+          },
+          {
+            "label": "PAL OS documentation: using the Nvidia Jetson accelerator",
+            "url": "https://docs.pal-robotics.com/25.01/hardware/nvidia-jetson.html",
+            "kind": "web",
+            "content_sha256": "11b8d5b07369d266b083cab23c397ddb7f96a93f2f98771730af7e44072fa781",
+            "fetched_at": "2026-10-07"
+          },
+          {
+            "label": "TIAGo Pro product page",
+            "url": "https://pal-robotics.com/robot/tiago-pro/",
+            "kind": "web",
+            "content_sha256": "9b672a0a1292f2c2448eba53d89720daec646716202410f8671d1e40bdcd615d",
+            "fetched_at": "2026-10-07"
+          }
+        ],
+        "proposed_at": "2026-10-07",
+        "proposer": "robots batch 4 review"
+      }
+    },
+    {
+      "repo": null,
+      "name": "Pollen Robotics Reachy 2",
+      "url": "https://pollen-robotics.com/reachy-2",
+      "description": "Pollen Robotics' open-source humanoid upper body on an omnidirectional mobile base, described as a bimanual mobile manipulator.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-07",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — condition 3 AI basis",
+        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification, on open_model_interface",
+        "finding": "Read on 2026-10-07. Conditions 1, 2 and 4 are met on the product page, which names the Reachy 2, calls it \"The ideal bimanual mobile manipulator for AI & robotics labs.\" and lists 7 degrees of freedom per arm, about 3 kg of payload per arm, an adjustable height of 136-166 cm, a weight of up to 50 kg, stereo and RGB-D vision, a LiDAR and an omnidirectional base. Condition 3 is unmet on what was read. The page says \"Teleoperated or controlled with Python. Runs on ROS 2 Humble.\" and \"Built for modern AI. Reachy 2's CPU-powered system delivers strong performance and seamless compatibility with modern AI frameworks - everything you need to explore and implement new learning models.\" That is a claim about the computer, not a documented route: the documentation site's sections cover simulation, the Python SDK, basics, advanced tutorials, a hardware guide and teleoperation, and its SDK introduction calls the SDK \"the easiest and most intuitive way to program behaviors for your Reachy 2 robot\"; none of the pages read names a learned model or policy or documents running one. No purchase route or availability statement for the Reachy 2 was found on the page read (condition 5). Pollen's Reachy Mini, published in the same change, documents an LLM integration; the Reachy 2 documentation does not. Re-review if Pollen documents a model or policy interface for the Reachy 2 or states how it is sold.",
+        "evidence": [
+          {
+            "label": "Reachy 2 product page",
+            "url": "https://pollen-robotics.com/reachy-2",
+            "kind": "web",
+            "content_sha256": "7df7963cd289f4098fa023c0042c3e6170bed516a117b3c3282352018958ffa2",
+            "fetched_at": "2026-10-07"
+          },
+          {
+            "label": "Reachy 2 SDK introduction",
+            "url": "https://docs.pollen-robotics.com/developing-with-reachy-2/sdk-introduction/discover-sdk/",
+            "kind": "web",
+            "content_sha256": "336dd62e9de3bd747fc36b85b8b8b3addf099d1ca4714c5cc06726bef3557723",
+            "fetched_at": "2026-10-07"
+          },
+          {
+            "label": "Reachy 2 introduction",
+            "url": "https://docs.pollen-robotics.com/getting-started/robot-introduction/discover-robot/",
+            "kind": "web",
+            "content_sha256": "ec490220642b8dcc0058bcd462de2b73fed2886e4981edbe0d77b0b1a0a1b9e1",
+            "fetched_at": "2026-10-07"
+          }
+        ],
+        "proposed_at": "2026-10-07",
+        "proposer": "robots batch 4 review"
+      }
+    },
+    {
+      "repo": null,
+      "name": "Sanctuary Phoenix",
+      "url": "https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/",
+      "description": "Sanctuary AI's Phoenix general-purpose humanoid, described in the maker's unveiling announcement as powered by its Carbon AI control system.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-10",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — conditions 3, 4 and 5",
+        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
+        "finding": "Read on 2026-10-10. The maker's announcement is 'Powered by Carbon, its pioneering AI control system', says Sanctuary's approach 'Uses Deep Learning & Reinforcement Learning' with 'photo-realistic and physics-realistic world simulations for robot training', and says it can 'train dexterous policies for our unique, high-performance hydraulic hands'. That names more AI basis than the 2026-09-29 screen saw, but this is a news announcement, not a product page: it states no hardware figures for Phoenix, no availability route, and no developer interface, and it does not establish Carbon as a learned model driving the robot rather than a control stack label, so condition 3 stays open alongside 4 and 5. Re-review on a Sanctuary product page for Phoenix that states its hardware, how it can be obtained, and what its named AI basis controls.",
+        "evidence": [
+          {
+            "label": "Phoenix unveiling announcement",
+            "url": "https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/",
+            "kind": "web",
+            "content_sha256": "17ae23438a2f611d36d820678b844996238766708f89a3474ee4dad323d8254d",
+            "fetched_at": "2026-10-10"
+          }
+        ],
+        "proposed_at": "2026-10-10",
+        "proposer": "robots batch 5 review"
+      }
+    },
+    {
+      "repo": null,
       "name": "Microsoft Recall",
       "url": "https://support.microsoft.com/en-us/windows/retrace-your-steps-with-recall-aa03f8a0-a78b-4b3e-b0a1-2eb8ac48701c",
       "description": "Opt-in Windows activity capture with a searchable timeline of encrypted local snapshots.",
@@ -1223,6 +1811,46 @@
         "traits",
         "editorial_score"
       ]
+    },
+    {
+      "repo": null,
+      "name": "1X EVE",
+      "url": "https://www.1x.tech/eve",
+      "description": "1X Technologies' wheeled EVE android; the maker's page is a stub with a newsletter signup and no product detail.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-10",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — conditions 3, 4 and 5",
+        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
+        "finding": "Read on 2026-10-10. The whole visible text of the maker's EVE page is the heading 'Eve Industrial' plus a newsletter signup authorizing 1X to send product updates. It names no learned model or policy (condition 3), states no hardware (condition 4), and states no availability (condition 5). The 1X homepage links only NEO and the robot fleet, so EVE has no product page; NEO is a different product and outside this lead. Re-review if 1X publishes a product page for EVE that states its hardware, how it can be obtained and what AI it documents.",
+        "evidence": [
+          {
+            "label": "EVE page",
+            "url": "https://www.1x.tech/eve",
+            "kind": "web",
+            "content_sha256": "bf636f70fe3439b9add737aac28439ad6b21cff50e782c2b6d51fd555d91ec87",
+            "fetched_at": "2026-10-10"
+          }
+        ],
+        "proposed_at": "2026-10-10",
+        "proposer": "robots batch 5 review"
+      }
     },
     {
       "repo": null,
@@ -1269,6 +1897,46 @@
         ],
         "proposed_at": "2026-10-03",
         "proposer": "robots batch 3 review"
+      }
+    },
+    {
+      "repo": null,
+      "name": "ANYbotics ANYmal",
+      "url": "https://www.anybotics.com/robotics/anymal/",
+      "description": "ANYbotics' quadruped inspection robot, described on the maker's ANYmal product page.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "quadruped",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-10",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — condition 3 AI basis",
+        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification",
+        "finding": "Read on 2026-10-10 through a fetch service, because the page returns HTTP 403 to the repository's own fetcher including its browser-header fallback; the hash below identifies the captured page text, and a repository-fetcher recheck will fail until the wall lifts, which is itself the signal to re-read. Conditions 1, 2 and 4 are met on the page, which names ANYmal, describes a quadruped for industrial inspection, and states an IP67 rating, integrated visual and thermal cameras, LiDAR, an additional 10 kg payload, and autonomous docking to recharge. Condition 5 reads as an enterprise contact route ('Let's Talk', 'Talk with an expert', contact-sales pages). Condition 3 is unmet on what was read. The page claims 'AI-based mobility and autonomy' and 'smart capabilities' for autonomous data collection, which are autonomy claims, not a named learned model or policy and not a documented route for running the reader's own: no SDK, API, developer program, or policy interface appears on the page. Re-review if ANYbotics names a learned model for ANYmal or documents a model interface, preferably from a fetch the repository's own checker can reproduce.",
+        "evidence": [
+          {
+            "label": "ANYmal product page, captured through a fetch service while the repository fetcher is walled out",
+            "url": "https://www.anybotics.com/robotics/anymal/",
+            "kind": "web",
+            "content_sha256": "0ba974aa9ce98e8294380d7d03f198e07320e8f1480bd851ebf501d6883101f7",
+            "fetched_at": "2026-10-10"
+          }
+        ],
+        "proposed_at": "2026-10-10",
+        "proposer": "robots batch 5 review"
       }
     },
     {
@@ -1502,6 +2170,93 @@
       ]
     },
     {
+      "repo": null,
+      "name": "UBTech Walker S2",
+      "url": "https://www.ubtrobot.com/en/humanoid/products/Walker-S2",
+      "description": "UBTECH's industrial humanoid robot, sold as the Walker S2 with an autonomous battery-swap system.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-07",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — condition 3 AI basis",
+        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification",
+        "finding": "Read on 2026-10-07, in a browser and as page text. Conditions 1 and 2 are met: the page names the Walker S2 and describes a humanoid that can \"lift 15kg payload and reach ±162° rotation angle\" at the waist. Condition 4 is met only in an image: the Product Specifications section is a labelled photograph of the robot's sensors (fish-eye, RGB and RGBD cameras, six-axis force sensors and dexterous hands), so none of it is text a reader can quote or a monitor can hash. Condition 3 is unmet on what the page text says. It names \"UBTECH's Self-developed Co-Agent\" and pairs BrainNet 2.0 with Co-Agents as a \"Dual-Loop AI System\", and says the vision system \"employs deep learning-based stereo depth estimation algorithms\", but it never says in text that BrainNet 2.0 or the Co-Agent is a learned model or what either controls on the robot; the architecture diagram that carries those labels is an image. Nothing documents a way to run the reader's own model or policy: the developer site linked from UBTECH's navigation, yandev.ubtrobot.com, returned no text to a page fetch, and UBTECH's innovation and industry-solutions pages add no model statement for the S2. Condition 5 is not stated: the page ends with \"Mass Productionand Delivery\" and a \"Contact Us\" form and names no ordering route. Re-review if UBTECH states in text what BrainNet 2.0 or the Co-Agent controls on the S2, publishes a developer interface, or states how the S2 is sold.",
+        "evidence": [
+          {
+            "label": "Walker S2 product page",
+            "url": "https://www.ubtrobot.com/en/humanoid/products/Walker-S2",
+            "kind": "web",
+            "content_sha256": "76adb8d122d10c2b635062733d98ae198d9590105e76cc488ae9487fd54c003e",
+            "fetched_at": "2026-10-07"
+          },
+          {
+            "label": "Core technology innovation page",
+            "url": "https://www.ubtrobot.com/en/core-technology/innovation",
+            "kind": "web",
+            "content_sha256": "7ea92ee35acc27ba3d78a4753ce6fb68901925878eab1a1b3ea479b11d37b8b4",
+            "fetched_at": "2026-10-07"
+          }
+        ],
+        "proposed_at": "2026-10-07",
+        "proposer": "robots batch 4 review"
+      }
+    },
+    {
+      "repo": null,
+      "name": "XPENG IRON",
+      "url": "https://www.xpeng.com/au/explore/xpeng_ai_robot_iron",
+      "description": "XPENG's humanoid robot, shown on a single page of its Australian site.",
+      "proposed_system_family": null,
+      "proposed_primary_role": null,
+      "classification_confidence": 0.2,
+      "github_detected_license": null,
+      "stars": null,
+      "topics": [
+        "humanoid",
+        "official-product"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-10-07",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ],
+      "triage": {
+        "verdict": "held",
+        "held_by": "robot collection review — conditions 3, 4 and 5",
+        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
+        "finding": "Read on 2026-10-07, in a browser and as page text. The page presents IRON as \"Dedicated to creating the world's most realistic humanoid robot\" and says \"This page is provided for technical demonstration purposes only.\" Its text is headings and captions (\"Human-Like Structure Design\", \"Natural Conversation & Natural Gait\", \"Biomimetic Dexterous Hands\"); it names no learned model or policy and no developer interface (condition 3), states no hardware figure for the robot (condition 4), and states no availability (condition 5). Its closing notice refers to vehicle configurations and dealerships. Press coverage of IRON's production line was not used, because press never counts. Re-review if XPENG publishes a product page for IRON that states its hardware, how it can be obtained and what AI it documents.",
+        "evidence": [
+          {
+            "label": "IRON page on XPENG's Australian site",
+            "url": "https://www.xpeng.com/au/explore/xpeng_ai_robot_iron",
+            "kind": "web",
+            "content_sha256": "7ac4e5c27b904700108a779cd82555c2b5115f9fe942ce757436ea5db56672e2",
+            "fetched_at": "2026-10-07"
+          }
+        ],
+        "proposed_at": "2026-10-07",
+        "proposer": "robots batch 4 review"
+      }
+    },
+    {
       "repo": "IBM/AssetOpsBench",
       "name": "AssetOpsBench",
       "url": "https://github.com/IBM/AssetOpsBench",
@@ -1556,6 +2311,120 @@
         "proposed_at": "2026-09-15",
         "proposer": "candidate-triage"
       }
+    },
+    {
+      "repo": "itechmeat/open-second-brain",
+      "name": "open-second-brain",
+      "url": "https://github.com/itechmeat/open-second-brain",
+      "description": "Local-first 🧠 memory for Hermes Agent that lives in your Obsidian vault and remembers project context. Nightly 😴 dream passes turn repeat corrections into confirmed preferences with measurable confidence. Adapters ship for Claude Code, Codex, and OpenClaw, with an MCP server for anything else.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "agent_memory_service",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MIT",
+      "stars": 637,
+      "topics": [],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "itsdecodingai/second-brain-ai-assistant-course",
+      "name": "second-brain-ai-assistant-course",
+      "url": "https://github.com/itsdecodingai/second-brain-ai-assistant-course",
+      "description": "Learn to build your Second Brain AI assistant with LLMs, agents, RAG, fine-tuning, LLMOps and AI systems techniques.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "ai_knowledge_app",
+      "classification_confidence": 0.78,
+      "github_detected_license": "MIT",
+      "stars": 3153,
+      "topics": [
+        "agents",
+        "ai-systems",
+        "data-engineering",
+        "fine-tuning",
+        "huggingface",
+        "llm",
+        "llmops",
+        "mlops",
+        "openai",
+        "python",
+        "rag"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "jiwoochris/artex-global",
+      "name": "artex-global",
+      "url": "https://github.com/jiwoochris/artex-global",
+      "description": "Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese. For authorized, defensive and detection use only. (upstream: Autumn-27/ARTEX, AGPL-3.0)",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "AGPL-3.0",
+      "stars": 5616,
+      "topics": [
+        "ai-agent",
+        "autonomous-agents",
+        "blue-team",
+        "cybersecurity",
+        "detection-engineering",
+        "i18n",
+        "korean",
+        "llm",
+        "penetration-testing",
+        "security",
+        "security-research",
+        "security-tools",
+        "sigma-rules",
+        "threat-detection"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "kody-hq/kody",
+      "name": "kody",
+      "url": "https://github.com/kody-hq/kody",
+      "description": "🐨 The cloud for your team's agents. Save your agent memory, credentials, code, and automations, portable across every agent with Kody.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "agent_memory_service",
+      "classification_confidence": 0.8,
+      "github_detected_license": "NOASSERTION",
+      "stars": 1019,
+      "topics": [
+        "agents",
+        "ai-assistant",
+        "cloudflare-workers",
+        "code-mode",
+        "mcp",
+        "personal-assistant"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "lavague-ai/LaVague",
@@ -1677,6 +2546,38 @@
       }
     },
     {
+      "repo": "Leonxlnx/taste-skill",
+      "name": "taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "coding_agent_workflow",
+      "classification_confidence": 0.86,
+      "github_detected_license": "MIT",
+      "stars": 124640,
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "anti-slop",
+        "claude-code",
+        "codex",
+        "cursor",
+        "design-system",
+        "frontend",
+        "landing-page",
+        "ui-design",
+        "web-design"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "LeoYeAI/talewell",
       "name": "talewell",
       "url": "https://github.com/LeoYeAI/talewell",
@@ -1732,6 +2633,47 @@
       }
     },
     {
+      "repo": "LibreChat-AI/LibreChat",
+      "name": "LibreChat",
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MIT",
+      "stars": 47768,
+      "topics": [
+        "agentic-ai",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "artificial-intelligence",
+        "claude",
+        "deepseek",
+        "gemini",
+        "generative-ai",
+        "librechat",
+        "llm",
+        "llm-ui",
+        "mcp",
+        "mcp-client",
+        "multi-agent",
+        "ollama",
+        "openai",
+        "rag",
+        "self-hosted",
+        "skills"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "lintsinghua/claude-code-book",
       "name": "claude-code-book",
       "url": "https://github.com/lintsinghua/claude-code-book",
@@ -1778,6 +2720,26 @@
         "proposed_at": "2026-09-23",
         "proposer": "candidate-triage"
       }
+    },
+    {
+      "repo": "microsoft/conductor",
+      "name": "conductor",
+      "url": "https://github.com/microsoft/conductor",
+      "description": "A CLI tool for defining and running multi-agent workflows with the GitHub Copilot SDK and Anthropic Agents SDK.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MIT",
+      "stars": 510,
+      "topics": [],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "mindscale-noah/MindMemOS",
@@ -1829,6 +2791,47 @@
         "proposer": "promotion review",
         "held_by": "missing licence evidence"
       }
+    },
+    {
+      "repo": "nocobase/nocobase",
+      "name": "nocobase",
+      "url": "https://github.com/nocobase/nocobase",
+      "description": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "NOASSERTION",
+      "stars": 25105,
+      "topics": [
+        "admin-dashboard",
+        "agent-harness",
+        "agent-orchestration",
+        "ai-governance",
+        "ai-tools",
+        "coding-agent",
+        "crm",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "internal-tools",
+        "low-code",
+        "multi-agent",
+        "no-code",
+        "opencode",
+        "project-management",
+        "vibe-coding",
+        "workflow-automation",
+        "workflow-engine",
+        "workflows"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "nuster1128/LLM_Agent_Memory_Survey",
@@ -2029,6 +3032,42 @@
       }
     },
     {
+      "repo": "oceanbase/powercontext",
+      "name": "powercontext",
+      "url": "https://github.com/oceanbase/powercontext",
+      "description": "Agent memory: long-term memory & agent memory handoff. Claude Code & Codex.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "agent_memory_service",
+      "classification_confidence": 0.8,
+      "github_detected_license": "Apache-2.0",
+      "stars": 2000,
+      "topics": [
+        "agent",
+        "agent-context",
+        "agent-memory",
+        "ai-memory",
+        "claude-code",
+        "claude-code-memory",
+        "codex",
+        "codex-memory",
+        "context",
+        "context-engine",
+        "dsh-plugin",
+        "handoff",
+        "long-term-memory",
+        "runtime",
+        "self-evolving"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "octo-models/octo",
       "name": "Octo",
       "url": "https://github.com/octo-models/octo",
@@ -2069,6 +3108,35 @@
         "proposed_at": "2026-09-28",
         "proposer": "ADR 045 comparison-set screen"
       },
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "openfilm/openfilm",
+      "name": "openfilm",
+      "url": "https://github.com/openfilm/openfilm",
+      "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "coding_agent",
+      "classification_confidence": 0.82,
+      "github_detected_license": "MIT",
+      "stars": 10167,
+      "topics": [
+        "ai-video",
+        "claude-code",
+        "codex",
+        "coding-agents",
+        "html",
+        "motion-graphics",
+        "video-agent",
+        "video-editor"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
       "review_required": [
         "licensing",
         "classification",
@@ -2193,6 +3261,75 @@
       }
     },
     {
+      "repo": "oracle-devrel/oracle-ai-developer-hub",
+      "name": "oracle-ai-developer-hub",
+      "url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "description": "Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "retrieval_infrastructure",
+      "classification_confidence": 1.0,
+      "github_detected_license": null,
+      "stars": 4511,
+      "topics": [
+        "agent-memory",
+        "agentmemory",
+        "agents",
+        "ai",
+        "ai-agents",
+        "ai-developer",
+        "artificial-intelligence",
+        "generative-ai",
+        "hybrid-search",
+        "langchain",
+        "langgraph",
+        "llm",
+        "oracle-database",
+        "oracleaidatabase",
+        "rag",
+        "vector-database",
+        "vector-search"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "osaurus-ai/osaurus",
+      "name": "osaurus",
+      "url": "https://github.com/osaurus-ai/osaurus",
+      "description": "Own your AI. The open-source agent harness for macOS. Run local or cloud models with persistent memory, skills, tools, and autonomous execution. Built in Swift.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 0.83,
+      "github_detected_license": "MIT",
+      "stars": 8244,
+      "topics": [
+        "anthropic",
+        "apple-foundation-models",
+        "apple-intelligence",
+        "apple-neural-engine",
+        "llm",
+        "mcp",
+        "mcp-server",
+        "mlx",
+        "openai",
+        "swift"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "oxwhirl/pymarl",
       "name": "pymarl",
       "url": "https://github.com/oxwhirl/pymarl",
@@ -2306,6 +3443,84 @@
         "proposed_at": "2026-09-23",
         "proposer": "candidate-triage"
       }
+    },
+    {
+      "repo": "ParadevAI/Paradev",
+      "name": "Paradev",
+      "url": "https://github.com/ParadevAI/Paradev",
+      "description": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "coding_agent",
+      "classification_confidence": 0.82,
+      "github_detected_license": "MIT",
+      "stars": 17083,
+      "topics": [
+        "ade",
+        "agent",
+        "agent-orchestration",
+        "ai-agents",
+        "ai-coding",
+        "claude-code",
+        "cli",
+        "codex",
+        "coding-agents",
+        "conductor",
+        "cursor-agent",
+        "developer-tools",
+        "devtools",
+        "ide",
+        "macos",
+        "opencode",
+        "orchestration",
+        "parallel-agents",
+        "terminal",
+        "worktrees"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "PenglongHuang/chinese-novelist-skill",
+      "name": "chinese-novelist-skill",
+      "url": "https://github.com/PenglongHuang/chinese-novelist-skill",
+      "description": "🎭 AI 写小说：从零生成 10-50 章完整中文小说，三层问答 · 创作记忆 · 悬念钩子 · 自动校验，长篇网文连载皆宜｜开源免费，适配主流 agent harness｜🤝 Infistar.cc 赞助 · 注册送 $5｜AI novel writing skill",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "stateful_agent_runtime",
+      "classification_confidence": 0.83,
+      "github_detected_license": "MIT",
+      "stars": 5957,
+      "topics": [
+        "agent",
+        "ai-fiction",
+        "ai-novel",
+        "ai-writing",
+        "chinese",
+        "chinese-novel",
+        "claude",
+        "claude-code",
+        "creative-writing",
+        "llm",
+        "novel-writing",
+        "prompt-engineering",
+        "skill",
+        "webnovel",
+        "workbuddy",
+        "writing-assistant"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "Physical-Intelligence/openpi",
@@ -2513,6 +3728,58 @@
         "proposed_at": "2026-10-13",
         "proposer": "candidate-triage"
       }
+    },
+    {
+      "repo": "RISE-X-Lab/OpenCollab",
+      "name": "OpenCollab",
+      "url": "https://github.com/RISE-X-Lab/OpenCollab",
+      "description": "A research-friendly, high-performance multi-agent collaboration coding framework.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MulanPSL-2.0",
+      "stars": 1504,
+      "topics": [],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "Robinson-AI-Lab/FridayOS1.0",
+      "name": "FridayOS1.0",
+      "url": "https://github.com/Robinson-AI-Lab/FridayOS1.0",
+      "description": "Local-first AI second brain & personal knowledge management: Six-Brain Markdown blueprint, Obsidian example vault, offline deployment and bilingual guides. 六脑方法 · 本地知识管理",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "human_pkm",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MIT",
+      "stars": 902,
+      "topics": [
+        "ai",
+        "ai-agents",
+        "fridayos",
+        "human-ai-collaboration",
+        "knowledge-management",
+        "local-first",
+        "markdown",
+        "obsidian",
+        "obsidian-vault",
+        "personal-knowledge-management",
+        "second-brain"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "ros/urdfdom",
@@ -2738,6 +4005,43 @@
       }
     },
     {
+      "repo": "smixs/agent-second-brain",
+      "name": "agent-second-brain",
+      "url": "https://github.com/smixs/agent-second-brain",
+      "description": "An always-on second brain you talk to. Voice notes in Telegram → typed, linked knowledge in your Obsidian vault. Runs 24/7 on the Claude subscription you already have.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "agent_memory_service",
+      "classification_confidence": 1.0,
+      "github_detected_license": "MIT",
+      "stars": 516,
+      "topics": [
+        "ai-agents",
+        "ai-automation",
+        "claude",
+        "claude-code",
+        "ebbinghaus",
+        "knowledge-graph",
+        "llm",
+        "memory-system",
+        "obsidian",
+        "personal-assistant",
+        "pkm",
+        "productivity",
+        "python",
+        "second-brain",
+        "telegram-bot",
+        "voice-assistant"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
       "repo": "SylphAI-Inc/adal-cli",
       "name": "AdaL",
       "url": "https://github.com/SylphAI-Inc/adal-cli",
@@ -2882,6 +4186,47 @@
         "proposer": "candidate-triage",
         "held_by": "missing licence evidence"
       }
+    },
+    {
+      "repo": "WenyuChiou/ai-research-skills",
+      "name": "ai-research-skills",
+      "url": "https://github.com/WenyuChiou/ai-research-skills",
+      "description": "Universal SKILL.md catalog for research workflows: literature review, research design, project memory, manuscript writing, and cross-agent delegation for Claude Code, Codex, Gemini, Cursor, OpenClaw, and generic AI clients.",
+      "proposed_system_family": "agent_system",
+      "proposed_primary_role": "multi_agent_orchestrator",
+      "classification_confidence": 0.8,
+      "github_detected_license": "MIT",
+      "stars": 715,
+      "topics": [
+        "academic-writing",
+        "agentic-ai",
+        "agentskills",
+        "ai-research",
+        "ai-skills",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "cursor",
+        "gemini",
+        "literature-review",
+        "marketplace",
+        "multi-agent",
+        "notebooklm",
+        "obsidian",
+        "openclaw",
+        "research",
+        "research-workflow",
+        "skill-md",
+        "zotero"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
     },
     {
       "repo": "yoheinakajima/babyagi",
@@ -3078,448 +4423,6 @@
         ],
         "proposed_at": "2026-10-13",
         "proposer": "candidate-triage"
-      }
-    },
-    {
-      "repo": null,
-      "name": "Apptronik Apollo",
-      "url": "https://apptronik.com/apollo/apollo-2",
-      "description": "Apptronik's humanoid robot, shown on its product page as Apollo 2 with bipedal and wheeled mobility options.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-07",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — conditions 3, 4 and 5",
-        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
-        "finding": "Read on 2026-10-07. Conditions 1 and 2 are met on the Apollo 2 page, which names the product and describes a humanoid robot with its own actuators and \"A bipedal configuration enables movement through spaces built for people, while a wheeled base offers stability and efficiency for high-throughput environments.\" Three conditions are unmet. Condition 3: the page's one reference to a model is \"Our work with Google DeepMind and Gemini Robotics highlights what becomes possible when frontier AI is paired with purpose-built robotics hardware\", which names Gemini Robotics as the subject of a collaboration and does not say that a model runs on Apollo or what it controls; the descriptions of Apptronik Artemis and Fleet Connect name software layers, not learned models, and nothing on the pages documents a way to run the reader's own model or policy. Condition 4: the page states hardware only in terms such as an actuator platform \"designed for 90%+ energy efficiency\" and \"Swappable batteries help enable 7x22 operation\", with no degrees of freedom, size, weight, payload, compute or sensor list. Condition 5: the only route offered is a \"get started\" contact form, and no page states whether Apollo is orderable, sold to enterprises or taken by reservation. Apptronik's press releases on its own site, which never count, were not used. Re-review if Apptronik publishes a hardware specification, says what Gemini Robotics or another named model controls on Apollo, or documents a developer route; on the pages read this is a hold on absent evidence, not a judgement about the product.",
-        "evidence": [
-          {
-            "label": "Apollo 2 product page",
-            "url": "https://apptronik.com/apollo/apollo-2",
-            "kind": "web",
-            "content_sha256": "f8142ca3c5883b169fac86958811aeb3df8dfde42de3879ef57117d64f41b769",
-            "fetched_at": "2026-10-07"
-          }
-        ],
-        "proposed_at": "2026-10-07",
-        "proposer": "robots batch 4 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "UBTech Walker S2",
-      "url": "https://www.ubtrobot.com/en/humanoid/products/Walker-S2",
-      "description": "UBTECH's industrial humanoid robot, sold as the Walker S2 with an autonomous battery-swap system.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-07",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — condition 3 AI basis",
-        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification",
-        "finding": "Read on 2026-10-07, in a browser and as page text. Conditions 1 and 2 are met: the page names the Walker S2 and describes a humanoid that can \"lift 15kg payload and reach ±162° rotation angle\" at the waist. Condition 4 is met only in an image: the Product Specifications section is a labelled photograph of the robot's sensors (fish-eye, RGB and RGBD cameras, six-axis force sensors and dexterous hands), so none of it is text a reader can quote or a monitor can hash. Condition 3 is unmet on what the page text says. It names \"UBTECH's Self-developed Co-Agent\" and pairs BrainNet 2.0 with Co-Agents as a \"Dual-Loop AI System\", and says the vision system \"employs deep learning-based stereo depth estimation algorithms\", but it never says in text that BrainNet 2.0 or the Co-Agent is a learned model or what either controls on the robot; the architecture diagram that carries those labels is an image. Nothing documents a way to run the reader's own model or policy: the developer site linked from UBTECH's navigation, yandev.ubtrobot.com, returned no text to a page fetch, and UBTECH's innovation and industry-solutions pages add no model statement for the S2. Condition 5 is not stated: the page ends with \"Mass Productionand Delivery\" and a \"Contact Us\" form and names no ordering route. Re-review if UBTECH states in text what BrainNet 2.0 or the Co-Agent controls on the S2, publishes a developer interface, or states how the S2 is sold.",
-        "evidence": [
-          {
-            "label": "Walker S2 product page",
-            "url": "https://www.ubtrobot.com/en/humanoid/products/Walker-S2",
-            "kind": "web",
-            "content_sha256": "76adb8d122d10c2b635062733d98ae198d9590105e76cc488ae9487fd54c003e",
-            "fetched_at": "2026-10-07"
-          },
-          {
-            "label": "Core technology innovation page",
-            "url": "https://www.ubtrobot.com/en/core-technology/innovation",
-            "kind": "web",
-            "content_sha256": "7ea92ee35acc27ba3d78a4753ce6fb68901925878eab1a1b3ea479b11d37b8b4",
-            "fetched_at": "2026-10-07"
-          }
-        ],
-        "proposed_at": "2026-10-07",
-        "proposer": "robots batch 4 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "XPENG IRON",
-      "url": "https://www.xpeng.com/au/explore/xpeng_ai_robot_iron",
-      "description": "XPENG's humanoid robot, shown on a single page of its Australian site.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-07",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — conditions 3, 4 and 5",
-        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
-        "finding": "Read on 2026-10-07, in a browser and as page text. The page presents IRON as \"Dedicated to creating the world's most realistic humanoid robot\" and says \"This page is provided for technical demonstration purposes only.\" Its text is headings and captions (\"Human-Like Structure Design\", \"Natural Conversation & Natural Gait\", \"Biomimetic Dexterous Hands\"); it names no learned model or policy and no developer interface (condition 3), states no hardware figure for the robot (condition 4), and states no availability (condition 5). Its closing notice refers to vehicle configurations and dealerships. Press coverage of IRON's production line was not used, because press never counts. Re-review if XPENG publishes a product page for IRON that states its hardware, how it can be obtained and what AI it documents.",
-        "evidence": [
-          {
-            "label": "IRON page on XPENG's Australian site",
-            "url": "https://www.xpeng.com/au/explore/xpeng_ai_robot_iron",
-            "kind": "web",
-            "content_sha256": "7ac4e5c27b904700108a779cd82555c2b5115f9fe942ce757436ea5db56672e2",
-            "fetched_at": "2026-10-07"
-          }
-        ],
-        "proposed_at": "2026-10-07",
-        "proposer": "robots batch 4 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "Pollen Robotics Reachy 2",
-      "url": "https://pollen-robotics.com/reachy-2",
-      "description": "Pollen Robotics' open-source humanoid upper body on an omnidirectional mobile base, described as a bimanual mobile manipulator.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-07",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — condition 3 AI basis",
-        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification, on open_model_interface",
-        "finding": "Read on 2026-10-07. Conditions 1, 2 and 4 are met on the product page, which names the Reachy 2, calls it \"The ideal bimanual mobile manipulator for AI & robotics labs.\" and lists 7 degrees of freedom per arm, about 3 kg of payload per arm, an adjustable height of 136-166 cm, a weight of up to 50 kg, stereo and RGB-D vision, a LiDAR and an omnidirectional base. Condition 3 is unmet on what was read. The page says \"Teleoperated or controlled with Python. Runs on ROS 2 Humble.\" and \"Built for modern AI. Reachy 2's CPU-powered system delivers strong performance and seamless compatibility with modern AI frameworks - everything you need to explore and implement new learning models.\" That is a claim about the computer, not a documented route: the documentation site's sections cover simulation, the Python SDK, basics, advanced tutorials, a hardware guide and teleoperation, and its SDK introduction calls the SDK \"the easiest and most intuitive way to program behaviors for your Reachy 2 robot\"; none of the pages read names a learned model or policy or documents running one. No purchase route or availability statement for the Reachy 2 was found on the page read (condition 5). Pollen's Reachy Mini, published in the same change, documents an LLM integration; the Reachy 2 documentation does not. Re-review if Pollen documents a model or policy interface for the Reachy 2 or states how it is sold.",
-        "evidence": [
-          {
-            "label": "Reachy 2 product page",
-            "url": "https://pollen-robotics.com/reachy-2",
-            "kind": "web",
-            "content_sha256": "7df7963cd289f4098fa023c0042c3e6170bed516a117b3c3282352018958ffa2",
-            "fetched_at": "2026-10-07"
-          },
-          {
-            "label": "Reachy 2 SDK introduction",
-            "url": "https://docs.pollen-robotics.com/developing-with-reachy-2/sdk-introduction/discover-sdk/",
-            "kind": "web",
-            "content_sha256": "336dd62e9de3bd747fc36b85b8b8b3addf099d1ca4714c5cc06726bef3557723",
-            "fetched_at": "2026-10-07"
-          },
-          {
-            "label": "Reachy 2 introduction",
-            "url": "https://docs.pollen-robotics.com/getting-started/robot-introduction/discover-robot/",
-            "kind": "web",
-            "content_sha256": "ec490220642b8dcc0058bcd462de2b73fed2886e4981edbe0d77b0b1a0a1b9e1",
-            "fetched_at": "2026-10-07"
-          }
-        ],
-        "proposed_at": "2026-10-07",
-        "proposer": "robots batch 4 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "PAL Robotics TIAGo",
-      "url": "https://pal-robotics.com/robot/tiago/",
-      "description": "PAL Robotics' modular research mobile manipulator, sold with no, one or two arms on a differential or omnidirectional base.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "mobile-manipulator",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-07",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — condition 3 AI basis",
-        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification, on open_model_interface",
-        "finding": "Read on 2026-10-07. Conditions 1, 2, 4, 5 and 6 are met on the product page, which names the TIAGo as \"The mobile manipulator robot that adapts to your research needs.\", states a height of 110-145 cm, a footprint of ø 54 cm, an arm payload of 3 Kg, a battery autonomy of 4-5h and an Ubuntu LTS real-time operating system, sells it through a \"Request a quote\" form, and says in its FAQ that \"The mobile manipulator robot has 1 year warranty on hardware.\" Condition 3 is unmet on what was read. The page names no learned model or policy. Its FAQ says \"The different motors of the mobile manipulator robot can be controlled using ROS interfaces.\" and offers ros_control plugins for new controllers, which is programmability, and an NVIDIA Jetson add-on is described as \"Take your AI and ML tasks to the next level with NVIDIA Jetson™.\", an accessory rather than a documented model interface. PAL OS documentation carries a tutorial on building an LLM-enabled chatbot, but it runs in a Docker social-interaction simulator, does not name the TIAGo, and does not document running a model on the robot; its Jetson page is a care guide. The separate TIAGo Pro page says \"From integrating large language models, to leveraging perception, teleoperation and data analysis for adaptive behavior\" and was not reviewed here; it is a different product. Re-review if PAL documents a model or policy route for the TIAGo itself.",
-        "evidence": [
-          {
-            "label": "TIAGo product page",
-            "url": "https://pal-robotics.com/robot/tiago/",
-            "kind": "web",
-            "content_sha256": "7e4f3b625a1d10a5959dae4a667f803cb7b674271d1b6bf5ded11ec02807df61",
-            "fetched_at": "2026-10-07"
-          },
-          {
-            "label": "PAL OS documentation: LLM-enabled interactive app tutorial",
-            "url": "https://docs.pal-robotics.com/25.01/reasoning/zero-to-llm.html",
-            "kind": "web",
-            "content_sha256": "0bee45b485ed6b0b9cdea093ada76685dbccbed2baba0edce1b49bfaf2c74c5b",
-            "fetched_at": "2026-10-07"
-          },
-          {
-            "label": "PAL OS documentation: using the Nvidia Jetson accelerator",
-            "url": "https://docs.pal-robotics.com/25.01/hardware/nvidia-jetson.html",
-            "kind": "web",
-            "content_sha256": "11b8d5b07369d266b083cab23c397ddb7f96a93f2f98771730af7e44072fa781",
-            "fetched_at": "2026-10-07"
-          },
-          {
-            "label": "TIAGo Pro product page",
-            "url": "https://pal-robotics.com/robot/tiago-pro/",
-            "kind": "web",
-            "content_sha256": "9b672a0a1292f2c2448eba53d89720daec646716202410f8671d1e40bdcd615d",
-            "fetched_at": "2026-10-07"
-          }
-        ],
-        "proposed_at": "2026-10-07",
-        "proposer": "robots batch 4 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "Agility Digit 5",
-      "url": "https://agilityrobotics.com/solutions/digit-5",
-      "description": "Agility Robotics' fifth-generation humanoid for logistics work, described on the maker's Digit 5 solutions page.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-10",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — condition 3 AI basis",
-        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification",
-        "finding": "Read on 2026-10-10. Conditions 1, 2 and 4 are met on the Digit 5 solutions page, which names the product, describes a humanoid built for facility workflows, and states hardware figures including a 23 kg (50 lb) payload, a 2.2 m reach, and 20 hours of work per 24-hour shift on fast charging. Condition 3 is unmet on what was read. The page claims 'Our physical AI stack will enable Digit to continuously expand its autonomous workflows' and describes Digit working 'autonomously anywhere in your facility', which are autonomy claims, not a named learned model or policy and not a documented route for running the reader's own: the page's only API, ROS and developer hits are leadership biographies. The page ends in a 'Talk to our team' enterprise contact route. Re-review if Agility names a learned model for Digit 5 or documents a model interface.",
-        "evidence": [
-          {
-            "label": "Digit 5 solutions page",
-            "url": "https://agilityrobotics.com/solutions/digit-5",
-            "kind": "web",
-            "content_sha256": "f5b2ca5f84368db3b0e52415c35fc070ae0ef5bf6cc99f3b70bce65474695153",
-            "fetched_at": "2026-10-10"
-          }
-        ],
-        "proposed_at": "2026-10-10",
-        "proposer": "robots batch 5 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "Boston Dynamics electric Atlas",
-      "url": "https://bostondynamics.com/products/atlas/",
-      "description": "Boston Dynamics' electric humanoid for industrial work, described on the maker's Atlas product page.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-10",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — conditions 3 and 5",
-        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
-        "finding": "Read on 2026-10-10. Conditions 1, 2 and 4 are met on the Atlas product page, which names the electric Atlas, describes a humanoid for industrial workspaces, and states 56 degrees of freedom, a 2.3 m reach, continuous range of motion, and autonomous battery swapping at a charging station. Condition 3 is unmet on what was read. The page claims 'unmatched strength and intelligent autonomy' and says 'when one Atlas learns a new skill, that task can be easily deployed across your entire Atlas fleet', which describe fleet learning, not a named learned model or policy and not a documented route for running the reader's own: its 'Train' step is 'Coordinate on-the-job training and application specific skills' with Boston Dynamics, a deployment engagement, and Orbit is described as an enterprise data and metrics platform, not a model interface. Condition 5 is unmet as a stated route: the page says Boston Dynamics 'will be engaging with select customers' and offers a 'Start the Conversation' contact, with no price, order path, or availability statement. Re-review if Boston Dynamics names a learned model for Atlas, documents a model interface, or states how Atlas can be obtained.",
-        "evidence": [
-          {
-            "label": "Atlas product page",
-            "url": "https://bostondynamics.com/products/atlas/",
-            "kind": "web",
-            "content_sha256": "0585edcb01515968edac50911657302f865047fad6feb8dc9da94784fa3906e0",
-            "fetched_at": "2026-10-10"
-          }
-        ],
-        "proposed_at": "2026-10-10",
-        "proposer": "robots batch 5 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "ANYbotics ANYmal",
-      "url": "https://www.anybotics.com/robotics/anymal/",
-      "description": "ANYbotics' quadruped inspection robot, described on the maker's ANYmal product page.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "quadruped",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-10",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — condition 3 AI basis",
-        "rule": "docs/ROBOTS.md inclusion boundary condition 3 and Classification",
-        "finding": "Read on 2026-10-10 through a fetch service, because the page returns HTTP 403 to the repository's own fetcher including its browser-header fallback; the hash below identifies the captured page text, and a repository-fetcher recheck will fail until the wall lifts, which is itself the signal to re-read. Conditions 1, 2 and 4 are met on the page, which names ANYmal, describes a quadruped for industrial inspection, and states an IP67 rating, integrated visual and thermal cameras, LiDAR, an additional 10 kg payload, and autonomous docking to recharge. Condition 5 reads as an enterprise contact route ('Let's Talk', 'Talk with an expert', contact-sales pages). Condition 3 is unmet on what was read. The page claims 'AI-based mobility and autonomy' and 'smart capabilities' for autonomous data collection, which are autonomy claims, not a named learned model or policy and not a documented route for running the reader's own: no SDK, API, developer program, or policy interface appears on the page. Re-review if ANYbotics names a learned model for ANYmal or documents a model interface, preferably from a fetch the repository's own checker can reproduce.",
-        "evidence": [
-          {
-            "label": "ANYmal product page, captured through a fetch service while the repository fetcher is walled out",
-            "url": "https://www.anybotics.com/robotics/anymal/",
-            "kind": "web",
-            "content_sha256": "0ba974aa9ce98e8294380d7d03f198e07320e8f1480bd851ebf501d6883101f7",
-            "fetched_at": "2026-10-10"
-          }
-        ],
-        "proposed_at": "2026-10-10",
-        "proposer": "robots batch 5 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "Sanctuary Phoenix",
-      "url": "https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/",
-      "description": "Sanctuary AI's Phoenix general-purpose humanoid, described in the maker's unveiling announcement as powered by its Carbon AI control system.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-10",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — conditions 3, 4 and 5",
-        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
-        "finding": "Read on 2026-10-10. The maker's announcement is 'Powered by Carbon, its pioneering AI control system', says Sanctuary's approach 'Uses Deep Learning & Reinforcement Learning' with 'photo-realistic and physics-realistic world simulations for robot training', and says it can 'train dexterous policies for our unique, high-performance hydraulic hands'. That names more AI basis than the 2026-09-29 screen saw, but this is a news announcement, not a product page: it states no hardware figures for Phoenix, no availability route, and no developer interface, and it does not establish Carbon as a learned model driving the robot rather than a control stack label, so condition 3 stays open alongside 4 and 5. Re-review on a Sanctuary product page for Phoenix that states its hardware, how it can be obtained, and what its named AI basis controls.",
-        "evidence": [
-          {
-            "label": "Phoenix unveiling announcement",
-            "url": "https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/",
-            "kind": "web",
-            "content_sha256": "17ae23438a2f611d36d820678b844996238766708f89a3474ee4dad323d8254d",
-            "fetched_at": "2026-10-10"
-          }
-        ],
-        "proposed_at": "2026-10-10",
-        "proposer": "robots batch 5 review"
-      }
-    },
-    {
-      "repo": null,
-      "name": "1X EVE",
-      "url": "https://www.1x.tech/eve",
-      "description": "1X Technologies' wheeled EVE android; the maker's page is a stub with a newsletter signup and no product detail.",
-      "proposed_system_family": null,
-      "proposed_primary_role": null,
-      "classification_confidence": 0.2,
-      "github_detected_license": null,
-      "stars": null,
-      "topics": [
-        "humanoid",
-        "official-product"
-      ],
-      "status": "provisional",
-      "discovered_at": "2026-10-10",
-      "review_required": [
-        "licensing",
-        "classification",
-        "traits",
-        "editorial_score"
-      ],
-      "triage": {
-        "verdict": "held",
-        "held_by": "robot collection review — conditions 3, 4 and 5",
-        "rule": "docs/ROBOTS.md inclusion boundary conditions 3, 4 and 5",
-        "finding": "Read on 2026-10-10. The whole visible text of the maker's EVE page is the heading 'Eve Industrial' plus a newsletter signup authorizing 1X to send product updates. It names no learned model or policy (condition 3), states no hardware (condition 4), and states no availability (condition 5). The 1X homepage links only NEO and the robot fleet, so EVE has no product page; NEO is a different product and outside this lead. Re-review if 1X publishes a product page for EVE that states its hardware, how it can be obtained and what AI it documents.",
-        "evidence": [
-          {
-            "label": "EVE page",
-            "url": "https://www.1x.tech/eve",
-            "kind": "web",
-            "content_sha256": "bf636f70fe3439b9add737aac28439ad6b21cff50e782c2b6d51fd555d91ec87",
-            "fetched_at": "2026-10-10"
-          }
-        ],
-        "proposed_at": "2026-10-10",
-        "proposer": "robots batch 5 review"
       }
     }
   ]
