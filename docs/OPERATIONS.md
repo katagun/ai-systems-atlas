@@ -207,8 +207,8 @@ fetching. Until an entry holds that text, the checker fetches its page without c
 request headers. For the DEEP Robotics policy page, the checker uses the manufacturer’s
 public read-only form that loads the delivery and warranty terms and verifies the response
 contains warranty text. For other pages, an HTTP 304 can carry no body to store.
-Google AI Studio serves the cited Gemini API terms through a browser shell, so the
-checker reads Google's published Markdown for that document.
+For the Gemini API terms and Cohere Labs use policy, the checker reads the publisher's
+Markdown when the regular URL serves a browser shell.
 Versioned PyPI project pages use the official JSON release record because the browser
 page can serve a challenge instead of package metadata. The release JSON monitors
 the declaration and the published artifact digests.
