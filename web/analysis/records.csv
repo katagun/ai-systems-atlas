@@ -644,7 +644,7 @@ models,model-meragpt-decider-1,imported_source,Decider 1,,,meragpt/decider-1,
 models,model-meragpt-restyler-1,imported_source,Restyler 1,,,meragpt/restyler-1,
 models,model-meta-llama-3-1-70b-instruct,reviewed,Llama-3.1-70B-Instruct,language_model,,meta/llama-3.1-70b-instruct,2026-09-18
 models,model-meta-llama-3-1-8b-instruct,reviewed,Llama-3.1-8B-Instruct,language_model,,meta/llama-3.1-8b-instruct,2026-09-18
-models,model-meta-llama-3-2-11b-vision-instruct,reviewed,Llama 3.2 11B Vision Instruct,multimodal_language_model,,meta/llama-3.2-11b-vision-instruct,2026-09-04
+models,model-meta-llama-3-2-11b-vision-instruct,reviewed,Llama 3.2 11B Vision Instruct,multimodal_language_model,,meta/llama-3.2-11b-vision-instruct,2026-12-02
 models,model-meta-llama-3-2-1b,reviewed,Llama-3.2-1B,language_model,,meta/llama-3.2-1b,2026-12-02
 models,model-meta-llama-3-2-1b-instruct,reviewed,Llama-3.2-1B-Instruct,language_model,,,2026-10-06
 models,model-meta-llama-3-2-3b,reviewed,Llama-3.2-3B,language_model,,meta/llama-3.2-3b,2026-12-02
