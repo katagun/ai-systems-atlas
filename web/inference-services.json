@@ -8,7 +8,7 @@
       "operator": "Abliteration AI, Inc.",
       "service_type": "direct_model_api",
       "url": "https://docs.abliteration.ai",
-      "description": "An OpenAI- and Anthropic-compatible API serving three operator-modified open-weight models with refusal behavior removed, alongside an optional request-policy gateway.",
+      "description": "An OpenAI- and Anthropic-compatible API serving three operator-modified open-weight models with refusal behavior removed, alongside an optional request-policy gateway. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the operator's public inference API and its policy gateway, not the upstream open-weight models it derives from, the console tooling, or negotiated enterprise arrangements.",
       "delivery_modes": [
         "on_demand"
@@ -22,7 +22,7 @@
         "service_native"
       ],
       "regional_controls": "No customer-selectable region is exposed in the API or the developer documentation. The data-handling page names the United States as the default processing region and offers an European Union residency option that keeps prompts and responses on in-region infrastructure, with account, billing, and usage metadata handled globally. Residency and customer-managed key options are not self-serve and direct the reader to contact the operator; the underlying cloud is named only as major cloud providers.",
-      "retention_controls": "The operator states that prompts, completions, and image uploads are processed in memory, are never stored, and are never used to train or fine-tune a model, retaining only token counts, timestamps, model identifiers, status codes, and billing metadata. Two exceptions are documented: web search and web fetch pass the query or target to a third-party provider under that provider's retention policy, and the console training-data generator stores generated datasets. The zero-retention statement is a product-page claim; the terms of service commit only to prompts and outputs being processed transiently and not stored by default.",
+      "retention_controls": "The operator's data-handling page describes in-memory processing and metadata retention, with exceptions for search and fetch providers and for data generated and stored in the console. The API terms state that the provider does not retain customer input or output prompts and does not train on customer prompts.",
       "routing": "Callers name one of three model identifiers, and no cross-provider routing, fallback, or steering is documented. A parallel policy surface mirrors each compatible endpoint and applies per-project evaluation with allow, rewrite, summary, escalate, and refuse decisions, shadow and canary rollout, and automatic rollback when negative decisions spike.",
       "customization": "No fine-tuning, adapter training, or customer-weight deployment is documented. Customization is per request: reasoning-effort control, structured outputs, tool calling, server-side web search and fetch, per-request moderation categories, and project-scoped keys. Version pinning is not exposed, and the model identifiers are aliases whose underlying base has already been changed once.",
       "strengths": [
@@ -51,7 +51,7 @@
         "kind": "web_terms",
         "label": "abliteration.ai Terms of Service",
         "url": "https://abliteration.ai/terms-of-service",
-        "verified_at": "2026-09-01"
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -79,9 +79,9 @@
           "verified_at": "2026-09-01"
         }
       ],
-      "verified_at": "2026-09-01",
+      "verified_at": "2026-12-02",
       "trust": {
-        "verified_at": "2026-09-12",
+        "verified_at": "2026-12-02",
         "properties": {
           "response_integrity": {
             "status": "undocumented",
@@ -120,10 +120,10 @@
           },
           "independent_audit": {
             "status": "undocumented",
-            "note": "No SOC 2, ISO 27001, or equivalent attestation is named; the terms say only that payments are handled by a PCI-compliant processor.",
+            "note": "The current terms describe the use of payment processors and omit an independent audit or certification for the API.",
             "url": "https://abliteration.ai/terms-of-service",
             "scope": "abliteration.ai terms of service, for the abliteration.ai API",
-            "verified_at": "2026-09-12"
+            "verified_at": "2026-12-02"
           }
         },
         "findings": []
@@ -1227,7 +1227,7 @@
       "operator": "Chutes",
       "service_type": "managed_inference_host",
       "url": "https://chutes.ai/",
-      "description": "An inference platform serving open-weight models on a decentralised GPU network, which also runs customer-supplied model code.",
+      "description": "An inference platform serving open-weight models on a decentralised GPU network, which also runs customer-supplied model code. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the Chutes hosting service, not the underlying decentralised network protocol or the open-weight models it serves.",
       "delivery_modes": [
         "on_demand",
@@ -1242,8 +1242,8 @@
         "service_native"
       ],
       "regional_controls": "Capacity comes from a decentralised operator network rather than named regions, and no customer control over processing geography is documented.",
-      "retention_controls": "The terms state that API requests, responses, and application content are not used to train models, and that content is not logged for public inference. Customer-created deployments are noted as running code the operator does not control.",
-      "routing": "Requests reach a named open-weight model on network capacity; private deployments run on dedicated hardware billed by time.",
+      "retention_controls": "Chutes states that it does not train on customer content. Its terms distinguish confidential-compute models from Standard Models. A Standard Model's provider may briefly cache content, retain content flagged by its safety systems, and keep request metadata. The privacy policy governs those periods.",
+      "routing": "A specific model identifier routes to the selected model. Automatic and fallback routes may select a Standard Model served by an external inference platform. Customers can request a confidential-compute model directly.",
       "customization": "Customers can deploy their own model code and weights as private endpoints on dedicated hardware.",
       "strengths": [
         "Confidential-compute execution is marked on every model in the public catalogue rather than offered as a premium tier.",
@@ -1258,20 +1258,20 @@
       "score_profile": "inference_service",
       "score": {
         "operational_maturity": 6.0,
-        "data_governance": 8.0,
+        "data_governance": 6.5,
         "regional_deployment_control": 3.0,
         "serving_flexibility": 7.4,
         "api_interoperability": 8.0,
         "traffic_resilience": 6.0,
         "customization_lifecycle": 7.6,
         "documentation_transparency": 6.4,
-        "overall": 6.53
+        "overall": 6.26
       },
       "terms": {
         "kind": "web_terms",
         "label": "Chutes Terms of Service",
         "url": "https://chutes.ai/terms",
-        "verified_at": "2026-09-12"
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -1287,9 +1287,9 @@
           "verified_at": "2026-08-31"
         }
       ],
-      "verified_at": "2026-08-31",
+      "verified_at": "2026-12-02",
       "trust": {
-        "verified_at": "2026-09-12",
+        "verified_at": "2026-12-02",
         "properties": {
           "response_integrity": {
             "status": "undocumented",
@@ -1300,10 +1300,10 @@
           },
           "upstream_disclosure": {
             "status": "documented_yes",
-            "note": "The terms state what the operator's servers see: \"In standard API mode, our servers may transiently read your request in memory to process it (e.g., extracting the model name for routing, or fetching images for vision models), but this data is never written to any database, log, or persistent storage.\" The security-architecture page states the compute is provided by anonymous, permissionless miners inside trusted execution environments.",
+            "note": "The terms distinguish confidential-compute models and Standard Models. They state that a Standard Model may be served by an \"established third party inference platform on its own infrastructure\".",
             "url": "https://chutes.ai/terms",
             "scope": "Chutes terms of service, for Chutes",
-            "verified_at": "2026-09-12"
+            "verified_at": "2026-12-02"
           },
           "credential_handling": {
             "status": "documented_no",
@@ -3477,7 +3477,7 @@
       "operator": "Martian Learning, Inc.",
       "service_type": "routing_aggregator",
       "url": "https://docs.withmartian.com/",
-      "description": "A routing API forwarding to a few hundred hosted models, alongside a separately branded endpoint applying inference-time optimisation.",
+      "description": "A routing API forwarding to a few hundred hosted models, alongside a separately branded endpoint applying inference-time optimisation. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the Martian routing gateway, not the operator's research work or the separately branded optimisation product sold under another name.",
       "delivery_modes": [
         "on_demand"
@@ -3491,7 +3491,7 @@
         "anthropic_compatible"
       ],
       "regional_controls": "No customer control over processing geography is documented.",
-      "retention_controls": "The terms grant the operator a sublicensable right to use customer materials, defined to include all input data, for purposes that expressly include training and improving the operator's own machine-learning models. No retention period is stated.",
+      "retention_controls": "The November 2026 terms define aggregated data as deidentified information derived from product use, customer materials, and input or output data. The terms distinguish processing by Martian and third-party services. They specify no general retention duration for gateway requests.",
       "routing": "Requests reach named models through one compatible endpoint; a separately branded endpoint applies inference-time optimisation to frontier models.",
       "customization": "Inference-time optimisation is sold as a distinct endpoint rather than as customer fine-tuning.",
       "strengths": [
@@ -3519,7 +3519,7 @@
         "kind": "web_terms",
         "label": "Martian Terms of Service",
         "url": "https://withmartian.com/terms-of-service",
-        "verified_at": "2026-08-31"
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -3535,7 +3535,7 @@
           "verified_at": "2026-08-31"
         }
       ],
-      "verified_at": "2026-08-31",
+      "verified_at": "2026-12-02",
       "trust": {
         "verified_at": "2026-09-12",
         "properties": {
@@ -4258,7 +4258,7 @@
       "operator": "NanoGPT LLC",
       "service_type": "routing_aggregator",
       "url": "https://nano-gpt.com/",
-      "description": "A routing API and chat surface reaching about a thousand text, image, video, and audio models, usable without an account.",
+      "description": "A routing API and chat surface reaching about a thousand text, image, video, and audio models, usable without an account. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the Nano-GPT routing service and its chat surface, not the upstream providers it forwards to.",
       "delivery_modes": [
         "on_demand",
@@ -4273,7 +4273,7 @@
         "anthropic_compatible"
       ],
       "regional_controls": "No customer control over processing geography is documented; provider selection determines where upstream processing occurs.",
-      "retention_controls": "The terms state the operator is not authorised to train models on customer content, and chat history is held locally by default. The terms are unusually candid that zero-retention routing is a best-effort classification based on a provider's own claim rather than verified visibility into that provider's servers.",
+      "retention_controls": "The terms exclude model training from NanoGPT's license to use customer content. Web chat history stays on the client by default and optional sync and API storage follow separate settings. Upstream retention depends on the route. The terms identify a written no-retention and no-training commitment for the named 50X route.",
       "routing": "Requests can be pinned to a chosen provider, and a broad set of upstream partners is named in the privacy policy.",
       "customization": "The service routes existing hosted models; no customer fine-tuning is documented.",
       "strengths": [
@@ -4302,7 +4302,7 @@
         "kind": "web_terms",
         "label": "NanoGPT Terms of Service",
         "url": "https://nano-gpt.com/legal/terms-of-service",
-        "verified_at": "2026-09-15"
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -4318,7 +4318,7 @@
           "verified_at": "2026-08-31"
         }
       ],
-      "verified_at": "2026-08-31",
+      "verified_at": "2026-12-02",
       "trust": {
         "verified_at": "2026-09-12",
         "properties": {
@@ -7562,7 +7562,7 @@
       "operator": "Seekr Technologies",
       "service_type": "direct_model_api",
       "url": "https://docs.seekr.com/flow/reference/route_chat_completion_v1_inference_chat_completions_post",
-      "description": "Seekr's managed inference surface on flow.seekr.com: one OpenAPI-documented REST API serving chat completions, completions, embeddings, audio transcription, and batch inference jobs against customer deployments of catalog models on dedicated compute, with per-request API-key auth. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "description": "Seekr's managed inference surface on flow.seekr.com: one OpenAPI-documented REST API serving chat completions, completions, embeddings, audio transcription, and batch inference jobs against customer deployments of catalog models on dedicated compute, with per-request API-key auth. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the SeekrFlow inference API at flow.seekr.com, not the SeekrFlow development platform (agents, data engine, fine-tuning, deployments UI), the Python and JavaScript SDKs, or the seekrflow agent runtime record.",
       "delivery_modes": [
         "dedicated_endpoint",
@@ -7575,7 +7575,7 @@
         "service_native"
       ],
       "regional_controls": "The reviewed reference exposes one global base URL and no customer-selected inference region.",
-      "retention_controls": "The reviewed terms and privacy pages state no request-data retention period, no training-use commitment, and no zero-retention option.",
+      "retention_controls": "Publicly linked terms describe use of the Seekr Platform. The reviewed sources do not identify a separate published API agreement with a request-data retention period, training-use provision, or zero-retention option.",
       "routing": "Customers address their own deployments on the single Seekr endpoint and select the model per request; the API routes no request to an external provider.",
       "customization": "Customers fine-tune (instruction, GRPO, context-grounded) and deploy their own checkpoints to dedicated endpoints; the reviewed pages document no shared multi-tenant serving tier.",
       "strengths": [
@@ -7602,9 +7602,9 @@
       },
       "terms": {
         "kind": "web_terms",
-        "label": "Seekr Terms and Conditions",
+        "label": "Seekr terms linked by the platform sign-up flow",
         "url": "https://www.seekr.com/terms-conditions/",
-        "verified_at": "2026-10-12"
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -7644,7 +7644,7 @@
           "verified_at": "2026-10-12"
         }
       ],
-      "verified_at": "2026-10-12",
+      "verified_at": "2026-12-02",
       "trust": {
         "verified_at": "2026-10-12",
         "properties": {

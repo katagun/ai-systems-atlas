@@ -1,7 +1,7 @@
 {
   "generator": "scripts/build_analysis_exports.py",
   "inputs": {
-    "inference-services.json": "697a8b0e9284903672fdcea063206b51a5d2da28a823a1c589c44aa175f762a0",
+    "inference-services.json": "b3d374110eb07f9c97bbc43f3c6229d023b0294ffe5d94d11f1b7393898991a5",
     "labs.json": "a0380d78b614e400f172207254b52930805a7e4d083bbc8444fee90532053366",
     "license-evidence.json": "18e3a8eebea696b57a7993feec1bc600a533989ef8c7257f3f45e75ad0760d4e",
     "local-runtimes.json": "dbd35a03f02de496b6adb88760b22a6b919285ab313d6cecf6292ed59c216c00",
@@ -12,7 +12,7 @@
     "robots.json": "a2761a0bdda3ced4cba9e39f6a1c295aeb623ceae05ea295e4a88da986750291",
     "specifications.json": "d8f50a8436c39ba5808445d70d01728b465da3c61309292a232d062b787669dc"
   },
-  "source_revision": "9f360596e00efaf51c049554bf28f0aa45f99526",
+  "source_revision": "3abe8cba6fe704982940503794280d7559edb417",
   "tables": {
     "data_dictionary": {
       "rows": 31,
@@ -32,11 +32,11 @@
     },
     "records": {
       "rows": 1549,
-      "sha256": "d2a5c57a9487bb72399348c4c850a5f17c10df9acdfbc98ac4925bd06b5c86af"
+      "sha256": "7d81c1f3f0ea5d56ce05d81da2ffc2d6c1125b6ade13be7af624ee838dc35eb8"
     },
     "score_dimensions": {
       "rows": 5805,
-      "sha256": "cfc654cae0850c46ef5c39ecbb83ec5df53de07e147d18396d3b53bcb9a584b1"
+      "sha256": "87ec008cf389774219b26f4e9a2ce76e2496cbd043b49ddf7e2e9cca819554c6"
     }
   }
 }

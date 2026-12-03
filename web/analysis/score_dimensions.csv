@@ -100,10 +100,10 @@ inference,cerebras-inference,inference_service,serving_flexibility,9.0
 inference,cerebras-inference,inference_service,traffic_resilience,6.0
 inference,chutes,inference_service,api_interoperability,8.0
 inference,chutes,inference_service,customization_lifecycle,7.6
-inference,chutes,inference_service,data_governance,8.0
+inference,chutes,inference_service,data_governance,6.5
 inference,chutes,inference_service,documentation_transparency,6.4
 inference,chutes,inference_service,operational_maturity,6.0
-inference,chutes,inference_service,overall,6.53
+inference,chutes,inference_service,overall,6.26
 inference,chutes,inference_service,regional_deployment_control,3.0
 inference,chutes,inference_service,serving_flexibility,7.4
 inference,chutes,inference_service,traffic_resilience,6.0
