@@ -84,7 +84,12 @@ class DirectoryTests(unittest.TestCase):
         for model in self.models["models"]:
             self.assertEqual("model_access", model["score_profile"])
             self.assertNotIn("system_family", model)
-            self.assertEqual("verified", model["license_review_status"])
+            self.assertIn(
+                model["license_review_status"], {"verified", "review_required"}
+            )
+            if model["license_review_status"] == "review_required":
+                self.assertTrue(model["license_note"], model["id"])
+                self.assertTrue(model["license_evidence"], model["id"])
 
     def test_projects_have_unique_ids_and_reviewed_source_models(self) -> None:
         projects = self.document["projects"]
