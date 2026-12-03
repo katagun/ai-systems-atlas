@@ -1,7 +1,7 @@
 {
   "generator": "scripts/build_analysis_exports.py",
   "inputs": {
-    "inference-services.json": "5bd3da2990a530d44b4cc09b48b6e23961a49dd10ac0211fb9e37890caf6fa25",
+    "inference-services.json": "845bf5b4f495e5ef185794d6df014d3abdf6da1a5405e9ad43d156fc8e23dad3",
     "labs.json": "a0380d78b614e400f172207254b52930805a7e4d083bbc8444fee90532053366",
     "license-evidence.json": "d34db2c9531f4eed0acda7efdfabf09e1584849ab3df1dc55215d049bfe6d4a8",
     "local-runtimes.json": "dbd35a03f02de496b6adb88760b22a6b919285ab313d6cecf6292ed59c216c00",
@@ -12,7 +12,7 @@
     "robots.json": "a2761a0bdda3ced4cba9e39f6a1c295aeb623ceae05ea295e4a88da986750291",
     "specifications.json": "d8f50a8436c39ba5808445d70d01728b465da3c61309292a232d062b787669dc"
   },
-  "source_revision": "b94311a871cb476f416b868f6f3be060bc952b4b",
+  "source_revision": "ec7d56a54c8e64178a05285ccd8f92cca3e3a14d",
   "tables": {
     "data_dictionary": {
       "rows": 31,
@@ -32,7 +32,7 @@
     },
     "records": {
       "rows": 1550,
-      "sha256": "36593bfa9d8b6637ec0d681153bd79cf83d6f2d2f1c31d24a64fa2f0bf98d418"
+      "sha256": "e1a70419a470c1e8f254d06248e5f2de06102ca256aafa6bebc68a032b7ebe60"
     },
     "score_dimensions": {
       "rows": 5805,

@@ -23,14 +23,14 @@ inference,google-gemini-api,reviewed,Gemini API,direct_model_api,,,2026-08-28
 inference,groqcloud,reviewed,GroqCloud,managed_inference_host,,,2026-08-28
 inference,hugging-face-inference-endpoints,reviewed,Hugging Face Inference Endpoints,managed_inference_host,,,2026-08-28
 inference,hugging-face-inference-providers,reviewed,Hugging Face Inference Providers,routing_aggregator,,,2026-08-28
-inference,ibm-watsonx-ai,reviewed,IBM watsonx.ai Runtime,cloud_model_platform,,,2026-08-28
+inference,ibm-watsonx-ai,reviewed,IBM watsonx.ai Runtime,cloud_model_platform,,,2026-12-02
 inference,martian,reviewed,Martian Gateway,routing_aggregator,,,2026-08-31
 inference,meta-model-api,reviewed,Meta Model API,direct_model_api,,,2026-08-30
 inference,minimax-open-platform,reviewed,MiniMax Open Platform,direct_model_api,,,2026-08-28
-inference,mistral-ai-studio,reviewed,Mistral AI Studio,direct_model_api,,,2026-09-12
+inference,mistral-ai-studio,reviewed,Mistral AI Studio,direct_model_api,,,2026-12-02
 inference,moonshot-ai-open-platform,reviewed,Moonshot AI Open Platform,direct_model_api,,,2026-09-15
 inference,nano-gpt,reviewed,Nano-GPT,routing_aggregator,,,2026-08-31
-inference,nebius-token-factory,reviewed,Nebius Token Factory,managed_inference_host,,,2026-08-29
+inference,nebius-token-factory,reviewed,Nebius Token Factory,managed_inference_host,,,2026-12-02
 inference,nvidia-api-catalog,reviewed,NVIDIA API Catalog,managed_inference_host,,,2026-08-28
 inference,oci-generative-ai,reviewed,OCI Generative AI,cloud_model_platform,,,2026-08-28
 inference,ollama-cloud,reviewed,Ollama Cloud,managed_inference_host,,,2026-08-29

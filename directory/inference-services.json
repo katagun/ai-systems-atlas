@@ -3126,7 +3126,7 @@
       "operator": "IBM",
       "service_type": "cloud_model_platform",
       "url": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-api.html?context=wx",
-      "description": "IBM's managed foundation-model inference and deployment runtime for IBM Granite, third-party, open, and customer models.",
+      "description": "IBM's managed foundation-model inference and deployment runtime for IBM Granite, third-party, open, and customer models. Automation reviewed the governing terms under ADR 055. Human spot-check pending.",
       "service_boundary": "Represents model inference and deployments in watsonx.ai Runtime, not watsonx Assistant, watsonx.data, individual Granite releases, or models hosted outside IBM Cloud.",
       "delivery_modes": [
         "on_demand",
@@ -3168,9 +3168,9 @@
       },
       "terms": {
         "kind": "web_terms",
-        "label": "IBM Cloud Service Agreement",
-        "url": "https://www.ibm.com/support/customer/csol/terms/",
-        "verified_at": "2026-08-28"
+        "label": "IBM Cloud terms and applicable agreements",
+        "url": "https://cloud.ibm.com/docs/overview?topic=overview-terms",
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -3180,7 +3180,7 @@
           "verified_at": "2026-08-28"
         }
       ],
-      "verified_at": "2026-08-28",
+      "verified_at": "2026-12-02",
       "trust": {
         "verified_at": "2026-09-12",
         "properties": {
@@ -3983,7 +3983,7 @@
       "operator": "Mistral AI",
       "service_type": "direct_model_api",
       "url": "https://docs.mistral.ai/",
-      "description": "Mistral AI's managed developer platform and API for its model families, embeddings, OCR, audio, agents, and related services. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "Mistral AI's managed developer platform and API for its model families, embeddings, OCR, audio, agents, and related services. Evidence refreshed by automation under ADR 055. Human spot-check pending. Automation reviewed the governing terms under ADR 055. Human spot-check pending.",
       "service_boundary": "Represents Mistral AI Studio, formerly La Plateforme, not Le Chat, open-weight downloads, self-deployed models, or partner-served Mistral endpoints.",
       "delivery_modes": [
         "on_demand",
@@ -3999,7 +3999,7 @@
         "openai_compatible"
       ],
       "regional_controls": "Deployment and residency commitments vary between the hosted platform, enterprise arrangements, and partner-served deployments; the reviewed public docs do not support one universal region claim.",
-      "retention_controls": "Data handling depends on account tier, feature, and governing commercial terms; stateful platform features must be reviewed separately from stateless model calls.",
+      "retention_controls": "Mistral's commercial terms distinguish customer data processing from training and allow customer data and outputs from Labs or Preview Models to be used for training even if the customer selected an opt-out or zero data retention for other products. Review the account terms and the feature's state separately.",
       "routing": "Customers select models in the Mistral-hosted catalog; partner-served deployments are a distinct contractual path.",
       "customization": "Fine-tuning and agent-building paths are documented for eligible models and accounts.",
       "strengths": [
@@ -4024,9 +4024,9 @@
       },
       "terms": {
         "kind": "web_terms",
-        "label": "Mistral AI Legal Center",
-        "url": "https://legal.mistral.ai/terms",
-        "verified_at": "2026-08-28"
+        "label": "Mistral commercial terms for AI Studio",
+        "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -4040,9 +4040,15 @@
           "label": "API reference",
           "url": "https://docs.mistral.ai/api/",
           "verified_at": "2026-08-28"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral additional terms for hosted products",
+          "url": "https://legal.mistral.ai/terms/additional-terms/",
+          "verified_at": "2026-12-02"
         }
       ],
-      "verified_at": "2026-09-12",
+      "verified_at": "2026-12-02",
       "trust": {
         "verified_at": "2026-12-02",
         "properties": {
@@ -4368,7 +4374,7 @@
       "operator": "Nebius",
       "service_type": "managed_inference_host",
       "url": "https://docs.tokenfactory.nebius.com/",
-      "description": "Managed inference and post-training platform for open-weight models, offering shared endpoints, region-pinned dedicated endpoints, custom weight hosting, and fine-tuning.",
+      "description": "Managed inference and post-training platform for open-weight models, offering shared endpoints, region-pinned dedicated endpoints, custom weight hosting, and fine-tuning. Automation reviewed the governing terms under ADR 055. Human spot-check pending.",
       "service_boundary": "Represents the Token Factory inference platform, previously presented as Nebius AI Studio. Nebius AI Cloud's general GPU compute and the models served through the platform remain separate boundaries.",
       "delivery_modes": [
         "on_demand",
@@ -4382,7 +4388,7 @@
         "openai_compatible"
       ],
       "regional_controls": "Nebius describes data centres in Finland, France, and the United States and states that a dedicated endpoint processes requests only in the selected region, without multi-region routing or automatic overflow. It presents itself as an EU data processor operating under GDPR with a customer-facing data processing agreement.",
-      "retention_controls": "Nebius documents an account-level zero-data-retention setting under which inputs and outputs are not stored after a request is processed, and describes itself as processor with the customer as controller for content submitted to inference endpoints.",
+      "retention_controls": "Nebius documents an organization-wide zero-data-retention setting covering all its projects and endpoints. With it enabled, inputs and outputs are not retained after a request. Nebius describes itself as processor and the customer as controller for content submitted to inference endpoints.",
       "routing": "Shared endpoints are served from Nebius capacity with documented rate limits and scaling rules. Dedicated endpoints are explicitly not routed outside their configured region.",
       "customization": "Supervised fine-tuning, LoRA and full fine-tuning, adapter merging, custom speculators, and hosting of customer-supplied weights on dedicated endpoints are documented.",
       "strengths": [
@@ -4409,9 +4415,9 @@
       },
       "terms": {
         "kind": "web_terms",
-        "label": "Nebius Token Factory legal quick guide",
-        "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
-        "verified_at": "2026-09-15"
+        "label": "Nebius Token Factory Supplemental Terms",
+        "url": "https://docs.nebius.com/legal/token-factory",
+        "verified_at": "2026-12-02"
       },
       "evidence": [
         {
@@ -4437,9 +4443,15 @@
           "label": "Custom model weights",
           "url": "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/custom-weights",
           "verified_at": "2026-08-29"
+        },
+        {
+          "kind": "web",
+          "label": "Nebius data processing and retention guide",
+          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+          "verified_at": "2026-12-02"
         }
       ],
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-02",
       "trust": {
         "verified_at": "2026-09-15",
         "properties": {
