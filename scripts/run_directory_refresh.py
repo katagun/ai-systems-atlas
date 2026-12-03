@@ -46,6 +46,7 @@ STAGED_DIRECTORY_FILES = (
     "directory/discovery-sources.json",
     "directory/license-evidence.json",
     "directory/license-review.json",
+    "directory/hugging-face-evidence-terms.json",
     "directory/models.json",
     "directory/models-dev.json",
     "directory/model-candidates.json",

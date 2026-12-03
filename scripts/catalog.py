@@ -67,6 +67,7 @@ UNPUBLISHED_DATA = (
     OPENROUTER_LEADS_NAME,
     OPENROUTER_DISPOSITIONS_NAME,
     "license-review.json",
+    "hugging-face-evidence-terms.json",
     "discovery-sources.json",
     "hn-signals.json",
 )
