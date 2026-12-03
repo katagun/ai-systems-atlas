@@ -214,7 +214,10 @@ When an evidence URL names a fragment, or its URL appears in the checker's
 heading of the same or higher level, or the element carrying the id. If the id is missing
 from the page, the whole page is hashed and the run warns `terms anchor not found`. Add a
 `TERMS_SECTION_IDS` entry only after a stored diff shows a page's churn sits outside its
-terms. Evaluated 2026-09-23 with no entry added: `https://deepinfra.com/terms` carries only
+terms. The Llama 3.1 license and both Llama 4 acceptable-use URLs use the legal page's
+main content container. The publisher's product menu appears and disappears between
+responses while the full legal text remains stable.
+Evaluated 2026-09-23 with no entry added: `https://deepinfra.com/terms` carries only
 heading ids and its h1 section spans the footer `Latest Models` menu, and
 `https://cohere.com/terms-of-use` has no stable id around its terms (React-generated ids only).
 An entry from before stored text gains its text silently when its hash is unchanged,

@@ -47,7 +47,11 @@ SHARED_CACHE_PATH = Path("atlas") / "evidence-link-cache.json"
 LEGACY_CACHE_NAME = ".evidence-link-cache.json"
 # URL → element id whose section holds a page's terms. Add an entry only after a
 # stored diff shows the page's churn sits outside its terms; a URL fragment needs none.
-TERMS_SECTION_IDS: dict[str, str] = {}
+TERMS_SECTION_IDS = {
+    "https://developer.meta.com/ai/llama3_1/license/": "kadabra-shell-main",
+    "https://developer.meta.com/ai/llama4/use-policy/": "kadabra-shell-main",
+    "https://www.llama.com/llama4/use-policy/": "kadabra-shell-main",
+}
 # This public document is loaded by the manufacturer's policy page with a
 # read-only form request. GET on the container page returns the navigation.
 DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
