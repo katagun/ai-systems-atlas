@@ -24,14 +24,16 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import deque
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from email.message import Message
 from html.parser import HTMLParser
 from pathlib import Path
@@ -50,6 +52,10 @@ TERMS_SECTION_IDS: dict[str, str] = {}
 # read-only form request. GET on the container page returns the navigation.
 DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
 DEEP_ROBOTICS_TERMS_ENDPOINT = "https://www.deeprobotics.cn/en/ajax/policyContent"
+HUB_REVIEW_FILE = "hugging-face-evidence-terms.json"
+HUB_TERMS_URL = "https://huggingface.co/terms-of-service"
+HUB_WINDOW_SECONDS = 300
+HUB_REQUEST_LIMITS = {"pages": 80, "api": 400, "resolvers": 2400}
 MAX_DIFF_SEGMENTS = 12
 MAX_SEGMENT_CHARS = 240
 
@@ -725,7 +731,66 @@ def _fetch_url(url: str) -> str:
     return url
 
 
+def _load_hub_access(directory: Path) -> _HubAccess | None:
+    path = directory / HUB_REVIEW_FILE
+    if not path.exists():
+        return None
+    review = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(review, dict) or review.get("terms_url") != HUB_TERMS_URL:
+        raise ValueError(f"{path}: expected the official Hugging Face terms URL")
+    reviewed_at = review.get("terms_reviewed_at")
+    if reviewed_at is None:
+        return None
+    try:
+        reviewed = date.fromisoformat(reviewed_at)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f"{path}: terms_reviewed_at must be an ISO date or null"
+        ) from exc
+    if reviewed.isoformat() != reviewed_at or reviewed > datetime.now(UTC).date():
+        raise ValueError(f"{path}: terms_reviewed_at must be an ISO date through today")
+    return _HubAccess()
+
+
+class _HubAccess:
+    """Share a rolling quota across threads, including retries and redirects."""
+
+    def __init__(self) -> None:
+        self.requests: dict[str, deque[float]] = {
+            bucket: deque() for bucket in HUB_REQUEST_LIMITS
+        }
+        self.lock = threading.Lock()
+
+    def wait(self, url: str) -> None:
+        path = urllib.parse.urlsplit(url).path
+        if "/resolve/" in path or path.startswith("/api/resolve-cache/"):
+            bucket = "resolvers"
+        elif path.startswith("/api/"):
+            bucket = "api"
+        else:
+            bucket = "pages"
+        recent = self.requests[bucket]
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                while recent and now - recent[0] >= HUB_WINDOW_SECONDS:
+                    recent.popleft()
+                if len(recent) < HUB_REQUEST_LIMITS[bucket]:
+                    recent.append(now)
+                    return
+                remaining = HUB_WINDOW_SECONDS - (now - recent[0])
+            time.sleep(remaining)
+
+
 class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def __init__(self, hub_access: _HubAccess | None = None) -> None:
+        self.hub_access = hub_access
+
+    def https_request(self, request: urllib.request.Request) -> urllib.request.Request:
+        if self.hub_access is not None and _is_hugging_face(request.full_url):
+            self.hub_access.wait(request.full_url)
+        return request
+
     def redirect_request(
         self,
         req: urllib.request.Request,
@@ -737,7 +802,7 @@ class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
     ) -> urllib.request.Request | None:
         if urllib.parse.urlsplit(newurl).scheme.lower() != "https":
             raise urllib.error.URLError("redirect left HTTPS")
-        if _is_hugging_face(newurl):
+        if self.hub_access is None and _is_hugging_face(newurl):
             raise urllib.error.URLError("Hugging Face terms review is pending")
         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
         if (
@@ -867,6 +932,7 @@ def fetch_target(
     attempts: int = 3,
     sleeper: Sleeper = time.sleep,
     opener: Any = None,
+    hub_access: _HubAccess | None = None,
 ) -> FetchResult:
     """Fetch one target with conditional requests and bounded rate-limit retries."""
     fetch_url = _fetch_url(target.url) if target.monitor_terms else target.url
@@ -877,9 +943,9 @@ def fetch_target(
     parsed = urllib.parse.urlsplit(fetch_url)
     if parsed.scheme.lower() != "https" or not parsed.hostname:
         raise FetchFailure("target is not an absolute HTTPS URL")
-    if _is_hugging_face(fetch_url):
+    if hub_access is None and _is_hugging_face(fetch_url):
         raise FetchFailure("Hugging Face terms review is pending")
-    opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler())
+    opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler(hub_access))
     methods = ("GET",) if target.monitor_terms else ("HEAD", "GET")
     if form is not None:
         methods = ("POST",)
@@ -1670,11 +1736,15 @@ def pin_hash(url: str, fetch: Callable[[LinkTarget], FetchResult]) -> str | None
     return hashes.pop() if len(hashes) == 1 else None
 
 
-def _run_pin(url: str) -> int:
+def _run_pin(url: str, directory: Path = DIRECTORY) -> int:
     token = os.environ.get("GITHUB_TOKEN")
     try:
-        pinned = pin_hash(url, lambda target: fetch_target(target, {}, token=token))
-    except FetchFailure as exc:
+        hub_access = _load_hub_access(directory)
+        pinned = pin_hash(
+            url,
+            lambda target: fetch_target(target, {}, token=token, hub_access=hub_access),
+        )
+    except (FetchFailure, OSError, ValueError) as exc:
         print(f"error: {url}: {exc}", file=sys.stderr)
         return 1
     if pinned:
@@ -1697,7 +1767,7 @@ def main(argv: list[str] | None = None) -> int:
         print("error: --workers must be positive", file=sys.stderr)
         return 2
     if args.pin:
-        return _run_pin(args.pin)
+        return _run_pin(args.pin, args.directory)
     cache_path = args.cache or default_cache_path(args.directory.resolve().parent)
     if args.show_drift:
         return _run_show_drift(cache_path)
@@ -1715,6 +1785,7 @@ def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
     try:
         targets = collect_targets(args.directory)
         cache = load_cache(cache_path)
+        hub_access = _load_hub_access(args.directory)
     except (
         FileNotFoundError,
         KeyError,
@@ -1726,7 +1797,11 @@ def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
         return 2
 
     # ADR 057 requires a recorded terms review before automated Hub requests.
-    eligible = [target for target in targets if not _is_hugging_face(target.url)]
+    eligible = [
+        target
+        for target in targets
+        if hub_access is not None or not _is_hugging_face(target.url)
+    ]
     skipped = len(targets) - len(eligible)
     if skipped:
         print(f"Hugging Face terms review pending: skipped {skipped} evidence targets")
@@ -1738,6 +1813,7 @@ def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
             target,
             previous,
             token=token,
+            hub_access=hub_access,
         ),
         now=datetime.now(UTC),
         max_age=timedelta(hours=args.max_age_hours),

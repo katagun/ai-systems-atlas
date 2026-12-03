@@ -170,7 +170,13 @@ It needs no token and makes no request until `terms_reviewed_at` is recorded in 
 The weekly workflow checks the authoritative record URL, every reviewed evidence URL,
 every immutable evidence URL, and every license or governing-terms URL across systems,
 specifications, inference services, local runtimes, reviewed models, agent packs, labs, and robots,
-including each lab's channel pages and the safety framework it publishes. The checker reports skipped Hugging Face evidence targets while the required Hub terms review is pending ([ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md)).
+including each lab's channel pages and the safety framework it publishes. The maintainer's
+[Hugging Face terms review](../directory/hugging-face-evidence-terms.json) authorizes
+rate-limited, read-only checks of existing citations under
+[ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md). The checker
+uses separate rolling quotas for the Hub's pages, API, and file resolvers, covering
+redirects and retries. If the review is missing or has a null date, the checker reports
+skipped Hub targets and refuses redirects to the Hub.
 
 ```bash
 GITHUB_TOKEN=... uv run python scripts/check_evidence_links.py
