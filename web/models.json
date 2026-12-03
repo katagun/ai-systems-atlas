@@ -23299,17 +23299,19 @@
       "name": "Mistral Large 4",
       "developer": "Mistral AI",
       "url": "https://docs.mistral.ai/models/mistral-large-4-0",
-      "description": "Mistral AI's roughly one-trillion-parameter natively multimodal Mixture-of-Experts flagship, available today as a public-preview API model with open weights announced for the end of October 2026.",
+      "description": "Mistral AI's generally available multimodal mixture-of-experts flagship. Mistral publishes downloadable weights, serves it through its own API, and documents partner deployments.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
-        "developer_api"
+        "downloadable_weights",
+        "developer_api",
+        "third_party_hosting"
       ],
       "source_metadata": {
         "name": "Mistral Large 4",
         "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
         "family": "mistral-large",
-        "release_date": "2026-10-06",
-        "last_updated": "2026-10-06",
+        "release_date": "2026-10-05",
+        "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
@@ -23321,74 +23323,93 @@
           ]
         },
         "capabilities": {
-          "attachment": true,
-          "reasoning": true,
-          "tool_call": true,
-          "structured_output": true,
-          "temperature": true
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
         },
         "limits": {
           "context": 1048576,
           "input": null,
           "output": 262144
         },
-        "reported_open_weights": false,
-        "reported_license": null,
+        "reported_open_weights": true,
+        "reported_license": "Mistral Ecosystem Open Weight License",
         "links": [],
-        "weights": []
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+          }
+        ]
       },
       "licenses": [
+        "LicenseRef-Mistral-Ecosystem-Open-Weight",
         "LicenseRef-Proprietary"
       ],
-      "source_model": "proprietary",
+      "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "At review time no weights are published and no weights license exists: the announcement says weights will be released by the end of October 2026, and the docs page shows no license badge. The preview API is governed by Mistral's commercial terms, so the release is classified proprietary today. Re-review when the weights and their license text ship.",
+      "license_note": "The weights use the Mistral Ecosystem Open-Weight License. Its modified MIT grant requires a separate Mistral license for commercial use by a licensee or affiliate operating a Model as a Service business, with exceptions for internal use and access through official Mistral products. Mistral's commercial terms govern the hosted API. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Public-preview API access to Mistral Large 4; no weights or weights license published as of the review date",
+          "license_id": "LicenseRef-Mistral-Ecosystem-Open-Weight",
+          "scope": "Mistral Large 4 weights, parameters, configuration, and accompanying documentation",
           "kind": "web_terms",
-          "url": "https://mistral.ai/news/mistral-large-4",
-          "verified_at": "2026-10-07"
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/LICENSE",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Commercial access through Mistral AI Studio and its hosted API",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents Mistral Large 4 (announced 2026-10-06) as the public-preview mistral-large-4 API model (alias mistral-large-4-0). The weights promised for the end of October 2026, the reduced-moderation variant offered to vetted red-teaming partners, earlier Large generations, and downstream quantizations remain separate boundaries. The announcement states 1 trillion parameters with 49B active; the docs page states 1.05T total with 52B active and a 1.6B vision encoder.",
+      "access_boundary": "The record joins Mistral's generally available v26.10 Large 4 API and the corresponding base weight release. Downstream conversions and custom enterprise deployments have separate distribution and service terms.",
       "strengths": [
-        "First-party announcement and docs page published on launch day with a 1M-token context window and documented function calling, structured outputs, batching, and agents",
-        "Mistral commits to publishing the weights by the end of October 2026 and to serving from European infrastructure it operates itself"
+        "The provider documents the official weights, its own inference API and partner-hosted deployment options",
+        "The model documentation specifies the release version, supported API features and a one-million-token context window"
       ],
       "tradeoffs": [
-        "Public preview only: no weights, license text, or third-party hosting exist yet, so artifact availability and portability rest on a promise",
-        "The announcement and docs page disagree on active-parameter count (49B versus 52B)"
+        "The custom weights license imposes a separate commercial-license requirement for qualifying Model as a Service operators",
+        "The full checkpoint is large and Mistral's release documentation leaves production hardware requirements deployment-specific"
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 4,
-        "artifact_availability": 1,
-        "deployment_portability": 2,
-        "serving_reach": 5,
-        "lifecycle_transparency": 6,
+        "license_clarity": 6,
+        "artifact_availability": 8,
+        "deployment_portability": 7,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 8,
-        "overall": 4.0
+        "overall": 7.36
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Mistral Large 4 announcement: preview API and end-of-month weights commitment",
+          "label": "Mistral Large 4 public preview announcement",
           "url": "https://mistral.ai/news/mistral-large-4",
-          "verified_at": "2026-10-07"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Official Mistral Large 4 docs page: public-preview status, context window, and features",
+          "label": "Mistral Large 4 weights release and hosted routes",
+          "url": "https://mistral.ai/news/mistral-large-4-oss/",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral Large 4 generally available model documentation",
           "url": "https://docs.mistral.ai/models/mistral-large-4-0",
-          "verified_at": "2026-10-07"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
-          "url": "https://github.com/anomalyco/models.dev/blob/195b940bc687ae56cf2f2e68d42bc830d9cf653f/models/mistral/mistral-large-4.toml",
-          "verified_at": "2026-10-07"
+          "url": "https://github.com/anomalyco/models.dev/blob/642b11e327e4878e88275a2e0bb5ac4ee8bd1296/models/mistral/mistral-large-4.toml",
+          "verified_at": "2026-12-02"
         }
       ],
       "flags": [
@@ -23400,8 +23421,8 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-10-07",
-      "verified_at": "2026-10-07"
+      "metadata_verified_at": "2026-12-02",
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-mistral-mistral-medium-2505",
@@ -35462,22 +35483,24 @@
     },
     {
       "id": "model-reflection-beam",
-      "source_id": null,
+      "source_id": "reflection/beam-1.0-501b-a23b",
       "name": "Beam",
       "developer": "Reflection AI",
-      "url": "https://reflection.ai/blog/introducing-beam",
-      "description": "Reflection AI's first model: a text-only, 501-billion-parameter sparse Mixture-of-Experts model (23 billion active) for coding, reasoning, and agentic work, announced October 5, 2026 in limited early access with Apache 2.0 weights promised later in October.",
+      "url": "https://reflection.ai/blog/beam-is-available",
+      "description": "Reflection AI's Beam 1.0, a text mixture-of-experts model with 501 billion total and 23 billion active parameters. Reflection released the weights on October 16, 2026 and offers a hosted API in public beta.",
       "model_type": "language_model",
       "distribution_modes": [
-        "developer_api"
+        "downloadable_weights",
+        "developer_api",
+        "third_party_hosting"
       ],
       "source_metadata": {
-        "name": "Beam",
-        "description": "Sparse Mixture-of-Experts text model with 501 billion total and 23 billion active parameters for coding, reasoning, and agentic workloads",
+        "name": "Beam 1.0 501B A23B",
+        "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
         "family": "beam",
         "release_date": "2026-10-05",
-        "last_updated": "2026-10-05",
-        "knowledge_cutoff": null,
+        "last_updated": "2026-10-16",
+        "knowledge_cutoff": "2026-06-30",
         "modalities": {
           "input": [
             "text"
@@ -35488,85 +35511,138 @@
         },
         "capabilities": {
           "attachment": null,
-          "reasoning": true,
-          "tool_call": true,
+          "reasoning": null,
+          "tool_call": null,
           "structured_output": null,
           "temperature": null
         },
         "limits": {
-          "context": 1000000,
+          "context": 1048576,
           "input": null,
-          "output": null
+          "output": 131072
         },
-        "reported_open_weights": null,
-        "reported_license": null,
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
         "links": [
           {
-            "label": "Announcement",
-            "url": "https://reflection.ai/blog/introducing-beam"
+            "label": "Model card",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+            "type": "model_card"
+          },
+          {
+            "label": "Launch announcement",
+            "url": "https://reflection.ai/blog/beam-is-available",
+            "type": "announcement"
+          },
+          {
+            "label": "Introducing Beam",
+            "url": "https://reflection.ai/blog/introducing-beam",
+            "type": "blog"
+          },
+          {
+            "label": "API docs",
+            "url": "https://developers.reflection.ai/models",
+            "type": "docs"
           }
         ],
-        "weights": []
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+          },
+          {
+            "label": "Hugging Face (FP8)",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B-FP8",
+            "quantization": "fp8"
+          },
+          {
+            "label": "Hugging Face (NVFP4)",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B-NVFP4",
+            "quantization": "nvfp4"
+          }
+        ]
       },
       "licenses": [
-        "LicenseRef-Proprietary"
+        "Apache-2.0"
       ],
-      "source_model": "proprietary",
+      "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "At review time no weights are published and no weights license text exists: the announcement says the weights will be released under an Apache 2.0 license later this month, and early access is limited to a waitlisted group on terms the announcement does not publish. The release is classified proprietary today. Re-review when the weights and their license text ship.",
+      "license_note": "Reflection publishes the Beam 1.0 checkpoint under Apache 2.0. The Apache grant applies to the released artifacts. Hosted services have their own access and account terms. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Limited early access to Beam through a waitlist; no weights or weights license published as of the review date, and the announced Apache 2.0 license is a stated intention only",
+          "license_id": "Apache-2.0",
+          "scope": "Beam 1.0 weights and accompanying files in Reflection's official model repository",
           "kind": "web_terms",
-          "url": "https://reflection.ai/blog/introducing-beam",
-          "verified_at": "2026-10-07"
+          "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/c44fcf32af1019a6d7761d9bf3488dfec85d0b82/LICENSE",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents Beam as announced on 2026-10-05: the early version made available to a select, waitlisted group of users, not a generally available API or published weights. The weights, technical report, model card, and developer artifacts promised for later in October 2026, the distribution partners and open-source integrations promised at launch, the later models in the series, and downstream quantizations remain separate boundaries. The announcement says Beam is undergoing final red-teaming and evaluations, and gives 256K tokens as the maximum context length during reinforcement learning and 1M tokens as the effective context length after midtraining.",
+      "access_boundary": "Represents the October 2026 Beam 1.0 model release and its base checkpoint. Official precision variants are delivery formats. The separately released drafter model, Mirror CLI, and independent hosting services have their own records or boundaries.",
       "strengths": [
-        "First-party announcement published on release day with architecture, training-data and compute figures, a benchmark table naming its comparison models and the method of its efficiency comparison",
-        "Reflection commits to releasing weights under Apache 2.0 together with documentation and a full stack for running, evaluating, and fine-tuning the model"
+        "Reflection publishes downloadable weights in several precisions, an official model card, and technical documentation",
+        "Reflection documents its API and partner-operated inference options alongside self-hosted inference"
       ],
       "tradeoffs": [
-        "Early access only: no weights, license text, model card, technical report, or third-party hosting exist yet, so artifact availability and portability rest on a promise",
-        "The announcement says final red-teaming and evaluations are still under way, and it publishes no model identifier, API model page, or pricing"
+        "The full checkpoint has substantial hardware requirements",
+        "Reflection's direct API is a public beta with access conditions separate from the weights"
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 3,
-        "artifact_availability": 1,
-        "deployment_portability": 2,
-        "serving_reach": 1,
-        "lifecycle_transparency": 4,
-        "documentation_provenance": 6,
-        "overall": 2.7
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 8.32
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Beam announcement: architecture, early-access status, and the Apache 2.0 weights commitment",
+          "label": "Reflection's Beam early-access announcement",
           "url": "https://reflection.ai/blog/introducing-beam",
-          "verified_at": "2026-10-07"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Reflection Open Safety Framework page: framework text that names no model",
-          "url": "https://reflection.ai/safety",
-          "verified_at": "2026-10-07"
+          "label": "Reflection's Beam weights and API release announcement",
+          "url": "https://reflection.ai/blog/beam-is-available",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Reflection's deployed-model safety assessment",
+          "url": "https://reflection.ai/beam-safety-report",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/642b11e327e4878e88275a2e0bb5ac4ee8bd1296/models/reflection/beam-1.0-501b-a23b.toml",
+          "verified_at": "2026-12-02"
         }
       ],
       "flags": [
         {
           "kind": "maker_risk_safeguards",
-          "status": "no_statement_found",
-          "url": "https://reflection.ai/blog/introducing-beam",
-          "verified_at": "2026-10-07",
-          "research_confidence": "medium"
+          "status": "statement_found",
+          "tier_term": "Limited",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we assess Beam as Limited across all four systemic-risk categories: Biological weapons, Chemical weapons, Loss of Control, and Cyber Offense.",
+          "url": "https://reflection.ai/beam-safety-report",
+          "content_sha256": "fda1a67d993129296186853adceab7ea4eae455847110b5936c1ce1a1f7db708",
+          "verified_at": "2026-12-02",
+          "research_confidence": "high"
         }
       ],
-      "metadata_verified_at": "2026-10-07",
-      "verified_at": "2026-10-07"
+      "metadata_verified_at": "2026-12-02",
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-rekaai-reka-flash-3",

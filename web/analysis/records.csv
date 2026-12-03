@@ -754,7 +754,7 @@ models,model-mistral-mistral-large,imported_source,Mistral Large,,,mistral/mistr
 models,model-mistral-mistral-large-2407,reviewed,Mistral Large 2,language_model,,,2026-10-06
 models,model-mistral-mistral-large-2411,reviewed,Mistral Large 2.1,language_model,,mistral/mistral-large-2411,2026-09-16
 models,model-mistral-mistral-large-2512,reviewed,Mistral Large 3,multimodal_language_model,,mistral/mistral-large-2512,2026-09-16
-models,model-mistral-mistral-large-4,reviewed,Mistral Large 4,multimodal_language_model,,mistral/mistral-large-4,2026-10-07
+models,model-mistral-mistral-large-4,reviewed,Mistral Large 4,multimodal_language_model,,mistral/mistral-large-4,2026-12-02
 models,model-mistral-mistral-large-latest,imported_source,Mistral Large (latest),,,mistral/mistral-large-latest,
 models,model-mistral-mistral-medium-2505,reviewed,Mistral Medium 3,multimodal_language_model,,mistral/mistral-medium-2505,2026-09-16
 models,model-mistral-mistral-medium-2604,reviewed,Mistral Medium 3.5,multimodal_language_model,,mistral/mistral-medium-2604,2026-09-11
@@ -1020,8 +1020,7 @@ models,model-recraft-recraft-v4-styles-pro-vector,imported_source,Recraft V4 Sty
 models,model-recraft-recraft-v4-styles-vector,imported_source,Recraft V4 Styles Vector,,,recraft/recraft-v4-styles-vector,
 models,model-recraft-recraft-v4-vector,imported_source,Recraft V4 Vector,,,recraft/recraft-v4-vector,
 models,model-recursive-flint,imported_source,Flint,,,recursive/flint,
-models,model-reflection-beam,reviewed,Beam,language_model,,,2026-10-07
-models,model-reflection-beam-1-0-501b-a23b,imported_source,Beam 1.0 501B A23B,,,reflection/beam-1.0-501b-a23b,
+models,model-reflection-beam,reviewed,Beam,language_model,,reflection/beam-1.0-501b-a23b,2026-12-02
 models,model-rekaai-reka-edge,imported_source,Reka Edge,,,rekaai/reka-edge,
 models,model-rekaai-reka-flash-3,reviewed,Reka Flash 3,language_model,,rekaai/reka-flash-3,2026-10-14
 models,model-relace-relace-apply-3,imported_source,Relace Apply 3,,,relace/relace-apply-3,

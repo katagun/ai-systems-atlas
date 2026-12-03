@@ -1908,6 +1908,11 @@
       "kind": "restricted"
     },
     {
+      "id": "LicenseRef-Mistral-Ecosystem-Open-Weight",
+      "name": "Mistral Ecosystem Open-Weight License",
+      "kind": "restricted"
+    },
+    {
       "id": "LicenseRef-Mistral-Modified-MIT",
       "name": "Mistral Modified MIT License",
       "kind": "restricted"
