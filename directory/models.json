@@ -40903,15 +40903,15 @@
         "MIT"
       ],
       "source_model": "open_source",
-      "license_review_status": "verified",
-      "license_note": "The Hugging Face model card declares MIT and Xiaomi's V2.6 announcement states the weights are fully open-sourced. The repository card metadata is the governing evidence; models.dev's open-weights flag is stale.",
+      "license_review_status": "review_required",
+      "license_note": "Xiaomi's model card declares MIT for the published weight artifacts. The pinned revision exposes the declaration in its model-card metadata. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence. The repository still needs scoped license text for a verified classification.",
       "license_evidence": [
         {
           "license_id": "MIT",
-          "scope": "XiaomiMiMo/MiMo-V2.6-Flash-RL repository weights, Safetensors checkpoint, tokenizer, and chat template",
+          "scope": "Xiaomi's MIT declaration for the MiMo-V2.6-Flash-RL weights and associated model artifacts",
           "kind": "web_terms",
-          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
-          "verified_at": "2026-09-22"
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/README.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the MiMo-V2.6-Flash-RL release announced September 22, 2026, a distinct efficiency tier of the MiMo-V2.6 line. The MiMo-V2.6-Pro sibling, the reviewed V2 and V2.5 records, and the Pro UltraSpeed serving mode are separate boundaries.",
@@ -40925,13 +40925,13 @@
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 7,
+        "license_clarity": 5,
         "artifact_availability": 9,
         "deployment_portability": 6,
         "serving_reach": 7,
         "lifecycle_transparency": 7,
         "documentation_provenance": 8,
-        "overall": 7.3
+        "overall": 6.86
       },
       "evidence": [
         {
@@ -40954,7 +40954,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-xiaomi-mimo-v2-6-pro",
@@ -41008,15 +41008,15 @@
         "MIT"
       ],
       "source_model": "open_source",
-      "license_review_status": "verified",
-      "license_note": "The Hugging Face model card declares MIT and Xiaomi's V2.6 announcement states the weights are fully open-sourced. models.dev's open-weights flag is stale.",
+      "license_review_status": "review_required",
+      "license_note": "Xiaomi's model card declares MIT for the published weight artifacts. The pinned revision exposes the declaration in its model-card metadata. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence. The repository still needs scoped license text for a verified classification.",
       "license_evidence": [
         {
           "license_id": "MIT",
-          "scope": "XiaomiMiMo/MiMo-V2.6-Pro-RL repository weights, Safetensors checkpoint, tokenizer, and chat template",
+          "scope": "Xiaomi's MIT declaration for the MiMo-V2.6-Pro-RL weights and associated model artifacts",
           "kind": "web_terms",
-          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
-          "verified_at": "2026-09-22"
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the MiMo-V2.6-Pro-RL release announced September 22, 2026, the flagship tier of the MiMo-V2.6 line. The MiMo-V2.6-Flash sibling, the reviewed V2 and V2.5 records, and the Pro UltraSpeed serving mode (excluded as an alias) are separate boundaries.",
@@ -41030,13 +41030,13 @@
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 7,
+        "license_clarity": 5,
         "artifact_availability": 9,
         "deployment_portability": 5,
         "serving_reach": 7,
         "lifecycle_transparency": 7,
         "documentation_provenance": 8,
-        "overall": 7.1
+        "overall": 6.66
       },
       "evidence": [
         {
@@ -41059,7 +41059,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-zhipuai-glm-4-5",
