@@ -26,11 +26,13 @@ import { join } from "node:path";
 import { chromium } from "playwright";
 
 function parse(argv) {
-  const options = { headed: false, fullText: false, from: null, userAgent: null, wait: 2500, out: "page-reads", urls: [] };
+  const options = { headed: false, fullText: false, from: null, userAgent: null, wait: 2500, out: "page-reads", json: false, selector: "body", urls: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--headed") options.headed = true;
     else if (arg === "--full-text") options.fullText = true;
+    else if (arg === "--json") options.json = true;
+    else if (arg === "--selector") options.selector = argv[++i];
     else if (arg === "--from") options.from = argv[++i];
     else if (arg === "--user-agent") options.userAgent = argv[++i];
     else if (arg === "--wait") options.wait = Number(argv[++i]);
@@ -81,20 +83,26 @@ async function read(context, url, options) {
   }
   const base = join(options.out, slug(url));
   if (pdf) {
+    if (options.json) throw new Error("expected rendered HTML, received PDF");
     writeFileSync(`${base}.pdf`, pdf);
     console.log(`${url}\tPDF\t${pdf.length} bytes\t${base}.pdf`);
   } else {
     const title = await page.title();
-    const text = await page.evaluate(full => (full ? document.body.textContent : document.body.innerText), options.fullText);
-    writeFileSync(`${base}.txt`, `URL: ${url}\nFINAL: ${page.url()}\nSTATUS: ${status}\nTITLE: ${title}\n\n${text}`);
-    console.log(`${url}\t${status}\t${text.length} chars\t${JSON.stringify(title.slice(0, 80))}\t${base}.txt`);
+    const container = page.locator(options.selector);
+    const text = await (options.fullText ? container.textContent() : container.innerText());
+    if (options.json) {
+      console.log(JSON.stringify({ url, status, finalUrl: page.url(), title, text }));
+    } else {
+      writeFileSync(`${base}.txt`, `URL: ${url}\nFINAL: ${page.url()}\nSTATUS: ${status}\nTITLE: ${title}\n\n${text}`);
+      console.log(`${url}\t${status}\t${text.length} chars\t${JSON.stringify(title.slice(0, 80))}\t${base}.txt`);
+    }
   }
   await page.close();
 }
 
 async function main() {
   const options = parse(process.argv.slice(2));
-  mkdirSync(options.out, { recursive: true });
+  if (!options.json) mkdirSync(options.out, { recursive: true });
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
   const executable = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
   const browser = await chromium.launch({ headless: !options.headed, ...executable, ...(proxy ? { proxy: { server: proxy } } : {}) });

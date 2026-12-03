@@ -792,6 +792,32 @@ class EvidenceLinkTests(unittest.TestCase):
             check_evidence_links._fetch_url("https://ai.google.dev/gemini-api/terms"),
         )
 
+    def test_versioned_pypi_licenses_use_the_official_release_json(self) -> None:
+        self.assertEqual(
+            "https://pypi.org/pypi/seekrai/0.34.3/json",
+            check_evidence_links._fetch_url("https://pypi.org/project/seekrai/0.34.3/"),
+        )
+
+    def test_browser_evidence_requires_the_expected_publisher_document(self) -> None:
+        url = "https://vispark.in/terms"
+        reader = Path("scripts/read_page.mjs")
+        page = {"status": 200, "finalUrl": url, "text": "  Terms of Service\n\nVispark"}
+        with mock.patch.object(check_evidence_links.subprocess, "run") as run:
+            run.return_value.stdout = json.dumps(page)
+            response = check_evidence_links._fetch_rendered_terms(url, reader)
+            self.assertEqual(b"Terms of Service Vispark", response.body)
+            self.assertIn("--selector", run.call_args.args[0])
+
+            run.return_value.stdout = json.dumps(page | {"text": "Sign in to continue"})
+            with self.assertRaisesRegex(check_evidence_links.FetchFailure, "lacks"):
+                check_evidence_links._fetch_rendered_terms(url, reader)
+
+            run.return_value.stdout = json.dumps(
+                page | {"finalUrl": "https://other.example/terms"}
+            )
+            with self.assertRaisesRegex(check_evidence_links.FetchFailure, "publisher"):
+                check_evidence_links._fetch_rendered_terms(url, reader)
+
     def test_a_hub_target_waits_for_the_terms_review_without_fetching(self) -> None:
         hub = check_evidence_links.LinkTarget(
             url="https://huggingface.co/example/model",
