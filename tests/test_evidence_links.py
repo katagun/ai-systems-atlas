@@ -786,6 +786,75 @@ class EvidenceLinkTests(unittest.TestCase):
         assert redirected is not None
         self.assertIsNone(redirected.get_header("Authorization"))
 
+    def test_a_hub_target_waits_for_the_terms_review_without_fetching(self) -> None:
+        hub = check_evidence_links.LinkTarget(
+            url="https://huggingface.co/example/model",
+            kinds=("record",),
+            references=("models:example:url",),
+            review_dates=(),
+            monitor_terms=False,
+        )
+        opener = _Opener([])
+        with self.assertRaisesRegex(check_evidence_links.FetchFailure, "terms review"):
+            check_evidence_links.fetch_target(hub, {}, token=None, opener=opener)
+        self.assertEqual([], opener.requests)
+
+    def test_a_redirect_to_the_hub_waits_for_the_terms_review(self) -> None:
+        handler = check_evidence_links._HTTPSRedirectHandler()
+        request = urllib.request.Request("https://example.com/project")
+        with self.assertRaisesRegex(urllib.error.URLError, "terms review"):
+            handler.redirect_request(
+                request, None, 302, "Found", {}, "https://huggingface.co/example/model"
+            )
+
+    def test_hub_review_enables_requests_only_after_a_recorded_date(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            review = directory / check_evidence_links.HUB_REVIEW_FILE
+            self.assertIsNone(check_evidence_links._load_hub_access(directory))
+            review.write_text(
+                '{"terms_url": "https://huggingface.co/terms-of-service", '
+                '"terms_reviewed_at": "2026-10-13"}',
+                encoding="utf-8",
+            )
+            access = check_evidence_links._load_hub_access(directory)
+            self.assertIsNotNone(access)
+
+            location = "https://huggingface.co/example/model"
+            handler = check_evidence_links._HTTPSRedirectHandler(access)
+            redirect = handler.redirect_request(
+                urllib.request.Request("https://example.com/project"),
+                None,
+                302,
+                "Found",
+                {},
+                location,
+            )
+            self.assertIsNotNone(redirect)
+            assert redirect is not None
+            handler.https_request(redirect)
+            assert access is not None
+            self.assertEqual(len(access.requests["pages"]), 1)
+
+    def test_hub_request_quotas_wait_for_only_the_exhausted_bucket(self) -> None:
+        access = check_evidence_links._HubAccess()
+        page = "https://huggingface.co/example/model"
+        resolver = f"{page}/resolve/main/LICENSE"
+        with (
+            mock.patch.dict(check_evidence_links.HUB_REQUEST_LIMITS, {"pages": 1}),
+            mock.patch.object(
+                check_evidence_links.time,
+                "monotonic",
+                side_effect=[10, 11, 12, 310],
+            ),
+            mock.patch.object(check_evidence_links.time, "sleep") as sleep,
+        ):
+            access.wait(page)
+            access.wait(resolver)
+            sleep.assert_not_called()
+            access.wait(page)
+            sleep.assert_called_once_with(298)
+
     def test_redirects_must_remain_https(self) -> None:
         handler = check_evidence_links._HTTPSRedirectHandler()
         request = urllib.request.Request("https://example.com/project")
