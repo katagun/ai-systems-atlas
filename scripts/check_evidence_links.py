@@ -89,6 +89,14 @@ RENDERED_TERMS = {
         "article",
         "Perplexity Terms of Service",
     ),
+    "https://www.perplexity.ai/hub/legal/enterprise-terms-of-service": (
+        "article",
+        "Perplexity Enterprise Terms and Conditions",
+    ),
+    "https://www.perplexity.ai/hub/legal/enterprise-agentic-specific-terms": (
+        "article",
+        "Perplexity Enterprise Agentic-Specific Terms",
+    ),
 }
 HUB_REVIEW_FILE = "hugging-face-evidence-terms.json"
 HUB_TERMS_URL = "https://huggingface.co/terms-of-service"
