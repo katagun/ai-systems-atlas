@@ -63,6 +63,10 @@ GEMINI_API_TERMS_PAGE = "https://ai.google.dev/gemini-api/terms"
 GEMINI_API_TERMS_MARKDOWN = "https://aistudio.google.com/docs/terms.md"
 # Pages whose public legal or technical text is rendered client-side.
 RENDERED_TERMS = {
+    "https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms": (
+        ".volc-doceditor-container",
+        "ModelArk offers",
+    ),
     "https://engineeredarts.com/software/tritium/ai": (
         "main",
         "bring your own custom model",
