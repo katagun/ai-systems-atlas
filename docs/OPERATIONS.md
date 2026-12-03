@@ -209,6 +209,13 @@ public read-only form that loads the delivery and warranty terms and verifies th
 contains warranty text. For other pages, an HTTP 304 can carry no body to store.
 Google AI Studio serves the cited Gemini API terms through a browser shell, so the
 checker reads Google's published Markdown for that document.
+Versioned PyPI project pages use the official JSON release record because the browser
+page can serve a challenge instead of package metadata. The release JSON monitors
+the declaration and the published artifact digests.
+For the listed public pages that render their evidence through JavaScript, the checker
+uses Playwright to read the published document body. It requires the expected document
+text and an HTTPS response from the publisher. The refresh runner needs the Playwright
+Chromium install described in [Runbooks](RUNBOOKS.md#install-and-monitor-the-weekly-refresh).
 When an evidence URL names a fragment, or its URL appears in the checker's
 `TERMS_SECTION_IDS` map, only that section is hashed: a heading and everything up to the next
 heading of the same or higher level, or the element carrying the id. If the id is missing

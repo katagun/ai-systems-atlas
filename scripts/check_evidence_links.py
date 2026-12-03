@@ -48,7 +48,10 @@ LEGACY_CACHE_NAME = ".evidence-link-cache.json"
 # URL → element id whose section holds a page's terms. Add an entry only after a
 # stored diff shows the page's churn sits outside its terms; a URL fragment needs none.
 TERMS_SECTION_IDS = {
+    "https://ai.developer.meta.com/legal/terms-of-service": "kadabra-shell-main",
+    "https://dev.meta.ai/legal/terms-of-service": "kadabra-shell-main",
     "https://developer.meta.com/ai/llama3_1/license/": "kadabra-shell-main",
+    "https://developer.meta.com/ai/llama3_1/use-policy/": "kadabra-shell-main",
     "https://developer.meta.com/ai/llama4/use-policy/": "kadabra-shell-main",
     "https://www.llama.com/llama4/use-policy/": "kadabra-shell-main",
 }
@@ -58,6 +61,31 @@ DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
 DEEP_ROBOTICS_TERMS_ENDPOINT = "https://www.deeprobotics.cn/en/ajax/policyContent"
 GEMINI_API_TERMS_PAGE = "https://ai.google.dev/gemini-api/terms"
 GEMINI_API_TERMS_MARKDOWN = "https://aistudio.google.com/docs/terms.md"
+# Pages whose public legal or technical text is rendered client-side.
+RENDERED_TERMS = {
+    "https://engineeredarts.com/software/tritium/ai": (
+        "main",
+        "bring your own custom model",
+    ),
+    "https://platform.minimax.io/protocol/terms-of-service": (
+        "main",
+        "MiniMax Terms of Service",
+    ),
+    "https://vispark.in/terms": ("main", "Terms of Service"),
+    "https://www.facebook.com/legal/3774714022740775/": (
+        "[role=main]",
+        "Meta Business Agents and Platform Terms of Service",
+    ),
+    "https://www.facebook.com/legal/ai-terms": (
+        "[role=main]",
+        "Meta AIs Terms of Service",
+    ),
+    "https://www.facebook.com/legal/meta_subs_terms": (
+        "[role=main]",
+        "Meta Subscription Terms of Service",
+    ),
+    "https://www.facebook.com/terms": ("body", "Meta Products"),
+}
 HUB_REVIEW_FILE = "hugging-face-evidence-terms.json"
 HUB_TERMS_URL = "https://huggingface.co/terms-of-service"
 HUB_WINDOW_SECONDS = 300
@@ -724,6 +752,9 @@ def _fetch_url(url: str) -> str:
         return GEMINI_API_TERMS_MARKDOWN
     parsed = urllib.parse.urlsplit(url)
     parts = parsed.path.strip("/").split("/")
+    if parsed.hostname == "pypi.org" and len(parts) == 3 and parts[0] == "project":
+        _, project, version = parts
+        return f"https://pypi.org/pypi/{project}/{version}/json"
     if parsed.hostname == "github.com" and len(parts) >= 5 and parts[2] == "blob":
         owner, repo, _blob, ref, *path = parts
         raw_path = "/".join((owner, repo, ref, *path))
@@ -932,6 +963,53 @@ def _needs_terms_body(target: LinkTarget, cached: Mapping[str, Any]) -> bool:
     )
 
 
+def _fetch_rendered_terms(url: str, reader: Path) -> FetchResult:
+    selector, marker = RENDERED_TERMS[url]
+    try:
+        result = subprocess.run(
+            [
+                "node",
+                str(reader),
+                "--json",
+                "--selector",
+                selector,
+                "--wait",
+                "700",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=90,
+            check=True,
+        )
+        page = json.loads(result.stdout)
+        final_url = page["finalUrl"]
+        status = page["status"]
+        text = " ".join(page["text"].split())
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        KeyError,
+        TypeError,
+        ValueError,
+    ) as exc:
+        raise FetchFailure(
+            f"browser evidence read failed: {type(exc).__name__}"
+        ) from exc
+    original_host = urllib.parse.urlsplit(url).hostname
+    final = urllib.parse.urlsplit(final_url)
+    if final.scheme != "https" or final.hostname != original_host:
+        raise FetchFailure("browser evidence left the publisher host")
+    if status != 200:
+        raise FetchFailure(f"browser evidence returned HTTP {status}", status=status)
+    if marker.casefold() not in text.casefold():
+        raise FetchFailure("rendered page lacks the expected evidence text")
+    content = text.encode()
+    if len(content) > MAX_TERMS_BYTES:
+        raise OversizeBody(f"browser terms exceed {MAX_TERMS_BYTES} bytes")
+    return FetchResult(status, final_url, {"content-type": "text/plain"}, content)
+
+
 def fetch_target(
     target: LinkTarget,
     cached: Mapping[str, Any],
@@ -941,8 +1019,11 @@ def fetch_target(
     sleeper: Sleeper = time.sleep,
     opener: Any = None,
     hub_access: _HubAccess | None = None,
+    rendered_reader: Path = ROOT / "scripts/read_page.mjs",
 ) -> FetchResult:
     """Fetch one target with conditional requests and bounded rate-limit retries."""
+    if target.monitor_terms and target.url in RENDERED_TERMS:
+        return _fetch_rendered_terms(target.url, rendered_reader)
     fetch_url = _fetch_url(target.url) if target.monitor_terms else target.url
     form = None
     if target.monitor_terms and target.url == DEEP_ROBOTICS_POLICY_PAGE:
@@ -1750,7 +1831,13 @@ def _run_pin(url: str, directory: Path = DIRECTORY) -> int:
         hub_access = _load_hub_access(directory)
         pinned = pin_hash(
             url,
-            lambda target: fetch_target(target, {}, token=token, hub_access=hub_access),
+            lambda target: fetch_target(
+                target,
+                {},
+                token=token,
+                hub_access=hub_access,
+                rendered_reader=directory.resolve().parent / "scripts/read_page.mjs",
+            ),
         )
     except (FetchFailure, OSError, ValueError) as exc:
         print(f"error: {url}: {exc}", file=sys.stderr)
@@ -1822,6 +1909,7 @@ def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
             previous,
             token=token,
             hub_access=hub_access,
+            rendered_reader=args.directory.resolve().parent / "scripts/read_page.mjs",
         ),
         now=datetime.now(UTC),
         max_age=timedelta(hours=args.max_age_hours),
