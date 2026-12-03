@@ -4618,8 +4618,8 @@
       "source_id": "alibaba/qwq-plus",
       "name": "QwQ-Plus",
       "developer": "Alibaba",
-      "url": "https://www.alibabacloud.com/help/en/model-studio/qwq-plus",
-      "description": "Alibaba's hosted QwQ-Plus reasoning model, an enhanced counterpart to the QwQ line trained on the Qwen2.5 base with reinforcement learning, served through Alibaba Cloud Model Studio.",
+      "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models",
+      "description": "Alibaba's hosted QwQ-Plus reasoning release, an enhanced QwQ model trained on the Qwen2.5 base with reinforcement learning. Model Studio announced the retirement of its Beijing and Singapore endpoints.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -4661,23 +4661,23 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "The hosted QwQ-Plus model is governed by Alibaba Cloud Model Studio service terms; the Qwen/QwQ-Plus repository is gated and no weights are distributed.",
+      "license_note": "The Model Studio product terms govern hosted use and supply no rights to model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
-          "scope": "QwQ-Plus hosted model and API served under Alibaba Cloud Model Studio terms",
+          "scope": "Alibaba Cloud International Website Product Terms, section Alibaba Cloud Model Studio, for hosted access to QwQ-Plus",
           "kind": "web_terms",
-          "url": "https://www.alibabacloud.com/help/en/model-studio/qwq-plus",
-          "verified_at": "2026-09-22"
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents the QwQ-Plus hosted reasoning model served through Alibaba Cloud Model Studio with the qwq-plus API identifier. The open-weight QwQ checkpoints, the qwen-plus, qwen-max, and Qwen3 families, and independent hosts are separate boundaries.",
+      "access_boundary": "The historical QwQ-Plus release served under the qwq-plus API identifier through Alibaba Cloud Model Studio. Alibaba announced retirement in Beijing and Singapore on October 10, 2026. The open-weight QwQ checkpoints and the Qwen Plus, Max, and Qwen3 lines are separate releases.",
       "strengths": [
-        "Dated first-party Model Studio page establishes the hosted identity and API identifier",
+        "The dated first-party launch and retirement notices establish the hosted model identity and API identifier",
         "Explicit reasoning_content thinking-token output is documented alongside the API"
       ],
       "tradeoffs": [
-        "Closed weights with a gated repository and no accessible checkpoint",
+        "The Beijing and Singapore endpoints were scheduled for retirement in October 2026 and Alibaba published no downloadable checkpoint for this release",
         "Built on the older Qwen2.5 base rather than a current-generation foundation"
       ],
       "score_profile": "model_access",
@@ -4685,10 +4685,10 @@
         "license_clarity": 4,
         "artifact_availability": 1,
         "deployment_portability": 2,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 7,
-        "overall": 4.14
+        "overall": 3.68
       },
       "evidence": [
         {
@@ -4699,13 +4699,19 @@
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://www.alibabacloud.com/help/en/model-studio/qwq-plus",
-          "verified_at": "2026-09-22"
+          "label": "Alibaba Cloud Model Studio release archive, March 5, 2025",
+          "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Alibaba Cloud notice for retirement of QwQ-Plus in Beijing and Singapore",
+          "url": "https://www.alibabacloud.com/en/notice/model_studionotice_on_the_decommissioning_of_certain_historical_mainline_models_731?_p_lc=1",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-amazon-nova-2-lite",
@@ -8094,14 +8100,21 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model weights or license document exist for this API-only line; use is governed by the Volcano Engine and BytePlus platform terms of service.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-6 snapshots with no published model license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "BytePlus ModelArk service-specific terms for historical hosted access to Seed 1.6",
+          "kind": "web_terms",
+          "url": "https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the June 2025 Seed 1.6 line served as dated doubao-seed-1-6 API snapshots (250615, 251015) on Volcano Engine and BytePlus ModelArk. The Flash, Vision, and 1.8 lines, thinking variants, and both platforms themselves are separate boundaries.",
@@ -8110,7 +8123,7 @@
         "Two first-party serving platforms: Volcano Engine and BytePlus ModelArk"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No scrutable license grant of any kind; platform terms govern entirely"
       ],
       "score_profile": "model_access",
@@ -8118,10 +8131,10 @@
         "license_clarity": 3,
         "artifact_availability": 2,
         "deployment_portability": 1,
-        "serving_reach": 8,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 8,
-        "overall": 4.18
+        "overall": 3.58
       },
       "evidence": [
         {
@@ -8132,26 +8145,32 @@
         },
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated seed-1-6 snapshots",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/9df518aae587f231d955a3f849306082c543aa4d/models/bytedance-seed/seed-1-6.toml",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-1-6-flash",
       "source_id": "bytedance-seed/seed-1-6-flash",
       "name": "Seed 1.6 Flash",
       "developer": "ByteDance Seed",
-      "url": "https://www.volcengine.com/docs/82379/1330310",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
       "description": "ByteDance's speed-optimized Seed 1.6 line served as dated doubao-seed-1-6-flash API snapshots with 256K context and no public weights.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
@@ -8195,14 +8214,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model weights or license document exist for this API-only line; use is governed by the Volcano Engine and BytePlus platform terms of service.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-6-flash snapshots with no published model license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 Flash via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Seed 1.6 Flash line served as dated doubao-seed-1-6-flash API snapshots (250615, 250828) on Volcano Engine. The base 1.6, Vision, and 1.8 lines and the platform itself are separate boundaries.",
@@ -8211,7 +8230,7 @@
         "256K context with tool calling and structured output on first-party endpoints"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No scrutable license grant of any kind; platform terms govern entirely"
       ],
       "score_profile": "model_access",
@@ -8219,34 +8238,40 @@
         "license_clarity": 3,
         "artifact_availability": 2,
         "deployment_portability": 1,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 7,
-        "overall": 3.9
+        "overall": 3.44
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated flash snapshots",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/9df518aae587f231d955a3f849306082c543aa4d/models/bytedance-seed/seed-1-6-flash.toml",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-1-6-vision",
       "source_id": "bytedance-seed/seed-1-6-vision",
       "name": "Seed 1.6 Vision",
       "developer": "ByteDance Seed",
-      "url": "https://www.volcengine.com/docs/82379/1330310",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
       "description": "ByteDance's vision-specialized Seed 1.6 line for multimodal understanding and GUI tasks, served as dated API snapshots with no public weights.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
@@ -8290,14 +8315,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model weights or license document exist for this API-only line; use is governed by the Volcano Engine and BytePlus platform terms of service.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-6-vision snapshots with no published model license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 Vision via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Seed 1.6 Vision line served as the dated doubao-seed-1-6-vision-250815 API snapshot on Volcano Engine. The base 1.6, Flash, and 1.8 lines and the platform itself are separate boundaries.",
@@ -8306,7 +8331,7 @@
         "Multimodal understanding across text, image, and video inputs"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No scrutable license grant of any kind; platform terms govern entirely"
       ],
       "score_profile": "model_access",
@@ -8314,27 +8339,33 @@
         "license_clarity": 3,
         "artifact_availability": 2,
         "deployment_portability": 1,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 7,
-        "overall": 3.9
+        "overall": 3.44
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated vision snapshot",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/9df518aae587f231d955a3f849306082c543aa4d/models/bytedance-seed/seed-1-6-vision.toml",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-1-8",
@@ -8385,14 +8416,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model-weight license exists: no weights were released, and the cookbook repository's Apache-2.0 file covers code samples only. Use of the model is governed by platform API terms, so the release is proprietary.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. The cookbook license applies to sample code. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-8-251228 with no published model-weight license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.8 via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the December 2025 Seed 1.8 line served as the doubao-seed-1-8-251228 API snapshot on Volcano Engine, with the Apache-2.0 cookbook repository as its only published artifact. Earlier Seed lines and the platform itself are separate boundaries.",
@@ -8401,7 +8432,7 @@
         "Apache-2.0 cookbook repository documents the release, pinned to its init commit"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No model-weight license of any kind; the Apache file covers code samples only"
       ],
       "score_profile": "model_access",
@@ -8409,10 +8440,10 @@
         "license_clarity": 5,
         "artifact_availability": 4,
         "deployment_portability": 3,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 8,
-        "overall": 5.24
+        "overall": 4.78
       },
       "evidence": [
         {
@@ -8423,9 +8454,9 @@
         },
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated 1.8 snapshot",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -8438,10 +8469,16 @@
           "label": "Apache-2.0 cookbook repository (code samples only, pinned init commit)",
           "url": "https://github.com/ByteDance-Seed/Seed-1.8",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-2-0-code",

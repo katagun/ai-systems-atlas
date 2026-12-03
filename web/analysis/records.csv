@@ -245,7 +245,7 @@ models,model-alibaba-qwen3-vl-plus,imported_source,Qwen3-VL Plus,,,alibaba/qwen3
 models,model-alibaba-qwen4-max,imported_source,Qwen4 Max,,,alibaba/qwen4-max,
 models,model-alibaba-qwen4-max-preview,imported_source,Qwen4 Max Preview,,,alibaba/qwen4-max-preview,
 models,model-alibaba-qwq-32b,reviewed,QwQ 32B,language_model,,alibaba/qwq-32b,2026-09-16
-models,model-alibaba-qwq-plus,reviewed,QwQ-Plus,language_model,,alibaba/qwq-plus,2026-09-22
+models,model-alibaba-qwq-plus,reviewed,QwQ-Plus,language_model,,alibaba/qwq-plus,2026-12-02
 models,model-alibaba-text-embedding-v3,imported_source,Text Embedding v3,,,alibaba/text-embedding-v3,
 models,model-alibaba-text-embedding-v4,imported_source,Text Embedding v4,,,alibaba/text-embedding-v4,
 models,model-alibaba-tongyi-embedding-vision-flash,imported_source,Tongyi Embedding-Vision-Flash,,,alibaba/tongyi-embedding-vision-flash,
@@ -348,10 +348,10 @@ models,model-black-forest-labs-flux-video-upscale,imported_source,FLUX Video Ups
 models,model-bria-fibo-generate-1-5,imported_source,FIBO Generate 1.5,,,bria/fibo-generate-1.5,
 models,model-butler-cicero,imported_source,Cicero,,,butler/cicero,
 models,model-bytedance-seed-doubao-embedding-vision,imported_source,Doubao Embedding Vision,,,bytedance-seed/doubao-embedding-vision,
-models,model-bytedance-seed-seed-1-6,reviewed,Seed 1.6,multimodal_language_model,,bytedance-seed/seed-1-6,2026-09-18
-models,model-bytedance-seed-seed-1-6-flash,reviewed,Seed 1.6 Flash,multimodal_language_model,,bytedance-seed/seed-1-6-flash,2026-09-18
-models,model-bytedance-seed-seed-1-6-vision,reviewed,Seed 1.6 Vision,multimodal_language_model,,bytedance-seed/seed-1-6-vision,2026-09-18
-models,model-bytedance-seed-seed-1-8,reviewed,Seed 1.8,multimodal_language_model,,bytedance-seed/seed-1-8,2026-09-18
+models,model-bytedance-seed-seed-1-6,reviewed,Seed 1.6,multimodal_language_model,,bytedance-seed/seed-1-6,2026-12-02
+models,model-bytedance-seed-seed-1-6-flash,reviewed,Seed 1.6 Flash,multimodal_language_model,,bytedance-seed/seed-1-6-flash,2026-12-02
+models,model-bytedance-seed-seed-1-6-vision,reviewed,Seed 1.6 Vision,multimodal_language_model,,bytedance-seed/seed-1-6-vision,2026-12-02
+models,model-bytedance-seed-seed-1-8,reviewed,Seed 1.8,multimodal_language_model,,bytedance-seed/seed-1-8,2026-12-02
 models,model-bytedance-seed-seed-2-0-code,reviewed,Seed 2.0 Code,language_model,,bytedance-seed/seed-2.0-code,2026-09-18
 models,model-bytedance-seed-seed-2-0-lite,reviewed,Seed 2.0 Lite,multimodal_language_model,,bytedance-seed/seed-2.0-lite,2026-09-18
 models,model-bytedance-seed-seed-2-0-mini,reviewed,Seed 2.0 Mini,multimodal_language_model,,bytedance-seed/seed-2.0-mini,2026-09-18
@@ -1473,7 +1473,7 @@ systems,paper-qa,reviewed,PaperQA,memory_system,active,,2026-10-10
 systems,paper2agent,reviewed,Paper2Agent,agent_system,active,,2026-09-18
 systems,paperclip,reviewed,Paperclip,agent_system,active,,2026-10-06
 systems,perplexity,reviewed,Perplexity,assistant_system,active,,2026-08-28
-systems,perplexity-computer,reviewed,Perplexity Computer,agent_system,active,,2026-08-28
+systems,perplexity-computer,reviewed,Perplexity Computer,agent_system,active,,2026-12-02
 systems,pgvector,reviewed,pgvector,memory_system,active,,2026-10-03
 systems,phantom,reviewed,Phantom,agent_system,active,,2026-10-06
 systems,pi,reviewed,Pi,agent_system,active,,2026-08-25
@@ -1541,7 +1541,7 @@ systems,vespa,reviewed,Vespa,memory_system,active,,2026-10-03
 systems,vibe-kanban,reviewed,Vibe Kanban,agent_system,archived,,2026-09-02
 systems,vibecode-pro-max-kit,reviewed,Vibecode Pro Max Kit,agent_system,active,,2026-09-18
 systems,warp,reviewed,Warp,agent_system,active,,2026-08-28
-systems,watsonx-orchestrate,reviewed,IBM watsonx Orchestrate,agent_system,active,,2026-08-30
+systems,watsonx-orchestrate,reviewed,IBM watsonx Orchestrate,agent_system,active,,2026-12-02
 systems,weaviate,reviewed,Weaviate,memory_system,active,,2026-08-23
 systems,wrenai,reviewed,WrenAI,agent_system,active,,2026-08-25
 systems,xerj,reviewed,xerj,memory_system,active,,2026-09-13

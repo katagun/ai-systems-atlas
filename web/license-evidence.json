@@ -2641,7 +2641,14 @@
           "scope": "Enterprise access to Perplexity services and product functionality",
           "kind": "web_terms",
           "url": "https://www.perplexity.ai/hub/legal/enterprise-terms-of-service",
-          "verified_at": "2026-08-28"
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Enterprise Computer use is subject to the supplemental Agentic-Specific Terms, including customer responsibility and oversight for delegated actions",
+          "kind": "web_terms",
+          "url": "https://www.perplexity.ai/hub/legal/enterprise-agentic-specific-terms",
+          "verified_at": "2026-12-02"
         }
       ]
     },
@@ -3480,24 +3487,24 @@
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Service Description i126-9451 for the watsonx Orchestrate cloud service, which embeds the AI technology terms",
+          "scope": "IBM's January 2024 watsonx Orchestrate Service Description i126-9451-11, issued by IBM UK through G-Cloud 14",
           "kind": "web_terms",
-          "url": "https://www.ibm.com/terms/?id=i126-9451",
-          "verified_at": "2026-08-30"
+          "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92284/698477046015506-service-definition-document-2024-04-23-1529.pdf",
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Cloud Services Agreement Z126-6304, the governing agreement named by the Service Description",
+          "scope": "IBM's published mapping of cloud accounts to the country-specific Cloud Services Agreement Z126-6304 and other applicable base agreements",
           "kind": "web_terms",
-          "url": "https://www.ibm.com/terms/?id=Z126-6304",
-          "verified_at": "2026-08-30"
+          "url": "https://cloud.ibm.com/docs/overview?locale=se&topic=overview-terms",
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "International Program License Agreement i125-3301-15, governing the proprietary Developer Edition program",
+          "scope": "IBM's standard International Program License Agreement i125-3301-15 text for the proprietary software program; Developer Edition-specific entitlements are separate",
           "kind": "web_terms",
-          "url": "https://www.ibm.com/terms/?id=i125-3301",
-          "verified_at": "2026-08-30"
+          "url": "https://public.dhe.ibm.com/ibmdl/export/pub/software/htp/zos/aqua3.4-offerings/rtc/7.1.0/update.site/license/license_en.html",
+          "verified_at": "2026-12-02"
         }
       ]
     },

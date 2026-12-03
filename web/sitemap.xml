@@ -208,7 +208,7 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-alibaba-qwen3-next-80b-a3b-instruct/</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-alibaba-qwen3-next-80b-a3b-thinking/</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-alibaba-qwq-32b/</loc><lastmod>2026-09-16</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-alibaba-qwq-plus/</loc><lastmod>2026-09-22</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-alibaba-qwq-plus/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-amazon-nova-2-lite/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-amazon-nova-lite/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-amazon-nova-micro/</loc><lastmod>2026-09-18</lastmod></url>
@@ -236,10 +236,10 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-baai-bge-m3/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-baidu-ernie-4-5-21b-a3b/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bfl-flux-2-dev/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-6-flash/</loc><lastmod>2026-09-18</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-6-vision/</loc><lastmod>2026-09-18</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-6/</loc><lastmod>2026-09-18</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-8/</loc><lastmod>2026-09-18</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-6-flash/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-6-vision/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-6/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-1-8/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-2-0-code/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-2-0-lite/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-2-0-mini/</loc><lastmod>2026-09-18</lastmod></url>
@@ -803,7 +803,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/paper-qa/</loc><lastmod>2026-10-10</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/paper2agent/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/paperclip/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/perplexity-computer/</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/perplexity-computer/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/perplexity/</loc><lastmod>2026-08-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/pgvector/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/phantom/</loc><lastmod>2026-10-06</lastmod></url>
@@ -872,7 +872,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/vibe-kanban/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/vibecode-pro-max-kit/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/warp/</loc><lastmod>2026-08-28</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/watsonx-orchestrate/</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/watsonx-orchestrate/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/weaviate/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/wrenai/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/xerj/</loc><lastmod>2026-09-13</lastmod></url>

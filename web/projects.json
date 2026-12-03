@@ -8043,8 +8043,8 @@
       "secondary_roles": [],
       "agent_relation": "agent_runtime",
       "status": "active",
-      "license_review_status": "verified",
-      "verified_at": "2026-08-30",
+      "license_review_status": "review_required",
+      "verified_at": "2026-12-02",
       "repo": null,
       "local_first": false,
       "human_editable": true,
@@ -8052,7 +8052,7 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": null,
+      "current_repo_note": "IBM licenses the runtime commercially. The archived IBM UK cloud service description and standard IBM program license are available. The current service terms depend on the account, and the public IBM Terms viewer did not expose them. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "pushed_at": null,
       "forks": null,
       "open_issues": null,
@@ -8127,7 +8127,8 @@
       "weaknesses": [
         "The open component is the client: the runtime that plans, routes, and selects collaborators is proprietary, so routing behavior can be observed through vendor traces but never read",
         "The vendor's own known-issues list documents tools running before required inputs arrive, repeated identical tool calls, and failed agent-to-agent transfers",
-        "The local Developer Edition is licensed to a single developer, cannot deploy, and still routes inputs and outputs through the vendor's cloud"
+        "The local Developer Edition is licensed to a single developer, cannot deploy, and still routes inputs and outputs through the vendor's cloud",
+        "Exact current service terms are account-specific and the public IBM Terms viewer only exposed a general landing page"
       ],
       "why_it_matters": "One of the few systems that puts agents from several vendors behind one registry, one policy layer, and one trace log, including on hardware the customer owns.",
       "licenses": [
@@ -13968,7 +13969,7 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": "This record covers the Computer digital-worker product, not Perplexity's answer engine, Comet browser, or inference API.",
+      "current_repo_note": "This record covers the Computer digital-worker product, not Perplexity's answer engine, Comet browser, or inference API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "score": {
         "task_reliability": 8.4,
         "tool_use": 9.0,
@@ -13992,7 +13993,7 @@
       ],
       "why_it_matters": "A prominent general work agent that combines Perplexity's research foundation with cross-application execution and asynchronous delegation.",
       "research_confidence": "medium",
-      "verified_at": "2026-08-28",
+      "verified_at": "2026-12-02",
       "licenses": [
         "LicenseRef-Proprietary"
       ],
