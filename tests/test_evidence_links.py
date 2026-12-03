@@ -786,6 +786,12 @@ class EvidenceLinkTests(unittest.TestCase):
         assert redirected is not None
         self.assertIsNone(redirected.get_header("Authorization"))
 
+    def test_gemini_api_terms_use_the_published_markdown(self) -> None:
+        self.assertEqual(
+            "https://aistudio.google.com/docs/terms.md",
+            check_evidence_links._fetch_url("https://ai.google.dev/gemini-api/terms"),
+        )
+
     def test_a_hub_target_waits_for_the_terms_review_without_fetching(self) -> None:
         hub = check_evidence_links.LinkTarget(
             url="https://huggingface.co/example/model",

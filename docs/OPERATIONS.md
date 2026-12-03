@@ -207,6 +207,8 @@ fetching. Until an entry holds that text, the checker fetches its page without c
 request headers. For the DEEP Robotics policy page, the checker uses the manufacturer’s
 public read-only form that loads the delivery and warranty terms and verifies the response
 contains warranty text. For other pages, an HTTP 304 can carry no body to store.
+Google AI Studio serves the cited Gemini API terms through a browser shell, so the
+checker reads Google's published Markdown for that document.
 When an evidence URL names a fragment, or its URL appears in the checker's
 `TERMS_SECTION_IDS` map, only that section is hashed: a heading and everything up to the next
 heading of the same or higher level, or the element carrying the id. If the id is missing

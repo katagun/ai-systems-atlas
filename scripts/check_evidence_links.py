@@ -52,6 +52,8 @@ TERMS_SECTION_IDS: dict[str, str] = {}
 # read-only form request. GET on the container page returns the navigation.
 DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
 DEEP_ROBOTICS_TERMS_ENDPOINT = "https://www.deeprobotics.cn/en/ajax/policyContent"
+GEMINI_API_TERMS_PAGE = "https://ai.google.dev/gemini-api/terms"
+GEMINI_API_TERMS_MARKDOWN = "https://aistudio.google.com/docs/terms.md"
 HUB_REVIEW_FILE = "hugging-face-evidence-terms.json"
 HUB_TERMS_URL = "https://huggingface.co/terms-of-service"
 HUB_WINDOW_SECONDS = 300
@@ -713,7 +715,9 @@ def _entry_drift_diff(entry: Mapping[str, Any]) -> list[str]:
 
 
 def _fetch_url(url: str) -> str:
-    """Prefer stable raw bytes for mutable GitHub and Hugging Face blob pages."""
+    """Read the publisher's text when the cited browser URL serves a wrapper."""
+    if url == GEMINI_API_TERMS_PAGE:
+        return GEMINI_API_TERMS_MARKDOWN
     parsed = urllib.parse.urlsplit(url)
     parts = parsed.path.strip("/").split("/")
     if parsed.hostname == "github.com" and len(parts) >= 5 and parts[2] == "blob":
