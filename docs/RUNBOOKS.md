@@ -405,6 +405,13 @@ log. A fresh clone needs its own installation. Update the installed worktree to 
 reviewed runner revision when its code changes. Recover reviewed terms baselines from a
 previous cache if available, following [Operations](OPERATIONS.md#evidence-links-and-terms-drift).
 
+If generation produced a committed refresh candidate and verification failed, repair
+and commit the candidate in the dedicated worktree. Run
+`uv run python scripts/weekly_refresh.py --verify-candidate /path/to/refresh-worktree`
+from the installed runner. This reruns the complete weekly verification and records
+the outcome for that candidate in the same state file. It does not fetch or reset the
+worktree while recovering the recorded run.
+
 Review license incidents, evidence-link or terms-drift
 signals, candidates, model candidates, OpenRouter leads, and the check summary before merging
 any refresh pull request. The refresh's check summary and the pull-request body both list a "Models awaiting a

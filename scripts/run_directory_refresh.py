@@ -485,14 +485,48 @@ def write_coverage_counts(checkout: Path) -> None:
         path.write_text(updated, encoding="utf-8")
 
 
+def verify_generated_candidate(run) -> int:
+    branch_code, branch = run(["git", "branch", "--show-current"], ROOT)
+    status_code, status = run(["git", "status", "--porcelain"], ROOT)
+    if branch_code or status_code or status.strip() or branch.strip() != REFRESH_BRANCH:
+        print(
+            "error: use the clean, dedicated refresh candidate branch", file=sys.stderr
+        )
+        return 1
+    base = f"origin/{DEFAULT_BRANCH}"
+    ancestor_code, _ = run(["git", "merge-base", "--is-ancestor", base, "HEAD"], ROOT)
+    history_code, history = run(["git", "log", "--format=%s", f"{base}..HEAD"], ROOT)
+    if (
+        ancestor_code
+        or history_code
+        or "chore(directory): local weekly refresh" not in history.splitlines()
+    ):
+        print(
+            "error: the candidate must contain a generated weekly refresh",
+            file=sys.stderr,
+        )
+        return 1
+    results = run_checks(run, github_token(run))
+    code, output = run(["git", "diff", "--check", base, "HEAD"], ROOT)
+    results.append(("committed candidate whitespace", code == 0, output))
+    print_check_summary(results)
+    return int(any(not ok for _, ok, _ in results))
+
+
 def main(argv: list[str] | None = None, *, run=shell) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--publish",
         action="store_true",
         help="push automation/directory-refresh and open or update its pull request",
+    )
+    mode.add_argument(
+        "--verify-candidate",
+        action="store_true",
+        help="rerun every check on a clean generated candidate in the refresh branch",
     )
     parser.add_argument(
         "--checkout",
@@ -534,6 +568,9 @@ def main(argv: list[str] | None = None, *, run=shell) -> int:
                     str(checkout),
                 ]
             return execute(command, checkout, env)
+
+    if args.verify_candidate:
+        return verify_generated_candidate(run)
 
     error = preflight(run)
     if error:

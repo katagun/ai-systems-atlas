@@ -65,7 +65,7 @@ def git(checkout: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=checkout, text=True).strip()
 
 
-def refresh_checkout(checkout: Path) -> int:
+def refresh_checkout(checkout: Path, *, verify_candidate: bool = False) -> int:
     branch = git(checkout, "branch", "--show-current")
     if branch not in ("", REFRESH_BRANCH) or git(checkout, "status", "--porcelain"):
         print(
@@ -73,29 +73,31 @@ def refresh_checkout(checkout: Path) -> int:
             file=sys.stderr,
         )
         return 1
-    git(checkout, "fetch", "--quiet", "--prune", "origin")
-    git(checkout, "checkout", "--quiet", "--detach", "origin/main")
-    subprocess.run(
-        ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
-        cwd=checkout,
-        check=True,
-    )
-    return subprocess.run(
-        [
-            "uv",
-            "run",
-            "python",
-            "-u",
-            str(ROOT / "scripts/run_directory_refresh.py"),
-            "--checkout",
-            str(checkout),
-        ],
-        cwd=checkout,
-        check=False,
-    ).returncode
+    command = [
+        "uv",
+        "run",
+        "python",
+        "-u",
+        str(ROOT / "scripts/run_directory_refresh.py"),
+        "--checkout",
+        str(checkout),
+    ]
+    if verify_candidate:
+        command.append("--verify-candidate")
+    else:
+        git(checkout, "fetch", "--quiet", "--prune", "origin")
+        git(checkout, "checkout", "--quiet", "--detach", "origin/main")
+        subprocess.run(
+            ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+            cwd=checkout,
+            check=True,
+        )
+    return subprocess.run(command, cwd=checkout, check=False).returncode
 
 
-def scheduled_run(checkout: Path, state_file: Path) -> int:
+def scheduled_run(
+    checkout: Path, state_file: Path, *, verify_candidate: bool = False
+) -> int:
     state_file.parent.mkdir(parents=True, exist_ok=True)
     with state_file.with_suffix(".lock").open("a", encoding="utf-8") as lock:
         try:
@@ -105,11 +107,13 @@ def scheduled_run(checkout: Path, state_file: Path) -> int:
             return 1
         state = load_document(state_file, default={})
         attempt = {"started_at": datetime.now(UTC).isoformat()}
+        if verify_candidate:
+            attempt["mode"] = "candidate_verification"
         state["latest"] = attempt
         write_json_atomic(state_file, state)
         print(f"Weekly refresh started at {attempt['started_at']}.", flush=True)
         try:
-            code = refresh_checkout(checkout)
+            code = refresh_checkout(checkout, verify_candidate=verify_candidate)
             if code == 0:
                 attempt["revision"] = git(checkout, "rev-parse", "HEAD")
         except (OSError, subprocess.CalledProcessError) as exc:
@@ -129,12 +133,22 @@ def main() -> int:
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--checkout", type=Path, help="run in this dedicated worktree")
     action.add_argument(
+        "--verify-candidate",
+        type=Path,
+        metavar="CHECKOUT",
+        help="verify the generated refresh candidate and record the result",
+    )
+    action.add_argument(
         "--status", action="store_true", help="report failed or missed runs"
     )
     args = parser.parse_args()
     state_file = args.state_dir / "status.json"
     if args.status:
         return show_status(state_file, datetime.now(UTC))
+    if args.verify_candidate:
+        return scheduled_run(
+            args.verify_candidate.resolve(), state_file, verify_candidate=True
+        )
     return scheduled_run(args.checkout.resolve(), state_file)
 
 
