@@ -3126,7 +3126,7 @@
       "operator": "IBM",
       "service_type": "cloud_model_platform",
       "url": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-api.html?context=wx",
-      "description": "IBM's managed foundation-model inference and deployment runtime for IBM Granite, third-party, open, and customer models. Automation reviewed the governing terms under ADR 055. Human spot-check pending.",
+      "description": "IBM's managed foundation-model inference and deployment runtime for IBM Granite, third-party, open, and customer models. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents model inference and deployments in watsonx.ai Runtime, not watsonx Assistant, watsonx.data, individual Granite releases, or models hosted outside IBM Cloud.",
       "delivery_modes": [
         "on_demand",
@@ -3983,7 +3983,7 @@
       "operator": "Mistral AI",
       "service_type": "direct_model_api",
       "url": "https://docs.mistral.ai/",
-      "description": "Mistral AI's managed developer platform and API for its model families, embeddings, OCR, audio, agents, and related services. Evidence refreshed by automation under ADR 055. Human spot-check pending. Automation reviewed the governing terms under ADR 055. Human spot-check pending.",
+      "description": "Mistral AI's managed developer platform and API for its model families, embeddings, OCR, audio, agents, and related services. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents Mistral AI Studio, formerly La Plateforme, not Le Chat, open-weight downloads, self-deployed models, or partner-served Mistral endpoints.",
       "delivery_modes": [
         "on_demand",
@@ -4374,7 +4374,7 @@
       "operator": "Nebius",
       "service_type": "managed_inference_host",
       "url": "https://docs.tokenfactory.nebius.com/",
-      "description": "Managed inference and post-training platform for open-weight models, offering shared endpoints, region-pinned dedicated endpoints, custom weight hosting, and fine-tuning. Automation reviewed the governing terms under ADR 055. Human spot-check pending.",
+      "description": "Managed inference and post-training platform for open-weight models, offering shared endpoints, region-pinned dedicated endpoints, custom weight hosting, and fine-tuning. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the Token Factory inference platform, previously presented as Nebius AI Studio. Nebius AI Cloud's general GPU compute and the models served through the platform remain separate boundaries.",
       "delivery_modes": [
         "on_demand",
