@@ -1,6 +1,6 @@
 collection,record_id,record_kind,name,type_value,status,source_id,verified_at
 inference,abliteration-ai,reviewed,abliteration.ai,direct_model_api,,,2026-09-01
-inference,ai21-studio,reviewed,AI21 Studio,direct_model_api,,,2026-08-28
+inference,ai21-studio,reviewed,AI21 Studio,direct_model_api,,,2026-12-02
 inference,aiml-api,reviewed,AI/ML API,routing_aggregator,,,2026-08-31
 inference,alibaba-cloud-model-studio,reviewed,Alibaba Cloud Model Studio,cloud_model_platform,,,2026-08-28
 inference,amazon-bedrock,reviewed,Amazon Bedrock,cloud_model_platform,,,2026-09-12
@@ -14,7 +14,7 @@ inference,chutes,reviewed,Chutes,managed_inference_host,,,2026-08-31
 inference,cloudflare-ai-gateway,reviewed,Cloudflare AI Gateway,routing_aggregator,,,2026-08-31
 inference,cloudflare-workers-ai,reviewed,Cloudflare Workers AI,cloud_model_platform,,,2026-08-28
 inference,cohere-api,reviewed,Cohere API,direct_model_api,,,2026-09-15
-inference,databricks-foundation-model-apis,reviewed,Databricks Foundation Model APIs,cloud_model_platform,,,2026-08-28
+inference,databricks-foundation-model-apis,reviewed,Databricks Foundation Model APIs,cloud_model_platform,,,2026-12-02
 inference,deepinfra,reviewed,DeepInfra,managed_inference_host,,,2026-09-12
 inference,deepseek-api,reviewed,DeepSeek API,direct_model_api,,,2026-09-12
 inference,eden-ai,reviewed,Eden AI,routing_aggregator,,,2026-08-31
@@ -43,7 +43,7 @@ inference,qiniu-ai-inference,reviewed,Qiniu AI Large-Model Inference,routing_agg
 inference,replicate,reviewed,Replicate,managed_inference_host,,,2026-09-12
 inference,requesty,reviewed,Requesty,routing_aggregator,,,2026-08-31
 inference,sakana-fugu,reviewed,Sakana Fugu,direct_model_api,,,2026-09-28
-inference,sambanova-cloud,reviewed,SambaNova Cloud,managed_inference_host,,,2026-08-28
+inference,sambanova-cloud,reviewed,SambaNova Cloud,managed_inference_host,,,2026-12-02
 inference,seekrflow-api,reviewed,SeekrFlow API,direct_model_api,,,2026-10-12
 inference,siliconflow-cn,reviewed,SiliconFlow (mainland China),managed_inference_host,,,2026-08-31
 inference,siliconflow-international,reviewed,SiliconFlow (international),managed_inference_host,,,2026-08-31
@@ -648,7 +648,7 @@ models,model-meta-llama-3-2-11b-vision-instruct,reviewed,Llama 3.2 11B Vision In
 models,model-meta-llama-3-2-1b,reviewed,Llama-3.2-1B,language_model,,meta/llama-3.2-1b,2026-12-02
 models,model-meta-llama-3-2-1b-instruct,reviewed,Llama-3.2-1B-Instruct,language_model,,,2026-10-06
 models,model-meta-llama-3-2-3b,reviewed,Llama-3.2-3B,language_model,,meta/llama-3.2-3b,2026-12-02
-models,model-meta-llama-3-2-3b-instruct,reviewed,Llama-3.2-3B-Instruct,language_model,,,2026-10-06
+models,model-meta-llama-3-2-3b-instruct,reviewed,Llama-3.2-3B-Instruct,language_model,,,2026-12-02
 models,model-meta-llama-3-2-90b-vision-instruct,imported_source,Llama-3.2-90B-Vision-Instruct,,,meta/llama-3.2-90b-vision-instruct,
 models,model-meta-llama-3-3-70b-instruct,reviewed,Llama-3.3-70B-Instruct,language_model,,meta/llama-3.3-70b-instruct,2026-09-11
 models,model-meta-llama-4-maverick-17b-instruct,reviewed,Llama 4 Maverick 17B Instruct,multimodal_language_model,,meta/llama-4-maverick-17b-instruct,2026-09-11
@@ -696,7 +696,7 @@ models,model-mindlab-macaron-v1-1-venti,imported_source,Macaron V1.1 Venti,,,min
 models,model-mindlab-macaron-v1-tall,imported_source,Macaron V1 Tall,,,mindlab/macaron-v1-tall,
 models,model-mindlab-macaron-v1-venti,imported_source,Macaron V1 Venti,,,mindlab/macaron-v1-venti,
 models,model-minimax-asr-1-0,imported_source,ASR 1.0,,,minimax/asr-1.0,
-models,model-minimax-image-01,reviewed,MiniMax image-01,image_generation_model,,minimax/image-01,2026-10-06
+models,model-minimax-image-01,reviewed,MiniMax image-01,image_generation_model,,minimax/image-01,2026-12-02
 models,model-minimax-image-01-live,imported_source,MiniMax image-01-live,,,minimax/image-01-live,
 models,model-minimax-minimax-01,reviewed,MiniMax-Text-01,language_model,,,2026-10-06
 models,model-minimax-minimax-h3,imported_source,MiniMax H3,,,minimax/MiniMax-H3,
@@ -923,7 +923,7 @@ models,model-openai-gpt-audio-mini,imported_source,GPT-Audio Mini,,,openai/gpt-a
 models,model-openai-gpt-image-1,imported_source,GPT-Image-1,,,openai/gpt-image-1,
 models,model-openai-gpt-image-1-5,imported_source,GPT-Image-1.5,,,openai/gpt-image-1.5,
 models,model-openai-gpt-image-1-mini,imported_source,GPT-Image-1 Mini,,,openai/gpt-image-1-mini,
-models,model-openai-gpt-image-2,reviewed,GPT-Image-2,image_generation_model,,openai/gpt-image-2,2026-10-06
+models,model-openai-gpt-image-2,reviewed,GPT-Image-2,image_generation_model,,openai/gpt-image-2,2026-12-02
 models,model-openai-gpt-image-2-5-flare,reviewed,GPT Image 2.5 Flare,image_generation_model,,openai/gpt-image-2.5-flare,2026-10-06
 models,model-openai-gpt-image-2-5-sunburst,reviewed,GPT Image 2.5 Sunburst,image_generation_model,,openai/gpt-image-2.5-sunburst,2026-10-06
 models,model-openai-gpt-image-2-6-flare,imported_source,GPT Image 2.6 Flare,,,openai/gpt-image-2.6-flare,
@@ -1129,9 +1129,9 @@ models,model-voyageai-voyage-code-4,imported_source,voyage-code-4,,,voyageai/voy
 models,model-voyageai-voyage-multimodal-3-5,imported_source,voyage-multimodal-3.5,,,voyageai/voyage-multimodal-3.5,
 models,model-whereisai-uae-large-v1,imported_source,UAE Large V1,,,whereisai/uae-large-v1,
 models,model-writer-palmyra-vision-7b,imported_source,Palmyra Vision 7B,,,writer/palmyra-vision-7b,
-models,model-writer-palmyra-x4,reviewed,Palmyra X4,language_model,,writer/palmyra-x4,2026-10-03
-models,model-writer-palmyra-x5,reviewed,Palmyra X5,multimodal_language_model,,writer/palmyra-x5,2026-10-03
-models,model-writer-palmyra-x6,reviewed,Palmyra X6,language_model,,,2026-10-03
+models,model-writer-palmyra-x4,reviewed,Palmyra X4,language_model,,writer/palmyra-x4,2026-12-02
+models,model-writer-palmyra-x5,reviewed,Palmyra X5,multimodal_language_model,,writer/palmyra-x5,2026-12-02
+models,model-writer-palmyra-x6,reviewed,Palmyra X6,language_model,,,2026-12-02
 models,model-xai-grok-4-1-fast,imported_source,Grok 4.1 Fast,,,xai/grok-4.1-fast,
 models,model-xai-grok-4-1-fast-reasoning,imported_source,Grok 4.1 Fast (Reasoning),,,xai/grok-4.1-fast-reasoning,
 models,model-xai-grok-4-20-0309-non-reasoning,reviewed,Grok 4.20 (Non-Reasoning),multimodal_language_model,,xai/grok-4.20-0309-non-reasoning,2026-09-18
@@ -1284,7 +1284,7 @@ systems,aihawk,reviewed,AIHawk,agent_system,active,,2026-09-30
 systems,aionui,reviewed,AionUi,agent_system,active,,2026-09-02
 systems,amazon-quick,reviewed,Amazon Quick,assistant_system,active,,2026-08-26
 systems,antigravity,reviewed,Google Antigravity,agent_system,active,,2026-09-14
-systems,antigravity-sdk,reviewed,Google Antigravity SDK,agent_system,active,,2026-09-12
+systems,antigravity-sdk,reviewed,Google Antigravity SDK,agent_system,active,,2026-12-02
 systems,anythingllm,reviewed,AnythingLLM,memory_system,active,,2026-09-13
 systems,appflowy,reviewed,AppFlowy,memory_system,active,,2026-09-13
 systems,artemis,reviewed,ARTEMIS,agent_system,active,,2026-10-06
@@ -1294,7 +1294,7 @@ systems,basic-memory,reviewed,Basic Memory,memory_system,active,,2026-08-23
 systems,bedrock-agentcore,reviewed,Amazon Bedrock AgentCore,agent_system,active,,2026-08-30
 systems,beeai-framework,reviewed,BeeAI Framework,agent_system,active,,2026-09-02
 systems,boop-agent,reviewed,Boop,agent_system,active,,2026-10-07
-systems,botpress-cloud,reviewed,Botpress Cloud,agent_system,active,,2026-08-31
+systems,botpress-cloud,reviewed,Botpress Cloud,agent_system,active,,2026-12-02
 systems,botsharp,reviewed,BotSharp,agent_system,active,,2026-10-07
 systems,browser-use,reviewed,Browser Use,agent_system,active,,2026-08-23
 systems,cain-agent,reviewed,Cain,agent_system,active,,2026-10-10
@@ -1323,7 +1323,7 @@ systems,crewai,reviewed,CrewAI,agent_system,active,,2026-08-23
 systems,crush,reviewed,Crush,agent_system,active,,2026-09-01
 systems,cua,reviewed,Cua,agent_system,active,,2026-08-28
 systems,cuawright,reviewed,CUAWright,agent_system,active,,2026-10-06
-systems,cursor,reviewed,Cursor,agent_system,active,,2026-09-03
+systems,cursor,reviewed,Cursor,agent_system,active,,2026-12-02
 systems,darwin-godel-machine,reviewed,Darwin Gödel Machine,agent_system,active,,2026-09-28
 systems,db-gpt,reviewed,DB-GPT,agent_system,active,,2026-08-25
 systems,deep-research-agent,reviewed,DeepResearchAgent,agent_system,active,,2026-10-07
@@ -1335,7 +1335,7 @@ systems,deer-flow,reviewed,DeerFlow,agent_system,active,,2026-09-01
 systems,dendron,reviewed,Dendron,memory_system,archived,,2026-09-02
 systems,desloppify,reviewed,Desloppify,agent_system,active,,2026-10-07
 systems,devin,reviewed,Devin,agent_system,active,,2026-08-25
-systems,devin-desktop,reviewed,Devin Desktop,agent_system,active,,2026-09-14
+systems,devin-desktop,reviewed,Devin Desktop,agent_system,active,,2026-12-02
 systems,devspace,reviewed,DevSpace,agent_system,active,,2026-10-07
 systems,dexter,reviewed,dexter,agent_system,active,,2026-09-01
 systems,dify,reviewed,Dify,agent_system,active,,2026-08-31
@@ -1364,8 +1364,8 @@ systems,goose,reviewed,Goose,agent_system,active,,2026-08-23
 systems,gpt-researcher,reviewed,GPT Researcher,agent_system,active,,2026-08-23
 systems,gptme,reviewed,gptme,agent_system,active,,2026-10-06
 systems,graphiti,reviewed,Graphiti,memory_system,active,,2026-08-23
-systems,grok,reviewed,Grok,assistant_system,active,,2026-08-26
-systems,grok-bot,reviewed,Grok Bot,agent_system,active,,2026-09-01
+systems,grok,reviewed,Grok,assistant_system,active,,2026-12-02
+systems,grok-bot,reviewed,Grok Bot,agent_system,active,,2026-12-02
 systems,grok-build,reviewed,Grok Build,agent_system,active,,2026-10-07
 systems,grok-cli,reviewed,grok-cli,agent_system,active,,2026-09-02
 systems,gstack,reviewed,GStack,agent_system,active,,2026-09-20

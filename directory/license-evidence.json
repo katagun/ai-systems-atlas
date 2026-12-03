@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-10-14",
+  "verified_at": "2026-12-02",
   "policy": "Each project records scoped evidence for every declared license or commercial term; repository evidence pins the reviewed Git blob SHA.",
   "entries": [
     {
@@ -209,10 +209,10 @@
         },
         {
           "license_id": "LicenseRef-Unclear",
-          "scope": "the compiled Antigravity runtime binary bundled only in the platform-specific PyPI wheels (google-antigravity), which is absent from the source repository and carries no separately stated license or terms on PyPI or in the repository",
+          "scope": "Compiled runtime bundled in the 0.1.24 wheels. The inspected macOS arm64 wheel contains package-level Apache 2.0 metadata and license text. It includes the localharness executable without a component-specific grant or corresponding source.",
           "kind": "web_terms",
-          "url": "https://pypi.org/project/google-antigravity/",
-          "verified_at": "2026-09-12"
+          "url": "https://pypi.org/project/google-antigravity/0.1.24/",
+          "verified_at": "2026-12-02"
         }
       ]
     },
@@ -348,10 +348,10 @@
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Terms of service for the hosted platform, last updated 2026-03-23",
+          "scope": "Botpress hosted platform terms, last updated September 2, 2026",
           "kind": "web_terms",
           "url": "https://botpress.com/legal/terms-of-service",
-          "verified_at": "2026-08-31"
+          "verified_at": "2026-12-02"
         }
       ]
     },
@@ -735,10 +735,10 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Cursor editor, CLI, Cloud Agents, and SDK under the Anysphere, Inc. terms of service last updated 2026-09-03; enterprise use is governed by the separately published master services agreement and data processing addendum",
+          "scope": "Cursor software, platform, APIs and related tools under the published Anysphere terms",
           "kind": "web_terms",
           "url": "https://cursor.com/terms-of-service",
-          "verified_at": "2026-09-03"
+          "verified_at": "2026-12-02"
         }
       ]
     },
@@ -864,10 +864,10 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Devin Desktop under the Cognition AI, Inc. platform terms of service last updated 2026-06-30, whose section 14 names the product \"Devin Desktop (fka Windsurf)\" and preserves an Exafunction, Inc. carve-out for users who licensed the predecessor; the legacy Windsurf terms URL now redirects to this document",
+          "scope": "Cognition platform terms governing Devin Desktop. Section 14 names Devin Desktop formerly Windsurf and includes a carve-out for users who licensed it under Exafunction, Inc.",
           "kind": "web_terms",
           "url": "https://cognition.com/legal/platform-terms-of-service",
-          "verified_at": "2026-09-03"
+          "verified_at": "2026-12-02"
         }
       ]
     },
@@ -1270,10 +1270,10 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Grok consumer service at grok.com and associated mobile applications, under consumer terms last updated September 11, 2026",
+          "scope": "Consumer access to Grok and its associated service functionality under the SpaceXSI consumer terms, last updated October 27, 2026",
           "kind": "web_terms",
           "url": "https://x.ai/legal/terms-of-service",
-          "verified_at": "2026-09-13"
+          "verified_at": "2026-12-02"
         }
       ]
     },
@@ -1283,10 +1283,10 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "xAI consumer terms of service governing the product and the autonomous actions it takes on a user's behalf, last updated September 11, 2026",
+          "scope": "Consumer access to Grok and its associated service functionality under the SpaceXSI consumer terms, last updated October 27, 2026",
           "kind": "web_terms",
           "url": "https://x.ai/legal/terms-of-service",
-          "verified_at": "2026-09-13"
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Proprietary",
@@ -1297,10 +1297,10 @@
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Anysphere terms of service, last updated August 13, 2026, which the product documentation designates for account authentication, backend retention, and account deletion",
+          "scope": "Anysphere terms governing the Cursor software and platform cited by Grok Bot's account integration",
           "kind": "web_terms",
           "url": "https://cursor.com/terms-of-service",
-          "verified_at": "2026-09-01"
+          "verified_at": "2026-12-02"
         }
       ]
     },

@@ -11,7 +11,7 @@
   <url><loc>https://peacefulcoexistance.com/blog/what-a-router-can-see/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/blog/what-does-your-agent-remember/</loc><lastmod>2026-09-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/abliteration-ai/</loc><lastmod>2026-09-01</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/inference-services/ai21-studio/</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/inference-services/ai21-studio/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/aiml-api/</loc><lastmod>2026-08-31</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/alibaba-cloud-model-studio/</loc><lastmod>2026-08-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/amazon-bedrock/</loc><lastmod>2026-09-12</lastmod></url>
@@ -25,7 +25,7 @@
   <url><loc>https://peacefulcoexistance.com/records/inference-services/cloudflare-ai-gateway/</loc><lastmod>2026-08-31</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/cloudflare-workers-ai/</loc><lastmod>2026-08-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/cohere-api/</loc><lastmod>2026-09-15</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/inference-services/databricks-foundation-model-apis/</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/inference-services/databricks-foundation-model-apis/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/deepinfra/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/deepseek-api/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/eden-ai/</loc><lastmod>2026-08-31</lastmod></url>
@@ -54,7 +54,7 @@
   <url><loc>https://peacefulcoexistance.com/records/inference-services/replicate/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/requesty/</loc><lastmod>2026-08-31</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/sakana-fugu/</loc><lastmod>2026-09-28</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/inference-services/sambanova-cloud/</loc><lastmod>2026-08-28</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/inference-services/sambanova-cloud/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/seekrflow-api/</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/siliconflow-cn/</loc><lastmod>2026-08-31</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/inference-services/siliconflow-international/</loc><lastmod>2026-08-31</lastmod></url>
@@ -338,7 +338,7 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-2-11b-vision-instruct/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-2-1b-instruct/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-2-1b/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-2-3b-instruct/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-2-3b-instruct/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-2-3b/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-3-3-70b-instruct/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-meta-llama-4-maverick-17b-instruct/</loc><lastmod>2026-09-11</lastmod></url>
@@ -353,7 +353,7 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-microsoft-mai-code-1-flash/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-microsoft-phi-4-mini/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-microsoft-phi-4/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-minimax-image-01/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-minimax-image-01/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-minimax-minimax-01/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-minimax-minimax-m1/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-minimax-minimax-m2-1/</loc><lastmod>2026-09-16</lastmod></url>
@@ -456,7 +456,7 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-audio/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-image-2-5-flare/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-image-2-5-sunburst/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-image-2/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-image-2/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-oss-120b/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-oss-20b/</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-openai-gpt-oss-safeguard-120b/</loc><lastmod>2026-09-18</lastmod></url>
@@ -509,9 +509,9 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-vispark-vision-medium/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-vispark-vision-small/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-vivgrid-viv-fast/</loc><lastmod>2026-09-22</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-writer-palmyra-x4/</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-writer-palmyra-x5/</loc><lastmod>2026-10-03</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/models/model-writer-palmyra-x6/</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-writer-palmyra-x4/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-writer-palmyra-x5/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-writer-palmyra-x6/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-xai-grok-4-20-0309-non-reasoning/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-xai-grok-4-20-0309-reasoning/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-xai-grok-4-20-multi-agent/</loc><lastmod>2026-10-06</lastmod></url>
@@ -614,7 +614,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/aihawk/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/aionui/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/amazon-quick/</loc><lastmod>2026-08-26</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/antigravity-sdk/</loc><lastmod>2026-09-12</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/antigravity-sdk/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/antigravity/</loc><lastmod>2026-09-14</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/anythingllm/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/appflowy/</loc><lastmod>2026-09-13</lastmod></url>
@@ -625,7 +625,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/bedrock-agentcore/</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/beeai-framework/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/boop-agent/</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/botpress-cloud/</loc><lastmod>2026-08-31</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/botpress-cloud/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/botsharp/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/browser-use/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/cain-agent/</loc><lastmod>2026-10-10</lastmod></url>
@@ -654,7 +654,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/crush/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/cua/</loc><lastmod>2026-08-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/cuawright/</loc><lastmod>2026-10-06</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/cursor/</loc><lastmod>2026-09-03</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/cursor/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/darwin-godel-machine/</loc><lastmod>2026-09-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/db-gpt/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/deep-research-agent/</loc><lastmod>2026-10-07</lastmod></url>
@@ -665,7 +665,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/deer-flow/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/dendron/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/desloppify/</loc><lastmod>2026-10-07</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/devin-desktop/</loc><lastmod>2026-09-14</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/devin-desktop/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/devin/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/devspace/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/dexter/</loc><lastmod>2026-09-01</lastmod></url>
@@ -695,10 +695,10 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/gpt-researcher/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/gptme/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/graphiti/</loc><lastmod>2026-08-23</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/grok-bot/</loc><lastmod>2026-09-01</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/grok-bot/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/grok-build/</loc><lastmod>2026-10-07</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/grok-cli/</loc><lastmod>2026-09-02</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/grok/</loc><lastmod>2026-08-26</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/grok/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/gstack/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/haystack/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/hermes-agent/</loc><lastmod>2026-08-28</lastmod></url>

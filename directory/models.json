@@ -19482,21 +19482,21 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available.",
+      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available. The citations use the versioned legal files from Meta's release repository. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Llama-3.2-Community",
-          "scope": "Llama-3.2-3B-Instruct weights, tokenizer, original checkpoints, and related Llama materials, reproduced in the gated model page",
+          "scope": "Llama-3.2-3B-Instruct weights, tokenizer, original checkpoints, and related Llama materials, published in Meta's Llama 3.2 release repository",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
-          "verified_at": "2026-10-06"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/LICENSE",
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Llama-3.2-AUP",
-          "scope": "Acceptable-use policy incorporated by reference into the Llama 3.2 Community License and reproduced in the gated model page",
+          "scope": "Acceptable-use policy incorporated by reference into the Llama 3.2 Community License and published in Meta's Llama 3.2 release repository",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
-          "verified_at": "2026-10-06"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/USE_POLICY.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the meta-llama/Llama-3.2-3B-Instruct release of September 25, 2024 at Hugging Face commit 0cb88a4f764b7a12671c53f0838cd831a0843b95. The base 3B model, the sibling size, the quantized SpinQuant and QLoRA variants Meta describes in the same card, fine-tunes, Meta-hosted products, and independent serving providers are separate model or service boundaries.",
@@ -19533,7 +19533,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-meta-llama-3-3-70b-instruct",
@@ -20818,14 +20818,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "image-01 is provided as a managed service under the MiniMax Open Platform Terms of Service (effective March 30, 2026), which bar reverse engineering and attempts to extract source code from the services and bar reselling or distributing the services outside integrated applications. No model weights are licensed for self-operation, and no weights repository for image-01 appears in the developer's Hugging Face organization listing.",
+      "license_note": "image-01 is provided as a managed service under the MiniMax Open Platform Terms of Service (effective March 30, 2026), which bar reverse engineering and attempts to extract source code from the services and bar reselling or distributing the services outside integrated applications. No model weights are licensed for self-operation, and no weights repository for image-01 appears in the developer's Hugging Face organization listing. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-MiniMax-Platform-Terms",
           "scope": "Access to image-01 through the MiniMax Open Platform under the Terms of Service",
           "kind": "web_terms",
-          "url": "https://www.minimax.io/platform/protocol/terms-of-service",
-          "verified_at": "2026-10-06"
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the image-01 image generation model released February 15, 2025 and served on the MiniMax Open Platform under the model name image-01. The MiniMax video, speech, and music models, the M-series language models, the MiniMax Agent product, and reseller surfaces remain separate boundaries.",
@@ -20875,8 +20875,8 @@
         {
           "kind": "web",
           "label": "MiniMax Open Platform Terms of Service",
-          "url": "https://www.minimax.io/platform/protocol/terms-of-service",
-          "verified_at": "2026-10-06"
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -20886,7 +20886,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-minimax-minimax-m1",
@@ -23409,6 +23409,12 @@
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/642b11e327e4878e88275a2e0bb5ac4ee8bd1296/models/mistral/mistral-large-4.toml",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral lifecycle table for the retired preview and active Large 4 version",
+          "url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
           "verified_at": "2026-12-02"
         }
       ],
@@ -32910,7 +32916,7 @@
       "name": "GPT-Image-2",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
-      "description": "OpenAI's image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the gpt-image-2 ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights.",
+      "description": "OpenAI's image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the gpt-image-2 ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -33013,16 +33019,22 @@
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/f9f2057be3c620898b6eaaca91dbbf75176043ae/models/openai/gpt-image-2.toml",
           "verified_at": "2026-10-06"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI safety assessment for the separate ChatGPT Images 2.0 deployment",
+          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-0/preparedness-framework-image-specific-capability-assessment-and-safeguards",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-02",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
-          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-0/",
-          "verified_at": "2026-10-09",
+          "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -39392,14 +39404,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Palmyra X4 is served, not distributed; the governing terms are Writer's API and product terms, with a model card on Amazon Bedrock documenting the serving lifecycle and a published deprecation date of December 14, 2026.",
+      "license_note": "Palmyra X4 is served, not distributed; the governing terms are Writer's API and product terms, with a model card on Amazon Bedrock documenting the serving lifecycle and a published deprecation date of December 14, 2026. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Writer-API-Terms",
           "scope": "Palmyra X4 served API model under Writer API and product terms; Bedrock card documents the serving lifecycle",
           "kind": "web_terms",
-          "url": "https://writer.com/legal/",
-          "verified_at": "2026-10-03"
+          "url": "https://writer.com/legal/platform-services/",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Palmyra X4 API model line launched September 2024 with the palmyra-x4 API identifier, served through Writer and Amazon Bedrock, and scheduled for deprecation on December 14, 2026. Writer documents Palmyra X6 as the migration target. Palmyra X5 is a separate line also scheduled for deprecation.",
@@ -39436,7 +39448,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-writer-palmyra-x5",
@@ -39488,14 +39500,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Palmyra X5 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch and serving documentation, a Bedrock model card, and a published deprecation date of December 14, 2026.",
+      "license_note": "Palmyra X5 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch and serving documentation, a Bedrock model card, and a published deprecation date of December 14, 2026. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Writer-API-Terms",
           "scope": "Palmyra X5 served API model under Writer API and product terms; Bedrock card documents the serving lifecycle",
           "kind": "web_terms",
-          "url": "https://writer.com/legal/",
-          "verified_at": "2026-10-03"
+          "url": "https://writer.com/legal/platform-services/",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Palmyra X5 API model line launched April 28, 2025 with the palmyra-x5 API identifier, served through Writer and Amazon Bedrock and scheduled for deprecation on December 14, 2026. Writer documents Palmyra X6 as the migration target. Palmyra X4 is a separate deprecating line.",
@@ -39532,7 +39544,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-writer-palmyra-x6",
@@ -39582,14 +39594,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Palmyra X6 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch documentation and a published model catalog covering pricing, context limits, and family-level deprecation policy.",
+      "license_note": "Palmyra X6 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch documentation and a published model catalog covering pricing, context limits, and family-level deprecation policy. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Writer-API-Terms",
           "scope": "Palmyra X6 served API model under Writer API and product terms",
           "kind": "web_terms",
-          "url": "https://writer.com/legal/",
-          "verified_at": "2026-10-03"
+          "url": "https://writer.com/legal/platform-services/",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Palmyra X6 API model line launched August 13, 2026 with the palmyra-x6 API identifier and documented as Writer's default agentic model on the Writer API. Palmyra X4 and X5 are separate deprecating lines.",
@@ -39626,7 +39638,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-xai-grok-4-20-0309-non-reasoning",
