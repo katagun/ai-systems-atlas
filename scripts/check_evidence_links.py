@@ -85,6 +85,10 @@ RENDERED_TERMS = {
         "Meta Subscription Terms of Service",
     ),
     "https://www.facebook.com/terms": ("body", "Meta Products"),
+    "https://www.perplexity.ai/hub/legal/terms-of-service": (
+        "article",
+        "Perplexity Terms of Service",
+    ),
 }
 HUB_REVIEW_FILE = "hugging-face-evidence-terms.json"
 HUB_TERMS_URL = "https://huggingface.co/terms-of-service"
@@ -750,6 +754,8 @@ def _fetch_url(url: str) -> str:
     """Read the publisher's text when the cited browser URL serves a wrapper."""
     if url == GEMINI_API_TERMS_PAGE:
         return GEMINI_API_TERMS_MARKDOWN
+    if url == "https://docs.cohere.com/docs/cohere-labs-acceptable-use-policy":
+        return f"{url}.md"
     parsed = urllib.parse.urlsplit(url)
     parts = parsed.path.strip("/").split("/")
     if parsed.hostname == "pypi.org" and len(parts) == 3 and parts[0] == "project":
