@@ -7,7 +7,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITORIAL_FIELDS_TABLE = re.compile(
-    r"^## Human-owned editorial fields.*?^\| Collection \| Editorial fields \|"
+    r"^## Editorial fields.*?^\| Collection \| Editorial fields \|"
     r".*?^\|[-| ]+\|\n(?P<rows>(?:^\|.*\|\n?)+)",
     re.DOTALL | re.MULTILINE,
 )
@@ -258,7 +258,7 @@ class DocumentationTests(unittest.TestCase):
         text = (ROOT / "docs" / "DATA_MODEL.md").read_text(encoding="utf-8")
         table = EDITORIAL_FIELDS_TABLE.search(text)
         self.assertIsNotNone(
-            table, "docs/DATA_MODEL.md lost its human-owned editorial fields table"
+            table, "docs/DATA_MODEL.md lost its editorial fields table"
         )
         assert table is not None
         return [

@@ -2638,7 +2638,7 @@ function renderTraitCooccurrence() {
       + table(`cooccur-provider-deployment-${family.id}`, `Provider relationship by deployment for ${family.name}. Counts and percentages of the family's ${family.count} active systems; deployment columns overlap. Systems without a reviewed relationship stay in Not recorded and are never inferred into a group.`,
         "Provider relationship", pdRows, cooccur.deployments);
   }).join("");
-  return `<div class="explore-section-heading access-matrix-section"><h3>How traits combine within families</h3><p>Counts and percentages of each family's active systems, with unknown coverage beside every percentage. Local-first and provider rows are exclusive; deployment columns overlap. Local-first and deployment counts link to the exact Systems list; provider members disclose in place and open record dialogs.</p></div>${sections}`;
+  return `<div class="explore-section-heading access-matrix-section"><h3>How traits combine within families</h3><p>Percentages use each family's full active total. Local-first and provider relationship each have a “Not recorded” group for missing values. Deployment columns overlap. Follow a linked count to browse matching systems or expand a provider cell to open its records here.</p></div>${sections}`;
 }
 
 function modelAccessURL(distribution, sourceModel = "") {
@@ -2742,17 +2742,20 @@ function renderLabRelationships() {
     ? `<p>${summary.labless.length} labs have no reviewed releases: ${summary.labless.map(row => `<button type="button" class="link-button" data-open-lab="${escapeHTML(row.id)}">${escapeHTML(row.name)}</button>`).join(" · ")}</p>`
     : "";
   const unmatched = summary.unmatched.length
-    ? `<p>Developer strings matching no lab: ${summary.unmatched.map(escapeHTML).join(", ")}.</p>`
-    : "<p>Every reviewed developer string matches exactly one lab.</p>";
+    ? `<p>Developer names matching no lab: ${summary.unmatched.map(escapeHTML).join(", ")}.</p>`
+    : "";
   const shared = summary.shared.length
-    ? `<p>Developer strings matching several labs: ${summary.shared.map(escapeHTML).join(", ")}.</p>`
+    ? `<p>Developer names matching several labs: ${summary.shared.map(escapeHTML).join(", ")}.</p>`
+    : "";
+  const completeCoverage = !summary.unmatched.length && !summary.shared.length
+    ? "<p>Every reviewed developer name matches exactly one lab.</p>"
     : "";
   $("#lab-relationships-content").innerHTML = `
     <table class="access-matrix">
-      <caption>Reviewed releases by developing lab. Each release appears in exactly one row; rows sum to ${summary.total}.</caption>
+      <caption>Reviewed releases by exact match to the developing lab's catalog names.</caption>
       <thead><tr><th scope="col">Lab</th><th scope="col">Reviewed releases</th><th scope="col">Models.dev namespaces</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>${labless}${unmatched}${shared}`;
+    </table>${labless}${unmatched}${shared}${completeCoverage}`;
 }
 
 // One grid of installables: unscored packs beside scored host-installed
@@ -3422,42 +3425,60 @@ function renderTaxonomy() {
     ["What the developer states", state.taxonomy.flag_determinations || []],
     ["What a statement covers", state.taxonomy.flag_scopes || []],
   ];
+  const scoreGroup = (profile, lede) => [
+    profile.name,
+    profile.dimensions.map(item => ({ name: `${label(item.id)} · ${Math.round(item.weight * 100)}%`, definition: item.definition })),
+    { lede },
+  ];
   const groups = [
     ["System families", state.taxonomy.system_families], ...roleGroups,
     ["Collection symbols", AppCore.COLLECTIONS.map(entry => ({ name: entry.name, definition: entry.meaning, emblem: AppCore.collectionEmblem(entry), family: "type" })), { lede: "Navigation symbols identify collections. Card badges describe individual records; shared artwork does not imply the same record type." }],
     ...badgeGroups,
     ["Model artifact licensing", AppCore.modelLicenseCategories(state.taxonomy.source_models), { lede: "These labels describe reviewed release artifacts and mandatory terms, not training code or training data openness. Downloadable weights are a separate access fact. Imported records have reported licenses only." }],
-    ["AI relationship", state.taxonomy.agent_relations], ["Architecture", state.taxonomy.architectures],
+    ["AI relationship", state.taxonomy.agent_relations], ["Provider relationships", state.taxonomy.provider_relationships],
+    ["Model backends", state.taxonomy.model_backends], ["Architecture", state.taxonomy.architectures],
     ["Retrieval modes", state.taxonomy.retrieval_modes], ["Capture modes", state.taxonomy.capture_modes],
     ["Memory lifecycle", state.taxonomy.memory_lifecycle], ["Agent interfaces", state.taxonomy.agent_interfaces],
     ["Execution boundaries", state.taxonomy.execution_boundaries], ["Agent capabilities", state.taxonomy.agent_capabilities],
     ["Deployment modes", state.taxonomy.deployment_modes], ["Project statuses", state.taxonomy.project_statuses],
     ["Provenance levels", state.taxonomy.provenance_levels], ["Research confidence", state.taxonomy.research_confidence_levels],
-    ["Source models", state.taxonomy.source_models], ["Inference service types", state.taxonomy.inference_service_types],
+    ["Source models", state.taxonomy.source_models, { lede: "This classification describes the software and terms within the reviewed product boundary. Model releases use the artifact labels above." }],
+    ["License review statuses", state.taxonomy.license_review_statuses.map(item => ({
+      ...item,
+      definition: {
+        verified: "Reviewed evidence supports the recorded license.",
+        declared: "At least one material model license rests on the publisher’s declaration. Check the record for its scope.",
+        review_required: "Evidence needs review. The record keeps its reviewed classification while the evidence is checked.",
+      }[item.id],
+    }))],
+    ...state.taxonomy.score_profiles.map(profile => scoreGroup(profile)),
+    ["Inference service types", state.taxonomy.inference_service_types],
     ["Inference delivery modes", state.taxonomy.inference_delivery_modes], ["Inference model sources", state.taxonomy.inference_model_sources],
     ["Inference API styles", state.taxonomy.inference_api_styles],
-    ["Inference-service score", state.taxonomy.inference_service_score_profile.dimensions.map(item => ({name: `${label(item.id)} · ${Math.round(item.weight * 100)}%`, definition: item.definition}))],
+    ["Trust property statuses", state.taxonomy.trust_property_statuses],
+    scoreGroup(state.taxonomy.inference_service_score_profile, "This profile evaluates the documented serving operation and its controls. Model quality, current price, and transient performance are outside its scope."),
     ["Local runtime types", state.taxonomy.local_runtime_types],
     ["Runtime accelerators", state.taxonomy.runtime_accelerators],
     ["Runtime model formats", state.taxonomy.runtime_model_formats],
     ["Runtime serving modes", state.taxonomy.runtime_serving_modes],
     ["Runtime deployment surfaces", state.taxonomy.runtime_deployment_surfaces],
-    ["Local-runtime score", state.taxonomy.local_runtime_score_profile.dimensions.map(item => ({name: `${label(item.id)} · ${Math.round(item.weight * 100)}%`, definition: item.definition}))],
+    scoreGroup(state.taxonomy.local_runtime_score_profile, "This profile evaluates documented self-operated inference. Throughput, latency, and hardware cost are outside its scope."),
     ["Model types", state.taxonomy.model_types],
     ["Model modalities", state.taxonomy.model_modalities],
     ["Model distribution modes", state.taxonomy.model_distribution_modes],
-    ["Model-access score", state.taxonomy.model_score_profile.dimensions.map(item => ({name: `${label(item.id)} · ${Math.round(item.weight * 100)}%`, definition: item.definition}))],
+    scoreGroup(state.taxonomy.model_score_profile, "This profile evaluates how you can obtain and deploy a release. Quality, benchmarks, price, performance, and safety rankings are outside its scope."),
     ...flagGroups,
     ["Specification types", state.taxonomy.specification_types],
     ["Specification scopes", state.taxonomy.specification_scopes], ["Specification statuses", state.taxonomy.specification_statuses],
     ["Pack types", state.taxonomy.pack_types], ["Pack hosts", state.taxonomy.pack_hosts],
     ["Pack install mechanisms", state.taxonomy.pack_install_mechanisms],
-    ["Lab types", state.taxonomy.lab_types], ["Lab channels", state.taxonomy.lab_channel_kinds],
+    ["Lab types", state.taxonomy.lab_types], ["Lab admission bases", state.taxonomy.lab_admission_bases],
+    ["Lab channels", state.taxonomy.lab_channel_kinds],
     ["Robot forms", state.taxonomy.robot_form_factors], ["How a robot uses AI", state.taxonomy.robot_ai_bases], ["Robot availability", state.taxonomy.robot_availability],
     ["Kinds of model a robot maker names", state.taxonomy.robot_model_kinds], ["Robot terms", state.taxonomy.robot_terms_kinds],
     ["Licenses and terms", state.taxonomy.licenses]
   ];
-  $("#taxonomy-content").innerHTML = groups.map(([name, items, extra = {}]) => `<section class="taxonomy-group"${extra.badgeFamily ? ` data-badge-family="${escapeHTML(extra.badgeFamily)}"` : ""}${extra.reviewedFlags ? " data-reviewed-flags" : ""}><h2>${escapeHTML(name)}</h2>${extra.lede ? `<p class="taxonomy-lede">${escapeHTML(extra.lede)}</p>` : ""}<div class="taxonomy-grid">${items.map(item => `<article class="taxonomy-item"${item.family ? ` data-family="${escapeHTML(item.family)}"` : ""}>${item.emblem || ""}<strong>${escapeHTML(item.name)}</strong><p>${escapeHTML(item.definition || item.note || "An explicit comparison trait.")}</p></article>`).join("")}</div></section>`).join("");
+  $("#taxonomy-content").innerHTML = groups.map(([name, items, extra = {}]) => `<section class="taxonomy-group"${extra.badgeFamily ? ` data-badge-family="${escapeHTML(extra.badgeFamily)}"` : ""}${extra.reviewedFlags ? " data-reviewed-flags" : ""}><h2>${escapeHTML(name)}</h2>${extra.lede ? `<p class="taxonomy-lede">${escapeHTML(extra.lede)}</p>` : ""}<div class="taxonomy-grid">${items.map(item => `<article class="taxonomy-item"${item.family ? ` data-family="${escapeHTML(item.family)}"` : ""}>${item.emblem || ""}<strong>${escapeHTML(item.name)}</strong>${item.definition || item.note ? `<p>${escapeHTML(item.definition || item.note)}</p>` : ""}</article>`).join("")}</div></section>`).join("");
 }
 
 // Every record dialog is the same frame — find the record, paint one content

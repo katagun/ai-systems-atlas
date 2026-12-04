@@ -1,6 +1,6 @@
 # Models
 
-Use this document for provider-independent model discovery, reviewed language-model releases, models.dev ingestion, the OpenRouter cross-check, and the `model_access` score profile. The complete automated source snapshot is `directory/models-dev.json`, the canonical reviewed collection is `directory/models.json`, and the workflow queue is `directory/model-candidates.json` and is never published. The OpenRouter cross-check's leads, in `directory/openrouter-model-leads.json`, are never published either.
+Use this document for provider-independent model discovery, reviewed releases, models.dev ingestion, the OpenRouter cross-check, and the `model_access` score profile. The complete automated source snapshot is `directory/models-dev.json` and the canonical reviewed collection is `directory/models.json`. The `directory/model-candidates.json` queue and `directory/openrouter-model-leads.json` are repository workflow files.
 
 ## Record boundary
 
@@ -12,7 +12,7 @@ A model record represents one identifiable model release independently of where 
 - an assistant, agent, or memory product built on the model;
 - a downstream quantization, repackaging, fine-tune, or hosted endpoint unless that artifact has its own reviewed release boundary.
 
-Models therefore do not receive `system_family`, `primary_role`, or a system-family score. Every commit-pinned models.dev source record participates in the mixed Directory for common discovery, visibly labeled as imported until Atlas review is complete. Models remains a sibling specialist view; only reviewed releases carry the dedicated profile used for scoring, filtering, and comparison.
+Models use their own taxonomy and score profile. The Models collection opens on reviewed releases and offers a Review filter for imported records. Everything also includes both reviewed releases and imported models.dev records. The dedicated access score and comparison apply to reviewed releases.
 
 A models.dev source record is not an Atlas editorial conclusion. It carries only source-attributed identity, modality, capability, limit, date, license-label, open-weight, and link fields. It has no Atlas model type, distribution conclusion, source-model classification, license evidence, score, or `verified_at`. When a reviewed record has the same `source_id`, the UI overlays that reviewed record on the source row instead of showing a duplicate. A reviewed record whose `source_id` is `null` was reviewed before models.dev listed the release; it overlays a source row with the same `id` once one appears.
 
@@ -51,7 +51,7 @@ Imported `source_metadata` preserves only these provider-independent facts:
 
 The importer reduces text, image, audio, and video MIME formats to their Atlas modalities and maps `application/pdf` to `pdf`. It maps the upstream output values `decision` and `reranking` to `text` under ADR 056. Multiple formats in one modality appear once. Benchmarks and prices are not copied. A models.dev license string is a review lead only; it never becomes an Atlas `licenses` or `source_model` conclusion automatically.
 
-Every source record is published in `models-dev.json`. Reviewed `source_id` values are removed from the queue, but the importer never creates, edits, or deletes a reviewed model. It cannot change descriptions, boundaries, licenses, evidence, scores, `verified_at`, or any other human-owned field. The web projection combines the complete source snapshot with reviewed records by `source_id` (or by `id` for a record with no `source_id` yet); imported rows remain unscored and explicitly unreviewed.
+Every source record is published in `models-dev.json`. Reviewed `source_id` values are excluded from the queue. The importer updates the reviewed envelope's source pin alongside the source snapshot and leaves individual reviews to the collection review workflow. The web projection combines the snapshot and reviews by `source_id`, or by `id` for a reviewed record with no `source_id`. The remaining imported rows are unscored.
 
 ## OpenRouter cross-check
 
@@ -86,9 +86,9 @@ A lead that models.dev later lists becomes an ordinary queue candidate, and the 
 
 ## Artifact licensing labels
 
-`source_model` remains the human-reviewed classification of the represented release artifacts and every mandatory license or access term. Model UI labels come from `source_models[].model_name` and `model_definition` in the taxonomy, distinct from the software-scoped names for systems and runtimes. `open_source` displays as **Open-licensed artifacts**; downloadable weights remain a separate distribution fact. The exact licenses and release boundary remain visible.
+`source_model` remains the Atlas classification of the represented release artifacts and every mandatory license or access term. Model UI labels come from `source_models[].model_name` and `model_definition` in the taxonomy, distinct from the software-scoped names for systems and runtimes. `open_source` displays as **Open-licensed artifacts**; downloadable weights remain a separate distribution fact. The exact licenses and release boundary remain visible.
 
-This does not attest the openness of training code, training data, or the complete AI system, and does not claim an assessment against the OSI Open Source AI Definition. No reviewed record is reclassified by this presentation change. A stronger claim requires an explicit evidence standard and human review; imported license strings never become reviewed conclusions. [ADR 047](adr/047-badges-identify-record-facts-and-licensing-stays-scoped-text.md) records the decision. Cards, filters, Explore, comparisons, dialogs, Taxonomy, and share pages must use the same model-specific names and scope.
+This does not attest the openness of training code, training data, or the complete AI system, and does not claim an assessment against the OSI Open Source AI Definition. No reviewed record is reclassified by this presentation change. A stronger claim requires an explicit evidence standard and a complete review; imported license strings never become reviewed conclusions. [ADR 047](adr/047-badges-identify-record-facts-and-licensing-stays-scoped-text.md) records the decision. Cards, filters, Explore, comparisons, dialogs, Taxonomy, and share pages must use the same model-specific names and scope.
 
 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) lets reviewers record a named license that the publisher declares for the artifacts. Use the **Publisher-declared license** status where a material license rests solely on a tag or statement. When a Hugging Face repository serves the license text, use scoped `hub_blob` evidence with the full commit and file SHA-256. The existing license-clarity rubric scores declarations below pinned license text.
 
@@ -114,7 +114,7 @@ uv run python scripts/promote_model_candidate.py apply model-review.json
 uv run python scripts/regenerate.py
 ```
 
-`init` copies only the candidate ID, attributed `source_metadata`, and exact commit-pinned models.dev evidence URL. It deliberately leaves all human-owned classifications, license conclusions, prose, scores, evidence dates, and review dates incomplete. It also scaffolds one blank `maker_risk_safeguards` flag entry, which fails validation until it is completed in an examined state. Complete the draft from authoritative sources before running `check`.
+`init` copies only the candidate ID, attributed `source_metadata`, and exact commit-pinned models.dev evidence URL. It deliberately leaves all reviewed classifications, license conclusions, prose, scores, evidence dates, and review dates incomplete. It also scaffolds one blank `maker_risk_safeguards` flag entry, which fails validation until it is completed in an examined state. Complete the draft from authoritative sources before running `check`.
 
 `check` is read-only. Both `check` and `apply` refuse changed imported metadata, duplicate source IDs, cross-collection ID collisions, an unverified license review, missing authoritative-model or pinned-source evidence, a missing examined `maker_risk_safeguards` flag, stale or future review dates, invalid taxonomy values, and incomplete or incorrectly calculated scores. `apply` preflights the complete proposed model collection and remaining queue before writing either canonical file; it removes only the reviewed candidate and does not change the queue's import-snapshot timestamp. It never fetches evidence or makes an editorial conclusion. Commit the completed review draft only if it is useful review history; it is not a catalog input after promotion.
 
@@ -189,6 +189,6 @@ The score asks how clearly a model can be obtained, governed, deployed, and trac
 
 ## Attribution
 
-The published provider-independent source snapshot is derived from models.dev under its MIT License; the required notice is preserved in `third_party/models.dev-LICENSE.txt`. Atlas classification, prose, scores, and reviewed evidence remain distinct human-authored catalog material under `LICENSE-DATA`. `source_metadata` on a record with `source_id: null` is hand-authored Atlas material under `LICENSE-DATA`, not models.dev data. Nothing derived from OpenRouter is published: the unpublished leads file names OpenRouter and its terms URL as its source, and a lead never enters `source_metadata`.
+The published provider-independent source snapshot is derived from models.dev under its MIT License; the required notice is preserved in `third_party/models.dev-LICENSE.txt`. Atlas classification, prose, scores, and reviewed evidence remain distinct Atlas-authored catalog material under `LICENSE-DATA`. `source_metadata` on a record with `source_id: null` is Atlas-authored material under `LICENSE-DATA`, not models.dev data. Nothing derived from OpenRouter is published: the unpublished leads file names OpenRouter and its terms URL as its source, and a lead never enters `source_metadata`.
 
 See [ADR 025](adr/025-model-releases-are-independent-curated-records.md) for the reviewed-record boundary, [ADR 027](adr/027-complete-models-dev-source-catalog-is-published.md) for the source/review split, [ADR 038](adr/038-reviewed-models-may-precede-their-models-dev-source-row.md) for releases models.dev does not list, [ADR 039](adr/039-openrouter-is-an-unpublished-cross-check-for-models-dev-gaps.md) for the OpenRouter cross-check, and `DATA_MODEL.md` for the exact JSON shapes.

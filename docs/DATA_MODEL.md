@@ -4,13 +4,13 @@ Use this reference when editing JSON or code that consumes it. Taxonomy rational
 
 ## Canonical and published data
 
-`directory/` is canonical. The browser consumes synchronized copies of twelve files:
+`directory/` is canonical. `PUBLISHED_DATA` in `scripts/catalog.py` defines which files are synchronized to `web/`.
 
 | Canonical file | Purpose | Published to `web/` |
 |---|---|---|
 | `projects.json` | Reviewed catalog and editorial scores | Yes |
 | `taxonomy.json` | Enums, source models, licenses, and score profiles | Yes |
-| `license-evidence.json` | Scoped reviewed license and terms evidence | Yes |
+| `license-evidence.json` | Scoped reviewed license and terms evidence for systems in `projects.json` | Yes |
 | `exclusions.json` | Reviewed scope-boundary decisions | Yes |
 | `specifications.json` | Reviewed, unscored interoperability artifacts and evidence | Yes |
 | `inference-services.json` | Reviewed managed inference services, dedicated service scores, and evidence | Yes |
@@ -18,22 +18,23 @@ Use this reference when editing JSON or code that consumes it. Taxonomy rational
 | `models.json` | Reviewed provider-independent model releases, dedicated access scores, and evidence | Yes |
 | `models-dev.json` | Complete commit-pinned models.dev source snapshot with no Atlas conclusions | Yes |
 | `packs.json` | Reviewed, unscored agent packs recorded for what a host installs | Yes |
-| `labs.json` | Reviewed, unscored labs that develop the reviewed model releases, joined to the rest of the catalog by name | Yes |
+| `labs.json` | Unscored organizations admitted through reviewed models, systems, robots, or a first-party frontier-model announcement | Yes |
 | `robots.json` | Reviewed, unscored AI robots recorded for what their maker documents — the models it names or the way it lets you run your own, hardware, availability, and terms | Yes |
 | `candidates.json` | Provisional discovery and migration queue | No |
-| `model-candidates.json` | Imported models.dev discovery metadata awaiting complete human review | No |
-| `model-dispositions.json` | Durable human hold and exclusion decisions for models.dev source IDs | No |
+| `model-candidates.json` | Imported models.dev discovery metadata awaiting complete Atlas review | No |
+| `model-dispositions.json` | Durable hold and exclusion decisions for models.dev source IDs | No |
 | `openrouter-model-leads.json` | OpenRouter cross-check leads: releases OpenRouter lists that Atlas does not yet represent, identifiers only | No |
-| `openrouter-model-dispositions.json` | The recorded OpenRouter terms review and human hold and exclusion decisions for leads | No |
+| `openrouter-model-dispositions.json` | The recorded OpenRouter terms review and hold and exclusion decisions for leads | No |
+| `hugging-face-evidence-terms.json` | Recorded terms review and request scope for Hugging Face evidence checks | No |
 | `license-review.json` | Open license-evidence review incidents | No |
 | `discovery-sources.json` | Allowlisted official feeds used to discover non-GitHub candidates | No |
 | `hn-signals.json` | Attention-source signal queue: pointers plus optional review assessment | No |
 
-Run `uv run python scripts/sync_web_data.py` and `uv run python scripts/build_share_pages.py` after manually changing published data.
+Run `uv run python scripts/regenerate.py` after changing published data. The command synchronizes the JSON and rebuilds derived outputs, including the app payloads, share pages, and analysis CSVs.
 
-## Human-owned editorial fields
+## Editorial fields
 
-Working rule 8 reserves these fields for people: automation may sort, rank, or flag on them, and never writes a classification, score, prose, evidence item, confidence, trust record, or `verified_at`. This table is the authoritative list, and `tests/test_documentation.py` asserts every name below is a real field in the matching collection's validator schema, so a renamed or removed field fails the suite rather than leaving a curator to discover it.
+Working rule 8 and [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md) allow automation to author reviewed editorial fields after full machine verification, with per-record disclosure and human spot checks. Importers, metadata refresh, and drift checks have their own narrower responsibilities. The table identifies collection-specific fields checked against the validator schemas by `tests/test_documentation.py`.
 
 | Collection | Editorial fields |
 |---|---|
@@ -48,7 +49,7 @@ Working rule 8 reserves these fields for people: automation may sort, rank, or f
 
 Two naming notes, both load-bearing for the builders. Projects carry `weaknesses` where the three scored collections carry `tradeoffs` — the same editorial slot under two names, which the payload builder, the share-page builder, the review-age reporter, and the web renderer each branch on. And `research_confidence` is a project and robot field only, while the other collections express review confidence through `verified_at` and the license evidence they carry. Consolidating either name is an editorial decision with a data migration behind it, not a rename.
 
-The browser presents projects, inference services, local runtimes, and a de-duplicated union of models.dev source rows plus reviewed models through one Directory surface, but that is a presentation-layer union only. Mixed search may normalize shared identity fields for rendering; it never changes a canonical schema or makes scores comparable. Models is a sibling view because its model-artifact question is distinct from the operational Directory, and Labs is a sibling view because an organization is not a deployable choice. See [ADR 013](adr/013-distinct-collections-share-one-directory-surface.md), [ADR 025](adr/025-model-releases-are-independent-curated-records.md), and [ADR 027](adr/027-complete-models-dev-source-catalog-is-published.md).
+The browser's Everything scope presents all eight collections, including a deduplicated union of reviewed models and models.dev source rows. Collection scopes keep their own filters and scoring rules. Mixed search normalizes shared identity fields for display and leaves canonical schemas intact. See [ADR 043](adr/043-the-directory-opens-on-a-front-door-of-collection-tiles.md) and [ADR 027](adr/027-complete-models-dev-source-catalog-is-published.md).
 
 ## Project record
 
@@ -90,16 +91,16 @@ The taxonomy assigns each license a kind. Validation keeps the two fields cohere
 
 | Field | Owner | Meaning |
 |---|---|---|
-| `verified_at` | Human reviewer | Editorial classification, prose, and score were reviewed on this date |
-| `metadata_verified_at` | Automation | Repository-level GitHub metadata was refreshed on this date |
+| `verified_at` | Editorial review | The review date for the record or the collection named by the enclosing object |
+| `metadata_verified_at` | Metadata refresh or model review | Date of the GitHub metadata refresh on a project, or of the source metadata check on a reviewed model |
 | `stars_verified_at` | Automation | `stars` was observed on this date |
 | `generated_at` | Automation/editor | The published project document was last regenerated |
-| `trust.verified_at` | Human reviewer | The trust record's properties and findings were reviewed on this date; never automated |
-| `safety_framework.verified_at` (lab) | Human reviewer | The lab's published safety framework was read on this date; never automated |
-| `excluded_at` (exclusion) | Human reviewer | The exclusion decision was first recorded on this date |
-| `verified_at` (exclusion) | Human reviewer | The exclusion reason was last re-checked against current sources on this date; never automated |
+| `trust.verified_at` | Trust review | The trust record's properties and findings were reviewed on this date |
+| `safety_framework.verified_at` (lab) | Safety framework review | The lab's published safety framework was read on this date |
+| `excluded_at` (exclusion) | Scope review | The exclusion decision was first recorded on this date |
+| `verified_at` (exclusion) | Scope review | The exclusion reason was last rechecked against current sources on this date |
 
-Automation must never update `verified_at`.
+Advance a review date only when the corresponding editorial review takes place. A metadata refresh, import, or drift check alone leaves editorial dates intact.
 
 ## License evidence
 
@@ -115,7 +116,7 @@ The evidence set may include multiple licenses for one repository. Blob identity
 
 ## Exclusion record
 
-`exclusions.json` is the published record of reviewed scope-boundary decisions. Its envelope is `{"generated_at": <ISO date>, "entries": [...]}` and each entry carries exactly `name`, `repo` (owner/name or `null`), `reason`, `useful_lesson`, `excluded_at`, `verified_at`, and an optional first-party `url` for a product without a canonical repository. `excluded_at` is the date the decision was first recorded and never moves; `verified_at` is the date a human last re-read the reason against the repository or product as it stands and is bumped by every re-review, whether or not the decision changed. Validation requires both as ISO dates with `verified_at` no earlier than `excluded_at`. An entry that no longer holds leaves this file for `candidates.json`, or for `packs.json` after the complete pack review, in the same change; a repository never appears in two of `projects.json`, `packs.json`, `candidates.json`, and `exclusions.json`.
+`exclusions.json` is the published record of reviewed scope-boundary decisions. Its envelope is `{"generated_at": <ISO date>, "entries": [...]}` and each entry carries exactly `name`, `repo` (owner/name or `null`), `reason`, `useful_lesson`, `excluded_at`, `verified_at`, and an optional first-party `url` for a product without a canonical repository. `excluded_at` is the date the decision was first recorded and never moves; `verified_at` is the date a reviewer last re-read the reason against the repository or product as it stands and is bumped by every re-review, whether or not the decision changed. Validation requires both as ISO dates with `verified_at` no earlier than `excluded_at`. An entry that no longer holds leaves this file for `candidates.json`, or for `packs.json` after the complete pack review, in the same change; a repository never appears in two of `projects.json`, `packs.json`, `candidates.json`, and `exclusions.json`.
 
 ## Review queues
 
@@ -128,9 +129,9 @@ rechecks only one GitHub LICENSE and one README `git_blob` evidence item per can
 `web` remains available for human-authored triage of non-GitHub records and is rechecked
 only through the bounded, public-HTTPS manual path.
 
-Model candidate records contain a stable Atlas `id`, models.dev `source_id`, attributed `source_metadata`, provisional status, discovery and last-seen dates, and the complete review checklist. Their envelope records the pinned repository commit, immutable archive URL, source path, MIT license, archive SHA-256, total source count, and eligible count. They contain no Atlas model type, distribution conclusion, license classification, evidence, boundary prose, score, or `verified_at`; those fields exist only after human review. Reviewed model `source_id` values must be absent from this queue. Every candidate must match the same source row in `models-dev.json`, but the source snapshot is not itself workflow state.
+Model candidate records contain a stable Atlas `id`, models.dev `source_id`, attributed `source_metadata`, provisional status, discovery and last-seen dates, and the complete review checklist. Their envelope records the pinned repository commit, immutable archive URL, source path, MIT license, archive SHA-256, total source count, and eligible count. They contain no Atlas model type, distribution conclusion, license classification, evidence, boundary prose, score, or `verified_at`; those fields are completed during the editorial review. Reviewed model `source_id` values must be absent from this queue. Every candidate must match the same source row in `models-dev.json`, but the source snapshot is not itself workflow state.
 
-Model dispositions are the durable human record of what the queue must not carry. Unlike system candidates, model queue entries are regenerated wholesale by the importer and cannot hold per-record state, so holds and exclusions live in `model-dispositions.json` instead of on the queue entries. Each entry carries a models.dev `source_id`, a `disposition` of `held` (not now, may return) or `excluded` (never in this shape), a non-empty `reason`, and `decided_at`. The importer filters dispositioned IDs out of the queue while keeping them in the eligible count, promotion refuses them until the disposition is lifted, and validation requires the eligible count to equal queued plus reviewed plus dispositioned source IDs. A dispositioned ID must exist in the source snapshot and must not be reviewed; both conditions fail loudly so stale dispositions get pruned instead of lingering.
+Model dispositions are the durable record of which source IDs to keep out of the queue. Unlike system candidates, model queue entries are regenerated wholesale by the importer and cannot hold per-record state, so holds and exclusions live in `model-dispositions.json` instead of on the queue entries. Each entry carries a models.dev `source_id`, a `disposition` of `held` (not now, may return) or `excluded` (never in this shape), a non-empty `reason`, and `decided_at`. The importer filters dispositioned IDs out of the queue while keeping them in the eligible count, promotion refuses them until the disposition is lifted, and validation requires the eligible count to equal queued plus reviewed plus dispositioned source IDs. A dispositioned ID must exist in the source snapshot and must not be reviewed; both conditions fail loudly so stale dispositions get pruned instead of lingering.
 
 OpenRouter model leads are regenerated wholesale by `scripts/import_openrouter.py` ([ADR 039](adr/039-openrouter-is-an-unpublished-cross-check-for-models-dev-gaps.md)). The envelope is `{"version": "1.0", "updated_at": <ISO date>, "source": {...}, "listed_count": n, "eligible_count": n, "leads": [...]}`, and `source` carries `name` (`OpenRouter`), the endpoint `url`, `terms_url`, `fetched_at`, and the response `sha256`. Before the first import, and after a terms review is withdrawn, `fetched_at`, `sha256`, and both counts are `null` and `leads` is empty. Each lead carries only `openrouter_id` (a route without its variant suffix), `canonical_slug`, `name`, nullable `hugging_face_id`, `listed_at`, `discovered_at`, and `last_seen_at`, which must equal the recorded fetch date. Leads are sorted, unique, and no more numerous than `eligible_count`. A lead has no Atlas classification, evidence, or score, and it never becomes `source_metadata`.
 
@@ -175,7 +176,7 @@ follows the same human review workflow as any other discovery.
 
 `discovery-sources.json` is operational configuration, not a catalog or evidence source. Each sorted entry identifies one authoritative HTTPS hub and feed plus the exact lowercase public DNS hosts allowed for the configured URLs, redirects, and feed item links. It contains no proposed family, role, license, source model, provider trait, score, or editorial conclusion.
 
-The updater reads recent official announcements, applies conservative launch and relevance gates, and emits ordinary provisional candidate records. The official-feed updater never fetches linked article pages or treats registry inclusion as product eligibility. Feed observations receive the same complete human-review requirements as GitHub discoveries.
+The updater reads recent official announcements, applies conservative launch and relevance gates, and emits ordinary provisional candidate records. The official-feed updater never fetches linked article pages or treats registry inclusion as product eligibility. Feed observations receive the same complete review requirements as GitHub discoveries.
 
 ## Specification record
 
@@ -187,7 +188,7 @@ Specification records are intentionally independent from project records. They c
 - **Boundary:** `standardizes` and `does_not_standardize` state the contract's limits.
 - **Licensing:** complete `licenses`, `license_note`, and scoped `license_evidence`.
 - **Relationships:** `related_specifications` references other records by ID without implying compatibility.
-- **Review:** authoritative `evidence` plus human-owned `verified_at`.
+- **Review:** authoritative `evidence` plus editorial `verified_at`.
 - **Live metadata (optional):** `stars` and `stars_verified_at`, automation-refreshed GitHub star counts for records with a `repo`. This is descriptive only and never enters a score or a sort; both fields are `null` for a record without a `repo`.
 
 Evidence is either an immutable Git blob or a dated authoritative web source. Every listed license must have one scoped evidence item. `LicenseRef-Unclear` is valid when the artifact is documented but no standalone reusable format license can be established; it must not be rewritten as open source by inference.
@@ -203,7 +204,7 @@ Pack records are independent from project records. They contain no `system_famil
 - **Lifecycle:** `status` from `project_statuses`.
 - **Licensing:** complete `licenses`, `license_note`, and scoped `license_evidence`; `LicenseRef-Unclear` when no licence file is served.
 - **Relationships:** optional `related_packs` and `related_systems` reference records by id without implying compatibility.
-- **Review:** pinned `evidence` (manifest or skill frontmatter as a Git blob, plus dated web sources) and human-owned `verified_at`. A marketplace's `verified_at` dates its pinned manifest, never the catalogue behind it.
+- **Review:** pinned `evidence` (manifest or skill frontmatter as a Git blob, plus dated web sources) and editorial `verified_at`. A marketplace's `verified_at` dates its pinned manifest, never the catalogue behind it.
 - **Live metadata:** `stars` and `stars_verified_at`, automation-refreshed GitHub star counts. This is descriptive only and never enters a score or a sort.
 
 A repository appears in at most one of `projects.json`, `packs.json`, `robots.json`, and `exclusions.json`; see [ADR 032](adr/032-agent-packs-are-unscored-records-of-what-a-host-installs.md).
@@ -221,25 +222,25 @@ Robot records are independent from every other collection. They record what one 
 - **Evidence:** every `evidence` item carries a `role` from `product_page`, `technical_documentation`, `named_model`, `model_interface`, and `supporting`. `product_page` is always required; `named_model` is required when `ai_basis` includes `vendor_named_model`; `model_interface` is required when it includes `open_model_interface`. `technical_documentation` and `supporting` are never required. Every `named_models[].evidence_label` must name an evidence item whose role is `named_model`. An item may carry `unpinnable`, which must be `true` and only on `web` evidence.
 - **The weak point:** `not_verified` is required prose stating on the record itself that the fact it rests on is the vendor's claim and that the evidence is mutable web content.
 - **Relationships:** optional `related_systems`, `related_models`, and `related_robots` reference records by id without implying compatibility; a robot cannot relate to itself. `superseded_by` names another robot, is required exactly when `status` is `superseded`, and is forbidden otherwise.
-- **Review:** human-owned `verified_at` on the record and on the collection envelope.
+- **Review:** editorial `verified_at` on the record and on the collection envelope.
 
 A repository appears in at most one collection, and a repo-less robot is unique by its canonical `url` within the collection. See [`ROBOTS.md`](ROBOTS.md) and [ADR 037](adr/037-robots-are-unscored-records-of-what-a-vendor-documents.md).
 
 ## Lab record
 
-Lab records are independent from every other collection. They contain no `system_family`, role, score profile, score, rank, stars, licence, or source model, and the validator rejects each if present. The envelope is `{"version": "1.0", "verified_at": <ISO date>, "labs": [...]}`.
+Lab records have their own schema. The published envelope carries `version`, `verified_at`, `labs`, and `updated_at`.
 
 - **Identity:** `id` (a slug with the `lab-` prefix, since several organizations share a name with a record elsewhere), `name`, the organization's official `url`, and a one-sentence `description`.
 - **Organization:** taxonomy-backed `lab_type` (`lab_types`) and `headquarters` (`countries`, or `none_listed` when the organization's own pages and filings give no single headquarters, base, or principal address; the rule is in [`LABS.md`](LABS.md#classification)), optional `research_locations` naming where the organization says its own research, engineering, or creative work happens when that is not where it is headquartered, at most three `countries` ids and never the headquarters ([ADR 052](adr/052-a-lab-records-where-its-work-happens-separately-from-its-headquarters.md); absent means unreviewed), optional `parent_organization` present only when first-party evidence names one, and `organization_note`, reviewed prose saying how the organization's catalog names relate: which unit develops the models, which operates the services, and what the parent is.
 - **Preview precedence:** `display_order`, a positive multiple of ten that is distinct across the collection and decides which organizations an Elements role tile draws its marks from. It is a display precedence only, never a score, a collection sort, or a claim about the organization, and never derived from market capitalization, revenue, funding, or headcount; the rule is in [`LABS.md`](LABS.md#preview-precedence-display_order) and the decision in [ADR 049](adr/049-elements-previews-organization-marks-in-a-reviewed-order.md).
-- **Catalog links:** `catalog_names`, the exact strings other collections use for the organization, and `systems`, ids of the `projects.json` records it builds, because a system record names no organization.
+- **Catalog links:** `catalog_names`, the exact strings other collections use for the organization, and `systems`, IDs of the systems and robots it builds.
 - **Channels:** non-empty `channels`, each `{kind, url}` with `kind` from `lab_channel_kinds`: the model catalog, release notes, and news pages a reader watches, and the GitHub and Hugging Face organizations it publishes from. `github` and `hugging_face` channels are organization URLs with no path.
 - **Safety framework (optional):** `safety_framework` `{title, url, verified_at}` when the organization publishes a frontier-safety, responsible-scaling, preparedness, or risk-management framework on its own pages. Absence is not a finding that none exists.
-- **Review:** non-empty dated first-party `evidence` in the inference-service shape and human-owned `verified_at`.
+- **Review:** non-empty dated first-party `evidence` in the inference-service shape and editorial `verified_at`.
 
-Everything else is joined, never stored: reviewed models whose `developer` is one of `catalog_names`; services by `operator`, runtimes by `maintainer`, specifications by any of `stewards`, and packs by `steward`, each matched against `catalog_names`; models.dev source rows in the namespaces (`source_id` before the `/`) of the lab's reviewed models, until a review overlays them; and the systems listed in `systems`. `scripts/lab_relations.py` and `labRelations` in `web/app-core.js` state these rules for the scripts and the page.
+Everything else is joined, never stored: reviewed models whose `developer` is one of `catalog_names`; services by `operator`, runtimes by `maintainer`, specifications by any of `stewards`, packs by `steward`, and robots by `manufacturer`, each matched against `catalog_names`; models.dev source rows in the namespaces (`source_id` before the `/`) of the lab's reviewed models, until a review overlays them; and the systems listed in `systems`. `scripts/lab_relations.py` and `labRelations` in `web/app-core.js` state these rules for the scripts and the page.
 
-Validation requires every catalog name to match a record, and requires an `admission_basis` in `lab_admission_bases` consistent with what the organization actually joins: a reviewed model's `developer` forces `reviewed_release`, a reviewed system it developed forces `reviewed_system` when it has no release, and `frontier_announcement` requires neither. Every name a `reviewed_release` lab lists must reach a reviewed model's `developer`; validation also refuses a catalog name, system, or GitHub organization claimed by two labs; refuses a models.dev namespace split between labs; and requires every published system whose repository sits in one of the lab's GitHub organizations to be listed in `systems`. It also requires a `display_order` that is a positive multiple of ten, and refuses a `research_locations` entry that is unknown, repeated, `none_listed`, the headquarters itself, or one of more than three. See [`LABS.md`](LABS.md), [ADR 041](adr/041-labs-are-unscored-records-of-who-develops-the-catalogs-models.md), [ADR 044](adr/044-a-lab-may-be-recorded-on-its-own-published-statement-of-frontier-intent.md), [ADR 048](adr/048-a-research-group-may-be-admitted-on-a-system-it-developed.md), [ADR 049](adr/049-elements-previews-organization-marks-in-a-reviewed-order.md), and [ADR 052](adr/052-a-lab-records-where-its-work-happens-separately-from-its-headquarters.md).
+`admission_basis` records the strongest qualifying link in this order. A `reviewed_release` lab has at least one catalog name matching a model developer. A `reviewed_system` lab has a reviewed system it developed. A `reviewed_robot` lab has a reviewed robot it makes. `frontier_announcement` applies when none of those links exists and the lab publishes its intent to develop frontier models. Every catalog name must match some catalog record. Catalog names, system IDs, GitHub organizations, and reviewed-release namespaces are each exclusive to one lab. `systems` must include every published system whose repository sits in a GitHub organization named by the lab's channels. See the [Labs guide](LABS.md).
 
 ## Inference service record
 
@@ -252,7 +253,7 @@ Inference-service records are independent from project and specification records
 - **Editorial score:** `score_profile` identifies the inference-service rubric and `score` contains every weighted operational dimension plus the calculated overall; it never scores model quality, price, or transient performance.
 - **Terms and evidence:** one dated governing-terms record plus non-empty dated authoritative evidence.
 - **Review:** both the record and collection carry `verified_at` dates.
-- **Trust record (optional):** `trust` is absent until a human reviews the service for it. When present it has exactly `verified_at`, `properties`, and `findings`. `properties` has exactly `response_integrity`, `upstream_disclosure`, `credential_handling`, `cache_isolation`, `vulnerability_disclosure`, and `independent_audit`, each with `status` (from `trust_property_statuses`), a non-empty `note`, a first-party public `url`, a `scope`, and `verified_at`. The status says whether the operator publishes a statement, never what the service does, which is why it is exempt from the prose-only rule above: it compresses no capability, and the note carries every exception. `findings` is a list, possibly empty, of `{claim, published_at, source, operator_response, resolved}`; `source` is `{label, url, kind: "third_party", content_sha256, fetched_at}`, and `operator_response` and `resolved` are `null` or `{url, verified_at, summary}`. Every date in the block is on or before `trust.verified_at`, which is on or before the collection `verified_at`. The block is unscored and human-owned; see [ADR 029](adr/029-trust-records-are-unscored-and-never-first-hand.md).
+- **Trust record (optional):** `trust` is present after a dedicated trust review. When present it has exactly `verified_at`, `properties`, and `findings`. `properties` has exactly `response_integrity`, `upstream_disclosure`, `credential_handling`, `cache_isolation`, `vulnerability_disclosure`, and `independent_audit`, each with `status` (from `trust_property_statuses`), a non-empty `note`, a first-party public `url`, a `scope`, and `verified_at`. The status says whether the operator publishes a statement, never what the service does, which is why it is exempt from the prose-only rule above: it compresses no capability, and the note carries every exception. `findings` is a list, possibly empty, of `{claim, published_at, source, operator_response, resolved}`; `source` is `{label, url, kind: "third_party", content_sha256, fetched_at}`, and `operator_response` and `resolved` are `null` or `{url, verified_at, summary}`. Every date in the block is on or before `trust.verified_at`, which is on or before the collection `verified_at`. The block is unscored; see [ADR 029](adr/029-trust-records-are-unscored-and-never-first-hand.md).
 
 Strict validation rejects extra fields such as copied price tables or model inventories and verifies every score against the taxonomy weights. See [`INFERENCE_SERVICES.md`](INFERENCE_SERVICES.md), [ADR 010](adr/010-inference-services-are-unscored-service-records.md), [ADR 012](adr/012-inference-services-use-a-dedicated-score-profile.md), and [ADR 013](adr/013-distinct-collections-share-one-directory-surface.md).
 
@@ -276,12 +277,12 @@ Strict validation rejects fields outside this schema, enforces taxonomy membersh
 Model records are independent from projects, specifications, inference services, and local runtimes. They contain no `system_family`, role, popularity field, price, parameter count, benchmark, or performance measurement. Every record uses the dedicated `model_access` score profile. The envelope is `{"version": "1.0", "verified_at": <ISO date>, "source": {...}, "models": [...]}`; `source` identifies the models.dev repository and pinned full commit used for attributed discovery metadata; that commit must equal `models-dev.json`'s, and `scripts/import_models_dev.py` moves both together.
 
 - **Identity and boundary:** `id`, `source_id`, `name`, `developer`, authoritative `url`, `description`, and `access_boundary`, which distinguishes the release from its developer, APIs, hosts, runtimes, quantizations, fine-tunes, and applications. `source_id` is a models.dev ID present in the snapshot, or `null`. With `null`, `id` must be a stable slug, since Atlas reviewed the release before models.dev listed it and the record has no upstream identity to key on yet ([ADR 038](adr/038-reviewed-models-may-precede-their-models-dev-source-row.md)).
-- **Classification:** one taxonomy-backed `model_type` and non-empty `distribution_modes`. The type must agree with the record's own `source_metadata.modalities.output`: a language type requires `text`, `image_generation_model` requires `image`, `video_generation_model` requires `video`, and `audio_generation_model` requires `audio` ([ADR 051](adr/051-generative-media-releases-join-the-reviewed-models-collection.md)). No type names a policy whose primary output is a robot action, so no record can be typed as one.
+- **Classification:** one taxonomy-backed `model_type` and non-empty `distribution_modes`. The type must agree with `source_metadata.modalities.output`. Language, reranking, and judgment types require `text`. Image, video, audio, and embedding types require their respective output values. See [ADR 051](adr/051-generative-media-releases-join-the-reviewed-models-collection.md) and [ADR 056](adr/056-embedding-reranking-judgment-releases-are-reviewed-models.md).
 - **Imported source metadata:** with a non-null `source_id`, `source_metadata` is the models.dev copy taken at promotion or linking: name, description, family, partial dates, modalities, tri-state capability flags, nullable token limits, reported open-weight and license values, and source/weight links. It is attributed discovery metadata, never a substitute for reviewed evidence. With `source_id: null`, `source_metadata` is authored by Atlas from the developer's first-party documentation, `metadata_verified_at` attests it, and its modalities are the developer's own, so a release that outputs no text says so.
 - **Licensing:** complete `licenses`, one coherent `source_model`, `license_review_status`, `license_note`, and inline scoped `license_evidence`. Models stay out of `license-evidence.json`, whose invariant applies only to projects.
 - **Editorial analysis:** strengths and tradeoffs describe access and deployability without making a quality claim.
 - **Editorial score:** `score_profile` is `model_access`; `score` holds license clarity, artifact availability, deployment portability, serving reach, lifecycle transparency, documentation provenance, and calculated overall. It excludes output quality, benchmarks, parameter count, price, latency, throughput, popularity, and safety rankings.
-- **Evidence and review:** non-empty dated authoritative evidence, human-reviewed `metadata_verified_at` for the attributed source snapshot, and human-owned `verified_at` for Atlas conclusions. The queue importer never updates either field on a published record.
+- **Evidence and review:** non-empty dated authoritative evidence, `metadata_verified_at` for the reviewed metadata, whether attributed or Atlas-authored, and editorial `verified_at` for Atlas conclusions. The queue importer never updates either field on a published record.
 - **Reviewed flags (optional):** `flags` is absent until a reviewer examines the record, and "not examined" is a state the app states rather than an absence it hides. When present it is a non-empty list with at most one entry per kind, and each `kind` comes from `flag_kinds` in `taxonomy.json`, which also names the collections a kind may appear in; `maker_risk_safeguards` is allowed on reviewed models only, and imported models.dev rows never carry a flag. A `statement_found` entry has exactly `kind`, `status`, `tier_term` (the developer's own term, verbatim), `domains` (from `flag_domains`), `determination` (from `flag_determinations`), `scope` (from `flag_scopes`), `statement` (quoted verbatim), `url`, `content_sha256`, `verified_at`, and `research_confidence`, except that a page which cannot be pinned carries `"unpinnable": true` in place of `content_sha256`. A `no_statement_found` entry has exactly `kind`, `status`, `url` (the page checked last), `verified_at`, and `research_confidence`. The `url` must sit on a site the record already cites in its `url`, `evidence`, or `license_evidence`, never the models.dev repository. A flag's `verified_at` stands alone: it may be later than the record's, which keeps dating the record's classification, prose, and score. Like a trust status, a flag is exempt from the prose-only rule for operational constraints: it stores the developer's term verbatim rather than an Atlas grade and keeps `determination` and `scope` as separate facts, so what it compresses is only whether a document says something. A flag never affects inclusion, score, rank, sort, the Finder, or comparison; see [ADR 042](adr/042-reviewed-flags-record-a-makers-risk-statement.md).
 
 Strict validation rejects extra fields, flags outside their exact shapes, unknown taxonomy values, incomplete evidence, score mismatches, duplicate `source_id` values, overlap with the model candidate queue, and model IDs that collide with any other published collection. It also rejects a non-null `source_id` absent from the complete models.dev source snapshot, and a snapshot row whose `id` equals a differently linked record's `id` (a null-source record whose `id` matches a snapshot row that another linked record already claims is rejected the same way). See [`MODELS.md`](MODELS.md), [ADR 025](adr/025-model-releases-are-independent-curated-records.md), and [ADR 038](adr/038-reviewed-models-may-precede-their-models-dev-source-row.md).

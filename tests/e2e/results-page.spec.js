@@ -236,11 +236,11 @@ test("each collection's score rule sits in its scope note under its result count
     ["systems", "Choose one family to compare editorial scores"],
     ["inference", "Scores compare stable service operations across types"],
     ["runtimes", "Scores compare documented execution capability"],
-    ["packs", "never scored, and never compared"],
+    ["packs", "This view hides scores"],
     ["robots", "nothing here is scored or compared"],
     ["models", "Imported source records have no Atlas score"],
     ["labs", "each release keeps its own licence and score in Models"],
-    ["specifications", "with no cross-purpose score"],
+    ["specifications", "Unscored protocols"],
   ]) {
     await expect(page.locator(`.collection-panel [data-scope-note="${id}"]`), id).toContainText(rule);
   }

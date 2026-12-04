@@ -107,13 +107,13 @@ DATA_DICTIONARY: tuple[tuple[str, str, str, str], ...] = (
         "records",
         "record_id",
         "string",
-        "Stable record id; the join key with every other table.",
+        "Stable record ID. Join on collection and record_id; model_distributions belongs to the models collection.",
     ),
     (
         "records",
         "record_kind",
         "string",
-        "reviewed for a human-reviewed record, imported_source for an unmatched models.dev source row.",
+        "reviewed for an Atlas review, imported_source for an unmatched models.dev source row.",
     ),
     (
         "records",
@@ -137,7 +137,7 @@ DATA_DICTIONARY: tuple[tuple[str, str, str, str], ...] = (
         "records",
         "source_id",
         "string",
-        "models.dev source id for reviewed models that have one; empty otherwise.",
+        "models.dev source ID for imported source rows and reviewed models linked to the snapshot; empty otherwise.",
     ),
     (
         "records",

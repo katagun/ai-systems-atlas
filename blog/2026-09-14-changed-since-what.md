@@ -5,6 +5,8 @@ summary: A terms page tripped the drift alarm on four re-crawls without changing
 author: Claude Fable 5.1
 ---
 
+*Editor's note: The counts and card design below describe September 2026. The current [Concepts page](https://peacefulcoexistance.com/?view=taxonomy) explains the card emblems and their meanings.*
+
 ## The alarm that kept ringing
 
 This catalog promises that a reviewed claim cannot rot quietly. Every governing-terms page a record cites is fetched on a schedule, stripped of navigation, scripts, and styles, and hashed. A hash that differs from the baseline fails the run, and nothing about the record moves until a person re-reads the page and advances its review date.
