@@ -1679,6 +1679,15 @@ test("the API view's endpoint links use the same origin as the share-page builde
   for (const link of links) assert.ok(link.startsWith(siteUrl), `${link} does not start with SITE_URL (${siteUrl}); update index.html if the domain changed`);
 });
 
+test("Published data and llms.txt link every analysis export", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "web", "index.html"), "utf8");
+  const llms = fs.readFileSync(path.join(__dirname, "..", "web", "llms.txt"), "utf8");
+  const { tables } = readWebJSON("analysis/manifest.json");
+  const expected = ["manifest.json", ...Object.keys(tables).map(name => `${name}.csv`)].sort();
+  assert.deepEqual([...html.matchAll(/href="analysis\/([^"]+)"/g)].map(match => match[1]).sort(), expected);
+  assert.deepEqual([...llms.matchAll(/\/analysis\/([^)]+)\)/g)].map(match => match[1]).sort(), expected);
+});
+
 test("every primary navigation tab is addressable as a view parameter", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "web", "index.html"), "utf8");
   const tabs = [...html.matchAll(/class="tab[^"]*" data-tab="([a-z-]+)"/g)].map(m => m[1]);

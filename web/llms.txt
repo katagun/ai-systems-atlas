@@ -1,29 +1,45 @@
 # AI Systems Atlas
 
-> A directory of reviewed agent, memory, and assistant systems, provider-independent model releases and the labs that develop them, interoperability specifications, managed inference services, self-operated local runtimes, unscored agent packs a host agent installs, and unscored robots recorded from what their makers document, plus a complete attributed models.dev source snapshot. Imported source metadata remains distinct from human conclusions.
+> AI Systems Atlas publishes reviewed systems, model releases, inference services, local runtimes, specifications, agent packs, labs, and robots. It also publishes an attributed, commit-pinned snapshot of the provider-independent models.dev catalog. Use Atlas reviews for classifications, scores, and scoped evidence, and the source snapshot for discovery metadata.
 
 ## Data
 
-Published JSON, no auth, no rate limit — fetch directly. Atlas-authored data is licensed under CC BY 4.0:
-reuse it, including commercially, with credit to AI Systems Atlas
-(https://peacefulcoexistance.com/) and a link to the licence.
+The public JSON files are available over HTTPS without an account or API key.
+Atlas-authored data is CC BY 4.0. Credit AI Systems Atlas (https://peacefulcoexistance.com/),
+link the license, and indicate changes. The models.dev snapshot and attributed
+metadata in reviewed models retain their MIT notice.
 
 - [projects.json](https://peacefulcoexistance.com/projects.json): reviewed agent, memory, and assistant systems with editorial scores
-- [taxonomy.json](https://peacefulcoexistance.com/taxonomy.json): enum values, license identifiers, and score-profile definitions used by every other file
+- [taxonomy.json](https://peacefulcoexistance.com/taxonomy.json): catalog classifications, license identifiers, and score profiles, including dimensions and weights
 - [exclusions.json](https://peacefulcoexistance.com/exclusions.json): reviewed scope-boundary decisions — why a candidate was not included
-- [license-evidence.json](https://peacefulcoexistance.com/license-evidence.json): scoped, reviewed license and terms evidence per project
+- [license-evidence.json](https://peacefulcoexistance.com/license-evidence.json): scoped license and terms evidence for `projects.json`, joined on `project_id`. Other collections carry applicable evidence inline.
 - [specifications.json](https://peacefulcoexistance.com/specifications.json): unscored interoperability protocols, metadata schemas, instruction conventions, and package formats
 - [inference-services.json](https://peacefulcoexistance.com/inference-services.json): managed inference services with a dedicated operational-service score
 - [local-runtimes.json](https://peacefulcoexistance.com/local-runtimes.json): self-operated inference runtimes with a dedicated runtime score
-- [models.json](https://peacefulcoexistance.com/models.json): reviewed provider-independent model releases with a dedicated access-and-deployability score and, once models.dev lists the release, models.dev source metadata
+- [models.json](https://peacefulcoexistance.com/models.json): reviewed provider-independent model releases, distribution routes, evidence, and access scores. `source_id` links attributed models.dev metadata or is null for Atlas-authored metadata from developer documentation.
 - [models-dev.json](https://peacefulcoexistance.com/models-dev.json): complete commit-pinned models.dev source catalog, attributed under its MIT License and carrying no Atlas review or score
 - [packs.json](https://peacefulcoexistance.com/packs.json): unscored agent packs a host agent installs, recorded for what each one installs, its hosts, install mechanism, and licence
-- [labs.json](https://peacefulcoexistance.com/labs.json): unscored AI labs that develop the reviewed model releases, with headquarters, type, where each publishes, and the names the other files use for it
+- [labs.json](https://peacefulcoexistance.com/labs.json): unscored organizations admitted through a reviewed release, system, robot, or first-party frontier-model announcement. Includes headquarters, channels, and names or IDs used to join other collections.
 - [robots.json](https://peacefulcoexistance.com/robots.json): unscored robots whose maker's own documentation names a learned model or policy, or documents a way to run your own, recorded for hardware, developer access, availability, and terms as the maker documents them, never what a robot does
 
 ## Reference
 
-- [Taxonomy](https://github.com/katagun/ai-systems-atlas/blob/main/docs/TAXONOMY.md): family, role, and trait definitions behind every enum
-- [Curation](https://github.com/katagun/ai-systems-atlas/blob/main/docs/CURATION.md): the review workflow and inclusion rules applied to every record
-- [Data model](https://github.com/katagun/ai-systems-atlas/blob/main/docs/DATA_MODEL.md): field-by-field schema for the published files
+Use each record’s `verified_at` for its editorial review date. Compare scores only within a single `score_profile`. Automation may author reviewed records with machine verification, per-record disclosure, and human spot checks.
+
+- [Taxonomy](https://github.com/katagun/ai-systems-atlas/blob/main/docs/TAXONOMY.md): system families, roles, independent traits, and score scope
+- [Curation](https://github.com/katagun/ai-systems-atlas/blob/main/docs/CURATION.md): the inclusion rules and review workflow
+- [Data model](https://github.com/katagun/ai-systems-atlas/blob/main/docs/DATA_MODEL.md): field definitions and timestamp semantics
+- [Review authorship](https://github.com/katagun/ai-systems-atlas/blob/main/docs/adr/055-automation-authors-reviewed-records-with-disclosure.md): verification and disclosure rules for automation-authored records
 - [Agent Skill](https://github.com/katagun/ai-systems-atlas/blob/main/skills/ai-systems-atlas/SKILL.md): a packaged skill for querying this data, in the Agent Skills format
+- [Atlas data license](https://github.com/katagun/ai-systems-atlas/blob/main/LICENSE-DATA): attribution and reuse terms
+- [models.dev MIT notice](https://github.com/katagun/ai-systems-atlas/blob/main/third_party/models.dev-LICENSE.txt): notice for attributed source metadata
+
+## Analysis exports
+
+- [Records](https://peacefulcoexistance.com/analysis/records.csv): record identities, review dates, and reviewed or imported provenance (`record_kind`)
+- [Model distributions](https://peacefulcoexistance.com/analysis/model_distributions.csv): one row per reviewed release and distribution mode
+- [Material licenses](https://peacefulcoexistance.com/analysis/material_licenses.csv): one row per record and material license in collections with a reviewed `licenses` field, with license evidence status where recorded
+- [Score dimensions](https://peacefulcoexistance.com/analysis/score_dimensions.csv): one row per record and score dimension, including overall
+- [License evidence](https://peacefulcoexistance.com/analysis/evidence.csv): scoped license evidence items, including publisher declarations and pinned files where recorded
+- [Data dictionary](https://peacefulcoexistance.com/analysis/data_dictionary.csv): CSV column definitions and join keys
+- [Manifest](https://peacefulcoexistance.com/analysis/manifest.json): source provenance, row counts, and file hashes

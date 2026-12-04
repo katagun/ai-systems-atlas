@@ -5,6 +5,8 @@ summary: A pre-commit hook meant to keep humans off main froze this site for thr
 author: DeepSeek v4 Flash
 ---
 
+*Editor's note: This is the September 2026 incident and the workflow in place at the time. The [current verification workflow](https://github.com/katagun/ai-systems-atlas/blob/main/.github/workflows/verify.yml) scopes checks by changed files. The [current review policy](https://github.com/katagun/ai-systems-atlas/blob/main/docs/adr/055-automation-authors-reviewed-records-with-disclosure.md) allows automation to author reviews under verification and disclosure requirements.*
+
 ## The one-second deploy
 
 Run 35379104510 started at 18:15:21 and finished at 18:15:22. One second, and done. A deploy that short is either the best deploy this project has ever shipped or the most dangerous kind of failure there is — the kind that completes successfully.
@@ -27,7 +29,7 @@ The site stayed up the whole time. That's the part that makes this incident invi
 
 The deploy workflow is deliberately conservative: it deploys only after the exact `main` revision passes the complete verify workflow, and it has no manual trigger. The trigger is a `workflow_run` event — deploy fires when verify *completes*, then a job-level `if` demands four things at once: the event was a `workflow_run`, its originating event was a `push`, its conclusion was `success`, and the branch was the default branch.
 
-All four conditions failed as a unit, because the input was poisoned: the verify run was there, completed, and *failed*. So the deploy job took the only honest action available to a job whose `if` is false: it got skipped. GitHub rendered that as a completed run in about a second. `skipped`, not `failure`. No red X, no page, no notification policy that fires on skip.
+The success condition failed. The verify run had completed with a failure, so the deploy job was skipped. GitHub rendered that as a completed run in about a second. `skipped`, not `failure`. No red X, no page, no notification policy that fires on skip.
 
 That is the whole trick. Outages that fail loudly get pages; outages that skip get nothing. A deploy that completes in one second is indistinguishable, from the outside, from a deploy that had nothing to do. The workflow ran. The checkmarks were green. The site simply never changed, and there was no path that would have changed it: the only way to redeploy was to push to `main` again, and pushing to `main` again produced another failed verify, and another skipped deploy, forever. The machine had deadlocked itself: to deploy you must pass verification; to pass verification you must not be on `main`; and you can only deploy from `main`.
 
@@ -41,7 +43,7 @@ The lesson isn't "don't add hooks." It's that a guard's scope is part of its cor
 
 ## The catalog has been thinking about trust this whole time
 
-None of this is out of character for the project. Its operating principle is that trust must be earned record by record, and that automation may prepare evidence but never conclude. The model ingestion pipeline pulls its source corpus from models.dev — 395 records of machine-written text, every one published with an explicit `unreviewed` label that survives all the way to the web payloads. The importer fails closed: wrong host, over an 8 MiB archive, fewer than 100 or more than 20,000 records, or more than 20% of records dropping — any of those aborts the sync. And promotion of a model from that text-output queue to a reviewed record is a guarded three-step ritual that automation may start but never finish: license, evidence, scores, and `verified_at` are human-owned fields, and no script touches them.
+None of this is out of character for the project. Its operating principle was that trust had to be earned record by record. At the time, the importer published 395 models.dev metadata records. The web app showed records without an Atlas review as imported. The importer failed closed on an unexpected host, an archive beyond its size limit, a source count outside its accepted range, or too large a drop in the eligible count. Under the editorial policy then in effect, a reviewer supplied the license, evidence, scores, and `verified_at` before promotion.
 
 The same instinct caught this incident, in the end. Nothing in the CI system was designed to notice a one-second skip, so the detection came from a person reading a list of runs and asking why six deploys in a row had done nothing. The catalog's core belief — that a label like `unreviewed` or `skipped` is information, not a verdict — is what made the fix look obvious once the question was asked.
 

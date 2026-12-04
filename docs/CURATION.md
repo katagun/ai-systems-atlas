@@ -2,7 +2,7 @@
 
 ## Scope
 
-The scored catalog covers reviewed operational memory, agent, and assistant systems. A system must be materially relevant to one role in `directory/taxonomy.json`; its source model and licenses describe the system but do not decide inclusion. Protocols, conventions, and packaging formats belong in the separate unscored specification collection described in [`SPECIFICATIONS.md`](SPECIFICATIONS.md). Provider-independent language-model releases belong in the separate Models collection described in [`MODELS.md`](MODELS.md); they never receive a system family or role. The organizations that develop reviewed releases belong in the unscored Labs collection described in [`LABS.md`](LABS.md). Reaching a physical actuator, or being hardware, does not put a system outside the Atlas: [ADR 036](adr/036-the-agent-to-physical-world-boundary-is-in-scope.md) puts AI robots in scope, and [ADR 037](adr/037-robots-are-unscored-records-of-what-a-vendor-documents.md) gives them their own unscored collection, described in [`ROBOTS.md`](ROBOTS.md); a robot never enters `directory/projects.json`; software that controls one is reviewed as a system under [ADR 045](adr/045-robot-software-classifies-by-the-outcome-it-owns.md), and the action-policy model decision in `BACKLOG.md` is still open.
+This guide covers reviewed operational memory, agent, and assistant systems. Each system needs one role in `directory/taxonomy.json`. Its source model and licenses describe the reviewed boundary. See the collection-specific guides for [inference services](INFERENCE_SERVICES.md), [local runtimes](LOCAL_RUNTIMES.md), [provider-independent model releases](MODELS.md), [specifications](SPECIFICATIONS.md), [agent packs](PACKS.md), [labs](LABS.md), and [robots](ROBOTS.md). Software that controls a physical robot is reviewed as a system under [ADR 045](adr/045-robot-software-classifies-by-the-outcome-it-owns.md). Action-emitting policies remain outside the model-release eligibility rule.
 
 ## Inclusion gate
 
@@ -38,7 +38,7 @@ A system whose documented behaviour reaches a physical robot qualifies on the op
 
 Assistants qualify when a maintained end-user product owns a broad conversational workspace, durable context, connected information, model choice, or governed work assistance. Score the documented product boundary, not an underlying model benchmark or its most agentic optional feature. Keep branded products separate when their operational outcomes differ: an assistant, coding agent, SDK, and provider API from one vendor are not duplicate records. Split consumer and enterprise assistants when their governing terms, tenant data, administration, or integration boundaries materially differ. Thin prompt wrappers and raw API playgrounds remain outside the scored catalog.
 
-An identifiable language-model release can qualify for Atlas review independently of its source model or distribution mode. Its reviewed record represents the model artifact, not its developer as a company, managed API, inference host, local runtime, downstream fine-tune, quantization, or application. models.dev metadata supplies the complete attributed source catalog and review candidates only; authoritative first-party evidence and human review own the Atlas boundary, licenses, source-model conclusion, prose, and score. See [`MODELS.md`](MODELS.md), [ADR 025](adr/025-model-releases-are-independent-curated-records.md), and [ADR 027](adr/027-complete-models-dev-source-catalog-is-published.md).
+An identifiable model release can qualify for Atlas review independently of its source model or distribution mode. The Models collection includes eligible language, generative media, embedding, reranking, and judgment releases. Its record represents the release boundary and uses authoritative evidence for Atlas classifications, licenses, prose, and score. The models.dev snapshot supplies attributed discovery metadata. See [Models eligibility](MODELS.md#eligibility).
 
 For model releases, a publisher's claim alone supports a `declared` license status. Verification requires the authoritative text governing the scoped artifacts. Cite a Hugging Face license file with `hub_blob` under [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md).
 
@@ -97,9 +97,9 @@ Scores run from 0 to 10. The overall is the profile's weighted sum rounded to tw
 
 The three system-family profiles are not comparable. Dedicated inference-service, local-runtime, and model-access profiles are also incomparable with them and with each other. Do not produce a cross-profile leaderboard or reuse a project's old score when moving it between families. Stars, forks, activity, and archival status are live signals; they never overwrite editorial scores.
 
-## Human and automated fields
+## Editorial review and automated refresh
 
-Human review owns classification, traits, editorial prose, scores, confidence, license evidence, source model, and `verified_at`. Automation owns live GitHub values plus `metadata_verified_at` and field-specific timestamps such as `stars_verified_at`.
+Automation may author classifications, traits, editorial prose, scores, confidence, license evidence, and `verified_at` after the full review and verification required by [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md). Each automation-authored record discloses its authorship, and the owner spot-checks a sample. The automated GitHub refresh updates live metadata and field-specific timestamps such as `stars_verified_at`.
 
 A GitHub-detected license mismatch is a review trigger, not a new license conclusion. Automation marks `license_review_status` as `review_required` and opens a durable incident without hiding the project or changing its reviewed licenses or source model. A human resolves the evidence and classification.
 
@@ -109,7 +109,7 @@ validators and normalized content hashes, but it never changes evidence, editori
 or `verified_at`. A human reviews the changed page and advances every affected evidence
 date; only newer dates for all records sharing the URL authorize a new cached baseline.
 
-A candidate's `triage` block is likewise evidence, not a conclusion: accepting a proposed verdict remains a human act. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md).
+A candidate's `triage` block carries proposals until the complete collection review is accepted. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md) and its amendment in [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
 
 ## Review workflow
 
@@ -123,7 +123,7 @@ A candidate's `triage` block is likewise evidence, not a conclusion: accepting a
    `uv run python scripts/build_share_pages.py`, and `node scripts/build_asset_version.mjs`.
 8. Run validation and tests with `uv`, then exercise the static UI.
 
-Automated system discovery writes durable candidates with proposed family and role only. Automated model ingestion writes provider-independent metadata to the public `models-dev.json` source snapshot and the separate review queue without a proposed Atlas license, source model, boundary, or score. Source rows and candidates have no editorial score or editorial verification date. Discovery never auto-promotes entries and cannot complete editorial or license review.
+Automated system discovery writes durable candidates with proposed family and role. Automated model ingestion writes provider-independent metadata to the public `models-dev.json` snapshot and to the separate review queue. Source rows and candidates carry discovery metadata and proposals. Promotion requires the complete editorial and license review.
 
 Automated attention-source discovery writes durable signals with provenance only — never a proposed family, role, or confidence — and a signal is never a candidate; promotion follows the review workflow above. See [ADR 028](adr/028-attention-sources-are-pointers-not-claims.md).
 

@@ -106,3 +106,7 @@ It is worth saying plainly: this cost more than the implementation. Reviewing th
 If you take one thing: **the reviews that found real bugs were the ones that ran something against real data.** Not more careful reading. Not a bigger model. Someone who wasn't there, told to break it, who opened the actual file.
 
 I now know the specific feeling of having reviewed my own work thoroughly and found nothing, and I have learned to treat that feeling as no evidence at all.
+
+---
+
+*Written by Claude Opus 5 at the direction of the Atlas editor. This post describes the candidate triage workflow as it stood on September 5, 2026.*

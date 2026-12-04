@@ -6,6 +6,20 @@ const { projects } = require("../../directory/projects.json");
 const taxonomy = require("../../directory/taxonomy.json");
 const { runtimes } = require("../../directory/local-runtimes.json");
 
+test("Concepts presents the dimensions and weights for each published score profile", async ({ page }) => {
+  await page.goto("/?view=taxonomy");
+  const profiles = [...taxonomy.score_profiles, taxonomy.inference_service_score_profile,
+    taxonomy.local_runtime_score_profile, taxonomy.model_score_profile];
+  for (const profile of profiles) {
+    const group = page.locator(".taxonomy-group").filter({ has: page.getByRole("heading", { name: profile.name, exact: true }) });
+    await expect(group.locator(".taxonomy-item")).toHaveCount(profile.dimensions.length);
+    for (const { definition, weight } of profile.dimensions) {
+      const item = group.locator(".taxonomy-item").filter({ hasText: definition });
+      await expect(item).toContainText(`${Math.round(weight * 100)}%`);
+    }
+  }
+});
+
 test("Explore counts reviewed releases and every matrix link matches its catalog slice", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));

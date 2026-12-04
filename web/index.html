@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="peacefulcoexistance is an AI systems directory: reviewed AI systems, models, inference services, local runtimes, agent packs, robots, specifications, and protocols with explicit terms and evidence.">
+  <meta name="description" content="peacefulcoexistance is an AI systems directory: reviewed systems, models, inference services, local runtimes, agent packs, robots, labs, and specifications with documented evidence.">
   <meta name="theme-color" content="#f7f9fc">
   <script>
     // Stamp a stored theme choice before first paint so the page never flashes
@@ -17,7 +17,7 @@
   </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="peacefulcoexistance — AI systems directory">
-  <meta property="og:description" content="Reviewed AI systems, models, inference services, local runtimes, agent packs, robots, specifications, and protocols with explicit terms and evidence.">
+  <meta property="og:description" content="Reviewed AI systems, models, inference services, local runtimes, agent packs, robots, labs, and specifications with documented evidence.">
   <meta property="og:url" content="https://peacefulcoexistance.com/">
   <title>peacefulcoexistance — AI systems directory</title>
   <link rel="canonical" href="https://peacefulcoexistance.com/">
@@ -200,11 +200,11 @@
             <p class="scope-note" data-scope-note="systems" hidden><span data-family-score="needed">Choose one family to compare editorial scores. </span><span data-family-score="ready" hidden>Scores compare systems in this family. </span>All-family browsing is unscored. <button data-open-tab="taxonomy">How comparisons work →</button></p>
             <p class="scope-note" data-scope-note="inference" hidden>Scores compare stable service operations across types. Filter for workload fit before treating overall as a shortlist. <button data-open-tab="taxonomy">How scoring works →</button></p>
             <p class="scope-note" data-scope-note="runtimes" hidden>Scores compare documented execution capability on hardware you operate. They exclude throughput, latency, and benchmark rank, so filter for hardware and format fit first. <button data-open-tab="taxonomy">How scoring works →</button></p>
-            <p class="scope-note" data-scope-note="packs" hidden>Packs are documents a host agent installs and reads. They are recorded for what they install, never scored, and never compared. A pack that runs its own code is reviewed as a system instead. <button data-open-tab="taxonomy">How packs are classified →</button></p>
+            <p class="scope-note" data-scope-note="packs" hidden>Browse agent packs and systems that install into a host. Pack records describe what they install and where. A host-installed system owns durable state or uses its own code to enforce or perform work. This view hides scores. <button data-open-tab="taxonomy">How packs are classified →</button></p>
             <p class="scope-note" data-scope-note="robots" hidden>Robots are listed for what their makers document: the models they name or the way they let you run your own, the hardware, how to get one, and the terms. The Atlas does not test robots, so nothing here is scored or compared. <button data-open-tab="taxonomy">How robots are classified →</button></p>
             <p class="scope-note" data-scope-note="models" hidden><span id="models-kicker" class="scope-note-facts">models.dev source catalog and Atlas reviews</span> Artifact licensing describes reviewed release artifacts and mandatory terms, not training code or training data openness. Imported source records have no Atlas score. Reviewed scores compare access and deployability only; they exclude output quality, benchmarks, parameter count, current price, latency, and throughput. <button data-open-tab="taxonomy">How scoring works →</button></p>
             <p class="scope-note" data-scope-note="labs" hidden><span id="labs-kicker" class="scope-note-facts">The organizations behind the models</span> A lab is listed once the Atlas has reviewed a model release, a system, or a robot it made, or once it says on its own pages that it is building frontier models. Releases keeps a lab with at least one reviewed release distributed that way; each release keeps its own licence and score in Models. <button data-open-tab="taxonomy">How labs are classified →</button></p>
-            <p class="scope-note" data-scope-note="specifications" hidden><span id="specifications-kicker" class="scope-note-facts">Interoperability artifacts</span> Protocols, instruction conventions, and package formats, classified by what they connect, with no cross-purpose score.</p>
+            <p class="scope-note" data-scope-note="specifications" hidden><span id="specifications-kicker" class="scope-note-facts">Interoperability artifacts</span> Unscored protocols, schemas, conventions, and formats, classified by what they standardize.</p>
             <div class="job-hint" id="job-hint" data-job-hint="all" hidden></div>
             <section id="all-directory-grid" class="project-grid" aria-label="Reviewed systems, model releases, inference services, local runtimes, agent packs, robots, labs, and specifications"></section>
             <nav id="all-directory-pager" class="pager" aria-label="All-directory pagination"></nav>
@@ -226,7 +226,8 @@
         <summary>About these counts</summary>
         <p>Each Atlas-reviewed model release counts once in its license classification and once in every documented distribution mode it carries. A model with several licenses still counts as one release. Distribution columns overlap and must not be added together.</p>
         <p>Percentages in the bars use all reviewed releases; percentages in the table use the number of releases in that row. Zero means no matching reviewed record in this catalog, not that a route cannot exist. Counts describe Atlas coverage, not market share or model quality.</p>
-        <p>These views use Atlas-reviewed classifications, not models.dev reported licenses or open-weight flags. Imported records are excluded. Review dates describe the catalog, not release dates or a fresh check of every model.</p>
+        <p>The exact-combinations table counts each release once and uses the full reviewed total for its percentages. Releases without a recorded route stay in that total.</p>
+        <p>The analysis uses Atlas classifications from <code>models.json</code>. The separate models.dev snapshot carries reported licenses and weight availability. The catalog review date describes the collection. Open a release for its own review date and evidence.</p>
         <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="?view=taxonomy">Classification definitions</a></p>
       </details>
       <section id="runtime-features" class="runtime-features" aria-labelledby="runtime-matrix-title">
@@ -253,15 +254,16 @@
         <div class="explore-section-heading">
           <p class="eyebrow">Explore the data · Systems</p>
           <h2 id="deployment-title" tabindex="-1">Where can you run a system?</h2>
-          <p>Compare recorded deployment options across families, then see how local-first storage intersects with licensing. Select a count to inspect its systems.</p>
+          <p>Compare deployment options by family, then see how deployment, local-first storage, licensing, and provider relationships overlap. Select a linked count or expand a list to inspect its systems.</p>
           <p id="deployment-data-note" class="explore-data-note"></p>
         </div>
         <div id="system-deployment-content"></div>
         <details class="deployment-method">
           <summary>How to read these tables</summary>
-          <p>Only active, reviewed systems count. Each system counts once per recorded deployment mode, so deployment columns overlap. Percentages and heat intensity use each row’s total; a zero means no matching catalog record, not an impossible deployment. Missing deployment values remain in the denominator.</p>
-          <p>Local-first describes where a system keeps its working content by default and whether its vendor retains it. It does not mean all model execution happens locally. “No” includes libraries that keep no content of their own; “Not recorded” is separate from false. License classification does not imply local-first behavior.</p>
-          <p>These are catalog counts, not market share, quality rankings, or tests of the products. Editorial review dates describe recorded reviews, not release dates or a new verification today.</p>
+          <p>Only active systems count. Deployment by family and local-first by license classification use each row’s total. The trait tables use the full active total of the named family for every cell. Darker cells represent larger shares.</p>
+          <p>Deployment columns overlap because a system can have several modes. Systems with no recorded mode stay in the denominator. Local-first and provider relationship each place a system in one group, including “Not recorded” when the field is absent.</p>
+          <p>Local-first describes where the system keeps its working content by default and whether its vendor retains it. A local-first system can still call an online model. “No” includes libraries that leave storage to the application.</p>
+          <p>A zero means there is no matching record in this catalog. The dates show when individual system reviews were recorded.</p>
           <p><a href="projects.json">Reviewed system data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
         </details>
       </section>
@@ -269,14 +271,14 @@
         <div class="explore-section-heading">
           <p class="eyebrow">Explore the data · Labs</p>
           <h2 id="lab-relationships-title" tabindex="-1">Which labs develop the reviewed releases?</h2>
-          <p>Every reviewed release names one developer. See each lab's releases, and the developer strings matching no lab or several.</p>
+          <p>See which reviewed releases match each lab. Labs admitted through a system, a robot, or a frontier-model announcement can have zero reviewed releases.</p>
           <p id="lab-relationships-data-note" class="explore-data-note"></p>
         </div>
         <div id="lab-relationships-content"></div>
         <details class="deployment-method">
           <summary>How to read this table</summary>
-          <p>Only reviewed releases count. A release joins the lab its developer string names; developer strings matching no lab or several labs stay visible beside the table instead of being assigned. Select a count to browse the lab's releases. These are catalog counts, not market share or model quality.</p>
-          <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
+          <p>Each row counts reviewed releases whose <code>developer</code> exactly matches one of that lab’s <code>catalog_names</code>. Select a linked count to browse those releases. The table reports unmatched or shared developer names beside the rows. Namespaces come from the linked models.dev source IDs of the lab’s reviewed releases.</p>
+          <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="labs.json">Lab data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
         </details>
       </section>
     </section>
@@ -292,27 +294,24 @@
 
     <section id="taxonomy" class="view" aria-labelledby="taxonomy-title">
       <div class="section-heading">
-        <p class="eyebrow">A multi-axis model</p>
-        <h1 id="taxonomy-title" tabindex="-1">One family. One primary role. Several orthogonal traits.</h1>
-        <p>A system can be an assistant that uses one provider, connects to work data, and retains service-managed context. Those are different facts—not competing labels or an agent-system score.</p>
+        <h1 id="taxonomy-title" tabindex="-1">Catalog concepts</h1>
+        <p>Each system has one family and one primary role. Independent traits describe facts such as deployment, provider support, and where the system keeps its working content. Other collections use their own classifications.</p>
+        <p>Compare scores only within one profile. Specifications, packs, labs, robots, and imported models.dev records are unscored.</p>
+        <p><a href="taxonomy.json">Complete taxonomy (JSON)</a></p>
       </div>
       <div id="taxonomy-content" class="taxonomy-content"></div>
       <section class="definitions">
-        <article><h2>External agent memory</h2><p>A separate library or service persists memory outside the agent runtime. Agents call it through an SDK, API, CLI, or protocol. Replacing the agent does not delete the memory. This improves reuse, but can create an opaque second source of truth.</p></article>
-        <article><h2>Ambient capture</h2><p>Passive collection of digital activity—screenshots, audio, active apps, window titles, or events—without deliberate note taking. It minimizes capture friction but creates severe privacy, noise, retention, and consent obligations.</p></article>
-        <article><h2>Agent-system score</h2><p>Rates reliability, tool use, autonomy, human control, observability and recovery, data sovereignty, interoperability, and maturity. It is not comparable to the memory-system score.</p></article>
-        <article><h2>Assistant-system score</h2><p>Rates product-level reliability, context continuity, tools and integrations, human control, data governance, interoperability, usability, and maturity. It does not rank underlying models.</p></article>
-        <article><h2>Inference-service score</h2><p>Rates operational maturity, governance, regional control, serving flexibility, interoperability, traffic resilience, customization, and documentation. It excludes model quality, current price, and transient performance.</p></article>
-        <article><h2>Model-access score</h2><p>Rates license clarity, artifact availability, deployment portability, serving reach, lifecycle transparency, and documentation provenance. It excludes output quality, benchmarks, parameter count, price, latency, and throughput.</p></article>
-        <article><h2>Vector-based</h2><p>Not a product category. It means embeddings are stored and searched by semantic similarity. PKM tools, RAG apps, memory services, and agents can all use vectors while remaining fundamentally different products.</p></article>
+        <article><h2>External agent memory</h2><p>A separate library or service persists memory outside the agent runtime. Another agent can reuse that store if it has compatible access and the data has been retained.</p></article>
+        <article><h2>Ambient capture</h2><p>Passive collection of activity such as screenshots, audio, active apps, window titles, or events. The record’s privacy and data controls describe what the system captures, keeps, and lets users change.</p></article>
+        <article><h2>Vector retrieval</h2><p>Search by similarity between embeddings. Note-taking tools, retrieval-augmented apps, memory services, and agents can all use this technique.</p></article>
       </section>
     </section>
 
     <section id="api" class="view" aria-labelledby="api-title">
       <div class="section-heading">
         <p class="eyebrow">Published data</p>
-        <h1 id="api-title" tabindex="-1">Every record here is a JSON file.</h1>
-        <p>This directory publishes its catalog as static data files straight from this domain. No key, no sign-up, no rate limit—fetch them from a browser, a script, or an agent.</p>
+        <h1 id="api-title" tabindex="-1">Catalog downloads</h1>
+        <p>Download the public JSON catalog and CSV exports from a browser or script. The files are available without an account or API key.</p>
       </div>
 
       <div class="api-facts">
@@ -322,11 +321,11 @@
         </article>
         <article>
           <h2>Caching</h2>
-          <p>Responses carry a ten-minute <code>cache-control</code> and an <code>ETag</code>; send <code>If-None-Match</code> to poll cheaply. The <code>?v=</code> value this page appends is its own content hash for cache busting—leave it off and you still get the current file.</p>
+          <p>The deployed JSON currently advertises a ten-minute cache lifetime and an <code>ETag</code>. Send <code>If-None-Match</code> to revalidate a saved response. Use the endpoint URLs below as written.</p>
         </article>
         <article>
           <h2>Reuse</h2>
-          <p>Atlas-authored data is licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. The derived <code>models-dev.json</code> snapshot retains models.dev's MIT attribution.</p>
+          <p>Atlas-authored data is licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Credit AI Systems Atlas, link the license, and indicate changes. The models.dev snapshot and attributed metadata embedded in reviewed models retain their <a href="https://github.com/katagun/ai-systems-atlas/blob/main/third_party/models.dev-LICENSE.txt">MIT notice</a>.</p>
         </article>
       </div>
 
@@ -339,21 +338,21 @@
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/projects.json">projects.json</a></h2>
           <p>Reviewed memory, agent, and assistant systems. Each record carries its family, role, traits, licenses, editorial score, and the strengths and watchouts behind that score.</p>
-          <p class="endpoint-shape"><code>projects[]</code> · <code>generated_at</code></p>
+          <p class="endpoint-shape"><code>projects[]</code> · <code>generated_at</code> · <code>verified_at</code> · <code>policy</code></p>
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/inference-services.json">inference-services.json</a></h2>
           <p>Managed inference services, each scored on how the service is operated—never on model quality, current price, or transient speed.</p>
-          <p class="endpoint-shape"><code>services[]</code> · <code>verified_at</code> · <code>version</code></p>
+          <p class="endpoint-shape"><code>services[]</code> · <code>verified_at</code> · <code>generated_at</code> · <code>version</code></p>
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/local-runtimes.json">local-runtimes.json</a></h2>
-          <p>Inference runtimes you run yourself, with their accelerators, model formats, serving modes, deployment surfaces, and hardware requirements.</p>
+          <p>Inference runtimes you run yourself, with documented accelerators, model formats, serving modes, deployment surfaces, hardware requirements, and a dedicated runtime score.</p>
           <p class="endpoint-shape"><code>runtimes[]</code> · <code>verified_at</code> · <code>version</code></p>
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/models.json">models.json</a></h2>
-          <p>Reviewed provider-independent model releases, with models.dev discovery metadata once models.dev lists the release, human-reviewed distribution terms, and a dedicated access-and-deployability score.</p>
+          <p>Reviewed provider-independent model releases with distribution routes, scoped terms, and an access-and-deployability score. A linked <code>source_id</code> identifies attributed models.dev metadata. A null <code>source_id</code> identifies metadata Atlas recorded from developer documentation.</p>
           <p class="endpoint-shape"><code>models[]</code> · <code>source</code> · <code>verified_at</code> · <code>version</code></p>
         </article>
         <article class="endpoint">
@@ -373,8 +372,8 @@
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/labs.json">labs.json</a></h2>
-          <p>The labs that develop the reviewed model releases: type, headquarters, where each publishes, and the exact names the other files use for it, so its models, services, runtimes, specifications, and packs can be joined. Never scored or ranked.</p>
-          <p class="endpoint-shape"><code>labs[]</code> · <code>verified_at</code> · <code>version</code></p>
+          <p>Unscored organizations admitted through reviewed models, systems, robots, or first-party frontier-model announcements. Records include headquarters, publishing channels, and the names or IDs that link them to other collections.</p>
+          <p class="endpoint-shape"><code>labs[]</code> · <code>verified_at</code> · <code>updated_at</code> · <code>version</code></p>
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/robots.json">robots.json</a></h2>
@@ -383,27 +382,32 @@
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/license-evidence.json">license-evidence.json</a></h2>
-          <p>The reviewed license and terms evidence behind each record, scoped to the components it covers. Evidence from a Git repository is pinned to the exact file; evidence from a web page records the date it was read.</p>
-          <p class="endpoint-shape"><code>entries[]</code> · <code>verified_at</code></p>
+          <p>Scoped license and terms evidence for <code>projects.json</code>, joined by <code>project_id</code>. Git evidence pins the exact file. Evidence from a web page records the date it was read. Other collections carry their applicable evidence in their own records.</p>
+          <p class="endpoint-shape"><code>entries[]</code> · <code>verified_at</code> · <code>generated_at</code> · <code>policy</code></p>
         </article>
         <article class="endpoint">
           <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/exclusions.json">exclusions.json</a></h2>
-          <p>Projects that were reviewed and deliberately left out, each with its reason. Read it to tell a considered boundary from a gap in coverage.</p>
+          <p>Reviewed scope exclusions, each with a reason and dates for the original decision and latest review.</p>
           <p class="endpoint-shape"><code>entries[]</code> · <code>generated_at</code></p>
         </article>
       </div>
 
       <section class="api-notes">
         <article>
-          <h2>What is not published</h2>
-          <p>The system candidate, model-review candidate, and license-review queues stay in the repository. The complete models.dev source snapshot is published separately above, while workflow state and proposed review decisions remain private to the repository.</p>
-          <p><code>logos.json</code> is served because this page needs it, but it holds vendored product marks rather than catalog data. Those marks identify their owners' products and are not covered by the catalog license.</p>
-          <p>The files under <code>/app/</code> are this page's own payload: the same records, split into what a card needs and what a record dialog needs, so the directory renders without downloading every review first. They are regenerated from the files above and carry no compatibility promise. Build against the endpoints on this page, not against those.</p>
+          <h2>CSV analysis exports</h2>
+          <p>Start with <a href="analysis/records.csv">records.csv</a> for record identities and review dates. <code>record_kind</code> distinguishes Atlas reviews from imported models.dev rows. Join by collection and record ID. Model distributions use the record ID within the Models collection. Child tables can repeat a record for each value.</p>
+          <p><a href="analysis/model_distributions.csv">Model distributions</a> · <a href="analysis/material_licenses.csv">Material licenses</a> · <a href="analysis/score_dimensions.csv">Score dimensions</a> · <a href="analysis/evidence.csv">License evidence</a></p>
+          <p>The license tables show evidence status, publisher declarations, and file pins where recorded.</p>
+          <p>The <a href="analysis/data_dictionary.csv">data dictionary</a> defines the columns. The <a href="analysis/manifest.json">manifest</a> gives row counts, file hashes, and source provenance.</p>
         </article>
         <article>
-          <h2>Reading the fields</h2>
-          <p>The <a href="https://github.com/katagun/ai-systems-atlas/blob/main/docs/DATA_MODEL.md" target="_blank" rel="noreferrer">data model</a> defines every field, the <a href="https://github.com/katagun/ai-systems-atlas/blob/main/docs/TAXONOMY.md" target="_blank" rel="noreferrer">taxonomy</a> defines every enum, and <a href="https://github.com/katagun/ai-systems-atlas/blob/main/docs/CURATION.md" target="_blank" rel="noreferrer">curation</a> describes the review a record passes before it appears.</p>
-          <p>An agent landing here can read <a href="llms.txt">llms.txt</a> for the same list in one file, or install the <a href="https://github.com/katagun/ai-systems-atlas/blob/main/skills/ai-systems-atlas/SKILL.md" target="_blank" rel="noreferrer">Atlas skill</a> to keep the vocabulary between sessions.</p>
+          <h2>Reading and citing the catalog</h2>
+          <p>Use <code>verified_at</code> for the recorded review date and cite the evidence for the claim you rely on. Automation may author Atlas reviews under machine verification, per-record disclosure, and human spot checks. See the <a href="https://github.com/katagun/ai-systems-atlas/blob/main/docs/adr/055-automation-authors-reviewed-records-with-disclosure.md">review policy</a>.</p>
+          <p>The <a href="https://github.com/katagun/ai-systems-atlas/blob/main/docs/DATA_MODEL.md">data model</a> explains the fields, and <a href="?view=taxonomy">Concepts</a> explains classifications and score profiles. See <a href="llms.txt">llms.txt</a> or the <a href="https://github.com/katagun/ai-systems-atlas/blob/main/skills/ai-systems-atlas/SKILL.md">Atlas skill</a> for machine-oriented guidance.</p>
+        </article>
+        <article>
+          <h2>Integration scope</h2>
+          <p>Use the catalog endpoints above for integrations. Candidate queues, dispositions, and license review incidents are repository workflow files. The site’s <code>/app/</code> files are internal rendering payloads. <code>logos.json</code> contains third-party product marks.</p>
         </article>
       </section>
     </section>
