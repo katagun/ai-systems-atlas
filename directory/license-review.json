@@ -3,17 +3,6 @@
   "updated_at": "2026-12-04",
   "entries": [
     {
-      "project_id": "quivr",
-      "repo": "QuivrHQ/quivr",
-      "expected_licenses": [
-        "Apache-2.0"
-      ],
-      "detected_license": "MIT",
-      "reason": "GitHub detects MIT; reviewed evidence records Apache-2.0.",
-      "detected_at": "2026-12-02",
-      "status": "open"
-    },
-    {
       "project_id": "watsonx-orchestrate",
       "repo": null,
       "expected_licenses": [
@@ -33,6 +22,17 @@
       ],
       "detected_license": null,
       "reason": "Upstream removed the MIT file in commit d7a2114dbb50cff979716a2204a8446654752333. The historical MIT grant is pinned. The rewritten default branch and its package manifest publish no first-party license. Resolve scope with current author evidence.",
+      "detected_at": "2026-12-04",
+      "status": "open"
+    },
+    {
+      "project_id": "quivr",
+      "repo": "QuivrHQ/quivr",
+      "expected_licenses": [
+        "Apache-2.0"
+      ],
+      "detected_license": "MIT",
+      "reason": "GitHub detects MIT; reviewed evidence records Apache-2.0.",
       "detected_at": "2026-12-04",
       "status": "open"
     }

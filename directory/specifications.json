@@ -75,8 +75,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 9824,
-      "stars_verified_at": "2026-12-02"
+      "stars": 9838,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "a2a",
@@ -132,8 +132,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 26792,
-      "stars_verified_at": "2026-12-02"
+      "stars": 26821,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "ag-ui",
@@ -188,8 +188,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 22485,
-      "stars_verified_at": "2026-12-02"
+      "stars": 22604,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "acp",
@@ -244,8 +244,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 4798,
-      "stars_verified_at": "2026-12-02"
+      "stars": 4815,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "agents-md",
@@ -314,8 +314,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 25818,
-      "stars_verified_at": "2026-12-02"
+      "stars": 25854,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "claude-md",
@@ -435,8 +435,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 21606,
-      "stars_verified_at": "2026-12-02"
+      "stars": 21629,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "gemini-md",
@@ -491,8 +491,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 109526,
-      "stars_verified_at": "2026-12-02"
+      "stars": 109593,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "cline-rules",
@@ -558,8 +558,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 72036,
-      "stars_verified_at": "2026-12-02"
+      "stars": 72058,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "cursor-rules",
@@ -675,8 +675,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 36605,
-      "stars_verified_at": "2026-12-02"
+      "stars": 36620,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "roo-code-rules",
@@ -732,8 +732,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 24232,
-      "stars_verified_at": "2026-12-02"
+      "stars": 24231,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "devin-desktop-rules",
@@ -852,8 +852,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 27832,
-      "stars_verified_at": "2026-12-02"
+      "stars": 27875,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "agent-plugins",
@@ -917,8 +917,8 @@
         }
       ],
       "verified_at": "2026-08-25",
-      "stars": 1497,
-      "stars_verified_at": "2026-12-02"
+      "stars": 1500,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "claude-code-plugins",
@@ -987,8 +987,8 @@
         }
       ],
       "verified_at": "2026-09-15",
-      "stars": 157892,
-      "stars_verified_at": "2026-12-02"
+      "stars": 158083,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "webmcp",
@@ -1042,8 +1042,8 @@
         }
       ],
       "verified_at": "2026-08-28",
-      "stars": 5089,
-      "stars_verified_at": "2026-12-02"
+      "stars": 5101,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "oasf",
@@ -1098,7 +1098,7 @@
       ],
       "verified_at": "2026-08-28",
       "stars": 348,
-      "stars_verified_at": "2026-12-02"
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "anp",
@@ -1158,8 +1158,8 @@
         }
       ],
       "verified_at": "2026-08-28",
-      "stars": 1491,
-      "stars_verified_at": "2026-12-02"
+      "stars": 1493,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "ap2",
@@ -1214,8 +1214,8 @@
         }
       ],
       "verified_at": "2026-08-28",
-      "stars": 3290,
-      "stars_verified_at": "2026-12-02"
+      "stars": 3291,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "ucp",
@@ -1270,8 +1270,8 @@
         }
       ],
       "verified_at": "2026-08-28",
-      "stars": 3539,
-      "stars_verified_at": "2026-12-02"
+      "stars": 3542,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "agentic-commerce-protocol",
@@ -1326,8 +1326,8 @@
         }
       ],
       "verified_at": "2026-08-28",
-      "stars": 1613,
-      "stars_verified_at": "2026-12-02"
+      "stars": 1614,
+      "stars_verified_at": "2026-12-04"
     }
   ]
 }
