@@ -798,6 +798,14 @@ class EvidenceLinkTests(unittest.TestCase):
             check_evidence_links._fetch_url("https://pypi.org/project/seekrai/0.34.3/"),
         )
 
+    def test_openai_model_evidence_uses_the_published_model_markdown(self) -> None:
+        self.assertEqual(
+            "https://developers.openai.com/api/docs/models/gpt-4.1.md",
+            check_evidence_links._fetch_url(
+                "https://developers.openai.com/api/docs/models/gpt-4.1"
+            ),
+        )
+
     def test_browser_evidence_requires_the_expected_publisher_document(self) -> None:
         url = "https://vispark.in/terms"
         reader = Path("scripts/read_page.mjs")
@@ -1716,6 +1724,30 @@ def anchored_target(
 
 
 class TermsTextTests(unittest.TestCase):
+    def test_scoped_hub_card_keeps_the_license_and_gate_but_ignores_hub_counters(
+        self,
+    ) -> None:
+        url = "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+
+        def terms(*, count=5, license_name="llama3.2", gate="Use policy"):
+            html = f"""
+                <html><div data-target="ModelHeader"
+                  data-props='{{"model":{{"id":"meta-llama/Llama-3.2-1B-Instruct",
+                  "gated":"manual","cardData":{{"license":"{license_name}"}}}}}}'></div>
+                <aside>{count} downloads</aside>
+                <div data-target="RepoGatedModal">{gate}</div>
+                <div class="prose model-card-content">The publisher's model card</div></html>
+            """
+            content = check_evidence_links.terms_content(
+                html.encode(), "text/html", url
+            )
+            self.assertIsNotNone(content)
+            return content.sha256
+
+        self.assertEqual(terms(), terms(count=6))
+        self.assertNotEqual(terms(), terms(license_name="other"))
+        self.assertNotEqual(terms(), terms(gate="Updated use policy"))
+
     """Drift reports show what changed, and anchored URLs hash their section."""
 
     def run_check(
