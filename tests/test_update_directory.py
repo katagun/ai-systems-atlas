@@ -146,6 +146,37 @@ class UpdateDirectoryTests(unittest.TestCase):
 
         self.assertEqual((0, [], []), (successes, failures, reviews))
 
+    def test_unavailable_repositories_preserve_open_license_reviews(self) -> None:
+        for repo, status in ((None, "active"), ("example/tool", "removed")):
+            with self.subTest(repo=repo):
+                project = project_fixture()
+                project.update(repo=repo, license_review_status="review_required")
+                incident = {
+                    "project_id": "tool",
+                    "repo": repo,
+                    "expected_licenses": ["MIT"],
+                    "detected_license": None,
+                    "reason": "Current license terms could not be read.",
+                    "detected_at": "2026-08-24",
+                    "status": "open",
+                }
+
+                with urllib.error.HTTPError("", 404, "Not Found", {}, None) as missing:
+                    getter = mock.Mock(side_effect=missing)
+                    _, failures, reviews = update_directory.refresh_projects(
+                        [project],
+                        {"tool": incident},
+                        getter,
+                        None,
+                        "2026-08-25",
+                    )
+                if repo is None:
+                    getter.assert_not_called()
+                self.assertEqual([], failures)
+                self.assertEqual([incident], reviews)
+                self.assertEqual(status, project["status"])
+                self.assertEqual("review_required", project["license_review_status"])
+
     def test_existing_license_review_requires_human_resolution(self) -> None:
         project = project_fixture()
         project["license_review_status"] = "review_required"
