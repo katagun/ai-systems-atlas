@@ -85,9 +85,10 @@ class DirectoryTests(unittest.TestCase):
             self.assertEqual("model_access", model["score_profile"])
             self.assertNotIn("system_family", model)
             self.assertIn(
-                model["license_review_status"], {"verified", "review_required"}
+                model["license_review_status"],
+                {"verified", "review_required", "declared"},
             )
-            if model["license_review_status"] == "review_required":
+            if model["license_review_status"] != "verified":
                 self.assertTrue(model["license_note"], model["id"])
                 self.assertTrue(model["license_evidence"], model["id"])
 

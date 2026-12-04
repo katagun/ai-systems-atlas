@@ -71,6 +71,31 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
   await expect(dialog).toContainText("imported discovery metadata, not an Atlas capability test");
 });
 
+test("reviewed model licensing distinguishes a declaration and a pinned license file", async ({ page }) => {
+  const xiaomi = "model-xiaomi-mimo-v2-6-flash";
+  const qwen = "model-alibaba-qwen3-embedding-8b";
+  const declared = "Publisher-declared license";
+
+  await page.goto("/?collection=models");
+  await search(page, "MiMo-V2.6-Flash");
+  const xiaomiButton = page.locator(`#model-grid [data-model="${xiaomi}"]`);
+  await expect(xiaomiButton.locator("xpath=ancestor::article")).toContainText(declared);
+  await xiaomiButton.click();
+  await expect(recordView(page, "model").getByText(declared, { exact: true })).toBeVisible();
+  await expect(recordView(page, "model").getByRole("link", { name: "publisher declaration ↗" })).toBeVisible();
+
+  await page.goto(`/records/models/${xiaomi}/`);
+  await expect(page.getByText(declared, { exact: true })).toBeVisible();
+
+  await page.goto("/?collection=models");
+  await search(page, "Qwen3-Embedding-8B");
+  await page.locator(`#model-grid [data-model="${qwen}"]`).click();
+  await expect(recordView(page, "model").getByRole("link", { name: "immutable blob ↗" })).toHaveAttribute(
+    "href",
+    "https://huggingface.co/Qwen/Qwen3-Embedding-8B/resolve/1d8ad4ca9b3dd8059ad90a75d4983776a23d44af/LICENSE",
+  );
+});
+
 test("an imported models.dev record is unscored and opens attributed source details", async ({ page }) => {
   await page.goto("/?collection=models");
   await search(page, "Sarvam 105B");

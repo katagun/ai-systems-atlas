@@ -90,6 +90,8 @@ A lead that models.dev later lists becomes an ordinary queue candidate, and the 
 
 This does not attest the openness of training code, training data, or the complete AI system, and does not claim an assessment against the OSI Open Source AI Definition. No reviewed record is reclassified by this presentation change. A stronger claim requires an explicit evidence standard and human review; imported license strings never become reviewed conclusions. [ADR 047](adr/047-badges-identify-record-facts-and-licensing-stays-scoped-text.md) records the decision. Cards, filters, Explore, comparisons, dialogs, Taxonomy, and share pages must use the same model-specific names and scope.
 
+[ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) lets reviewers record a named license that the publisher declares for the artifacts. Use the **Publisher-declared license** status where a material license rests solely on a tag or statement. When a Hugging Face repository serves the license text, use scoped `hub_blob` evidence with the full commit and file SHA-256. The existing license-clarity rubric scores declarations below pinned license text.
+
 ## Review workflow
 
 For one record in `directory/model-candidates.json`, or for a release models.dev does not list (see [Releases models.dev does not list](#releases-modelsdev-does-not-list)):

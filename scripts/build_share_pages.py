@@ -357,6 +357,14 @@ def _facts_for(
             ("Licenses", names(taxonomy, "licenses", record["licenses"])),
             ("Boundary", record["access_boundary"]),
         ]
+        if record["license_review_status"] == "declared":
+            facts.insert(
+                -1,
+                (
+                    "License evidence",
+                    taxonomy_name(taxonomy, "license_review_statuses", "declared"),
+                ),
+            )
         return (
             eyebrow,
             record["description"],

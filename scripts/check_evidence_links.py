@@ -173,6 +173,7 @@ class _TargetBuilder:
     monitor_terms: bool = False
     unpinnable: bool = False
     pinned: set[str] = field(default_factory=set)
+    pinned_bytes: set[str] = field(default_factory=set)
 
 
 @dataclass(frozen=True)
@@ -183,6 +184,7 @@ class LinkTarget:
     review_dates: tuple[tuple[str, str | None], ...]
     monitor_terms: bool
     pinned_sha256: tuple[str, ...] = ()
+    pinned_bytes_sha256: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -248,6 +250,7 @@ def _add_target(
     monitor_terms: bool = False,
     unpinnable: bool = False,
     pinned_sha256: object = None,
+    pinned_bytes_sha256: object = None,
 ) -> None:
     if not isinstance(url, str) or not url.startswith("https://"):
         return
@@ -262,6 +265,8 @@ def _add_target(
     target.unpinnable = target.unpinnable or unpinnable
     if isinstance(pinned_sha256, str):
         target.pinned.add(pinned_sha256)
+    if isinstance(pinned_bytes_sha256, str):
+        target.pinned_bytes.add(pinned_bytes_sha256)
 
 
 def _add_evidence_items(
@@ -296,7 +301,10 @@ def _add_evidence_items(
             item.get("immutable_url"),
             kind="immutable_evidence",
             reference=reference,
-            reviewed_at=record_reviewed_at,
+            reviewed_at=reviewed_at,
+            pinned_bytes_sha256=(
+                item.get("content_sha256") if item.get("kind") == "hub_blob" else None
+            ),
         )
 
 
@@ -572,6 +580,7 @@ def collect_targets(directory: Path = DIRECTORY) -> list[LinkTarget]:
             # citation of the same URL would otherwise turn monitoring on.
             monitor_terms=item.monitor_terms and not item.unpinnable,
             pinned_sha256=tuple(sorted(item.pinned)),
+            pinned_bytes_sha256=tuple(sorted(item.pinned_bytes)),
         )
         for item in sorted(targets.values(), key=lambda target: target.url)
     ]
@@ -1181,10 +1190,15 @@ def fetch_target(
     if hub_access is None and _is_hugging_face(fetch_url):
         raise FetchFailure("Hugging Face terms review is pending")
     opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler(hub_access))
-    methods = ("GET",) if target.monitor_terms else ("HEAD", "GET")
+    needs_body = target.monitor_terms or bool(target.pinned_bytes_sha256)
+    methods = ("GET",) if needs_body else ("HEAD", "GET")
     if form is not None:
         methods = ("POST",)
-    conditional = form is None and not _needs_terms_body(target, cached)
+    conditional = (
+        form is None
+        and not target.pinned_bytes_sha256
+        and not _needs_terms_body(target, cached)
+    )
     last_failure: FetchFailure | None = None
 
     for method in methods:
@@ -1193,7 +1207,7 @@ def fetch_target(
                 "Accept": "*/*",
                 "User-Agent": BOT_USER_AGENT,
             }
-            if method == "GET" and not target.monitor_terms:
+            if method == "GET" and not needs_body:
                 headers["Range"] = "bytes=0-0"
             if conditional and cached.get("etag"):
                 headers["If-None-Match"] = str(cached["etag"])
@@ -1211,7 +1225,7 @@ def fetch_target(
                         raise FetchFailure("response left HTTPS")
                     response_headers = _headers(response.headers)
                     body = None
-                    if target.monitor_terms:
+                    if needs_body:
                         body = _decode_body(
                             response.read(MAX_TERMS_BYTES + 1), response_headers
                         )
@@ -1259,7 +1273,12 @@ def fetch_target(
                 ):
                     last_failure = FetchFailure(f"HTTP {exc.code}", status=exc.code)
                     break
-                if method == "GET" and exc.code == 403 and not rate_limited:
+                if (
+                    method == "GET"
+                    and exc.code == 403
+                    and not rate_limited
+                    and not target.pinned_bytes_sha256
+                ):
                     browser_result = _browser_fallback_fetch(
                         opener, fetch_url, monitor_terms=target.monitor_terms
                     )
@@ -1619,7 +1638,10 @@ def check_targets(
         previous = previous_entries.get(target.url, {})
         if not isinstance(previous, dict):
             previous = {}
-        if not _is_fresh(previous, now, max_age):
+        if not _is_fresh(previous, now, max_age) or (
+            target.pinned_bytes_sha256
+            and target.pinned_bytes_sha256 != (previous.get("content_sha256"),)
+        ):
             pending.append((target, previous))
 
     def attempt(item: tuple[LinkTarget, dict[str, Any]]) -> FetchResult | FetchFailure:
@@ -1645,7 +1667,7 @@ def check_targets(
         previous = previous_entries.get(target.url, {})
         if not isinstance(previous, dict):
             previous = {}
-        if _is_fresh(previous, now, max_age):
+        if target.url not in fetched:
             next_entries[target.url] = previous
             summary.cached += 1
             summary.succeeded += 1
@@ -1665,6 +1687,8 @@ def check_targets(
             message = f"{target.url}: {exc} ({_reference_label(target)})"
             if exc.status in {404, 410}:
                 summary.errors.append(f"broken reviewed link: {message}")
+            elif target.pinned_bytes_sha256:
+                summary.errors.append(f"unchecked hub_blob license: {message}")
             else:
                 summary.warnings.append(f"unchecked reviewed link: {message}")
             continue
@@ -1690,6 +1714,16 @@ def check_targets(
                 f"bot-walled reviewed link (browser headers succeeded): "
                 f"{target.url} ({_reference_label(target)})"
             )
+
+        if target.pinned_bytes_sha256:
+            digest = (
+                hashlib.sha256(response.body).hexdigest() if response.body else None
+            )
+            entry["content_sha256"] = digest
+            if target.pinned_bytes_sha256 != (digest,):
+                summary.errors.append(
+                    f"hub_blob license SHA-256 mismatch: {target.url} ({_reference_label(target)})"
+                )
 
         if target.monitor_terms:
             current_hash: str | None = None

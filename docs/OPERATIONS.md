@@ -176,7 +176,9 @@ rate-limited, read-only checks of existing citations under
 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md). The checker
 uses separate rolling quotas for the Hub's pages, API, and file resolvers, covering
 redirects and retries. If the review is missing or has a null date, the checker reports
-skipped Hub targets and refuses redirects to the Hub.
+skipped Hub targets and refuses redirects to the Hub. For `hub_blob` evidence, the checker
+fetches the commit-pinned resolver URL and compares the SHA-256 of the returned file bytes
+with the recorded digest. A cached reachability check alone never satisfies the pin.
 
 ```bash
 GITHUB_TOKEN=... uv run python scripts/check_evidence_links.py

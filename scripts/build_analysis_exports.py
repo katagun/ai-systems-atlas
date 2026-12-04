@@ -163,7 +163,13 @@ DATA_DICTIONARY: tuple[tuple[str, str, str, str], ...] = (
         "material_licenses",
         "license_id",
         "string",
-        "One reviewed material license identifier on the record.",
+        "One recorded material license identifier on the record.",
+    ),
+    (
+        "material_licenses",
+        "license_review_status",
+        "string",
+        "License evidence status where recorded.",
     ),
     (
         "score_dimensions",
@@ -199,13 +205,13 @@ DATA_DICTIONARY: tuple[tuple[str, str, str, str], ...] = (
         "string",
         "Component, path, documentation, assets, or product terms covered.",
     ),
-    ("evidence", "kind", "string", "git_blob or web_terms."),
+    ("evidence", "kind", "string", "git_blob, hub_blob, or web_terms."),
     ("evidence", "url", "string", "Authoritative URL of the evidence."),
     (
         "evidence",
         "path",
         "string",
-        "Repository path for git_blob evidence; empty otherwise.",
+        "File path for git_blob or hub_blob evidence; empty otherwise.",
     ),
     (
         "evidence",
@@ -218,6 +224,31 @@ DATA_DICTIONARY: tuple[tuple[str, str, str, str], ...] = (
         "verified_at",
         "string",
         "Evidence verification date where the item carries one; empty otherwise.",
+    ),
+    (
+        "evidence",
+        "immutable_url",
+        "string",
+        "Immutable file or Git blob URL where recorded.",
+    ),
+    ("evidence", "repo", "string", "Publisher repository ID for hub_blob evidence."),
+    (
+        "evidence",
+        "revision",
+        "string",
+        "Full publisher commit SHA for hub_blob evidence.",
+    ),
+    (
+        "evidence",
+        "content_sha256",
+        "string",
+        "SHA-256 of the file bytes for hub_blob evidence.",
+    ),
+    (
+        "evidence",
+        "declaration_only",
+        "string",
+        "True when the source only declares a license.",
     ),
     ("data_dictionary", "table", "string", "Export table the column belongs to."),
     (
@@ -238,7 +269,7 @@ DATA_DICTIONARY: tuple[tuple[str, str, str, str], ...] = (
 GRAIN = {
     "records": "One row per reviewed published record, plus one row per unmatched models.dev source row.",
     "model_distributions": "One row per (reviewed model, distribution mode) pair.",
-    "material_licenses": "One row per (record, reviewed license) pair.",
+    "material_licenses": "One row per (record, recorded material license) pair.",
     "score_dimensions": "One row per (scored record, dimension) pair, overall included.",
     "evidence": "One row per license evidence item.",
     "data_dictionary": "One row per (table, column) pair.",
@@ -272,6 +303,28 @@ def reviewed_source_keys(models: list[dict]) -> tuple[set[str], set[str]]:
     source_ids = {m["source_id"] for m in models if m.get("source_id")}
     record_ids = {m["id"] for m in models if not m.get("source_id")}
     return source_ids, record_ids
+
+
+def evidence_row(collection: str, record_id: str, item: dict) -> list[str]:
+    fields = (
+        "license_id",
+        "scope",
+        "kind",
+        "url",
+        "path",
+        "blob_sha",
+        "verified_at",
+        "immutable_url",
+        "repo",
+        "revision",
+        "content_sha256",
+    )
+    return [
+        collection,
+        record_id,
+        *(item.get(field) or "" for field in fields),
+        "true" if item.get("declaration_only") else "",
+    ]
 
 
 def build_tables(catalog: dict[str, dict]) -> dict[str, list[list[str]]]:
@@ -310,7 +363,14 @@ def build_tables(catalog: dict[str, dict]) -> dict[str, list[list[str]]]:
                     distributions.append([record_id, mode])
             if licenses_field:
                 for license_id in sorted(set(record.get(licenses_field, []))):
-                    licenses.append([collection, record_id, license_id])
+                    licenses.append(
+                        [
+                            collection,
+                            record_id,
+                            license_id,
+                            record.get("license_review_status", ""),
+                        ]
+                    )
             if scored:
                 for dimension in sorted(record.get("score", {})):
                     dimensions.append(
@@ -323,19 +383,7 @@ def build_tables(catalog: dict[str, dict]) -> dict[str, list[list[str]]]:
                         ]
                     )
             for item in record.get("license_evidence", []):
-                evidence.append(
-                    [
-                        collection,
-                        record_id,
-                        item.get("license_id", ""),
-                        item.get("scope", ""),
-                        item.get("kind", ""),
-                        item.get("url", ""),
-                        item.get("path", ""),
-                        item.get("blob_sha", ""),
-                        item.get("verified_at", "") or "",
-                    ]
-                )
+                evidence.append(evidence_row(collection, record_id, item))
 
     reviewed = catalog["models.json"]["models"]
     source_ids, record_ids = reviewed_source_keys(reviewed)
@@ -357,19 +405,7 @@ def build_tables(catalog: dict[str, dict]) -> dict[str, list[list[str]]]:
 
     for item_entry in catalog["license-evidence.json"]["entries"]:
         for item in item_entry.get("items", []):
-            evidence.append(
-                [
-                    "systems",
-                    item_entry["project_id"],
-                    item.get("license_id", ""),
-                    item.get("scope", ""),
-                    item.get("kind", ""),
-                    item.get("url", ""),
-                    item.get("path", ""),
-                    item.get("blob_sha", ""),
-                    item.get("verified_at", "") or "",
-                ]
-            )
+            evidence.append(evidence_row("systems", item_entry["project_id"], item))
 
     records.sort()
     distributions.sort()
@@ -402,7 +438,12 @@ HEADERS = {
         "verified_at",
     ),
     "model_distributions": ("record_id", "distribution_mode"),
-    "material_licenses": ("collection", "record_id", "license_id"),
+    "material_licenses": (
+        "collection",
+        "record_id",
+        "license_id",
+        "license_review_status",
+    ),
     "score_dimensions": (
         "collection",
         "record_id",
@@ -420,6 +461,11 @@ HEADERS = {
         "path",
         "blob_sha",
         "verified_at",
+        "immutable_url",
+        "repo",
+        "revision",
+        "content_sha256",
+        "declaration_only",
     ),
     "data_dictionary": ("table", "column", "type", "description"),
 }

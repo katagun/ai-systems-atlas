@@ -491,6 +491,44 @@ class EvidenceLinkTests(unittest.TestCase):
         self.assertNotEqual(baseline, entry["terms_sha256"])
         self.assertNotIn("terms_drift_detected_at", entry)
 
+    def test_hub_blob_requires_a_matching_raw_digest_even_with_a_fresh_cache(
+        self,
+    ) -> None:
+        license_bytes = b"License terms\r\n"
+        pin = check_evidence_links.LinkTarget(
+            url="https://example.com/LICENSE",
+            kinds=("hub_blob",),
+            references=("models:model:license:0:immutable",),
+            review_dates=(),
+            monitor_terms=False,
+            pinned_bytes_sha256=(hashlib.sha256(license_bytes).hexdigest(),),
+        )
+        now = datetime(2026, 9, 5, 13, tzinfo=UTC)
+        entries = {pin.url: {"checked_at": "2026-09-05T12:00:00Z"}}
+        cache = {"version": "1.0", "updated_at": None, "entries": entries}
+        fetch = mock.Mock(
+            side_effect=[response(b"License terms\n"), response(license_bytes)]
+        )
+
+        mismatch = check_evidence_links.check_targets(
+            [pin], cache, fetch, now=now, max_age=timedelta(hours=20)
+        )
+        self.assertEqual(1, mismatch.checked)
+        self.assertRegex(mismatch.errors[0], "hub_blob license SHA-256 mismatch")
+
+        matching = check_evidence_links.check_targets(
+            [pin], cache, fetch, now=now, max_age=timedelta(hours=20)
+        )
+        self.assertEqual(1, matching.checked)
+        self.assertEqual([], matching.errors)
+
+        cached = check_evidence_links.check_targets(
+            [pin], cache, fetch, now=now, max_age=timedelta(hours=20)
+        )
+        self.assertEqual(1, cached.cached)
+        self.assertEqual([], cached.errors)
+        self.assertEqual(2, fetch.call_count)
+
     def test_fresh_cache_avoids_a_request_but_preserves_drift_signal(self) -> None:
         cache = {
             "version": "1.0",

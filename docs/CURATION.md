@@ -40,6 +40,8 @@ Assistants qualify when a maintained end-user product owns a broad conversationa
 
 An identifiable language-model release can qualify for Atlas review independently of its source model or distribution mode. Its reviewed record represents the model artifact, not its developer as a company, managed API, inference host, local runtime, downstream fine-tune, quantization, or application. models.dev metadata supplies the complete attributed source catalog and review candidates only; authoritative first-party evidence and human review own the Atlas boundary, licenses, source-model conclusion, prose, and score. See [`MODELS.md`](MODELS.md), [ADR 025](adr/025-model-releases-are-independent-curated-records.md), and [ADR 027](adr/027-complete-models-dev-source-catalog-is-published.md).
 
+For model releases, a publisher's claim alone supports a `declared` license status. Verification requires the authoritative text governing the scoped artifacts. Cite a Hugging Face license file with `hub_blob` under [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md).
+
 ## Classification
 
 Choose `system_family` from the project's primary outcome:

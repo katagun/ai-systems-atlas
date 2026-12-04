@@ -4032,6 +4032,57 @@ class ValidationPolicyTests(unittest.TestCase):
             [error for error in errors if error.startswith("model ")], errors
         )
 
+    def test_hub_blob_license_rejects_a_branch_url(self) -> None:
+        temporary, root = self.temporary_catalog()
+        self.addCleanup(temporary.cleanup)
+        path = root / "directory" / "models.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        model = next(
+            item
+            for item in document["models"]
+            if item["id"] == "model-alibaba-qwen3-embedding-8b"
+        )
+        evidence = model["license_evidence"][0]
+        evidence["immutable_url"] = evidence["immutable_url"].replace(
+            evidence["revision"], "main"
+        )
+        self.write_json(path, document)
+        self.write_json(root / "web" / "models.json", document)
+
+        errors = validate(root)
+
+        self.assertTrue(
+            any(
+                "hub_blob immutable URL must address the pinned file" in e
+                for e in errors
+            ),
+            errors,
+        )
+
+    def test_model_declaration_alone_cannot_verify_a_license(self) -> None:
+        temporary, root = self.temporary_catalog()
+        self.addCleanup(temporary.cleanup)
+        path = root / "directory" / "models.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        model = next(
+            item
+            for item in document["models"]
+            if item["id"] == "model-xiaomi-mimo-v2-6-flash"
+        )
+        model["license_review_status"] = "verified"
+        self.write_json(path, document)
+        self.write_json(root / "web" / "models.json", document)
+
+        errors = validate(root)
+
+        self.assertTrue(
+            any(
+                "a declaration alone cannot verify a material license" in e
+                for e in errors
+            ),
+            errors,
+        )
+
     def test_null_source_record_cannot_cite_models_dev_evidence(self) -> None:
         """ADR 038: a null-source record contains no models.dev data, so no surface
         may attribute it to models.dev, including a leftover evidence entry left
