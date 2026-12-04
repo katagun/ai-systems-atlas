@@ -161,16 +161,15 @@ class UpdateDirectoryTests(unittest.TestCase):
                     "status": "open",
                 }
 
-                getter = mock.Mock(
-                    side_effect=urllib.error.HTTPError("", 404, "Not Found", {}, None)
-                )
-                _, failures, reviews = update_directory.refresh_projects(
-                    [project],
-                    {"tool": incident},
-                    getter,
-                    None,
-                    "2026-08-25",
-                )
+                with urllib.error.HTTPError("", 404, "Not Found", {}, None) as missing:
+                    getter = mock.Mock(side_effect=missing)
+                    _, failures, reviews = update_directory.refresh_projects(
+                        [project],
+                        {"tool": incident},
+                        getter,
+                        None,
+                        "2026-08-25",
+                    )
                 if repo is None:
                     getter.assert_not_called()
                 self.assertEqual([], failures)
