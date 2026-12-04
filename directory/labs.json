@@ -855,7 +855,7 @@
           "kind": "web",
           "label": "Ai2 Olmo-3.1-32B-Think weight repository, the reviewed release",
           "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "verified_at": "2026-10-13",
@@ -901,7 +901,7 @@
           "kind": "web",
           "label": "BAAI BGE-M3 weight repository, the reviewed release",
           "url": "https://huggingface.co/BAAI/bge-m3",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "verified_at": "2026-10-13",
@@ -957,7 +957,7 @@
       "id": "lab-bytedance",
       "name": "ByteDance",
       "url": "https://www.bytedance.com/en/",
-      "description": "The technology company whose Seed team develops the Seed models, served through Volcano Engine Ark in China and BytePlus ModelArk internationally.",
+      "description": "The technology company whose Seed team develops the Seed models, served through Volcano Engine Ark in China and BytePlus ModelArk internationally. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "lab_type": "technology_company",
       "headquarters": "none_listed",
       "organization_note": "ByteDance's own site says it has over 150,000 employees based out of nearly 120 cities globally but names no headquarters; its website is provided by ByteDance Ltd. of the Cayman Islands. The ByteDance Seed team develops the models, Beijing Volcano Engine Technology operates Volcano Engine Ark in China, and BytePlus Pte. Ltd. of Singapore operates BytePlus ModelArk. The catalog names the developer and both operators, so all three names belong to this record.",
@@ -1027,7 +1027,7 @@
           "kind": "web",
           "label": "Volcano Engine Ark platform terms, on a page carrying the copyright of 北京火山引擎科技有限公司",
           "url": "https://docs.volcengine.com/docs/82379/1104498",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -2453,7 +2453,7 @@
           "kind": "web",
           "label": "NousResearch Hermes-4-405B weight repository, the reviewed release",
           "url": "https://huggingface.co/NousResearch/Hermes-4-405B",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "verified_at": "2026-10-13",
@@ -2933,7 +2933,7 @@
           "kind": "web",
           "label": "Kwaipilot KAT-Coder-V2.5-Dev weight repository, the reviewed release",
           "url": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev",
-          "verified_at": "2026-10-14"
+          "verified_at": "2026-12-04"
         }
       ],
       "verified_at": "2026-10-14",
@@ -3201,7 +3201,7 @@
           "kind": "web",
           "label": "InternLM3-8B-Instruct weight repository, the reviewed release",
           "url": "https://huggingface.co/internlm/internlm3-8b-instruct",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "verified_at": "2026-10-13",

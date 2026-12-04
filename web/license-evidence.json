@@ -2076,7 +2076,7 @@
           "scope": "Use restrictions on Muse Code outputs, actions, and integrated products, incorporated by reference into the Meta Model API Terms of Service",
           "kind": "web_terms",
           "url": "https://dev.meta.ai/legal/acceptable-use-policy",
-          "verified_at": "2026-08-30"
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "LicenseRef-Proprietary",
@@ -2991,10 +2991,10 @@
       "items": [
         {
           "license_id": "MIT",
-          "scope": "Entire repository",
+          "scope": "The last pre-rewrite tree at d79ca2e1859a15beccde8b9927a0f77e36e136c4, which still carried Henry Daum's MIT grant",
           "kind": "git_blob",
           "path": "LICENSE",
-          "url": "https://github.com/henrydaum/second-brain/blob/main/LICENSE",
+          "url": "https://github.com/henrydaum/second-brain/blob/d79ca2e1859a15beccde8b9927a0f77e36e136c4/LICENSE",
           "blob_sha": "cbe4ff1e8cf538bc6243f1ca7b6522746227c09a",
           "immutable_url": "https://api.github.com/repos/henrydaum/second-brain/git/blobs/cbe4ff1e8cf538bc6243f1ca7b6522746227c09a"
         }
@@ -3105,7 +3105,7 @@
           "scope": "The managed Skyvern Cloud, whose Terms of Service reserve the platform's software, models, interfaces, and related intellectual property to Skyvern under a limited licence to use the service; the repository's own code comments describe its anti-bot, captcha, enterprise-gating, and billing components as cloud overrides living outside this tree",
           "kind": "web_terms",
           "url": "https://www.skyvern.com/terms",
-          "verified_at": "2026-09-15"
+          "verified_at": "2026-12-04"
         }
       ]
     },

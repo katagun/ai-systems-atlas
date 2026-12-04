@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "verified_at": "2026-12-02",
+  "verified_at": "2026-12-04",
   "services": [
     {
       "id": "abliteration-ai",
@@ -1994,7 +1994,7 @@
       "operator": "DeepInfra",
       "service_type": "managed_inference_host",
       "url": "https://deepinfra.com/docs",
-      "description": "DeepInfra's serverless and dedicated managed inference service for text, embeddings, reranking, image, audio, and other open models.",
+      "description": "DeepInfra's serverless and dedicated managed inference service for text, embeddings, reranking, image, audio, and other open models. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents DeepInfra-hosted APIs and deployments, not model publishers, client libraries, or customer-operated copies of the same weights.",
       "delivery_modes": [
         "on_demand",
@@ -2036,7 +2036,7 @@
         "kind": "web_terms",
         "label": "DeepInfra Terms of Use",
         "url": "https://deepinfra.com/terms",
-        "verified_at": "2026-09-15"
+        "verified_at": "2026-12-04"
       },
       "evidence": [
         {
@@ -2046,9 +2046,9 @@
           "verified_at": "2026-08-28"
         }
       ],
-      "verified_at": "2026-09-12",
+      "verified_at": "2026-12-04",
       "trust": {
-        "verified_at": "2026-09-15",
+        "verified_at": "2026-12-04",
         "properties": {
           "response_integrity": {
             "status": "undocumented",
@@ -2080,10 +2080,10 @@
           },
           "vulnerability_disclosure": {
             "status": "undocumented",
-            "note": "No security contact or disclosure policy appears in the terms or the documentation, no security.txt is served, and the trust portal refuses automated fetches.",
+            "note": "The terms list a general policy contact. The cited document does not describe a dedicated vulnerability-reporting process.",
             "url": "https://deepinfra.com/terms",
             "scope": "DeepInfra terms of service, for DeepInfra",
-            "verified_at": "2026-09-15"
+            "verified_at": "2026-12-04"
           },
           "independent_audit": {
             "status": "documented_yes",
@@ -3591,7 +3591,7 @@
       "operator": "Meta Platforms",
       "service_type": "direct_model_api",
       "url": "https://dev.meta.ai/docs/",
-      "description": "Meta's self-serve managed API for its hosted Muse model families, exposing OpenAI-compatible and Anthropic-compatible request formats over one inference pipeline.",
+      "description": "Meta's self-serve managed API for its hosted Muse model families, exposing OpenAI-compatible and Anthropic-compatible request formats over one inference pipeline. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the developer inference API Meta operates at api.meta.ai, not the consumer Meta AI assistant, the Muse Code coding agent, individual Muse or Llama model releases, or open-weight Muse Glimmer running on customer hardware.",
       "delivery_modes": [
         "on_demand"
@@ -3664,7 +3664,7 @@
           "kind": "web",
           "label": "Meta Model API Acceptable Use Policy",
           "url": "https://dev.meta.ai/legal/acceptable-use-policy",
-          "verified_at": "2026-08-30"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -3877,7 +3877,7 @@
       "operator": "MiniMax",
       "service_type": "direct_model_api",
       "url": "https://platform.minimax.io/docs/guides/quickstart",
-      "description": "MiniMax's international developer platform for language, speech, image, music, and video model APIs.",
+      "description": "MiniMax's international developer platform for language, speech, image, music, and video model APIs. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the international MiniMax Open Platform API, not MiniMax consumer applications, mainland-China endpoints, or MiniMax models hosted by third parties.",
       "delivery_modes": [
         "on_demand"
@@ -3915,9 +3915,9 @@
       },
       "terms": {
         "kind": "web_terms",
-        "label": "MiniMax Open Platform Terms of Service",
+        "label": "MiniMax Open Platform Terms of Service, effective December 2, 2026",
         "url": "https://platform.minimax.io/protocol/terms-of-service",
-        "verified_at": "2026-08-28"
+        "verified_at": "2026-12-04"
       },
       "evidence": [
         {
@@ -3927,7 +3927,7 @@
           "verified_at": "2026-08-28"
         }
       ],
-      "verified_at": "2026-08-28",
+      "verified_at": "2026-12-04",
       "trust": {
         "verified_at": "2026-09-12",
         "properties": {
@@ -4273,7 +4273,7 @@
         "anthropic_compatible"
       ],
       "regional_controls": "No customer control over processing geography is documented; provider selection determines where upstream processing occurs.",
-      "retention_controls": "The terms exclude model training from NanoGPT's license to use customer content. Web chat history stays on the client by default and optional sync and API storage follow separate settings. Upstream retention depends on the route. The terms identify a written no-retention and no-training commitment for the named 50X route.",
+      "retention_controls": "The terms exclude model training from NanoGPT's license to use customer content. Web chat history stays on the client by default and optional sync and API storage follow separate settings. Upstream retention depends on the route. The terms identify a written no-retention and no-training commitment for the named 50X route. Terms enforcement and safety reports may involve automated screening and authorized human review. The terms state that NanoGPT has not verified retention or training commitments for Inferact, and identify PolyChat for Context Memory.",
       "routing": "Requests can be pinned to a chosen provider, and a broad set of upstream partners is named in the privacy policy.",
       "customization": "The service routes existing hosted models; no customer fine-tuning is documented.",
       "strengths": [
@@ -4302,7 +4302,7 @@
         "kind": "web_terms",
         "label": "NanoGPT Terms of Service",
         "url": "https://nano-gpt.com/legal/terms-of-service",
-        "verified_at": "2026-12-02"
+        "verified_at": "2026-12-04"
       },
       "evidence": [
         {
@@ -4318,7 +4318,7 @@
           "verified_at": "2026-08-31"
         }
       ],
-      "verified_at": "2026-12-02",
+      "verified_at": "2026-12-04",
       "trust": {
         "verified_at": "2026-09-12",
         "properties": {
@@ -7178,7 +7178,7 @@
       "operator": "北京火山引擎科技有限公司 (Beijing Volcano Engine Technology)",
       "service_type": "cloud_model_platform",
       "url": "https://docs.volcengine.com/docs/82379/1099455",
-      "description": "ByteDance's mainland-China platform serving its own and third-party models with tuning, batch, reserved capacity, and dedicated endpoints.",
+      "description": "ByteDance's mainland-China platform serving its own and third-party models with tuning, batch, reserved capacity, and dedicated endpoints. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "service_boundary": "Represents the mainland-China Volcengine Ark platform, whose licence limits use to mainland China, not the international BytePlus ModelArk service, ByteDance consumer products, or individual Doubao model releases.",
       "delivery_modes": [
         "on_demand",
@@ -7227,7 +7227,7 @@
         "kind": "web_terms",
         "label": "火山方舟大模型服务平台专用条款",
         "url": "https://docs.volcengine.com/docs/82379/1104498",
-        "verified_at": "2026-09-15"
+        "verified_at": "2026-12-04"
       },
       "evidence": [
         {
@@ -7249,9 +7249,9 @@
           "verified_at": "2026-08-31"
         }
       ],
-      "verified_at": "2026-08-31",
+      "verified_at": "2026-12-04",
       "trust": {
-        "verified_at": "2026-09-15",
+        "verified_at": "2026-12-04",
         "properties": {
           "response_integrity": {
             "status": "undocumented",
@@ -7265,7 +7265,7 @@
             "note": "The platform terms state who receives data: \"高阶安全防护即火山引擎为您提供的安全沙箱安全互信方案，保护您的数据不会被提供给模型服务商。如您选择使用不具备高阶安全防护的模型服务，那么您的数据处理规则将遵循您接受的模型服务协议与规则的约定。\" (advanced security protection is a sandbox scheme under which your data is not provided to the model provider; for model services without it, the model provider's own agreement governs your data).",
             "url": "https://docs.volcengine.com/docs/82379/1104498",
             "scope": "Volcengine Ark platform terms, for Volcengine Ark",
-            "verified_at": "2026-09-15"
+            "verified_at": "2026-12-04"
           },
           "credential_handling": {
             "status": "documented_no",
@@ -7279,7 +7279,7 @@
             "note": "The platform terms state where cached data lives: \"您理解您的数据将会存储在火山方舟平台为您提供的存储空间中以实现您对数据缓存存储、监控观测、加标识、Agents 托管等目的。\" (your data is stored in the storage space the Ark platform provides for you, for cache storage, monitoring, labelling, and agent hosting). The terms describe per-customer storage rather than cache-key behaviour.",
             "url": "https://docs.volcengine.com/docs/82379/1104498",
             "scope": "Volcengine Ark platform terms, for Volcengine Ark",
-            "verified_at": "2026-09-15"
+            "verified_at": "2026-12-04"
           },
           "vulnerability_disclosure": {
             "status": "documented_yes",

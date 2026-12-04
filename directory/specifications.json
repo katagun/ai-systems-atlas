@@ -748,9 +748,9 @@
       ],
       "repo": null,
       "url": "https://docs.devin.ai/desktop/cascade/memories",
-      "description": "Devin Desktop's current convention for persistent Cascade instructions, including legacy Windsurf compatibility paths.",
+      "description": "Devin Desktop's current convention for persistent Cascade instructions, including legacy Windsurf compatibility paths. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "standardizes": "Rule discovery across workspace and parent directories, trigger-based activation, current .devin/rules/*.md placement, and fallback .windsurf/rules/*.md or .windsurfrules paths.",
-      "does_not_standardize": "Instruction behavior in other agents, workflows or skills, permissions, or wire protocols.",
+      "does_not_standardize": "Instruction behavior in other agents, workflows or skills, permissions, or wire protocols. Cognition documents a separate vendor-specific setup for sending Desktop customizations to Devin Cloud.",
       "licenses": [
         "LicenseRef-Unclear"
       ],
@@ -765,7 +765,7 @@
           "kind": "web",
           "label": "Current Devin Desktop rules documentation",
           "url": "https://docs.devin.ai/desktop/cascade/memories",
-          "verified_at": "2026-08-25"
+          "verified_at": "2026-12-04"
         }
       ],
       "license_evidence": [
@@ -774,10 +774,10 @@
           "scope": "Devin Desktop and legacy Windsurf rules convention; no standalone reusable-format license identified",
           "kind": "web_terms",
           "url": "https://docs.devin.ai/desktop/cascade/memories",
-          "verified_at": "2026-08-25"
+          "verified_at": "2026-12-04"
         }
       ],
-      "verified_at": "2026-08-25",
+      "verified_at": "2026-12-04",
       "stars": null,
       "stars_verified_at": null
     },
