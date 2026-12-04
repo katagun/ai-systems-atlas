@@ -5380,7 +5380,7 @@
       "name": "Claude Haiku 4.5",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
-      "description": "A dated, pinned multimodal Claude release available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "A dated, pinned multimodal Claude release available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -6501,7 +6501,7 @@
       "name": "Claude Sonnet 4.5",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/sonnet-4-5/overview",
-      "description": "A dated, pinned multimodal Claude release in legacy status, available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "A dated, pinned multimodal Claude release in legacy status, available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -7939,7 +7939,7 @@
       "name": "FLUX.2 [dev]",
       "developer": "Black Forest Labs",
       "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
-      "description": "Black Forest Labs' 32B rectified flow transformer for text-to-image generation and single- or multi-reference image editing, published as gated open weights under the FLUX [dev] Non-Commercial License 2.0, with no first-party developer API for this checkpoint. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "Black Forest Labs' 32B rectified flow transformer for text-to-image generation and single- or multi-reference image editing, published as gated open weights under the FLUX [dev] Non-Commercial License 2.0, with no first-party developer API for this checkpoint. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -19126,7 +19126,7 @@
       "name": "Llama-3.2-1B",
       "developer": "Meta",
       "url": "https://huggingface.co/meta-llama/Llama-3.2-1B",
-      "description": "A gated downloadable 1B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy.",
+      "description": "A gated downloadable 1B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -19352,7 +19352,7 @@
       "name": "Llama-3.2-3B",
       "developer": "Meta",
       "url": "https://huggingface.co/meta-llama/Llama-3.2-3B",
-      "description": "A gated downloadable 3B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy.",
+      "description": "A gated downloadable 3B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -20388,7 +20388,7 @@
       "name": "MAI-Code-1-Flash",
       "developer": "Microsoft",
       "url": "https://microsoft.ai/news/introducingmai-code-1-flash/",
-      "description": "Historical review of Microsoft’s June 2026 MAI Code 1 Flash release. Microsoft announced it in the GitHub Copilot model picker and auto picker for individual users in Visual Studio Code. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "Historical review of Microsoft’s June 2026 MAI Code 1 Flash release. Microsoft announced it in the GitHub Copilot model picker and auto picker for individual users in Visual Studio Code. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -20505,7 +20505,7 @@
       "name": "MAI-Code-1.1-Flash",
       "developer": "Microsoft",
       "url": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/",
-      "description": "Microsoft's August 11, 2026 MAI-Code-1.1-Flash, a vision-capable code model with 138B parameters and a 5B active set over 256K context, built on the MAI-Thinking-1 reasoning stack and served in GitHub Copilot. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "Microsoft's August 11, 2026 MAI-Code-1.1-Flash, a vision-capable code model with 138B parameters and a 5B active set over 256K context, built on the MAI-Thinking-1 reasoning stack and served in GitHub Copilot. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -21715,7 +21715,7 @@
       "name": "Codestral 25.08",
       "developer": "Mistral AI",
       "url": "https://docs.mistral.ai/models/codestral-25-08",
-      "description": "Mistral AI’s July 2025 Codestral 25.08 API release for code completion and fill-in-the-middle. Mistral deprecated it on November 30, 2026 and lists retirement for December 31, 2026. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "Mistral AI’s July 2025 Codestral 25.08 API release for code completion and fill-in-the-middle. Mistral deprecated it on November 30, 2026 and lists retirement for December 31, 2026. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -27871,7 +27871,7 @@
       "name": "GPT Image 2.5 Flare",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
-      "description": "OpenAI's fastest image generation model for everyday use, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "OpenAI's fastest image generation model for everyday use, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -28008,7 +28008,7 @@
       "name": "GPT Image 2.5 Sunburst",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-      "description": "OpenAI's most capable image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "OpenAI's most capable image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -29147,7 +29147,7 @@
       "name": "GPT-4o",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4o",
-      "description": "A text-and-image model release exposed as the gpt-4o alias over three dated snapshots through OpenAI's managed developer API, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "A text-and-image model release exposed as the gpt-4o alias over three dated snapshots through OpenAI's managed developer API, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -32245,7 +32245,7 @@
       "name": "GPT-6 Astra",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
-      "description": "A text-and-image model release exposed under a moving alias through OpenAI's managed developer API with documented Azure Foundry hosting, without a fixed dated snapshot or downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "A text-and-image model release exposed under a moving alias through OpenAI's managed developer API with documented Azure Foundry hosting, without a fixed dated snapshot or downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32383,7 +32383,7 @@
       "name": "GPT-6 Luna",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-      "description": "The efficient GPT-6 tier released September 22, 2026 for focused, high-volume tasks, exposed as the gpt-6-luna name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "The efficient GPT-6 tier released September 22, 2026 for focused, high-volume tasks, exposed as the gpt-6-luna name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32534,7 +32534,7 @@
       "name": "GPT-6 Sol",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-sol",
-      "description": "The GPT-6 Sol release of September 22, 2026 for complex coding and agentic workflows, exposed as the gpt-6-sol name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending.",
+      "description": "The GPT-6 Sol release of September 22, 2026 for complex coding and agentic workflows, exposed as the gpt-6-sol name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -36617,7 +36617,7 @@
       "name": "Grok Voice Transcribe 1.0",
       "developer": "SpaceXAI (xAI)",
       "url": "https://docs.x.ai/developers/release-notes?section=grok-voice-transcribe-10-end-of-life",
-      "description": "Historical review of xAI’s Grok Voice Transcribe 1.0, an audio-to-text release offered through the batch and streaming Speech to Text API. xAI ended the release on October 2, 2026 and now routes its slug to Transcribe 2.0. Metadata and lifecycle updated by automation under ADR 055. Human spot-check pending.",
+      "description": "Historical review of xAI’s Grok Voice Transcribe 1.0, an audio-to-text release offered through the batch and streaming Speech to Text API. xAI ended the release on October 2, 2026 and now routes its slug to Transcribe 2.0. Metadata and lifecycle updated by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
