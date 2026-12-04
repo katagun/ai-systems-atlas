@@ -16,7 +16,7 @@
       "name": "Gemma-SEA-LION-v4-27B-IT",
       "developer": "AI Singapore",
       "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
-      "description": "AI Singapore's Gemma-SEA-LION-v4-27B-IT, a Gemma-3-27B-based multimodal instruct model post-trained for Southeast Asian languages with RLHF and 128K context, published as ungated open weights.",
+      "description": "AI Singapore's Gemma-SEA-LION-v4-27B-IT, a Gemma-3-27B-based multimodal instruct model post-trained for Southeast Asian languages with RLHF and 128K context, published as ungated open weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -72,7 +72,7 @@
           "scope": "Gemma-SEA-LION-v4-27B-IT weights built on the Gemma 3-27B base under Gemma terms of use",
           "kind": "web_terms",
           "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "MIT",
@@ -112,11 +112,11 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-ai2-olmo-3-1-32b-think",
@@ -211,7 +211,7 @@
           "kind": "web",
           "label": "Ai2 Olmo-3.1-32B-Think weight repository: apache-2.0 licence, text generation",
           "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -225,12 +225,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-ai21-jamba-large",
@@ -2269,7 +2269,7 @@
           "kind": "web",
           "label": "Qwen Qwen3-Embedding-8B weight repository: apache-2.0 licence",
           "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "flags": [
@@ -2277,12 +2277,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen3-max-2026-01-23",
@@ -2620,7 +2620,7 @@
       "name": "Qwen3-Coder-Next",
       "developer": "Alibaba",
       "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
-      "description": "Alibaba's Qwen3-Coder-Next, an 80-billion-parameter coding and agentic tool-use MoE release with 3B active parameters and 256K context, published as open weights under Apache-2.0.",
+      "description": "Alibaba's Qwen3-Coder-Next, an 80-billion-parameter coding and agentic tool-use MoE release with 3B active parameters and 256K context, published as open weights under Apache-2.0. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -2675,7 +2675,7 @@
           "scope": "Qwen3-Coder-Next repository weights, Safetensors checkpoint, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Qwen3-Coder-Next weight release, a coding and agentic-tool-use model with 80B total and 3B active parameters published in the Qwen organization. The Qwen3-Coder 30B and 480B checkpoints, the general Qwen3-Next 80B releases, later Qwen generations, hosted Model Studio lines, and community quantizations are separate boundaries.",
@@ -2708,11 +2708,11 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen3-next-80b-a3b-thinking",
@@ -7798,7 +7798,7 @@
           "kind": "web",
           "label": "BAAI BGE-M3 weight repository: MIT licence, multilingual embedding",
           "url": "https://huggingface.co/BAAI/bge-m3",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -7812,12 +7812,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/BAAI/bge-m3",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-baidu-ernie-4-5-21b-a3b",
@@ -7918,7 +7918,7 @@
           "kind": "web",
           "label": "Baidu ERNIE-4.5-21B-A3B-PT weight repository: apache-2.0 licence, safetensors, text generation",
           "url": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "flags": [
@@ -7926,12 +7926,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-bfl-flux-2-dev",
@@ -8107,7 +8107,7 @@
           "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 via the dated API snapshots",
           "kind": "web_terms",
           "url": "https://docs.volcengine.com/docs/82379/1104498",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "LicenseRef-Proprietary",
@@ -8221,7 +8221,7 @@
           "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 Flash via the dated API snapshots",
           "kind": "web_terms",
           "url": "https://docs.volcengine.com/docs/82379/1104498",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Seed 1.6 Flash line served as dated doubao-seed-1-6-flash API snapshots (250615, 250828) on Volcano Engine. The base 1.6, Vision, and 1.8 lines and the platform itself are separate boundaries.",
@@ -8322,7 +8322,7 @@
           "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 Vision via the dated API snapshots",
           "kind": "web_terms",
           "url": "https://docs.volcengine.com/docs/82379/1104498",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Seed 1.6 Vision line served as the dated doubao-seed-1-6-vision-250815 API snapshot on Volcano Engine. The base 1.6, Flash, and 1.8 lines and the platform itself are separate boundaries.",
@@ -8423,7 +8423,7 @@
           "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.8 via the dated API snapshots",
           "kind": "web_terms",
           "url": "https://docs.volcengine.com/docs/82379/1104498",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the December 2025 Seed 1.8 line served as the doubao-seed-1-8-251228 API snapshot on Volcano Engine, with the Apache-2.0 cookbook repository as its only published artifact. Earlier Seed lines and the platform itself are separate boundaries.",
@@ -8486,7 +8486,7 @@
       "name": "Seed 2.0 Code",
       "developer": "ByteDance Seed",
       "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
-      "description": "ByteDance's dedicated Seed 2.0 coding release served through the Doubao app, TRAE, and the Volcano Engine API with no public weights.",
+      "description": "ByteDance's dedicated Seed 2.0 coding release served through the Doubao app, TRAE, and the Volcano Engine API with no public weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -8534,10 +8534,17 @@
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of the Seed 2.0 Code line with no published model license",
+          "scope": "Volcano Engine's general service terms, effective December 3, 2026, for access to Seed 2.0 Code through the hosted service",
           "kind": "web_terms",
           "url": "https://www.volcengine.com/docs/6256/64903",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Volcano Engine Ark-specific service terms for hosted inference with Seed 2.0 Code",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the February 2026 Seed 2.0 Code line served as Doubao-Seed-2.0-Code through TRAE and the Volcano Engine API. The Pro, Lite, and Mini siblings, later Seed generations, and all three platforms themselves are separate boundaries.",
@@ -8588,7 +8595,7 @@
       "name": "Seed 2.0 Lite",
       "developer": "ByteDance Seed",
       "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
-      "description": "ByteDance's omni-modal Seed 2.0 Lite release with unified text, image, video, and audio understanding, served through the Volcano Engine API with no public weights.",
+      "description": "ByteDance's omni-modal Seed 2.0 Lite release with unified text, image, video, and audio understanding, served through the Volcano Engine API with no public weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -8636,10 +8643,17 @@
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of the Seed 2.0 Lite line with no published model license",
+          "scope": "Volcano Engine's general service terms, effective December 3, 2026, for access to Seed 2.0 Lite through the hosted service",
           "kind": "web_terms",
           "url": "https://www.volcengine.com/docs/6256/64903",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Volcano Engine Ark-specific service terms for hosted inference with Seed 2.0 Lite",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the February 2026 Seed 2.0 Lite line, upgraded end of April 2026 with audio input, served through the Volcano Engine API. The Pro, Mini, and Code siblings, later Seed generations, and the platform itself are separate boundaries.",
@@ -8684,7 +8698,7 @@
       "name": "Seed 2.0 Mini",
       "developer": "ByteDance Seed",
       "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
-      "description": "ByteDance's throughput-optimized Seed 2.0 Mini release for high-concurrency workloads, served through the Volcano Engine API with no public weights.",
+      "description": "ByteDance's throughput-optimized Seed 2.0 Mini release for high-concurrency workloads, served through the Volcano Engine API with no public weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -8732,10 +8746,17 @@
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of the Seed 2.0 Mini line with no published model license",
+          "scope": "Volcano Engine's general service terms, effective December 3, 2026, for access to Seed 2.0 Mini through the hosted service",
           "kind": "web_terms",
           "url": "https://www.volcengine.com/docs/6256/64903",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Volcano Engine Ark-specific service terms for hosted inference with Seed 2.0 Mini",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the February 2026 Seed 2.0 Mini line served through the Volcano Engine API. The Pro, Lite, and Code siblings, later Seed generations, and the platform itself are separate boundaries.",
@@ -8780,7 +8801,7 @@
       "name": "Seed 2.0 Pro",
       "developer": "ByteDance Seed",
       "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
-      "description": "ByteDance's Seed 2.0 flagship line for agentic work, served through Volcano Engine, BytePlus, Doubao, and TRAE with no public weights.",
+      "description": "ByteDance's Seed 2.0 flagship line for agentic work, served through Volcano Engine, BytePlus, Doubao, and TRAE with no public weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -8828,10 +8849,17 @@
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of the Seed 2.0 Pro line with no published model license",
+          "scope": "Volcano Engine's general service terms, effective December 3, 2026, for access to Seed 2.0 Pro through the hosted service",
           "kind": "web_terms",
           "url": "https://www.volcengine.com/docs/6256/64903",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Volcano Engine Ark-specific service terms for hosted inference with Seed 2.0 Pro",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the February 2026 Seed 2.0 Pro flagship line served as doubao-seed-2.0-pro with dated 0215 and 260328 deployments. The Lite, Mini, and Code siblings, the 2.1 successor generation, and all four platforms themselves are separate boundaries.",
@@ -8876,7 +8904,7 @@
       "name": "Seed 2.1 Pro",
       "developer": "ByteDance Seed",
       "url": "https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity",
-      "description": "ByteDance's June 2026 Seed 2.1 flagship line for real-world productivity, served as the doubao-seed-2-1-pro-260628 snapshot with no public weights.",
+      "description": "ByteDance's June 2026 Seed 2.1 flagship line for real-world productivity, served as the doubao-seed-2-1-pro-260628 snapshot with no public weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -8924,10 +8952,17 @@
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of the Seed 2.1 Pro line with no published model license",
+          "scope": "Volcano Engine's general service terms, effective December 3, 2026, for access to Seed 2.1 Pro through the hosted service",
           "kind": "web_terms",
           "url": "https://www.volcengine.com/docs/6256/64903",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Volcano Engine Ark-specific service terms for hosted inference with Seed 2.1 Pro",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the June 2026 Seed 2.1 Pro flagship line served as doubao-seed-2-1-pro-260628 with 256K context. The Turbo sibling tier, the 2.0 predecessor generation, and all platforms themselves are separate boundaries.",
@@ -8972,7 +9007,7 @@
       "name": "Seed 2.1 Turbo",
       "developer": "ByteDance Seed",
       "url": "https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity",
-      "description": "ByteDance's smaller Seed 2.1 tier balancing capability and cost, served as the doubao-seed-2-1-turbo-260628 snapshot with no public weights.",
+      "description": "ByteDance's smaller Seed 2.1 tier balancing capability and cost, served as the doubao-seed-2-1-turbo-260628 snapshot with no public weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -9020,10 +9055,17 @@
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of the Seed 2.1 Turbo tier with no published model license",
+          "scope": "Volcano Engine's general service terms, effective December 3, 2026, for access to Seed 2.1 Turbo through the hosted service",
           "kind": "web_terms",
           "url": "https://www.volcengine.com/docs/6256/64903",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Volcano Engine Ark-specific service terms for hosted inference with Seed 2.1 Turbo",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the June 2026 Seed 2.1 Turbo tier served as doubao-seed-2-1-turbo-260628, a distinct smaller tier rather than an alias of Pro. The Pro sibling, the 2.0 predecessor generation, and all platforms themselves are separate boundaries.",
@@ -9068,7 +9110,7 @@
       "name": "UI-TARS-1.5-7B",
       "developer": "ByteDance Seed",
       "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
-      "description": "ByteDance Seed's UI-TARS-1.5-7B, the open 7B checkpoint of the UI-TARS-1.5 GUI agent line: a vision-language model that reads screenshots and writes a reasoning thought followed by its next interface action as text, published as open weights under Apache-2.0.",
+      "description": "ByteDance Seed's UI-TARS-1.5-7B, the open 7B checkpoint of the UI-TARS-1.5 GUI agent line: a vision-language model that reads screenshots and writes a reasoning thought followed by its next interface action as text, published as open weights under Apache-2.0. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -9128,7 +9170,7 @@
           "scope": "UI-TARS-1.5-7B repository weights, Safetensors checkpoints, tokenizer, and preprocessor configuration",
           "kind": "web_terms",
           "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the UI-TARS-1.5-7B weight release in the ByteDance-Seed/UI-TARS-1.5-7B repository, announced 17 April 2025. The model card states a stronger UI-TARS-1.5 model is offered only as early research access on request, and that model, the UI-TARS-desktop application, the paper's earlier UI-TARS checkpoints, and gateway-hosted copies are separate boundaries. Its output is text that names GUI actions; the record covers the model, not any harness that executes those actions.",
@@ -9155,7 +9197,7 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -9165,7 +9207,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-cohere-command-a-03-2025",
@@ -12124,7 +12166,7 @@
       "name": "DeepSeek-R1-Distill-Qwen-32B",
       "developer": "DeepSeek",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-      "description": "DeepSeek's 32-billion-parameter R1 reasoning distill of Qwen2.5-32B, published as MIT weights with Qwen Apache provenance and no managed API.",
+      "description": "DeepSeek's 32-billion-parameter R1 reasoning distill of Qwen2.5-32B, published as MIT weights with Qwen Apache provenance and no managed API. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -12186,7 +12228,7 @@
           "scope": "Qwen2.5 upstream provenance disclosed on the official model card",
           "kind": "web_terms",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the deepseek-ai/DeepSeek-R1-Distill-Qwen-32B weight release of January 2025 at Hugging Face commit 711ad2ea6aa40cfca18895e8aca02ab92df1a746 (last modified 2025-02-24). The full R1 line served under deepseek-reasoner, sibling distills of other sizes, and community quantizations remain separate boundaries.",
@@ -12213,7 +12255,7 @@
           "kind": "web",
           "label": "Official model card and checkpoint",
           "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -12223,7 +12265,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-deepseek-deepseek-v3",
@@ -15888,7 +15930,7 @@
       "name": "Gemma 4 12B IT",
       "developer": "Google",
       "url": "https://huggingface.co/google/gemma-4-12B-it",
-      "description": "Google's Gemma 4 12B instruction-tuned unified multimodal release of June 3, 2026, an encoder-free model accepting text, image, audio, and video input with 256K context, published as Apache-2.0 open weights.",
+      "description": "Google's Gemma 4 12B instruction-tuned unified multimodal release of June 3, 2026, an encoder-free model accepting text, image, audio, and video input with 256K context, published as Apache-2.0 open weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -15944,7 +15986,7 @@
           "scope": "Official google/gemma-4-12B-it model repository, Safetensors weights, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/google/gemma-4-12B-it",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "Apache-2.0",
@@ -15984,7 +16026,7 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/google/gemma-4-12B-it",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -15994,7 +16036,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-google-gemma-4-26b-a4b-it",
@@ -17443,7 +17485,7 @@
       "name": "Granite-4.0-H-Micro",
       "developer": "IBM",
       "url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro",
-      "description": "IBM's Granite-4.0-H-Micro, a 3-billion-parameter hybrid text instruction model with 128K context and tool-calling, published with signed Safetensors checkpoints under Apache-2.0.",
+      "description": "IBM's Granite-4.0-H-Micro, a 3-billion-parameter hybrid text instruction model with 128K context and tool-calling, published with signed Safetensors checkpoints under Apache-2.0. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -17499,7 +17541,7 @@
           "scope": "Official granite-4.0-h-micro model repository, Safetensors checkpoint, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the ibm-granite/granite-4.0-h-micro instruct release dated October 2, 2025. The Granite-4.0-H-Micro-Base model, the Tiny, Small, and 8B variants, quantizations, IBM watsonx.ai services, and independent hosts are separate boundaries.",
@@ -17532,11 +17574,11 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-ibm-granite-4-h-small",
@@ -17756,7 +17798,7 @@
       "name": "Ling-3.0-flash",
       "developer": "Inclusion AI (Ant Group)",
       "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
-      "description": "Inclusion AI's Ling-3.0-flash, the base release of the Ling 3.0 flash line: a native hybrid-reasoning mixture-of-experts text model with 124B total and 5.1B active parameters and a 256K context, published as open weights under MIT.",
+      "description": "Inclusion AI's Ling-3.0-flash, the base release of the Ling 3.0 flash line: a native hybrid-reasoning mixture-of-experts text model with 124B total and 5.1B active parameters and a 256K context, published as open weights under MIT. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -17815,7 +17857,7 @@
           "scope": "Ling-3.0-flash repository weights, Safetensors checkpoints, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Ling-3.0-flash BF16 weight release in the inclusionAI/Ling-3.0-flash repository, the base of the flash line. The Fin and VL continuations, the fp8, fp4, int4 and GGUF siblings, base and midtrain checkpoints, and any gateway-hosted free variant are separate boundaries.",
@@ -17842,7 +17884,7 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -17852,7 +17894,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-inclusionai-ling-3-0-flash-fin",
@@ -17860,7 +17902,7 @@
       "name": "Ling-3.0-flash-Fin",
       "developer": "Inclusion AI (Ant Group)",
       "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin",
-      "description": "Inclusion AI's Ling-3.0-flash-Fin, the finance-specialized continuation of the Ling 3.0 flash line with 124B total and 5.1B active parameters, 256K context, and the FinFIRST research evaluation, published as open weights under MIT.",
+      "description": "Inclusion AI's Ling-3.0-flash-Fin, the finance-specialized continuation of the Ling 3.0 flash line with 124B total and 5.1B active parameters, 256K context, and the FinFIRST research evaluation, published as open weights under MIT. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -17910,7 +17952,7 @@
           "scope": "Ling-3.0-flash-Fin repository weights, Safetensors checkpoints, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Ling-3.0-flash-Fin weight release, a continued-train from the Ling-3.0-flash base. The base release, fp8 and int4 quantized siblings, and OpenRouter-hosted copies are separate boundaries.",
@@ -17943,11 +17985,11 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-inclusionai-ling-3-0-flash-vl",
@@ -17955,7 +17997,7 @@
       "name": "Ling-3.0-flash-VL",
       "developer": "Inclusion AI (Ant Group)",
       "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
-      "description": "Inclusion AI's Ling-3.0-flash-VL, the native multimodal continuation of Ling-3.0-flash that reads image and video input and writes text, with 124B total and 5.5B active parameters and a 256K context, published as open weights under MIT.",
+      "description": "Inclusion AI's Ling-3.0-flash-VL, the native multimodal continuation of Ling-3.0-flash that reads image and video input and writes text, with 124B total and 5.5B active parameters and a 256K context, published as open weights under MIT. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -18016,7 +18058,7 @@
           "scope": "Ling-3.0-flash-VL repository weights, Safetensors checkpoints, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Ling-3.0-flash-VL BF16 weight release in the inclusionAI/Ling-3.0-flash-VL repository, built on the Ling-3.0-flash base. The text base and Fin continuation, the fp8, fp4 and int4 siblings, and any gateway-hosted copy are separate boundaries.",
@@ -18043,7 +18085,7 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -18053,7 +18095,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-kwaipilot-kat-coder-v2-5-dev",
@@ -18142,7 +18184,7 @@
           "kind": "web",
           "label": "Kwaipilot KAT-Coder-V2.5-Dev weight repository: apache-2.0 licence, Qwen3.6 base",
           "url": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev",
-          "verified_at": "2026-10-14"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -18162,12 +18204,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev",
-          "verified_at": "2026-10-14",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-14",
-      "verified_at": "2026-10-14"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-liquidai-lfm2-5-2-6b",
@@ -19188,7 +19230,7 @@
           "scope": "Acceptable-use policy incorporated by reference into the Llama Community License",
           "kind": "web_terms",
           "url": "https://developer.meta.com/ai/llama3_2/use-policy/",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the meta-llama/Llama-3.2-1B release. The base model it was derived from, sibling sizes, quantizations, fine-tunes, Meta-hosted products, and independent serving providers are separate model or service boundaries. The Instruct fine-tune, the 3B sibling, and quantized variants remain separate records.",
@@ -19227,7 +19269,7 @@
           "kind": "web",
           "label": "Official Llama 3.2 acceptable-use policy page",
           "url": "https://developer.meta.com/ai/llama3_2/use-policy/",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -19245,7 +19287,7 @@
       "name": "Llama-3.2-1B-Instruct",
       "developer": "Meta",
       "url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
-      "description": "A gated downloadable 1B instruction-tuned text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy.",
+      "description": "A gated downloadable 1B instruction-tuned text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -19300,14 +19342,14 @@
           "scope": "Llama-3.2-1B-Instruct weights, tokenizer, original checkpoints, and related Llama materials, reproduced in the gated model page",
           "kind": "web_terms",
           "url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "LicenseRef-Llama-3.2-AUP",
           "scope": "Acceptable-use policy incorporated by reference into the Llama 3.2 Community License and reproduced in the gated model page",
           "kind": "web_terms",
           "url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the meta-llama/Llama-3.2-1B-Instruct release of September 25, 2024 at Hugging Face commit 9213176726f574b556790deb65791e0c5aa438b6. The base 1B model, the sibling size, the quantized SpinQuant and QLoRA variants Meta describes in the same card, fine-tunes, Meta-hosted products, and independent serving providers are separate model or service boundaries.",
@@ -19334,7 +19376,7 @@
           "kind": "web",
           "label": "Official model card, license text, and runtime guidance",
           "url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -19344,7 +19386,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-meta-llama-3-2-3b",
@@ -19414,7 +19456,7 @@
           "scope": "Acceptable-use policy incorporated by reference into the Llama Community License",
           "kind": "web_terms",
           "url": "https://developer.meta.com/ai/llama3_2/use-policy/",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the meta-llama/Llama-3.2-3B release. The base model it was derived from, sibling sizes, quantizations, fine-tunes, Meta-hosted products, and independent serving providers are separate model or service boundaries. The Instruct fine-tune, the 1B sibling, and quantized variants remain separate records.",
@@ -19453,7 +19495,7 @@
           "kind": "web",
           "label": "Official Llama 3.2 acceptable-use policy page",
           "url": "https://developer.meta.com/ai/llama3_2/use-policy/",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -19810,7 +19852,7 @@
       "name": "Llama-Guard-4-12B",
       "developer": "Meta",
       "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
-      "description": "A gated downloadable 12B natively multimodal safety classifier pruned from Llama 4 Scout that emits safe/unsafe verdicts as generated text, governed by the Llama 4 Community License.",
+      "description": "A gated downloadable 12B natively multimodal safety classifier pruned from Llama 4 Scout that emits safe/unsafe verdicts as generated text, governed by the Llama 4 Community License. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "judgment_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -19866,7 +19908,7 @@
           "scope": "Llama-Guard-4-12B weights, tokenizer, processor, and related Llama materials, reproduced in the gated model page",
           "kind": "web_terms",
           "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "LicenseRef-Llama-4-AUP",
@@ -19900,7 +19942,7 @@
           "kind": "web",
           "label": "Official model card, license text, and runtime guidance",
           "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -19916,7 +19958,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-meta-muse-glimmer-30b",
@@ -20862,7 +20904,7 @@
           "scope": "Access to image-01 through the MiniMax Open Platform under the Terms of Service",
           "kind": "web_terms",
           "url": "https://platform.minimax.io/protocol/terms-of-service",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the image-01 image generation model released February 15, 2025 and served on the MiniMax Open Platform under the model name image-01. The MiniMax video, speech, and music models, the M-series language models, the MiniMax Agent product, and reseller surfaces remain separate boundaries.",
@@ -20913,7 +20955,7 @@
           "kind": "web",
           "label": "MiniMax Open Platform Terms of Service",
           "url": "https://platform.minimax.io/protocol/terms-of-service",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -25887,7 +25929,7 @@
           "kind": "web",
           "label": "NousResearch Hermes-4-405B weight repository: llama3 licence, text generation, hybrid reasoning",
           "url": "https://huggingface.co/NousResearch/Hermes-4-405B",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -25907,12 +25949,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/NousResearch/Hermes-4-405B",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-nvidia-llama-3-1-nemotron-70b-instruct",
@@ -26609,7 +26651,7 @@
           "kind": "web",
           "label": "NVIDIA llama-nemotron-embed-1b-v2 weight repository: licence split and commercial dataset blend",
           "url": "https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         }
       ],
       "flags": [
@@ -26617,12 +26659,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-nvidia-nemotron-3-content-safety",
@@ -28487,7 +28529,7 @@
       "name": "GPT-3.5 Turbo",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo",
-      "description": "A legacy GPT model line served through OpenAI's API under the OpenAI Services Agreement, text-only, without downloadable model weights; OpenAI names GPT-5.6 Terra as its recommended replacement.",
+      "description": "A legacy GPT model line served through OpenAI's API under the OpenAI Services Agreement, text-only, without downloadable model weights; OpenAI names GPT-5.6 Terra as its recommended replacement. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -28563,7 +28605,7 @@
           "kind": "web",
           "label": "Official GPT-3.5 Turbo model documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -28579,13 +28621,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -28596,7 +28638,7 @@
       "name": "GPT-4",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4",
-      "description": "The flagship GPT-4 API line served under the OpenAI Services Agreement, text-only, without downloadable model weights; OpenAI names GPT-5.6 Sol as its recommended replacement.",
+      "description": "The flagship GPT-4 API line served under the OpenAI Services Agreement, text-only, without downloadable model weights; OpenAI names GPT-5.6 Sol as its recommended replacement. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -28672,7 +28714,7 @@
           "kind": "web",
           "label": "Official GPT-4 model documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-4",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -28688,13 +28730,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-4",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -28705,7 +28747,7 @@
       "name": "GPT-4 Turbo",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4-turbo",
-      "description": "A vision-capable GPT-4 API line served under the OpenAI Services Agreement, without downloadable model weights; OpenAI names GPT-5.6 Sol as its recommended replacement.",
+      "description": "A vision-capable GPT-4 API line served under the OpenAI Services Agreement, without downloadable model weights; OpenAI names GPT-5.6 Sol as its recommended replacement. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -28782,7 +28824,7 @@
           "kind": "web",
           "label": "Official GPT-4 Turbo model documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-4-turbo",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -28798,13 +28840,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-4-turbo",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -28815,7 +28857,7 @@
       "name": "GPT-4.1",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4.1",
-      "description": "A text-and-image model release exposed as a stable dated snapshot and alias through OpenAI's managed developer API, without downloadable model weights.",
+      "description": "A text-and-image model release exposed as a stable dated snapshot and alias through OpenAI's managed developer API, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -28893,7 +28935,7 @@
           "kind": "web",
           "label": "Official GPT-4.1 model, snapshot, modality, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-4.1",
-          "verified_at": "2026-09-04"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -28903,13 +28945,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-04",
-      "verified_at": "2026-09-04",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-4.1",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -28920,7 +28962,7 @@
       "name": "GPT-4.1 mini",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
-      "description": "The smaller, faster GPT-4.1 variant for instruction following and tool calling with a 1M-token context window and no reasoning step, exposed as the gpt-4.1-mini alias over the gpt-4.1-mini-2025-04-14 snapshot through OpenAI's managed developer API, without downloadable model weights.",
+      "description": "The smaller, faster GPT-4.1 variant for instruction following and tool calling with a 1M-token context window and no reasoning step, exposed as the gpt-4.1-mini alias over the gpt-4.1-mini-2025-04-14 snapshot through OpenAI's managed developer API, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -28998,7 +29040,7 @@
           "kind": "web",
           "label": "Official GPT-4.1 Mini model, snapshot, modality, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
-          "verified_at": "2026-09-16"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -29020,13 +29062,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-16",
-      "verified_at": "2026-09-16",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -29037,7 +29079,7 @@
       "name": "GPT-4.1 nano",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4.1-nano",
-      "description": "The fastest, cheapest GPT-4.1 variant for instruction following and tool calling with a 1M-token context window and no reasoning step, exposed as the gpt-4.1-nano alias over the gpt-4.1-nano-2025-04-14 snapshot through OpenAI's managed developer API, without downloadable model weights.",
+      "description": "The fastest, cheapest GPT-4.1 variant for instruction following and tool calling with a 1M-token context window and no reasoning step, exposed as the gpt-4.1-nano alias over the gpt-4.1-nano-2025-04-14 snapshot through OpenAI's managed developer API, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -29114,7 +29156,7 @@
           "kind": "web",
           "label": "Official GPT-4.1 Nano model, snapshot, modality, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-4.1-nano",
-          "verified_at": "2026-09-16"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -29130,13 +29172,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-16",
-      "verified_at": "2026-09-16",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-4.1-nano",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -29268,7 +29310,7 @@
       "name": "GPT-4o mini",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
-      "description": "The fast, affordable GPT-4o variant for focused tasks and fine-tuning, exposed as the gpt-4o-mini alias over the gpt-4o-mini-2024-07-18 snapshot through OpenAI's managed developer API, without downloadable model weights.",
+      "description": "The fast, affordable GPT-4o variant for focused tasks and fine-tuning, exposed as the gpt-4o-mini alias over the gpt-4o-mini-2024-07-18 snapshot through OpenAI's managed developer API, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -29346,7 +29388,7 @@
           "kind": "web",
           "label": "Official GPT-4o Mini model, snapshot, modality, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
-          "verified_at": "2026-09-16"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -29362,13 +29404,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-16",
-      "verified_at": "2026-09-16",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "medium"
         }
       ]
@@ -30097,7 +30139,7 @@
       "name": "GPT-5.1 Codex",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex",
-      "description": "The November 2025 GPT-5.1 agentic-coding release for long-running coding tasks, served Responses-only as the rotating gpt-5.1-codex alias with no fixed dated snapshot and retired on July 23, 2026, without downloadable model weights.",
+      "description": "The November 2025 GPT-5.1 agentic-coding release for long-running coding tasks, served Responses-only as the rotating gpt-5.1-codex alias with no fixed dated snapshot and retired on July 23, 2026, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -30174,7 +30216,7 @@
           "kind": "web",
           "label": "Official GPT-5.1-Codex model, modality, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex",
-          "verified_at": "2026-09-16"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -30196,13 +30238,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-16",
-      "verified_at": "2026-09-16",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "medium"
         }
       ]
@@ -30337,7 +30379,7 @@
       "name": "GPT-5.1 Codex mini",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini",
-      "description": "The smaller November 2025 GPT-5.1 agentic-coding release, served Responses-only as the rotating gpt-5.1-codex-mini alias with no fixed dated snapshot and retired on July 23, 2026, without downloadable model weights.",
+      "description": "The smaller November 2025 GPT-5.1 agentic-coding release, served Responses-only as the rotating gpt-5.1-codex-mini alias with no fixed dated snapshot and retired on July 23, 2026, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -30414,7 +30456,7 @@
           "kind": "web",
           "label": "Official GPT-5.1-Codex Mini model, modality, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini",
-          "verified_at": "2026-09-16"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -30436,13 +30478,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-16",
-      "verified_at": "2026-09-16",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "medium"
         }
       ]
@@ -32835,7 +32877,7 @@
       "name": "GPT-Audio",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-audio",
-      "description": "An audio-in, audio-and-text-out chat model, released as the dated snapshot gpt-audio-2025-08-28 behind the gpt-audio name, served through OpenAI's Chat Completions API and Azure Foundry, now deprecated for removal on January 20, 2027, without downloadable weights.",
+      "description": "An audio-in, audio-and-text-out chat model, released as the dated snapshot gpt-audio-2025-08-28 behind the gpt-audio name, served through OpenAI's Chat Completions API and Azure Foundry, now deprecated for removal on January 20, 2027, without downloadable weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32914,7 +32956,7 @@
           "kind": "web",
           "label": "Official GPT-Audio model, modality, snapshot, and endpoint documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-audio",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -32936,13 +32978,13 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-audio",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -33031,7 +33073,7 @@
           "kind": "web",
           "label": "Official GPT-Image-2 model, modality, endpoint, and dated-snapshot documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -33065,13 +33107,13 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-12-02",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
-          "verified_at": "2026-12-02",
+          "verified_at": "2026-12-04",
           "research_confidence": "medium"
         }
       ]
@@ -33206,7 +33248,7 @@
       "name": "GPT-Realtime-2.1",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
-      "description": "An API-served realtime speech model with audio and text output, available through OpenAI's Realtime API under the OpenAI Services Agreement, without downloadable model weights.",
+      "description": "An API-served realtime speech model with audio and text output, available through OpenAI's Realtime API under the OpenAI Services Agreement, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -33285,7 +33327,7 @@
           "kind": "web",
           "label": "Official GPT-Realtime-2.1 model documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -33307,13 +33349,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -33324,7 +33366,7 @@
       "name": "GPT-Realtime-Whisper",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper",
-      "description": "An API-served streaming speech-to-text model with text output, available through OpenAI's realtime transcription endpoint under the OpenAI Services Agreement, without downloadable model weights.",
+      "description": "An API-served streaming speech-to-text model with text output, available through OpenAI's realtime transcription endpoint under the OpenAI Services Agreement, without downloadable model weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -33400,7 +33442,7 @@
           "kind": "web",
           "label": "Official GPT-Realtime-Whisper model documentation",
           "url": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper",
-          "verified_at": "2026-09-18"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -33422,13 +33464,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ]
@@ -33558,7 +33600,7 @@
       "name": "o1-pro",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/o1-pro",
-      "description": "A higher-compute version of the o1 reasoning line, served only through the Responses API under the OpenAI Services Agreement without downloadable model weights; OpenAI recommends the GPT-5.6 Sol line at reasoning.mode pro.",
+      "description": "A higher-compute version of the o1 reasoning line, served only through the Responses API under the OpenAI Services Agreement without downloadable model weights; OpenAI recommends the GPT-5.6 Sol line at reasoning.mode pro. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -33635,7 +33677,7 @@
           "kind": "web",
           "label": "Official o1-pro model documentation",
           "url": "https://developers.openai.com/api/docs/models/o1-pro",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -33651,13 +33693,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/o1-pro",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "medium"
         }
       ]
@@ -33907,7 +33949,7 @@
       "name": "o3-pro",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/o3-pro",
-      "description": "A higher-compute version of the o3 reasoning line, served only through the Responses API under the OpenAI Services Agreement without downloadable model weights; OpenAI recommends the GPT-5.6 Sol line at reasoning.mode pro.",
+      "description": "A higher-compute version of the o3 reasoning line, served only through the Responses API under the OpenAI Services Agreement without downloadable model weights; OpenAI recommends the GPT-5.6 Sol line at reasoning.mode pro. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -33984,7 +34026,7 @@
           "kind": "web",
           "label": "Official o3-pro model documentation",
           "url": "https://developers.openai.com/api/docs/models/o3-pro",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -34000,13 +34042,13 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://developers.openai.com/api/docs/models/o3-pro",
-          "verified_at": "2026-10-09",
+          "verified_at": "2026-12-04",
           "research_confidence": "medium"
         }
       ]
@@ -36024,7 +36066,7 @@
           "kind": "web",
           "label": "InternLM InternLM3 weight repository: apache-2.0 licence, 8B instruct checkpoint",
           "url": "https://huggingface.co/internlm/internlm3-8b-instruct",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -36038,12 +36080,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/internlm/internlm3-8b-instruct",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-xai-grok-4-20-multi-agent",
@@ -37958,7 +38000,7 @@
       "name": "Inkling",
       "developer": "Thinking Machines Lab",
       "url": "https://huggingface.co/thinkingmachines/Inkling",
-      "description": "Thinking Machines Lab's Inkling, a roughly 1-trillion-parameter multimodal MoE with 41B active parameters and 1M context accepting text, image, and audio input, published as open weights under Apache-2.0.",
+      "description": "Thinking Machines Lab's Inkling, a roughly 1-trillion-parameter multimodal MoE with 41B active parameters and 1M context accepting text, image, and audio input, published as open weights under Apache-2.0. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -38015,7 +38057,7 @@
           "scope": "Inkling repository weights, Safetensors checkpoints, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/thinkingmachines/Inkling",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Inkling weight release announced July 15, 2026, a multimodal MoE accepting text, image, and audio. The Inkling-Small release, quantized variants, and independent hosts are separate boundaries.",
@@ -38048,11 +38090,11 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/thinkingmachines/Inkling",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-thinkingmachines-inkling-small",
@@ -38060,7 +38102,7 @@
       "name": "Inkling-Small",
       "developer": "Thinking Machines Lab",
       "url": "https://huggingface.co/thinkingmachines/Inkling-Small",
-      "description": "Thinking Machines Lab's Inkling-Small, the smaller sibling of the Inkling family with 276B total and 12B active parameters, natively multimodal with 1M context, published as open weights under Apache-2.0.",
+      "description": "Thinking Machines Lab's Inkling-Small, the smaller sibling of the Inkling family with 276B total and 12B active parameters, natively multimodal with 1M context, published as open weights under Apache-2.0. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -38117,7 +38159,7 @@
           "scope": "Inkling-Small repository weights, Safetensors checkpoints, tokenizer, and chat template",
           "kind": "web_terms",
           "url": "https://huggingface.co/thinkingmachines/Inkling-Small",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the Inkling-Small weight release, the smaller sibling of the Inkling family. The larger Inkling release, quantized variants, and independent hosts are separate boundaries.",
@@ -38150,11 +38192,11 @@
           "kind": "web",
           "label": "Official model page, model card, or weight repository",
           "url": "https://huggingface.co/thinkingmachines/Inkling-Small",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-04"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-tiiuae-falcon-h1-7b-instruct",
@@ -38249,7 +38291,7 @@
           "kind": "web",
           "label": "TII Falcon-H1-7B-Instruct weight repository: Falcon-LLM licence",
           "url": "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -38263,12 +38305,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct",
-          "verified_at": "2026-10-13",
+          "verified_at": "2026-12-04",
           "research_confidence": "high"
         }
       ],
       "metadata_verified_at": "2026-10-13",
-      "verified_at": "2026-10-13"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-trendyol-asure-12b",

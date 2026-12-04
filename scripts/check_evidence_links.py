@@ -49,12 +49,48 @@ LEGACY_CACHE_NAME = ".evidence-link-cache.json"
 # stored diff shows the page's churn sits outside its terms; a URL fragment needs none.
 TERMS_SECTION_IDS = {
     "https://ai.developer.meta.com/legal/terms-of-service": "kadabra-shell-main",
+    "https://dev.meta.ai/legal/acceptable-use-policy": "kadabra-shell-main",
     "https://dev.meta.ai/legal/terms-of-service": "kadabra-shell-main",
     "https://developer.meta.com/ai/llama3_1/license/": "kadabra-shell-main",
     "https://developer.meta.com/ai/llama3_1/use-policy/": "kadabra-shell-main",
+    "https://developer.meta.com/ai/llama3_2/use-policy/": "kadabra-shell-main",
     "https://developer.meta.com/ai/llama4/use-policy/": "kadabra-shell-main",
+    "https://docs.devin.ai/desktop/cascade/memories": "content",
     "https://www.llama.com/llama4/use-policy/": "kadabra-shell-main",
 }
+VOLCENGINE_ARK_TERMS = "https://docs.volcengine.com/docs/82379/1104498"
+VOLCENGINE_GENERAL_TERMS = "https://www.volcengine.com/docs/6256/64903"
+GITHUB_README_TERMS = frozenset(
+    {"NicholasSpisak/second-brain", "coleam00/second-brain-starter"}
+)
+# These reviewed model cards include Hub counters or suggested benchmarks outside
+# the publisher's card. Re-review each additional URL before changing its scope.
+HUB_SCOPED_CARDS = frozenset(
+    {
+        "BAAI/bge-m3",
+        "ByteDance-Seed/UI-TARS-1.5-7B",
+        "Kwaipilot/KAT-Coder-V2.5-Dev",
+        "NousResearch/Hermes-4-405B",
+        "Qwen/Qwen3-Coder-Next",
+        "Qwen/Qwen3-Embedding-8B",
+        "aisingapore/Gemma-SEA-LION-v4-27B-IT",
+        "allenai/Olmo-3.1-32B-Think",
+        "baidu/ERNIE-4.5-21B-A3B-PT",
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+        "google/gemma-4-12B-it",
+        "ibm-granite/granite-4.0-h-micro",
+        "inclusionAI/Ling-3.0-flash",
+        "inclusionAI/Ling-3.0-flash-Fin",
+        "inclusionAI/Ling-3.0-flash-VL",
+        "internlm/internlm3-8b-instruct",
+        "meta-llama/Llama-3.2-1B-Instruct",
+        "meta-llama/Llama-Guard-4-12B",
+        "nvidia/llama-nemotron-embed-1b-v2",
+        "thinkingmachines/Inkling",
+        "thinkingmachines/Inkling-Small",
+        "tiiuae/Falcon-H1-7B-Instruct",
+    }
+)
 # This public document is loaded by the manufacturer's policy page with a
 # read-only form request. GET on the container page returns the navigation.
 DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
@@ -63,6 +99,10 @@ GEMINI_API_TERMS_PAGE = "https://ai.google.dev/gemini-api/terms"
 GEMINI_API_TERMS_MARKDOWN = "https://aistudio.google.com/docs/terms.md"
 # Pages whose public legal or technical text is rendered client-side.
 RENDERED_TERMS = {
+    "https://deepinfra.com/terms": (
+        "div:has(> #user-content-deepinfra-terms-of-service)",
+        "DeepInfra Terms of Service",
+    ),
     "https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms": (
         ".volc-doceditor-container",
         "ModelArk offers",
@@ -618,9 +658,11 @@ class _SectionText(HTMLParser):
 
     SKIPPED: ClassVar[set[str]] = {"noscript", "script", "style", "svg", "template"}
 
-    def __init__(self, element_id: str) -> None:
+    def __init__(self, value: str, *, attribute: str = "id") -> None:
         super().__init__(convert_charrefs=True)
-        self.element_id = element_id
+        self.attribute = attribute
+        self.value = value
+        self.attributes: dict[str, str | None] = {}
         self.found = False
         self.done = False
         self.heading_level: int | None = None
@@ -635,8 +677,15 @@ class _SectionText(HTMLParser):
         tag = tag.lower()
         heading = _HEADING.fullmatch(tag)
         if not self.found:
-            if dict(attrs).get("id") == self.element_id:
+            attributes = dict(attrs)
+            value = attributes.get(self.attribute) or ""
+            if (
+                self.value in value.split()
+                if self.attribute == "class"
+                else self.value == (tag if self.attribute == "tag" else value)
+            ):
                 self.found = True
+                self.attributes = attributes
                 if heading:
                     self.heading_level = int(heading.group(1))
                 else:
@@ -679,6 +728,35 @@ def section_text(html: str, element_id: str) -> str | None:
     return text if parser.found and text else None
 
 
+def _hub_model_card(html: str, repo: str) -> str | None:
+    header = _SectionText("ModelHeader", attribute="data-target")
+    card = _SectionText("model-card-content", attribute="class")
+    gate = _SectionText("RepoGatedModal", attribute="data-target")
+    for part in (header, card, gate):
+        part.feed(html)
+    card_text = " ".join(" ".join(card.parts).split())
+    if not card_text:
+        return None
+    try:
+        metadata = json.loads(header.attributes["data-props"] or "")["model"]
+        if metadata["id"].casefold() != repo.casefold():
+            return None
+        card_data = metadata.get("cardData") or {}
+        scope = {
+            key: value for key, value in card_data.items() if key.startswith("license")
+        }
+        scope["gate"] = metadata.get("gated")
+        scope["license_file"] = metadata.get("licenseFilePath")
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+    gate_text = " ".join(" ".join(gate.parts).split())
+    if scope["gate"] and not gate_text:
+        return None
+    return "\n".join(
+        (json.dumps(scope, ensure_ascii=False, sort_keys=True), gate_text, card_text)
+    )
+
+
 @dataclass(frozen=True)
 class TermsContent:
     text: str | None
@@ -698,8 +776,40 @@ def terms_content(body: bytes, content_type: str, url: str) -> TermsContent | No
     if not page.strip():
         return None
     page_sha256 = hashlib.sha256(page).hexdigest()
-    element_id = urllib.parse.urlsplit(url).fragment or TERMS_SECTION_IDS.get(url)
+    parsed = urllib.parse.urlsplit(url)
+    element_id = parsed.fragment or TERMS_SECTION_IDS.get(url)
     anchor_missing = False
+    repo = parsed.path.strip("/")
+    if parsed.hostname == "huggingface.co" and repo in HUB_SCOPED_CARDS:
+        section = _hub_model_card(body.decode("utf-8", errors="replace"), repo)
+        if not section:
+            return None
+        return TermsContent(
+            section,
+            hashlib.sha256(section.encode()).hexdigest(),
+            "section",
+            page_sha256,
+        )
+    if url in (
+        VOLCENGINE_ARK_TERMS,
+        VOLCENGINE_GENERAL_TERMS,
+        "https://www.skyvern.com/terms",
+    ):
+        parser = (
+            _SectionText("main", attribute="tag")
+            if url == "https://www.skyvern.com/terms"
+            else _SectionText("volc-doceditor", attribute="class")
+        )
+        parser.feed(body.decode("utf-8", errors="replace"))
+        section = " ".join(" ".join(parser.parts).split())
+        if not section:
+            return None
+        return TermsContent(
+            section,
+            hashlib.sha256(section.encode()).hexdigest(),
+            "section",
+            page_sha256,
+        )
     if element_id and _is_html(body, content_type):
         section = section_text(body.decode("utf-8", errors="replace"), element_id)
         if section:
@@ -770,6 +880,24 @@ def _fetch_url(url: str) -> str:
         return f"{url}.md"
     parsed = urllib.parse.urlsplit(url)
     parts = parsed.path.strip("/").split("/")
+    if (
+        parsed.hostname == "developers.openai.com"
+        and len(parts) == 4
+        and parts[:3] == ["api", "docs", "models"]
+        and not parts[-1].endswith(".md")
+    ):
+        return f"https://{parsed.hostname}{parsed.path.rstrip('/')}.md"
+    if url == VOLCENGINE_ARK_TERMS:
+        return f"{url}?lang=zh"
+    if url == VOLCENGINE_GENERAL_TERMS:
+        return "https://docs.volcengine.com/docs/6256/64903?lang=zh"
+    if (
+        parsed.hostname == "github.com"
+        and parsed.path.strip("/") in GITHUB_README_TERMS
+    ):
+        return (
+            f"https://raw.githubusercontent.com{parsed.path.rstrip('/')}/main/README.md"
+        )
     if parsed.hostname == "pypi.org" and len(parts) == 3 and parts[0] == "project":
         _, project, version = parts
         return f"https://pypi.org/pypi/{project}/{version}/json"
