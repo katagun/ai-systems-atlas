@@ -1,0 +1,5 @@
+{
+  "terms_url": "https://huggingface.co/terms-of-service",
+  "terms_reviewed_at": "2026-12-02",
+  "scope": "Maintainer approved rate-limited, read-only checks of existing Atlas evidence citations. Approval does not cover inventory imports or model weight downloads."
+}

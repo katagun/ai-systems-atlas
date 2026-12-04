@@ -54,8 +54,8 @@
         }
       ],
       "verified_at": "2026-09-17",
-      "stars": 2532,
-      "stars_verified_at": "2026-10-07"
+      "stars": 2743,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "agentic-project-management",
@@ -123,8 +123,8 @@
         }
       ],
       "verified_at": "2026-10-07",
-      "stars": 2422,
-      "stars_verified_at": "2026-10-07"
+      "stars": 2458,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "ai-berkshire",
@@ -179,8 +179,8 @@
           "immutable_url": "https://api.github.com/repos/xbtlin/ai-berkshire/git/blobs/5ae8c2370d31077f12cb9abcf4dee788eee52206"
         }
       ],
-      "stars": 16637,
-      "stars_verified_at": "2026-10-07",
+      "stars": 17327,
+      "stars_verified_at": "2026-12-02",
       "verified_at": "2026-09-25"
     },
     {
@@ -228,8 +228,8 @@
         }
       ],
       "verified_at": "2026-09-16",
-      "stars": 3601,
-      "stars_verified_at": "2026-10-07"
+      "stars": 3821,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "claude-code-tresor",
@@ -276,8 +276,8 @@
         }
       ],
       "verified_at": "2026-09-16",
-      "stars": 777,
-      "stars_verified_at": "2026-10-07"
+      "stars": 790,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "framefields",
@@ -353,8 +353,8 @@
         }
       ],
       "verified_at": "2026-10-12",
-      "stars": 390,
-      "stars_verified_at": "2026-10-12"
+      "stars": 535,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "second-brain-llm-wiki",
@@ -410,8 +410,8 @@
         }
       ],
       "verified_at": "2026-09-17",
-      "stars": 735,
-      "stars_verified_at": "2026-10-07"
+      "stars": 792,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "second-brain-starter",
@@ -455,8 +455,8 @@
         }
       ],
       "verified_at": "2026-09-16",
-      "stars": 795,
-      "stars_verified_at": "2026-10-07"
+      "stars": 926,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "typesafe-agent-skills",
@@ -534,8 +534,8 @@
         }
       ],
       "verified_at": "2026-09-20",
-      "stars": 2608,
-      "stars_verified_at": "2026-10-07"
+      "stars": 2936,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "unity-skills",
@@ -543,7 +543,7 @@
       "steward": "Unity Technologies (Unity-Technologies)",
       "repo": "Unity-Technologies/skills",
       "url": "https://github.com/Unity-Technologies/skills",
-      "description": "Thirty-two Agent Skills documents a coding agent reads to perform Unity workflows: CLI operations, project setup, ads, audio, UI, navigation, multiplayer, and rendering-pipeline tasks.",
+      "description": "Thirty-two Agent Skills documents a coding agent reads to perform Unity workflows: CLI operations, project setup, ads, audio, UI, navigation, multiplayer, and rendering-pipeline tasks. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "pack_type": "skills_bundle",
       "hosts": [
         "claude_code",
@@ -585,15 +585,15 @@
         },
         {
           "kind": "git_blob",
-          "label": "Representative skill document",
+          "label": "Representative 2D pixel-perfect skill at the October 7 repository revision",
           "path": "skills/2d-pixel-perfect/SKILL.md",
-          "url": "https://github.com/Unity-Technologies/skills/blob/main/skills/2d-pixel-perfect/SKILL.md",
-          "blob_sha": "cd2c1b05ae70dadc72ace45b5d9ff8daac3f8d71",
-          "immutable_url": "https://api.github.com/repos/Unity-Technologies/skills/git/blobs/cd2c1b05ae70dadc72ace45b5d9ff8daac3f8d71"
+          "url": "https://github.com/Unity-Technologies/skills/blob/cb1dccb8f5adffcca43a5a26993fdeb8eae59433/skills/2d-pixel-perfect/SKILL.md",
+          "blob_sha": "47fcafab1ee5df5a7d766b29e47559da13b5658d",
+          "immutable_url": "https://api.github.com/repos/Unity-Technologies/skills/git/blobs/47fcafab1ee5df5a7d766b29e47559da13b5658d"
         }
       ],
-      "stars": 1048,
-      "stars_verified_at": "2026-10-07",
+      "stars": 1346,
+      "stars_verified_at": "2026-12-02",
       "verified_at": "2026-09-25"
     }
   ]

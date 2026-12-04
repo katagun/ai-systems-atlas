@@ -24,14 +24,16 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import deque
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from email.message import Message
 from html.parser import HTMLParser
 from pathlib import Path
@@ -45,7 +47,65 @@ SHARED_CACHE_PATH = Path("atlas") / "evidence-link-cache.json"
 LEGACY_CACHE_NAME = ".evidence-link-cache.json"
 # URL → element id whose section holds a page's terms. Add an entry only after a
 # stored diff shows the page's churn sits outside its terms; a URL fragment needs none.
-TERMS_SECTION_IDS: dict[str, str] = {}
+TERMS_SECTION_IDS = {
+    "https://ai.developer.meta.com/legal/terms-of-service": "kadabra-shell-main",
+    "https://dev.meta.ai/legal/terms-of-service": "kadabra-shell-main",
+    "https://developer.meta.com/ai/llama3_1/license/": "kadabra-shell-main",
+    "https://developer.meta.com/ai/llama3_1/use-policy/": "kadabra-shell-main",
+    "https://developer.meta.com/ai/llama4/use-policy/": "kadabra-shell-main",
+    "https://www.llama.com/llama4/use-policy/": "kadabra-shell-main",
+}
+# This public document is loaded by the manufacturer's policy page with a
+# read-only form request. GET on the container page returns the navigation.
+DEEP_ROBOTICS_POLICY_PAGE = "https://www.deeprobotics.cn/en/help/policy.html"
+DEEP_ROBOTICS_TERMS_ENDPOINT = "https://www.deeprobotics.cn/en/ajax/policyContent"
+GEMINI_API_TERMS_PAGE = "https://ai.google.dev/gemini-api/terms"
+GEMINI_API_TERMS_MARKDOWN = "https://aistudio.google.com/docs/terms.md"
+# Pages whose public legal or technical text is rendered client-side.
+RENDERED_TERMS = {
+    "https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms": (
+        ".volc-doceditor-container",
+        "ModelArk offers",
+    ),
+    "https://engineeredarts.com/software/tritium/ai": (
+        "main",
+        "bring your own custom model",
+    ),
+    "https://platform.minimax.io/protocol/terms-of-service": (
+        "main",
+        "MiniMax Terms of Service",
+    ),
+    "https://vispark.in/terms": ("main", "Terms of Service"),
+    "https://www.facebook.com/legal/3774714022740775/": (
+        "[role=main]",
+        "Meta Business Agents and Platform Terms of Service",
+    ),
+    "https://www.facebook.com/legal/ai-terms": (
+        "[role=main]",
+        "Meta AIs Terms of Service",
+    ),
+    "https://www.facebook.com/legal/meta_subs_terms": (
+        "[role=main]",
+        "Meta Subscription Terms of Service",
+    ),
+    "https://www.facebook.com/terms": ("body", "Meta Products"),
+    "https://www.perplexity.ai/hub/legal/terms-of-service": (
+        "article",
+        "Perplexity Terms of Service",
+    ),
+    "https://www.perplexity.ai/hub/legal/enterprise-terms-of-service": (
+        "article",
+        "Perplexity Enterprise Terms and Conditions",
+    ),
+    "https://www.perplexity.ai/hub/legal/enterprise-agentic-specific-terms": (
+        "article",
+        "Perplexity Enterprise Agentic-Specific Terms",
+    ),
+}
+HUB_REVIEW_FILE = "hugging-face-evidence-terms.json"
+HUB_TERMS_URL = "https://huggingface.co/terms-of-service"
+HUB_WINDOW_SECONDS = 300
+HUB_REQUEST_LIMITS = {"pages": 80, "api": 400, "resolvers": 2400}
 MAX_DIFF_SEGMENTS = 12
 MAX_SEGMENT_CHARS = 240
 
@@ -703,9 +763,16 @@ def _entry_drift_diff(entry: Mapping[str, Any]) -> list[str]:
 
 
 def _fetch_url(url: str) -> str:
-    """Prefer stable raw bytes for mutable GitHub and Hugging Face blob pages."""
+    """Read the publisher's text when the cited browser URL serves a wrapper."""
+    if url == GEMINI_API_TERMS_PAGE:
+        return GEMINI_API_TERMS_MARKDOWN
+    if url == "https://docs.cohere.com/docs/cohere-labs-acceptable-use-policy":
+        return f"{url}.md"
     parsed = urllib.parse.urlsplit(url)
     parts = parsed.path.strip("/").split("/")
+    if parsed.hostname == "pypi.org" and len(parts) == 3 and parts[0] == "project":
+        _, project, version = parts
+        return f"https://pypi.org/pypi/{project}/{version}/json"
     if parsed.hostname == "github.com" and len(parts) >= 5 and parts[2] == "blob":
         owner, repo, _blob, ref, *path = parts
         raw_path = "/".join((owner, repo, ref, *path))
@@ -721,7 +788,66 @@ def _fetch_url(url: str) -> str:
     return url
 
 
+def _load_hub_access(directory: Path) -> _HubAccess | None:
+    path = directory / HUB_REVIEW_FILE
+    if not path.exists():
+        return None
+    review = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(review, dict) or review.get("terms_url") != HUB_TERMS_URL:
+        raise ValueError(f"{path}: expected the official Hugging Face terms URL")
+    reviewed_at = review.get("terms_reviewed_at")
+    if reviewed_at is None:
+        return None
+    try:
+        reviewed = date.fromisoformat(reviewed_at)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f"{path}: terms_reviewed_at must be an ISO date or null"
+        ) from exc
+    if reviewed.isoformat() != reviewed_at or reviewed > datetime.now(UTC).date():
+        raise ValueError(f"{path}: terms_reviewed_at must be an ISO date through today")
+    return _HubAccess()
+
+
+class _HubAccess:
+    """Share a rolling quota across threads, including retries and redirects."""
+
+    def __init__(self) -> None:
+        self.requests: dict[str, deque[float]] = {
+            bucket: deque() for bucket in HUB_REQUEST_LIMITS
+        }
+        self.lock = threading.Lock()
+
+    def wait(self, url: str) -> None:
+        path = urllib.parse.urlsplit(url).path
+        if "/resolve/" in path or path.startswith("/api/resolve-cache/"):
+            bucket = "resolvers"
+        elif path.startswith("/api/"):
+            bucket = "api"
+        else:
+            bucket = "pages"
+        recent = self.requests[bucket]
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                while recent and now - recent[0] >= HUB_WINDOW_SECONDS:
+                    recent.popleft()
+                if len(recent) < HUB_REQUEST_LIMITS[bucket]:
+                    recent.append(now)
+                    return
+                remaining = HUB_WINDOW_SECONDS - (now - recent[0])
+            time.sleep(remaining)
+
+
 class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def __init__(self, hub_access: _HubAccess | None = None) -> None:
+        self.hub_access = hub_access
+
+    def https_request(self, request: urllib.request.Request) -> urllib.request.Request:
+        if self.hub_access is not None and _is_hugging_face(request.full_url):
+            self.hub_access.wait(request.full_url)
+        return request
+
     def redirect_request(
         self,
         req: urllib.request.Request,
@@ -733,6 +859,8 @@ class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
     ) -> urllib.request.Request | None:
         if urllib.parse.urlsplit(newurl).scheme.lower() != "https":
             raise urllib.error.URLError("redirect left HTTPS")
+        if self.hub_access is None and _is_hugging_face(newurl):
+            raise urllib.error.URLError("Hugging Face terms review is pending")
         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
         if (
             redirected is not None
@@ -741,6 +869,11 @@ class _HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
         ):
             redirected.remove_header("Authorization")
         return redirected
+
+
+def _is_hugging_face(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    return host == "huggingface.co" or host.endswith(".huggingface.co")
 
 
 def _headers(value: Mapping[str, str] | Message) -> dict[str, str]:
@@ -835,17 +968,64 @@ def _browser_fallback_fetch(
 
 
 def _needs_terms_body(target: LinkTarget, cached: Mapping[str, Any]) -> bool:
-    """True when a terms entry lacks the text behind a stored hash.
+    """True when a terms entry lacks a readable current baseline.
 
     A conditional request can come back 304 with no body, which would leave that text
     missing on every later run, so such an entry must fetch the page in full.
     """
-    if not target.monitor_terms or not cached.get("terms_sha256"):
+    if not target.monitor_terms:
         return False
     return "terms_text" not in cached or (
         bool(cached.get("observed_terms_sha256"))
         and "observed_terms_text" not in cached
     )
+
+
+def _fetch_rendered_terms(url: str, reader: Path) -> FetchResult:
+    selector, marker = RENDERED_TERMS[url]
+    try:
+        result = subprocess.run(
+            [
+                "node",
+                str(reader),
+                "--json",
+                "--selector",
+                selector,
+                "--wait",
+                "700",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=90,
+            check=True,
+        )
+        page = json.loads(result.stdout)
+        final_url = page["finalUrl"]
+        status = page["status"]
+        text = " ".join(page["text"].split())
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        KeyError,
+        TypeError,
+        ValueError,
+    ) as exc:
+        raise FetchFailure(
+            f"browser evidence read failed: {type(exc).__name__}"
+        ) from exc
+    original_host = urllib.parse.urlsplit(url).hostname
+    final = urllib.parse.urlsplit(final_url)
+    if final.scheme != "https" or final.hostname != original_host:
+        raise FetchFailure("browser evidence left the publisher host")
+    if status != 200:
+        raise FetchFailure(f"browser evidence returned HTTP {status}", status=status)
+    if marker.casefold() not in text.casefold():
+        raise FetchFailure("rendered page lacks the expected evidence text")
+    content = text.encode()
+    if len(content) > MAX_TERMS_BYTES:
+        raise OversizeBody(f"browser terms exceed {MAX_TERMS_BYTES} bytes")
+    return FetchResult(status, final_url, {"content-type": "text/plain"}, content)
 
 
 def fetch_target(
@@ -856,15 +1036,27 @@ def fetch_target(
     attempts: int = 3,
     sleeper: Sleeper = time.sleep,
     opener: Any = None,
+    hub_access: _HubAccess | None = None,
+    rendered_reader: Path = ROOT / "scripts/read_page.mjs",
 ) -> FetchResult:
     """Fetch one target with conditional requests and bounded rate-limit retries."""
+    if target.monitor_terms and target.url in RENDERED_TERMS:
+        return _fetch_rendered_terms(target.url, rendered_reader)
     fetch_url = _fetch_url(target.url) if target.monitor_terms else target.url
+    form = None
+    if target.monitor_terms and target.url == DEEP_ROBOTICS_POLICY_PAGE:
+        fetch_url = DEEP_ROBOTICS_TERMS_ENDPOINT
+        form = b"keyword=&category=13"
     parsed = urllib.parse.urlsplit(fetch_url)
     if parsed.scheme.lower() != "https" or not parsed.hostname:
         raise FetchFailure("target is not an absolute HTTPS URL")
-    opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler())
+    if hub_access is None and _is_hugging_face(fetch_url):
+        raise FetchFailure("Hugging Face terms review is pending")
+    opener = opener or urllib.request.build_opener(_HTTPSRedirectHandler(hub_access))
     methods = ("GET",) if target.monitor_terms else ("HEAD", "GET")
-    conditional = not _needs_terms_body(target, cached)
+    if form is not None:
+        methods = ("POST",)
+    conditional = form is None and not _needs_terms_body(target, cached)
     last_failure: FetchFailure | None = None
 
     for method in methods:
@@ -881,7 +1073,9 @@ def fetch_target(
                 headers["If-Modified-Since"] = str(cached["last_modified"])
             if token and parsed.hostname == "api.github.com":
                 headers["Authorization"] = f"Bearer {token}"
-            request = urllib.request.Request(fetch_url, headers=headers, method=method)
+            request = urllib.request.Request(
+                fetch_url, data=form, headers=headers, method=method
+            )
             try:
                 with opener.open(request, timeout=30) as response:
                     final_url = response.geturl()
@@ -896,6 +1090,10 @@ def fetch_target(
                         if len(body) > MAX_TERMS_BYTES:
                             raise OversizeBody(
                                 f"terms response exceeds {MAX_TERMS_BYTES} bytes"
+                            )
+                        if form is not None and b"Warranty Policy" not in body:
+                            raise FetchFailure(
+                                "delivery policy response lacks warranty text"
                             )
                     elif method == "GET":
                         response.read(1)
@@ -1520,6 +1718,12 @@ def _clear_observed(entry: dict[str, Any]) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--directory",
+        type=Path,
+        default=DIRECTORY,
+        help="read catalog files from this directory",
+    )
+    parser.add_argument(
         "--pin",
         metavar="URL",
         help=(
@@ -1639,11 +1843,21 @@ def pin_hash(url: str, fetch: Callable[[LinkTarget], FetchResult]) -> str | None
     return hashes.pop() if len(hashes) == 1 else None
 
 
-def _run_pin(url: str) -> int:
+def _run_pin(url: str, directory: Path = DIRECTORY) -> int:
     token = os.environ.get("GITHUB_TOKEN")
     try:
-        pinned = pin_hash(url, lambda target: fetch_target(target, {}, token=token))
-    except FetchFailure as exc:
+        hub_access = _load_hub_access(directory)
+        pinned = pin_hash(
+            url,
+            lambda target: fetch_target(
+                target,
+                {},
+                token=token,
+                hub_access=hub_access,
+                rendered_reader=directory.resolve().parent / "scripts/read_page.mjs",
+            ),
+        )
+    except (FetchFailure, OSError, ValueError) as exc:
         print(f"error: {url}: {exc}", file=sys.stderr)
         return 1
     if pinned:
@@ -1666,8 +1880,8 @@ def main(argv: list[str] | None = None) -> int:
         print("error: --workers must be positive", file=sys.stderr)
         return 2
     if args.pin:
-        return _run_pin(args.pin)
-    cache_path = args.cache or default_cache_path()
+        return _run_pin(args.pin, args.directory)
+    cache_path = args.cache or default_cache_path(args.directory.resolve().parent)
     if args.show_drift:
         return _run_show_drift(cache_path)
     try:
@@ -1682,8 +1896,9 @@ def main(argv: list[str] | None = None) -> int:
 
 def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
     try:
-        targets = collect_targets()
+        targets = collect_targets(args.directory)
         cache = load_cache(cache_path)
+        hub_access = _load_hub_access(args.directory)
     except (
         FileNotFoundError,
         KeyError,
@@ -1694,14 +1909,25 @@ def _run_check(cache_path: Path, args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
+    # ADR 057 requires a recorded terms review before automated Hub requests.
+    eligible = [
+        target
+        for target in targets
+        if hub_access is not None or not _is_hugging_face(target.url)
+    ]
+    skipped = len(targets) - len(eligible)
+    if skipped:
+        print(f"Hugging Face terms review pending: skipped {skipped} evidence targets")
     token = os.environ.get("GITHUB_TOKEN")
     summary = check_targets(
-        targets,
+        eligible,
         cache,
         lambda target, previous: fetch_target(
             target,
             previous,
             token=token,
+            hub_access=hub_access,
+            rendered_reader=args.directory.resolve().parent / "scripts/read_page.mjs",
         ),
         now=datetime.now(UTC),
         max_age=timedelta(hours=args.max_age_hours),

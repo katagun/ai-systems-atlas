@@ -2054,14 +2054,21 @@ test("every published card carries exactly one type badge, and it leads the row"
 // Cards paint from the boot payload before any detail file lands, so every
 // field a badge tests must be in boot for every record that carries it.
 test("every field a badge tests reaches the boot payload", () => {
+  const reviewedModels = readWebJSON("models.json").models;
+  const modelBoot = readWebJSON("app/models.json").models;
+  const reviewedSourceIds = new Set(reviewedModels.map(record => record.source_id));
+  const unlinkedReviewIds = new Set(reviewedModels.filter(record => record.source_id === null).map(record => record.id));
+  const importedModels = readWebJSON("models-dev.json").models.filter(record =>
+    !reviewedSourceIds.has(record.source_id) && !unlinkedReviewIds.has(record.id));
   const boots = {
     system: [readWebJSON("projects.json").projects, readWebJSON("app/systems.json").systems],
     inference: [readWebJSON("inference-services.json").services, readWebJSON("app/inference.json").inference],
     runtime: [readWebJSON("local-runtimes.json").runtimes, readWebJSON("app/runtimes.json").runtimes],
-    model: [readWebJSON("models.json").models, readWebJSON("app/models.json").models],
+    model: [reviewedModels, modelBoot],
     // review_status is added by the payload builder, so no published row has
     // it and the loop below checks nothing here beyond the join.
-    "model-source": [readWebJSON("models-dev.json").models, readWebJSON("app/models.json").models],
+    // Overlaid rows render through a linked review or a same-ID review without a source ID.
+    "model-source": [importedModels, modelBoot],
     spec: [readWebJSON("specifications.json").specifications, readWebJSON("app/specifications.json").specifications],
     pack: [readWebJSON("packs.json").packs, readWebJSON("app/packs.json").packs],
     lab: [readWebJSON("labs.json").labs, readWebJSON("app/labs.json").labs],
@@ -2074,8 +2081,6 @@ test("every field a badge tests reaches the boot payload", () => {
     for (const record of published) {
       const bootRecord = bootById.get(record.id);
       assert.ok(bootRecord, `${kind}/${record.id} has no boot record`);
-      // Reviewed overlays replace source rows; their parity is checked above.
-      if (kind === "model-source" && bootRecord.review_status === "reviewed") continue;
       const status = kind === "model-source" ? "imported" : "reviewed";
       const canonical = kind.startsWith("model") ? { ...record, review_status: status } : record;
       const badgeKind = kind === "model-source" ? "model" : kind;

@@ -170,7 +170,13 @@ It needs no token and makes no request until `terms_reviewed_at` is recorded in 
 The weekly workflow checks the authoritative record URL, every reviewed evidence URL,
 every immutable evidence URL, and every license or governing-terms URL across systems,
 specifications, inference services, local runtimes, reviewed models, agent packs, labs, and robots,
-including each lab's channel pages and the safety framework it publishes:
+including each lab's channel pages and the safety framework it publishes. The maintainer's
+[Hugging Face terms review](../directory/hugging-face-evidence-terms.json) authorizes
+rate-limited, read-only checks of existing citations under
+[ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md). The checker
+uses separate rolling quotas for the Hub's pages, API, and file resolvers, covering
+redirects and retries. If the review is missing or has a null date, the checker reports
+skipped Hub targets and refuses redirects to the Hub.
 
 ```bash
 GITHUB_TOKEN=... uv run python scripts/check_evidence_links.py
@@ -198,12 +204,27 @@ the normalized text behind every hash (`terms_text`, and `observed_terms_text` w
 open), so each drift report prints up to twelve changed sentence-sized segments, and
 `--show-drift` prints the same diffs for every open drift entry from the cache without
 fetching. Until an entry holds that text, the checker fetches its page without conditional
-request headers, because a `304 Not Modified` answer carries no body to store. When an evidence URL names a fragment, or its URL appears in the checker's
+request headers. For the DEEP Robotics policy page, the checker uses the manufacturer’s
+public read-only form that loads the delivery and warranty terms and verifies the response
+contains warranty text. For other pages, an HTTP 304 can carry no body to store.
+For the Gemini API terms and Cohere Labs use policy, the checker reads the publisher's
+Markdown when the regular URL serves a browser shell.
+Versioned PyPI project pages use the official JSON release record because the browser
+page can serve a challenge instead of package metadata. The release JSON monitors
+the declaration and the published artifact digests.
+For the listed public pages that render their evidence through JavaScript, the checker
+uses Playwright to read the published document body. It requires the expected document
+text and an HTTPS response from the publisher. The refresh runner needs the Playwright
+Chromium install described in [Runbooks](RUNBOOKS.md#install-and-monitor-the-weekly-refresh).
+When an evidence URL names a fragment, or its URL appears in the checker's
 `TERMS_SECTION_IDS` map, only that section is hashed: a heading and everything up to the next
 heading of the same or higher level, or the element carrying the id. If the id is missing
 from the page, the whole page is hashed and the run warns `terms anchor not found`. Add a
 `TERMS_SECTION_IDS` entry only after a stored diff shows a page's churn sits outside its
-terms. Evaluated 2026-09-23 with no entry added: `https://deepinfra.com/terms` carries only
+terms. The Llama 3.1 license and both Llama 4 acceptable-use URLs use the legal page's
+main content container. The publisher's product menu appears and disappears between
+responses while the full legal text remains stable.
+Evaluated 2026-09-23 with no entry added: `https://deepinfra.com/terms` carries only
 heading ids and its h1 section spans the footer `Latest Models` menu, and
 `https://cohere.com/terms-of-use` has no stable id around its terms (React-generated ids only).
 An entry from before stored text gains its text silently when its hash is unchanged,
@@ -216,8 +237,7 @@ checker last ran, so first sight follows a human review. Otherwise the check fai
 a new or lost cache therefore reports every page. After reviewing such pages, rerun with
 `--establish-baselines --max-age-hours 0`, which records them and lists each as a warning.
 Evidence reviewed on a branch that stays unmerged past a check fails once this way. A later content change
-fails the weekly verification and therefore opens or updates the durable
-`automation-failure` issue; it never edits the record, its evidence, its source model, its
+fails the weekly verification and appears in the refresh log and run status; it never edits the record, its evidence, its source model, its
 licenses, or its human-owned dates. `404` and `410` responses fail as broken reviewed
 links. Other transport failures are warnings unless fewer than 80% of the current targets
 were checked or served from a recent cache.
@@ -249,8 +269,7 @@ cites as unpinnable and another pins. A `no_statement_found` entry's checked pag
 hashed like terms, so a statement appearing there raises a review; it must therefore be
 a page that pins, such as the system card or model page, and a page `--pin` reports as
 unpinnable is not a valid checked page for that status. Drift never rewrites or
-removes a flag; it fails the weekly verification and opens the `automation-failure`
-issue, which waits for a human, as license drift does under AGENTS.md rule 10. To pin a
+removes a flag; it fails the weekly verification and appears in the refresh log for human review, as license drift does under AGENTS.md rule 10. To pin a
 page while reviewing, run
 `uv run python scripts/check_evidence_links.py --pin URL`: it fetches the page twice
 with this normalisation, uses no cache, and prints either the `content_sha256` to record
@@ -350,7 +369,7 @@ holds a robot out of the collection. See [`ROBOTS.md`](ROBOTS.md) and
 
 ## App payloads
 
-`uv run python scripts/build_web_payload.py` writes seven boot payloads, seven search indexes, one shared imported-model source-detail payload, and one per-record detail file for every reviewed catalog record under `web/app/` — the projection `web/app.js` actually loads at boot, on search focus, and on record or comparison open; see [ADR 026](adr/026-app-payloads-are-a-projection-of-the-published-endpoints.md). `--check` rebuilds the tree in memory and fails when the committed files differ, and `verify.yml` runs it on every pull request. `scripts/update_directory.py` regenerates payloads right after `sync_web_data()`, since payloads project the files that call writes and cannot be built before it. The weekly refresh (`scripts/run_directory_refresh.py`) synchronizes again after the separate models.dev import, then runs the builder, share-page generator, and asset-version builder in that order. Dropping either synchronization/build ordering ships stale card metadata because the app payloads are committed rather than built during Pages deployment.
+`uv run python scripts/build_web_payload.py` writes seven boot payloads, seven search indexes, one shared imported-model source-detail payload, and one per-record detail file for every reviewed catalog record under `web/app/` — the projection `web/app.js` actually loads at boot, on search focus, and on record or comparison open; see [ADR 026](adr/026-app-payloads-are-a-projection-of-the-published-endpoints.md). `--check` rebuilds the tree in memory and fails when the committed files differ, and `verify.yml` runs it on every pull request. `scripts/update_directory.py` regenerates payloads right after `sync_web_data()`, since payloads project the files that call writes and cannot be built before it. The weekly refresh runs `scripts/regenerate.py` after the separate models.dev import and the icon-package updates. Its asset-version check verifies that the generated pages still carry the deploy-time placeholders. Dropping either synchronization/build ordering ships stale card metadata because the app payloads are committed rather than built during Pages deployment.
 
 ## Share pages
 

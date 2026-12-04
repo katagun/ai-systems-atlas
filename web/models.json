@@ -5,7 +5,7 @@
     "id": "models-dev",
     "name": "models.dev",
     "repo": "anomalyco/models.dev",
-    "commit": "59aa52dbc09727fa6ead433b0285970ebc05ba82",
+    "commit": "642b11e327e4878e88275a2e0bb5ac4ee8bd1296",
     "url": "https://github.com/anomalyco/models.dev",
     "license": "MIT"
   },
@@ -4618,8 +4618,8 @@
       "source_id": "alibaba/qwq-plus",
       "name": "QwQ-Plus",
       "developer": "Alibaba",
-      "url": "https://www.alibabacloud.com/help/en/model-studio/qwq-plus",
-      "description": "Alibaba's hosted QwQ-Plus reasoning model, an enhanced counterpart to the QwQ line trained on the Qwen2.5 base with reinforcement learning, served through Alibaba Cloud Model Studio.",
+      "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models",
+      "description": "Alibaba's hosted QwQ-Plus reasoning release, an enhanced QwQ model trained on the Qwen2.5 base with reinforcement learning. Model Studio announced the retirement of its Beijing and Singapore endpoints.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -4661,23 +4661,23 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "The hosted QwQ-Plus model is governed by Alibaba Cloud Model Studio service terms; the Qwen/QwQ-Plus repository is gated and no weights are distributed.",
+      "license_note": "The Model Studio product terms govern hosted use and supply no rights to model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
-          "scope": "QwQ-Plus hosted model and API served under Alibaba Cloud Model Studio terms",
+          "scope": "Alibaba Cloud International Website Product Terms, section Alibaba Cloud Model Studio, for hosted access to QwQ-Plus",
           "kind": "web_terms",
-          "url": "https://www.alibabacloud.com/help/en/model-studio/qwq-plus",
-          "verified_at": "2026-09-22"
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents the QwQ-Plus hosted reasoning model served through Alibaba Cloud Model Studio with the qwq-plus API identifier. The open-weight QwQ checkpoints, the qwen-plus, qwen-max, and Qwen3 families, and independent hosts are separate boundaries.",
+      "access_boundary": "The historical QwQ-Plus release served under the qwq-plus API identifier through Alibaba Cloud Model Studio. Alibaba announced retirement in Beijing and Singapore on October 10, 2026. The open-weight QwQ checkpoints and the Qwen Plus, Max, and Qwen3 lines are separate releases.",
       "strengths": [
-        "Dated first-party Model Studio page establishes the hosted identity and API identifier",
+        "The dated first-party launch and retirement notices establish the hosted model identity and API identifier",
         "Explicit reasoning_content thinking-token output is documented alongside the API"
       ],
       "tradeoffs": [
-        "Closed weights with a gated repository and no accessible checkpoint",
+        "The Beijing and Singapore endpoints were scheduled for retirement in October 2026 and Alibaba published no downloadable checkpoint for this release",
         "Built on the older Qwen2.5 base rather than a current-generation foundation"
       ],
       "score_profile": "model_access",
@@ -4685,10 +4685,10 @@
         "license_clarity": 4,
         "artifact_availability": 1,
         "deployment_portability": 2,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 7,
-        "overall": 4.14
+        "overall": 3.68
       },
       "evidence": [
         {
@@ -4699,13 +4699,19 @@
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://www.alibabacloud.com/help/en/model-studio/qwq-plus",
-          "verified_at": "2026-09-22"
+          "label": "Alibaba Cloud Model Studio release archive, March 5, 2025",
+          "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Alibaba Cloud notice for retirement of QwQ-Plus in Beijing and Singapore",
+          "url": "https://www.alibabacloud.com/en/notice/model_studionotice_on_the_decommissioning_of_certain_historical_mainline_models_731?_p_lc=1",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-amazon-nova-2-lite",
@@ -5374,7 +5380,7 @@
       "name": "Claude Haiku 4.5",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
-      "description": "A dated, pinned multimodal Claude release available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights.",
+      "description": "A dated, pinned multimodal Claude release available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -5482,8 +5488,8 @@
           "scope": "weights",
           "statement": "Our safety testing also showed that Claude Haiku 4.5 poses only limited risks in terms of the production of chemical, biological, radiological, and nuclear (CBRN) weapons. For that reason, we’ve released it under the AI Safety Level 2 (ASL-2) standard—compared to the more restrictive ASL-3 for Sonnet 4.5 and Opus 4.1.",
           "url": "https://www.anthropic.com/news/claude-haiku-4-5",
-          "content_sha256": "a0c708ac879bc9a51a52d72cb37a310ffbbf582ec33c4074b5ca363028e2f139",
-          "verified_at": "2026-10-07",
+          "content_sha256": "46d484fda08c03c085b958dc34c7b30816fe8caada500070d7b4069f141c0e59",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -6495,7 +6501,7 @@
       "name": "Claude Sonnet 4.5",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/sonnet-4-5/overview",
-      "description": "A dated, pinned multimodal Claude release in legacy status, available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights.",
+      "description": "A dated, pinned multimodal Claude release in legacy status, available through Anthropic's developer API and documented third-party cloud platforms, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -6603,8 +6609,8 @@
           "scope": "weights",
           "statement": "Claude Sonnet 4.5 is being released under our AI Safety Level 3 (ASL-3) protections, as per our framework that matches model capabilities with appropriate safeguards. These safeguards include filters called classifiers that aim to detect potentially dangerous inputs and outputs—in particular those related to chemical, biological, radiological, and nuclear (CBRN) weapons.",
           "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
-          "content_sha256": "0228e015950e56918ab2be787f04f55dc0515624f96e38a1b537dd78a71f3397",
-          "verified_at": "2026-10-07",
+          "content_sha256": "1b65d088e73d5b12c7508ff2007995b4b20cd636feb26379837f121c952357f6",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -7933,7 +7939,7 @@
       "name": "FLUX.2 [dev]",
       "developer": "Black Forest Labs",
       "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
-      "description": "Black Forest Labs' 32B rectified flow transformer for text-to-image generation and single- or multi-reference image editing, published as gated open weights under the FLUX [dev] Non-Commercial License 2.0, with no first-party developer API for this checkpoint.",
+      "description": "Black Forest Labs' 32B rectified flow transformer for text-to-image generation and single- or multi-reference image editing, published as gated open weights under the FLUX [dev] Non-Commercial License 2.0, with no first-party developer API for this checkpoint. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -7989,7 +7995,7 @@
           "scope": "FLUX.2 [dev] weights, parameters, and inference code, including the content-filter and output-disclosure conditions in sections 2 and 8",
           "kind": "web_terms",
           "url": "https://bfl.ai/legal/non-commercial-license-terms",
-          "verified_at": "2026-10-01"
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the FLUX.2 [dev] open-weight release announced November 25, 2025 and served from the gated black-forest-labs/FLUX.2-dev repository. The FLUX.2 [klein], [flex], [pro], and [max] API tiers, the FLUX 3 image and video models, the FLUX 3 Action world action model, the FLUX 2 [klein] training path, the FLUX Tools endpoints, and third-party derivatives and quantizations are separate boundaries.",
@@ -8022,7 +8028,7 @@
           "kind": "web",
           "label": "FLUX [dev] Non-Commercial License 2.0: the models it covers, the non-commercial purpose, the content-filter condition, and revocability",
           "url": "https://bfl.ai/legal/non-commercial-license-terms",
-          "verified_at": "2026-10-01"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -8038,9 +8044,9 @@
         },
         {
           "kind": "web",
-          "label": "fal's own model page hosting this release as fal-ai/flux-2-dev",
-          "url": "https://fal.ai/models/fal-ai/flux-2-dev",
-          "verified_at": "2026-10-01"
+          "label": "fal’s endpoint page naming Black Forest Labs FLUX.2 [dev]",
+          "url": "https://fal.ai/models/fal-ai/flux-2",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-10-01",
@@ -8094,14 +8100,21 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model weights or license document exist for this API-only line; use is governed by the Volcano Engine and BytePlus platform terms of service.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-6 snapshots with no published model license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "BytePlus ModelArk service-specific terms for historical hosted access to Seed 1.6",
+          "kind": "web_terms",
+          "url": "https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the June 2025 Seed 1.6 line served as dated doubao-seed-1-6 API snapshots (250615, 251015) on Volcano Engine and BytePlus ModelArk. The Flash, Vision, and 1.8 lines, thinking variants, and both platforms themselves are separate boundaries.",
@@ -8110,7 +8123,7 @@
         "Two first-party serving platforms: Volcano Engine and BytePlus ModelArk"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No scrutable license grant of any kind; platform terms govern entirely"
       ],
       "score_profile": "model_access",
@@ -8118,10 +8131,10 @@
         "license_clarity": 3,
         "artifact_availability": 2,
         "deployment_portability": 1,
-        "serving_reach": 8,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 8,
-        "overall": 4.18
+        "overall": 3.58
       },
       "evidence": [
         {
@@ -8132,26 +8145,32 @@
         },
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated seed-1-6 snapshots",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/9df518aae587f231d955a3f849306082c543aa4d/models/bytedance-seed/seed-1-6.toml",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-1-6-flash",
       "source_id": "bytedance-seed/seed-1-6-flash",
       "name": "Seed 1.6 Flash",
       "developer": "ByteDance Seed",
-      "url": "https://www.volcengine.com/docs/82379/1330310",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
       "description": "ByteDance's speed-optimized Seed 1.6 line served as dated doubao-seed-1-6-flash API snapshots with 256K context and no public weights.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
@@ -8195,14 +8214,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model weights or license document exist for this API-only line; use is governed by the Volcano Engine and BytePlus platform terms of service.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-6-flash snapshots with no published model license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 Flash via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Seed 1.6 Flash line served as dated doubao-seed-1-6-flash API snapshots (250615, 250828) on Volcano Engine. The base 1.6, Vision, and 1.8 lines and the platform itself are separate boundaries.",
@@ -8211,7 +8230,7 @@
         "256K context with tool calling and structured output on first-party endpoints"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No scrutable license grant of any kind; platform terms govern entirely"
       ],
       "score_profile": "model_access",
@@ -8219,34 +8238,40 @@
         "license_clarity": 3,
         "artifact_availability": 2,
         "deployment_portability": 1,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 7,
-        "overall": 3.9
+        "overall": 3.44
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated flash snapshots",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/9df518aae587f231d955a3f849306082c543aa4d/models/bytedance-seed/seed-1-6-flash.toml",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-1-6-vision",
       "source_id": "bytedance-seed/seed-1-6-vision",
       "name": "Seed 1.6 Vision",
       "developer": "ByteDance Seed",
-      "url": "https://www.volcengine.com/docs/82379/1330310",
+      "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
       "description": "ByteDance's vision-specialized Seed 1.6 line for multimodal understanding and GUI tasks, served as dated API snapshots with no public weights.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
@@ -8290,14 +8315,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model weights or license document exist for this API-only line; use is governed by the Volcano Engine and BytePlus platform terms of service.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-6-vision snapshots with no published model license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.6 Vision via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Seed 1.6 Vision line served as the dated doubao-seed-1-6-vision-250815 API snapshot on Volcano Engine. The base 1.6, Flash, and 1.8 lines and the platform itself are separate boundaries.",
@@ -8306,7 +8331,7 @@
         "Multimodal understanding across text, image, and video inputs"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No scrutable license grant of any kind; platform terms govern entirely"
       ],
       "score_profile": "model_access",
@@ -8314,27 +8339,33 @@
         "license_clarity": 3,
         "artifact_availability": 2,
         "deployment_portability": 1,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 7,
-        "overall": 3.9
+        "overall": 3.44
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated vision snapshot",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/9df518aae587f231d955a3f849306082c543aa4d/models/bytedance-seed/seed-1-6-vision.toml",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-1-8",
@@ -8385,14 +8416,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "No model-weight license exists: no weights were released, and the cookbook repository's Apache-2.0 file covers code samples only. Use of the model is governed by platform API terms, so the release is proprietary.",
+      "license_note": "The cited platform terms govern hosted inference. The publisher did not release model weights. The cookbook license applies to sample code. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "API-only distribution of doubao-seed-1-8-251228 with no published model-weight license",
+          "scope": "Volcano Engine Ark platform terms for hosted access to Seed 1.8 via the dated API snapshots",
           "kind": "web_terms",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "url": "https://docs.volcengine.com/docs/82379/1104498",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the December 2025 Seed 1.8 line served as the doubao-seed-1-8-251228 API snapshot on Volcano Engine, with the Apache-2.0 cookbook repository as its only published artifact. Earlier Seed lines and the platform itself are separate boundaries.",
@@ -8401,7 +8432,7 @@
         "Apache-2.0 cookbook repository documents the release, pinned to its init commit"
       ],
       "tradeoffs": [
-        "No downloadable weights exist anywhere first-party for this line",
+        "Volcano Engine lists the dated API release in its retirement or migration notice",
         "No model-weight license of any kind; the Apache file covers code samples only"
       ],
       "score_profile": "model_access",
@@ -8409,10 +8440,10 @@
         "license_clarity": 5,
         "artifact_availability": 4,
         "deployment_portability": 3,
-        "serving_reach": 7,
-        "lifecycle_transparency": 6,
+        "serving_reach": 2,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 8,
-        "overall": 5.24
+        "overall": 4.78
       },
       "evidence": [
         {
@@ -8423,9 +8454,9 @@
         },
         {
           "kind": "web",
-          "label": "Official Volcano Engine model list with the dated 1.8 snapshot",
-          "url": "https://www.volcengine.com/docs/82379/1330310",
-          "verified_at": "2026-09-18"
+          "label": "Volcano Engine's 2025 model release archive",
+          "url": "https://docs.volcengine.com/docs/ark/model-release-announcement-2025?lang=zh",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -8438,10 +8469,16 @@
           "label": "Apache-2.0 cookbook repository (code samples only, pinned init commit)",
           "url": "https://github.com/ByteDance-Seed/Seed-1.8",
           "verified_at": "2026-09-18"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine model retirement and migration notice",
+          "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-bytedance-seed-seed-2-0-code",
@@ -18558,21 +18595,21 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "Meta publishes the model weights under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a large-platform commercial threshold, and an incorporated acceptable-use policy. The multimodal grant also excludes organizations established in the European Union, so public weights do not make this an open-source distribution.",
+      "license_note": "Meta publishes the model weights under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a large-platform commercial threshold, and an incorporated acceptable-use policy. The multimodal grant also excludes organizations established in the European Union, so public weights do not make this an open-source distribution. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Llama-3.2-Community",
-          "scope": "Llama 3.2 11B Vision Instruct weights, tokenizer, model code, and related Llama materials",
+          "scope": "Llama 3.2 11B Vision Instruct weights, tokenizer, model code, and related Llama materials including the multimodal regional restriction",
           "kind": "web_terms",
           "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/blob/9eb2daaa8597bf192a8b0e73f848f3a102794df5/LICENSE.txt",
           "verified_at": "2026-09-04"
         },
         {
           "license_id": "LicenseRef-Llama-3.2-AUP",
-          "scope": "Acceptable-use and multimodal regional restrictions incorporated into the Llama 3.2 Community License",
+          "scope": "Acceptable-use policy incorporated into the Llama 3.2 Community License",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/blob/9eb2daaa8597bf192a8b0e73f848f3a102794df5/USE_POLICY.md",
-          "verified_at": "2026-09-04"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/USE_POLICY.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Llama 3.2 11B Vision Instruct release. The 11B base model, 90B variants, quantizations, fine-tunes, Meta-hosted products, and independent serving providers are separate model or service boundaries.",
@@ -18609,7 +18646,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-04",
-      "verified_at": "2026-09-04"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-meta-llama-4-maverick-17b-instruct",
@@ -19089,7 +19126,7 @@
       "name": "Llama-3.2-1B",
       "developer": "Meta",
       "url": "https://huggingface.co/meta-llama/Llama-3.2-1B",
-      "description": "A gated downloadable 1B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy.",
+      "description": "A gated downloadable 1B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -19137,14 +19174,14 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available.",
+      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available. Automation verified the replacement license citation under ADR 055. Human spot-check pending.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Llama-3.2-Community",
           "scope": "Llama-3.2-1B weights, tokenizer, original checkpoints, and related Llama materials",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-1B/blob/4e20de362430cd3b72f300e6b0f18e50e7166e08/LICENSE",
-          "verified_at": "2026-09-18"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/LICENSE",
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Llama-3.2-AUP",
@@ -19200,7 +19237,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-meta-llama-3-2-1b-instruct",
@@ -19315,7 +19352,7 @@
       "name": "Llama-3.2-3B",
       "developer": "Meta",
       "url": "https://huggingface.co/meta-llama/Llama-3.2-3B",
-      "description": "A gated downloadable 3B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy.",
+      "description": "A gated downloadable 3B base text model governed by the Llama 3.2 Community License and its incorporated acceptable-use policy. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "downloadable_weights"
@@ -19363,14 +19400,14 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available.",
+      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available. Automation verified the replacement license citation under ADR 055. Human spot-check pending.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Llama-3.2-Community",
           "scope": "Llama-3.2-3B weights, tokenizer, original checkpoints, and related Llama materials",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-3B/blob/13afe5124825b4f3751f836b40dafda64c1ed062/LICENSE",
-          "verified_at": "2026-09-18"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/LICENSE",
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Llama-3.2-AUP",
@@ -19426,7 +19463,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-meta-llama-3-2-3b-instruct",
@@ -19482,21 +19519,21 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available.",
+      "license_note": "Meta publishes the weights, tokenizer, and original checkpoints under the custom Llama 3.2 Community License, which carries attribution and redistribution duties, a \"Built with Llama\" display requirement, a \"Llama\" naming requirement for derived models, a 700 million monthly-active-user commercial threshold, and an incorporated acceptable-use policy. The policy's European Union exclusion applies only to multimodal Llama 3.2 models, so it does not bind this text-only release, but the use-based terms still make it source-available. The citations use the versioned legal files from Meta's release repository. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Llama-3.2-Community",
-          "scope": "Llama-3.2-3B-Instruct weights, tokenizer, original checkpoints, and related Llama materials, reproduced in the gated model page",
+          "scope": "Llama-3.2-3B-Instruct weights, tokenizer, original checkpoints, and related Llama materials, published in Meta's Llama 3.2 release repository",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
-          "verified_at": "2026-10-06"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/LICENSE",
+          "verified_at": "2026-12-02"
         },
         {
           "license_id": "LicenseRef-Llama-3.2-AUP",
-          "scope": "Acceptable-use policy incorporated by reference into the Llama 3.2 Community License and reproduced in the gated model page",
+          "scope": "Acceptable-use policy incorporated by reference into the Llama 3.2 Community License and published in Meta's Llama 3.2 release repository",
           "kind": "web_terms",
-          "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
-          "verified_at": "2026-10-06"
+          "url": "https://github.com/meta-llama/llama-models/blob/8d29d93fa5700a60532e0061a02ffa89d0acd3fc/models/llama3_2/USE_POLICY.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the meta-llama/Llama-3.2-3B-Instruct release of September 25, 2024 at Hugging Face commit 0cb88a4f764b7a12671c53f0838cd831a0843b95. The base 3B model, the sibling size, the quantized SpinQuant and QLoRA variants Meta describes in the same card, fine-tunes, Meta-hosted products, and independent serving providers are separate model or service boundaries.",
@@ -19533,7 +19570,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-meta-llama-3-3-70b-instruct",
@@ -20350,8 +20387,8 @@
       "source_id": "microsoft/mai-code-1-flash",
       "name": "MAI-Code-1-Flash",
       "developer": "Microsoft",
-      "url": "https://microsoft.ai/models/mai-code-1-flash/",
-      "description": "Microsoft's 137-billion-parameter code model with a 5B active set and 256K context, served inside GitHub Copilot and Visual Studio Code, with a knowledge cutoff of December 2025.",
+      "url": "https://microsoft.ai/news/introducingmai-code-1-flash/",
+      "description": "Historical review of Microsoft’s June 2026 MAI Code 1 Flash release. Microsoft announced it in the GitHub Copilot model picker and auto picker for individual users in Visual Studio Code. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -20400,28 +20437,34 @@
         "weights": []
       },
       "licenses": [
-        "LicenseRef-Microsoft-API-Terms"
+        "LicenseRef-GitHub-Copilot-Individual-Terms"
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "The official model card states the model is licensed under the product and service terms where it is deployed, such as the GitHub Copilot terms; no weights are distributed, so no weight-scope license exists. The Microsoft release GitHub repository's MIT license covers repository content only and is not model evidence.",
+      "license_note": "GitHub’s product terms apply its Terms of Service, including Section J on AI features, to the individual Copilot access path covered by this record. Business and Enterprise purchase routes have their own terms. This is a hosted access grant.",
       "license_evidence": [
         {
-          "license_id": "LicenseRef-Microsoft-API-Terms",
-          "scope": "MAI-Code-1-Flash model card terms for the June 2, 2026 release; the model is served, not distributed",
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "Section J and the general GitHub Terms of Service for the individual Copilot offering",
           "kind": "web_terms",
-          "url": "https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF",
-          "verified_at": "2026-09-22"
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "Copilot product terms identifying the governing agreement for individual, direct business, and Microsoft-purchased plans",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents the MAI-Code-1-Flash release of June 2, 2026, served only through Microsoft developer surfaces such as GitHub Copilot and Visual Studio Code. The later MAI-Code-1.1-Flash snapshot and independent hosts are separate boundaries.",
+      "access_boundary": "This record covers the June 2, 2026 MAI Code 1 Flash offering for individual GitHub Copilot users. Scores describe that launch boundary. Microsoft separately announced MAI Code 1.1 Flash.",
       "strengths": [
-        "First-party model card, data card, and dated release announcement establish the identity",
-        "Documented serving path through GitHub Copilot and Visual Studio Code with dated EU availability"
+        "Microsoft’s dated launch notice identifies the model and documents the Copilot picker and auto picker.",
+        "GitHub identifies the applicable individual plan terms in its product policy."
       ],
       "tradeoffs": [
-        "Closed weights served only on Microsoft-owned surfaces with admin-gated enablement",
-        "The public model page has been re-titled for the 1.1 successor, so the June release must be pinned to the model card"
+        "The launch notice documents access through Copilot in Visual Studio Code. The reviewed access path depends on that service."
       ],
       "score_profile": "model_access",
       "score": {
@@ -20430,8 +20473,8 @@
         "deployment_portability": 2,
         "serving_reach": 6,
         "lifecycle_transparency": 7,
-        "documentation_provenance": 8,
-        "overall": 4.26
+        "documentation_provenance": 6,
+        "overall": 3.98
       },
       "evidence": [
         {
@@ -20442,21 +20485,27 @@
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://microsoft.ai/models/mai-code-1-flash/",
-          "verified_at": "2026-09-22"
+          "label": "Microsoft’s dated launch announcement documenting the individual Copilot rollout",
+          "url": "https://microsoft.ai/news/introducingmai-code-1-flash/",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub’s product-specific Copilot terms and purchase-route distinctions",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-microsoft-mai-code-1-1-flash",
       "source_id": "microsoft/mai-code-1.1-flash",
       "name": "MAI-Code-1.1-Flash",
       "developer": "Microsoft",
-      "url": "https://microsoft.ai/models/mai-code-1.1-flash/",
-      "description": "Microsoft's August 11, 2026 MAI-Code-1.1-Flash, a vision-capable code model with 138B parameters and a 5B active set over 256K context, built on the MAI-Thinking-1 reasoning stack and served in GitHub Copilot.",
+      "url": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/",
+      "description": "Microsoft's August 11, 2026 MAI-Code-1.1-Flash, a vision-capable code model with 138B parameters and a 5B active set over 256K context, built on the MAI-Thinking-1 reasoning stack and served in GitHub Copilot. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -20543,9 +20592,9 @@
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://microsoft.ai/models/mai-code-1.1-flash/",
-          "verified_at": "2026-09-22"
+          "label": "Microsoft’s August 11 launch announcement for MAI Code 1.1 Flash",
+          "url": "https://microsoft.ai/news/mai-code-1-1-flash-br-better-faster-at-a-quarter-of-the-cost/",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-09-22",
@@ -20806,14 +20855,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "image-01 is provided as a managed service under the MiniMax Open Platform Terms of Service (effective March 30, 2026), which bar reverse engineering and attempts to extract source code from the services and bar reselling or distributing the services outside integrated applications. No model weights are licensed for self-operation, and no weights repository for image-01 appears in the developer's Hugging Face organization listing.",
+      "license_note": "image-01 is provided as a managed service under the MiniMax Open Platform Terms of Service (effective March 30, 2026), which bar reverse engineering and attempts to extract source code from the services and bar reselling or distributing the services outside integrated applications. No model weights are licensed for self-operation, and no weights repository for image-01 appears in the developer's Hugging Face organization listing. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-MiniMax-Platform-Terms",
           "scope": "Access to image-01 through the MiniMax Open Platform under the Terms of Service",
           "kind": "web_terms",
-          "url": "https://www.minimax.io/platform/protocol/terms-of-service",
-          "verified_at": "2026-10-06"
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the image-01 image generation model released February 15, 2025 and served on the MiniMax Open Platform under the model name image-01. The MiniMax video, speech, and music models, the M-series language models, the MiniMax Agent product, and reseller surfaces remain separate boundaries.",
@@ -20863,8 +20912,8 @@
         {
           "kind": "web",
           "label": "MiniMax Open Platform Terms of Service",
-          "url": "https://www.minimax.io/platform/protocol/terms-of-service",
-          "verified_at": "2026-10-06"
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -20874,7 +20923,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-minimax-minimax-m1",
@@ -21666,7 +21715,7 @@
       "name": "Codestral 25.08",
       "developer": "Mistral AI",
       "url": "https://docs.mistral.ai/models/codestral-25-08",
-      "description": "Mistral AI's July 2025 Codestral code-completion line, served as the codestral-2508 API model with fill-in-the-middle support, no downloadable weights, and no public weights license.",
+      "description": "Mistral AI’s July 2025 Codestral 25.08 API release for code completion and fill-in-the-middle. Mistral deprecated it on November 30, 2026 and lists retirement for December 31, 2026. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "language_model",
       "distribution_modes": [
         "developer_api"
@@ -21718,14 +21767,14 @@
           "verified_at": "2026-10-06"
         }
       ],
-      "access_boundary": "This record represents the July 2025 Codestral 25.08 release served as the codestral-2508 API model (and the Codestral alias that currently resolves to it). The retired codestral-2501 API line, the Codestral-22B-v0.1 weight release, Codestral Embed, and the Mistral API platform itself are separate boundaries.",
+      "access_boundary": "This record covers the July 2025 Codestral 25.08 API release, codestral-2508. The retired Codestral 25.01 release, Codestral-22B-v0.1 weights, and Codestral Embed have separate release boundaries.",
       "strengths": [
         "First-party docs pin the release with an API model ID, a GA status, and the fill-in-the-middle endpoint",
         "Dated release, structured outputs, function calling, and batch support are listed on one docs page"
       ],
       "tradeoffs": [
         "No downloadable weights exist anywhere first-party for this line",
-        "No scrutable license grant of any kind; commercial terms govern entirely, and the docs page states no deprecation horizon"
+        "Commercial terms govern API access. Mistral lists retirement for December 31, 2026."
       ],
       "score_profile": "model_access",
       "score": {
@@ -21742,7 +21791,7 @@
           "kind": "web",
           "label": "Official Codestral 25.08 docs: release date, API ID, tier, and endpoints",
           "url": "https://docs.mistral.ai/models/codestral-25-08",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
@@ -21752,13 +21801,13 @@
         },
         {
           "kind": "web",
-          "label": "Official Codestral 25.01 docs: predecessor retirement and replacement",
-          "url": "https://docs.mistral.ai/models/codestral-25-01",
-          "verified_at": "2026-10-06"
+          "label": "Official model lifecycle table giving the Codestral 25.08 deprecation and retirement dates",
+          "url": "https://docs.mistral.ai/models",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-mistral-codestral-22b-v0-1",
@@ -23287,17 +23336,19 @@
       "name": "Mistral Large 4",
       "developer": "Mistral AI",
       "url": "https://docs.mistral.ai/models/mistral-large-4-0",
-      "description": "Mistral AI's roughly one-trillion-parameter natively multimodal Mixture-of-Experts flagship, available today as a public-preview API model with open weights announced for the end of October 2026.",
+      "description": "Mistral AI's generally available multimodal mixture-of-experts flagship. Mistral publishes downloadable weights, serves it through its own API, and documents partner deployments.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
-        "developer_api"
+        "downloadable_weights",
+        "developer_api",
+        "third_party_hosting"
       ],
       "source_metadata": {
         "name": "Mistral Large 4",
         "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
         "family": "mistral-large",
-        "release_date": "2026-10-06",
-        "last_updated": "2026-10-06",
+        "release_date": "2026-10-05",
+        "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
@@ -23309,74 +23360,99 @@
           ]
         },
         "capabilities": {
-          "attachment": true,
-          "reasoning": true,
-          "tool_call": true,
-          "structured_output": true,
-          "temperature": true
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
         },
         "limits": {
           "context": 1048576,
           "input": null,
           "output": 262144
         },
-        "reported_open_weights": false,
-        "reported_license": null,
+        "reported_open_weights": true,
+        "reported_license": "Mistral Ecosystem Open Weight License",
         "links": [],
-        "weights": []
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+          }
+        ]
       },
       "licenses": [
+        "LicenseRef-Mistral-Ecosystem-Open-Weight",
         "LicenseRef-Proprietary"
       ],
-      "source_model": "proprietary",
+      "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "At review time no weights are published and no weights license exists: the announcement says weights will be released by the end of October 2026, and the docs page shows no license badge. The preview API is governed by Mistral's commercial terms, so the release is classified proprietary today. Re-review when the weights and their license text ship.",
+      "license_note": "The weights use the Mistral Ecosystem Open-Weight License. Its modified MIT grant requires a separate Mistral license for commercial use by a licensee or affiliate operating a Model as a Service business, with exceptions for internal use and access through official Mistral products. Mistral's commercial terms govern the hosted API. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Public-preview API access to Mistral Large 4; no weights or weights license published as of the review date",
+          "license_id": "LicenseRef-Mistral-Ecosystem-Open-Weight",
+          "scope": "Mistral Large 4 weights, parameters, configuration, and accompanying documentation",
           "kind": "web_terms",
-          "url": "https://mistral.ai/news/mistral-large-4",
-          "verified_at": "2026-10-07"
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/6c0166e17ab8a3d504ff1553804abec9fb0993dc/LICENSE",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Commercial access through Mistral AI Studio and its hosted API",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents Mistral Large 4 (announced 2026-10-06) as the public-preview mistral-large-4 API model (alias mistral-large-4-0). The weights promised for the end of October 2026, the reduced-moderation variant offered to vetted red-teaming partners, earlier Large generations, and downstream quantizations remain separate boundaries. The announcement states 1 trillion parameters with 49B active; the docs page states 1.05T total with 52B active and a 1.6B vision encoder.",
+      "access_boundary": "The record joins Mistral's generally available v26.10 Large 4 API and the corresponding base weight release. Downstream conversions and custom enterprise deployments have separate distribution and service terms.",
       "strengths": [
-        "First-party announcement and docs page published on launch day with a 1M-token context window and documented function calling, structured outputs, batching, and agents",
-        "Mistral commits to publishing the weights by the end of October 2026 and to serving from European infrastructure it operates itself"
+        "The provider documents the official weights, its own inference API and partner-hosted deployment options",
+        "The model documentation specifies the release version, supported API features and a one-million-token context window"
       ],
       "tradeoffs": [
-        "Public preview only: no weights, license text, or third-party hosting exist yet, so artifact availability and portability rest on a promise",
-        "The announcement and docs page disagree on active-parameter count (49B versus 52B)"
+        "The custom weights license imposes a separate commercial-license requirement for qualifying Model as a Service operators",
+        "The full checkpoint is large and Mistral's release documentation leaves production hardware requirements deployment-specific"
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 4,
-        "artifact_availability": 1,
-        "deployment_portability": 2,
-        "serving_reach": 5,
-        "lifecycle_transparency": 6,
+        "license_clarity": 6,
+        "artifact_availability": 8,
+        "deployment_portability": 7,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
         "documentation_provenance": 8,
-        "overall": 4.0
+        "overall": 7.36
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Mistral Large 4 announcement: preview API and end-of-month weights commitment",
+          "label": "Mistral Large 4 public preview announcement",
           "url": "https://mistral.ai/news/mistral-large-4",
-          "verified_at": "2026-10-07"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Official Mistral Large 4 docs page: public-preview status, context window, and features",
+          "label": "Mistral Large 4 weights release and hosted routes",
+          "url": "https://mistral.ai/news/mistral-large-4-oss/",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral Large 4 generally available model documentation",
           "url": "https://docs.mistral.ai/models/mistral-large-4-0",
-          "verified_at": "2026-10-07"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
           "label": "Pinned models.dev source metadata",
-          "url": "https://github.com/anomalyco/models.dev/blob/195b940bc687ae56cf2f2e68d42bc830d9cf653f/models/mistral/mistral-large-4.toml",
-          "verified_at": "2026-10-07"
+          "url": "https://github.com/anomalyco/models.dev/blob/642b11e327e4878e88275a2e0bb5ac4ee8bd1296/models/mistral/mistral-large-4.toml",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral lifecycle table for the retired preview and active Large 4 version",
+          "url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+          "verified_at": "2026-12-02"
         }
       ],
       "flags": [
@@ -23388,8 +23464,8 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-10-07",
-      "verified_at": "2026-10-07"
+      "metadata_verified_at": "2026-12-02",
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-mistral-mistral-medium-2505",
@@ -27795,7 +27871,7 @@
       "name": "GPT Image 2.5 Flare",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
-      "description": "OpenAI's fastest image generation model for everyday use, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights.",
+      "description": "OpenAI's fastest image generation model for everyday use, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -27920,8 +27996,8 @@
           "scope": "weights",
           "statement": "The results indicate that neither GPT-Image-2.5-Sunburst nor GPT-Image-2.5-Flare cross the Bio High threshold or the Cyber High threshold. We, regardless and as done in GPT-Images 2.0, take a precautionary approach and apply mitigations appropriate for a model treated as High capability in the biological-risk domain.",
           "url": "https://deploymentsafety.openai.com/chatgpt-images-2-5/",
-          "content_sha256": "4707244c63d42d903e09d7a0afb42e8f9c52e6fc2da07537e49d7263df057081",
-          "verified_at": "2026-10-09",
+          "content_sha256": "58519b23cea4e4d2ab619c076d5f703e847c6424ef0fb69d47cf3e1d0cf77822",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -27932,7 +28008,7 @@
       "name": "GPT Image 2.5 Sunburst",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-      "description": "OpenAI's most capable image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights.",
+      "description": "OpenAI's most capable image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the undated ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -28057,8 +28133,8 @@
           "scope": "weights",
           "statement": "The results indicate that neither GPT-Image-2.5-Sunburst nor GPT-Image-2.5-Flare cross the Bio High threshold or the Cyber High threshold. We, regardless and as done in GPT-Images 2.0, take a precautionary approach and apply mitigations appropriate for a model treated as High capability in the biological-risk domain.",
           "url": "https://deploymentsafety.openai.com/chatgpt-images-2-5/",
-          "content_sha256": "4707244c63d42d903e09d7a0afb42e8f9c52e6fc2da07537e49d7263df057081",
-          "verified_at": "2026-10-09",
+          "content_sha256": "58519b23cea4e4d2ab619c076d5f703e847c6424ef0fb69d47cf3e1d0cf77822",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -29071,7 +29147,7 @@
       "name": "GPT-4o",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-4o",
-      "description": "A text-and-image model release exposed as the gpt-4o alias over three dated snapshots through OpenAI's managed developer API, without downloadable model weights.",
+      "description": "A text-and-image model release exposed as the gpt-4o alias over three dated snapshots through OpenAI's managed developer API, without downloadable model weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
@@ -29180,8 +29256,8 @@
           "scope": "weights",
           "statement": "After reviewing the results from the Preparedness evaluations, the Safety Advisory Group recommended classifying GPT‑4o before mitigations as borderline medium risk for persuasion, and low risk in all others.",
           "url": "https://openai.com/index/gpt-4o-system-card/",
-          "content_sha256": "3e61d3a34570bc2f3e9d76e68bb708347f3096c4b3fc925983040fa34cb35be6",
-          "verified_at": "2026-10-09",
+          "content_sha256": "00d27f6cd4f20fee1d9695b1d282aab3ff12e8c66d4e28cf09bb9a60e0bf3a61",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -32169,7 +32245,7 @@
       "name": "GPT-6 Astra",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
-      "description": "A text-and-image model release exposed under a moving alias through OpenAI's managed developer API with documented Azure Foundry hosting, without a fixed dated snapshot or downloadable weights.",
+      "description": "A text-and-image model release exposed under a moving alias through OpenAI's managed developer API with documented Azure Foundry hosting, without a fixed dated snapshot or downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32295,8 +32371,8 @@
           "scope": "weights",
           "statement": "Today, we are releasing GPT-6 Astra, the most capable model we have ever broadly deployed. Astra is our first model to reach the Critical level of cybersecurity capability under our Preparedness Framework.",
           "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
-          "content_sha256": "8f13bca387cc4990574bb106556d3a678b7c17cc6c8df0aa4e83df36a4367a82",
-          "verified_at": "2026-10-09",
+          "content_sha256": "6be7abad85b2c409998759ca376efc8dead8cfbb5be49c181e4dfd1ef7b7297e",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -32307,7 +32383,7 @@
       "name": "GPT-6 Luna",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
-      "description": "The efficient GPT-6 tier released September 22, 2026 for focused, high-volume tasks, exposed as the gpt-6-luna name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights.",
+      "description": "The efficient GPT-6 tier released September 22, 2026 for focused, high-volume tasks, exposed as the gpt-6-luna name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32446,8 +32522,8 @@
           "scope": "weights",
           "statement": "Under our Preparedness Framework, we are treating GPT-6 Sol and GPT-6 Luna as High capability in both Cybersecurity and Biological and Chemical domains.",
           "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
-          "content_sha256": "8f13bca387cc4990574bb106556d3a678b7c17cc6c8df0aa4e83df36a4367a82",
-          "verified_at": "2026-10-09",
+          "content_sha256": "6be7abad85b2c409998759ca376efc8dead8cfbb5be49c181e4dfd1ef7b7297e",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -32458,7 +32534,7 @@
       "name": "GPT-6 Sol",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-6-sol",
-      "description": "The GPT-6 Sol release of September 22, 2026 for complex coding and agentic workflows, exposed as the gpt-6-sol name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights.",
+      "description": "The GPT-6 Sol release of September 22, 2026 for complex coding and agentic workflows, exposed as the gpt-6-sol name over OpenAI's managed developer API and Azure Foundry with no documented fixed dated snapshot on OpenAI's page and no downloadable weights. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api",
@@ -32597,8 +32673,8 @@
           "scope": "weights",
           "statement": "Under our Preparedness Framework, we are treating GPT-6 Sol and GPT-6 Luna as High capability in both Cybersecurity and Biological and Chemical domains.",
           "url": "https://deploymentsafety.openai.com/gpt-6-astra/",
-          "content_sha256": "8f13bca387cc4990574bb106556d3a678b7c17cc6c8df0aa4e83df36a4367a82",
-          "verified_at": "2026-10-09",
+          "content_sha256": "6be7abad85b2c409998759ca376efc8dead8cfbb5be49c181e4dfd1ef7b7297e",
+          "verified_at": "2026-12-02",
           "research_confidence": "high"
         }
       ]
@@ -32877,7 +32953,7 @@
       "name": "GPT-Image-2",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
-      "description": "OpenAI's image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the gpt-image-2 ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights.",
+      "description": "OpenAI's image generation and editing model, accepting text and image inputs and producing image outputs, with a dated snapshot behind the gpt-image-2 ID, offered through OpenAI's developer API and documented Azure Foundry hosting, without downloadable weights. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "model_type": "image_generation_model",
       "distribution_modes": [
         "developer_api",
@@ -32980,16 +33056,22 @@
           "label": "Pinned models.dev source metadata",
           "url": "https://github.com/anomalyco/models.dev/blob/f9f2057be3c620898b6eaaca91dbbf75176043ae/models/openai/gpt-image-2.toml",
           "verified_at": "2026-10-06"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI safety assessment for the separate ChatGPT Images 2.0 deployment",
+          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-0/preparedness-framework-image-specific-capability-assessment-and-safeguards",
+          "verified_at": "2026-12-02"
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-02",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
-          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-0/",
-          "verified_at": "2026-10-09",
+          "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
+          "verified_at": "2026-12-02",
           "research_confidence": "medium"
         }
       ]
@@ -35450,22 +35532,24 @@
     },
     {
       "id": "model-reflection-beam",
-      "source_id": null,
+      "source_id": "reflection/beam-1.0-501b-a23b",
       "name": "Beam",
       "developer": "Reflection AI",
-      "url": "https://reflection.ai/blog/introducing-beam",
-      "description": "Reflection AI's first model: a text-only, 501-billion-parameter sparse Mixture-of-Experts model (23 billion active) for coding, reasoning, and agentic work, announced October 5, 2026 in limited early access with Apache 2.0 weights promised later in October.",
+      "url": "https://reflection.ai/blog/beam-is-available",
+      "description": "Reflection AI's Beam 1.0, a text mixture-of-experts model with 501 billion total and 23 billion active parameters. Reflection released the weights on October 16, 2026 and offers a hosted API in public beta.",
       "model_type": "language_model",
       "distribution_modes": [
-        "developer_api"
+        "downloadable_weights",
+        "developer_api",
+        "third_party_hosting"
       ],
       "source_metadata": {
-        "name": "Beam",
-        "description": "Sparse Mixture-of-Experts text model with 501 billion total and 23 billion active parameters for coding, reasoning, and agentic workloads",
+        "name": "Beam 1.0 501B A23B",
+        "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
         "family": "beam",
         "release_date": "2026-10-05",
-        "last_updated": "2026-10-05",
-        "knowledge_cutoff": null,
+        "last_updated": "2026-10-16",
+        "knowledge_cutoff": "2026-06-30",
         "modalities": {
           "input": [
             "text"
@@ -35476,85 +35560,138 @@
         },
         "capabilities": {
           "attachment": null,
-          "reasoning": true,
-          "tool_call": true,
+          "reasoning": null,
+          "tool_call": null,
           "structured_output": null,
           "temperature": null
         },
         "limits": {
-          "context": 1000000,
+          "context": 1048576,
           "input": null,
-          "output": null
+          "output": 131072
         },
-        "reported_open_weights": null,
-        "reported_license": null,
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
         "links": [
           {
-            "label": "Announcement",
-            "url": "https://reflection.ai/blog/introducing-beam"
+            "label": "Model card",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+            "type": "model_card"
+          },
+          {
+            "label": "Launch announcement",
+            "url": "https://reflection.ai/blog/beam-is-available",
+            "type": "announcement"
+          },
+          {
+            "label": "Introducing Beam",
+            "url": "https://reflection.ai/blog/introducing-beam",
+            "type": "blog"
+          },
+          {
+            "label": "API docs",
+            "url": "https://developers.reflection.ai/models",
+            "type": "docs"
           }
         ],
-        "weights": []
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+          },
+          {
+            "label": "Hugging Face (FP8)",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B-FP8",
+            "quantization": "fp8"
+          },
+          {
+            "label": "Hugging Face (NVFP4)",
+            "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B-NVFP4",
+            "quantization": "nvfp4"
+          }
+        ]
       },
       "licenses": [
-        "LicenseRef-Proprietary"
+        "Apache-2.0"
       ],
-      "source_model": "proprietary",
+      "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "At review time no weights are published and no weights license text exists: the announcement says the weights will be released under an Apache 2.0 license later this month, and early access is limited to a waitlisted group on terms the announcement does not publish. The release is classified proprietary today. Re-review when the weights and their license text ship.",
+      "license_note": "Reflection publishes the Beam 1.0 checkpoint under Apache 2.0. The Apache grant applies to the released artifacts. Hosted services have their own access and account terms. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Limited early access to Beam through a waitlist; no weights or weights license published as of the review date, and the announced Apache 2.0 license is a stated intention only",
+          "license_id": "Apache-2.0",
+          "scope": "Beam 1.0 weights and accompanying files in Reflection's official model repository",
           "kind": "web_terms",
-          "url": "https://reflection.ai/blog/introducing-beam",
-          "verified_at": "2026-10-07"
+          "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/c44fcf32af1019a6d7761d9bf3488dfec85d0b82/LICENSE",
+          "verified_at": "2026-12-02"
         }
       ],
-      "access_boundary": "This record represents Beam as announced on 2026-10-05: the early version made available to a select, waitlisted group of users, not a generally available API or published weights. The weights, technical report, model card, and developer artifacts promised for later in October 2026, the distribution partners and open-source integrations promised at launch, the later models in the series, and downstream quantizations remain separate boundaries. The announcement says Beam is undergoing final red-teaming and evaluations, and gives 256K tokens as the maximum context length during reinforcement learning and 1M tokens as the effective context length after midtraining.",
+      "access_boundary": "Represents the October 2026 Beam 1.0 model release and its base checkpoint. Official precision variants are delivery formats. The separately released drafter model, Mirror CLI, and independent hosting services have their own records or boundaries.",
       "strengths": [
-        "First-party announcement published on release day with architecture, training-data and compute figures, a benchmark table naming its comparison models and the method of its efficiency comparison",
-        "Reflection commits to releasing weights under Apache 2.0 together with documentation and a full stack for running, evaluating, and fine-tuning the model"
+        "Reflection publishes downloadable weights in several precisions, an official model card, and technical documentation",
+        "Reflection documents its API and partner-operated inference options alongside self-hosted inference"
       ],
       "tradeoffs": [
-        "Early access only: no weights, license text, model card, technical report, or third-party hosting exist yet, so artifact availability and portability rest on a promise",
-        "The announcement says final red-teaming and evaluations are still under way, and it publishes no model identifier, API model page, or pricing"
+        "The full checkpoint has substantial hardware requirements",
+        "Reflection's direct API is a public beta with access conditions separate from the weights"
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 3,
-        "artifact_availability": 1,
-        "deployment_portability": 2,
-        "serving_reach": 1,
-        "lifecycle_transparency": 4,
-        "documentation_provenance": 6,
-        "overall": 2.7
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 8.32
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Beam announcement: architecture, early-access status, and the Apache 2.0 weights commitment",
+          "label": "Reflection's Beam early-access announcement",
           "url": "https://reflection.ai/blog/introducing-beam",
-          "verified_at": "2026-10-07"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Reflection Open Safety Framework page: framework text that names no model",
-          "url": "https://reflection.ai/safety",
-          "verified_at": "2026-10-07"
+          "label": "Reflection's Beam weights and API release announcement",
+          "url": "https://reflection.ai/blog/beam-is-available",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Reflection's deployed-model safety assessment",
+          "url": "https://reflection.ai/beam-safety-report",
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/642b11e327e4878e88275a2e0bb5ac4ee8bd1296/models/reflection/beam-1.0-501b-a23b.toml",
+          "verified_at": "2026-12-02"
         }
       ],
       "flags": [
         {
           "kind": "maker_risk_safeguards",
-          "status": "no_statement_found",
-          "url": "https://reflection.ai/blog/introducing-beam",
-          "verified_at": "2026-10-07",
-          "research_confidence": "medium"
+          "status": "statement_found",
+          "tier_term": "Limited",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we assess Beam as Limited across all four systemic-risk categories: Biological weapons, Chemical weapons, Loss of Control, and Cyber Offense.",
+          "url": "https://reflection.ai/beam-safety-report",
+          "content_sha256": "fda1a67d993129296186853adceab7ea4eae455847110b5936c1ce1a1f7db708",
+          "verified_at": "2026-12-02",
+          "research_confidence": "high"
         }
       ],
-      "metadata_verified_at": "2026-10-07",
-      "verified_at": "2026-10-07"
+      "metadata_verified_at": "2026-12-02",
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-rekaai-reka-flash-3",
@@ -36476,21 +36613,21 @@
     },
     {
       "id": "model-xai-grok-voice-stt-1-0",
-      "source_id": "xai/grok-voice-stt-1.0",
+      "source_id": null,
       "name": "Grok Voice Transcribe 1.0",
       "developer": "SpaceXAI (xAI)",
-      "url": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-text",
-      "description": "xAI's Grok Voice Transcribe 1.0, a speech-to-text model released April 17, 2026, transcribing audio in 25 languages through the STT API and WebSocket endpoint, being superseded by the Transcribe 2.0 release.",
+      "url": "https://docs.x.ai/developers/release-notes?section=grok-voice-transcribe-10-end-of-life",
+      "description": "Historical review of xAI’s Grok Voice Transcribe 1.0, an audio-to-text release offered through the batch and streaming Speech to Text API. xAI ended the release on October 2, 2026 and now routes its slug to Transcribe 2.0. Metadata and lifecycle updated by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
       ],
       "source_metadata": {
-        "name": "Grok Voice STT 1.0",
-        "description": "Grok Voice STT 1.0 is xAI's speech-to-text model. It supports transcription with word-level timestamps, optional speaker diarization, and multichannel audio.",
+        "name": "Grok Voice Transcribe 1.0",
+        "description": "Historical speech-to-text release with batch and streaming endpoints, speaker diarization, and multichannel transcription. The publisher retired the 1.0 model slug on October 2, 2026.",
         "family": null,
-        "release_date": "2026-08-04",
-        "last_updated": "2026-08-04",
+        "release_date": "2026-04-17",
+        "last_updated": "2026-10-02",
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
@@ -36501,18 +36638,18 @@
           ]
         },
         "capabilities": {
-          "attachment": true,
-          "reasoning": false,
-          "tool_call": false,
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
           "structured_output": null,
-          "temperature": false
+          "temperature": null
         },
         "limits": {
-          "context": 15000,
+          "context": null,
           "input": null,
-          "output": 15000
+          "output": null
         },
-        "reported_open_weights": false,
+        "reported_open_weights": null,
         "reported_license": null,
         "links": [],
         "weights": []
@@ -36523,7 +36660,7 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Grok Voice Transcribe 1.0 is served, not distributed, under the xAI enterprise terms and acceptable use policy used by the reviewed Grok records. The models.dev row names the catalog-invented 'Grok Voice STT 1.0'; the first-party identity is grok-voice-transcribe-1.0.",
+      "license_note": "The historical developer API access was reviewed under the xAI enterprise terms and acceptable use policy cited below.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-xAI-Enterprise-Terms",
@@ -36540,14 +36677,13 @@
           "verified_at": "2026-09-22"
         }
       ],
-      "access_boundary": "This record represents the Grok Voice Transcribe 1.0 speech-to-text release served through the xAI STT API, launched April 17, 2026, and named by the pinned grok-voice-transcribe-1.0 slug. The Transcribe 2.0 successor, the speech-to-speech voice lines, and the Grok 4.x lines are separate boundaries.",
+      "access_boundary": "This historical record covers the Grok Voice Transcribe 1.0 model served through the xAI Speech to Text API. Requests to its former slug now route to Transcribe 2.0, a separate release. Distribution and score describe the reviewed 1.0 offering during its lifetime.",
       "strengths": [
-        "Dated first-party announcement and a dedicated docs page naming the model with endpoints, pricing, and limits",
-        "License path identical to the already-verified Grok records, unambiguous for an API-only line"
+        "The developer announcement describes batch transcription, streaming, speaker diarization, and multichannel audio.",
+        "The developer’s release notes name the retired slug and document where requests go after retirement."
       ],
       "tradeoffs": [
-        "The models.dev identity 'Grok Voice STT 1.0' diverges from the first-party grok-voice-transcribe-1.0 slug",
-        "Already being superseded by Transcribe 2.0 and scheduled for deprecation, so the line carries a terminating lifecycle"
+        "The 1.0 model ended service on October 2, 2026. An API request using the 1.0 slug now runs Transcribe 2.0."
       ],
       "score_profile": "model_access",
       "score": {
@@ -36562,25 +36698,19 @@
       "evidence": [
         {
           "kind": "web",
-          "label": "Pinned models.dev source metadata",
-          "url": "https://github.com/anomalyco/models.dev/blob/1bc95312f70441e339d5aa010ad656b9c7706952/models/xai/grok-voice-stt-1.0.toml",
-          "verified_at": "2026-09-22"
+          "label": "xAI release notes naming the 1.0 slug, end-of-life date, and replacement routing",
+          "url": "https://docs.x.ai/developers/release-notes?section=grok-voice-transcribe-10-end-of-life",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Official model page, model card, or weight repository",
-          "url": "https://docs.x.ai/developers/model-capabilities/audio/speech-to-text",
-          "verified_at": "2026-09-22"
-        },
-        {
-          "kind": "web",
-          "label": "Grok STT and TTS APIs announcement",
+          "label": "xAI’s standalone Speech to Text launch announcement",
           "url": "https://x.ai/news/grok-stt-and-tts-apis",
-          "verified_at": "2026-09-22"
+          "verified_at": "2026-12-02"
         }
       ],
-      "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "metadata_verified_at": "2026-12-02",
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-stepfun-step-3-5-flash",
@@ -39311,14 +39441,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Palmyra X4 is served, not distributed; the governing terms are Writer's API and product terms, with a model card on Amazon Bedrock documenting the serving lifecycle and a published deprecation date of December 14, 2026.",
+      "license_note": "Palmyra X4 is served, not distributed; the governing terms are Writer's API and product terms, with a model card on Amazon Bedrock documenting the serving lifecycle and a published deprecation date of December 14, 2026. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Writer-API-Terms",
           "scope": "Palmyra X4 served API model under Writer API and product terms; Bedrock card documents the serving lifecycle",
           "kind": "web_terms",
-          "url": "https://writer.com/legal/",
-          "verified_at": "2026-10-03"
+          "url": "https://writer.com/legal/platform-services/",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Palmyra X4 API model line launched September 2024 with the palmyra-x4 API identifier, served through Writer and Amazon Bedrock, and scheduled for deprecation on December 14, 2026. Writer documents Palmyra X6 as the migration target. Palmyra X5 is a separate line also scheduled for deprecation.",
@@ -39355,7 +39485,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-writer-palmyra-x5",
@@ -39407,14 +39537,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Palmyra X5 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch and serving documentation, a Bedrock model card, and a published deprecation date of December 14, 2026.",
+      "license_note": "Palmyra X5 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch and serving documentation, a Bedrock model card, and a published deprecation date of December 14, 2026. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Writer-API-Terms",
           "scope": "Palmyra X5 served API model under Writer API and product terms; Bedrock card documents the serving lifecycle",
           "kind": "web_terms",
-          "url": "https://writer.com/legal/",
-          "verified_at": "2026-10-03"
+          "url": "https://writer.com/legal/platform-services/",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Palmyra X5 API model line launched April 28, 2025 with the palmyra-x5 API identifier, served through Writer and Amazon Bedrock and scheduled for deprecation on December 14, 2026. Writer documents Palmyra X6 as the migration target. Palmyra X4 is a separate deprecating line.",
@@ -39451,7 +39581,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-writer-palmyra-x6",
@@ -39501,14 +39631,14 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Palmyra X6 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch documentation and a published model catalog covering pricing, context limits, and family-level deprecation policy.",
+      "license_note": "Palmyra X6 is served, not distributed; the governing terms are Writer's API and product terms, with dated launch documentation and a published model catalog covering pricing, context limits, and family-level deprecation policy. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Writer-API-Terms",
           "scope": "Palmyra X6 served API model under Writer API and product terms",
           "kind": "web_terms",
-          "url": "https://writer.com/legal/",
-          "verified_at": "2026-10-03"
+          "url": "https://writer.com/legal/platform-services/",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the Palmyra X6 API model line launched August 13, 2026 with the palmyra-x6 API identifier and documented as Writer's default agentic model on the Writer API. Palmyra X4 and X5 are separate deprecating lines.",
@@ -39545,7 +39675,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-xai-grok-4-20-0309-non-reasoning",
@@ -40810,15 +40940,15 @@
         "MIT"
       ],
       "source_model": "open_source",
-      "license_review_status": "verified",
-      "license_note": "The Hugging Face model card declares MIT and Xiaomi's V2.6 announcement states the weights are fully open-sourced. The repository card metadata is the governing evidence; models.dev's open-weights flag is stale.",
+      "license_review_status": "review_required",
+      "license_note": "Xiaomi's model card declares MIT for the published weight artifacts. The pinned revision exposes the declaration in its model-card metadata. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence. The repository still needs scoped license text for a verified classification.",
       "license_evidence": [
         {
           "license_id": "MIT",
-          "scope": "XiaomiMiMo/MiMo-V2.6-Flash-RL repository weights, Safetensors checkpoint, tokenizer, and chat template",
+          "scope": "Xiaomi's MIT declaration for the MiMo-V2.6-Flash-RL weights and associated model artifacts",
           "kind": "web_terms",
-          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
-          "verified_at": "2026-09-22"
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/README.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the MiMo-V2.6-Flash-RL release announced September 22, 2026, a distinct efficiency tier of the MiMo-V2.6 line. The MiMo-V2.6-Pro sibling, the reviewed V2 and V2.5 records, and the Pro UltraSpeed serving mode are separate boundaries.",
@@ -40832,13 +40962,13 @@
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 7,
+        "license_clarity": 5,
         "artifact_availability": 9,
         "deployment_portability": 6,
         "serving_reach": 7,
         "lifecycle_transparency": 7,
         "documentation_provenance": 8,
-        "overall": 7.3
+        "overall": 6.86
       },
       "evidence": [
         {
@@ -40861,7 +40991,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-xiaomi-mimo-v2-6-pro",
@@ -40915,15 +41045,15 @@
         "MIT"
       ],
       "source_model": "open_source",
-      "license_review_status": "verified",
-      "license_note": "The Hugging Face model card declares MIT and Xiaomi's V2.6 announcement states the weights are fully open-sourced. models.dev's open-weights flag is stale.",
+      "license_review_status": "review_required",
+      "license_note": "Xiaomi's model card declares MIT for the published weight artifacts. The pinned revision exposes the declaration in its model-card metadata. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence. The repository still needs scoped license text for a verified classification.",
       "license_evidence": [
         {
           "license_id": "MIT",
-          "scope": "XiaomiMiMo/MiMo-V2.6-Pro-RL repository weights, Safetensors checkpoint, tokenizer, and chat template",
+          "scope": "Xiaomi's MIT declaration for the MiMo-V2.6-Pro-RL weights and associated model artifacts",
           "kind": "web_terms",
-          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
-          "verified_at": "2026-09-22"
+          "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md",
+          "verified_at": "2026-12-02"
         }
       ],
       "access_boundary": "This record represents the MiMo-V2.6-Pro-RL release announced September 22, 2026, the flagship tier of the MiMo-V2.6 line. The MiMo-V2.6-Flash sibling, the reviewed V2 and V2.5 records, and the Pro UltraSpeed serving mode (excluded as an alias) are separate boundaries.",
@@ -40937,13 +41067,13 @@
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 7,
+        "license_clarity": 5,
         "artifact_availability": 9,
         "deployment_portability": 5,
         "serving_reach": 7,
         "lifecycle_transparency": 7,
         "documentation_provenance": 8,
-        "overall": 7.1
+        "overall": 6.66
       },
       "evidence": [
         {
@@ -40966,7 +41096,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "model-zhipuai-glm-4-5",

@@ -314,8 +314,8 @@ never reach a mergeable state without an extra repository secret. `scripts/run_d
 reproduces the retired `.github/workflows/update-directory.yml` on the maintainer's own
 machine instead: it refreshes system/runtime metadata, the complete public models.dev source
 snapshot, and both candidate queues; cross-checks the models against OpenRouter's public model
-list into unpublished leads (ADR 039); synchronizes the public data again after the model
-import; regenerates payloads and share pages; checks reviewed links and mutable terms; verifies
+list into unpublished leads (ADR 039); regenerates every published tree after the model import and icon updates; checks reviewed
+links and mutable terms; verifies
 the result; and, only when asked, opens or updates a pull request. It never commits directly to
 the default branch, and it runs no judgment of its own — it is a deterministic wrapper around
 the same scripts described above, which is what makes it safe to schedule unattended.
@@ -327,16 +327,16 @@ uv run python scripts/run_directory_refresh.py --publish   # also push and open/
 
 The runner refuses to start on a dirty working tree or on a `HEAD` that does not match a
 freshly fetched `origin/main` — a refresh must be generated from current main, never from a
-stale or locally modified checkout. It runs the nine generation steps in order, stopping at the
-first failure, then runs every verification check even after one fails, so a single broken
-record cannot hide the rest, and prints a pass/fail summary. A failed OpenRouter cross-check is
-the one step that does not stop the run: the importer leaves its leads unchanged, and the
+stale or locally modified checkout. It runs generation in order, then runs every verification check even after one fails, so a single broken
+record cannot hide the rest, and prints a pass/fail summary. It uses `regenerate.py` for generation and freshness.
+A failed OpenRouter cross-check is the one generation step that does not stop the run: the importer leaves its leads unchanged, and the
 failure is reported in the pull-request body rather than costing the week's GitHub and
 models.dev reads. It stages the same explicit path
-list the retired workflow staged (`STAGED_DIRECTORY_FILES` in the script) plus the npm manifests
-its icon-package bump edits (`STAGED_TOOLING_FILES`) — never an unqualified
+list the retired workflow staged (`STAGED_DIRECTORY_FILES` in the script), the npm manifests
+its icon-package bump edits (`STAGED_TOOLING_FILES`), and the generated counts block in
+`docs/COVERAGE.md`. An unqualified
 `git add -A directory`, which once swept the daily attention-source queue into this weekly
-branch — and, if that leaves nothing staged, says so and exits successfully. Otherwise it
+branch. If nothing is staged, the runner reports the check outcome without a commit. Otherwise it
 commits on `automation/directory-refresh` using the maintainer's own git identity, never
 `github-actions[bot]`.
 
@@ -353,79 +353,66 @@ to publish; review the commit yourself before deciding to push it. Either way th
 non-zero when a check or the OpenRouter cross-check failed, even after a successful publish,
 so a scheduler notices.
 
-Schedule it with launchd, following the same pattern as the attention-source sweep: a
-dedicated worktree and a small wrapper script, not the runner pointed at an everyday
-checkout. Three things make the wrapper necessary rather than decorative:
+### Install and monitor the weekly refresh
 
-- The runner commits with `git checkout -B automation/directory-refresh`, so a run leaves its
-  checkout on that branch, and the next week's preflight refuses because `HEAD` no longer
-  matches `origin/main`. The wrapper runs `git fetch --prune origin` and
-  `git checkout --detach origin/main` first; `--prune` keeps the force-with-lease push honest
-  after a merged refresh branch is deleted on GitHub. For the same reason, no other worktree
-  may have `automation/directory-refresh` checked out when the job runs.
-- launchd's login shell does not put Homebrew or nvm on `PATH`. Without `gh`, the runner
-  silently falls back to anonymous GitHub limits and `--publish` cannot open the pull
-  request; the Node checks need a current `node`. The wrapper sets `PATH` explicitly, with
-  the nvm `node` ahead of Homebrew so a newer Homebrew `node` does not shadow it.
-- The logo and web checks need the lockfile's devDependencies, so the wrapper runs
-  `npm ci --ignore-scripts` in the worktree before the runner, matching `verify`.
-
-Create the worktree once. Like every worktree of the clone, it reads and writes the shared
-evidence-link cache in the repository's git directory, so there is no cache to copy (see
-"Evidence links and terms drift" in [`OPERATIONS.md`](OPERATIONS.md#evidence-links-and-terms-drift)):
+Create a dedicated refresh worktree once. It shares the evidence-link cache with the
+primary checkout.
 
 ```bash
 git worktree add --detach ../atlas-directory-refresh origin/main
 ```
 
-Then write the wrapper, refusing a dirty tree before doing anything else:
+Use a separate worktree for the installed launcher so switching branches in the
+primary checkout does not change the scheduled code. Set `REVISION` to the checked
+commit that contains `scripts/weekly_refresh.py`.
 
-```sh
-#!/bin/sh
-set -u
-cd /path/to/atlas-directory-refresh || exit 1
-NODE_BIN=$(ls -d "$HOME"/.nvm/versions/node/v*/bin 2>/dev/null | sort -V | tail -1)
-PATH="${NODE_BIN:+$NODE_BIN:}$HOME/.local/bin:/opt/homebrew/bin:$PATH"; export PATH
-[ -z "$(git status --porcelain)" ] || { echo "refusing: worktree is dirty" >&2; exit 1; }
-git fetch -q --prune origin && git checkout -q --detach origin/main || exit 1
-npm ci --ignore-scripts --no-audit --no-fund --silent || exit 1
-exec uv run python scripts/run_directory_refresh.py "$@"
+```bash
+refresh_state="$HOME/Library/Application Support/AI Systems Atlas/weekly-refresh"
+git worktree add --detach "$refresh_state/runner" "$REVISION"
 ```
 
-Point `~/Library/LaunchAgents/com.atlas.directory-refresh.plist` at it, then load it with
-`launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.atlas.directory-refresh.plist`:
+The launch agent runs `scripts/weekly_refresh.py` from the installed worktree. The
+launcher checks that the refresh worktree is clean, fetches and detaches it at current
+`origin/main`, installs the locked Node dependencies, then invokes the refresh runner
+against that worktree. Each verified refresh is recorded locally. Inspect its commit on
+`automation/directory-refresh` before publishing.
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>com.atlas.directory-refresh</string>
-  <key>ProgramArguments</key>
-  <array>
-    <string>/bin/sh</string><string>-lc</string>
-    <string>$HOME/.local/bin/atlas-directory-refresh.sh --publish</string>
-  </array>
-  <key>StartCalendarInterval</key>
-  <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>17</integer></dict>
-  <key>StandardOutPath</key><string>/tmp/atlas-directory-refresh.log</string>
-  <key>StandardErrorPath</key><string>/tmp/atlas-directory-refresh.log</string>
-</dict>
-</plist>
+Create `~/Library/LaunchAgents/com.atlas.directory-refresh.plist` with these settings.
+Use absolute paths and create the log directory first.
+
+| Key | Value |
+| --- | --- |
+| `Label` | `com.atlas.directory-refresh` |
+| `ProgramArguments` | Absolute path to `uv`, then `run`, `python`, `-u`, the absolute path to `scripts/weekly_refresh.py`, `--checkout`, and the dedicated worktree's absolute path |
+| `WorkingDirectory` | Absolute path to the installed launcher worktree |
+| `EnvironmentVariables` | A `PATH` that resolves the intended versions of `uv`, `node`, `npm`, and `gh` |
+| `StartCalendarInterval` | Sunday at 07:17 Mountain time on a Mac set to that time zone. Use integers 1, 7, and 17 for `Weekday`, `Hour`, and `Minute` |
+| `StandardOutPath`, `StandardErrorPath` | `~/Library/Application Support/AI Systems Atlas/weekly-refresh/launchd.log`, with the home path expanded |
+
+```bash
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.atlas.directory-refresh.plist"
+launchctl kickstart -p "gui/$(id -u)/com.atlas.directory-refresh"
+cd "$refresh_state/runner"
+uv run python scripts/weekly_refresh.py --status
 ```
 
-Before relying on the schedule, run the wrapper once under launchd without `--publish` from a
-throwaway agent: bootstrap it, then start it with `launchctl kickstart -p
-gui/$(id -u)/<label>` — a `RunAtLoad` agent bootstrapped from outside `~/Library/LaunchAgents`
-was observed never to start on its own. That exercises the real launchd environment — `PATH`,
-the `gh` token from the login keychain, Node — through a full refresh and local commit, while
-pushing nothing. Remove the throwaway agent with `launchctl bootout` afterwards.
+The launcher records the latest attempt and the last successful run in `status.json`
+beside the log. Status exits nonzero for a failed attempt or when the latest scheduled
+week has no successful run after a 24-hour grace period. A separate monitor can call it
+on Monday without relying on the refresh ever starting. launchd requires a logged-in
+session. When diagnosing a silent week, check the agent registration, status file, and
+log. A fresh clone needs its own installation. Update the installed worktree to the
+reviewed runner revision when its code changes. Recover reviewed terms baselines from a
+previous cache if available, following [Operations](OPERATIONS.md#evidence-links-and-terms-drift).
 
-The agent runs only while the maintainer is logged in, and launchd fires a missed run once at
-next login rather than once per missed week — the same tradeoff the attention-source sweep
-already accepts. A red run still opens or updates its issue-worthy signal in the log rather than
-silently vanishing; there is no `report-failure` job to do that automatically, so a failed run
-in the log is the thing to watch. Review license incidents, evidence-link or terms-drift
+If generation produced a committed refresh candidate and verification failed, repair
+and commit the candidate in the dedicated worktree. Run
+`uv run python scripts/weekly_refresh.py --verify-candidate /path/to/refresh-worktree`
+from the installed runner. This reruns the complete weekly verification and records
+the outcome for that candidate in the same state file. It does not fetch or reset the
+worktree while recovering the recorded run.
+
+Review license incidents, evidence-link or terms-drift
 signals, candidates, model candidates, OpenRouter leads, and the check summary before merging
 any refresh pull request. The refresh's check summary and the pull-request body both list a "Models awaiting a
 models.dev link" section when models.dev now lists a release Atlas reviewed earlier; run the

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-10-07",
+  "updated_at": "2026-12-02",
   "entries": [
     {
       "project_id": "quivr",
@@ -10,7 +10,19 @@
       ],
       "detected_license": "MIT",
       "reason": "GitHub detects MIT; reviewed evidence records Apache-2.0.",
-      "detected_at": "2026-10-07",
+      "detected_at": "2026-12-02",
+      "status": "open"
+    },
+    {
+      "project_id": "watsonx-orchestrate",
+      "repo": null,
+      "expected_licenses": [
+        "MIT",
+        "LicenseRef-Proprietary"
+      ],
+      "detected_license": null,
+      "reason": "The IBM Terms viewer no longer exposes the live cloud service description or country-specific base agreement. An IBM-issued archived service description, current account-to-agreement mapping, and the standard software license establish the proprietary runtime classification. Confirm the current order-specific documents before closing this incident.",
+      "detected_at": "2026-12-02",
       "status": "open"
     }
   ]

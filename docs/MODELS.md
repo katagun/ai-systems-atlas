@@ -49,7 +49,7 @@ Imported `source_metadata` preserves only these provider-independent facts:
 - the upstream open-weights flag and license string as reported, without treating either as reviewed;
 - source and weight links.
 
-Benchmarks and prices are not copied. A models.dev license string is a review lead only; it never becomes an Atlas `licenses` or `source_model` conclusion automatically.
+The importer reduces text, image, audio, and video MIME formats to their Atlas modalities and maps `application/pdf` to `pdf`. It maps the upstream output values `decision` and `reranking` to `text` under ADR 056. Multiple formats in one modality appear once. Benchmarks and prices are not copied. A models.dev license string is a review lead only; it never becomes an Atlas `licenses` or `source_model` conclusion automatically.
 
 Every source record is published in `models-dev.json`. Reviewed `source_id` values are removed from the queue, but the importer never creates, edits, or deletes a reviewed model. It cannot change descriptions, boundaries, licenses, evidence, scores, `verified_at`, or any other human-owned field. The web projection combines the complete source snapshot with reviewed records by `source_id` (or by `id` for a record with no `source_id` yet); imported rows remain unscored and explicitly unreviewed.
 

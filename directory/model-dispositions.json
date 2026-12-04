@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-10-06",
+  "updated_at": "2026-12-02",
   "dispositions": [
     {
       "source_id": "alibaba/qwen3.8-2.4t-a95b",
@@ -441,12 +441,6 @@
       "decided_at": "2026-09-18"
     },
     {
-      "source_id": "sarvam/sarvam-30b",
-      "disposition": "held",
-      "reason": "Fixed release with published weights but no LICENSE text, and its managed API is deprecated; held until Sarvam publishes governing terms.",
-      "decided_at": "2026-09-18"
-    },
-    {
       "source_id": "xai/grok-4.1-fast-reasoning",
       "disposition": "held",
       "reason": "No first-party model page in xAI's catalogue, so no authoritative identity or boundary can be established. Documented replacement Grok 4.6 is reviewed. Held in case first-party documentation appears.",
@@ -642,12 +636,6 @@
       "source_id": "google/veo-3.1-fast-generate-preview",
       "disposition": "held",
       "reason": "Google's dedicated page for this ID returns 404; its identity rests on the shared Veo page, a deprecations row (earliest shutdown 2026-10-22) and the changelog. Held, while the Veo 3.1 and Veo 3.1 Lite previews, which have their own pages, are reviewed.",
-      "decided_at": "2026-10-06"
-    },
-    {
-      "source_id": "xai/grok-voice-tts-1.0",
-      "disposition": "held",
-      "reason": "No first-party page names a grok-voice-tts-1.0 model: docs.x.ai/developers/models/grok-voice-tts-1.0 returns the generic models index, and the TTS documentation page documents a /v1/tts endpoint with no model parameter or version. xAI's release notes say TTS reached general availability on March 16, while models.dev dates the row 2026-07-31. Identity and release date are undocumented first-party.",
       "decided_at": "2026-10-06"
     },
     {

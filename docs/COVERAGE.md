@@ -25,14 +25,14 @@ Every count below is generated, not transcribed. `uv run python scripts/validate
 ```text
 systems: 283
   agent_system 197, assistant_system 19, memory_system 67
-  active-choice 270 (archived 10, superseded 3)
+  active-choice 267 (archived 13, superseded 3)
 specifications: 22
 inference_services: 62
 local_runtimes: 17
 model_releases: 383
-models_dev_source_records: 550
-model_candidates: 106
-system_candidates: 81
+models_dev_source_records: 1042
+model_candidates: 600
+system_candidates: 110
 exclusions: 117
 packs: 10
 labs: 75 covering 383 releases

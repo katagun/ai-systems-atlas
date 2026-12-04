@@ -1868,6 +1868,11 @@
       "kind": "proprietary"
     },
     {
+      "id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+      "name": "GitHub Copilot Individual Terms",
+      "kind": "proprietary"
+    },
+    {
       "id": "LicenseRef-Microsoft-API-Terms",
       "name": "Microsoft Product and Service Terms",
       "kind": "proprietary"
@@ -1900,6 +1905,11 @@
     {
       "id": "LicenseRef-MiniMax-M3-Community",
       "name": "MiniMax M3 Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mistral-Ecosystem-Open-Weight",
+      "name": "Mistral Ecosystem Open-Weight License",
       "kind": "restricted"
     },
     {

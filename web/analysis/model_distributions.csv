@@ -308,6 +308,8 @@ model-mistral-mistral-large-2512,developer_api
 model-mistral-mistral-large-2512,downloadable_weights
 model-mistral-mistral-large-2512,third_party_hosting
 model-mistral-mistral-large-4,developer_api
+model-mistral-mistral-large-4,downloadable_weights
+model-mistral-mistral-large-4,third_party_hosting
 model-mistral-mistral-medium-2505,developer_api
 model-mistral-mistral-medium-2604,developer_api
 model-mistral-mistral-medium-2604,downloadable_weights
@@ -466,6 +468,8 @@ model-poolside-laguna-xs-2-1,downloadable_weights
 model-poolside-laguna-xs-2-1,third_party_hosting
 model-prism-ml-ternary-bonsai-2-27b,downloadable_weights
 model-reflection-beam,developer_api
+model-reflection-beam,downloadable_weights
+model-reflection-beam,third_party_hosting
 model-rekaai-reka-flash-3,developer_api
 model-sakana-sakana-namazu-v1-0,developer_api
 model-sakana-sakana-namazu-v1-0,third_party_hosting

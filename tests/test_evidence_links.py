@@ -593,9 +593,45 @@ class EvidenceLinkTests(unittest.TestCase):
 
         self.assertEqual(html, result.body)
 
+    def test_deep_robotics_fetches_actual_terms_with_the_public_policy_form(
+        self,
+    ) -> None:
+        policy = check_evidence_links.LinkTarget(
+            url=check_evidence_links.DEEP_ROBOTICS_POLICY_PAGE,
+            kinds=("terms",),
+            references=("robots:deep-robotics-lite3:terms:0",),
+            review_dates=(),
+            monitor_terms=True,
+        )
+        body = b"<p>Warranty Policy</p><p>The buyer provides proof of purchase.</p>"
+        opener = _Opener([_Response(body)])
+        result = check_evidence_links.fetch_target(
+            policy, {"etag": '"old"'}, token=None, opener=opener
+        )
+        self.assertEqual(body, result.body)
+        self.assertEqual("POST", opener.requests[0].get_method())
+        self.assertEqual(
+            check_evidence_links.DEEP_ROBOTICS_TERMS_ENDPOINT,
+            opener.requests[0].full_url,
+        )
+        self.assertEqual(b"keyword=&category=13", opener.requests[0].data)
+        self.assertIsNone(opener.requests[0].get_header("If-none-match"))
+
+        with self.assertRaisesRegex(
+            check_evidence_links.FetchFailure, "lacks warranty text"
+        ):
+            check_evidence_links.fetch_target(
+                policy, {}, token=None, opener=_Opener([_Response(b"Menu")])
+            )
+
     def test_terms_entry_missing_its_text_fetches_a_full_body(self) -> None:
         # A 304 carries no body, so an entry without the text behind its hash would never gain it.
         for cached in (
+            {
+                "etag": '"old"',
+                "last_modified": "yesterday",
+                "terms_baseline_missing": "2026-12-02",
+            },
             {"etag": '"old"', "last_modified": "yesterday", "terms_sha256": "a" * 64},
             {
                 "etag": '"old"',
@@ -749,6 +785,107 @@ class EvidenceLinkTests(unittest.TestCase):
         self.assertIsNotNone(redirected)
         assert redirected is not None
         self.assertIsNone(redirected.get_header("Authorization"))
+
+    def test_gemini_api_terms_use_the_published_markdown(self) -> None:
+        self.assertEqual(
+            "https://aistudio.google.com/docs/terms.md",
+            check_evidence_links._fetch_url("https://ai.google.dev/gemini-api/terms"),
+        )
+
+    def test_versioned_pypi_licenses_use_the_official_release_json(self) -> None:
+        self.assertEqual(
+            "https://pypi.org/pypi/seekrai/0.34.3/json",
+            check_evidence_links._fetch_url("https://pypi.org/project/seekrai/0.34.3/"),
+        )
+
+    def test_browser_evidence_requires_the_expected_publisher_document(self) -> None:
+        url = "https://vispark.in/terms"
+        reader = Path("scripts/read_page.mjs")
+        page = {"status": 200, "finalUrl": url, "text": "  Terms of Service\n\nVispark"}
+        with mock.patch.object(check_evidence_links.subprocess, "run") as run:
+            run.return_value.stdout = json.dumps(page)
+            response = check_evidence_links._fetch_rendered_terms(url, reader)
+            self.assertEqual(b"Terms of Service Vispark", response.body)
+            self.assertIn("--selector", run.call_args.args[0])
+
+            run.return_value.stdout = json.dumps(page | {"text": "Sign in to continue"})
+            with self.assertRaisesRegex(check_evidence_links.FetchFailure, "lacks"):
+                check_evidence_links._fetch_rendered_terms(url, reader)
+
+            run.return_value.stdout = json.dumps(
+                page | {"finalUrl": "https://other.example/terms"}
+            )
+            with self.assertRaisesRegex(check_evidence_links.FetchFailure, "publisher"):
+                check_evidence_links._fetch_rendered_terms(url, reader)
+
+    def test_a_hub_target_waits_for_the_terms_review_without_fetching(self) -> None:
+        hub = check_evidence_links.LinkTarget(
+            url="https://huggingface.co/example/model",
+            kinds=("record",),
+            references=("models:example:url",),
+            review_dates=(),
+            monitor_terms=False,
+        )
+        opener = _Opener([])
+        with self.assertRaisesRegex(check_evidence_links.FetchFailure, "terms review"):
+            check_evidence_links.fetch_target(hub, {}, token=None, opener=opener)
+        self.assertEqual([], opener.requests)
+
+    def test_a_redirect_to_the_hub_waits_for_the_terms_review(self) -> None:
+        handler = check_evidence_links._HTTPSRedirectHandler()
+        request = urllib.request.Request("https://example.com/project")
+        with self.assertRaisesRegex(urllib.error.URLError, "terms review"):
+            handler.redirect_request(
+                request, None, 302, "Found", {}, "https://huggingface.co/example/model"
+            )
+
+    def test_hub_review_enables_requests_only_after_a_recorded_date(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            review = directory / check_evidence_links.HUB_REVIEW_FILE
+            self.assertIsNone(check_evidence_links._load_hub_access(directory))
+            review.write_text(
+                '{"terms_url": "https://huggingface.co/terms-of-service", '
+                '"terms_reviewed_at": "2026-10-13"}',
+                encoding="utf-8",
+            )
+            access = check_evidence_links._load_hub_access(directory)
+            self.assertIsNotNone(access)
+
+            location = "https://huggingface.co/example/model"
+            handler = check_evidence_links._HTTPSRedirectHandler(access)
+            redirect = handler.redirect_request(
+                urllib.request.Request("https://example.com/project"),
+                None,
+                302,
+                "Found",
+                {},
+                location,
+            )
+            self.assertIsNotNone(redirect)
+            assert redirect is not None
+            handler.https_request(redirect)
+            assert access is not None
+            self.assertEqual(len(access.requests["pages"]), 1)
+
+    def test_hub_request_quotas_wait_for_only_the_exhausted_bucket(self) -> None:
+        access = check_evidence_links._HubAccess()
+        page = "https://huggingface.co/example/model"
+        resolver = f"{page}/resolve/main/LICENSE"
+        with (
+            mock.patch.dict(check_evidence_links.HUB_REQUEST_LIMITS, {"pages": 1}),
+            mock.patch.object(
+                check_evidence_links.time,
+                "monotonic",
+                side_effect=[10, 11, 12, 310],
+            ),
+            mock.patch.object(check_evidence_links.time, "sleep") as sleep,
+        ):
+            access.wait(page)
+            access.wait(resolver)
+            sleep.assert_not_called()
+            access.wait(page)
+            sleep.assert_called_once_with(298)
 
     def test_redirects_must_remain_https(self) -> None:
         handler = check_evidence_links._HTTPSRedirectHandler()

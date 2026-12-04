@@ -215,7 +215,7 @@ models,model-meta-muse-spark-1-1,LicenseRef-Meta-Model-API-Terms
 models,model-meta-muse-spark-1-2,LicenseRef-Meta-Model-API-Terms
 models,model-meta-muse-spark-1-3,LicenseRef-Meta-Model-API-Terms
 models,model-microsoft-mai-code-1-1-flash,LicenseRef-Microsoft-API-Terms
-models,model-microsoft-mai-code-1-flash,LicenseRef-Microsoft-API-Terms
+models,model-microsoft-mai-code-1-flash,LicenseRef-GitHub-Copilot-Individual-Terms
 models,model-microsoft-phi-4,MIT
 models,model-microsoft-phi-4-mini,MIT
 models,model-minimax-image-01,LicenseRef-MiniMax-Platform-Terms
@@ -242,6 +242,7 @@ models,model-mistral-ministral-8b-instruct-2410,LicenseRef-Mistral-Research-Lice
 models,model-mistral-mistral-large-2407,LicenseRef-Mistral-Research-License
 models,model-mistral-mistral-large-2411,LicenseRef-Mistral-Research-License
 models,model-mistral-mistral-large-2512,Apache-2.0
+models,model-mistral-mistral-large-4,LicenseRef-Mistral-Ecosystem-Open-Weight
 models,model-mistral-mistral-large-4,LicenseRef-Proprietary
 models,model-mistral-mistral-medium-2505,LicenseRef-Proprietary
 models,model-mistral-mistral-medium-2604,LicenseRef-Mistral-Modified-MIT
@@ -363,7 +364,7 @@ models,model-poolside-laguna-s-2-1,LicenseRef-OpenMDW-1.1
 models,model-poolside-laguna-xs-2,Apache-2.0
 models,model-poolside-laguna-xs-2-1,LicenseRef-OpenMDW-1.1
 models,model-prism-ml-ternary-bonsai-2-27b,Apache-2.0
-models,model-reflection-beam,LicenseRef-Proprietary
+models,model-reflection-beam,Apache-2.0
 models,model-rekaai-reka-flash-3,LicenseRef-Reka-Terms-of-Use
 models,model-sakana-sakana-namazu-v1-0,LicenseRef-Sakana-API-ToS
 models,model-stepfun-step-3-5-flash,Apache-2.0

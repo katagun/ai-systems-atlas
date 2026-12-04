@@ -101,8 +101,8 @@
         }
       ],
       "verified_at": "2026-09-18",
-      "stars": 47766,
-      "stars_verified_at": "2026-10-07"
+      "stars": 48682,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "geniex",
@@ -241,8 +241,8 @@
         }
       ],
       "verified_at": "2026-08-30",
-      "stars": 8419,
-      "stars_verified_at": "2026-10-07"
+      "stars": 8573,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "llama-cpp",
@@ -343,8 +343,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 130527,
-      "stars_verified_at": "2026-10-07"
+      "stars": 137040,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "lm-studio",
@@ -540,8 +540,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 49415,
-      "stars_verified_at": "2026-10-07"
+      "stars": 50659,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "mlc-llm",
@@ -672,8 +672,8 @@
         }
       ],
       "verified_at": "2026-09-03",
-      "stars": 23210,
-      "stars_verified_at": "2026-10-07"
+      "stars": 23494,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "mlx-lm",
@@ -759,8 +759,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 7235,
-      "stars_verified_at": "2026-10-07"
+      "stars": 7818,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "ollama",
@@ -864,8 +864,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 182412,
-      "stars_verified_at": "2026-10-07"
+      "stars": 188874,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "onnxruntime-genai",
@@ -874,7 +874,7 @@
       "runtime_type": "embedded_library",
       "repo": "microsoft/onnxruntime-genai",
       "url": "https://onnxruntime.ai/docs/genai/",
-      "description": "Cross-platform generative inference library that implements the token generation loop for ONNX models, including pre- and post-processing, KV-cache management, sampling, constrained decoding, and adapters, consumed through Python, C, C++, C#, and Java APIs.",
+      "description": "Microsoft’s embedded generation library for ONNX models. It handles tokenization, inference, search, sampling, and KV-cache management in a host application. Evidence refreshed by automation under ADR 055. Human spot-check pending. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "runtime_boundary": "Represents the generate() API layer published as onnxruntime-genai, not ONNX Runtime itself, which is the general-purpose ONNX inference engine and execution-provider framework underneath it. Products that embed this library, including Foundry Local, Windows ML, and the Visual Studio Code AI Toolkit, are separate boundaries. The library has no server, no network endpoint, and no graphical interface; it is exercised through host application code, which places it on the runtime side of the ADR 015 runtime-versus-assistant test as an embedded library rather than an assistant.",
       "accelerators": [
         "cpu",
@@ -886,9 +886,7 @@
         "onnx"
       ],
       "serving_modes": [
-        "single_stream",
-        "continuous_batching",
-        "speculative_decoding"
+        "single_stream"
       ],
       "api_styles": [
         "service_native"
@@ -896,104 +894,84 @@
       "deployment_surfaces": [
         "library"
       ],
-      "model_management": "Models are ONNX directories containing a genai_config.json alongside graph and tokenizer assets, loaded from a local path; a model-package layout can bundle several hardware variants of one model and select at load time. The repository ships a model builder that converts and quantizes Hugging Face PyTorch, quantized PyTorch, and GGUF sources into the required ONNX layout, and the project documents downloading prebuilt ONNX models through the Hugging Face CLI or Foundry Local. There is no runtime model store, registry, or removal command; LoRA adapters use a documented .onnx_adapter flatbuffers file and multi-adapter switching.",
-      "hardware_requirements": "The project's support matrix documents Linux, Windows, macOS, and Android on x86, x64, and arm64, with CPU, CUDA, DirectML, NvTensorRtRtx, OpenVINO, QNN, and WebGPU acceleration; AMD GPU support is listed as roadmap. Qualcomm Snapdragon NPU execution requires the separate onnxruntime-qnn execution-provider plugin and a model packaged with compiled QNN graph artifacts, and Python, C, C++, and C# are supported while Java requires a source build.",
-      "operational_controls": "Search, sampling, and KV-cache behaviour are configured through genai_config.json and per-generator search options; provider options such as the Qualcomm HTP performance mode are set on the model configuration. Runtime options can terminate and restart a generation session and toggle ONNX Runtime profiling per token during generation.",
+      "model_management": "The Microsoft configuration reference describes ONNX graph assets and a local genai_config.json file, including configuration generated with the model builder. Microsoft also documents its ONNX adapter format and how to prepare Qualcomm model assets.",
+      "hardware_requirements": "Microsoft’s installation guide documents CPU, CUDA, and DirectML packages. The Snapdragon guide requires device-specific QNN context binaries and a generated ONNX wrapper.",
+      "operational_controls": "The generation loop can update search and sampling parameters per token. The configuration reference documents model paths, generation parameters, and execution-provider options.",
       "strengths": [
-        "One generation loop targets CPU, CUDA, DirectML, and Qualcomm NPU hardware across Windows, Linux, macOS, and Android from Python, C, C++, C#, and Java bindings.",
-        "Constrained decoding through LLGuidance provides Lark grammar, JSON schema, and regex outputs for tool calling, alongside multi-LoRA adapters with a published adapter file specification.",
-        "The repository documents a paged-attention engine with continuous batching, and both draft-model and n-gram speculative decoding, with explicit statements of their limits."
+        "The Generate API includes tokenization, inference, search, sampling, logits processing, and KV-cache management.",
+        "Published CPU, CUDA, and DirectML install paths and a guide for Snapdragon model assets.",
+        "Microsoft documents structured output and the adapter file format."
       ],
       "tradeoffs": [
-        "Execution is limited to ONNX graphs, so any other weight format must first be converted with the model builder or Olive, and per-execution-provider artifacts such as QNN context binaries are built separately.",
-        "There is no server, endpoint, authentication, metrics, or health surface; only in-process profiling and logging, so operational visibility depends entirely on the host application.",
-        "The continuous-batching Engine API is documented as a transitional host-facing surface that is not thread-safe, and the published support matrix still lists speculative decoding as roadmap while the repository documents it as implemented, so capability varies by version and build."
+        "Inference requires ONNX graph assets and a matching configuration. Snapdragon deployment needs device-specific Qualcomm binaries.",
+        "This is an embedded library. A host application supplies its own endpoint, access control, and operational reporting.",
+        "The official GitHub repository and its advanced serving guides returned 404 on December 2, 2026. The current review covers the serving behaviour in Microsoft’s reachable Generate API docs."
       ],
       "licenses": [
         "MIT"
       ],
       "source_model": "open_source",
-      "license_note": "The repository publishes a single MIT license file covering the generate() API implementation. A ThirdPartyNotices.txt file lists the licenses of bundled dependencies and does not restrict or alter the project's own MIT terms.",
+      "license_note": "The Microsoft-published 0.20.0 package includes the MIT grant in the LICENSE file named by its package manifest. The package lists bundled dependencies in ThirdPartyNotices.txt.",
       "license_evidence": [
         {
+          "kind": "web_terms",
           "license_id": "MIT",
-          "scope": "Repository-wide license file for the ONNX Runtime GenAI library",
-          "kind": "git_blob",
-          "path": "LICENSE",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/LICENSE",
-          "blob_sha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
-          "immutable_url": "https://api.github.com/repos/microsoft/onnxruntime-genai/git/blobs/9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+          "scope": "MIT LICENSE shipped in Microsoft.ML.OnnxRuntimeGenAI 0.20.0, as declared in that package’s manifest. Third-party notices are separately bundled.",
+          "url": "https://www.nuget.org/packages/Microsoft.ML.OnnxRuntimeGenAI/0.20.0/License",
+          "verified_at": "2026-12-02"
         }
       ],
       "score_profile": "local_runtime",
       "score": {
         "hardware_accelerator_coverage": 7.0,
         "model_format_support": 5.5,
-        "serving_concurrency": 5.5,
+        "serving_concurrency": 4.0,
         "api_interoperability": 4.0,
         "deployment_operations": 5.0,
         "model_lifecycle_management": 6.0,
         "observability_control": 4.0,
-        "documentation_transparency": 6.5,
-        "overall": 5.46
+        "documentation_transparency": 5.0,
+        "overall": 5.12
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Project overview and support matrix",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/README.md",
-          "verified_at": "2026-08-29"
-        },
-        {
-          "kind": "web",
-          "label": "Generate API documentation",
+          "label": "Microsoft Generate API documentation",
           "url": "https://onnxruntime.ai/docs/genai/",
-          "verified_at": "2026-08-29"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Package installation options",
+          "label": "Microsoft installation instructions for CPU, CUDA, and DirectML packages",
           "url": "https://onnxruntime.ai/docs/genai/howto/install.html",
-          "verified_at": "2026-08-29"
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Qualcomm NPU execution provider guide",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/docs/qnn.md",
-          "verified_at": "2026-08-29"
+          "label": "Microsoft guide to building and packaging models for Qualcomm Snapdragon NPUs",
+          "url": "https://onnxruntime.ai/docs/genai/howto/build-models-for-snapdragon.html",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Paged attention engine and continuous batching",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/docs/paged_attention_engine.md",
-          "verified_at": "2026-08-29"
+          "label": "Configuration reference for ONNX model files and generation controls",
+          "url": "https://onnxruntime.ai/docs/genai/reference/config.html",
+          "verified_at": "2026-12-02"
         },
         {
           "kind": "web",
-          "label": "Speculative decoding methods and limits",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/docs/SpeculativeDecoding.md",
-          "verified_at": "2026-08-29"
-        },
-        {
-          "kind": "web",
-          "label": "Model download options",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/docs/DownloadModels.md",
-          "verified_at": "2026-08-29"
-        },
-        {
-          "kind": "web",
-          "label": "Model builder conversion and quantization",
-          "url": "https://github.com/microsoft/onnxruntime-genai/blob/main/src/python/py/models/README.md",
-          "verified_at": "2026-08-29"
-        },
-        {
-          "kind": "web",
-          "label": "Adapter file specification",
+          "label": "Microsoft adapter file specification",
           "url": "https://onnxruntime.ai/docs/genai/reference/adapter.html",
-          "verified_at": "2026-08-29"
+          "verified_at": "2026-12-02"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft-published 0.20.0 package and versioned MIT license",
+          "url": "https://www.nuget.org/packages/Microsoft.ML.OnnxRuntimeGenAI/0.20.0/License",
+          "verified_at": "2026-12-02"
         }
       ],
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-02",
       "stars": 1133,
       "stars_verified_at": "2026-10-07"
     },
@@ -1122,8 +1100,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 945,
-      "stars_verified_at": "2026-10-07"
+      "stars": 973,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "sglang",
@@ -1219,8 +1197,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 36826,
-      "stars_verified_at": "2026-10-07"
+      "stars": 39304,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "tensorflow-serving",
@@ -1364,8 +1342,8 @@
         }
       ],
       "verified_at": "2026-08-30",
-      "stars": 6364,
-      "stars_verified_at": "2026-10-07"
+      "stars": 6367,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "tensorrt-llm",
@@ -1526,8 +1504,8 @@
         }
       ],
       "verified_at": "2026-08-30",
-      "stars": 14769,
-      "stars_verified_at": "2026-10-07"
+      "stars": 15185,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "text-embeddings-inference",
@@ -1622,8 +1600,8 @@
         }
       ],
       "verified_at": "2026-09-02",
-      "stars": 5072,
-      "stars_verified_at": "2026-10-07"
+      "stars": 5150,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "vllm",
@@ -1721,8 +1699,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 93297,
-      "stars_verified_at": "2026-10-07"
+      "stars": 98053,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "web-llm",
@@ -1824,8 +1802,8 @@
         }
       ],
       "verified_at": "2026-09-03",
-      "stars": 19236,
-      "stars_verified_at": "2026-10-07"
+      "stars": 19431,
+      "stars_verified_at": "2026-12-02"
     },
     {
       "id": "xinference",
@@ -1969,8 +1947,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 9600,
-      "stars_verified_at": "2026-10-07"
+      "stars": 9696,
+      "stars_verified_at": "2026-12-02"
     }
   ]
 }

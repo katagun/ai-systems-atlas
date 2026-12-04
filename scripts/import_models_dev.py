@@ -11,6 +11,7 @@ but otherwise untouched.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
 import json
@@ -52,6 +53,13 @@ PARTIAL_DATE = re.compile(r"\d{4}-\d{2}(?:-\d{2})?")
 # set: no model_type names one, so an action-emitting policy stays a source
 # record rather than becoming a review candidate it can never be typed as.
 ELIGIBLE_OUTPUT_MODALITIES = {"text", "image", "video", "audio", "embedding"}
+SOURCE_MODALITIES = ELIGIBLE_OUTPUT_MODALITIES | {"pdf"}
+MEDIA_TYPES = re.compile(r"(text|image|video|audio)/[a-z0-9][a-z0-9.+_-]*")
+SOURCE_MODALITY_ALIASES = {
+    "application/pdf": "pdf",
+    "decision": "text",
+    "reranking": "text",
+}
 
 JsonGetter = Callable[[str, str | None], tuple[Any, bytes]]
 BytesGetter = Callable[[str, str | None], bytes]
@@ -214,6 +222,23 @@ def clean_links(
     return result
 
 
+def normalized_modalities(source_id: str, items: object) -> list[str]:
+    if not isinstance(items, list):
+        raise ValueError(f"{source_id}: modality input and output must be lists")
+    normalized: dict[str, None] = {}
+    for item in items:
+        if not isinstance(item, str):
+            raise ValueError(f"{source_id}: unknown modality {item!r}")
+        media_type = MEDIA_TYPES.fullmatch(item)
+        modality = (
+            media_type[1] if media_type else SOURCE_MODALITY_ALIASES.get(item, item)
+        )
+        if modality not in SOURCE_MODALITIES:
+            raise ValueError(f"{source_id}: unknown modality {item!r}")
+        normalized[modality] = None
+    return list(normalized)
+
+
 def source_metadata(source_id: str, record: dict[str, Any]) -> dict[str, Any]:
     if record.get("id") != source_id:
         raise ValueError(f"{source_id}: embedded id does not match the catalog key")
@@ -230,19 +255,14 @@ def source_metadata(source_id: str, record: dict[str, Any]) -> dict[str, Any]:
     modalities = record.get("modalities")
     if not isinstance(modalities, dict):
         raise ValueError(f"{source_id}: modalities must be an object")
-    inputs, outputs = modalities.get("input"), modalities.get("output")
-    known_modalities = {"text", "image", "audio", "video", "pdf", "embedding"}
-    if not isinstance(inputs, list) or not isinstance(outputs, list):
-        raise ValueError(f"{source_id}: modality input and output must be lists")
-    if any(item not in known_modalities for item in [*inputs, *outputs]):
-        raise ValueError(f"{source_id}: unknown modality")
+    inputs = normalized_modalities(source_id, modalities.get("input"))
+    outputs = normalized_modalities(source_id, modalities.get("output"))
     # ADR 056 amendment 2026-10-13: upstream tomls predate the embedding output
     # value and declare output text for vector-output releases while naming type
     # "embedding". The translator records the declared type's modality so the
     # attributed metadata agrees with the release the toml describes; the type
     # itself is never stored and classification stays with the reviewer. Only
     # the embedding value is translated; every other upstream type is ignored.
-    outputs = list(outputs)
     if record.get("type") == "embedding" and "embedding" not in outputs:
         outputs.append("embedding")
     limits = record.get("limit")
@@ -485,7 +505,17 @@ def run(
     archive_getter: BytesGetter = get_bytes,
     *,
     observed_at: str | None = None,
+    directory: Path | None = None,
 ) -> dict[str, Any]:
+    candidates_path, models_path, dispositions_path, source_models_path = (
+        directory / path.name if directory else path
+        for path in (
+            CANDIDATES_PATH,
+            MODELS_PATH,
+            DISPOSITIONS_PATH,
+            SOURCE_MODELS_PATH,
+        )
+    )
     snapshot_date = observed_at or today()
     token = os.environ.get("GITHUB_TOKEN")
     commit_document, _ = getter(
@@ -499,14 +529,14 @@ def run(
     archive_url = f"https://codeload.github.com/{UPSTREAM_REPO}/tar.gz/{commit}"
     source_bytes = archive_getter(archive_url, token)
     catalog = catalog_from_archive(source_bytes, commit)
-    existing = load_json(CANDIDATES_PATH, {"candidates": []})
-    published = load_json(MODELS_PATH, {"models": []})
+    existing = load_json(candidates_path, {"candidates": []})
+    published = load_json(models_path, {"models": []})
     published_source_ids = {
         item.get("source_id")
         for item in published.get("models", [])
         if isinstance(item, dict) and isinstance(item.get("source_id"), str)
     }
-    dispositions = load_json(DISPOSITIONS_PATH, {"dispositions": []})
+    dispositions = load_json(dispositions_path, {"dispositions": []})
     dispositioned_source_ids = {
         item.get("source_id")
         for item in dispositions.get("dispositions", [])
@@ -527,21 +557,26 @@ def run(
         commit,
         observed_at=snapshot_date,
     )
-    writes = [(SOURCE_MODELS_PATH, source_document), (CANDIDATES_PATH, document)]
+    writes = [(source_models_path, source_document), (candidates_path, document)]
     # CR-09: models.json must name the snapshot's commit, and this importer is the
     # only thing that moves the snapshot, so it moves that one envelope field too, in
     # the same all-or-nothing write. Reviewed records are editorial and stay as read.
     published_source = published.get("source")
     if isinstance(published_source, dict) and published_source.get("commit") != commit:
         published_source["commit"] = commit
-        writes.append((MODELS_PATH, published))
+        writes.append((models_path, published))
     write_json_atomic_all(writes)
     return document
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--directory", type=Path, help="write the snapshot and queue here"
+    )
+    args = parser.parse_args(argv)
     try:
-        document = run()
+        document = run(directory=args.directory)
     except (
         OSError,
         ValueError,

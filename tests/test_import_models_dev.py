@@ -163,6 +163,27 @@ class ModelsDevImportTests(unittest.TestCase):
         self.assertEqual(2, eligible)
         self.assertEqual(["acme/chat"], [item["source_id"] for item in candidates])
 
+    def test_mime_formats_and_structured_outputs_use_atlas_modalities(self) -> None:
+        release = model_record(
+            "acme/media", output=["video/mp4", "decision", "reranking"]
+        )
+        release["modalities"]["input"] = ["image/jpeg", "image/png", "application/pdf"]
+        rows, eligible = normalize_catalog(
+            {"acme/media": release}, observed_at="2026-12-02", minimum_records=1
+        )
+        self.assertEqual(1, eligible)
+        self.assertEqual(
+            {"input": ["image", "pdf"], "output": ["video", "text"]},
+            rows[0]["source_metadata"]["modalities"],
+        )
+
+    def test_unsupported_mime_categories_still_fail_closed(self) -> None:
+        release = model_record("acme/action", output=["application/x-robot-action"])
+        with self.assertRaisesRegex(ValueError, "unknown modality"):
+            normalize_catalog(
+                {"acme/action": release}, observed_at="2026-12-02", minimum_records=1
+            )
+
     def test_row_for_a_null_source_reviewed_model_is_queued_like_any_other(
         self,
     ) -> None:
