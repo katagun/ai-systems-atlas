@@ -30,9 +30,9 @@ specifications: 22
 inference_services: 62
 local_runtimes: 17
 model_releases: 383
-models_dev_source_records: 1042
-model_candidates: 600
-system_candidates: 110
+models_dev_source_records: 1056
+model_candidates: 614
+system_candidates: 111
 exclusions: 117
 packs: 10
 labs: 75 covering 383 releases

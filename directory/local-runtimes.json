@@ -101,8 +101,8 @@
         }
       ],
       "verified_at": "2026-09-18",
-      "stars": 48682,
-      "stars_verified_at": "2026-12-02"
+      "stars": 48690,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "geniex",
@@ -241,8 +241,8 @@
         }
       ],
       "verified_at": "2026-08-30",
-      "stars": 8573,
-      "stars_verified_at": "2026-12-02"
+      "stars": 8580,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "llama-cpp",
@@ -343,8 +343,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 137040,
-      "stars_verified_at": "2026-12-02"
+      "stars": 137251,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "lm-studio",
@@ -540,8 +540,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 50659,
-      "stars_verified_at": "2026-12-02"
+      "stars": 50688,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "mlc-llm",
@@ -672,8 +672,8 @@
         }
       ],
       "verified_at": "2026-09-03",
-      "stars": 23494,
-      "stars_verified_at": "2026-12-02"
+      "stars": 23496,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "mlx-lm",
@@ -759,8 +759,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 7818,
-      "stars_verified_at": "2026-12-02"
+      "stars": 7836,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "ollama",
@@ -864,8 +864,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 188874,
-      "stars_verified_at": "2026-12-02"
+      "stars": 189106,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "onnxruntime-genai",
@@ -1100,8 +1100,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 973,
-      "stars_verified_at": "2026-12-02"
+      "stars": 975,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "sglang",
@@ -1197,8 +1197,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 39304,
-      "stars_verified_at": "2026-12-02"
+      "stars": 39390,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "tensorflow-serving",
@@ -1343,7 +1343,7 @@
       ],
       "verified_at": "2026-08-30",
       "stars": 6367,
-      "stars_verified_at": "2026-12-02"
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "tensorrt-llm",
@@ -1504,8 +1504,8 @@
         }
       ],
       "verified_at": "2026-08-30",
-      "stars": 15185,
-      "stars_verified_at": "2026-12-02"
+      "stars": 15197,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "text-embeddings-inference",
@@ -1600,8 +1600,8 @@
         }
       ],
       "verified_at": "2026-09-02",
-      "stars": 5150,
-      "stars_verified_at": "2026-12-02"
+      "stars": 5153,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "vllm",
@@ -1699,8 +1699,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 98053,
-      "stars_verified_at": "2026-12-02"
+      "stars": 98193,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "web-llm",
@@ -1802,8 +1802,8 @@
         }
       ],
       "verified_at": "2026-09-03",
-      "stars": 19431,
-      "stars_verified_at": "2026-12-02"
+      "stars": 19436,
+      "stars_verified_at": "2026-12-04"
     },
     {
       "id": "xinference",
@@ -1947,8 +1947,8 @@
         }
       ],
       "verified_at": "2026-08-29",
-      "stars": 9696,
-      "stars_verified_at": "2026-12-02"
+      "stars": 9702,
+      "stars_verified_at": "2026-12-04"
     }
   ]
 }

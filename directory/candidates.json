@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-04",
   "candidates": [
     {
       "repo": "adongwanai/AgentGuide",
@@ -2666,6 +2666,46 @@
       ],
       "status": "provisional",
       "discovered_at": "2026-12-02",
+      "review_required": [
+        "licensing",
+        "classification",
+        "traits",
+        "editorial_score"
+      ]
+    },
+    {
+      "repo": "liliang-cn/cortexdb",
+      "name": "cortexdb",
+      "url": "https://github.com/liliang-cn/cortexdb",
+      "description": "Local-first AI agent memory with a knowledge graph, ontology constraints, and traceable reasoning—all in one SQLite file.",
+      "proposed_system_family": "memory_system",
+      "proposed_primary_role": "retrieval_infrastructure",
+      "classification_confidence": 1.0,
+      "github_detected_license": "MIT",
+      "stars": 538,
+      "topics": [
+        "agent-memory",
+        "ai-memory",
+        "claude-code",
+        "codex",
+        "embeddings",
+        "full-text-search",
+        "go",
+        "golang",
+        "graphrag",
+        "hindsight",
+        "knowledge-graph",
+        "llm",
+        "mcp",
+        "rag",
+        "rdf",
+        "sparql",
+        "sqlite",
+        "vector-database",
+        "vector-search"
+      ],
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
       "review_required": [
         "licensing",
         "classification",

@@ -1,17 +1,17 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-02",
-  "source_record_count": 1042,
-  "eligible_record_count": 1042,
+  "updated_at": "2026-12-04",
+  "source_record_count": 1056,
+  "eligible_record_count": 1056,
   "source": {
     "repo": "anomalyco/models.dev",
     "ref": "dev",
-    "commit": "642b11e327e4878e88275a2e0bb5ac4ee8bd1296",
+    "commit": "421259b972fee4fe90a778a44727d3778f059678",
     "url": "https://github.com/anomalyco/models.dev",
-    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/642b11e327e4878e88275a2e0bb5ac4ee8bd1296",
+    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/421259b972fee4fe90a778a44727d3778f059678",
     "path": "models/**/*.toml",
     "license": "MIT",
-    "sha256": "11eb6528dcc653c0064694ccb8c09a937d13882bc5a22a07091502dacc0d27fd"
+    "sha256": "79bd6bbaffa8896f5063ff417bbf8e23243de012d9e051d6cf109e031a5c4d32"
   },
   "candidates": [
     {
@@ -56,7 +56,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -102,7 +102,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -148,7 +148,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -194,7 +194,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -245,7 +245,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -296,7 +296,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -347,7 +347,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -394,7 +394,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -441,7 +441,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -487,7 +487,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -533,7 +533,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -579,7 +579,145 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-alibaba-qwen-audio-3-1-asr-flash",
+      "source_id": "alibaba/qwen-audio-3.1-asr-flash",
+      "source_metadata": {
+        "name": "Qwen-Audio-3.1-ASR Flash",
+        "description": "Hosted speech recognition model with dialect support, text polishing and speaker diarization for audio up to 5 minutes",
+        "family": "qwen-asr-flash",
+        "release_date": "2026-09-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-alibaba-qwen-audio-3-1-tts-flash",
+      "source_id": "alibaba/qwen-audio-3.1-tts-flash",
+      "source_metadata": {
+        "name": "Qwen-Audio-3.1-TTS Flash",
+        "description": "Low-latency hosted text-to-speech model for real-time voice apps",
+        "family": "qwen-tts-flash",
+        "release_date": "2026-10-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-alibaba-qwen-audio-3-1-tts-plus",
+      "source_id": "alibaba/qwen-audio-3.1-tts-plus",
+      "source_metadata": {
+        "name": "Qwen-Audio-3.1-TTS Plus",
+        "description": "Quality-first hosted text-to-speech model for content creation and dubbing",
+        "family": "qwen-tts-plus",
+        "release_date": "2026-10-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -630,7 +768,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -677,7 +815,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -729,7 +867,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -776,7 +914,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -823,7 +961,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -869,7 +1007,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -920,7 +1058,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -971,7 +1109,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1022,7 +1160,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1073,7 +1211,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1124,7 +1262,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1175,7 +1313,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1226,7 +1364,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1277,7 +1415,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1328,7 +1466,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1379,7 +1517,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1425,7 +1563,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1479,7 +1617,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1525,7 +1663,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1576,7 +1714,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1627,7 +1765,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1680,7 +1818,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1733,7 +1871,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1780,7 +1918,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1833,7 +1971,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1886,7 +2024,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1939,7 +2077,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -1992,7 +2130,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2045,7 +2183,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2095,7 +2233,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2145,7 +2283,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2191,7 +2329,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2237,7 +2375,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2286,7 +2424,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2335,7 +2473,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2381,7 +2519,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2427,7 +2565,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2475,7 +2613,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2523,7 +2661,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2572,7 +2710,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2621,7 +2759,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2670,7 +2808,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2719,7 +2857,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2775,7 +2913,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2833,7 +2971,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2884,7 +3022,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2932,7 +3070,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -2981,7 +3119,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3030,7 +3168,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3078,7 +3216,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3125,7 +3263,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3171,7 +3309,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3218,7 +3356,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3265,7 +3403,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3311,7 +3449,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3357,7 +3495,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3408,7 +3546,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3456,7 +3594,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3504,7 +3642,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3552,7 +3690,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3603,7 +3741,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3649,7 +3787,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3695,7 +3833,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3741,7 +3879,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3792,7 +3930,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3843,7 +3981,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3894,7 +4032,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3945,7 +4083,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -3996,7 +4134,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4047,7 +4185,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4098,7 +4236,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4144,7 +4282,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4195,7 +4333,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4247,7 +4385,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4299,7 +4437,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4351,7 +4489,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4403,7 +4541,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4455,7 +4593,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4507,7 +4645,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4558,7 +4696,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4610,7 +4748,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4661,7 +4799,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4713,7 +4851,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4760,7 +4898,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4812,7 +4950,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4864,7 +5002,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4911,7 +5049,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -4958,7 +5096,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5005,7 +5143,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5057,7 +5195,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5105,7 +5243,54 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-black-forest-labs-flux-3-1-image",
+      "source_id": "black-forest-labs/flux-3.1-image",
+      "source_metadata": {
+        "name": "FLUX 3.1 Image",
+        "description": "Image generation and editing model up to 4K with fast and quality modes, masks, bounding boxes and up to ten references",
+        "family": "flux",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5152,7 +5337,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5199,7 +5384,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5246,7 +5431,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5293,7 +5478,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5340,7 +5525,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5405,7 +5590,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5453,7 +5638,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5502,7 +5687,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5548,7 +5733,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5599,7 +5784,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5645,7 +5830,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5692,7 +5877,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5739,7 +5924,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5786,7 +5971,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5841,7 +6026,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5891,7 +6076,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5940,7 +6125,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -5995,7 +6180,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6045,7 +6230,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6092,7 +6277,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6139,7 +6324,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6186,7 +6371,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6233,7 +6418,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6285,7 +6470,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6336,7 +6521,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6388,7 +6573,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6439,7 +6624,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6485,7 +6670,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6531,7 +6716,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6594,7 +6779,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6657,7 +6842,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6708,7 +6893,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6759,7 +6944,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6810,7 +6995,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6861,7 +7046,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6908,7 +7093,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -6955,7 +7140,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7002,7 +7187,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7049,7 +7234,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7096,7 +7281,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7143,7 +7328,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7190,7 +7375,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7241,7 +7426,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7287,7 +7472,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7333,7 +7518,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7379,7 +7564,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7425,7 +7610,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7471,7 +7656,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7517,7 +7702,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7563,7 +7748,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7614,7 +7799,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7665,7 +7850,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7716,7 +7901,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7767,7 +7952,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7813,7 +7998,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7859,7 +8044,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7905,7 +8090,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -7957,7 +8142,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8008,7 +8193,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8059,7 +8244,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8110,7 +8295,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8161,7 +8346,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8212,7 +8397,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8263,7 +8448,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8314,7 +8499,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8366,7 +8551,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8412,7 +8597,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8458,7 +8643,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8504,7 +8689,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8550,7 +8735,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8596,7 +8781,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8642,7 +8827,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8688,7 +8873,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8734,7 +8919,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8780,7 +8965,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8827,7 +9012,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8874,7 +9059,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8921,7 +9106,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -8974,7 +9159,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9025,7 +9210,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9076,7 +9261,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9123,7 +9308,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9169,7 +9354,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9215,7 +9400,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9266,7 +9451,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9312,7 +9497,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9358,7 +9543,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9405,7 +9590,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9451,7 +9636,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9505,7 +9690,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9556,7 +9741,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9606,7 +9791,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9656,7 +9841,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9706,7 +9891,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9756,7 +9941,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9805,7 +9990,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9851,7 +10036,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9897,7 +10082,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9943,7 +10128,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -9993,7 +10178,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10043,7 +10228,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10093,7 +10278,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10143,7 +10328,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10193,7 +10378,104 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-google-gemini-4-live",
+      "source_id": "google/gemini-4-live",
+      "source_metadata": {
+        "name": "Gemini 4 Live",
+        "description": "Real-time Live API voice model with a fast default mode and configurable background reasoning",
+        "family": "gemini-live",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-google-gemini-4-live-translate",
+      "source_id": "google/gemini-4-live-translate",
+      "source_metadata": {
+        "name": "Gemini 4 Live Translate",
+        "description": "Real-time speech-to-speech translation model for more than 70 languages on the Live API",
+        "family": "gemini-live-translate",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 16384,
+          "input": null,
+          "output": 16384
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10243,7 +10525,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10293,7 +10575,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10343,7 +10625,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10393,7 +10675,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10441,7 +10723,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10490,7 +10772,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10539,7 +10821,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10588,7 +10870,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10639,7 +10921,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10690,7 +10972,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10743,7 +11025,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10796,7 +11078,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10844,7 +11126,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10892,7 +11174,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10938,7 +11220,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -10984,7 +11266,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11030,7 +11312,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11078,7 +11360,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11126,7 +11408,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11174,7 +11456,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11225,7 +11507,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11276,7 +11558,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11324,7 +11606,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11373,7 +11655,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11419,7 +11701,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11465,7 +11747,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11516,7 +11798,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11567,7 +11849,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11618,7 +11900,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11664,7 +11946,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11710,7 +11992,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11756,7 +12038,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11803,7 +12085,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11849,7 +12131,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11900,7 +12182,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11946,7 +12228,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -11999,7 +12281,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12050,7 +12332,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12101,7 +12383,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12149,7 +12431,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12201,7 +12483,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12248,7 +12530,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12295,7 +12577,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12341,7 +12623,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12387,7 +12669,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12438,7 +12720,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12489,7 +12771,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12540,7 +12822,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12591,7 +12873,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12637,7 +12919,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12683,7 +12965,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12729,7 +13011,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12786,7 +13068,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12837,7 +13119,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12884,7 +13166,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12931,7 +13213,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -12983,7 +13265,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13030,7 +13312,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13082,7 +13364,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13134,7 +13416,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13186,7 +13468,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13238,7 +13520,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13290,7 +13572,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13337,7 +13619,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13385,7 +13667,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13433,7 +13715,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13480,7 +13762,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13527,7 +13809,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13574,7 +13856,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13622,7 +13904,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13670,7 +13952,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13717,7 +13999,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13763,7 +14045,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13809,7 +14091,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13862,7 +14144,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13915,7 +14197,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -13973,7 +14255,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14025,7 +14307,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14074,7 +14356,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14125,7 +14407,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14176,7 +14458,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14227,7 +14509,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14274,7 +14556,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14325,7 +14607,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14371,7 +14653,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14423,7 +14705,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14469,7 +14751,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14515,7 +14797,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14566,7 +14848,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14617,7 +14899,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14669,7 +14951,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14721,7 +15003,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14772,7 +15054,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14823,7 +15105,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14879,7 +15161,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -14926,7 +15208,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15005,7 +15287,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15058,7 +15340,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15104,7 +15386,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15165,7 +15447,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15225,7 +15507,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15278,7 +15560,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15331,7 +15613,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15378,7 +15660,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15425,7 +15707,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15472,7 +15754,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15519,7 +15801,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15577,7 +15859,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15635,7 +15917,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15681,7 +15963,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15727,7 +16009,53 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-microsoft-mai-transcribe-2-5",
+      "source_id": "microsoft/mai-transcribe-2.5",
+      "source_metadata": {
+        "name": "MAI-Transcribe-2.5",
+        "description": "Multilingual speech-to-text model across 65 languages with diarization, word timestamps and keyword biasing",
+        "family": "mai-transcribe",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15773,7 +16101,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15819,7 +16147,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15865,7 +16193,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15911,7 +16239,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -15963,7 +16291,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16021,7 +16349,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16072,7 +16400,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16123,7 +16451,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16176,7 +16504,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16227,7 +16555,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16278,7 +16606,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16330,7 +16658,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16381,7 +16709,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16432,7 +16760,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16505,7 +16833,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16559,7 +16887,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16625,7 +16953,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16691,7 +17019,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16745,7 +17073,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16794,7 +17122,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16846,7 +17174,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16893,7 +17221,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16940,7 +17268,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -16979,7 +17307,7 @@
         "limits": {
           "context": 1000000,
           "input": null,
-          "output": 512000
+          "output": 524288
         },
         "reported_open_weights": true,
         "reported_license": null,
@@ -16993,7 +17321,54 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-minimax-minimax-m4",
+      "source_id": "minimax/MiniMax-M4",
+      "source_metadata": {
+        "name": "MiniMax-M4",
+        "description": "MiniMax flagship natively multimodal model for long-horizon coding and agentic tasks",
+        "family": "minimax-m",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17039,7 +17414,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17085,7 +17460,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17131,7 +17506,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17182,7 +17557,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17228,7 +17603,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17274,7 +17649,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17320,7 +17695,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17366,7 +17741,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17412,7 +17787,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17458,7 +17833,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17504,7 +17879,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17550,7 +17925,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17602,7 +17977,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17654,7 +18029,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17706,7 +18081,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17757,7 +18132,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17804,7 +18179,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17856,7 +18231,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17904,7 +18279,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -17957,7 +18332,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18005,7 +18380,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18051,7 +18426,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18100,7 +18475,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18149,7 +18524,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18196,7 +18571,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18247,7 +18622,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18299,7 +18674,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18351,7 +18726,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18403,7 +18778,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18454,7 +18829,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18500,7 +18875,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18546,7 +18921,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18597,7 +18972,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18643,7 +19018,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18694,7 +19069,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18740,7 +19115,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18786,7 +19161,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18837,7 +19212,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18895,7 +19270,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18946,7 +19321,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -18997,7 +19372,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19048,7 +19423,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19101,7 +19476,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19154,7 +19529,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19200,7 +19575,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19246,7 +19621,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19293,7 +19668,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19356,7 +19731,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19409,7 +19784,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19471,7 +19846,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19533,7 +19908,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19584,7 +19959,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19635,7 +20010,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19686,7 +20061,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19737,7 +20112,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19788,7 +20163,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19841,7 +20216,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19893,7 +20268,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19944,7 +20319,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -19995,7 +20370,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20046,7 +20421,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20097,7 +20472,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20149,7 +20524,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20201,7 +20576,59 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-nvidia-nemotron-3-5-rerank-1b",
+      "source_id": "nvidia/nemotron-3.5-rerank-1b",
+      "source_metadata": {
+        "name": "Nemotron 3.5 Rerank 1B",
+        "description": "Small multimodal reranking model that scores text or document-image passages against a query",
+        "family": "nemotron-rerank",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "OpenMDW-1.1",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16"
+          }
+        ]
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20253,7 +20680,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20304,7 +20731,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20357,7 +20784,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20409,7 +20836,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20460,7 +20887,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20511,7 +20938,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20558,7 +20985,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20604,7 +21031,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20651,7 +21078,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20698,7 +21125,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20747,7 +21174,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20796,7 +21223,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20842,7 +21269,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20891,7 +21318,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20939,7 +21366,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -20986,7 +21413,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21034,7 +21461,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21082,7 +21509,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21130,7 +21557,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21178,7 +21605,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21226,7 +21653,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21274,7 +21701,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21322,7 +21749,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21370,7 +21797,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21418,7 +21845,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21465,7 +21892,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21512,7 +21939,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21559,7 +21986,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21607,7 +22034,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21655,7 +22082,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21702,7 +22129,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21751,7 +22178,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21800,7 +22227,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21849,7 +22276,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21898,7 +22325,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21947,7 +22374,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -21994,7 +22421,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22041,7 +22468,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22088,7 +22515,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22134,7 +22561,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22180,7 +22607,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22226,7 +22653,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22272,7 +22699,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22318,7 +22745,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22364,7 +22791,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22415,7 +22842,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22468,7 +22895,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22521,7 +22948,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22579,7 +23006,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22635,7 +23062,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22687,7 +23114,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22734,7 +23161,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22787,7 +23214,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22835,7 +23262,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22884,7 +23311,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22936,7 +23363,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -22988,7 +23415,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23039,7 +23466,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23090,7 +23517,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23141,7 +23568,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23192,7 +23619,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23243,7 +23670,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23300,7 +23727,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23351,7 +23778,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23407,7 +23834,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23469,7 +23896,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23516,7 +23943,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23563,7 +23990,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23632,7 +24059,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23678,7 +24105,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23724,7 +24151,101 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-recraft-recraft-v2",
+      "source_id": "recraft/recraft-v2",
+      "source_metadata": {
+        "name": "Recraft V2",
+        "description": "Recraft V2 (20B) raster model for low-cost icons and minimal, textured illustrations",
+        "family": "recraft",
+        "release_date": "2024-03-13",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-recraft-recraft-v2-vector",
+      "source_id": "recraft/recraft-v2-vector",
+      "source_metadata": {
+        "name": "Recraft V2 Vector",
+        "description": "Recraft V2 (20B) model that generates SVG icons and minimal vector illustrations",
+        "family": "recraft",
+        "release_date": "2024-03-13",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23771,7 +24292,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23818,7 +24339,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23865,7 +24386,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23912,7 +24433,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -23959,7 +24480,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24006,7 +24527,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24053,7 +24574,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24100,7 +24621,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24147,7 +24668,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24194,7 +24715,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24241,7 +24762,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24287,7 +24808,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24334,7 +24855,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24381,7 +24902,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24428,7 +24949,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24475,7 +24996,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24522,7 +25043,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24569,7 +25090,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24616,7 +25137,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24683,7 +25204,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24736,7 +25257,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24782,7 +25303,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24828,7 +25349,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24879,7 +25400,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -24934,7 +25455,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25001,7 +25522,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25068,7 +25589,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25116,7 +25637,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25163,7 +25684,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25211,7 +25732,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25259,7 +25780,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25310,7 +25831,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25361,7 +25882,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25412,7 +25933,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25463,7 +25984,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25514,7 +26035,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25565,7 +26086,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25616,7 +26137,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25668,7 +26189,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25719,7 +26240,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25770,7 +26291,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25821,7 +26342,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25872,7 +26393,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25923,7 +26444,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -25970,7 +26491,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26017,7 +26538,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26064,7 +26585,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26111,7 +26632,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26163,7 +26684,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26211,7 +26732,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26259,7 +26780,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26306,7 +26827,102 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-subquadratic-subq-savant-1-4",
+      "source_id": "subquadratic/subq-savant-1.4",
+      "source_metadata": {
+        "name": "SubQ Savant 1.4",
+        "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+        "family": "subq-savant",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 4194304,
+          "input": null,
+          "output": 4194304
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-subquadratic-subq-snap-1-2",
+      "source_id": "subquadratic/subq-snap-1.2",
+      "source_metadata": {
+        "name": "SubQ Snap 1.2",
+        "description": "Subquadratic's long-context decision model that returns calibrated probabilities for typed yes/no, choice and score questions about text and images",
+        "family": "subq-snap",
+        "release_date": "2026-11-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 393216,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26357,7 +26973,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26410,7 +27026,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26474,7 +27090,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26521,7 +27137,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26572,7 +27188,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26623,7 +27239,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26674,7 +27290,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26736,7 +27352,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26798,7 +27414,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26860,7 +27476,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26912,7 +27528,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -26964,7 +27580,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27010,7 +27626,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27056,7 +27672,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27107,7 +27723,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27158,7 +27774,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27209,7 +27825,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27260,7 +27876,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27311,7 +27927,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27372,7 +27988,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27439,7 +28055,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27490,7 +28106,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27541,7 +28157,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27592,7 +28208,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27641,7 +28257,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27688,7 +28304,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27735,7 +28351,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27782,7 +28398,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27833,7 +28449,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27884,7 +28500,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27930,7 +28546,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -27983,7 +28599,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28036,7 +28652,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28089,7 +28705,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28135,7 +28751,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28181,7 +28797,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28227,7 +28843,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28273,7 +28889,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28319,7 +28935,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28365,7 +28981,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28411,7 +29027,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28457,7 +29073,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28505,7 +29121,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28556,7 +29172,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28603,7 +29219,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28650,7 +29266,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28697,7 +29313,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28745,7 +29361,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28791,7 +29407,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28838,7 +29454,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28886,7 +29502,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28933,7 +29549,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -28979,7 +29595,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29027,7 +29643,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29073,7 +29689,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29119,7 +29735,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29170,7 +29786,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29216,7 +29832,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29262,7 +29878,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29308,7 +29924,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29362,7 +29978,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29414,7 +30030,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29461,7 +30077,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29512,7 +30128,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29558,7 +30174,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29604,7 +30220,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29655,7 +30271,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29709,7 +30325,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29758,7 +30374,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29807,7 +30423,7 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",
@@ -29853,7 +30469,59 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02",
+      "last_seen_at": "2026-12-04",
+      "review_required": [
+        "official_identity",
+        "model_boundary",
+        "license_evidence",
+        "source_model",
+        "model_access_score"
+      ]
+    },
+    {
+      "id": "model-zhipuai-glm-ocr",
+      "source_id": "zhipuai/glm-ocr",
+      "source_metadata": {
+        "name": "GLM-OCR",
+        "description": "Lightweight OCR model for parsing document and image layouts into text and Markdown",
+        "family": "glm-ocr",
+        "release_date": "2026-02-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "pdf",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/zai-org/GLM-OCR"
+          }
+        ]
+      },
+      "status": "provisional",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
         "model_boundary",

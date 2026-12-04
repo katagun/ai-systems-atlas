@@ -153,6 +153,9 @@ models,model-alibaba-happyhorse-1-1,imported_source,HappyHorse-1.1,,,alibaba/hap
 models,model-alibaba-qwen-audio-3-0-asr-flash,imported_source,Qwen-Audio-3.0-ASR Flash,,,alibaba/qwen-audio-3.0-asr-flash,
 models,model-alibaba-qwen-audio-3-0-tts-flash,imported_source,Qwen-Audio-3.0-TTS Flash,,,alibaba/qwen-audio-3.0-tts-flash,
 models,model-alibaba-qwen-audio-3-0-tts-plus,imported_source,Qwen-Audio-3.0-TTS Plus,,,alibaba/qwen-audio-3.0-tts-plus,
+models,model-alibaba-qwen-audio-3-1-asr-flash,imported_source,Qwen-Audio-3.1-ASR Flash,,,alibaba/qwen-audio-3.1-asr-flash,
+models,model-alibaba-qwen-audio-3-1-tts-flash,imported_source,Qwen-Audio-3.1-TTS Flash,,,alibaba/qwen-audio-3.1-tts-flash,
+models,model-alibaba-qwen-audio-3-1-tts-plus,imported_source,Qwen-Audio-3.1-TTS Plus,,,alibaba/qwen-audio-3.1-tts-plus,
 models,model-alibaba-qwen-flash,imported_source,Qwen Flash,,,alibaba/qwen-flash,
 models,model-alibaba-qwen-image,imported_source,Qwen-Image,,,alibaba/qwen-image,
 models,model-alibaba-qwen-image-2-1,reviewed,Qwen-Image-2.1,image_generation_model,,alibaba/qwen-image-2.1,2026-10-06
@@ -338,6 +341,7 @@ models,model-black-forest-labs-flux-2-klein-4b,imported_source,FLUX.2 [klein] 4B
 models,model-black-forest-labs-flux-2-klein-9b,imported_source,FLUX.2 [klein] 9B,,,black-forest-labs/flux-2-klein-9b,
 models,model-black-forest-labs-flux-2-max,imported_source,FLUX.2 [max],,,black-forest-labs/flux-2-max,
 models,model-black-forest-labs-flux-2-pro,imported_source,FLUX.2 [pro],,,black-forest-labs/flux-2-pro,
+models,model-black-forest-labs-flux-3-1-image,imported_source,FLUX 3.1 Image,,,black-forest-labs/flux-3.1-image,
 models,model-black-forest-labs-flux-3-image,imported_source,FLUX 3 Image,,,black-forest-labs/flux-3-image,
 models,model-black-forest-labs-flux-3-image-klein,imported_source,FLUX 3 Image Klein,,,black-forest-labs/flux-3-image-klein,
 models,model-black-forest-labs-flux-3-video,imported_source,FLUX 3 Video,,,black-forest-labs/flux-3-video,
@@ -525,6 +529,8 @@ models,model-google-gemini-3-pro-preview,reviewed,Gemini 3 Pro Preview,multimoda
 models,model-google-gemini-4-argon,reviewed,Gemini 4 Argon,multimodal_language_model,,,2026-09-30
 models,model-google-gemini-4-carbon,imported_source,Gemini 4 Carbon,,,google/gemini-4-carbon,
 models,model-google-gemini-4-hydrogen,imported_source,Gemini 4 Hydrogen,,,google/gemini-4-hydrogen,
+models,model-google-gemini-4-live,imported_source,Gemini 4 Live,,,google/gemini-4-live,
+models,model-google-gemini-4-live-translate,imported_source,Gemini 4 Live Translate,,,google/gemini-4-live-translate,
 models,model-google-gemini-4-neon,imported_source,Gemini 4 Neon,,,google/gemini-4-neon,
 models,model-google-gemini-decision-1,imported_source,Gemini Decision 1,,,google/gemini-decision-1,
 models,model-google-gemini-embedding-001,imported_source,Gemini Embedding 001,,,google/gemini-embedding-001,
@@ -680,6 +686,7 @@ models,model-microsoft-mai-image-2-7,imported_source,MAI-Image-2.7,,,microsoft/m
 models,model-microsoft-mai-image-2-7-flash,imported_source,MAI-Image-2.7-Flash,,,microsoft/mai-image-2.7-flash,
 models,model-microsoft-mai-transcribe-1-5,imported_source,MAI-Transcribe-1.5,,,microsoft/mai-transcribe-1.5,
 models,model-microsoft-mai-transcribe-2,imported_source,MAI-Transcribe-2,,,microsoft/mai-transcribe-2,
+models,model-microsoft-mai-transcribe-2-5,imported_source,MAI-Transcribe-2.5,,,microsoft/mai-transcribe-2.5,
 models,model-microsoft-mai-voice-2,imported_source,MAI-Voice-2,,,microsoft/mai-voice-2,
 models,model-microsoft-mai-voice-2-1,imported_source,MAI-Voice-2.1,,,microsoft/mai-voice-2.1,
 models,model-microsoft-mai-voice-2-1-flash,imported_source,MAI-Voice-2.1-Flash,,,microsoft/mai-voice-2.1-flash,
@@ -720,6 +727,7 @@ models,model-minimax-minimax-m2-her,imported_source,MiniMax-M2 Her,,,minimax/Min
 models,model-minimax-minimax-m3,reviewed,MiniMax-M3,multimodal_language_model,,minimax/MiniMax-M3,2026-09-16
 models,model-minimax-minimax-m3-1-flash,imported_source,MiniMax-M3.1-Flash,,,minimax/MiniMax-M3.1-Flash,
 models,model-minimax-minimax-m3-1-flash-preview,imported_source,MiniMax-M3.1-Flash-Preview,,,minimax/MiniMax-M3.1-Flash-Preview,
+models,model-minimax-minimax-m4,imported_source,MiniMax-M4,,,minimax/MiniMax-M4,
 models,model-minimax-minimax-text-01,imported_source,MiniMax Text 01 (MiniMax),,,minimax/MiniMax-Text-01,
 models,model-minimax-speech-02-hd,imported_source,Speech 02 HD,,,minimax/speech-02-hd,
 models,model-minimax-speech-02-turbo,imported_source,Speech 02 Turbo,,,minimax/speech-02-turbo,
@@ -837,6 +845,7 @@ models,model-nvidia-nemotron-3-5-content-safety,reviewed,Nemotron 3.5 Content Sa
 models,model-nvidia-nemotron-3-5-embed-1b,imported_source,Nemotron 3.5 Embed 1B,,,nvidia/nemotron-3.5-embed-1b,
 models,model-nvidia-nemotron-3-5-embed-8b,imported_source,Nemotron 3.5 Embed 8B,,,nvidia/nemotron-3.5-embed-8b,
 models,model-nvidia-nemotron-3-5-lightning,reviewed,Nemotron 3.5 Lightning 30B A3B,language_model,,nvidia/nemotron-3.5-lightning,2026-09-18
+models,model-nvidia-nemotron-3-5-rerank-1b,imported_source,Nemotron 3.5 Rerank 1B,,,nvidia/nemotron-3.5-rerank-1b,
 models,model-nvidia-nemotron-3-5-rerank-8b,imported_source,Nemotron 3.5 Rerank 8B,,,nvidia/nemotron-3.5-rerank-8b,
 models,model-nvidia-nemotron-3-5-super-120b-a12b,imported_source,Nemotron 3.5 Super 120B A12B,,,nvidia/nemotron-3.5-super-120b-a12b,
 models,model-nvidia-nemotron-3-5-super-vl-120b-a12b,imported_source,Nemotron 3.5 Super VL 120B A12B,,,nvidia/nemotron-3.5-super-vl-120b-a12b,
@@ -1000,6 +1009,8 @@ models,model-quiverai-arrow-2-telos,imported_source,Arrow 2 Telos,,,quiverai/arr
 models,model-radixark-daisyrose-27b,imported_source,DaisyRose-27B,,,radixark/daisyrose-27b,
 models,model-recraft-recraft-creative-upscale,imported_source,Recraft Creative Upscale,,,recraft/recraft-creative-upscale,
 models,model-recraft-recraft-crisp-upscale,imported_source,Recraft Crisp Upscale,,,recraft/recraft-crisp-upscale,
+models,model-recraft-recraft-v2,imported_source,Recraft V2,,,recraft/recraft-v2,
+models,model-recraft-recraft-v2-vector,imported_source,Recraft V2 Vector,,,recraft/recraft-v2-vector,
 models,model-recraft-recraft-v3,imported_source,Recraft V3,,,recraft/recraft-v3,
 models,model-recraft-recraft-v3-vector,imported_source,Recraft V3 Vector,,,recraft/recraft-v3-vector,
 models,model-recraft-recraft-v4,imported_source,Recraft V4,,,recraft/recraft-v4,
@@ -1064,6 +1075,8 @@ models,model-stepfun-step-3-7-flash,reviewed,Step 3.7 Flash,multimodal_language_
 models,model-stepfun-step-5,imported_source,Step 5,,,stepfun/step-5,
 models,model-stepfun-step-5-preview,reviewed,Step 5 Preview,multimodal_language_model,,stepfun/step-5-preview,2026-09-22
 models,model-stepfun-stepaudio-2-5-chat,imported_source,StepAudio 2.5 Chat,,,stepfun/stepaudio-2.5-chat,
+models,model-subquadratic-subq-savant-1-4,imported_source,SubQ Savant 1.4,,,subquadratic/subq-savant-1.4,
+models,model-subquadratic-subq-snap-1-2,imported_source,SubQ Snap 1.2,,,subquadratic/subq-snap-1.2,
 models,model-surogate-rune-26b-a4b,imported_source,Rune 26B-A4B,,,surogate/rune-26b-a4b,
 models,model-swiss-ai-apertus-70b,reviewed,Apertus 70B,language_model,,swiss-ai/apertus-70b,2026-09-18
 models,model-swiss-ai-apertus-8b,reviewed,Apertus 8B,language_model,,swiss-ai/apertus-8b,2026-09-18
@@ -1199,6 +1212,7 @@ models,model-zhipuai-glm-5-turbo,reviewed,GLM-5-Turbo,language_model,,zhipuai/gl
 models,model-zhipuai-glm-5v-turbo,reviewed,GLM-5V-Turbo,multimodal_language_model,,zhipuai/glm-5v-turbo,2026-09-18
 models,model-zhipuai-glm-asr-2512,imported_source,GLM-ASR-2512,,,zhipuai/glm-asr-2512,
 models,model-zhipuai-glm-image,reviewed,GLM-Image,image_generation_model,,zhipuai/glm-image,2026-10-06
+models,model-zhipuai-glm-ocr,imported_source,GLM-OCR,,,zhipuai/glm-ocr,
 packs,agent-toolkit,reviewed,agent-toolkit,marketplace,active,,2026-09-17
 packs,agentic-project-management,reviewed,Agentic Project Management,process_kit,active,,2026-10-07
 packs,ai-berkshire,reviewed,AI Berkshire,skills_bundle,active,,2026-09-25
