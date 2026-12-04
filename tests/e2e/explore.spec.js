@@ -75,8 +75,7 @@ test("exact combinations sum to the reviewed population with one row per release
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/?view=explore");
-  const note = await page.locator("#explore-data-note").textContent();
-  const total = Number(note.match(/(\d+) reviewed releases/)[1]);
+  await expect(page.locator("#explore-data-note")).toContainText(`${models.length} reviewed releases`);
   const names = Object.fromEntries(taxonomy.model_distribution_modes.map(mode => [mode.name, mode.id]));
   const rows = await page.locator(".access-combos-section tbody tr").evaluateAll(items => items.map(item => ({
     label: item.querySelector("th").textContent,
@@ -95,7 +94,7 @@ test("exact combinations sum to the reviewed population with one row per release
     expect(count).toBe(expected.length);
     sum += count;
   }
-  expect(sum).toBe(total);
+  expect(sum).toBe(models.length);
   expect(errors).toEqual([]);
 });
 

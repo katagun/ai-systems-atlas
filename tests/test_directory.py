@@ -4,6 +4,7 @@ import json
 import math
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,6 +92,18 @@ class DirectoryTests(unittest.TestCase):
             if model["license_review_status"] != "verified":
                 self.assertTrue(model["license_note"], model["id"])
                 self.assertTrue(model["license_evidence"], model["id"])
+
+    def test_hugging_face_model_license_file_urls_are_commit_pinned(self) -> None:
+        for model in self.models["models"]:
+            for evidence in model["license_evidence"]:
+                url = urlsplit(evidence["url"])
+                parts = url.path.strip("/").split("/")
+                if (
+                    url.hostname == "huggingface.co"
+                    and len(parts) >= 5
+                    and parts[2] in {"blob", "resolve"}
+                ):
+                    self.assertRegex(parts[3], r"^[0-9a-f]{40}$", evidence["url"])
 
     def test_projects_have_unique_ids_and_reviewed_source_models(self) -> None:
         projects = self.document["projects"]
