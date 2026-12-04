@@ -169,6 +169,30 @@ class AnalysisExportsTest(unittest.TestCase):
         }
         self.assertEqual(got_scored, scored)
 
+    def test_exports_declaration_and_pinned_license_evidence(self) -> None:
+        models = {model["id"]: model for model in self.catalog["models.json"]["models"]}
+        xiaomi = "model-xiaomi-mimo-v2-6-flash"
+        qwen = "model-alibaba-qwen3-embedding-8b"
+        licenses = {
+            row["record_id"]: row
+            for row in self.tables["material_licenses"][1]
+            if row["record_id"] in {xiaomi, qwen}
+        }
+        evidence = {
+            row["record_id"]: row
+            for row in self.tables["evidence"][1]
+            if row["record_id"] in {xiaomi, qwen}
+        }
+
+        self.assertEqual("declared", licenses[xiaomi]["license_review_status"])
+        self.assertEqual("true", evidence[xiaomi]["declaration_only"])
+        self.assertEqual("verified", licenses[qwen]["license_review_status"])
+        self.assertEqual("hub_blob", evidence[qwen]["kind"])
+        for field in ("immutable_url", "repo", "revision", "content_sha256"):
+            self.assertEqual(
+                models[qwen]["license_evidence"][0][field], evidence[qwen][field]
+            )
+
     def test_record_totals_do_not_come_from_child_rows(self) -> None:
         spine_ids = {(r["collection"], r["record_id"]) for r in self.records}
         for table in (

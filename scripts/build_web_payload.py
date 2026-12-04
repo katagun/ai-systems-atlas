@@ -465,6 +465,8 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                 if field in record:
                     entry[field] = project_boot_items(record[field], keys_by_status)
             if collection == "models":
+                if record.get("license_review_status") == "declared":
+                    entry["license_review_status"] = "declared"
                 # Every model row, reviewed or imported, boots with only the card
                 # metadata; the full models.dev block (capabilities, limits, links,
                 # weights) arrives with the record's detail.
@@ -525,7 +527,7 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
             }
         )
 
-        for record in records:
+        for record, entry in zip(records, entries, strict=True):
             if collection == "models" and record.get("review_status") == "imported":
                 continue
             detail = {
@@ -537,6 +539,8 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                 detail["score"] = record["score"]
             if collection == "models":
                 detail["source_metadata"] = record["source_metadata"]
+                if "license_review_status" in entry:
+                    detail.pop("license_review_status")
             payloads[f"app/detail/{kind}/{record['id']}.json"] = dumps(detail)
     payloads["app/model-source-details.json"] = dumps(model_source_details)
     return payloads

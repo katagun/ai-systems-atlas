@@ -11,7 +11,8 @@ model_distributions,record_id,string,Reviewed model id; joins records.
 model_distributions,distribution_mode,string,One distribution mode the release is reviewed as using.
 material_licenses,collection,string,Published collection the record belongs to.
 material_licenses,record_id,string,Record id; joins records.
-material_licenses,license_id,string,One reviewed material license identifier on the record.
+material_licenses,license_id,string,One recorded material license identifier on the record.
+material_licenses,license_review_status,string,License evidence status where recorded.
 score_dimensions,collection,string,Published collection the record belongs to.
 score_dimensions,record_id,string,Scored record id; joins records.
 score_dimensions,score_profile,string,Score profile the dimensions belong to.
@@ -21,11 +22,16 @@ evidence,collection,string,Published collection the record belongs to.
 evidence,record_id,string,Record id; joins records.
 evidence,license_id,string,License identifier the evidence item covers.
 evidence,scope,string,"Component, path, documentation, assets, or product terms covered."
-evidence,kind,string,git_blob or web_terms.
+evidence,kind,string,"git_blob, hub_blob, or web_terms."
 evidence,url,string,Authoritative URL of the evidence.
-evidence,path,string,Repository path for git_blob evidence; empty otherwise.
+evidence,path,string,File path for git_blob or hub_blob evidence; empty otherwise.
 evidence,blob_sha,string,Git blob SHA for git_blob evidence; empty otherwise.
 evidence,verified_at,string,Evidence verification date where the item carries one; empty otherwise.
+evidence,immutable_url,string,Immutable file or Git blob URL where recorded.
+evidence,repo,string,Publisher repository ID for hub_blob evidence.
+evidence,revision,string,Full publisher commit SHA for hub_blob evidence.
+evidence,content_sha256,string,SHA-256 of the file bytes for hub_blob evidence.
+evidence,declaration_only,string,True when the source only declares a license.
 data_dictionary,table,string,Export table the column belongs to.
 data_dictionary,column,string,Column name as it appears in the CSV header.
 data_dictionary,type,string,Value type.

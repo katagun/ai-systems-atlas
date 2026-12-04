@@ -1635,6 +1635,10 @@
       "name": "License evidence verified"
     },
     {
+      "id": "declared",
+      "name": "Publisher-declared license"
+    },
+    {
       "id": "review_required",
       "name": "License evidence needs review"
     }

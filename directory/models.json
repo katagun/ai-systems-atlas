@@ -2223,14 +2223,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The Qwen team's announcement states the Qwen3 Embedding series is open-sourced under Apache 2.0, and the Qwen/Qwen3-Embedding-8B repository carries an Apache License, Version 2.0 LICENSE file and declares license apache-2.0. No separate model-use terms were found on the pages read.",
+      "license_note": "The Qwen team's announcement identifies Apache 2.0 for the Qwen3 Embedding series. The publisher's model repository contains the Apache 2.0 LICENSE file scoped to the published Qwen3 Embedding 8B weights. Atlas re-read the file at the cited revision and pinned its SHA-256. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "Apache-2.0",
           "scope": "Qwen3-Embedding-8B weights published in Alibaba's Qwen Hugging Face repository",
-          "kind": "web_terms",
+          "kind": "hub_blob",
           "url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B/blob/1d8ad4ca9b3dd8059ad90a75d4983776a23d44af/LICENSE",
-          "verified_at": "2026-10-13"
+          "verified_at": "2026-12-04",
+          "repo": "Qwen/Qwen3-Embedding-8B",
+          "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B/resolve/1d8ad4ca9b3dd8059ad90a75d4983776a23d44af/LICENSE",
+          "content_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
         }
       ],
       "access_boundary": "This record represents the Qwen3-Embedding-8B checkpoint. The 0.6B and 4B siblings, the Qwen3-Reranker line, the Qwen3 language models the series is built on, and ModelScope mirror pages are separate boundaries.",
@@ -40936,7 +40941,7 @@
       "name": "MiMo-V2.6-Flash",
       "developer": "Xiaomi",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
-      "description": "Xiaomi's MiMo-V2.6-Flash, a 309-billion-parameter sparse-MoE omnimodal model with 15B active parameters and 1M context, released September 22, 2026, as MIT open weights with a first-party API. models.dev reports open weights as false, which contradicts the first-party announcement.",
+      "description": "Xiaomi's MiMo-V2.6-Flash, a 309-billion-parameter sparse-MoE omnimodal model with 15B active parameters and 1M context, released September 22, 2026, with downloadable weights, a publisher-declared MIT license, and a first-party API. models.dev reports open weights as false, which contradicts the first-party announcement.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "downloadable_weights",
@@ -40982,20 +40987,21 @@
         "MIT"
       ],
       "source_model": "open_source",
-      "license_review_status": "review_required",
-      "license_note": "Xiaomi's model card declares MIT for the published weight artifacts. The pinned revision exposes the declaration in its model-card metadata. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence. The repository still needs scoped license text for a verified classification.",
+      "license_review_status": "declared",
+      "license_note": "Xiaomi declares MIT in the pinned MiMo-V2.6-Flash-RL model card. The cited revision contains no separate license text for the released artifacts. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "Xiaomi's MIT declaration for the MiMo-V2.6-Flash-RL weights and associated model artifacts",
           "kind": "web_terms",
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92/README.md",
-          "verified_at": "2026-12-02"
+          "verified_at": "2026-12-04",
+          "declaration_only": true
         }
       ],
       "access_boundary": "This record represents the MiMo-V2.6-Flash-RL release announced September 22, 2026, a distinct efficiency tier of the MiMo-V2.6 line. The MiMo-V2.6-Pro sibling, the reviewed V2 and V2.5 records, and the Pro UltraSpeed serving mode are separate boundaries.",
       "strengths": [
-        "Fully open weights under a declared MIT grant with a technical report and RL harnesses",
+        "Downloadable weights with a publisher-declared MIT license, technical report, and RL harnesses",
         "A distinct efficiency tier that outperforms the reviewed V2.5-Pro on agent benchmarks at a lower price"
       ],
       "tradeoffs": [
@@ -41033,7 +41039,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-12-02"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-xiaomi-mimo-v2-6-pro",
