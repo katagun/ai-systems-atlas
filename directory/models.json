@@ -65,21 +65,26 @@
       ],
       "source_model": "mixed_source",
       "license_review_status": "verified",
-      "license_note": "The weights are governed by the Gemma terms of use because the release is built on Gemma 3; the repository-root MIT license file covers the repository code and software only. Both material licenses are recorded. The release is explicitly not safety-aligned and the v4.5 line supersedes this v4 release.",
+      "license_note": "The weights are governed by the Gemma terms of use because the release is built on Gemma 3; the repository-root MIT license file covers the repository code and software only. Both material licenses are recorded. The release is explicitly not safety-aligned and the v4.5 line supersedes this v4 release. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Gemma-Terms-of-Use",
           "scope": "Gemma-SEA-LION-v4-27B-IT weights built on the Gemma 3-27B base under Gemma terms of use",
           "kind": "web_terms",
-          "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
+          "url": "https://ai.google.dev/gemma/terms",
           "verified_at": "2026-12-04"
         },
         {
           "license_id": "MIT",
           "scope": "Repository-root LICENSE file covering the repository code and software, not the model weights",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT/blob/main/LICENSE",
-          "verified_at": "2026-09-22"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT/blob/81dcc29c47397035880e427b9bf9996254788f54/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "aisingapore/Gemma-SEA-LION-v4-27B-IT",
+          "revision": "81dcc29c47397035880e427b9bf9996254788f54",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT/resolve/81dcc29c47397035880e427b9bf9996254788f54/LICENSE",
+          "content_sha256": "151a54770b52e7f511ddfb7aae6f29ae6f0aef8ee119be5474270bed28e0c502"
         }
       ],
       "access_boundary": "This record represents the Gemma-SEA-LION-v4-27B-IT weight release post-trained in 2025 for Southeast Asian languages, a Gemma-3-27B-based instruct model. The Gemma base models, the base SEA-LION checkpoint, the v4.5 successor line, and independent hosts are separate boundaries.",
@@ -459,21 +464,26 @@
         {
           "kind": "web",
           "label": "GLM-5.3 License file inherited by Altar-1, with model-as-a-service security-review clause",
-          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
-          "verified_at": "2026-09-22"
+          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/LICENSE",
+          "verified_at": "2026-12-04"
         }
       ],
       "id": "model-aikido-altar-1",
       "license_evidence": [
         {
-          "kind": "web_terms",
+          "kind": "hub_blob",
           "license_id": "LicenseRef-GLM-5.3",
           "scope": "AikidoSec/altar-1 weights, configuration, tokenizer, and documentation by inheritance of the GLM-5.3 License; the Altar-1 repository ships no separate license file. Hosted Aikido products and services are governed separately.",
-          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
-          "verified_at": "2026-09-22"
+          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "zai-org/GLM-5.3",
+          "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/zai-org/GLM-5.3/resolve/ba32f8c19c8738e2c57c71798c601d477a7bf844/LICENSE",
+          "content_sha256": "96e1622099fc9d6b70c9760f007d99e66d7497eec636b63c60fe208401e9170c"
         }
       ],
-      "license_note": "The AikidoSec/altar-1 model card states the release inherits the GLM-5.3 license rather than shipping its own license file. The governing text is the zai-org/GLM-5.3 license granting use, copying, modification, distribution, deployment, and fine-tuning, but requiring any licensee operating a model-as-a-service business above 10 billion US dollars in aggregate affiliate revenue over any consecutive twelve months to pass a Z.AI security review before any commercial use. That gate breaks from an open-source posture, so the release is source-available rather than open source.",
+      "license_note": "The AikidoSec/altar-1 model card states the release inherits the GLM-5.3 license rather than shipping its own license file. The governing text is the zai-org/GLM-5.3 license granting use, copying, modification, distribution, deployment, and fine-tuning, but requiring any licensee operating a model-as-a-service business above 10 billion US dollars in aggregate affiliate revenue over any consecutive twelve months to pass a Z.AI security review before any commercial use. That gate breaks from an open-source posture, so the release is source-available rather than open source. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_review_status": "verified",
       "licenses": [
         "LicenseRef-GLM-5.3"
@@ -535,7 +545,7 @@
         "No versioning or deprecation posture is stated for the Altar line"
       ],
       "url": "https://huggingface.co/AikidoSec/altar-1",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-aleph-alpha-kolibri-1",
@@ -590,14 +600,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The Kolibri-1 model card states that \"The model weights are published by Aleph Alpha GmbH under Apache 2.0 license. The rights granted thereunder only apply to the weights and configuration files published in this repository. For the avoidance of doubt, any other artifacts not included in the repository are excluded from the license. The license especially does not extend to underlying code, model architecture, parameter settings or any training method.\" The repository ships the unmodified Apache License 2.0 text with no filled-in copyright line, and the card adds a General-Purpose AI Code of Practice point of contact for rightsholders. The card's Responsible Use section is guidance rather than a licence term: it opens by \"Acknowledging the permissive nature of the license under which the weights of Kolibri are released\" and asks users to refrain from unlawful use, so it adds no mandatory restriction to the artefacts the licence covers. The classification is of the published weights and configuration files, not of training code, data, or methods, which Aleph Alpha retains.",
+      "license_note": "The Kolibri-1 model card states that \"The model weights are published by Aleph Alpha GmbH under Apache 2.0 license. The rights granted thereunder only apply to the weights and configuration files published in this repository. For the avoidance of doubt, any other artifacts not included in the repository are excluded from the license. The license especially does not extend to underlying code, model architecture, parameter settings or any training method.\" The repository ships the unmodified Apache License 2.0 text with no filled-in copyright line, and the card adds a General-Purpose AI Code of Practice point of contact for rightsholders. The card's Responsible Use section is guidance rather than a licence term: it opens by \"Acknowledging the permissive nature of the license under which the weights of Kolibri are released\" and asks users to refrain from unlawful use, so it adds no mandatory restriction to the artefacts the licence covers. The classification is of the published weights and configuration files, not of training code, data, or methods, which Aleph Alpha retains. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "kind": "web_terms",
+          "kind": "hub_blob",
           "license_id": "Apache-2.0",
           "scope": "The weights and configuration files published in the Aleph-Alpha/Kolibri-1 repository; the model card states the licence does not extend to code, model architecture, parameter settings, or training methods, which Aleph Alpha retains",
-          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1/blob/main/LICENSE",
-          "verified_at": "2026-10-03"
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1/blob/89dc958db810bb8d6371403b129b246d88095ddb/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "Aleph-Alpha/Kolibri-1",
+          "revision": "89dc958db810bb8d6371403b129b246d88095ddb",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Aleph-Alpha/Kolibri-1/resolve/89dc958db810bb8d6371403b129b246d88095ddb/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         }
       ],
       "access_boundary": "This record represents the Kolibri 1 release of 3 October 2026, the version whose weights are published as Aleph-Alpha/Kolibri-1 and whose serving parsers are named kolibri1. It excludes Kolibri Origin, the earlier pipeline-validating iteration the developer states had \"no public release\"; the Pharia enterprise platform and any managed endpoint, since no first-party API is documented for this release; the aleph-alpha-inference serving package, which is a separate repository; and any downstream fine-tune, quantization, or re-upload of these weights.",
@@ -632,8 +647,8 @@
         {
           "kind": "web",
           "label": "Apache License 2.0 text published in the Kolibri-1 repository, governing the weights and configuration files",
-          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1/blob/main/LICENSE",
-          "verified_at": "2026-10-03"
+          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1/blob/89dc958db810bb8d6371403b129b246d88095ddb/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -655,7 +670,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-03",
-      "verified_at": "2026-10-03"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen-plus-2025-12-01",
@@ -841,14 +856,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The Qwen RESEARCH LICENSE AGREEMENT (release date September 20, 2026) is a single LICENSE file, byte-identical in the Hugging Face repository and the GitHub repository. It grants use, reproduction, distribution, derivative works, and modification for non-commercial purposes only, defining Non-Commercial as research or evaluation purposes only, and requires a separate commercial license requested from Alibaba for any commercial use. Redistribution requires a copy of the agreement, change notices, and a Notice file; any model created, trained, or improved using the Materials or their outputs must display 'Built with Qwen' or 'Improved using Qwen'; derivatives may not use Qwen as their primary name. The grant terminates if the licensee sues over IP in the Materials, and Alibaba may terminate on breach. The text contains no separate acceptable-use policy or field-of-use list beyond the non-commercial limit and export-control compliance, and the agreement is governed by Chinese law with exclusive jurisdiction in the Hangzhou courts.",
+      "license_note": "The Qwen RESEARCH LICENSE AGREEMENT (release date September 20, 2026) is a single LICENSE file, byte-identical in the Hugging Face repository and the GitHub repository. It grants use, reproduction, distribution, derivative works, and modification for non-commercial purposes only, defining Non-Commercial as research or evaluation purposes only, and requires a separate commercial license requested from Alibaba for any commercial use. Redistribution requires a copy of the agreement, change notices, and a Notice file; any model created, trained, or improved using the Materials or their outputs must display 'Built with Qwen' or 'Improved using Qwen'; derivatives may not use Qwen as their primary name. The grant terminates if the licensee sues over IP in the Materials, and Alibaba may terminate on breach. The text contains no separate acceptable-use policy or field-of-use list beyond the non-commercial limit and export-control compliance, and the agreement is governed by Chinese law with exclusive jurisdiction in the Hangzhou courts. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Qwen-Research-License-Agreement",
           "scope": "Qwen-Image-2.1 model weights, parameters, code, and documentation in the Qwen/Qwen-Image-2.1 Hugging Face repository and the QwenLM/Qwen-Image-2.1 repository",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE",
-          "verified_at": "2026-10-06"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen-Image-2.1/resolve/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+          "content_sha256": "8dc973f024ff95966bea25866efa443fd16776dcb1001e681e3d467ea572b28d"
         }
       ],
       "access_boundary": "This record represents the Qwen-Image-2.1 open-weight release announced September 20, 2026 and served from the ungated Qwen/Qwen-Image-2.1 repository. The hosted qwen-image-2.1-pro API model on Alibaba Cloud Model Studio, the Qwen-Image 2.0 and 3.0 API lines, earlier open Qwen-Image checkpoints, the Comfy-Org repackaged weights, FlagRelease chip-specific builds, and community quantizations are separate boundaries.",
@@ -886,8 +906,8 @@
         {
           "kind": "web",
           "label": "Qwen Research License Agreement file in the weights repository",
-          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE",
-          "verified_at": "2026-10-06"
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -909,7 +929,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen2-5-72b-instruct",
@@ -3995,14 +4015,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The downloadable weights carry the verbatim Apache License 2.0, appendix completed as Copyright 2026 Alibaba Cloud, permitting use, modification, distribution, hosting, and fine-tuning with no attribution gate, revenue threshold, or separate model-as-a-service license — unlike the custom license on the 2.4T Max sibling. Hosted qwen3.8-27b API use is governed separately by QwenCloud and Alibaba Cloud Model Studio service terms.",
+      "license_note": "The downloadable weights carry the verbatim Apache License 2.0, appendix completed as Copyright 2026 Alibaba Cloud, permitting use, modification, distribution, hosting, and fine-tuning with no attribution gate, revenue threshold, or separate model-as-a-service license — unlike the custom license on the 2.4T Max sibling. Hosted qwen3.8-27b API use is governed separately by QwenCloud and Alibaba Cloud Model Studio service terms. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "Apache-2.0",
           "scope": "Model weights, parameters, configuration files, inference code, and associated documentation in the Qwen/Qwen3.8-27B repository; does not cover the hosted qwen3.8-27b API service",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
         }
       ],
       "access_boundary": "This record represents the Qwen/Qwen3.8-27B open-weights checkpoint plus official FP8 sibling together with the hosted qwen3.8-27b API release of August 2026. The 2.4T Max flagship and its custom license, the qwen3.8-max-0902 snapshot, the max-preview and flash API lines, the experimental Flash-Next preview, earlier Qwen generations, QwenCloud product packaging, ModelScope mirrors, and community quantizations remain separate boundaries.",
@@ -4034,8 +4059,8 @@
         {
           "kind": "web",
           "label": "Apache-2.0 license blob",
-          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -4063,7 +4088,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-12",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen3-8-flash",
@@ -4228,14 +4253,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The downloadable weights carry the Qwen Community License 1.0, which grants use, modification, distribution, hosting, and fine-tuning with attribution above 100 million monthly active users or 20 million US dollars in monthly revenue, but requires any model-as-a-service or AI-work-assistant business to obtain a separate license before any commercial use, with no revenue threshold. That stricter commercial gate distinguishes it from the Max sibling license, so the release is source-available rather than open source. The production qwen3.8-flash API service is governed separately.",
+      "license_note": "The downloadable weights carry the Qwen Community License 1.0, which grants use, modification, distribution, hosting, and fine-tuning with attribution above 100 million monthly active users or 20 million US dollars in monthly revenue, but requires any model-as-a-service or AI-work-assistant business to obtain a separate license before any commercial use, with no revenue threshold. That stricter commercial gate distinguishes it from the Max sibling license, so the release is source-available rather than open source. The production qwen3.8-flash API service is governed separately. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Qwen-Community-1.0",
           "scope": "Model weights, parameters, configuration files, inference code, and associated documentation in the Qwen/Qwen3.8-Flash-Next repository; does not cover the hosted qwen3.8-flash API service",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "Qwen/Qwen3.8-Flash-Next",
+          "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE",
+          "content_sha256": "a0dc422560841fd68e06d974907f8b4c709bca44a67daad2b528437bdf676c08"
         }
       ],
       "access_boundary": "This record represents the fixed, dated Qwen3.8-Flash-Next preview checkpoint released August 26, 2026 as an early look at the Qwen4 architecture — a named reviewable artifact, not a floating tag. The production qwen3.8-flash API model, the Max flagship and its snapshots, the Apache-2.0 Qwen3.8-27B sibling, earlier Qwen generations, Qwen4 proper when it lands, and community quantizations remain separate boundaries.",
@@ -4267,8 +4297,8 @@
         {
           "kind": "web",
           "label": "Qwen Community License 1.0 blob",
-          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -4290,7 +4320,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-12",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen3-8-max",
@@ -4345,14 +4375,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The downloadable weights carry the custom Qwen3.8-Max License, which grants use, modification, distribution, hosting, and fine-tuning but requires attribution above 100 million monthly active users or 20 million US dollars in monthly revenue and a separate license for model-as-a-service or AI-work-assistant businesses above 50 million US dollars in trailing revenue. Hosted qwen3.8-max API use is governed separately by QwenCloud and Alibaba Cloud Model Studio service terms, not by the weights license.",
+      "license_note": "The downloadable weights carry the custom Qwen3.8-Max License, which grants use, modification, distribution, hosting, and fine-tuning but requires attribution above 100 million monthly active users or 20 million US dollars in monthly revenue and a separate license for model-as-a-service or AI-work-assistant businesses above 50 million US dollars in trailing revenue. Hosted qwen3.8-max API use is governed separately by QwenCloud and Alibaba Cloud Model Studio service terms, not by the weights license. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Qwen3.8-Max",
           "scope": "Model weights, parameters, configuration files, inference code, and associated documentation in the Qwen/Qwen3.8-2.4T-A95B Hugging Face repository; does not cover the hosted qwen3.8-max API service",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/LICENSE",
-          "verified_at": "2026-09-11"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/4f885e51d6bbfee5866446d56d3f96f336c39723/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "Qwen/Qwen3.8-2.4T-A95B",
+          "revision": "4f885e51d6bbfee5866446d56d3f96f336c39723",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/resolve/4f885e51d6bbfee5866446d56d3f96f336c39723/LICENSE",
+          "content_sha256": "a136bc4137ef3d7a7a54963164a47270f73e497917728ea0f4407a0115db1290"
         }
       ],
       "access_boundary": "This record represents the qwen3.8-max line, now serving the September 2, 2026 snapshot (qwen3.8-max-0902, alias qwen3.8-max-2026-09-02) by default since the September 5 upgrade, together with its open-weights checkpoint Qwen/Qwen3.8-2.4T-A95B and the official FP8 sibling. The downloaded checkpoint is the August weights release and is narrower than the API namesake (text-only, thinking-required, 262K native context versus the API's vision input and 1M default context). The qwen3.8-max-preview API preview, the Apache-2.0 Qwen3.8-27B sibling, earlier Qwen generations, QwenCloud product packaging, and community quantizations remain separate boundaries.",
@@ -4413,7 +4448,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-11",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen3-8-omni-flash",
@@ -11486,14 +11521,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The DeepSeek-V4-Flash repository carries the standard DeepSeek MIT license file at the repository root, and the model card states the repository and weights are MIT-licensed. The dated 0423 identity comes from models.dev's snapshot naming; DeepSeek's own name for this release is the V4 Flash preview.",
+      "license_note": "The DeepSeek-V4-Flash repository carries the standard DeepSeek MIT license file at the repository root, and the model card states the repository and weights are MIT-licensed. The dated 0423 identity comes from models.dev's snapshot naming; DeepSeek's own name for this release is the V4 Flash preview. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "Official DeepSeek-V4-Flash repository, Safetensors checkpoint, tokenizer, and chat template",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/LICENSE",
-          "verified_at": "2026-09-22"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "deepseek-ai/DeepSeek-V4-Flash",
+          "revision": "60d8d70770c6776ff598c94bb586a859a38244f1",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/resolve/60d8d70770c6776ff598c94bb586a859a38244f1/LICENSE",
+          "content_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
         }
       ],
       "access_boundary": "This record represents the dated April 23, 2026 snapshot of the DeepSeek V4 Flash line, published as DeepSeek-V4-Flash in the deepseek-ai organization under the standard DeepSeek MIT license. The undated deepseek-v4-flash API line, the July 31 dated snapshot, the V4.1 successor line, and independent hosts are separate boundaries.",
@@ -11530,7 +11570,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-deepseek-deepseek-v4-flash-0731",
@@ -11586,14 +11626,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The repository LICENSE file is the verbatim MIT License, and the model card states that the repository and the model weights are licensed under it, with no additional model-license gates. NVIDIA's host documentation independently records the weights terms as MIT. First-party API consumption was governed separately by DeepSeek Open Platform terms while served and does not alter the weights license.",
+      "license_note": "The repository LICENSE file is the verbatim MIT License, and the model card states that the repository and the model weights are licensed under it, with no additional model-license gates. NVIDIA's host documentation independently records the weights terms as MIT. First-party API consumption was governed separately by DeepSeek Open Platform terms while served and does not alter the weights license. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "Repository and model weights in deepseek-ai/DeepSeek-V4-Flash-0731; API consumption governed separately by DeepSeek Open Platform terms while served",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/7872f01b1d1fe23eabc4c98b48bffcef5a386062/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/resolve/7872f01b1d1fe23eabc4c98b48bffcef5a386062/LICENSE",
+          "content_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
         }
       ],
       "access_boundary": "This record represents the DeepSeek-V4-Flash-0731 official release checkpoint (304B total, 1M context, speculative-decoding module attached) released July 31, 2026. The V4 Flash preview sibling, the V4 Pro siblings and dated snapshots, the experimental multimodal Vision sibling, the V4.1 Flash successor line that the deepseek-v4-flash API name routes to, and community quantizations and fine-tunes remain separate boundaries.",
@@ -11642,7 +11687,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-12",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-deepseek-deepseek-v4-flash-vision-exp",
@@ -11794,14 +11839,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The repository LICENSE file is the verbatim MIT License, and the model card states that the repository and the model weights are licensed under it, with no additional model-license gates. API consumption is governed separately by the DeepSeek Open Platform terms, which do not alter the weights license. Unlike DeepSeek-V3, this release does not use the DeepSeek Model License 1.0.",
+      "license_note": "The repository LICENSE file is the verbatim MIT License, and the model card states that the repository and the model weights are licensed under it, with no additional model-license gates. API consumption is governed separately by the DeepSeek Open Platform terms, which do not alter the weights license. Unlike DeepSeek-V3, this release does not use the DeepSeek Model License 1.0. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "Repository and model weights in deepseek-ai/DeepSeek-V4-Pro-0813; API consumption governed separately by DeepSeek Open Platform terms",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/72e1d3230f6c080a530b0a1d46f8eb4602340597/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "deepseek-ai/DeepSeek-V4-Pro-0813",
+          "revision": "72e1d3230f6c080a530b0a1d46f8eb4602340597",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/resolve/72e1d3230f6c080a530b0a1d46f8eb4602340597/LICENSE",
+          "content_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
         }
       ],
       "access_boundary": "This record represents the DeepSeek-V4-Pro-0813 official release checkpoint (deepseek-ai/DeepSeek-V4-Pro-0813, 1.65T total, 49B active, 1M context, speculative-decoding module attached) and its deepseek-v4-pro API model ID, which serves this release with no migration; DeepSeek reversed the planned September routing of the ID to V4.1 Flash and continues serving V4 Pro. The preview checkpoint repository, the Base sibling, the dated 0423 snapshot, the V4 Flash siblings, the V4.1 Flash successor line, and community quantizations and fine-tunes remain separate boundaries.",
@@ -11833,8 +11883,8 @@
         {
           "kind": "web",
           "label": "MIT LICENSE blob for the 0813 release",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/72e1d3230f6c080a530b0a1d46f8eb4602340597/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -11862,7 +11912,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-11",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-deepseek-deepseek-v4-1-flash",
@@ -11915,14 +11965,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The DeepSeek-V4.1-Flash repository carries the standard DeepSeek MIT license file at the repository root, and the model card states the repository and weights are MIT-licensed.",
+      "license_note": "The DeepSeek-V4.1-Flash repository carries the standard DeepSeek MIT license file at the repository root, and the model card states the repository and weights are MIT-licensed. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "Official DeepSeek-V4.1-Flash repository, Safetensors checkpoint, tokenizer, and chat template",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/LICENSE",
-          "verified_at": "2026-09-22"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "revision": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/314113f8a7dadb388215396ba5fbee2c610a04d6/LICENSE",
+          "content_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040"
         }
       ],
       "access_boundary": "This record represents the DeepSeek-V4.1-Flash release of September 10, 2026, a distinct line in DeepSeek's newer CED architecture family published in the deepseek-ai organization under the standard DeepSeek MIT license. The V4 Flash preview snapshots, the retired deepseek-v4-flash API alias, and independent hosts are separate boundaries.",
@@ -11959,7 +12014,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-deepseek-deepseek-r1",
@@ -18270,14 +18325,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The repository LICENSE file is the LFM Open License v1.0, which reuses the Apache License 2.0 text and adds Section 5: the copyright and patent grants are conditioned on a commercial use limitation, and a legal entity with annual revenue of $10,000,000 or more has no licensed right to use the work or a derivative for commercial purposes until it buys a commercial licence from Liquid AI, Inc. Section 5(c) exempts qualified non-profit organizations from the threshold for non-commercial or research purposes, and there is no copyleft, so proprietary fine-tunes are permitted. A revenue ceiling on an otherwise Apache-2.0 grant is a use restriction, so the release is source-available rather than open source. The same terms govern the official GGUF, MLX, and ONNX exports; no separate code licence covers this repository, which ships weights, a chat template, and tokenizer files only.",
+      "license_note": "The repository LICENSE file is the LFM Open License v1.0, which reuses the Apache License 2.0 text and adds Section 5: the copyright and patent grants are conditioned on a commercial use limitation, and a legal entity with annual revenue of $10,000,000 or more has no licensed right to use the work or a derivative for commercial purposes until it buys a commercial licence from Liquid AI, Inc. Section 5(c) exempts qualified non-profit organizations from the threshold for non-commercial or research purposes, and there is no copyleft, so proprietary fine-tunes are permitted. A revenue ceiling on an otherwise Apache-2.0 grant is a use restriction, so the release is source-available rather than open source. The same terms govern the official GGUF, MLX, and ONNX exports; no separate code licence covers this repository, which ships weights, a chat template, and tokenizer files only. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "kind": "web_terms",
+          "kind": "hub_blob",
           "license_id": "LicenseRef-LFM-Open-License-1.0",
           "scope": "LiquidAI/LFM2.5-2.6B weights, chat template, and tokenizer files, and every official format export and derivative of them; Section 5 caps free commercial use at legal entities below $10,000,000 annual revenue",
-          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/LICENSE",
-          "verified_at": "2026-09-28"
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/7141b56cd4650af95c7c7b86983443aed050c96a/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "LiquidAI/LFM2.5-2.6B",
+          "revision": "7141b56cd4650af95c7c7b86983443aed050c96a",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/resolve/7141b56cd4650af95c7c7b86983443aed050c96a/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
         },
         {
           "kind": "web_terms",
@@ -18318,8 +18378,8 @@
         {
           "kind": "web",
           "label": "LFM Open License v1.0 file in the weights repository",
-          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/LICENSE",
-          "verified_at": "2026-09-28"
+          "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/7141b56cd4650af95c7c7b86983443aed050c96a/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -18371,7 +18431,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-28",
-      "verified_at": "2026-09-28"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-meituan-longcat-2-0",
@@ -18421,14 +18481,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The LongCat-2.0 repository carries an MIT license file (Copyright (c) 2026 Meituan) at the repository root, confirming the open-weights grant. models.dev's row still reports open weights as false and attributes the org as meituan; the official publisher org is meituan-longcat.",
+      "license_note": "The LongCat-2.0 repository carries an MIT license file (Copyright (c) 2026 Meituan) at the repository root, confirming the open-weights grant. models.dev's row still reports open weights as false and attributes the org as meituan; the official publisher org is meituan-longcat. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "LongCat-2.0 repository, Safetensors checkpoint, tokenizer, and chat template",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/meituan-longcat/LongCat-2.0/blob/main/LICENSE",
-          "verified_at": "2026-09-22"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/meituan-longcat/LongCat-2.0/blob/834bf5ffe3047aa9f6cc7a64a9bc068b146b8274/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "meituan-longcat/LongCat-2.0",
+          "revision": "834bf5ffe3047aa9f6cc7a64a9bc068b146b8274",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/meituan-longcat/LongCat-2.0/resolve/834bf5ffe3047aa9f6cc7a64a9bc068b146b8274/LICENSE",
+          "content_sha256": "8547d477557f947f322a8d2d479fb797f815800f2cd51b21d0b7a0b3b2cac707"
         }
       ],
       "access_boundary": "This record represents the LongCat-2.0 weight release published by the official meituan-longcat organization. The longcat.ai hosted chat and independent hosts are separate boundaries; models.dev attributes this row to a stale meituan org.",
@@ -18465,7 +18530,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-meituan-longcat-2-5-preview",
@@ -21035,14 +21100,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "Both weight repositories (MiniMax-M1-40k and MiniMax-M1-80k) carry a standard Apache License 2.0 LICENSE file beside the weights, the model cards declare apache-2.0, and the GitHub repository carries the same Apache-2.0 text, so the release is open-licensed with no field-of-use restriction, unlike the MiniMax Model License on the preceding Text-01 release.",
+      "license_note": "Both weight repositories (MiniMax-M1-40k and MiniMax-M1-80k) carry a standard Apache License 2.0 LICENSE file beside the weights, the model cards declare apache-2.0, and the GitHub repository carries the same Apache-2.0 text, so the release is open-licensed with no field-of-use restriction, unlike the MiniMax Model License on the preceding Text-01 release. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "Apache-2.0",
           "scope": "MiniMax-M1 model weights and repository files in the MiniMaxAI/MiniMax-M1-80k and MiniMaxAI/MiniMax-M1-40k Hugging Face repositories and the MiniMax-AI/MiniMax-M1 repository",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/LICENSE",
-          "verified_at": "2026-10-06"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/8d1494b1a260e22040d5b9b2eb332eb44500b34d/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "MiniMaxAI/MiniMax-M1-80k",
+          "revision": "8d1494b1a260e22040d5b9b2eb332eb44500b34d",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/resolve/8d1494b1a260e22040d5b9b2eb332eb44500b34d/LICENSE",
+          "content_sha256": "9b01816663fa3c027bc8c0c878361b6a0e5c7bff16e25c4fc7b1ae2822cef102"
         }
       ],
       "access_boundary": "This record represents the MiniMax-M1 reasoning release as the pair of checkpoints MiniMaxAI/MiniMax-M1-40k and MiniMaxAI/MiniMax-M1-80k, both last modified 2025-07-07. The MiniMax-Text-01 base, the transformers-native -hf conversions, the M2 and later M-series models, downstream quantizations, and the MiniMax Open Platform are separate boundaries.",
@@ -21080,8 +21150,8 @@
         {
           "kind": "web",
           "label": "Apache-2.0 LICENSE file in the weights repository",
-          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/main/LICENSE",
-          "verified_at": "2026-10-06"
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/8d1494b1a260e22040d5b9b2eb332eb44500b34d/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -21091,7 +21161,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-minimax-minimax-m2",
@@ -21692,14 +21762,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The weights repository carries two files. LICENSE-MODEL, the MiniMax Model License dated for a model release date of 15 January 2025, grants use, reproduction, distribution, and modification of the Model Materials with a copy of the agreement and a Notice attribution, and incorporates a Prohibited Uses Policy whose items include any military purpose and fully automated decisions that adversely affect legal rights. That policy is a field-of-use restriction, so the release is source-available rather than open source. LICENSE-CODE is a separate MIT license for the repository's code, which is not the represented weights artifact and so is not listed as a record license; the weights remain under the restricted model terms. The model license is governed by Singapore law with SIAC arbitration, and the identical files appear in the GitHub repository.",
+      "license_note": "The weights repository carries two files. LICENSE-MODEL, the MiniMax Model License dated for a model release date of 15 January 2025, grants use, reproduction, distribution, and modification of the Model Materials with a copy of the agreement and a Notice attribution, and incorporates a Prohibited Uses Policy whose items include any military purpose and fully automated decisions that adversely affect legal rights. That policy is a field-of-use restriction, so the release is source-available rather than open source. LICENSE-CODE is a separate MIT license for the repository's code, which is not the represented weights artifact and so is not listed as a record license; the weights remain under the restricted model terms. The model license is governed by Singapore law with SIAC arbitration, and the identical files appear in the GitHub repository. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-MiniMax-Model-License",
           "scope": "MiniMax-Text-01 model weights and accompanying materials, including the incorporated Prohibited Uses Policy",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/LICENSE-MODEL",
-          "verified_at": "2026-10-06"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/LICENSE-MODEL",
+          "verified_at": "2026-12-04",
+          "repo": "MiniMaxAI/MiniMax-Text-01",
+          "revision": "a7351bf2bee0e1253919d349f1ad304e6dac13e9",
+          "path": "LICENSE-MODEL",
+          "immutable_url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/resolve/a7351bf2bee0e1253919d349f1ad304e6dac13e9/LICENSE-MODEL",
+          "content_sha256": "703a5a022ff8698f533be5e43007f3e3e8e69585b6d2c4ad9638364801dcc65b"
         }
       ],
       "access_boundary": "This record represents the MiniMaxAI/MiniMax-Text-01 weight release of January 15, 2025, in the original repository (last modified 2025-07-03). The MiniMax-VL-01 vision-language sibling, the transformers-native MiniMax-Text-01-hf conversion, the MiniMax-M1 reasoning release built on it, later MiniMax M-series models, downstream quantizations, and the MiniMax Open Platform are separate boundaries.",
@@ -21731,8 +21806,8 @@
         {
           "kind": "web",
           "label": "MiniMax Model License and Prohibited Uses Policy in the weights repository",
-          "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/LICENSE-MODEL",
-          "verified_at": "2026-10-06"
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/LICENSE-MODEL",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -21754,7 +21829,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-mistral-codestral-2508",
@@ -25792,14 +25867,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The repository carries a LICENSE.md file with the standard MIT text under Copyright 2026 Motif Technologies Corp., confirming the reported MIT grant.",
+      "license_note": "The repository carries a LICENSE.md file with the standard MIT text under Copyright 2026 Motif Technologies Corp., confirming the reported MIT grant. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "Motif-3 repository, Safetensors weights, tokenizer, and chat template under the MIT license file",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/main/LICENSE.md",
-          "verified_at": "2026-09-22"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/LICENSE.md",
+          "verified_at": "2026-12-04",
+          "repo": "Motif-Technologies/Motif-3",
+          "revision": "2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a",
+          "path": "LICENSE.md",
+          "immutable_url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/LICENSE.md",
+          "content_sha256": "fb19433196675c239b1f832e2b12a7660568aba3ed95d626f5759d151b816eb1"
         }
       ],
       "access_boundary": "This record represents the Motif-3 weight release. The Beta and NVFP4 variants, base checkpoints, and independent hosts are separate boundaries.",
@@ -25836,7 +25916,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
-      "verified_at": "2026-09-22"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-nousresearch-hermes-4-405b",
@@ -28353,14 +28433,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The repository ships a verbatim Apache License 2.0 file beside a USAGE_POLICY that adds no use restriction, and the card and announcement confirm the permissive grant for commercial deployment.",
+      "license_note": "The repository ships a verbatim Apache License 2.0 file beside a USAGE_POLICY that adds no use restriction, and the card and announcement confirm the permissive grant for commercial deployment. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "Apache-2.0",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/openai/gpt-oss-safeguard-120b/blob/main/LICENSE",
-          "verified_at": "2026-09-18",
-          "scope": "Official openai/gpt-oss-safeguard-120b weights, tokenizer, and bundled model code"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/openai/gpt-oss-safeguard-120b/blob/3c7391182603991a904031244e7822488c67796d/LICENSE",
+          "verified_at": "2026-12-04",
+          "scope": "Official openai/gpt-oss-safeguard-120b weights, tokenizer, and bundled model code",
+          "repo": "openai/gpt-oss-safeguard-120b",
+          "revision": "3c7391182603991a904031244e7822488c67796d",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/openai/gpt-oss-safeguard-120b/resolve/3c7391182603991a904031244e7822488c67796d/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         }
       ],
       "access_boundary": "This record represents the openai/gpt-oss-safeguard-120b release of October 2025. The gpt-oss-120b base, the 20B safeguard sibling, downstream fine-tunes, and the OpenAI hosted services remain separate boundaries.",
@@ -28403,7 +28488,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
@@ -28467,14 +28552,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The repository ships a verbatim Apache License 2.0 file beside a USAGE_POLICY that adds no use restriction, and the card and announcement confirm the permissive grant for commercial deployment.",
+      "license_note": "The repository ships a verbatim Apache License 2.0 file beside a USAGE_POLICY that adds no use restriction, and the card and announcement confirm the permissive grant for commercial deployment. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "Apache-2.0",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/openai/gpt-oss-safeguard-20b/blob/main/LICENSE",
-          "verified_at": "2026-09-18",
-          "scope": "Official openai/gpt-oss-safeguard-20b weights, tokenizer, and bundled model code"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/openai/gpt-oss-safeguard-20b/blob/8a11e17b25c973a24099d4016bf2e17dd7ec1574/LICENSE",
+          "verified_at": "2026-12-04",
+          "scope": "Official openai/gpt-oss-safeguard-20b weights, tokenizer, and bundled model code",
+          "repo": "openai/gpt-oss-safeguard-20b",
+          "revision": "8a11e17b25c973a24099d4016bf2e17dd7ec1574",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/openai/gpt-oss-safeguard-20b/resolve/8a11e17b25c973a24099d4016bf2e17dd7ec1574/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         }
       ],
       "access_boundary": "This record represents the openai/gpt-oss-safeguard-20b release of October 2025. The gpt-oss-20b base, the 120B safeguard sibling, downstream fine-tunes, and the OpenAI hosted services remain separate boundaries.",
@@ -28517,7 +28607,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-18",
-      "verified_at": "2026-09-18",
+      "verified_at": "2026-12-04",
       "flags": [
         {
           "kind": "maker_risk_safeguards",
@@ -35426,14 +35516,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The official model repository applies Apache-2.0 to the published model files and weights. The classification describes distribution terms, not model quality or training-data provenance.",
+      "license_note": "The official model repository applies Apache-2.0 to the published model files and weights. The classification describes distribution terms, not model quality or training-data provenance. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "Apache-2.0",
           "scope": "Official Qwen2.5-Coder-0.5B model repository, weights, tokenizer, and accompanying files",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/blob/main/LICENSE",
-          "verified_at": "2026-09-04"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/blob/8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "Qwen/Qwen2.5-Coder-0.5B",
+          "revision": "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/resolve/8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301/LICENSE",
+          "content_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
         }
       ],
       "access_boundary": "This record represents the provider-independent Qwen2.5-Coder-0.5B model release. Hosted copies, quantized repackagings, inference providers, and applications built on the model are separate boundaries.",
@@ -35470,7 +35565,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-04",
-      "verified_at": "2026-09-04"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-alibaba-qwen3-235b-a22b-instruct-2507",
@@ -38680,14 +38775,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The Upstage Solar License adopts the grants of the Apache License 2.0, including commercial use, and adds Section 4(e): anyone who distributes or makes available a model created, trained, fine-tuned, or otherwise improved using the weights must begin its name with \"Solar\", prominently display \"Built with Solar\", and provide the license alongside it. Upstage's announcement confirms that commercial use and derivative models through fine-tuning and distillation are permitted. A naming and branding condition on every derivative model departs from an open-source posture, so the release is source-available rather than open source.",
+      "license_note": "The Upstage Solar License adopts the grants of the Apache License 2.0, including commercial use, and adds Section 4(e): anyone who distributes or makes available a model created, trained, fine-tuned, or otherwise improved using the weights must begin its name with \"Solar\", prominently display \"Built with Solar\", and provide the license alongside it. Upstage's announcement confirms that commercial use and derivative models through fine-tuning and distillation are permitted. A naming and branding condition on every derivative model departs from an open-source posture, so the release is source-available rather than open source. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
-          "kind": "web_terms",
+          "kind": "hub_blob",
           "license_id": "LicenseRef-Upstage-Solar",
           "scope": "upstage/Solar-Open2-250B weights, configuration, tokenizer, and documentation, and any derivative AI model created, trained, fine-tuned, or otherwise improved using them. The NotaAI quantizations are published in separate repositories.",
-          "url": "https://huggingface.co/upstage/Solar-Open2-250B/blob/main/LICENSE",
-          "verified_at": "2026-09-27"
+          "url": "https://huggingface.co/upstage/Solar-Open2-250B/blob/9190fbe63a2ad8e17fc766ccceb36de7c66f004b/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "upstage/Solar-Open2-250B",
+          "revision": "9190fbe63a2ad8e17fc766ccceb36de7c66f004b",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/upstage/Solar-Open2-250B/resolve/9190fbe63a2ad8e17fc766ccceb36de7c66f004b/LICENSE",
+          "content_sha256": "de031be88349e197e9ae20b7051679f55eb50ca53f7ffb2362343f8516b02d66"
         }
       ],
       "access_boundary": "This record represents the upstage/Solar-Open2-250B release announced July 22, 2026. The predecessor Solar Open 100B, the NotaAI INT4, INT4-GlobalPruned, and NVFP4 quantizations, Upstage's forks of Transformers and vLLM, the proprietary Solar Pro and Solar Mini API models, and the Upstage Playground trial that ended July 31, 2026 remain separate boundaries.",
@@ -38726,8 +38826,8 @@
         {
           "kind": "web",
           "label": "Upstage Solar License file with the Section 4(e) derivative-model naming conditions",
-          "url": "https://huggingface.co/upstage/Solar-Open2-250B/blob/main/LICENSE",
-          "verified_at": "2026-09-27"
+          "url": "https://huggingface.co/upstage/Solar-Open2-250B/blob/9190fbe63a2ad8e17fc766ccceb36de7c66f004b/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -38743,7 +38843,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-27",
-      "verified_at": "2026-09-27"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-upstage-solar-pro2",
@@ -42493,14 +42593,19 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "The zai-org/GLM-5.3 repository ships a real license file granting use, copying, modification, distribution, deployment, and fine-tuning, but requires any licensee operating a model-as-a-service business above 10 billion US dollars in aggregate affiliate revenue over any consecutive twelve months to pass a Z.AI security review before any commercial use. That gate breaks from the MIT posture of GLM-5, so the release is source-available rather than open source. The Z.ai API is governed separately by platform terms.",
+      "license_note": "The zai-org/GLM-5.3 repository ships a real license file granting use, copying, modification, distribution, deployment, and fine-tuning, but requires any licensee operating a model-as-a-service business above 10 billion US dollars in aggregate affiliate revenue over any consecutive twelve months to pass a Z.AI security review before any commercial use. That gate breaks from the MIT posture of GLM-5, so the release is source-available rather than open source. The Z.ai API is governed separately by platform terms. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-GLM-5.3",
           "scope": "zai-org/GLM-5.3 model weights, parameters, configuration files, inference and training code, and associated documentation; does not cover the hosted glm-5.3 API service",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "zai-org/GLM-5.3",
+          "revision": "ba32f8c19c8738e2c57c71798c601d477a7bf844",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/zai-org/GLM-5.3/resolve/ba32f8c19c8738e2c57c71798c601d477a7bf844/LICENSE",
+          "content_sha256": "96e1622099fc9d6b70c9760f007d99e66d7497eec636b63c60fe208401e9170c"
         }
       ],
       "access_boundary": "This record represents the zai-org/GLM-5.3 FP8 instruction release. The BF16 sibling repository, GLM-5, GLM-5.1, GLM-5.2, GLM-5.3-Flash and its BF16 sibling, Turbo records, the GLM-4.x family, the Z.ai API and chat products, ModelScope mirrors, and downstream quantizations and fine-tunes remain separate boundaries.",
@@ -42532,8 +42637,8 @@
         {
           "kind": "web",
           "label": "GLM-5.3 License file with model-as-a-service security-review clause",
-          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "url": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -42549,7 +42654,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-12",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-zhipuai-glm-5-3-flash",
@@ -42604,14 +42709,19 @@
       ],
       "source_model": "open_source",
       "license_review_status": "verified",
-      "license_note": "The zai-org/GLM-5.3-Flash repository ships a real MIT license file and declares MIT in card frontmatter — stronger evidence than the reviewed GLM-5 frontmatter-only MIT posture, with identical MIT conclusion. The companion code repository is separately Apache-2.0 and governs code, not weights. The Z.ai API is governed separately by platform terms.",
+      "license_note": "The zai-org/GLM-5.3-Flash repository ships a real MIT license file and declares MIT in card frontmatter — stronger evidence than the reviewed GLM-5 frontmatter-only MIT posture, with identical MIT conclusion. The companion code repository is separately Apache-2.0 and governs code, not weights. The Z.ai API is governed separately by platform terms. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
           "scope": "zai-org/GLM-5.3-Flash model weights and associated documentation files under the repository MIT license; does not cover the hosted glm-5.3-flash API service",
-          "kind": "web_terms",
-          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "kind": "hub_blob",
+          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/LICENSE",
+          "verified_at": "2026-12-04",
+          "repo": "zai-org/GLM-5.3-Flash",
+          "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+          "path": "LICENSE",
+          "immutable_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/LICENSE",
+          "content_sha256": "30b85b6b9659f2e78aa259f8faf5d920a68dee7c9ced3fa6dba1f19f2bc4fca1"
         }
       ],
       "access_boundary": "This record represents the zai-org/GLM-5.3-Flash FP8 instruction release (62 Safetensors shards; weights released day-one with the API release). The BF16 sibling, GLM-5.3, GLM-5, GLM-5.1, GLM-5.2, Turbo records, the anonymous pre-release alias, the Z.ai API and coding-plan products, ModelScope mirrors, and downstream quantizations and fine-tunes remain separate boundaries.",
@@ -42643,8 +42753,8 @@
         {
           "kind": "web",
           "label": "MIT license file for the GLM-5.3-Flash repository",
-          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE",
-          "verified_at": "2026-09-12"
+          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/LICENSE",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
@@ -42666,7 +42776,7 @@
         }
       ],
       "metadata_verified_at": "2026-09-12",
-      "verified_at": "2026-09-12"
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-zhipuai-glm-5v-turbo",
@@ -42832,22 +42942,31 @@
         "Apache-2.0"
       ],
       "source_model": "mixed_open_source",
-      "license_review_status": "verified",
-      "license_note": "The model card states in prose that the overall GLM-Image model is released under the MIT License and that the VQ tokenizer and vision-encoder weights taken from X-Omni remain under Apache-2.0, so both licences govern parts of the weights. The Hugging Face repository ships no LICENSE file, so the MIT grant rests on the card's statement; the GitHub repository carries an Apache-2.0 LICENSE file dated 2026 for its code, which the card does not reconcile with the MIT statement. All named licences are open and no field-of-use restriction appears, so the release is classified as mixed open licenses. The Z.ai API serving glm-image is governed separately by the Z.ai Terms of Use and Additional Terms for API Services.",
+      "license_review_status": "declared",
+      "license_note": "Z.ai's pinned model card declares MIT for the overall GLM-Image weights and states that the inherited X-Omni VQ tokenizer and vision-encoder weights remain under Apache 2.0. The cited Hugging Face revision carries no separate license file. The separate Z.ai GitHub repository carries the Apache 2.0 text for its source code. Hosted API use is governed by the Z.ai Terms of Use and Additional Terms for API Services. Reviewed by automation under ADR 055 with human spot-checks. Verify against the cited evidence.",
       "license_evidence": [
         {
           "license_id": "MIT",
-          "scope": "Overall GLM-Image model weights in the official zai-org repository, as stated in the model card License section",
+          "scope": "MIT license declared by Z.ai for the overall GLM-Image weights",
           "kind": "web_terms",
-          "url": "https://huggingface.co/zai-org/GLM-Image/blob/main/README.md",
-          "verified_at": "2026-10-06"
+          "url": "https://huggingface.co/zai-org/GLM-Image/blob/2c433cc0cbc293bde2ac8ca9624f279b5d23fcf4/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
         },
         {
           "license_id": "Apache-2.0",
-          "scope": "GLM-Image GitHub repository code under its LICENSE file, and the VQ tokenizer and vision-encoder weights from X-Omni that the model card says remain under Apache-2.0",
+          "scope": "Z.ai's statement that the inherited X-Omni VQ tokenizer and vision-encoder weights remain under Apache 2.0",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/zai-org/GLM-Image/blob/2c433cc0cbc293bde2ac8ca9624f279b5d23fcf4/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "GLM-Image source code in the separate Z.ai GitHub repository",
           "kind": "web_terms",
           "url": "https://github.com/zai-org/GLM-Image/blob/main/LICENSE",
-          "verified_at": "2026-10-06"
+          "verified_at": "2026-12-04"
         }
       ],
       "access_boundary": "This record represents the zai-org/GLM-Image weight release announced January 14, 2026 (repository last modified 2026-01-15) together with the glm-image model served on the Z.ai API. The GLM-4 text and vision lines, the CogView models, the Z.ai API and chat products, ModelScope mirrors, and downstream quantizations and fine-tunes remain separate boundaries.",
@@ -42908,7 +43027,7 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
-      "verified_at": "2026-10-06"
+      "verified_at": "2026-12-04"
     }
   ]
 }

@@ -442,8 +442,8 @@ models,model-zhipuai-glm-5-3,LicenseRef-GLM-5.3,verified
 models,model-zhipuai-glm-5-3-flash,MIT,verified
 models,model-zhipuai-glm-5-turbo,LicenseRef-ZAI-API-Terms,verified
 models,model-zhipuai-glm-5v-turbo,LicenseRef-ZAI-API-Terms,verified
-models,model-zhipuai-glm-image,Apache-2.0,verified
-models,model-zhipuai-glm-image,MIT,verified
+models,model-zhipuai-glm-image,Apache-2.0,declared
+models,model-zhipuai-glm-image,MIT,declared
 packs,agent-toolkit,MIT,
 packs,agentic-project-management,MPL-2.0,
 packs,ai-berkshire,MIT,

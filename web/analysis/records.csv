@@ -140,13 +140,13 @@ models,model-abacusai-dracarys-llama-3-1-70b-instruct,imported_source,Dracarys L
 models,model-ai2-olmo-3-1-32b-think,reviewed,Olmo 3.1 32B Think,language_model,,,2026-12-04
 models,model-ai21-jamba-large,reviewed,Jamba Large 1.6,language_model,,ai21/jamba-large,2026-09-22
 models,model-ai21-jamba-mini,reviewed,Jamba Mini 1.6,language_model,,ai21/jamba-mini,2026-09-22
-models,model-aikido-altar-1,reviewed,Altar-1,language_model,,,2026-09-22
+models,model-aikido-altar-1,reviewed,Altar-1,language_model,,,2026-12-04
 models,model-aion-labs-aion-2-0,imported_source,Aion-2.0,,,aion-labs/aion-2.0,
 models,model-aion-labs-aion-3-0,imported_source,Aion-3.0,,,aion-labs/aion-3.0,
 models,model-aion-labs-aion-3-0-mini,imported_source,Aion-3.0-Mini,,,aion-labs/aion-3.0-mini,
 models,model-aion-labs-aion-rp-llama-3-1-8b,imported_source,Aion-RP 1.0 (8B),,,aion-labs/aion-rp-llama-3.1-8b,
 models,model-aisingapore-gemma-sea-lion-v4-27b-it,reviewed,Gemma-SEA-LION-v4-27B-IT,multimodal_language_model,,aisingapore/gemma-sea-lion-v4-27b-it,2026-12-04
-models,model-aleph-alpha-kolibri-1,reviewed,Kolibri 1,language_model,,,2026-10-03
+models,model-aleph-alpha-kolibri-1,reviewed,Kolibri 1,language_model,,,2026-12-04
 models,model-alibaba-gte-large-en-v1-5,imported_source,GTE Large EN v1.5,,,alibaba/gte-large-en-v1.5,
 models,model-alibaba-happyhorse-1-0,imported_source,HappyHorse-1.0,,,alibaba/happyhorse-1.0,
 models,model-alibaba-happyhorse-1-1,imported_source,HappyHorse-1.1,,,alibaba/happyhorse-1.1,
@@ -158,7 +158,7 @@ models,model-alibaba-qwen-audio-3-1-tts-flash,imported_source,Qwen-Audio-3.1-TTS
 models,model-alibaba-qwen-audio-3-1-tts-plus,imported_source,Qwen-Audio-3.1-TTS Plus,,,alibaba/qwen-audio-3.1-tts-plus,
 models,model-alibaba-qwen-flash,imported_source,Qwen Flash,,,alibaba/qwen-flash,
 models,model-alibaba-qwen-image,imported_source,Qwen-Image,,,alibaba/qwen-image,
-models,model-alibaba-qwen-image-2-1,reviewed,Qwen-Image-2.1,image_generation_model,,alibaba/qwen-image-2.1,2026-10-06
+models,model-alibaba-qwen-image-2-1,reviewed,Qwen-Image-2.1,image_generation_model,,alibaba/qwen-image-2.1,2026-12-04
 models,model-alibaba-qwen-image-2-1-pro,imported_source,Qwen-Image-2.1-Pro,,,alibaba/qwen-image-2.1-pro,
 models,model-alibaba-qwen-image-2-1-turbo,imported_source,Qwen-Image-2.1-Turbo,,,alibaba/qwen-image-2.1-turbo,
 models,model-alibaba-qwen-image-3-0,imported_source,Qwen-Image-3.0,,,alibaba/qwen-image-3.0,
@@ -173,7 +173,7 @@ models,model-alibaba-qwen-vl-max,imported_source,Qwen-VL Max,,,alibaba/qwen-vl-m
 models,model-alibaba-qwen-vl-plus,imported_source,Qwen-VL Plus,,,alibaba/qwen-vl-plus,
 models,model-alibaba-qwen2-5-72b-instruct,reviewed,Qwen2.5 72B Instruct,language_model,,,2026-10-06
 models,model-alibaba-qwen2-5-7b-instruct,reviewed,Qwen2.5 7B Instruct,language_model,,,2026-10-06
-models,model-alibaba-qwen2-5-coder-0-5b,reviewed,Qwen2.5-Coder-0.5B,language_model,,alibaba/qwen2.5-coder-0.5b,2026-09-04
+models,model-alibaba-qwen2-5-coder-0-5b,reviewed,Qwen2.5-Coder-0.5B,language_model,,alibaba/qwen2.5-coder-0.5b,2026-12-04
 models,model-alibaba-qwen2-5-coder-32b-instruct,reviewed,Qwen2.5-Coder-32B-Instruct,language_model,,alibaba/qwen2.5-coder-32b-instruct,2026-09-16
 models,model-alibaba-qwen2-5-vl-72b-instruct,reviewed,Qwen2.5-VL 72B Instruct,multimodal_language_model,,alibaba/qwen2-5-vl-72b-instruct,2026-09-16
 models,model-alibaba-qwen3-14b,reviewed,Qwen3 14B,language_model,,,2026-10-06
@@ -211,10 +211,10 @@ models,model-alibaba-qwen3-7-plus,imported_source,Qwen3.7 Plus,,,alibaba/qwen3.7
 models,model-alibaba-qwen3-7-text-embedding,imported_source,Qwen3.7 Text Embedding,,,alibaba/qwen3.7-text-embedding,
 models,model-alibaba-qwen3-7-text-embedding-flash,imported_source,Qwen3.7 Text Embedding Flash,,,alibaba/qwen3.7-text-embedding-flash,
 models,model-alibaba-qwen3-8-2-4t-a95b,imported_source,Qwen3.8 2.4T A95B,,,alibaba/qwen3.8-2.4t-a95b,
-models,model-alibaba-qwen3-8-27b,reviewed,Qwen3.8 27B,multimodal_language_model,,alibaba/qwen3.8-27b,2026-09-12
+models,model-alibaba-qwen3-8-27b,reviewed,Qwen3.8 27B,multimodal_language_model,,alibaba/qwen3.8-27b,2026-12-04
 models,model-alibaba-qwen3-8-flash,reviewed,Qwen3.8 Flash,multimodal_language_model,,alibaba/qwen3.8-flash,2026-09-16
-models,model-alibaba-qwen3-8-flash-next,reviewed,Qwen3.8 Flash Next,multimodal_language_model,,alibaba/qwen3.8-flash-next,2026-09-12
-models,model-alibaba-qwen3-8-max,reviewed,Qwen3.8 Max,multimodal_language_model,,alibaba/qwen3.8-max,2026-09-12
+models,model-alibaba-qwen3-8-flash-next,reviewed,Qwen3.8 Flash Next,multimodal_language_model,,alibaba/qwen3.8-flash-next,2026-12-04
+models,model-alibaba-qwen3-8-max,reviewed,Qwen3.8 Max,multimodal_language_model,,alibaba/qwen3.8-max,2026-12-04
 models,model-alibaba-qwen3-8-max-0902,imported_source,Qwen3.8 Max 0902,,,alibaba/qwen3.8-max-0902,
 models,model-alibaba-qwen3-8-max-preview,imported_source,Qwen3.8 Max Preview,,,alibaba/qwen3.8-max-preview,
 models,model-alibaba-qwen3-8-max-prime,imported_source,Qwen 3.8 Max Prime,,,alibaba/qwen3.8-max-prime,
@@ -450,13 +450,13 @@ models,model-deepseek-deepseek-v3-1,imported_source,DeepSeek-V3.1,,,deepseek/dee
 models,model-deepseek-deepseek-v3-1-terminus,imported_source,DeepSeek-V3.1-Terminus,,,deepseek/deepseek-v3.1-terminus,
 models,model-deepseek-deepseek-v3-2,reviewed,DeepSeek V3.2,language_model,,deepseek/deepseek-v3.2,2026-09-11
 models,model-deepseek-deepseek-v3-2-exp,imported_source,DeepSeek-V3.2-Exp,,,deepseek/deepseek-v3.2-exp,
-models,model-deepseek-deepseek-v4-1-flash,reviewed,DeepSeek V4.1 Flash,multimodal_language_model,,deepseek/deepseek-v4.1-flash,2026-09-22
+models,model-deepseek-deepseek-v4-1-flash,reviewed,DeepSeek V4.1 Flash,multimodal_language_model,,deepseek/deepseek-v4.1-flash,2026-12-04
 models,model-deepseek-deepseek-v4-1-flash-1017,imported_source,DeepSeek V4.1 Flash 1017,,,deepseek/deepseek-v4.1-flash-1017,
 models,model-deepseek-deepseek-v4-flash,imported_source,DeepSeek V4 Flash,,,deepseek/deepseek-v4-flash,
-models,model-deepseek-deepseek-v4-flash-0423,reviewed,DeepSeek V4 Flash 0423,language_model,,deepseek/deepseek-v4-flash-0423,2026-09-22
-models,model-deepseek-deepseek-v4-flash-0731,reviewed,DeepSeek V4 Flash 0731,language_model,,deepseek/deepseek-v4-flash-0731,2026-09-12
+models,model-deepseek-deepseek-v4-flash-0423,reviewed,DeepSeek V4 Flash 0423,language_model,,deepseek/deepseek-v4-flash-0423,2026-12-04
+models,model-deepseek-deepseek-v4-flash-0731,reviewed,DeepSeek V4 Flash 0731,language_model,,deepseek/deepseek-v4-flash-0731,2026-12-04
 models,model-deepseek-deepseek-v4-flash-vision-exp,reviewed,DeepSeek V4 Flash Vision Exp,multimodal_language_model,,deepseek/deepseek-v4-flash-vision-exp,2026-09-18
-models,model-deepseek-deepseek-v4-pro,reviewed,DeepSeek V4 Pro,language_model,,deepseek/deepseek-v4-pro,2026-09-12
+models,model-deepseek-deepseek-v4-pro,reviewed,DeepSeek V4 Pro,language_model,,deepseek/deepseek-v4-pro,2026-12-04
 models,model-deepseek-deepseek-v4-pro-0423,imported_source,DeepSeek V4 Pro 0423,,,deepseek/deepseek-v4-pro-0423,
 models,model-deepseek-deepseek-v4-pro-0813,imported_source,DeepSeek V4 Pro 0813,,,deepseek/deepseek-v4-pro-0813,
 models,model-elevenlabs-eleven-flash-v2,imported_source,Eleven Flash v2,,,elevenlabs/eleven_flash_v2,
@@ -639,11 +639,11 @@ models,model-liquid-d1,imported_source,Liquid d1,,,liquid/d1,
 models,model-liquid-lfm2-24b-a2b,imported_source,LFM2 24B A2B,,,liquid/lfm2-24b-a2b,
 models,model-liquid-lfm2-5-24b-a2b,imported_source,LFM2.5-24B-A2B,,,liquid/lfm2.5-24b-a2b,
 models,model-liquid-lfm2-5-embedding-350m,imported_source,LFM2.5-Embedding-350M,,,liquid/lfm2.5-embedding-350m,
-models,model-liquidai-lfm2-5-2-6b,reviewed,LFM2.5-2.6B,language_model,,,2026-09-28
+models,model-liquidai-lfm2-5-2-6b,reviewed,LFM2.5-2.6B,language_model,,,2026-12-04
 models,model-luma-ray-2,imported_source,Ray2,,,luma/ray-2,
 models,model-lykon-dreamshaper-8-lcm,imported_source,DreamShaper 8 LCM,,,lykon/dreamshaper-8-lcm,
 models,model-mancer-weaver,imported_source,Weaver (alpha),,,mancer/weaver,
-models,model-meituan-longcat-2-0,reviewed,LongCat-2.0,language_model,,meituan/longcat-2.0,2026-09-22
+models,model-meituan-longcat-2-0,reviewed,LongCat-2.0,language_model,,meituan/longcat-2.0,2026-12-04
 models,model-meituan-longcat-2-5,imported_source,LongCat-2.5,,,meituan/longcat-2.5,
 models,model-meituan-longcat-2-5-preview,reviewed,LongCat-2.5-Preview,multimodal_language_model,,meituan/longcat-2.5-preview,2026-10-06
 models,model-meragpt-decider-1,imported_source,Decider 1,,,meragpt/decider-1,
@@ -705,7 +705,7 @@ models,model-mindlab-macaron-v1-venti,imported_source,Macaron V1 Venti,,,mindlab
 models,model-minimax-asr-1-0,imported_source,ASR 1.0,,,minimax/asr-1.0,
 models,model-minimax-image-01,reviewed,MiniMax image-01,image_generation_model,,minimax/image-01,2026-12-02
 models,model-minimax-image-01-live,imported_source,MiniMax image-01-live,,,minimax/image-01-live,
-models,model-minimax-minimax-01,reviewed,MiniMax-Text-01,language_model,,,2026-10-06
+models,model-minimax-minimax-01,reviewed,MiniMax-Text-01,language_model,,,2026-12-04
 models,model-minimax-minimax-h3,imported_source,MiniMax H3,,,minimax/MiniMax-H3,
 models,model-minimax-minimax-h3-highspeed,imported_source,MiniMax H3 Highspeed,,,minimax/MiniMax-H3-Highspeed,
 models,model-minimax-minimax-h3-image,imported_source,MiniMax H3 Image,,,minimax/MiniMax-H3-Image,
@@ -715,7 +715,7 @@ models,model-minimax-minimax-h3-max,imported_source,MiniMax H3 Max,,,minimax/Min
 models,model-minimax-minimax-hailuo-02,imported_source,Hailuo 02,,,minimax/MiniMax-Hailuo-02,
 models,model-minimax-minimax-hailuo-2-3,imported_source,Hailuo 2.3,,,minimax/MiniMax-Hailuo-2.3,
 models,model-minimax-minimax-hailuo-2-3-fast,imported_source,Hailuo 2.3 Fast,,,minimax/MiniMax-Hailuo-2.3-Fast,
-models,model-minimax-minimax-m1,reviewed,MiniMax-M1,language_model,,,2026-10-06
+models,model-minimax-minimax-m1,reviewed,MiniMax-M1,language_model,,,2026-12-04
 models,model-minimax-minimax-m1-80k,imported_source,MiniMax M1 80K,,,minimax/minimax-m1-80k,
 models,model-minimax-minimax-m2,reviewed,MiniMax-M2,language_model,,minimax/MiniMax-M2,2026-09-11
 models,model-minimax-minimax-m2-1,reviewed,MiniMax-M2.1,language_model,,minimax/MiniMax-M2.1,2026-09-16
@@ -816,7 +816,7 @@ models,model-moonshotai-kimi-k3-1-pro-highspeed,imported_source,Kimi K3.1 Pro Hi
 models,model-morph-morph-v3-fast,imported_source,Morph V3 Fast,,,morph/morph-v3-fast,
 models,model-morph-morph-v3-large,imported_source,Morph V3 Large,,,morph/morph-v3-large,
 models,model-morph-reflex,imported_source,Reflex,,,morph/reflex,
-models,model-motif-technologies-motif-3,reviewed,Motif 3,language_model,,motif-technologies/motif-3,2026-09-22
+models,model-motif-technologies-motif-3,reviewed,Motif 3,language_model,,motif-technologies/motif-3,2026-12-04
 models,model-nace-ai-drex-max,imported_source,Drex Max,,,nace-ai/drex-max,
 models,model-nace-ai-drex-max-finance,imported_source,Drex Max Finance,,,nace-ai/drex-max-finance,
 models,model-nace-ai-drex-v1-5,imported_source,Drex 1.5,,,nace-ai/drex-v1.5,
@@ -942,8 +942,8 @@ models,model-openai-gpt-live-1-1,imported_source,GPT-Live 1.1,,,openai/gpt-live-
 models,model-openai-gpt-live-transcribe,imported_source,GPT-Live-Transcribe,,,openai/gpt-live-transcribe,
 models,model-openai-gpt-oss-120b,reviewed,gpt-oss-120b,language_model,,openai/gpt-oss-120b,2026-09-11
 models,model-openai-gpt-oss-20b,reviewed,GPT OSS 20B,language_model,,openai/gpt-oss-20b,2026-09-16
-models,model-openai-gpt-oss-safeguard-120b,reviewed,GPT OSS Safeguard 120B,language_model,,openai/gpt-oss-safeguard-120b,2026-09-18
-models,model-openai-gpt-oss-safeguard-20b,reviewed,GPT OSS Safeguard 20B,language_model,,openai/gpt-oss-safeguard-20b,2026-09-18
+models,model-openai-gpt-oss-safeguard-120b,reviewed,GPT OSS Safeguard 120B,language_model,,openai/gpt-oss-safeguard-120b,2026-12-04
+models,model-openai-gpt-oss-safeguard-20b,reviewed,GPT OSS Safeguard 20B,language_model,,openai/gpt-oss-safeguard-20b,2026-12-04
 models,model-openai-gpt-realtime,imported_source,GPT-Realtime,,,openai/gpt-realtime,
 models,model-openai-gpt-realtime-1-5,imported_source,GPT-Realtime-1.5,,,openai/gpt-realtime-1.5,
 models,model-openai-gpt-realtime-2,imported_source,GPT-Realtime-2,,,openai/gpt-realtime-2,
@@ -1120,7 +1120,7 @@ models,model-unbiased-pareto-26-10,imported_source,Pareto 26.10,,,unbiased/paret
 models,model-undi95-remm-slerp-l2-13b,imported_source,ReMM SLERP 13B,,,undi95/remm-slerp-l2-13b,
 models,model-upstage-solar-10-7b-instruct-v1-0,imported_source,SOLAR 10.7B Instruct v1.0,,,upstage/solar-10.7b-instruct-v1.0,
 models,model-upstage-solar-mini4,reviewed,Solar Mini 4,language_model,,,2026-09-28
-models,model-upstage-solar-open2-250b,reviewed,Solar Open 2,language_model,,,2026-09-27
+models,model-upstage-solar-open2-250b,reviewed,Solar Open 2,language_model,,,2026-12-04
 models,model-upstage-solar-pro2,reviewed,Solar Pro 2,language_model,,upstage/solar-pro2,2026-09-18
 models,model-upstage-solar-pro3,reviewed,Solar Pro 3,language_model,,upstage/solar-pro3,2026-09-18
 models,model-upstage-solar-pro4,reviewed,Solar Pro 4,language_model,,upstage/solar-pro4,2026-09-18
@@ -1203,15 +1203,15 @@ models,model-zhipuai-glm-4-7-flashx,imported_source,GLM-4.7-FlashX,,,zhipuai/glm
 models,model-zhipuai-glm-5,reviewed,GLM-5,language_model,,zhipuai/glm-5,2026-09-11
 models,model-zhipuai-glm-5-1,reviewed,GLM-5.1,language_model,,zhipuai/glm-5.1,2026-09-18
 models,model-zhipuai-glm-5-2,reviewed,GLM-5.2,language_model,,zhipuai/glm-5.2,2026-09-18
-models,model-zhipuai-glm-5-3,reviewed,GLM-5.3,language_model,,zhipuai/glm-5.3,2026-09-12
-models,model-zhipuai-glm-5-3-flash,reviewed,GLM-5.3-Flash,multimodal_language_model,,zhipuai/glm-5.3-flash,2026-09-12
+models,model-zhipuai-glm-5-3,reviewed,GLM-5.3,language_model,,zhipuai/glm-5.3,2026-12-04
+models,model-zhipuai-glm-5-3-flash,reviewed,GLM-5.3-Flash,multimodal_language_model,,zhipuai/glm-5.3-flash,2026-12-04
 models,model-zhipuai-glm-5-3-flashx,imported_source,GLM-5.3-FlashX,,,zhipuai/glm-5.3-flashx,
 models,model-zhipuai-glm-5-3-flashx-legal,imported_source,GLM-5.3-FlashX-Legal,,,zhipuai/glm-5.3-flashx-legal,
 models,model-zhipuai-glm-5-4,imported_source,GLM-5.4,,,zhipuai/glm-5.4,
 models,model-zhipuai-glm-5-turbo,reviewed,GLM-5-Turbo,language_model,,zhipuai/glm-5-turbo,2026-09-18
 models,model-zhipuai-glm-5v-turbo,reviewed,GLM-5V-Turbo,multimodal_language_model,,zhipuai/glm-5v-turbo,2026-09-18
 models,model-zhipuai-glm-asr-2512,imported_source,GLM-ASR-2512,,,zhipuai/glm-asr-2512,
-models,model-zhipuai-glm-image,reviewed,GLM-Image,image_generation_model,,zhipuai/glm-image,2026-10-06
+models,model-zhipuai-glm-image,reviewed,GLM-Image,image_generation_model,,zhipuai/glm-image,2026-12-04
 models,model-zhipuai-glm-ocr,imported_source,GLM-OCR,,,zhipuai/glm-ocr,
 packs,agent-toolkit,reviewed,agent-toolkit,marketplace,active,,2026-09-17
 packs,agentic-project-management,reviewed,Agentic Project Management,process_kit,active,,2026-10-07

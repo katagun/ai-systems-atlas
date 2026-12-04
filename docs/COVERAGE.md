@@ -45,6 +45,10 @@ The block is the only place these counts are written down: a second copy is a se
 
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
+### Model license evidence
+
+The 2026-12-04 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) migration batch re-read the 23 model license citations that pointed to mutable Hugging Face branches. The batch pinned 22 license-file citations by publisher commit and file SHA-256. GLM-Image now cites its pinned model card for the publisher's weight-license declarations and scopes the GitHub Apache 2.0 evidence to source code. The owner spot-checked GLM-Image, Gemma-SEA-LION-v4-27B-IT, and Altar-1 under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md). The broader review of declaration-only records remains in the backlog.
+
 ### Local runtimes
 
 The local-runtime collection covers self-operated inference software under [ADR 015](adr/015-local-runtimes-are-self-operated-execution-records.md). Its records span desktop runners, server engines, embedded libraries, and compatibility gateways, across open-source projects, two mixed-source products, and one open-core engine; the Reviewed column below is the per-type count.
