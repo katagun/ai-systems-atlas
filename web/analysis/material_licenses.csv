@@ -102,6 +102,7 @@ models,model-bytedance-seed-seed-2-0-pro,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-2-1-pro,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-2-1-turbo,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-ui-tars-1-5-7b,Apache-2.0,verified
+models,model-cognition-swe-2-1,LicenseRef-Cognition-Platform-Terms,verified
 models,model-cohere-c4ai-aya-expanse-32b,CC-BY-NC-4.0,verified
 models,model-cohere-c4ai-aya-expanse-32b,LicenseRef-Cohere-Labs-AUP,verified
 models,model-cohere-c4ai-aya-expanse-8b,CC-BY-NC-4.0,verified
@@ -128,6 +129,7 @@ models,model-cohere-command-r7b-12-2024,LicenseRef-Cohere-Labs-AUP,verified
 models,model-cohere-command-r7b-arabic-02-2025,CC-BY-NC-4.0,verified
 models,model-cohere-command-r7b-arabic-02-2025,LicenseRef-Cohere-Labs-AUP,verified
 models,model-cohere-north-mini-code-1-0,Apache-2.0,verified
+models,model-deepl-aure-v2,LicenseRef-DeepL-Pro-Voice-API-Terms,verified
 models,model-deepreinforce-ornith-1-0-35b,MIT,verified
 models,model-deepreinforce-ornith-1-0-397b,MIT,verified
 models,model-deepreinforce-ornith-1-0-9b,MIT,verified
@@ -214,6 +216,10 @@ models,model-google-veo-3-1-lite-generate-preview,LicenseRef-Gemini-API-Terms,ve
 models,model-ibm-granite-4-2-8b,Apache-2.0,verified
 models,model-ibm-granite-4-h-micro,Apache-2.0,verified
 models,model-ibm-granite-4-h-small,Apache-2.0,verified
+models,model-ibm-granite-docling-v2-2b,Apache-2.0,verified
+models,model-ibm-granite-docling-v2-500m,Apache-2.0,verified
+models,model-ibm-granite-embedding-748m-vision-r2,Apache-2.0,verified
+models,model-ibm-granite-vision-5-0-4b,Apache-2.0,verified
 models,model-ifm-jais-3-0-9b,Apache-2.0,declared
 models,model-ifm-jais-3-3-7b,Apache-2.0,declared
 models,model-ifm-jais-3-32b,Apache-2.0,declared
@@ -294,6 +300,8 @@ models,model-microsoft-mai-image-2-7,LicenseRef-Microsoft-API-Terms,verified
 models,model-microsoft-mai-image-2-7,LicenseRef-Vercel-AI-Gateway-Terms,verified
 models,model-microsoft-mai-image-2-7-flash,LicenseRef-Microsoft-API-Terms,verified
 models,model-microsoft-mai-image-2-7-flash,LicenseRef-Vercel-AI-Gateway-Terms,verified
+models,model-microsoft-mai-realtime-1,LicenseRef-Microsoft-API-Terms,verified
+models,model-microsoft-mai-realtime-1,LicenseRef-Microsoft-Web-Terms,verified
 models,model-microsoft-mai-transcribe-2-5,LicenseRef-Microsoft-API-Terms,verified
 models,model-microsoft-phi-4,MIT,verified
 models,model-microsoft-phi-4-mini,MIT,verified
@@ -476,6 +484,8 @@ models,model-ricursiveai-ripple-65b-preview,Apache-2.0,verified
 models,model-sakana-sakana-namazu-v1-0,LicenseRef-Sakana-API-ToS,verified
 models,model-salesforce-sov-omni-1-mini,Apache-2.0,declared
 models,model-salesforce-sov-omni-1-mini,MIT,declared
+models,model-sarvam-sarvam-105b-1711,Apache-2.0,declared
+models,model-sarvam-sarvam-105b-1711,LicenseRef-Sarvam-AI-Service-Terms,declared
 models,model-stepfun-step-3-5-flash,Apache-2.0,verified
 models,model-stepfun-step-3-7-flash,Apache-2.0,verified
 models,model-stepfun-step-5,LicenseRef-StepFun-Platform-Terms,verified

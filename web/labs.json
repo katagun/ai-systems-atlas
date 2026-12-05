@@ -1044,11 +1044,11 @@
       "id": "lab-cognition-ai",
       "name": "Cognition AI",
       "url": "https://cognition.com/",
-      "description": "The applied AI lab that builds Devin, the hosted autonomous software-engineering agent, and Devin Desktop, its local agentic IDE formerly Windsurf.",
+      "description": "Applied AI lab that develops the Devin software engineering tools and the SWE family of coding models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "lab_type": "ai_company",
       "headquarters": "us",
-      "admission_basis": "reviewed_system",
-      "organization_note": "Cognition AI, Inc. is the legal entity on every governing page read: the Platform Terms of Service call the agreement one between the customer and Cognition AI, Inc. (\"Cognition,\" \"we,\" \"us,\" or \"our\"), and the Privacy Policy names Cognition AI, Inc. as the company behind cognition.com and the software-as-a-service offerings that include Devin and Windsurf. The headquarters is the United States because the terms' Notice of Arbitration address is Cognition AI, Inc., 550 Third Street, San Francisco, CA 94107, which is the one principal notice address named for the company in the documents reviewed; New York governs the agreement and hosts arbitration, which is not read as a headquarters statement. No parent organization is recorded. Section 14 of the terms preserves a carve-out for users who licensed Devin Desktop under Exafunction, Inc. before assignment to Cognition AI, Inc., which matches the reviewed Devin Desktop record's rename note after Cognition's acquisition of the Windsurf product from Exafunction; that predecessor licensor is not a parent. It is an AI company because its own homepage says Cognition operates Devin and calls itself an applied AI lab building end-to-end software agents, and its Privacy Policy describes Devin and Windsurf as its SaaS offerings rather than one feature inside a broader non-AI business. It is recorded on a system rather than a release, so ADR 048's basis applies: this catalog has reviewed no Cognition model release. Its blog describes an in-house SWE-2 coding model served only inside Devin Desktop and the CLI, which this catalog records in exclusions.json as having no separate release boundary, so that line is noted here and not admitted as a model record. The reviewed systems are Devin, the cloud autonomous software-engineering agent documented as Cognition's product, and Devin Desktop, whose reviewed description names Cognition as the maker of the local IDE; both records name no organization field, which is the shape ADR 048 calls a maker's join. The catalog spells the organization \"Cognition\" once, as the steward of the Devin Desktop Rules specification, so that string belongs in catalog_names; it is no model developer, inference-service operator, runtime maintainer, or pack steward in this collection. Its channels are the Devin release notes, where product changes are announced, and the Cognition blog, where the organization publishes its own news; no model-catalog channel is recorded because no reviewed model release of its own exists and SWE-2 is hosted only inside the published systems. No GitHub or Hugging Face organization is recorded as a channel, because neither reviewed system carries a repository and no first-party page reviewed links an organization that publishes the lab's AI work from either host. It publishes no frontier-safety, responsible-scaling, preparedness, or risk-management framework on the pages read, so the field is omitted rather than filled with platform terms or acceptable-use policy alone.",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Cognition AI, Inc. is the legal entity on every governing page read: the Platform Terms of Service call the agreement one between the customer and Cognition AI, Inc. (\"Cognition,\" \"we,\" \"us,\" or \"our\"), and the Privacy Policy names Cognition AI, Inc. as the company behind cognition.com and the software-as-a-service offerings that include Devin and Windsurf. The headquarters is the United States because the terms' Notice of Arbitration address is Cognition AI, Inc., 550 Third Street, San Francisco, CA 94107, which is the one principal notice address named for the company in the documents reviewed; New York governs the agreement and hosts arbitration, which is not read as a headquarters statement. No parent organization is recorded. Section 14 of the terms preserves a carve-out for users who licensed Devin Desktop under Exafunction, Inc. before assignment to Cognition AI, Inc., which matches the reviewed Devin Desktop record's rename note after Cognition's acquisition of the Windsurf product from Exafunction; that predecessor licensor is not a parent. It is an AI company because its own homepage says Cognition operates Devin and calls itself an applied AI lab building end-to-end software agents, and its Privacy Policy describes Devin and Windsurf as its SaaS offerings rather than one feature inside a broader non-AI business. The catalog names the model developer and specification steward Cognition. Its reviewed systems are Devin and Devin Desktop. Cognition publishes SWE-2.1 as a named release on Devin Desktop, Cloud, and CLI. Its launch distinguishes Ultrafast as a faster route for the same model. The developer’s release notes and news index cover the systems and model releases.",
       "catalog_names": [
         "Cognition"
       ],
@@ -1108,9 +1108,21 @@
           "label": "Cognition blog index, the organization's own news and product announcements including model and benchmark posts",
           "url": "https://cognition.com/blog",
           "verified_at": "2026-10-03"
+        },
+        {
+          "kind": "web",
+          "label": "Cognition’s SWE-2.1 model release",
+          "url": "https://cognition.com/blog/swe-2-1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Cognition’s documentation for selecting models in Devin CLI",
+          "url": "https://docs.devin.ai/cli/models",
+          "verified_at": "2026-12-05"
         }
       ],
-      "verified_at": "2026-10-03",
+      "verified_at": "2026-12-05",
       "display_order": 270
     },
     {
@@ -5028,6 +5040,132 @@
       ],
       "verified_at": "2026-12-05",
       "display_order": 1010
+    },
+    {
+      "id": "lab-sarvam-ai",
+      "name": "Sarvam AI",
+      "url": "https://www.sarvam.ai/",
+      "description": "AI company that develops language and speech models and serves them through its developer APIs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Axonwise Private Limited operates under the Sarvam AI name. Its first-party terms identify its registered office in Bengaluru, India. Sarvam AI publishes weights under the sarvamai account and operates the Token Factory model API.",
+      "catalog_names": [
+        "Sarvam AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/sarvamai"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.sarvam.ai/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.sarvam.ai/blogs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Sarvam’s organization and Bengaluru address",
+          "url": "https://www.sarvam.ai/about-us",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Service terms identifying the corporate entity",
+          "url": "https://www.sarvam.ai/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Official release of Sarvam-105B-1711",
+          "url": "https://www.sarvam.ai/blogs/sarvam-105b-1711",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s model organization",
+          "url": "https://huggingface.co/sarvamai",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s API model documentation",
+          "url": "https://docs.sarvam.ai/api/token-factory/models/sarvam-105b",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Official API update",
+          "url": "https://docs.sarvam.ai/changelog/2026/11/22",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 1020
+    },
+    {
+      "id": "lab-deepl",
+      "name": "DeepL",
+      "url": "https://www.deepl.com/",
+      "description": "Language AI company that develops and serves machine translation, writing, and speech translation models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "DeepL SE identifies itself as the legal publisher and service provider. Its official imprint gives a Cologne, Germany address. DeepL publishes the Aure model family through its Voice products and developer documentation.",
+      "catalog_names": [
+        "DeepL"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.deepl.com/en/products/voice/aure"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.deepl.com/en/press-release/aure-v2"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "DeepL’s corporate imprint and Cologne address",
+          "url": "https://www.deepl.com/en/publisher",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and Voice API terms",
+          "url": "https://www.deepl.com/en/pro-license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Aure family model page",
+          "url": "https://www.deepl.com/en/products/voice/aure",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated release and availability of Aure v2",
+          "url": "https://www.deepl.com/en/press-release/aure-v2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Developer documentation for the release",
+          "url": "https://developers.deepl.com/docs/voice/understanding-voice-sessions",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 1030
     }
   ],
   "updated_at": "2026-12-05"

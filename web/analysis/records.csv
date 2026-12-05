@@ -81,9 +81,10 @@ labs,lab-black-forest-labs,reviewed,Black Forest Labs,ai_company,,,2026-10-01
 labs,lab-booster-robotics,reviewed,Booster Robotics,ai_company,,,2026-10-07
 labs,lab-boston-dynamics,reviewed,Boston Dynamics,technology_company,,,2026-10-03
 labs,lab-bytedance,reviewed,ByteDance,technology_company,,,2026-09-25
-labs,lab-cognition-ai,reviewed,Cognition AI,ai_company,,,2026-10-03
+labs,lab-cognition-ai,reviewed,Cognition AI,ai_company,,,2026-12-05
 labs,lab-cohere,reviewed,Cohere,ai_company,,,2026-10-03
 labs,lab-deep-robotics,reviewed,DEEP Robotics,ai_company,,,2026-10-07
+labs,lab-deepl,reviewed,DeepL,ai_company,,,2026-12-05
 labs,lab-deepseek,reviewed,DeepSeek,ai_company,,,2026-09-25
 labs,lab-elevenlabs,reviewed,ElevenLabs,ai_company,,,2026-12-05
 labs,lab-engineered-arts,reviewed,Engineered Arts,ai_company,,,2026-10-07
@@ -131,6 +132,7 @@ labs,lab-ricursive-intelligence,reviewed,Ricursive Intelligence,ai_company,,,202
 labs,lab-safe-superintelligence,reviewed,Safe Superintelligence,ai_company,,,2026-10-03
 labs,lab-sakana-ai,reviewed,Sakana AI,ai_company,,,2026-09-28
 labs,lab-salesforce,reviewed,Salesforce,technology_company,,,2026-12-05
+labs,lab-sarvam-ai,reviewed,Sarvam AI,ai_company,,,2026-12-05
 labs,lab-seekr-technologies,reviewed,Seekr Technologies,ai_company,,,2026-10-12
 labs,lab-shanghai-ai-laboratory,reviewed,Shanghai AI Laboratory,public_research,,,2026-10-13
 labs,lab-stanford-nlp,reviewed,Stanford NLP Group,public_research,,,2026-09-29
@@ -410,6 +412,7 @@ models,model-canopylabs-orpheus-arabic-saudi,imported_source,Orpheus Arabic Saud
 models,model-canopylabs-orpheus-v1-english,imported_source,Orpheus V1 English,,,canopylabs/orpheus-v1-english,
 models,model-cloudflare-clef,imported_source,Clef,,,cloudflare/clef,
 models,model-cloudflare-clef-flash,imported_source,Clef Flash,,,cloudflare/clef-flash,
+models,model-cognition-swe-2-1,reviewed,SWE-2.1,language_model,,,2026-12-05
 models,model-cognitivecomputations-dolphin-mistral-24b-venice-edition,imported_source,Uncensored,,,cognitivecomputations/dolphin-mistral-24b-venice-edition,
 models,model-cohere-c4ai-aya-expanse-32b,reviewed,Aya Expanse 32B,language_model,,cohere/c4ai-aya-expanse-32b,2026-09-16
 models,model-cohere-c4ai-aya-expanse-8b,reviewed,Aya Expanse 8B,language_model,,cohere/c4ai-aya-expanse-8b,2026-09-04
@@ -450,6 +453,7 @@ models,model-cohere-tiny-aya-water,imported_source,Tiny Aya Water,,,cohere/tiny-
 models,model-deepgram-aura-2,imported_source,Aura-2,,,deepgram/aura-2,
 models,model-deepgram-flux-tts,imported_source,Flux TTS,,,deepgram/flux-tts,
 models,model-deepgram-nova-3,imported_source,Nova-3,,,deepgram/nova-3,
+models,model-deepl-aure-v2,reviewed,Aure v2,audio_generation_model,,,2026-12-05
 models,model-deepreinforce-ornith-1-0-31b,imported_source,Ornith 1.0 31B,,,deepreinforce/ornith-1.0-31b,
 models,model-deepreinforce-ornith-1-0-35b,reviewed,Ornith 1.0 35B,language_model,,deepreinforce/ornith-1.0-35b,2026-09-18
 models,model-deepreinforce-ornith-1-0-397b,reviewed,Ornith 1.0 397B,language_model,,deepreinforce/ornith-1.0-397b,2026-09-18
@@ -609,6 +613,10 @@ models,model-huawei-openpangu-2-0-pro,imported_source,openPangu 2.0 Pro,,,huawei
 models,model-ibm-granite-4-2-8b,reviewed,Granite-4.2-8B,language_model,,,2026-10-06
 models,model-ibm-granite-4-h-micro,reviewed,Granite-4.0-H-Micro,language_model,,ibm/granite-4-h-micro,2026-12-04
 models,model-ibm-granite-4-h-small,reviewed,Granite-4.0-H-Small,language_model,,ibm/granite-4-h-small,2026-09-11
+models,model-ibm-granite-docling-v2-2b,reviewed,Granite Docling V2 2B,multimodal_language_model,,,2026-12-05
+models,model-ibm-granite-docling-v2-500m,reviewed,Granite Docling V2 500M,multimodal_language_model,,,2026-12-05
+models,model-ibm-granite-embedding-748m-vision-r2,reviewed,Granite Embedding 748M Vision R2,embedding_model,,,2026-12-05
+models,model-ibm-granite-vision-5-0-4b,reviewed,Granite Vision 5.0 4B,multimodal_language_model,,,2026-12-05
 models,model-ifm-jais-3-0-9b,reviewed,Jais 3 0.9B,language_model,,,2026-12-04
 models,model-ifm-jais-3-3-7b,reviewed,Jais 3 3.7B,language_model,,,2026-12-04
 models,model-ifm-jais-3-32b,reviewed,Jais 3 32B,language_model,,,2026-12-04
@@ -732,6 +740,7 @@ models,model-microsoft-mai-image-2-6,imported_source,MAI-Image-2.6,,,microsoft/m
 models,model-microsoft-mai-image-2-6-flash,imported_source,MAI-Image-2.6-Flash,,,microsoft/mai-image-2.6-flash,
 models,model-microsoft-mai-image-2-7,reviewed,MAI Image 2.7,image_generation_model,,microsoft/mai-image-2.7,2026-12-05
 models,model-microsoft-mai-image-2-7-flash,reviewed,MAI Image 2.7 Flash,image_generation_model,,microsoft/mai-image-2.7-flash,2026-12-05
+models,model-microsoft-mai-realtime-1,reviewed,MAI Realtime 1,audio_generation_model,,,2026-12-05
 models,model-microsoft-mai-transcribe-1-5,imported_source,MAI-Transcribe-1.5,,,microsoft/mai-transcribe-1.5,
 models,model-microsoft-mai-transcribe-2,imported_source,MAI-Transcribe-2,,,microsoft/mai-transcribe-2,
 models,model-microsoft-mai-transcribe-2-5,reviewed,MAI Transcribe 2.5,multimodal_language_model,,microsoft/mai-transcribe-2.5,2026-12-05
@@ -1108,6 +1117,7 @@ models,model-sao10k-l3-1-euryale-70b,imported_source,Llama 3.1 Euryale 70B v2.2,
 models,model-sao10k-l3-3-euryale-70b,imported_source,Llama 3.3 Euryale 70B,,,sao10k/l3.3-euryale-70b,
 models,model-sao10k-l3-lunaris-8b,imported_source,Llama 3 8B Lunaris,,,sao10k/l3-lunaris-8b,
 models,model-sarvam-sarvam-105b,imported_source,Sarvam 105B,,,sarvam/sarvam-105b,
+models,model-sarvam-sarvam-105b-1711,reviewed,Sarvam-105B-1711,language_model,,,2026-12-05
 models,model-sarvam-sarvam-prism,imported_source,Sarvam Prism,,,sarvam/sarvam-prism,
 models,model-sdaia-allam-2-7b,imported_source,ALLaM-2-7b,,,sdaia/allam-2-7b,
 models,model-sentence-transformers-all-minilm-l12-v2,imported_source,all-MiniLM-L12-v2,,,sentence-transformers/all-minilm-l12-v2,

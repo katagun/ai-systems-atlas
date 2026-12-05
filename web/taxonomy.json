@@ -2260,6 +2260,26 @@
       "id": "LicenseRef-NVIDIA-API-Trial-Terms",
       "name": "NVIDIA API Trial Terms of Service",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cognition-Platform-Terms",
+      "name": "Cognition Platform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Microsoft-Web-Terms",
+      "name": "Microsoft Web Services Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Sarvam-AI-Service-Terms",
+      "name": "Sarvam AI Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-DeepL-Pro-Voice-API-Terms",
+      "name": "DeepL Pro and Voice API Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
