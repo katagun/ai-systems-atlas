@@ -11,6 +11,129 @@
   },
   "models": [
     {
+      "id": "model-169pi-alpie-seed",
+      "source_id": null,
+      "name": "Alpie Seed",
+      "developer": "169Pi",
+      "url": "https://169pi.ai/models/alpie-seed",
+      "description": "169Pi's multimodal post-training release derived from Qwen3.5-9B for local reasoning with text, image, and video input. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Alpie Seed",
+        "description": "169Pi's multimodal post-training release derived from Qwen3.5-9B for local reasoning with text, image, and video input.",
+        "family": "Alpie Seed",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/169Pi/Alpie_seed"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "169Pi declares Apache 2.0 for the Alpie Seed checkpoint, without a separate license file in the release tree reviewed. The independently verified Apache 2.0 license of the Qwen3.5-9B base is cited as upstream evidence.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher-declared terms for the Alpie Seed post-trained artifact",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/169Pi/Alpie_seed/blob/c8f6ac9416ce5f6843f905b06d9dd695b40c85bc/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The publisher's downloadable Alpie Seed checkpoint. Its quantized exports are packaging of the same release. Qwen3.5-9B is the upstream base.",
+      "strengths": [
+        "Publishes a full-precision checkpoint and publisher-produced GGUF variants for self-operated deployment",
+        "The model card identifies the base model, post-training stages and supported input modalities"
+      ],
+      "tradeoffs": [
+        "The downstream Apache license is publisher-declared. The base model's Apache license is pinned separately",
+        "The supported precision, modality, and context limits depend on the chosen runtime and hardware"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 8.0,
+        "serving_reach": 2.5,
+        "lifecycle_transparency": 6.0,
+        "documentation_provenance": 8.5,
+        "overall": 6.6
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://169pi.ai/models/alpie-seed",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/169Pi/Alpie_seed/blob/c8f6ac9416ce5f6843f905b06d9dd695b40c85bc/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Technical report",
+          "url": "https://169pi.ai/Alpie%20Seed%20Final%20Technical%20Report.pdf",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Upstream Qwen license",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://169pi.ai/models/alpie-seed",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-aisingapore-gemma-sea-lion-v4-27b-it",
       "source_id": "aisingapore/gemma-sea-lion-v4-27b-it",
       "name": "Gemma-SEA-LION-v4-27B-IT",
@@ -4870,6 +4993,168 @@
       ],
       "metadata_verified_at": "2026-09-22",
       "verified_at": "2026-12-02"
+    },
+    {
+      "id": "model-amazon-ergo-1-0",
+      "source_id": "amazon/ergo-1.0",
+      "name": "Amazon Ergo 1.0",
+      "developer": "Amazon",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "description": "Amazon Frontier Model Research's text reasoning model for software engineering and professional workflows, released with downloadable weights and through Bedrock. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Ergo 1.0",
+        "description": "Open-weights agentic reasoning model for software engineering and long-running professional work",
+        "family": "ergo",
+        "release_date": "2026-12-01",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-05",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": true,
+        "reported_license": "Amazon Ergo Open-Weights License",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/Amazon-FMR/Ergo"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Amazon-Ergo-Open-Weights",
+        "LicenseRef-AWS-Service-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "Amazon's Ergo license governs the downloadable model and includes an acceptable-use policy, a training-data reconstruction restriction, and a separate-agreement requirement for qualifying model-as-a-service businesses. AWS account and service terms apply to Bedrock access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Amazon-Ergo-Open-Weights",
+          "scope": "Ergo weights, configuration, associated documentation, and the incorporated Exhibit A acceptable-use policy",
+          "kind": "hub_blob",
+          "repo": "Amazon-FMR/Ergo",
+          "revision": "6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+          "path": "LICENSE.md",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/6c3135eb42c8ef2ae46eb693e1a503f57432ff26/LICENSE.md",
+          "immutable_url": "https://huggingface.co/Amazon-FMR/Ergo/resolve/6c3135eb42c8ef2ae46eb693e1a503f57432ff26/LICENSE.md",
+          "content_sha256": "8d5d4e7df1df6709a71c014875ea1b773ca4f896ac485f1c82ea2a26f7354fb9",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Amazon Bedrock hosted access under the AWS Service Terms and AWS Customer Agreement",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS account agreement for use of the Bedrock endpoint",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS service use policy applicable to Bedrock access",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/aup/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The December 1, 2026 Ergo release, served as amazon.ergo-1.0. Amazon publishes several precision variants of these weights and documents AWS regional inference profiles for the same release.",
+      "strengths": [
+        "Amazon publishes MXFP4, MXFP8, and BF16 checkpoints plus configuration and deployment documentation",
+        "Bedrock documents a fixed model ID, output limits, supported API formats, and at least 45 days' end-of-life notice"
+      ],
+      "tradeoffs": [
+        "Self-hosting requires substantial accelerator resources even with quantization",
+        "The weight license requires a separate agreement for certain providers offering commercial model hosting. Bedrock uses cross-Region inference profiles"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.0,
+        "artifact_availability": 9.0,
+        "deployment_portability": 6.5,
+        "serving_reach": 7.0,
+        "lifecycle_transparency": 9.0,
+        "documentation_provenance": 9.0,
+        "overall": 7.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Bedrock model ID and lifecycle",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoints and technical notes",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/6c3135eb42c8ef2ae46eb693e1a503f57432ff26/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "AWS AI Service Card",
+          "url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/amazon/ergo-1.0.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "Frontier Safety threshold",
+          "domains": [
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "We concluded that the risk from this model is within our Frontier Safety threshold.",
+          "url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+          "content_sha256": "8ff62be8c57b82717dacce745cc2c8970063f7ada299b9cbe5f61c2715379164",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-amazon-nova-2-lite",
@@ -18812,6 +19097,1578 @@
         }
       ],
       "metadata_verified_at": "2026-10-06",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-jais-3-0-9b",
+      "source_id": null,
+      "name": "Jais 3 0.9B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/inception42/Jais-3-0.9B",
+      "description": "The compact dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for edge deployment. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Jais 3 0.9B",
+        "description": "The compact dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for edge deployment.",
+        "family": "Jais 3",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/inception42/Jais-3-0.9B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "IFM and Inception42 declare Apache 2.0 for the Jais 3 models and code. The reviewed checkpoint commits do not supply a standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "The publisher's declaration covering the Jais 3 model and accompanying code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inception42/Jais-3-0.9B/blob/f60226d182719d74a6262d096f22d0ca277be7dd/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final Jais 3 0.9B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the finalized Arabic and English checkpoint, its K2 Horizon base, and its context limit",
+        "The release documents serving support and separately publishes training-stage checkpoints"
+      ],
+      "tradeoffs": [
+        "Self-hosting for edge deployment depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.1
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/inception42/Jais-3-0.9B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inception42/Jais-3-0.9B/blob/f60226d182719d74a6262d096f22d0ca277be7dd/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/jais3/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/jais-3",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Matching K2 base license",
+          "url": "https://huggingface.co/IFM/K2-Horizon-0.9B/blob/6b4f28e81b8a77c8b44465a93a452eea198d4ceb/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-jais-3-3-7b",
+      "source_id": null,
+      "name": "Jais 3 3.7B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/inception42/Jais-3-3.7B",
+      "description": "The small dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for local deployment and fine-tuning. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Jais 3 3.7B",
+        "description": "The small dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for local deployment and fine-tuning.",
+        "family": "Jais 3",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/inception42/Jais-3-3.7B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "IFM and Inception42 declare Apache 2.0 for the Jais 3 models and code. The reviewed checkpoint commits do not supply a standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "The publisher's declaration covering the Jais 3 model and accompanying code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inception42/Jais-3-3.7B/blob/2a2d1939efc040385038f03bcfe15eadf62435c4/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final Jais 3 3.7B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the finalized Arabic and English checkpoint, its K2 Horizon base, and its context limit",
+        "The release documents serving support and separately publishes training-stage checkpoints"
+      ],
+      "tradeoffs": [
+        "Self-hosting for local deployment and fine-tuning depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.1
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/inception42/Jais-3-3.7B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inception42/Jais-3-3.7B/blob/2a2d1939efc040385038f03bcfe15eadf62435c4/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/jais3/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/jais-3",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Matching K2 base license",
+          "url": "https://huggingface.co/IFM/K2-Horizon-3.7B/blob/364e884e27fad049a325b9246902a28d25f2da11/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-jais-3-32b",
+      "source_id": null,
+      "name": "Jais 3 32B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/inception42/Jais-3-32B",
+      "description": "The larger dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for workstations and operator-managed servers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Jais 3 32B",
+        "description": "The larger dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for workstations and operator-managed servers.",
+        "family": "Jais 3",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/inception42/Jais-3-32B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "IFM and Inception42 declare Apache 2.0 for the Jais 3 models and code. The reviewed checkpoint commits do not supply a standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "The publisher's declaration covering the Jais 3 model and accompanying code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inception42/Jais-3-32B/blob/c87efc1f6d94b1f5152ba1d2220aa68cdcb5f4ed/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final Jais 3 32B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the finalized Arabic and English checkpoint, its K2 Horizon base, and its context limit",
+        "The release documents serving support and separately publishes training-stage checkpoints"
+      ],
+      "tradeoffs": [
+        "Self-hosting for workstations and operator-managed servers depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 7.0,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 6.8
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/inception42/Jais-3-32B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inception42/Jais-3-32B/blob/c87efc1f6d94b1f5152ba1d2220aa68cdcb5f4ed/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/jais3/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/jais-3",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Matching K2 base license",
+          "url": "https://huggingface.co/IFM/K2-Horizon-32B/blob/ddf8fe2bf05b403790061f7d458cb31f22d9761f/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-jais-3-375b-a23b",
+      "source_id": null,
+      "name": "Jais 3 375B-A23B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+      "description": "The flagship sparse Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for multi-accelerator deployment. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Jais 3 375B-A23B",
+        "description": "The flagship sparse Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for multi-accelerator deployment.",
+        "family": "Jais 3",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/inception42/Jais-3-375B-A23B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "IFM and Inception42 declare Apache 2.0 for the Jais 3 models and code. The reviewed checkpoint commits do not supply a standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "The publisher's declaration covering the Jais 3 model and accompanying code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B/blob/f51d0a4dd93ed0d5cbb9ed58749aa519bd091bc9/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final Jais 3 375B-A23B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the finalized Arabic and English checkpoint, its K2 Horizon base, and its context limit",
+        "The release documents serving support and separately publishes training-stage checkpoints"
+      ],
+      "tradeoffs": [
+        "Self-hosting for multi-accelerator deployment depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 5.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 6.5
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B/blob/f51d0a4dd93ed0d5cbb9ed58749aa519bd091bc9/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/jais3/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/jais-3",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Matching K2 base license",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/blob/7a17b47a74b9371e71ed64b4080192e01caa6174/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-jais-3-7b",
+      "source_id": null,
+      "name": "Jais 3 7B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/inception42/Jais-3-7B",
+      "description": "The dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for local deployment and research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Jais 3 7B",
+        "description": "The dense Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for local deployment and research.",
+        "family": "Jais 3",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/inception42/Jais-3-7B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "IFM and Inception42 declare Apache 2.0 for the Jais 3 models and code. The reviewed checkpoint commits do not supply a standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "The publisher's declaration covering the Jais 3 model and accompanying code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inception42/Jais-3-7B/blob/8dcd83ac9a089addab16c2b29f4ed3f57ed6a558/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final Jais 3 7B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the finalized Arabic and English checkpoint, its K2 Horizon base, and its context limit",
+        "The release documents serving support and separately publishes training-stage checkpoints"
+      ],
+      "tradeoffs": [
+        "Self-hosting for local deployment and research depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.1
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/inception42/Jais-3-7B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inception42/Jais-3-7B/blob/8dcd83ac9a089addab16c2b29f4ed3f57ed6a558/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/jais3/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/jais-3",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Matching K2 base license",
+          "url": "https://huggingface.co/IFM/K2-Horizon-7B/blob/4e551ff236eed827690a6804b6d360135347a835/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-jais-3-mova-36b-a4b",
+      "source_id": null,
+      "name": "Jais 3 MoVA-36B-A4B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B",
+      "description": "The sparse MoVA Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for accelerator-backed serving. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Jais 3 MoVA-36B-A4B",
+        "description": "The sparse MoVA Jais 3 Arabic and English text checkpoint, released by IFM with Inception42 for accelerator-backed serving.",
+        "family": "Jais 3",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "IFM and Inception42 declare Apache 2.0 for the Jais 3 models and code. The reviewed checkpoint commits do not supply a standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "The publisher's declaration covering the Jais 3 model and accompanying code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B/blob/44dd2b3d1e9685fae4cdc63db432b9324bde239a/README.md",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final Jais 3 MoVA-36B-A4B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the finalized Arabic and English checkpoint, its K2 Horizon base, and its context limit",
+        "The release documents serving support and separately publishes training-stage checkpoints"
+      ],
+      "tradeoffs": [
+        "Self-hosting for accelerator-backed serving depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 7.0,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 6.8
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inception42/Jais-3-MoVA-36B-A4B/blob/44dd2b3d1e9685fae4cdc63db432b9324bde239a/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/jais3/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/jais-3",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Matching K2 base license",
+          "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B/blob/3fb5edfa484350459fb6b7461f80b5701b7dd6b4/LICENSE",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inception42/Jais-3-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-k2-horizon-0-9b",
+      "source_id": null,
+      "name": "K2 Horizon 0.9B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/IFM/K2-Horizon-0.9B",
+      "description": "IFM's compact dense K2 Horizon text checkpoint for edge deployment, published with weights and training documentation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "K2 Horizon 0.9B",
+        "description": "IFM's compact dense K2 Horizon text checkpoint for edge deployment, published with weights and training documentation.",
+        "family": "K2 Horizon",
+        "release_date": "2026-09-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/IFM/K2-Horizon-0.9B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint repository includes Apache 2.0. The release documentation lists separate terms for training datasets.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher checkpoint and its accompanying model files",
+          "kind": "hub_blob",
+          "repo": "IFM/K2-Horizon-0.9B",
+          "revision": "6b4f28e81b8a77c8b44465a93a452eea198d4ceb",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/IFM/K2-Horizon-0.9B/blob/6b4f28e81b8a77c8b44465a93a452eea198d4ceb/LICENSE",
+          "immutable_url": "https://huggingface.co/IFM/K2-Horizon-0.9B/resolve/6b4f28e81b8a77c8b44465a93a452eea198d4ceb/LICENSE",
+          "content_sha256": "64523301ac389613265ef4ca46e6754defb05d92a552bfa4a6a7b7b4369c4909",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The final K2 Horizon 0.9B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the final checkpoint and provides training documentation and deployment paths",
+        "The model repository and release collection document the checkpoint and related artifacts"
+      ],
+      "tradeoffs": [
+        "Self-hosting for edge deployment depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/IFM/K2-Horizon-0.9B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/IFM/K2-Horizon-0.9B/blob/6b4f28e81b8a77c8b44465a93a452eea198d4ceb/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/k2/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/k2-horizon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-k2-horizon-3-7b",
+      "source_id": null,
+      "name": "K2 Horizon 3.7B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/IFM/K2-Horizon-3.7B",
+      "description": "IFM's small dense K2 Horizon text checkpoint for local deployment and fine-tuning, published with weights and training documentation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "K2 Horizon 3.7B",
+        "description": "IFM's small dense K2 Horizon text checkpoint for local deployment and fine-tuning, published with weights and training documentation.",
+        "family": "K2 Horizon",
+        "release_date": "2026-09-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/IFM/K2-Horizon-3.7B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint repository includes Apache 2.0. The release documentation lists separate terms for training datasets.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher checkpoint and its accompanying model files",
+          "kind": "hub_blob",
+          "repo": "IFM/K2-Horizon-3.7B",
+          "revision": "364e884e27fad049a325b9246902a28d25f2da11",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/IFM/K2-Horizon-3.7B/blob/364e884e27fad049a325b9246902a28d25f2da11/LICENSE",
+          "immutable_url": "https://huggingface.co/IFM/K2-Horizon-3.7B/resolve/364e884e27fad049a325b9246902a28d25f2da11/LICENSE",
+          "content_sha256": "64523301ac389613265ef4ca46e6754defb05d92a552bfa4a6a7b7b4369c4909",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The final K2 Horizon 3.7B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the final checkpoint and provides training documentation and deployment paths",
+        "The model repository and release collection document the checkpoint and related artifacts"
+      ],
+      "tradeoffs": [
+        "Self-hosting for local deployment and fine-tuning depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/IFM/K2-Horizon-3.7B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/IFM/K2-Horizon-3.7B/blob/364e884e27fad049a325b9246902a28d25f2da11/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/k2/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/k2-horizon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-k2-horizon-32b",
+      "source_id": null,
+      "name": "K2 Horizon 32B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/IFM/K2-Horizon-32B",
+      "description": "IFM's larger dense K2 Horizon text checkpoint for workstations and operator-managed servers, published with weights and training documentation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "K2 Horizon 32B",
+        "description": "IFM's larger dense K2 Horizon text checkpoint for workstations and operator-managed servers, published with weights and training documentation.",
+        "family": "K2 Horizon",
+        "release_date": "2026-09-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/IFM/K2-Horizon-32B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint repository includes Apache 2.0. The release documentation lists separate terms for training datasets.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher checkpoint and its accompanying model files",
+          "kind": "hub_blob",
+          "repo": "IFM/K2-Horizon-32B",
+          "revision": "ddf8fe2bf05b403790061f7d458cb31f22d9761f",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/IFM/K2-Horizon-32B/blob/ddf8fe2bf05b403790061f7d458cb31f22d9761f/LICENSE",
+          "immutable_url": "https://huggingface.co/IFM/K2-Horizon-32B/resolve/ddf8fe2bf05b403790061f7d458cb31f22d9761f/LICENSE",
+          "content_sha256": "64523301ac389613265ef4ca46e6754defb05d92a552bfa4a6a7b7b4369c4909",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The final K2 Horizon 32B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the final checkpoint and provides training documentation and deployment paths",
+        "The model repository and release collection document the checkpoint and related artifacts"
+      ],
+      "tradeoffs": [
+        "Self-hosting for workstations and operator-managed servers depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 7.0,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.68
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/IFM/K2-Horizon-32B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/IFM/K2-Horizon-32B/blob/ddf8fe2bf05b403790061f7d458cb31f22d9761f/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/k2/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/k2-horizon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-k2-horizon-375b-a23b",
+      "source_id": null,
+      "name": "K2 Horizon 375B-A23B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+      "description": "IFM's flagship sparse K2 Horizon text checkpoint for multi-accelerator deployment, published with weights and training documentation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "K2 Horizon 375B-A23B",
+        "description": "IFM's flagship sparse K2 Horizon text checkpoint for multi-accelerator deployment, published with weights and training documentation.",
+        "family": "K2 Horizon",
+        "release_date": "2026-09-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint repository includes Apache 2.0. The release documentation lists separate terms for training datasets.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher checkpoint and its accompanying model files",
+          "kind": "hub_blob",
+          "repo": "IFM/K2-Horizon-375B-A23B",
+          "revision": "7a17b47a74b9371e71ed64b4080192e01caa6174",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/blob/7a17b47a74b9371e71ed64b4080192e01caa6174/LICENSE",
+          "immutable_url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/resolve/7a17b47a74b9371e71ed64b4080192e01caa6174/LICENSE",
+          "content_sha256": "64523301ac389613265ef4ca46e6754defb05d92a552bfa4a6a7b7b4369c4909",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The final K2 Horizon 375B-A23B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the final checkpoint and provides training documentation and deployment paths",
+        "The model repository and release collection document the checkpoint and related artifacts"
+      ],
+      "tradeoffs": [
+        "Self-hosting for multi-accelerator deployment depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 5.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.38
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/blob/7a17b47a74b9371e71ed64b4080192e01caa6174/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/k2/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/k2-horizon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-k2-horizon-7b",
+      "source_id": null,
+      "name": "K2 Horizon 7B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/IFM/K2-Horizon-7B",
+      "description": "IFM's dense K2 Horizon text checkpoint for local deployment and research, published with weights and training documentation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "K2 Horizon 7B",
+        "description": "IFM's dense K2 Horizon text checkpoint for local deployment and research, published with weights and training documentation.",
+        "family": "K2 Horizon",
+        "release_date": "2026-09-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/IFM/K2-Horizon-7B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint repository includes Apache 2.0. The release documentation lists separate terms for training datasets.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher checkpoint and its accompanying model files",
+          "kind": "hub_blob",
+          "repo": "IFM/K2-Horizon-7B",
+          "revision": "4e551ff236eed827690a6804b6d360135347a835",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/IFM/K2-Horizon-7B/blob/4e551ff236eed827690a6804b6d360135347a835/LICENSE",
+          "immutable_url": "https://huggingface.co/IFM/K2-Horizon-7B/resolve/4e551ff236eed827690a6804b6d360135347a835/LICENSE",
+          "content_sha256": "64523301ac389613265ef4ca46e6754defb05d92a552bfa4a6a7b7b4369c4909",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The final K2 Horizon 7B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the final checkpoint and provides training documentation and deployment paths",
+        "The model repository and release collection document the checkpoint and related artifacts"
+      ],
+      "tradeoffs": [
+        "Self-hosting for local deployment and research depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/IFM/K2-Horizon-7B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/IFM/K2-Horizon-7B/blob/4e551ff236eed827690a6804b6d360135347a835/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/k2/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/k2-horizon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-ifm-k2-horizon-mova-36b-a4b",
+      "source_id": null,
+      "name": "K2 Horizon MoVA-36B-A4B",
+      "developer": "Institute of Foundation Models",
+      "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+      "description": "IFM's sparse MoVA K2 Horizon text checkpoint for accelerator-backed serving, published with weights and training documentation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "K2 Horizon MoVA-36B-A4B",
+        "description": "IFM's sparse MoVA K2 Horizon text checkpoint for accelerator-backed serving, published with weights and training documentation.",
+        "family": "K2 Horizon",
+        "release_date": "2026-09-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher checkpoint",
+            "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint repository includes Apache 2.0. The release documentation lists separate terms for training datasets.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher checkpoint and its accompanying model files",
+          "kind": "hub_blob",
+          "repo": "IFM/K2-Horizon-MoVA-36B-A4B",
+          "revision": "3fb5edfa484350459fb6b7461f80b5701b7dd6b4",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B/blob/3fb5edfa484350459fb6b7461f80b5701b7dd6b4/LICENSE",
+          "immutable_url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B/resolve/3fb5edfa484350459fb6b7461f80b5701b7dd6b4/LICENSE",
+          "content_sha256": "64523301ac389613265ef4ca46e6754defb05d92a552bfa4a6a7b7b4369c4909",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The final K2 Horizon MoVA-36B-A4B language checkpoint at the published repository. Training-stage checkpoints, separately packaged quantizations, and sibling sizes have distinct artifact boundaries.",
+      "strengths": [
+        "The publisher identifies the final checkpoint and provides training documentation and deployment paths",
+        "The model repository and release collection document the checkpoint and related artifacts"
+      ],
+      "tradeoffs": [
+        "Self-hosting for accelerator-backed serving depends on the selected precision and compatible runtime",
+        "This record documents the developer's downloadable release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 7.0,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.68
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B/blob/3fb5edfa484350459fb6b7461f80b5701b7dd6b4/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release documentation",
+          "url": "https://ifm.ai/blog/k2/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release collection",
+          "url": "https://huggingface.co/collections/IFM/k2-horizon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flag review reference",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
     },
     {
@@ -35516,6 +37373,157 @@
       "verified_at": "2026-09-22"
     },
     {
+      "id": "model-paperinstruments-ultramarine-1-flash",
+      "source_id": "paperinstruments/ultramarine-1-flash",
+      "name": "Ultramarine 1 Flash",
+      "developer": "Paper Instruments",
+      "url": "https://www.paperinstruments.com/ultramarine",
+      "description": "Paper Instruments' GLM-5.3-Flash derivative for document and agent workflows, available through its API and as gated weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Ultramarine 1 Flash",
+        "description": "Paper Instruments' agentic model for professional knowledge work, RL-trained on GLM-5.3 Flash",
+        "family": "ultramarine",
+        "release_date": "2026-11-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Ultramarine-1-Flash",
+        "MIT",
+        "LicenseRef-Paper-Instruments-Commercial-Terms",
+        "LicenseRef-Paper-Instruments-Service-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Ultramarine uses Paper Instruments' custom license and inherits MIT-licensed GLM-5.3-Flash components. Users classified as model providers need a separate agreement or the published Commercial Terms. The vendor API has its own service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Ultramarine-1-Flash",
+          "scope": "Gated Ultramarine weights and associated model materials",
+          "kind": "hub_blob",
+          "repo": "paperinstruments/Ultramarine-1-Flash",
+          "revision": "019dffedbb84394135372826b69732f4effefab0",
+          "path": "LICENSE.md",
+          "url": "https://huggingface.co/paperinstruments/Ultramarine-1-Flash/blob/019dffedbb84394135372826b69732f4effefab0/LICENSE.md",
+          "immutable_url": "https://huggingface.co/paperinstruments/Ultramarine-1-Flash/resolve/019dffedbb84394135372826b69732f4effefab0/LICENSE.md",
+          "content_sha256": "f39d6dad4c24085a6834006295c9d1e7b0f186ea42a6ac205b0a5f183301899a",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Upstream GLM-5.3-Flash components identified in the scoped Ultramarine license",
+          "kind": "hub_blob",
+          "repo": "zai-org/GLM-5.3-Flash",
+          "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/LICENSE",
+          "immutable_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/LICENSE",
+          "content_sha256": "30b85b6b9659f2e78aa259f8faf5d920a68dee7c9ced3fa6dba1f19f2bc4fca1",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Paper-Instruments-Commercial-Terms",
+          "scope": "Alternative commercial terms for qualifying model providers under section 3 of the weight license",
+          "kind": "web_terms",
+          "url": "https://www.paperinstruments.com/commercial-terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Paper-Instruments-Service-Terms",
+          "scope": "First-party hosted API access",
+          "kind": "web_terms",
+          "url": "https://www.paperinstruments.com/terms",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The Ultramarine 1 Flash text checkpoint and equivalent first-party API release. The upstream base, optional LoRA artifact, and model-provider agreements have their own scope.",
+      "strengths": [
+        "The publisher documents API compatibility and links the checkpoint and its operating instructions",
+        "The downloadable release includes its governing weight license and identifies its upstream model"
+      ],
+      "tradeoffs": [
+        "Weight access requires accepting the license through the publisher's gated repository",
+        "Commercial model providers require a separate agreement and the full-context deployment has accelerator and memory requirements"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.0,
+        "artifact_availability": 7.5,
+        "deployment_portability": 6.5,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 7.0,
+        "documentation_provenance": 8.5,
+        "overall": 7.13
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://www.paperinstruments.com/ultramarine",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model card and gated weight availability",
+          "url": "https://huggingface.co/paperinstruments/Ultramarine-1-Flash",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "API routes and setup",
+          "url": "https://docs.paperinstruments.com/docs/ultramarine",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/paperinstruments/ultramarine-1-flash.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.paperinstruments.com/ultramarine",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-perplexity-sonar",
       "source_id": "perplexity/sonar",
       "name": "Sonar",
@@ -36722,6 +38730,296 @@
       "verified_at": "2026-09-11"
     },
     {
+      "id": "model-radixark-daisyrose-27b",
+      "source_id": "radixark/daisyrose-27b",
+      "name": "DaisyRose-27B",
+      "developer": "RadixArk",
+      "url": "https://www.radixark.com/blog/daisyrose-27b",
+      "description": "RadixArk's post-trained Qwen3.8-27B derivative for text and image input with publisher checkpoints in three precisions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "DaisyRose-27B",
+        "description": "Open-weight multimodal reasoning model based on Qwen3.8-27B, post-trained with RL on long-horizon agent tasks",
+        "family": "daisyrose",
+        "release_date": "2026-11-18",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "url": "https://www.radixark.com/blog/daisyrose-27b",
+            "type": "announcement"
+          },
+          {
+            "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+            "type": "weights"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face (BF16)",
+            "url": "https://huggingface.co/RadixArk/DaisyRose-27B"
+          },
+          {
+            "label": "Hugging Face (FP8)",
+            "url": "https://huggingface.co/RadixArk/DaisyRose-27B-FP8"
+          },
+          {
+            "label": "Hugging Face (NVFP4)",
+            "url": "https://huggingface.co/RadixArk/DaisyRose-27B-NVFP4"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "RadixArk distributes DaisyRose-27B under Apache 2.0. The Qwen3.8-27B base for the derivative carries Apache 2.0 as well.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "DaisyRose-27B's publisher checkpoint and accompanying release files",
+          "kind": "hub_blob",
+          "repo": "RadixArk/DaisyRose-27B",
+          "revision": "64a4ec665091bb0c1931babce4e97e686eef3c5c",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B/blob/64a4ec665091bb0c1931babce4e97e686eef3c5c/LICENSE",
+          "immutable_url": "https://huggingface.co/RadixArk/DaisyRose-27B/resolve/64a4ec665091bb0c1931babce4e97e686eef3c5c/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Inherited Qwen3.8-27B base, tokenizer, and chat template",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The November 18, 2026 DaisyRose-27B release with BF16, FP8, and NVFP4 checkpoints. Base Qwen weights and speculative draft heads are separate artifacts.",
+      "strengths": [
+        "Precision options, compatible runtimes, and inherited tokenizer and template are documented",
+        "The publisher identifies the Qwen3.8-27B base and documents the post-training method"
+      ],
+      "tradeoffs": [
+        "The runtime must support the underlying Qwen architecture and the selected checkpoint precision",
+        "Quantization choices have their own hardware and runtime constraints"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.0,
+        "serving_reach": 3.5,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 8.5,
+        "overall": 7.89
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://www.radixark.com/blog/daisyrose-27b",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model card and weight files",
+          "url": "https://huggingface.co/RadixArk/DaisyRose-27B/blob/64a4ec665091bb0c1931babce4e97e686eef3c5c/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/radixark/daisyrose-27b.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.radixark.com/blog/daisyrose-27b",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-recursive-flint",
+      "source_id": "recursive/flint",
+      "name": "Flint",
+      "developer": "Recursive",
+      "url": "https://recursive.com/updates/introducing-recursive-flint",
+      "description": "Recursive Superintelligence's text model for local coding workflows, available as original and quantized publisher checkpoints. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Flint",
+        "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
+        "family": "flint",
+        "release_date": "2026-10-21",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/RecursiveSI/flint",
+            "type": "model_card"
+          },
+          {
+            "label": "Introducing Recursive Flint",
+            "url": "https://www.recursive.com/updates/introducing-recursive-flint",
+            "type": "announcement"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/RecursiveSI/flint"
+          },
+          {
+            "label": "Hugging Face (INT4)",
+            "url": "https://huggingface.co/RecursiveSI/flint-int4",
+            "quantization": "int4"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The Flint checkpoint includes Apache 2.0. Recursive's terms distinguish independently downloaded open releases from its hosted services.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher Flint weights and accompanying release files",
+          "kind": "hub_blob",
+          "repo": "RecursiveSI/flint",
+          "revision": "2a247be0c0aec895ccb0ac7ca92229ec6df37288",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/RecursiveSI/flint/blob/2a247be0c0aec895ccb0ac7ca92229ec6df37288/LICENSE",
+          "immutable_url": "https://huggingface.co/RecursiveSI/flint/resolve/2a247be0c0aec895ccb0ac7ca92229ec6df37288/LICENSE",
+          "content_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The Flint coding checkpoint announced October 18, 2026. The initial publisher checkpoint and its int4 distribution belong to this release.",
+      "strengths": [
+        "Publisher model card and license support self-hosted access",
+        "Publisher provides an int4 checkpoint and local inference guidance"
+      ],
+      "tradeoffs": [
+        "Supported deployment paths depend on the checkpoint and target accelerator",
+        "Self-operated hosts manage the checkpoint and infrastructure"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 7.0,
+        "serving_reach": 3.0,
+        "lifecycle_transparency": 7.0,
+        "documentation_provenance": 8.0,
+        "overall": 7.4
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://recursive.com/updates/introducing-recursive-flint",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint and documentation",
+          "url": "https://huggingface.co/RecursiveSI/flint/blob/2a247be0c0aec895ccb0ac7ca92229ec6df37288/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Scope of Recursive's model terms",
+          "url": "https://recursive.com/legal/model-terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/recursive/flint.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://recursive.com/updates/introducing-recursive-flint",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-reflection-beam",
       "source_id": "reflection/beam-1.0-501b-a23b",
       "name": "Beam",
@@ -36992,6 +39290,142 @@
       ],
       "metadata_verified_at": "2026-10-14",
       "verified_at": "2026-10-14"
+    },
+    {
+      "id": "model-ricursiveai-ripple-65b-preview",
+      "source_id": "ricursiveai/ripple-65b-preview",
+      "name": "Ripple-65B Preview",
+      "developer": "Ricursive Intelligence",
+      "url": "https://www.ricursive.com/ripple",
+      "description": "Ricursive Intelligence's instruction-tuned preview for text reasoning and coding, published in downloadable precision variants and served by independent inference providers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Ripple 65B Preview",
+        "description": "Dense 65B open-weight model pretrained from scratch on 12T tokens and post-trained for agentic coding",
+        "family": null,
+        "release_date": "2026-11-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+            "type": "model_card"
+          },
+          {
+            "label": "Launch announcement",
+            "url": "https://www.ricursive.com/ripple",
+            "type": "announcement"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview"
+          },
+          {
+            "label": "Hugging Face (NVFP4)",
+            "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview-NVFP4",
+            "quantization": "nvfp4"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The instruction-tuned weight repository includes an Apache 2.0 license. Independent hosts set the terms of their own service.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher instruction-tuned Ripple-65B Preview weights and files",
+          "kind": "hub_blob",
+          "repo": "ricursiveAI/Ripple-65B-Preview",
+          "revision": "d58dbcf43344e27494a40cec6727e180450f4a6b",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/LICENSE",
+          "immutable_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/d58dbcf43344e27494a40cec6727e180450f4a6b/LICENSE",
+          "content_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The instruction-tuned Ripple-65B Preview checkpoint. The pretraining-only Base Preview and the DFlash draft checkpoint are adjacent artifacts.",
+      "strengths": [
+        "Publisher supplies BF16 and NVFP4 checkpoints and documents self-hosted execution",
+        "The release page identifies independent hosts and links the checkpoint, each distinct from the general-purpose model release"
+      ],
+      "tradeoffs": [
+        "Full-precision self-hosting requires multiple high-memory accelerators",
+        "This is a preview release. Base and draft checkpoints have their own compatibility considerations"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 7.5,
+        "serving_reach": 8.0,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9.0,
+        "overall": 8.49
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://www.ricursive.com/ripple",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint and deployment notes",
+          "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/ricursiveai/ripple-65b-preview.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.ricursive.com/ripple",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-sakana-sakana-namazu-v1-0",
@@ -38214,6 +40648,130 @@
       "verified_at": "2026-09-22"
     },
     {
+      "id": "model-subquadratic-subq-savant-1-4",
+      "source_id": "subquadratic/subq-savant-1.4",
+      "name": "SubQ Savant 1.4",
+      "developer": "Subquadratic",
+      "url": "https://subq.ai/introducing-subq-savant",
+      "description": "Subquadratic's long-context reasoning model, available in public preview through the SubQ API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "SubQ Savant 1.4",
+        "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+        "family": "subq-savant",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 4194304,
+          "input": null,
+          "output": 4194304
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Subquadratic-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Subquadratic provides hosted access under its Terms of Service and the incorporated Usage Policy. The public preview documents use with an API key.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Subquadratic-API-Terms",
+          "scope": "Access to the hosted SubQ model through the publisher's API",
+          "kind": "web_terms",
+          "url": "https://subq.ai/terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Subquadratic-API-Terms",
+          "scope": "The usage policy incorporated into the API terms",
+          "kind": "web_terms",
+          "url": "https://subq.ai/usage-policy",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The December 2, 2026 public preview at the versioned model ID subq-savant-1.4. The provider's latest alias can advance and SubQ Snap is a separate model line.",
+      "strengths": [
+        "The versioned identifier can be selected separately from the moving latest alias",
+        "The publisher documents a four-million-token context window and public API access with an account key"
+      ],
+      "tradeoffs": [
+        "Access depends on the hosted preview endpoint and its terms",
+        "The publisher offers API access for this version without a downloadable checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.0,
+        "artifact_availability": 1.0,
+        "deployment_portability": 2.0,
+        "serving_reach": 6.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.0,
+        "overall": 4.6
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://subq.ai/introducing-subq-savant",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned preview and retirement notices",
+          "url": "https://docs.subq.ai/using-the-api/release-notes/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "API availability questions",
+          "url": "https://docs.subq.ai/using-the-api/faq/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/subquadratic/subq-savant-1.4.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://subq.ai/introducing-subq-savant",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-swiss-ai-apertus-70b",
       "source_id": "swiss-ai/apertus-70b",
       "name": "Apertus 70B",
@@ -39243,6 +41801,342 @@
         }
       ],
       "metadata_verified_at": "2026-09-22",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-thinkingmachines-inkling-2-mini",
+      "source_id": "thinkingmachines/inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "developer": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "description": "Thinking Machines Lab's Inkling 2 Mini accepts text and images and returns text. It is available as downloadable weights and through Tinker and independent hosts. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Inkling 2 Mini",
+        "description": "Looped MoE reasoning model (26.4B total, 3.4B active) for agentic coding, vision, and knowledge work",
+        "family": "inkling-mini",
+        "release_date": "2026-11-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+            "type": "announcement"
+          },
+          {
+            "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Thinking-Machines-Model-AUP",
+        "LicenseRef-Thinking-Machines-Service-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "The publisher declares Apache 2.0 for the checkpoint. Its separate Model Acceptable Use Policy binds users who access, download or use the model materials, including modified versions. Tinker access also uses the service terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher's Apache 2.0 declaration for Inkling 2 Mini weights",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Thinking-Machines-Model-AUP",
+          "scope": "Mandatory terms for use, download, and derivatives of the publisher's model materials",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Thinking-Machines-Service-Terms",
+          "scope": "Tinker-hosted access and fine-tuning",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/legal/terms/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The Inkling 2 Mini checkpoint announced November 20, 2026. The NVFP4 and MXFP8 precision paths and the served Tinker variant belong to this release.",
+      "strengths": [
+        "The publisher documents NVFP4 and MXFP8 deployment paths and a context window of up to one million tokens",
+        "Tinker supports sampling and post-training. The model card identifies independent inference providers as another access path"
+      ],
+      "tradeoffs": [
+        "Self-hosted clients need support for the looped architecture and the chosen precision.",
+        "Thinking Machines' acceptable-use policy applies to downloads and derivative model materials"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 7.5,
+        "serving_reach": 8.5,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 9.0,
+        "overall": 7.65
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Release and availability dates",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Tinker model documentation",
+          "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/thinkingmachines/inkling-2-mini.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "material uplift beyond what is already available from open-weights models",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "Across all areas, we concluded that Inkling 2 Mini does not give material uplift beyond what is already available from open-weights models.",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+          "content_sha256": "21e045eac60de6bbe9fd62c1c4ea885771b91ee9993dbc81166cef60bfbdc18d",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-thinkingmachines-inkling-2-small",
+      "source_id": "thinkingmachines/inkling-2-small",
+      "name": "Inkling 2 Small",
+      "developer": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+      "description": "Thinking Machines Lab's Inkling 2 Small accepts text and images and returns text. It is available as downloadable weights and through Tinker and independent hosts. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Inkling 2 Small",
+        "description": "Multimodal MoE reasoning model (594B total, 17B active) for agentic coding, vision, and knowledge work",
+        "family": "inkling-small",
+        "release_date": "2026-11-05",
+        "last_updated": "2026-11-12",
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+            "type": "announcement"
+          },
+          {
+            "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face (NVFP4)",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+            "quantization": "nvfp4"
+          },
+          {
+            "label": "Hugging Face (MXFP8)",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small-MXFP8",
+            "quantization": "mxfp8"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Thinking-Machines-Model-AUP",
+        "LicenseRef-Thinking-Machines-Service-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "The publisher declares Apache 2.0 for the checkpoint. Its separate Model Acceptable Use Policy binds users who access, download or use the model materials, including modified versions. Tinker access also uses the service terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher's Apache 2.0 declaration for Inkling 2 Small weights",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+          "verified_at": "2026-12-04",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Thinking-Machines-Model-AUP",
+          "scope": "Mandatory terms for use, download, and derivatives of the publisher's model materials",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Thinking-Machines-Service-Terms",
+          "scope": "Tinker-hosted access and fine-tuning",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/legal/terms/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The Inkling 2 Small checkpoint announced November 5, 2026, with weights available November 12. The NVFP4 and MXFP8 precision paths and the served Tinker variant belong to this release.",
+      "strengths": [
+        "The publisher documents NVFP4 and MXFP8 deployment paths and a context window of up to one million tokens",
+        "Tinker supports sampling and post-training. The model card identifies independent inference providers as another access path"
+      ],
+      "tradeoffs": [
+        "Both documented precision variants require a multi-accelerator host or cluster.",
+        "Thinking Machines' acceptable-use policy applies to downloads and derivative model materials"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 6.0,
+        "serving_reach": 8.5,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 9.0,
+        "overall": 7.35
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Release and availability dates",
+          "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/885d78bfca61a7e9a498e33cfa7ad35850533b8c/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Tinker model documentation",
+          "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/thinkingmachines/inkling-2-small.toml",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "material uplift beyond what’s already available in the open-weight ecosystem",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "Across all areas, we concluded that Inkling 2 Small did not present risk of material uplift beyond what’s already available in the open-weight ecosystem.",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+          "content_sha256": "99c08fb4ba82d21751948187fa2b38ca3834d1feafc93295e4331546418554d8",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
     },
     {

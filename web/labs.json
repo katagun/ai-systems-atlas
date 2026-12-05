@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-02",
+  "verified_at": "2026-12-04",
   "labs": [
     {
       "id": "lab-agibot",
@@ -4154,7 +4154,331 @@
       ],
       "verified_at": "2026-10-17",
       "display_order": 290
+    },
+    {
+      "id": "lab-subquadratic",
+      "name": "Subquadratic",
+      "url": "https://subq.ai/",
+      "description": "AI model developer and API operator that publishes the Savant and Snap model lines. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Subquadratic Inc. develops SubQ models and operates their API. Its published privacy notice lists a San Francisco mailing address.",
+      "catalog_names": [
+        "Subquadratic"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "release_notes",
+          "url": "https://docs.subq.ai/using-the-api/release-notes/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and San Francisco mailing address",
+          "url": "https://subq.ai/privacy-policy",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "API operator and governing terms",
+          "url": "https://subq.ai/terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Savant model release",
+          "url": "https://subq.ai/introducing-subq-savant",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 860
+    },
+    {
+      "id": "lab-169pi",
+      "name": "169Pi",
+      "url": "https://169pi.ai/",
+      "description": "AI developer that publishes Alpie models for deployment on users' devices. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "169Pi publishes the Alpie models and identifies Buddhimatrix Private Limited as its legal entity in its terms, with registration in Mumbai, India.",
+      "catalog_names": [
+        "169Pi"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://169pi.ai/models"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/169Pi"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Legal entity and registration",
+          "url": "https://169pi.ai/terms-condition",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model page and checkpoint link",
+          "url": "https://169pi.ai/models/alpie-seed",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 870
+    },
+    {
+      "id": "lab-radixark",
+      "name": "RadixArk",
+      "url": "https://www.radixark.com/",
+      "description": "AI company that develops model-training and serving infrastructure and publishes the DaisyRose checkpoint. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "RadixArk, Inc. operates the RadixArk platform and publishes DaisyRose-27B. Its terms list a Palo Alto address for notices.",
+      "catalog_names": [
+        "RadixArk"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.radixark.com/blog"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/RadixArk"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Legal entity and notice address",
+          "url": "https://www.radixark.com/tos",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Platform and company identity",
+          "url": "https://www.radixark.com/privacy",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "DaisyRose release and publisher checkpoints",
+          "url": "https://www.radixark.com/blog/daisyrose-27b",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 880
+    },
+    {
+      "id": "lab-ricursive-intelligence",
+      "name": "Ricursive Intelligence",
+      "url": "https://www.ricursive.com/",
+      "description": "AI research company that develops models for chip design and publishes the Ripple language models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Ricursive Intelligence identifies itself as a research lab focused on self-improving systems and chip design and publishes the Ripple checkpoints and technical documentation.",
+      "catalog_names": [
+        "Ricursive Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.ricursive.com/ripple"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ricursiveAI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and research focus",
+          "url": "https://www.ricursive.com/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Ripple release and publisher checkpoint",
+          "url": "https://www.ricursive.com/ripple",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Palo Alto research and engineering roles",
+          "url": "https://www.ricursive.com/careers",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 890,
+      "research_locations": [
+        "us"
+      ]
+    },
+    {
+      "id": "lab-recursive",
+      "name": "Recursive",
+      "url": "https://recursive.com/",
+      "description": "AI research company that develops self-improving systems and publishes the Flint coding model. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Recursive is the brand of Recursive Superintelligence, Inc. The published model terms identify the entity and its San Francisco office. The company releases Flint through its RecursiveSI publisher organization.",
+      "catalog_names": [
+        "Recursive"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://recursive.com/updates"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/RecursiveSI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Legal entity, San Francisco office, and service scope",
+          "url": "https://recursive.com/legal/model-terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Flint release",
+          "url": "https://recursive.com/updates/introducing-recursive-flint",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 900
+    },
+    {
+      "id": "lab-paper-instruments",
+      "name": "Paper Instruments",
+      "url": "https://www.paperinstruments.com/",
+      "description": "AI company that develops Ultramarine models and operates an API for document and agent workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Paper Instruments Inc. publishes the Ultramarine checkpoints, operates the Paper Instruments API, and lists a San Francisco office in its commercial terms.",
+      "catalog_names": [
+        "Paper Instruments"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.paperinstruments.com/ultramarine"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/paperinstruments"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Legal entity and San Francisco office",
+          "url": "https://www.paperinstruments.com/commercial-terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Model release and access",
+          "url": "https://www.paperinstruments.com/ultramarine",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "First-party API",
+          "url": "https://docs.paperinstruments.com/docs/ultramarine",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 910
+    },
+    {
+      "id": "lab-institute-of-foundation-models",
+      "name": "Institute of Foundation Models",
+      "url": "https://ifm.ai/",
+      "description": "Research institute at Mohamed bin Zayed University of Artificial Intelligence that develops K2 Horizon and co-develops Jais 3. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ae",
+      "research_locations": [
+        "fr",
+        "us"
+      ],
+      "parent_organization": "Mohamed bin Zayed University of Artificial Intelligence",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Institute of Foundation Models is part of Mohamed bin Zayed University of Artificial Intelligence, with headquarters in Abu Dhabi and research hubs in Paris and Silicon Valley. It publishes K2 Horizon and co-developed Jais 3 with Inception42, in collaboration with Cerebras Systems.",
+      "catalog_names": [
+        "Institute of Foundation Models"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://ifm.ai/k2/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/IFM"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/inception42"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Headquarters and research hubs",
+          "url": "https://ifm.ai/about/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "K2 Horizon release and institutional affiliation",
+          "url": "https://ifm.ai/k2/press-release/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Jais 3 co-development and publishing",
+          "url": "https://ifm.ai/jais3/press-release/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Parent university, headquarters and research hubs",
+          "url": "https://mbzuai.ac.ae/research/our-institutes-centers/institute-foundation-models",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "verified_at": "2026-12-04",
+      "display_order": 920
     }
   ],
-  "updated_at": "2026-10-10"
+  "updated_at": "2026-12-04"
 }

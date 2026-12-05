@@ -254,6 +254,24 @@ class PromoteModelCandidateTests(unittest.TestCase):
         ):
             preflight_promotion(self.root, wrong_score)
 
+    def test_completed_license_declaration_can_be_promoted(self) -> None:
+        for record in (deepcopy(self.record), self.gap_record()):
+            with self.subTest(source_id=record["source_id"]):
+                record["license_review_status"] = "declared"
+                record["license_evidence"] = [
+                    {
+                        "license_id": license_id,
+                        "scope": "Publisher declaration for the release",
+                        "kind": "web_terms",
+                        "url": record["url"],
+                        "verified_at": record["verified_at"],
+                        "declaration_only": True,
+                    }
+                    for license_id in record["licenses"]
+                ]
+                models, _ = preflight_promotion(self.root, record)
+                self.assertIn(record, models["models"])
+
     def test_review_dates_cannot_predate_source_or_each_other(self) -> None:
         record = deepcopy(self.record)
         record["metadata_verified_at"] = "2026-09-03"

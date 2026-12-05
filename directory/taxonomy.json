@@ -2125,6 +2125,41 @@
       "id": "LicenseRef-Reka-Terms-of-Use",
       "name": "Reka Terms of Use",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Amazon-Ergo-Open-Weights",
+      "name": "Amazon Ergo Open-Weights License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Thinking-Machines-Model-AUP",
+      "name": "Thinking Machines Lab Model Acceptable Use Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Thinking-Machines-Service-Terms",
+      "name": "Thinking Machines Lab Service Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Subquadratic-API-Terms",
+      "name": "Subquadratic API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ultramarine-1-Flash",
+      "name": "Ultramarine 1 Flash License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Paper-Instruments-Service-Terms",
+      "name": "Paper Instruments Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Paper-Instruments-Commercial-Terms",
+      "name": "Paper Instruments Commercial Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
