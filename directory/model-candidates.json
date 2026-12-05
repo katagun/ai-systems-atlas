@@ -4150,58 +4150,6 @@
       ]
     },
     {
-      "id": "model-baseten-bison-1",
-      "source_id": "baseten/bison-1",
-      "source_metadata": {
-        "name": "bison-1",
-        "description": "Base Labs' 31B open-weight decision model on Gemma 4 31B that returns calibrated probabilities for typed choice, score and yes/no questions about long text and images",
-        "family": "bison",
-        "release_date": "2026-11-20",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 131072,
-          "input": null,
-          "output": 0
-        },
-        "reported_open_weights": true,
-        "reported_license": "MIT AND Apache-2.0",
-        "links": [],
-        "weights": [
-          {
-            "label": "Hugging Face",
-            "url": "https://huggingface.co/baselabs/bison-1"
-          }
-        ]
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-05",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-baseten-elephant-1",
       "source_id": "baseten/elephant-1",
       "source_metadata": {
@@ -4239,58 +4187,6 @@
           {
             "label": "Hugging Face",
             "url": "https://huggingface.co/baselabs/elephant-1"
-          }
-        ]
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-05",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-baseten-groundhog-1",
-      "source_id": "baseten/groundhog-1",
-      "source_metadata": {
-        "name": "groundhog-1",
-        "description": "Base Labs' 26B mixture-of-experts open-weight decision model (about 4B active) on Gemma 4 26B A4B that returns calibrated probabilities for typed choice, score and yes/no questions about long text and images",
-        "family": "groundhog",
-        "release_date": "2026-11-20",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 131072,
-          "input": null,
-          "output": 0
-        },
-        "reported_open_weights": true,
-        "reported_license": "MIT AND Apache-2.0",
-        "links": [],
-        "weights": [
-          {
-            "label": "Hugging Face",
-            "url": "https://huggingface.co/baselabs/groundhog-1"
           }
         ]
       },

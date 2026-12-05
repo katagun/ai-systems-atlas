@@ -2225,6 +2225,26 @@
       "id": "LicenseRef-Kling-AI-Service-Terms",
       "name": "Kling AI Service and API Terms",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Google-HAI-DEF-Terms",
+      "name": "Google Health AI Developer Foundations Terms of Use",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Google-HAI-DEF-Prohibited-Use",
+      "name": "Google Health AI Developer Foundations Prohibited Use Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Liquid-AI-Hosted-Terms",
+      "name": "Liquid AI Hosted Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Baseten-Terms-and-Conditions",
+      "name": "Baseten Terms and Conditions",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

@@ -4713,6 +4713,140 @@
       "verified_at": "2026-12-05",
       "display_order": 960,
       "parent_organization": "Kuaishou Technology"
+    },
+    {
+      "id": "lab-salesforce",
+      "name": "Salesforce",
+      "url": "https://www.salesforce.com/company/",
+      "description": "Enterprise software company whose Salesforce Sovereign Intelligence team develops and publishes speech understanding models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Salesforce, Inc. is the parent company of the Salesforce Sovereign Intelligence team that published SOV-Omni-1-Mini. Salesforce lists its worldwide corporate headquarters in San Francisco.",
+      "catalog_names": [
+        "Salesforce"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/salesforce-sovereign-intelligence"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://huggingface.co/collections/salesforce-sovereign-intelligence/speech-to-text"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Salesforce company overview",
+          "url": "https://www.salesforce.com/company/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Salesforce corporate headquarters",
+          "url": "https://www.salesforce.com/company/locations/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Salesforce FY26 filing naming its principal executive offices",
+          "url": "https://s205.q4cdn.com/626266368/files/doc_financials/2026/ar/Salesforce-FY26-Annual-Report_Bookmarked.pdf#page=9",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Salesforce Sovereign Intelligence publishing channel",
+          "url": "https://huggingface.co/salesforce-sovereign-intelligence",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model collection maintained by the publishing team",
+          "url": "https://huggingface.co/collections/salesforce-sovereign-intelligence/speech-to-text",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher-authored SOV-Omni-1-Mini launch",
+          "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 970
+    },
+    {
+      "id": "lab-base-labs",
+      "name": "Base Labs",
+      "url": "https://labs.baseten.co/",
+      "description": "Research lab created by Baseten that develops decision models and studies model specialization, learning, and serving. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Base Labs publishes the research and weights. Baseten Labs, Inc. operates the Baseten Model APIs through which the models are also served. The lab describes itself as a research lab by Baseten.",
+      "catalog_names": [
+        "Base Labs",
+        "Baseten Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/baselabs"
+        },
+        {
+          "kind": "news",
+          "url": "https://labs.baseten.co/articles"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://www.baseten.co/resources/changelog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Base Labs charter and relationship to Baseten",
+          "url": "https://labs.baseten.co/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Official weights publishing account",
+          "url": "https://huggingface.co/baselabs",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Base Labs’ research index",
+          "url": "https://labs.baseten.co/articles",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Lab release identifying both decision models",
+          "url": "https://labs.baseten.co/articles/bison-1-and-groundhog-1-frontier-american-backbone-decision-models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated hosted release from Baseten",
+          "url": "https://www.baseten.co/resources/changelog/bison-1-and-groundhog-1-available-on-baseten/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Legal identity of the Baseten service operator",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 980,
+      "parent_organization": "Baseten Labs, Inc."
     }
   ],
   "updated_at": "2026-12-05"

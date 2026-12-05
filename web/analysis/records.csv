@@ -76,6 +76,7 @@ labs,lab-apodex-ai,reviewed,Apodex AI,ai_company,,,2026-10-01
 labs,lab-arcee-ai,reviewed,Arcee AI,ai_company,,,2026-09-25
 labs,lab-baai,reviewed,Beijing Academy of Artificial Intelligence,public_research,,,2026-10-13
 labs,lab-baidu,reviewed,Baidu,technology_company,,,2026-10-13
+labs,lab-base-labs,reviewed,Base Labs,ai_company,,,2026-12-05
 labs,lab-black-forest-labs,reviewed,Black Forest Labs,ai_company,,,2026-10-01
 labs,lab-booster-robotics,reviewed,Booster Robotics,ai_company,,,2026-10-07
 labs,lab-boston-dynamics,reviewed,Boston Dynamics,technology_company,,,2026-10-03
@@ -127,6 +128,7 @@ labs,lab-reka,reviewed,Reka AI,ai_company,,,2026-10-14
 labs,lab-ricursive-intelligence,reviewed,Ricursive Intelligence,ai_company,,,2026-12-04
 labs,lab-safe-superintelligence,reviewed,Safe Superintelligence,ai_company,,,2026-10-03
 labs,lab-sakana-ai,reviewed,Sakana AI,ai_company,,,2026-09-28
+labs,lab-salesforce,reviewed,Salesforce,technology_company,,,2026-12-05
 labs,lab-seekr-technologies,reviewed,Seekr Technologies,ai_company,,,2026-10-12
 labs,lab-shanghai-ai-laboratory,reviewed,Shanghai AI Laboratory,public_research,,,2026-10-13
 labs,lab-stanford-nlp,reviewed,Stanford NLP Group,public_research,,,2026-09-29
@@ -301,6 +303,7 @@ models,model-anthropic-claude-haiku-4-5-20251001,imported_source,Claude Haiku 4.
 models,model-anthropic-claude-haiku-5-5,reviewed,Claude Haiku 5.5,multimodal_language_model,,anthropic/claude-haiku-5-5,2026-12-04
 models,model-anthropic-claude-mythos-5,reviewed,Claude Mythos 5,multimodal_language_model,,anthropic/claude-mythos-5,2026-09-18
 models,model-anthropic-claude-mythos-5-1,reviewed,Claude Mythos 5.1,multimodal_language_model,,,2026-09-20
+models,model-anthropic-claude-mythos-5-2,reviewed,Claude Mythos 5.2,multimodal_language_model,,,2026-12-05
 models,model-anthropic-claude-opus-4-0,imported_source,Claude Opus 4 (latest),,,anthropic/claude-opus-4-0,
 models,model-anthropic-claude-opus-4-1,imported_source,Claude Opus 4.1 (latest),,,anthropic/claude-opus-4-1,
 models,model-anthropic-claude-opus-4-1-20250805,imported_source,Claude Opus 4.1,,,anthropic/claude-opus-4-1-20250805,
@@ -339,9 +342,9 @@ models,model-baidu-cobuddy,imported_source,CoBuddy,,,baidu/cobuddy,
 models,model-baidu-ernie-4-5-21b-a3b,reviewed,ERNIE 4.5 21B A3B,language_model,,baidu/ernie-4.5-21b-a3b,2026-12-04
 models,model-baidu-ernie-4-5-300b-a47b,imported_source,ERNIE 4.5 300B A47B,,,baidu/ernie-4.5-300b-a47b,
 models,model-baidu-ernie-4-5-vl-424b-a47b,imported_source,ERNIE 4.5 VL 424B A47B ,,,baidu/ernie-4.5-vl-424b-a47b,
-models,model-baseten-bison-1,imported_source,bison-1,,,baseten/bison-1,
+models,model-baseten-bison-1,reviewed,bison-1,judgment_model,,baseten/bison-1,2026-12-05
 models,model-baseten-elephant-1,imported_source,elephant-1,,,baseten/elephant-1,
-models,model-baseten-groundhog-1,imported_source,groundhog-1,,,baseten/groundhog-1,
+models,model-baseten-groundhog-1,reviewed,groundhog-1,judgment_model,,baseten/groundhog-1,2026-12-05
 models,model-baseten-joey-1,imported_source,joey-1,,,baseten/joey-1,
 models,model-baseten-mammoth-1,imported_source,mammoth-1,,,baseten/mammoth-1,
 models,model-bfl-flux-2-dev,reviewed,FLUX.2 [dev],image_generation_model,,,2026-10-01
@@ -579,6 +582,8 @@ models,model-google-lyria-3-5,imported_source,Lyria 3.5,,,google/lyria-3.5,
 models,model-google-lyria-3-clip-preview,reviewed,Lyria 3 Clip Preview,audio_generation_model,,google/lyria-3-clip-preview,2026-10-06
 models,model-google-lyria-3-pro-preview,reviewed,Lyria 3 Pro Preview,audio_generation_model,,google/lyria-3-pro-preview,2026-10-06
 models,model-google-lyria-realtime-exp,imported_source,Lyria RealTime,,,google/lyria-realtime-exp,
+models,model-google-medgemma-2-26b-a4b-it,reviewed,MedGemma 2 26B A4B,multimodal_language_model,,,2026-12-05
+models,model-google-medgemma-2-e4b-it,reviewed,MedGemma 2 E4B,multimodal_language_model,,,2026-12-05
 models,model-google-text-embedding-005,imported_source,Text Embedding 005,,,google/text-embedding-005,
 models,model-google-text-multilingual-embedding-002,imported_source,Text Multilingual Embedding 002,,,google/text-multilingual-embedding-002,
 models,model-google-veo-3-1-fast-generate-001,imported_source,Veo 3.1 Fast,,,google/veo-3.1-fast-generate-001,
@@ -668,7 +673,14 @@ models,model-liquid-d1,imported_source,Liquid d1,,,liquid/d1,
 models,model-liquid-lfm2-24b-a2b,imported_source,LFM2 24B A2B,,,liquid/lfm2-24b-a2b,
 models,model-liquid-lfm2-5-24b-a2b,imported_source,LFM2.5-24B-A2B,,,liquid/lfm2.5-24b-a2b,
 models,model-liquid-lfm2-5-embedding-350m,imported_source,LFM2.5-Embedding-350M,,,liquid/lfm2.5-embedding-350m,
+models,model-liquidai-d1-2b,reviewed,d1-2B,judgment_model,,,2026-12-05
+models,model-liquidai-d1-omni-2b,reviewed,d1-Omni-2B,judgment_model,,,2026-12-05
 models,model-liquidai-lfm2-5-2-6b,reviewed,LFM2.5-2.6B,language_model,,,2026-12-04
+models,model-liquidai-lfm3-1-7b,reviewed,LFM3-1.7B,language_model,,,2026-12-05
+models,model-liquidai-lfm3-1-7b-base,reviewed,LFM3-1.7B-Base,language_model,,,2026-12-05
+models,model-liquidai-lfm3-audio-2b,reviewed,LFM3-Audio-2B,audio_generation_model,,,2026-12-05
+models,model-liquidai-lfm3-omni-2b,reviewed,LFM3-Omni-2B,multimodal_language_model,,,2026-12-05
+models,model-liquidai-lfm3-vl-2b,reviewed,LFM3-VL-2B,multimodal_language_model,,,2026-12-05
 models,model-luma-ray-2,imported_source,Ray2,,,luma/ray-2,
 models,model-lykon-dreamshaper-8-lcm,imported_source,DreamShaper 8 LCM,,,lykon/dreamshaper-8-lcm,
 models,model-mancer-weaver,imported_source,Weaver (alpha),,,mancer/weaver,
@@ -1079,6 +1091,7 @@ models,model-sakana-fugu-ultra,imported_source,Fugu Ultra,,,sakana/fugu-ultra,
 models,model-sakana-fugu-ultra-v2,imported_source,Fugu Ultra v2,,,sakana/fugu-ultra-v2,
 models,model-sakana-sakana-namazu,imported_source,Sakana Namazu,,,sakana/sakana-namazu,
 models,model-sakana-sakana-namazu-v1-0,reviewed,Sakana Namazu v1.0,multimodal_language_model,,,2026-09-28
+models,model-salesforce-sov-omni-1-mini,reviewed,SOV-Omni-1-Mini,multimodal_language_model,,,2026-12-05
 models,model-sao10k-l3-1-euryale-70b,imported_source,Llama 3.1 Euryale 70B v2.2,,,sao10k/l3.1-euryale-70b,
 models,model-sao10k-l3-3-euryale-70b,imported_source,Llama 3.3 Euryale 70B,,,sao10k/l3.3-euryale-70b,
 models,model-sao10k-l3-lunaris-8b,imported_source,Llama 3 8B Lunaris,,,sao10k/l3-lunaris-8b,

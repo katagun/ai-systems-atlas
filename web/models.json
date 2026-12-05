@@ -6607,6 +6607,157 @@
       ]
     },
     {
+      "id": "model-anthropic-claude-mythos-5-2",
+      "source_id": null,
+      "name": "Claude Mythos 5.2",
+      "developer": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/mythos-5-2/overview",
+      "description": "Anthropic’s verification-gated Claude release shares its underlying model with Fable 5.2 and has a separate access and safeguards boundary. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Claude Mythos 5.2",
+        "description": "Anthropic’s verification-gated Claude release shares its underlying model with Fable 5.2 and has a separate access and safeguards boundary.",
+        "family": "claude-mythos",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Anthropic-Commercial-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Anthropic’s Commercial Terms of Service, Usage Policy, and applicable service-specific terms govern the first-party access reviewed here.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Commercial terms for direct Anthropic API and enterprise product access",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic’s incorporated usage policy",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic’s incorporated terms for individual service features",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "Anthropic’s claude-mythos-5-2 release on its directly operated API for verified organizations. Anthropic separately documents use of Mythos 5.2 through the Claude Security enterprise application. Partner-operated access and Fable 5.2 have their own boundaries.",
+      "strengths": [
+        "Anthropic documents the precise API identity, a one-million-token context, and a retirement floor",
+        "The dated release, system card, and verification-gated product page describe the scope of access"
+      ],
+      "tradeoffs": [
+        "Direct API access is limited to organizations approved through Anthropic’s verification programs",
+        "Claude Security uses several models including Mythos 5.2, with availability governed by enterprise access"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 4,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 4.65
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://platform.claude.com/docs/en/models/mythos-5-2/overview",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s November 9 release and access boundaries",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s Claude Mythos access and retention page",
+          "url": "https://www.anthropic.com/claude/mythos",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic system card for Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s responsible scaling policy",
+          "url": "https://www.anthropic.com/responsible-scaling-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Claude Security enterprise product",
+          "url": "https://claude.com/product/claude-security",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "RSP threshold",
+          "domains": [
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we do not consider Claude Mythos 5.2 to have met our RSP threshold in this domain (though this assessment is uncertain).",
+          "unpinnable": true
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-anthropic-claude-opus-4-5-20251101",
       "source_id": "anthropic/claude-opus-4-5-20251101",
       "name": "Claude Opus 4.5",
@@ -8799,6 +8950,342 @@
       ],
       "metadata_verified_at": "2026-10-13",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-baseten-bison-1",
+      "source_id": "baseten/bison-1",
+      "name": "bison-1",
+      "developer": "Base Labs",
+      "url": "https://huggingface.co/baselabs/bison-1",
+      "description": "Base Labs’ Gemma 4 decision model uses a 31B dense backbone to return typed answers and confidence values for text and image inputs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "bison-1",
+        "description": "Base Labs' 31B open-weight decision model on Gemma 4 31B that returns calibrated probabilities for typed choice, score and yes/no questions about long text and images",
+        "family": "bison",
+        "release_date": "2026-11-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT AND Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/baselabs/bison-1"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0",
+        "LicenseRef-Baseten-Terms-and-Conditions"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Baseten’s modifications use MIT and the Gemma 4 backbone uses Apache 2.0. The optional hosted route is subject to Baseten’s service terms.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Baseten Labs, Inc.’s modifications distributed with bison-1",
+          "kind": "hub_blob",
+          "repo": "baselabs/bison-1",
+          "revision": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
+          "immutable_url": "https://huggingface.co/baselabs/bison-1/resolve/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
+          "content_sha256": "bd914b96f2ca553c34128c512c90a6424a3080a4cf6e6b3266db42ec9577a850",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Google’s Gemma 4 31B IT backbone named in the bison-1 NOTICE",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Baseten-Terms-and-Conditions",
+          "scope": "Baseten Model APIs access when using the first-party hosted endpoint",
+          "kind": "web_terms",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Baseten-Terms-and-Conditions",
+          "scope": "Baseten’s incorporated data processing terms where personal data is processed",
+          "kind": "web_terms",
+          "url": "https://www.baseten.co/dpa/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The bison-1 checkpoint released November 20, with downloadable weights and a documented Baseten Model APIs route. The provider’s latest alias may change independently of this versioned checkpoint.",
+      "strengths": [
+        "Base Labs documents the larger dense configuration and publishes the exact model with local inference guidance",
+        "The release supports 128K-token inputs and returns probabilities for supported typed decisions"
+      ],
+      "tradeoffs": [
+        "The 31B dense checkpoint is the larger release in this Base Labs pair",
+        "The model specializes in classification, routing, and scoring. The documented API model alias is rolling"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 8.17
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/baselabs/bison-1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Base Labs’ launch, backbone identities, and release boundaries",
+          "url": "https://labs.baseten.co/articles/bison-1-and-groundhog-1-frontier-american-backbone-decision-models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Baseten’s dated Model APIs availability",
+          "url": "https://www.baseten.co/resources/changelog/bison-1-and-groundhog-1-available-on-baseten/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Baseten’s named model library entry",
+          "url": "https://www.baseten.co/library/bison-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint license and upstream scope at the reviewed revision",
+          "url": "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint attribution and upstream model identity",
+          "url": "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/NOTICE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/baseten/bison-1.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/baselabs/bison-1",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-baseten-groundhog-1",
+      "source_id": "baseten/groundhog-1",
+      "name": "groundhog-1",
+      "developer": "Base Labs",
+      "url": "https://huggingface.co/baselabs/groundhog-1",
+      "description": "Base Labs’ Gemma 4 decision model uses a 26B mixture-of-experts backbone with about 4B active parameters to return typed answers and confidence values for text and image inputs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "groundhog-1",
+        "description": "Base Labs' 26B mixture-of-experts open-weight decision model (about 4B active) on Gemma 4 26B A4B that returns calibrated probabilities for typed choice, score and yes/no questions about long text and images",
+        "family": "groundhog",
+        "release_date": "2026-11-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT AND Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/baselabs/groundhog-1"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0",
+        "LicenseRef-Baseten-Terms-and-Conditions"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Baseten’s modifications use MIT and the Gemma 4 backbone uses Apache 2.0. The optional hosted route is subject to Baseten’s service terms.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Baseten Labs, Inc.’s modifications distributed with groundhog-1",
+          "kind": "hub_blob",
+          "repo": "baselabs/groundhog-1",
+          "revision": "f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/baselabs/groundhog-1/blob/f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8/LICENSE",
+          "immutable_url": "https://huggingface.co/baselabs/groundhog-1/resolve/f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8/LICENSE",
+          "content_sha256": "bd914b96f2ca553c34128c512c90a6424a3080a4cf6e6b3266db42ec9577a850",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Google’s Gemma 4 26B A4B IT backbone named in the groundhog-1 NOTICE",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Baseten-Terms-and-Conditions",
+          "scope": "Baseten Model APIs access when using the first-party hosted endpoint",
+          "kind": "web_terms",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Baseten-Terms-and-Conditions",
+          "scope": "Baseten’s incorporated data processing terms where personal data is processed",
+          "kind": "web_terms",
+          "url": "https://www.baseten.co/dpa/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The groundhog-1 checkpoint released November 20, with downloadable weights and a documented Baseten Model APIs route. The provider’s latest alias may change independently of this versioned checkpoint.",
+      "strengths": [
+        "Base Labs documents the mixture-of-experts configuration and publishes the exact model with local inference guidance",
+        "The release supports 128K-token inputs and returns probabilities for supported typed decisions"
+      ],
+      "tradeoffs": [
+        "The publisher positions this checkpoint for lower latency and serving cost",
+        "The model specializes in classification, routing, and scoring. The documented API model alias is rolling"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 8.17
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/baselabs/groundhog-1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Base Labs’ launch, backbone identities, and release boundaries",
+          "url": "https://labs.baseten.co/articles/bison-1-and-groundhog-1-frontier-american-backbone-decision-models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Baseten’s dated Model APIs availability",
+          "url": "https://www.baseten.co/resources/changelog/bison-1-and-groundhog-1-available-on-baseten/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Baseten’s named model library entry",
+          "url": "https://www.baseten.co/library/groundhog-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint license and upstream scope at the reviewed revision",
+          "url": "https://huggingface.co/baselabs/groundhog-1/blob/f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint attribution and upstream model identity",
+          "url": "https://huggingface.co/baselabs/groundhog-1/blob/f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8/NOTICE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/baseten/groundhog-1.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/baselabs/groundhog-1",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-black-forest-labs-flux-3-1-image",
@@ -19272,6 +19759,279 @@
       "verified_at": "2026-10-06"
     },
     {
+      "id": "model-google-medgemma-2-26b-a4b-it",
+      "source_id": null,
+      "name": "MedGemma 2 26B A4B",
+      "developer": "Google",
+      "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "description": "Google’s larger instruction-tuned medical model processes text and images using 26 billion total parameters and about four billion active per token. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MedGemma 2 26B A4B",
+        "description": "Google’s larger instruction-tuned medical model processes text and images using 26 billion total parameters and about four billion active per token.",
+        "family": "medgemma-2",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Health AI Developer Foundations Terms of Use",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Google-HAI-DEF-Terms",
+        "LicenseRef-Google-HAI-DEF-Prohibited-Use"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The Health AI Developer Foundations Terms of Use govern the checkpoint and incorporate a separate Prohibited Use Policy.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Google-HAI-DEF-Terms",
+          "scope": "Google's governing terms for use, hosting and redistribution of the MedGemma 2 checkpoints and derivatives",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Google-HAI-DEF-Prohibited-Use",
+          "scope": "Incorporated use restrictions for the MedGemma 2 checkpoints and derivatives",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "Google’s 26B-A4B-it checkpoint released on December 3. Access to the publisher weights requires acceptance of the Health AI Developer Foundations terms. Google also documents deploying the model on a customer-managed Model Garden endpoint.",
+      "strengths": [
+        "Google documents independent deployment with Transformers or vLLM and a managed deployment option in Model Garden",
+        "Google documents text generation, medical image and document inputs, and evaluation limits in the shared model card"
+      ],
+      "tradeoffs": [
+        "Google validates the checkpoint to 128K tokens and documents a 256K architecture limit and higher memory requirements for the original precision",
+        "Google’s model card requires application-specific validation and describes limitations for clinical use"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 8,
+        "serving_reach": 4.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 7.54
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's MedGemma 2 model card and checkpoint release history",
+          "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's dated launch",
+          "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google Research's release and evaluations",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher deployment guidance for each checkpoint",
+          "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/get-started",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-google-medgemma-2-e4b-it",
+      "source_id": null,
+      "name": "MedGemma 2 E4B",
+      "developer": "Google",
+      "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "description": "Google’s compact instruction-tuned medical model processes text, images, and short audio inputs and is designed for local and edge deployment. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MedGemma 2 E4B",
+        "description": "Google’s compact instruction-tuned medical model processes text, images, and short audio inputs and is designed for local and edge deployment.",
+        "family": "medgemma-2",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Health AI Developer Foundations Terms of Use",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/google/medgemma-2-E4B-it"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Google-HAI-DEF-Terms",
+        "LicenseRef-Google-HAI-DEF-Prohibited-Use"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The Health AI Developer Foundations Terms of Use govern the checkpoint and incorporate a separate Prohibited Use Policy.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Google-HAI-DEF-Terms",
+          "scope": "Google's governing terms for use, hosting and redistribution of the MedGemma 2 checkpoints and derivatives",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/health-ai-developer-foundations/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Google-HAI-DEF-Prohibited-Use",
+          "scope": "Incorporated use restrictions for the MedGemma 2 checkpoints and derivatives",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "Google’s E4B-it checkpoint released on December 3. Access to the publisher weights requires acceptance of the Health AI Developer Foundations terms. Google also documents deploying the model on a customer-managed Model Garden endpoint.",
+      "strengths": [
+        "Google documents a smaller-memory E4B checkpoint and a separate mixed-precision package of the same release for LiteRT-LM",
+        "Google documents text generation, medical image and document inputs, and evaluation limits in the shared model card"
+      ],
+      "tradeoffs": [
+        "The 4-bit package and the original checkpoint have different hardware and runtime requirements",
+        "Google’s model card requires application-specific validation and describes limitations for clinical use"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 9,
+        "serving_reach": 4.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 7.74
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's MedGemma 2 model card and checkpoint release history",
+          "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's dated launch",
+          "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google Research's release and evaluations",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher deployment guidance for each checkpoint",
+          "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/get-started",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-google-gemini-3-1-flash-image",
       "source_id": "google/gemini-3.1-flash-image",
       "name": "Nano Banana 2",
@@ -22967,6 +23727,299 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-liquidai-d1-2b",
+      "source_id": null,
+      "name": "d1-2B",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/d1-2B",
+      "description": "Liquid AI’s vision decision checkpoint scores typed questions about text, images, or video. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "d1-2B",
+        "description": "Liquid AI’s vision decision checkpoint scores typed questions about text, images, or video.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 128000,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/d1-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s d1-2B model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/d1-2B",
+          "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/d1-2B/blob/8d1a2371d74692795ed438fef5c425f2978c80f0/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/d1-2B/resolve/8d1a2371d74692795ed438fef5c425f2978c80f0/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The downloadable d1-2B checkpoint from the October 27 LFM3 rollout. The release identity is the publisher’s exact weights repository. Liquid’s current hosted decision catalog lists separate d1.2 releases.",
+      "strengths": [
+        "The publisher documents calibrated answers and a 128K-token context for the checkpoint",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "The release is specialized for scoring and classification and emits typed decisions",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.19
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/d1-2B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/d1-2B/blob/8d1a2371d74692795ed438fef5c425f2978c80f0/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current hosted SKU list and its separate access boundaries",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/d1-2B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-liquidai-d1-omni-2b",
+      "source_id": null,
+      "name": "d1-Omni-2B",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/d1-Omni-2B",
+      "description": "Liquid AI’s omni decision checkpoint answers typed questions over text, images, video, and audio. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "d1-Omni-2B",
+        "description": "Liquid AI’s omni decision checkpoint answers typed questions over text, images, video, and audio.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 128000,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/d1-Omni-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s d1-Omni-2B model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/d1-Omni-2B",
+          "revision": "a0b7ef8eb06a45718a171cf08ac774a5d34432b8",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/d1-Omni-2B/blob/a0b7ef8eb06a45718a171cf08ac774a5d34432b8/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/d1-Omni-2B/resolve/a0b7ef8eb06a45718a171cf08ac774a5d34432b8/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The downloadable d1-Omni-2B checkpoint from the October 27 LFM3 rollout. The release identity is the publisher’s exact weights repository. Liquid’s current hosted decision catalog lists separate d1.2 releases.",
+      "strengths": [
+        "Liquid documents audio-conditioned decisions and a 128K-token context for this checkpoint",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "The model card identifies limits for long audio inputs and reports variable accuracy across languages",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.19
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/d1-Omni-2B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/d1-Omni-2B/blob/a0b7ef8eb06a45718a171cf08ac774a5d34432b8/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current hosted SKU list and its separate access boundaries",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/d1-Omni-2B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-liquidai-lfm2-5-2-6b",
       "source_id": null,
       "name": "LFM2.5-2.6B",
@@ -23127,6 +24180,770 @@
       ],
       "metadata_verified_at": "2026-09-28",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-liquidai-lfm3-1-7b",
+      "source_id": null,
+      "name": "LFM3-1.7B",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "description": "Liquid AI’s post-trained text model is designed for compact local assistants and agent applications. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "LFM3-1.7B",
+        "description": "Liquid AI’s post-trained text model is designed for compact local assistants and agent applications.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0",
+        "LicenseRef-Liquid-AI-Hosted-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use. Liquid AI’s Terms of Service govern the separate hosted API.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s LFM3-1.7B model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/LFM3-1.7B",
+          "revision": "f382538cba9c99c6706a608e91c567c7b530b751",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/f382538cba9c99c6706a608e91c567c7b530b751/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Liquid-AI-Hosted-Terms",
+          "scope": "Liquid’s first-party hosted LFM3-1.7B API access",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The LFM3-1.7B checkpoint from the October 27 rollout and the first-party API release identified as lfm3-1.7b. The listed model context and modalities describe the checkpoint. Liquid supplies separate hosted specifications.",
+      "strengths": [
+        "Liquid documents a 256K-token local checkpoint and publisher-provided GGUF and ONNX builds",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "Liquid’s hosted API lists a smaller 128,000-token context limit for this release",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/f382538cba9c99c6706a608e91c567c7b530b751/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid’s API model ID, modalities, and hosted context limit",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-liquidai-lfm3-1-7b-base",
+      "source_id": null,
+      "name": "LFM3-1.7B-Base",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+      "description": "Liquid AI’s pretrained text checkpoint is the shared backbone for the first LFM3 releases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "LFM3-1.7B-Base",
+        "description": "Liquid AI’s pretrained text checkpoint is the shared backbone for the first LFM3 releases.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s LFM3-1.7B-Base model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/LFM3-1.7B-Base",
+          "revision": "52affabf8b04f9e77dda82287582feff984472a0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/blob/52affabf8b04f9e77dda82287582feff984472a0/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/52affabf8b04f9e77dda82287582feff984472a0/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The downloadable LFM3-1.7B-Base checkpoint from the October 27 LFM3 rollout. The release identity is the publisher’s exact weights repository.",
+      "strengths": [
+        "Liquid documents the training stages and a 256K-token window for the base checkpoint",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "The base checkpoint is intended for adaptation and differs from the post-trained chat release",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.19
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/blob/52affabf8b04f9e77dda82287582feff984472a0/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current hosted SKU list and its separate access boundaries",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-liquidai-lfm3-audio-2b",
+      "source_id": null,
+      "name": "LFM3-Audio-2B",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+      "description": "Liquid AI’s speech model accepts text or audio and can respond with text or speech. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "LFM3-Audio-2B",
+        "description": "Liquid AI’s speech model accepts text or audio and can respond with text or speech.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0",
+        "LicenseRef-Liquid-AI-Hosted-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use. Liquid AI’s Terms of Service govern the separate hosted API.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s LFM3-Audio-2B model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/LFM3-Audio-2B",
+          "revision": "58b8831d765fdb2e68e67595b0ff638616c7f8ce",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B/blob/58b8831d765fdb2e68e67595b0ff638616c7f8ce/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B/resolve/58b8831d765fdb2e68e67595b0ff638616c7f8ce/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Liquid-AI-Hosted-Terms",
+          "scope": "Liquid’s first-party hosted LFM3-Audio-2B API access",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The LFM3-Audio-2B checkpoint from the October 27 rollout and the first-party API release identified as lfm3-audio-2b. The listed model context and modalities describe the checkpoint. Liquid supplies separate hosted specifications.",
+      "strengths": [
+        "Liquid documents speech recognition, synthesis, and publisher-provided local packages",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "The published local model card documents a 32K-token window and distinct streaming limits",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B/blob/58b8831d765fdb2e68e67595b0ff638616c7f8ce/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid’s API model ID, modalities, and hosted context limit",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-liquidai-lfm3-omni-2b",
+      "source_id": null,
+      "name": "LFM3-Omni-2B",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
+      "description": "Liquid AI’s omni model combines text, image, video, and audio inputs with text or speech output. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "LFM3-Omni-2B",
+        "description": "Liquid AI’s omni model combines text, image, video, and audio inputs with text or speech output.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0",
+        "LicenseRef-Liquid-AI-Hosted-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use. Liquid AI’s Terms of Service govern the separate hosted API.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s LFM3-Omni-2B model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/LFM3-Omni-2B",
+          "revision": "8a1db8d1217a2d50931d2b2e65038c9b362e2a83",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/8a1db8d1217a2d50931d2b2e65038c9b362e2a83/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B/resolve/8a1db8d1217a2d50931d2b2e65038c9b362e2a83/LICENSE",
+          "content_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Liquid-AI-Hosted-Terms",
+          "scope": "Liquid’s first-party hosted LFM3-Omni-2B API access",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The LFM3-Omni-2B checkpoint from the October 27 rollout and the first-party API release identified as lfm3-omni-2b. The listed model context and modalities describe the checkpoint. Liquid supplies separate hosted specifications.",
+      "strengths": [
+        "Liquid documents official on-device formats and one checkpoint covering voice and vision",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "The model card lists a 32K-token local context. Liquid’s API lists text, audio, and image inputs",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/8a1db8d1217a2d50931d2b2e65038c9b362e2a83/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid’s API model ID, modalities, and hosted context limit",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-liquidai-lfm3-vl-2b",
+      "source_id": null,
+      "name": "LFM3-VL-2B",
+      "developer": "Liquid AI",
+      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+      "description": "Liquid AI’s vision-language model generates text from text, images, or video. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "LFM3-VL-2B",
+        "description": "Liquid AI’s vision-language model generates text from text, images, or video.",
+        "family": "lfm3",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 128000,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LFM-Open-License-1.0",
+        "LicenseRef-Liquid-AI-Hosted-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The LFM Open License v1.0 sets a $10 million annual revenue threshold for free commercial use. Liquid AI’s Terms of Service govern the separate hosted API.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Liquid AI’s LFM3-VL-2B model files and their derivatives",
+          "kind": "hub_blob",
+          "repo": "LiquidAI/LFM3-VL-2B",
+          "revision": "2c4698d322e04fd09df81e41d9a21dbe88b438ea",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/2c4698d322e04fd09df81e41d9a21dbe88b438ea/LICENSE",
+          "immutable_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B/resolve/2c4698d322e04fd09df81e41d9a21dbe88b438ea/LICENSE",
+          "content_sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-LFM-Open-License-1.0",
+          "scope": "Publisher license text and explanation of commercial use",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/lfm-license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Liquid-AI-Hosted-Terms",
+          "scope": "Liquid’s first-party hosted LFM3-VL-2B API access",
+          "kind": "web_terms",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The LFM3-VL-2B checkpoint from the October 27 rollout and the first-party API release identified as lfm3-vl-2b. The listed model context and modalities describe the checkpoint. Liquid supplies separate hosted specifications.",
+      "strengths": [
+        "Liquid lists official GGUF and ONNX packages and documents local video input",
+        "The publisher supplies the exact checkpoint, scoped license text, and runtime guidance"
+      ],
+      "tradeoffs": [
+        "Liquid’s hosted generation endpoint lists text and image inputs",
+        "Commercial use under the free weights license is subject to a revenue threshold"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.88
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid AI’s October 27 LFM3 announcement",
+          "url": "https://www.liquid.ai/blog/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model library and local runtime matrix",
+          "url": "https://docs.liquid.ai/lfm/models/complete-library",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher collection of exact checkpoints and alternate formats",
+          "url": "https://huggingface.co/collections/LiquidAI/lfm3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "License file at the reviewed checkpoint revision",
+          "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/2c4698d322e04fd09df81e41d9a21dbe88b438ea/LICENSE",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Liquid’s API model ID, modalities, and hosted context limit",
+          "url": "https://docs.liquid.ai/api/models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-meituan-longcat-2-0",
@@ -44055,6 +45872,148 @@
       ],
       "metadata_verified_at": "2026-09-28",
       "verified_at": "2026-09-28"
+    },
+    {
+      "id": "model-salesforce-sov-omni-1-mini",
+      "source_id": null,
+      "name": "SOV-Omni-1-Mini",
+      "developer": "Salesforce",
+      "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "description": "Salesforce’s audio-native language model takes spoken English and text context, then produces text replies or structured tool calls. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "SOV-Omni-1-Mini",
+        "description": "Salesforce’s audio-native language model takes spoken English and text context, then produces text replies or structured tool calls.",
+        "family": "sov-omni",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights on Hugging Face",
+            "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "declared",
+      "license_note": "Salesforce declares Apache 2.0 for the release. The Gemma 4 backbone is Apache 2.0 and the upstream Whisper weights are MIT. The Salesforce repository supplies its declaration in the model card.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Salesforce’s declared license for the publisher’s SOV-Omni-1-Mini model files",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini/blob/7afe5258479f60e3a1f00d44070fd8ced82f3bb4/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        },
+        {
+          "license_id": "MIT",
+          "scope": "OpenAI’s upstream Whisper large-v3-turbo encoder used by the publisher",
+          "kind": "web_terms",
+          "url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The SOV-Omni-1-Mini weights Salesforce Sovereign Intelligence published on December 3. The documented release consumes speech and generates text or tool calls. Speech playback uses a separate synthesis component.",
+      "strengths": [
+        "The publisher documents direct speech input, text context, and structured tool calls in one checkpoint",
+        "The model card gives the upstream checkpoint identities, memory requirements, and local Transformers support"
+      ],
+      "tradeoffs": [
+        "The trained speech interface is scoped to English",
+        "The BF16 release takes about 63 GB for weights before runtime memory"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 8.5,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.11
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Salesforce’s dated author announcement",
+          "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher declaration and exact upstream identities",
+          "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini/blob/7afe5258479f60e3a1f00d44070fd8ced82f3bb4/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google’s governing Apache 2.0 license for the bundled Gemma 4 31B backbone",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI’s original model card and license declaration",
+          "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI’s statement covering the model weights and code",
+          "url": "https://github.com/openai/whisper#license",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-internlm-internlm3-8b-instruct",
