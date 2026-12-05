@@ -1242,19 +1242,19 @@ robots,unitree-h2,reviewed,Unitree H2,humanoid,active,,2026-10-01
 robots,unitree-r1,reviewed,Unitree R1,humanoid,active,,2026-10-01
 runtimes,exo,reviewed,exo,desktop_runner,,,2026-09-18
 runtimes,geniex,reviewed,GenieX,desktop_runner,,,2026-08-30
-runtimes,llama-cpp,reviewed,llama.cpp,embedded_library,,,2026-08-29
-runtimes,lm-studio,reviewed,LM Studio,desktop_runner,,,2026-08-29
+runtimes,llama-cpp,reviewed,llama.cpp,embedded_library,,,2026-12-04
+runtimes,lm-studio,reviewed,LM Studio,desktop_runner,,,2026-12-04
 runtimes,localai,reviewed,LocalAI,compatibility_gateway,,,2026-08-29
 runtimes,mlc-llm,reviewed,MLC LLM,embedded_library,,,2026-09-03
 runtimes,mlx-lm,reviewed,MLX LM,embedded_library,,,2026-08-29
-runtimes,ollama,reviewed,Ollama,desktop_runner,,,2026-08-29
+runtimes,ollama,reviewed,Ollama,desktop_runner,,,2026-12-04
 runtimes,onnxruntime-genai,reviewed,ONNX Runtime GenAI,embedded_library,,,2026-12-02
 runtimes,openvino-model-server,reviewed,OpenVINO Model Server,server_engine,,,2026-08-29
 runtimes,sglang,reviewed,SGLang,server_engine,,,2026-08-29
 runtimes,tensorflow-serving,reviewed,TensorFlow Serving,server_engine,,,2026-08-30
 runtimes,tensorrt-llm,reviewed,TensorRT LLM,server_engine,,,2026-08-30
 runtimes,text-embeddings-inference,reviewed,Text Embeddings Inference,server_engine,,,2026-09-02
-runtimes,vllm,reviewed,vLLM,server_engine,,,2026-08-29
+runtimes,vllm,reviewed,vLLM,server_engine,,,2026-12-04
 runtimes,web-llm,reviewed,WebLLM,embedded_library,,,2026-09-03
 runtimes,xinference,reviewed,Xinference,compatibility_gateway,,,2026-08-29
 specifications,a2a,reviewed,Agent2Agent Protocol,protocol,published,,2026-08-25
@@ -1320,7 +1320,7 @@ systems,claudable,reviewed,Claudable,agent_system,active,,2026-09-12
 systems,claude,reviewed,Claude,assistant_system,active,,2026-08-26
 systems,claude-agent-acp,reviewed,Claude Agent ACP,agent_system,active,,2026-09-30
 systems,claude-agent-sdk,reviewed,Claude Agent SDK,agent_system,active,,2026-09-14
-systems,claude-code,reviewed,Claude Code,agent_system,active,,2026-08-25
+systems,claude-code,reviewed,Claude Code,agent_system,active,,2026-12-04
 systems,claude-cowork,reviewed,Claude Cowork,agent_system,active,,2026-08-28
 systems,claude-mem,reviewed,claude-mem,memory_system,active,,2026-09-13
 systems,claude-obsidian,reviewed,claude-obsidian,memory_system,active,,2026-09-18
@@ -1328,7 +1328,7 @@ systems,claw-code,reviewed,Claw Code,agent_system,active,,2026-08-31
 systems,cline,reviewed,Cline,agent_system,active,,2026-08-23
 systems,codegraph,reviewed,CodeGraph,memory_system,active,,2026-09-01
 systems,codewhale,reviewed,Codewhale,agent_system,active,,2026-09-01
-systems,codex,reviewed,Codex,agent_system,active,,2026-08-23
+systems,codex,reviewed,Codex,agent_system,active,,2026-12-04
 systems,cognee,reviewed,Cognee,memory_system,active,,2026-08-23
 systems,compartment,reviewed,Compartment,memory_system,active,,2026-09-12
 systems,continue,reviewed,Continue,agent_system,archived,,2026-09-01
@@ -1470,7 +1470,7 @@ systems,openai-agents-js,reviewed,OpenAI Agents SDK for JavaScript,agent_system,
 systems,openai-agents-sdk,reviewed,OpenAI Agents SDK,agent_system,active,,2026-08-25
 systems,openai-dots,reviewed,dots,agent_system,active,,2026-09-30
 systems,openclaw,reviewed,OpenClaw,agent_system,active,,2026-08-25
-systems,opencode,reviewed,OpenCode,agent_system,active,,2026-08-23
+systems,opencode,reviewed,OpenCode,agent_system,active,,2026-12-04
 systems,opencursor,reviewed,OpenCursor,agent_system,active,,2026-09-12
 systems,openevolve,reviewed,OpenEvolve,agent_system,active,,2026-09-12
 systems,openhands,reviewed,OpenHands,agent_system,active,,2026-08-25

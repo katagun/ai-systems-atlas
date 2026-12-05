@@ -149,19 +149,19 @@
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-z-ai/</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/exo/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/geniex/</loc><lastmod>2026-08-30</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/llama-cpp/</loc><lastmod>2026-08-29</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/lm-studio/</loc><lastmod>2026-08-29</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/llama-cpp/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/lm-studio/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/localai/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/mlc-llm/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/mlx-lm/</loc><lastmod>2026-08-29</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/ollama/</loc><lastmod>2026-08-29</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/ollama/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/onnxruntime-genai/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/openvino-model-server/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/sglang/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/tensorflow-serving/</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/tensorrt-llm/</loc><lastmod>2026-08-30</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/text-embeddings-inference/</loc><lastmod>2026-09-02</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/vllm/</loc><lastmod>2026-08-29</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/local-runtimes/vllm/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/web-llm/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/xinference/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmo-3-1-32b-think/</loc><lastmod>2026-12-04</lastmod></url>
@@ -645,7 +645,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/claudable/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/claude-agent-acp/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/claude-agent-sdk/</loc><lastmod>2026-09-14</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/claude-code/</loc><lastmod>2026-08-25</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/claude-code/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/claude-cowork/</loc><lastmod>2026-08-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/claude-mem/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/claude-obsidian/</loc><lastmod>2026-09-18</lastmod></url>
@@ -654,7 +654,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/cline/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/codegraph/</loc><lastmod>2026-09-01</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/codewhale/</loc><lastmod>2026-09-01</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/codex/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/codex/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/cognee/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/compartment/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/continue/</loc><lastmod>2026-09-01</lastmod></url>
@@ -796,7 +796,7 @@
   <url><loc>https://peacefulcoexistance.com/records/systems/openai-agents-sdk/</loc><lastmod>2026-08-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/openai-dots/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/openclaw/</loc><lastmod>2026-08-25</lastmod></url>
-  <url><loc>https://peacefulcoexistance.com/records/systems/opencode/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/systems/opencode/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/opencursor/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/openevolve/</loc><lastmod>2026-09-12</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/systems/openhands-software-agent-sdk/</loc><lastmod>2026-10-07</lastmod></url>

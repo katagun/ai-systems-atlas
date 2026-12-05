@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-09-18",
+  "verified_at": "2026-12-04",
   "runtimes": [
     {
       "id": "exo",
@@ -251,7 +251,7 @@
       "runtime_type": "embedded_library",
       "repo": "ggml-org/llama.cpp",
       "url": "https://github.com/ggml-org/llama.cpp",
-      "description": "Dependency-free C/C++ inference implementation for language and vision-language models, consumed as a library, command-line tool, and bundled OpenAI-compatible server across a wide range of hardware backends.",
+      "description": "C/C++ inference library, CLI, and bundled server for GGUF language and vision-language models, with OpenAI- and Anthropic-compatible endpoints. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "runtime_boundary": "Represents the llama.cpp project and the tools it ships. Downstream products that embed it, including Ollama, LM Studio, LocalAI, and Jan, are separate boundaries and are not represented by this record.",
       "accelerators": [
         "cpu",
@@ -260,6 +260,9 @@
         "metal",
         "vulkan",
         "sycl",
+        "opencl",
+        "webgpu",
+        "npu",
         "multi_gpu"
       ],
       "model_formats": [
@@ -274,6 +277,7 @@
       ],
       "api_styles": [
         "openai_compatible",
+        "anthropic_compatible",
         "service_native"
       ],
       "deployment_surfaces": [
@@ -281,18 +285,18 @@
         "local_cli",
         "container"
       ],
-      "model_management": "Models load from local GGUF files or are fetched directly from Hugging Face through a repository flag. The project provides quantization and conversion tooling rather than a managed local model store.",
-      "hardware_requirements": "The project documents a backend matrix spanning CPU vector extensions on x86, ARM, and RISC-V alongside CUDA, HIP, Metal, Vulkan, SYCL, and further vendor backends. CPU and GPU hybrid inference partially accelerates models larger than available accelerator memory.",
-      "operational_controls": "The bundled server exposes configurable parallel slots, continuous batching, multi-GPU split modes, a Prometheus-compatible metrics endpoint, and a slot monitoring endpoint, each settable by flag or environment variable.",
+      "model_management": "Models load from local GGUF files or Hugging Face repositories. The project ships quantization and conversion tools. Operators manage their model files and retention.",
+      "hardware_requirements": "The build guide covers x86, ARM, and RISC-V CPUs and CUDA, HIP, Metal, Vulkan, and SYCL GPU paths. Build-specific options include OpenCL on recent Adreno GPUs, WebGPU through Dawn, and Intel NPU execution through OpenVINO.",
+      "operational_controls": "The bundled server exposes parallel slots, continuous batching, configurable multi-GPU splits, slot monitoring, and an opt-in Prometheus-compatible metrics endpoint.",
       "strengths": [
-        "Backend coverage is the broadest in the collection, spanning CPU vector extensions, CUDA, HIP, Metal, Vulkan, SYCL, and additional vendor backends.",
-        "The bundled server documents continuous batching, configurable parallel slots, multi-GPU split modes, and Prometheus-compatible metrics.",
-        "Distributed execution across machines is available through the project's RPC backend."
+        "CPU and accelerator coverage includes hybrid offloading and multiple build-specific cross-vendor backends",
+        "The bundled server exposes OpenAI-compatible chat, responses, and embeddings routes as well as an Anthropic-compatible Messages route",
+        "Multi-GPU splitting and the RPC backend cover local and cross-host execution"
       ],
       "tradeoffs": [
-        "Execution is limited to the project's own GGUF format, so weights published in other formats require a conversion step.",
-        "There is no managed local model store; model retention, naming, and cleanup are the operator's responsibility.",
-        "Capability varies by build configuration, and several documented backends are marked in progress."
+        "The engine requires GGUF weights. Other input formats must be converted when a suitable GGUF build is unavailable.",
+        "Operators manage model retention and cleanup separately from the engine",
+        "Hardware, API behavior, and model compatibility vary with the build and model configuration"
       ],
       "licenses": [
         "MIT"
@@ -315,34 +319,46 @@
         "hardware_accelerator_coverage": 9.5,
         "model_format_support": 6.5,
         "serving_concurrency": 8.0,
-        "api_interoperability": 8.0,
+        "api_interoperability": 8.5,
         "deployment_operations": 7.5,
         "model_lifecycle_management": 6.0,
         "observability_control": 7.5,
         "documentation_transparency": 8.0,
-        "overall": 7.7
+        "overall": 7.77
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Project overview and backend matrix",
-          "url": "https://github.com/ggml-org/llama.cpp/blob/master/README.md",
-          "verified_at": "2026-08-29"
+          "label": "llama.cpp release reviewed",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
-          "label": "Server flags, batching, and metrics",
-          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
-          "verified_at": "2026-08-29"
+          "label": "Project overview and backend matrix",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/v1.1.1/README.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Server APIs, batching, and metrics",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/server/README.md",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
           "label": "Build and backend guide",
-          "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
-          "verified_at": "2026-08-29"
+          "url": "https://github.com/ggml-org/llama.cpp/blob/v1.1.1/docs/build.md",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Distributed RPC backend",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/rpc/README.md",
+          "verified_at": "2026-12-04"
         }
       ],
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-04",
       "stars": 137251,
       "stars_verified_at": "2026-12-04"
     },
@@ -353,8 +369,8 @@
       "runtime_type": "desktop_runner",
       "repo": null,
       "url": "https://lmstudio.ai/docs/app",
-      "description": "Desktop application and local server for discovering, downloading, and running language models on a personal machine, with a command-line interface and headless mode for unattended hosts.",
-      "runtime_boundary": "Represents the local model runner and its server. Its chat window is how local execution is exercised rather than a broad conversational workspace with durable projects and connected information, so the product is curated as a runtime rather than an assistant.",
+      "description": "Local model runner with a desktop application, a standalone headless daemon called llmster, and native and compatibility APIs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "runtime_boundary": "Covers the self-operated application, daemon, and server for model execution. LM Studio Hub is a separate service.",
       "accelerators": [
         "cpu",
         "cuda",
@@ -368,84 +384,124 @@
       ],
       "serving_modes": [
         "single_stream",
+        "continuous_batching",
         "parallel_requests"
       ],
       "api_styles": [
         "openai_compatible",
+        "anthropic_compatible",
         "service_native"
       ],
       "deployment_surfaces": [
         "desktop_app",
         "local_cli"
       ],
-      "model_management": "Models are discovered and downloaded from Hugging Face inside the application and managed through its interface or the lms command-line tool, which also controls the daemon and server.",
+      "model_management": "Models can be fetched from Hugging Face and managed in the application or with lms. The native REST API supports model listing, download, load, and unload. Just-in-time loading and idle eviction can be configured.",
       "hardware_requirements": "Documented requirements cover Apple silicon on macOS 14 or newer, x64 systems with AVX2 and ARM Snapdragon X Elite on Windows, and x64 or ARM64 on Ubuntu 20.04 or newer. Intel-based Macs are not supported and at least 4 GB of dedicated video memory is recommended on Windows.",
-      "operational_controls": "Inference runtimes are selected automatically per model and can be managed and updated from a dedicated runtimes surface. The server can be started and stopped from the application or the command-line tool.",
+      "operational_controls": "The server supports just-in-time model loading, idle eviction, and optional API tokens with configurable permissions. API authentication is off by default.",
       "strengths": [
-        "Ships llama.cpp engine variants for CPU, CUDA, Vulkan, ROCm, and Metal alongside an Apple MLX engine, selecting an engine and offload parameters automatically.",
-        "Model discovery, download, and management are integrated into one interface with a command-line equivalent.",
-        "Provides a headless mode for servers and continuous-integration hosts in addition to the desktop application."
+        "Runs GGUF through llama.cpp engine variants and MLX weights on Apple silicon",
+        "The llmster daemon runs without the desktop GUI and can be managed with lms",
+        "The llama.cpp-based engine offers parallel requests with continuous batching. OpenAI- and Anthropic-compatible endpoints supplement the native REST API."
       ],
       "tradeoffs": [
-        "The application core is proprietary; only the command-line tool and client SDKs are published under an open license.",
-        "Execution is limited to GGUF and MLX weights, and MLX is available only on Apple silicon.",
-        "Operational visibility is confined to in-application server logs, with no documented metrics endpoint."
+        "The application and standalone core are proprietary. The CLI and separately published TypeScript and Python SDKs are MIT licensed.",
+        "GGUF and MLX cover different backend paths. The MLX engine requires Apple silicon.",
+        "Operational visibility is centered on server logs and model state. The cited server docs list no Prometheus endpoint."
       ],
       "licenses": [
         "LicenseRef-Proprietary",
         "MIT"
       ],
       "source_model": "mixed_source",
-      "license_note": "The application and its inference core are governed by proprietary terms that grant a non-transferable license for personal and internal business use. The separately published command-line tool and client SDKs are MIT licensed, which makes the product an open wrapper over a closed operational core.",
+      "license_note": "The desktop application is proprietary and its terms grant personal and internal business use. The vendor describes llmster as the standalone packaging of the application core. The CLI and the Python and TypeScript client SDKs have separate MIT licenses.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "LM Studio application, inference core, and documentation governed by the published terms of service",
+          "scope": "LM Studio desktop application and the included proprietary runtime core",
           "kind": "web_terms",
-          "url": "https://lmstudio.ai/terms",
-          "verified_at": "2026-08-29"
+          "url": "https://lmstudio.ai/app-terms",
+          "verified_at": "2026-12-04"
         },
         {
           "license_id": "MIT",
-          "scope": "LM Studio command-line tool and client SDKs published in separate repositories",
+          "scope": "The lms command-line tool",
           "kind": "web_terms",
-          "url": "https://github.com/lmstudio-ai/lms/blob/main/LICENSE",
-          "verified_at": "2026-08-29"
+          "url": "https://github.com/lmstudio-ai/lms/blob/f2451dca8413d4ed67cb2e8ec82a545d77499ed8/LICENSE",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "The TypeScript client SDK",
+          "kind": "web_terms",
+          "url": "https://github.com/lmstudio-ai/lmstudio-js/blob/7112fd7df9565950ab0f4419cb1dd31927cc74f7/LICENSE",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "The Python client SDK",
+          "kind": "web_terms",
+          "url": "https://github.com/lmstudio-ai/lmstudio-python/blob/16796832c1665985c73f5a9e938cbf17b40adf02/LICENSE",
+          "verified_at": "2026-12-04"
         }
       ],
       "score_profile": "local_runtime",
       "score": {
         "hardware_accelerator_coverage": 9.0,
         "model_format_support": 7.0,
-        "serving_concurrency": 5.5,
-        "api_interoperability": 8.0,
-        "deployment_operations": 6.5,
+        "serving_concurrency": 7.0,
+        "api_interoperability": 8.5,
+        "deployment_operations": 7.5,
         "model_lifecycle_management": 8.0,
-        "observability_control": 4.5,
+        "observability_control": 5.5,
         "documentation_transparency": 7.5,
-        "overall": 7.05
+        "overall": 7.57
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Application documentation",
-          "url": "https://lmstudio.ai/docs/app",
-          "verified_at": "2026-08-29"
+          "label": "Headless deployment and continuous batching release",
+          "url": "https://lmstudio.ai/blog/0.4.0",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
-          "label": "System requirements",
+          "label": "Application system requirements",
           "url": "https://lmstudio.ai/docs/app/system-requirements",
-          "verified_at": "2026-08-29"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
-          "label": "Runtime management command reference",
-          "url": "https://lmstudio.ai/docs/cli/runtime/runtime",
-          "verified_at": "2026-08-29"
+          "label": "Standalone llmster and on-demand model loading",
+          "url": "https://lmstudio.ai/docs/developer/core/headless",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "API authentication and defaults",
+          "url": "https://lmstudio.ai/docs/developer/core/authentication",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Native REST API and model management",
+          "url": "https://lmstudio.ai/docs/developer/rest",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic compatibility",
+          "url": "https://lmstudio.ai/docs/developer/anthropic-compat",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI compatibility",
+          "url": "https://lmstudio.ai/docs/developer/openai-compat",
+          "verified_at": "2026-12-04"
         }
       ],
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-04",
       "stars": null,
       "stars_verified_at": null
     },
@@ -769,13 +825,14 @@
       "runtime_type": "desktop_runner",
       "repo": "ollama/ollama",
       "url": "https://docs.ollama.com/",
-      "description": "Local model runner that packages model download, storage, and serving behind one CLI, desktop application, and REST API on the user's own hardware.",
+      "description": "Self-operated runner with a model store, desktop application, CLI, and HTTP server for running and managing models on local hardware. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "runtime_boundary": "Represents the self-operated Ollama runtime. Ollama Cloud, the hosted tier operated by the same organization, is a separate managed inference service record. The model library Ollama distributes is not part of this record.",
       "accelerators": [
         "cpu",
         "cuda",
         "rocm",
         "metal",
+        "vulkan",
         "multi_gpu"
       ],
       "model_formats": [
@@ -796,18 +853,18 @@
         "local_cli",
         "container"
       ],
-      "model_management": "Models are pulled, pushed, created from a Modelfile, copied, listed, and deleted through the CLI and REST API. Safetensors weights and adapters can be imported into the local store.",
-      "hardware_requirements": "Documented NVIDIA support requires compute capability 5.0 or newer with driver 550 or newer; AMD support runs through ROCm; Apple silicon runs through Metal. Models that do not fit one accelerator are spread across available GPUs, and available memory governs how many models load concurrently.",
-      "operational_controls": "Server environment variables govern loaded-model count, parallel requests per model, and queue depth. CUDA_VISIBLE_DEVICES restricts GPU selection. Running models and versions are inspectable through the API.",
+      "model_management": "The CLI and API pull, push, create, copy, list, and delete models. Modelfiles can import supported Safetensors weights or adapters and GGUF weights into the local store.",
+      "hardware_requirements": "Ollama documents CUDA, ROCm, and Apple Metal, plus Vulkan on Windows and Linux. NVIDIA compute capability 5.0 and up is supported, with driver 570 or newer required for devices at 5.0 through 6.2. Models can be spread across GPUs when they exceed one device's capacity.",
+      "operational_controls": "Server controls cover loaded-model count, per-model parallel requests, queue depth, and device selection. Operators can inspect running models and disable cloud features for local-only operation.",
       "strengths": [
-        "Model lifecycle management is unusually complete for a local runner, covering pull, push, create, copy, import, and delete through both CLI and API.",
-        "Documents OpenAI-compatible and Anthropic-compatible endpoints alongside its native API, plus embeddings, tool calling, structured outputs, and vision.",
-        "Installers, container images, and hardware support are documented per platform with explicit driver and compute-capability floors."
+        "The local model store is managed through both the CLI and the native API",
+        "OpenAI and Anthropic compatibility endpoints supplement the native API",
+        "Vulkan broadens documented GPU coverage beyond the CUDA, ROCm, and Metal paths on supported systems"
       ],
       "tradeoffs": [
-        "Concurrency is limited to parallel request slots and multiple loaded models; the documentation describes no continuous batching or distributed serving.",
-        "Documented accelerator coverage spans NVIDIA, AMD, and Apple silicon; Vulkan and Intel paths are not part of the published hardware support matrix.",
-        "Operational visibility is limited to running-model and version endpoints with no documented metrics endpoint."
+        "Concurrency is documented as parallel requests per model and multiple loaded models on one server",
+        "Vulkan hardware availability, drivers, and reported video memory vary by host",
+        "The documented operations surface consists of server logs and status endpoints such as the running-model list"
       ],
       "licenses": [
         "MIT"
@@ -827,7 +884,7 @@
       ],
       "score_profile": "local_runtime",
       "score": {
-        "hardware_accelerator_coverage": 8.0,
+        "hardware_accelerator_coverage": 8.5,
         "model_format_support": 6.5,
         "serving_concurrency": 6.0,
         "api_interoperability": 9.0,
@@ -835,35 +892,53 @@
         "model_lifecycle_management": 9.0,
         "observability_control": 5.0,
         "documentation_transparency": 8.5,
-        "overall": 7.31
+        "overall": 7.39
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Hardware support",
-          "url": "https://docs.ollama.com/gpu",
-          "verified_at": "2026-08-29"
+          "label": "Ollama release reviewed",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
-          "label": "Concurrency and multi-GPU behaviour",
+          "label": "Hardware and Vulkan support",
+          "url": "https://docs.ollama.com/gpu",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Concurrency, multi-GPU placement, and local-only operation",
           "url": "https://docs.ollama.com/faq",
-          "verified_at": "2026-08-29"
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Importing a model",
+          "url": "https://docs.ollama.com/import",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Native API overview",
+          "url": "https://docs.ollama.com/api/introduction",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
           "label": "OpenAI compatibility",
           "url": "https://docs.ollama.com/api/openai-compatibility",
-          "verified_at": "2026-08-29"
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
-          "label": "API introduction",
-          "url": "https://docs.ollama.com/api/introduction",
-          "verified_at": "2026-08-29"
+          "label": "Anthropic compatibility",
+          "url": "https://docs.ollama.com/api/anthropic-compatibility",
+          "verified_at": "2026-12-04"
         }
       ],
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-04",
       "stars": 189106,
       "stars_verified_at": "2026-12-04"
     },
@@ -1609,9 +1684,9 @@
       "maintainer": "vLLM project",
       "runtime_type": "server_engine",
       "repo": "vllm-project/vllm",
-      "url": "https://docs.vllm.ai/en/latest/",
-      "description": "High-throughput inference and serving engine built around paged attention, continuous batching, and multi-dimensional parallelism for operator-controlled accelerators.",
-      "runtime_boundary": "Represents the self-hosted serving engine. Managed services that deploy vLLM on a customer's behalf are separate inference-service boundaries, and the models it serves are not part of this record.",
+      "url": "https://docs.vllm.ai/en/stable/",
+      "description": "Self-hosted inference server and library with continuous batching, paged attention, and distributed parallelism. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "runtime_boundary": "Represents the self-hosted vLLM engine. Managed providers, independently installed plugins, and the weights the engine serves have separate boundaries.",
       "accelerators": [
         "cpu",
         "cuda",
@@ -1621,7 +1696,6 @@
       "model_formats": [
         "safetensors",
         "pytorch",
-        "gguf",
         "awq",
         "gptq",
         "fp8"
@@ -1643,18 +1717,18 @@
         "container",
         "orchestrated_cluster"
       ],
-      "model_management": "Models load from Hugging Face repositories or local paths at server start, with adapter and quantization support. Weights are pinned by the launch configuration rather than managed through a runtime model store.",
-      "hardware_requirements": "Documented execution covers NVIDIA GPUs, AMD GPUs, and x86, ARM, and PowerPC CPUs, with further accelerators available through a plugin architecture that includes TPU, Gaudi, Spyre, and Ascend targets.",
-      "operational_controls": "Parallelism strategy, batching, prefix caching, and speculative decoding are configured at launch. The project documents an observability surface for a running server alongside distributed deployment guidance.",
+      "model_management": "Models load from a Hugging Face repository or a local path, with revision selection for Hub artifacts. Operators configure the base weights at launch and can serve supported LoRA adapters. GGUF serving requires a separate plugin.",
+      "hardware_requirements": "vLLM documents CUDA, ROCm, Intel XPU, and CPU platforms. Additional targets use separate backend packages or plugins with their own model and hardware constraints.",
+      "operational_controls": "Operators configure parallelism, continuous batching, prefix caching, and speculative decoding. The server exposes Prometheus metrics for request, cache, and scheduler behavior.",
       "strengths": [
-        "Serving capability is the most complete in the collection, covering continuous batching, chunked prefill, prefix caching, and tensor, pipeline, data, expert, and context parallelism.",
-        "Quantization and weight-format coverage spans FP8, MXFP8, NVFP4, INT8, INT4, GPTQ, AWQ, GGUF, and compressed-tensors.",
-        "Serves an OpenAI-compatible API alongside an Anthropic Messages API and gRPC, with structured outputs and tool calling."
+        "Continuous batching, chunked prefill, prefix caching, and multiple distributed parallelism strategies",
+        "Core formats and quantization schemes include Safetensors, PyTorch checkpoints, FP8, GPTQ, and AWQ, with backend-specific support",
+        "Offers OpenAI-compatible routes, an Anthropic-compatible Messages endpoint, and a gRPC server"
       ],
       "tradeoffs": [
-        "The engine targets accelerator-backed server deployment; it is not packaged as a desktop application and has no graphical interface.",
-        "Accelerators beyond NVIDIA and AMD depend on plugins whose maturity varies by target.",
-        "Model selection is fixed by launch configuration, so changing weights means restarting or running another instance."
+        "Hardware support and available precision vary by backend and model",
+        "GGUF support is supplied by an out-of-tree plugin and is documented as experimental",
+        "The server is configured around a base model. Model files and their revisions are managed by the operator."
       ],
       "licenses": [
         "Apache-2.0"
@@ -1675,30 +1749,54 @@
       "score_profile": "local_runtime",
       "score": {
         "hardware_accelerator_coverage": 8.5,
-        "model_format_support": 9.0,
+        "model_format_support": 8.8,
         "serving_concurrency": 9.5,
         "api_interoperability": 9.0,
         "deployment_operations": 8.5,
         "model_lifecycle_management": 7.0,
         "observability_control": 8.5,
         "documentation_transparency": 8.5,
-        "overall": 8.64
+        "overall": 8.61
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Project documentation overview",
-          "url": "https://docs.vllm.ai/en/latest/",
-          "verified_at": "2026-08-29"
+          "label": "vLLM release reviewed",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+          "verified_at": "2026-12-04"
         },
         {
           "kind": "web",
-          "label": "Repository overview",
-          "url": "https://github.com/vllm-project/vllm/blob/main/README.md",
-          "verified_at": "2026-08-29"
+          "label": "Accelerator installation guide",
+          "url": "https://docs.vllm.ai/en/v0.34.0/getting_started/installation/gpu/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Online serving and API compatibility",
+          "url": "https://docs.vllm.ai/en/v0.34.0/serving/online_serving/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "gRPC server reference",
+          "url": "https://docs.vllm.ai/en/v0.34.0/api/vllm/entrypoints/launchers/grpc_server/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "GGUF integration boundary",
+          "url": "https://docs.vllm.ai/en/v0.34.0/features/quantization/gguf/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Production metrics",
+          "url": "https://docs.vllm.ai/en/v0.34.0/design/metrics/",
+          "verified_at": "2026-12-04"
         }
       ],
-      "verified_at": "2026-08-29",
+      "verified_at": "2026-12-04",
       "stars": 98193,
       "stars_verified_at": "2026-12-04"
     },
