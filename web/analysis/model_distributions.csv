@@ -94,6 +94,7 @@ model-anthropic-claude-mythos-5,developer_api
 model-anthropic-claude-mythos-5,third_party_hosting
 model-anthropic-claude-mythos-5-1,developer_api
 model-anthropic-claude-mythos-5-1,third_party_hosting
+model-anthropic-claude-mythos-5-2,developer_api
 model-anthropic-claude-opus-4-5-20251101,developer_api
 model-anthropic-claude-opus-4-5-20251101,third_party_hosting
 model-anthropic-claude-opus-4-6,developer_api
@@ -129,6 +130,10 @@ model-arcee-ai-trinity-mini,third_party_hosting
 model-arcee-ai-trinity-nano-preview,downloadable_weights
 model-baai-bge-m3,downloadable_weights
 model-baidu-ernie-4-5-21b-a3b,downloadable_weights
+model-baseten-bison-1,developer_api
+model-baseten-bison-1,downloadable_weights
+model-baseten-groundhog-1,developer_api
+model-baseten-groundhog-1,downloadable_weights
 model-bfl-flux-2-dev,downloadable_weights
 model-bfl-flux-2-dev,third_party_hosting
 model-black-forest-labs-flux-3-1-image,developer_api
@@ -258,6 +263,8 @@ model-google-gemma-4-e2b-it,downloadable_weights
 model-google-gemma-4-e4b-it,downloadable_weights
 model-google-lyria-3-clip-preview,developer_api
 model-google-lyria-3-pro-preview,developer_api
+model-google-medgemma-2-26b-a4b-it,downloadable_weights
+model-google-medgemma-2-e4b-it,downloadable_weights
 model-google-veo-3-1-generate-preview,developer_api
 model-google-veo-3-1-lite-generate-preview,developer_api
 model-ibm-granite-4-2-8b,downloadable_weights
@@ -291,8 +298,19 @@ model-kuaishou-kling-v4-0,developer_application
 model-kuaishou-kling-v4-0-flash,developer_api
 model-kuaishou-kling-v4-0-flash,developer_application
 model-kwaipilot-kat-coder-v2-5-dev,downloadable_weights
+model-liquidai-d1-2b,downloadable_weights
+model-liquidai-d1-omni-2b,downloadable_weights
 model-liquidai-lfm2-5-2-6b,downloadable_weights
 model-liquidai-lfm2-5-2-6b,third_party_hosting
+model-liquidai-lfm3-1-7b,developer_api
+model-liquidai-lfm3-1-7b,downloadable_weights
+model-liquidai-lfm3-1-7b-base,downloadable_weights
+model-liquidai-lfm3-audio-2b,developer_api
+model-liquidai-lfm3-audio-2b,downloadable_weights
+model-liquidai-lfm3-omni-2b,developer_api
+model-liquidai-lfm3-omni-2b,downloadable_weights
+model-liquidai-lfm3-vl-2b,developer_api
+model-liquidai-lfm3-vl-2b,downloadable_weights
 model-meituan-longcat-2-0,downloadable_weights
 model-meituan-longcat-2-5-preview,developer_api
 model-meta-llama-3-1-70b-instruct,downloadable_weights
@@ -554,6 +572,7 @@ model-ricursiveai-ripple-65b-preview,downloadable_weights
 model-ricursiveai-ripple-65b-preview,third_party_hosting
 model-sakana-sakana-namazu-v1-0,developer_api
 model-sakana-sakana-namazu-v1-0,third_party_hosting
+model-salesforce-sov-omni-1-mini,downloadable_weights
 model-stepfun-step-3-5-flash,developer_api
 model-stepfun-step-3-5-flash,downloadable_weights
 model-stepfun-step-3-7-flash,developer_api
