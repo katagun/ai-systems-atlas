@@ -2385,104 +2385,6 @@
       ]
     },
     {
-      "id": "model-alibaba-qwen4-max",
-      "source_id": "alibaba/qwen4-max",
-      "source_metadata": {
-        "name": "Qwen4 Max",
-        "description": "Flagship multimodal model for coding, office productivity, frontend design, and complex agentic tasks",
-        "family": "qwen-max",
-        "release_date": "2026-11-16",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1000000,
-          "input": null,
-          "output": 262144
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-alibaba-qwen4-max-preview",
-      "source_id": "alibaba/qwen4-max-preview",
-      "source_metadata": {
-        "name": "Qwen4 Max Preview",
-        "description": "Preview flagship multimodal model for coding, office productivity, frontend design, and complex agentic tasks",
-        "family": "qwen-max",
-        "release_date": "2026-11-11",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1000000,
-          "input": null,
-          "output": 393216
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-alibaba-text-embedding-v3",
       "source_id": "alibaba/text-embedding-v3",
       "source_metadata": {
@@ -3543,102 +3445,6 @@
             "url": "https://huggingface.co/anthracite-org/magnum-v4-72b"
           }
         ]
-      },
-      "status": "provisional",
-      "discovered_at": "2026-10-13",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-anthropic-claude-fable-5-2",
-      "source_id": "anthropic/claude-fable-5-2",
-      "source_metadata": {
-        "name": "Claude Fable 5.2",
-        "description": "Claude model for demanding reasoning and long-horizon agentic work",
-        "family": "claude-fable",
-        "release_date": "2026-11-09",
-        "last_updated": null,
-        "knowledge_cutoff": "2026-06",
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1000000,
-          "input": null,
-          "output": 128000
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-anthropic-claude-haiku-5-5",
-      "source_id": "anthropic/claude-haiku-5-5",
-      "source_metadata": {
-        "name": "Claude Haiku 5.5",
-        "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
-        "family": "claude-haiku",
-        "release_date": "2026-10-07",
-        "last_updated": null,
-        "knowledge_cutoff": "2026-06",
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1000000,
-          "input": null,
-          "output": 128000
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
       },
       "status": "provisional",
       "discovered_at": "2026-10-13",
@@ -5243,53 +5049,6 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-black-forest-labs-flux-3-1-image",
-      "source_id": "black-forest-labs/flux-3.1-image",
-      "source_metadata": {
-        "name": "FLUX 3.1 Image",
-        "description": "Image generation and editing model up to 4K with fast and quality modes, masks, bounding boxes and up to ten references",
-        "family": "flux",
-        "release_date": "2026-12-03",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "image"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 0,
-          "input": null,
-          "output": 0
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-04",
       "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
@@ -10475,56 +10234,6 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-04",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-google-gemini-4-neon",
-      "source_id": "google/gemini-4-neon",
-      "source_metadata": {
-        "name": "Gemini 4 Neon",
-        "description": "Google's Gemini 4 model for fast, frontier-level coding, knowledge work and science workflows, with four thinking levels and a 1M-token context window",
-        "family": "gemini",
-        "release_date": "2026-11-18",
-        "last_updated": null,
-        "knowledge_cutoff": "2026-03",
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1048576,
-          "input": null,
-          "output": 65536
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
       "last_seen_at": "2026-12-04",
       "review_required": [
         "official_identity",
@@ -17331,53 +17040,6 @@
       ]
     },
     {
-      "id": "model-minimax-minimax-m4",
-      "source_id": "minimax/MiniMax-M4",
-      "source_metadata": {
-        "name": "MiniMax-M4",
-        "description": "MiniMax flagship natively multimodal model for long-horizon coding and agentic tasks",
-        "family": "minimax-m",
-        "release_date": "2026-12-03",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1000000,
-          "input": null,
-          "output": 262144
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-04",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-minimax-minimax-text-01",
       "source_id": "minimax/MiniMax-Text-01",
       "source_metadata": {
@@ -21519,54 +21181,6 @@
       ]
     },
     {
-      "id": "model-openai-gpt-6-2-astra",
-      "source_id": "openai/gpt-6.2-astra",
-      "source_metadata": {
-        "name": "GPT-6.2 Astra",
-        "description": "A frontier reasoning model for coding, computer use, and professional work such as slides, spreadsheets, and documents.",
-        "family": "gpt-astra",
-        "release_date": "2026-11-17",
-        "last_updated": null,
-        "knowledge_cutoff": "2026-05-18",
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1050000,
-          "input": 922000,
-          "output": 128000
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-openai-gpt-6-2-astra-healthcare",
       "source_id": "openai/gpt-6.2-astra-healthcare",
       "source_metadata": {
@@ -21576,54 +21190,6 @@
         "release_date": "2026-11-24",
         "last_updated": null,
         "knowledge_cutoff": "2026-05-18",
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1050000,
-          "input": 922000,
-          "output": 128000
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-openai-gpt-6-2-sol",
-      "source_id": "openai/gpt-6.2-sol",
-      "source_metadata": {
-        "name": "GPT-6.2 Sol",
-        "description": "An efficient reasoning model for everyday work, multistep agentic workflows, and coding.",
-        "family": "gpt-sol",
-        "release_date": "2026-11-17",
-        "last_updated": null,
-        "knowledge_cutoff": "2026-06-01",
         "modalities": {
           "input": [
             "text",
@@ -30342,55 +29908,6 @@
         "description": "GLM-5.3-FlashX tuned for legal workflows: legal research, contract review and document drafting",
         "family": "glm-flash-legal",
         "release_date": "2026-11-02",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1000000,
-          "input": null,
-          "output": 131072
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-04",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-zhipuai-glm-5-4",
-      "source_id": "zhipuai/glm-5.4",
-      "source_metadata": {
-        "name": "GLM-5.4",
-        "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
-        "family": "glm",
-        "release_date": "2026-11-23",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {

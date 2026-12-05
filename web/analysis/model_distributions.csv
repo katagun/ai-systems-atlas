@@ -67,6 +67,7 @@ model-alibaba-qwen3-next-80b-a3b-instruct,developer_api
 model-alibaba-qwen3-next-80b-a3b-instruct,downloadable_weights
 model-alibaba-qwen3-next-80b-a3b-thinking,developer_api
 model-alibaba-qwen3-next-80b-a3b-thinking,downloadable_weights
+model-alibaba-qwen4-max,developer_api
 model-alibaba-qwq-32b,developer_api
 model-alibaba-qwq-32b,downloadable_weights
 model-alibaba-qwq-plus,developer_api
@@ -78,8 +79,12 @@ model-anthropic-claude-fable-5,developer_api
 model-anthropic-claude-fable-5,third_party_hosting
 model-anthropic-claude-fable-5-1,developer_api
 model-anthropic-claude-fable-5-1,third_party_hosting
+model-anthropic-claude-fable-5-2,developer_api
+model-anthropic-claude-fable-5-2,third_party_hosting
 model-anthropic-claude-haiku-4-5,developer_api
 model-anthropic-claude-haiku-4-5,third_party_hosting
+model-anthropic-claude-haiku-5-5,developer_api
+model-anthropic-claude-haiku-5-5,third_party_hosting
 model-anthropic-claude-mythos-5,developer_api
 model-anthropic-claude-mythos-5,third_party_hosting
 model-anthropic-claude-mythos-5-1,developer_api
@@ -121,6 +126,8 @@ model-baai-bge-m3,downloadable_weights
 model-baidu-ernie-4-5-21b-a3b,downloadable_weights
 model-bfl-flux-2-dev,downloadable_weights
 model-bfl-flux-2-dev,third_party_hosting
+model-black-forest-labs-flux-3-1-image,developer_api
+model-black-forest-labs-flux-3-1-image,third_party_hosting
 model-bytedance-seed-seed-1-6,developer_api
 model-bytedance-seed-seed-1-6-flash,developer_api
 model-bytedance-seed-seed-1-6-vision,developer_api
@@ -214,6 +221,7 @@ model-google-gemini-3-pro-image,developer_api
 model-google-gemini-3-pro-image-preview,developer_api
 model-google-gemini-3-pro-preview,developer_api
 model-google-gemini-4-argon,developer_api
+model-google-gemini-4-neon,developer_api
 model-google-gemini-robotics-er-1-6-preview,developer_api
 model-google-gemma-2-27b-it,downloadable_weights
 model-google-gemma-3-12b-it,downloadable_weights
@@ -284,6 +292,7 @@ model-minimax-minimax-m2-7,developer_api
 model-minimax-minimax-m2-7,downloadable_weights
 model-minimax-minimax-m3,developer_api
 model-minimax-minimax-m3,downloadable_weights
+model-minimax-minimax-m4,developer_api
 model-mistral-codestral-22b-v0-1,downloadable_weights
 model-mistral-codestral-2508,developer_api
 model-mistral-devstral-2512,developer_api
@@ -425,6 +434,10 @@ model-openai-gpt-5-pro,developer_api
 model-openai-gpt-5-pro,third_party_hosting
 model-openai-gpt-6-1-sol,developer_api
 model-openai-gpt-6-1-sol,third_party_hosting
+model-openai-gpt-6-2-astra,developer_api
+model-openai-gpt-6-2-astra,third_party_hosting
+model-openai-gpt-6-2-sol,developer_api
+model-openai-gpt-6-2-sol,third_party_hosting
 model-openai-gpt-6-astra,developer_api
 model-openai-gpt-6-astra,third_party_hosting
 model-openai-gpt-6-luna,developer_api
@@ -570,6 +583,8 @@ model-zhipuai-glm-5-3,downloadable_weights
 model-zhipuai-glm-5-3-flash,developer_api
 model-zhipuai-glm-5-3-flash,downloadable_weights
 model-zhipuai-glm-5-3-flash,third_party_hosting
+model-zhipuai-glm-5-4,developer_api
+model-zhipuai-glm-5-4,third_party_hosting
 model-zhipuai-glm-5-turbo,developer_api
 model-zhipuai-glm-5v-turbo,developer_api
 model-zhipuai-glm-image,developer_api

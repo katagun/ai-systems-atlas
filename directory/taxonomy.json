@@ -1782,6 +1782,11 @@
       "kind": "restricted"
     },
     {
+      "id": "LicenseRef-BFL-FLUX-API-Terms",
+      "name": "Black Forest Labs FLUX API Service Terms",
+      "kind": "proprietary"
+    },
+    {
       "id": "LicenseRef-Falcon-LLM-License",
       "name": "Falcon LLM License",
       "kind": "restricted"
