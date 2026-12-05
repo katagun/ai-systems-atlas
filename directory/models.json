@@ -5049,7 +5049,7 @@
       ],
       "source_model": "source_available",
       "license_review_status": "verified",
-      "license_note": "Amazon's Ergo license governs the downloadable model and includes an acceptable-use policy, a training-data reconstruction restriction, and a separate-agreement requirement for qualifying model-as-a-service businesses. AWS account and service terms apply to Bedrock access.",
+      "license_note": "Amazon's Ergo license governs the downloadable model and includes an acceptable-use policy, a training-data reconstruction restriction, and a separate-agreement requirement for qualifying model-as-a-service businesses. The AWS agreements and their use policies apply to Bedrock access.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Amazon-Ergo-Open-Weights",
@@ -5082,6 +5082,13 @@
           "scope": "AWS service use policy applicable to Bedrock access",
           "kind": "web_terms",
           "url": "https://aws.amazon.com/aup/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Responsible AI Policy incorporated by the AWS Service Terms for AI service use",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/ai/responsible-ai/policy/",
           "verified_at": "2026-12-04"
         }
       ],
