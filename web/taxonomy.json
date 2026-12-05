@@ -2190,6 +2190,41 @@
       "id": "LicenseRef-Together-API-Terms",
       "name": "Together AI Terms of Service",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-GitHub-Generative-AI-Services-Terms",
+      "name": "GitHub Generative AI Services Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Vercel-AI-Gateway-Terms",
+      "name": "Vercel AI Gateway Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Tencent-Hy-License-1.0",
+      "name": "Tencent Hy License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Tencent-TokenHub-Terms",
+      "name": "Tencent Cloud TokenHub Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ElevenLabs-Service-Terms",
+      "name": "ElevenLabs Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ElevenLabs-Music-Terms",
+      "name": "ElevenLabs Music Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Kling-AI-Service-Terms",
+      "name": "Kling AI Service and API Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

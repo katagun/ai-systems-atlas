@@ -84,6 +84,7 @@ labs,lab-cognition-ai,reviewed,Cognition AI,ai_company,,,2026-10-03
 labs,lab-cohere,reviewed,Cohere,ai_company,,,2026-10-03
 labs,lab-deep-robotics,reviewed,DEEP Robotics,ai_company,,,2026-10-07
 labs,lab-deepseek,reviewed,DeepSeek,ai_company,,,2026-09-25
+labs,lab-elevenlabs,reviewed,ElevenLabs,ai_company,,,2026-12-05
 labs,lab-engineered-arts,reviewed,Engineered Arts,ai_company,,,2026-10-07
 labs,lab-figure-ai,reviewed,Figure AI,ai_company,,,2026-10-03
 labs,lab-galbot,reviewed,Galbot,ai_company,,,2026-10-07
@@ -93,6 +94,7 @@ labs,lab-higgsfield-ai,reviewed,Higgsfield AI,ai_company,,,2026-10-03
 labs,lab-hugging-face,reviewed,Hugging Face,technology_company,,,2026-09-29
 labs,lab-ibm,reviewed,IBM,technology_company,,,2026-10-03
 labs,lab-institute-of-foundation-models,reviewed,Institute of Foundation Models,public_research,,,2026-12-04
+labs,lab-kling-ai,reviewed,Kling AI,ai_company,,,2026-12-05
 labs,lab-kwaipilot,reviewed,Kwaipilot,ai_company,,,2026-10-14
 labs,lab-limx-dynamics,reviewed,LimX Dynamics,ai_company,,,2026-10-07
 labs,lab-liquid-ai,reviewed,Liquid AI,ai_company,,,2026-10-03
@@ -473,15 +475,19 @@ models,model-deepseek-deepseek-v4-pro-0813,imported_source,DeepSeek V4 Pro 0813,
 models,model-elevenlabs-eleven-flash-v2,imported_source,Eleven Flash v2,,,elevenlabs/eleven_flash_v2,
 models,model-elevenlabs-eleven-flash-v2-5,imported_source,Eleven Flash v2.5,,,elevenlabs/eleven_flash_v2_5,
 models,model-elevenlabs-eleven-multilingual-v2,imported_source,Eleven Multilingual v2,,,elevenlabs/eleven_multilingual_v2,
+models,model-elevenlabs-eleven-text-to-sound-v3,reviewed,ElevenLabs SFX v3,audio_generation_model,,,2026-12-05
 models,model-elevenlabs-eleven-turbo-v2,imported_source,Eleven Turbo v2,,,elevenlabs/eleven_turbo_v2,
 models,model-elevenlabs-eleven-turbo-v2-5,imported_source,Eleven Turbo v2.5,,,elevenlabs/eleven_turbo_v2_5,
 models,model-elevenlabs-eleven-v3,imported_source,Eleven v3,,,elevenlabs/eleven_v3,
 models,model-elevenlabs-eleven-v3-conversational,imported_source,Eleven v3 Conversational,,,elevenlabs/eleven_v3_conversational,
-models,model-elevenlabs-eleven-v4,imported_source,Eleven v4,,,elevenlabs/eleven_v4,
-models,model-elevenlabs-eleven-v4-turbo,imported_source,Eleven v4 Turbo,,,elevenlabs/eleven_v4_turbo,
+models,model-elevenlabs-eleven-v4,reviewed,Eleven v4,audio_generation_model,,elevenlabs/eleven_v4,2026-12-05
+models,model-elevenlabs-eleven-v4-turbo,reviewed,Eleven v4 Turbo,audio_generation_model,,elevenlabs/eleven_v4_turbo,2026-12-05
+models,model-elevenlabs-music-v2-5,reviewed,Eleven Music v2.5,audio_generation_model,,,2026-12-05
 models,model-elevenlabs-scribe-v2,imported_source,Scribe v2,,,elevenlabs/scribe_v2,
 models,model-elevenlabs-scribe-v2-medical,imported_source,Scribe v2 Medical,,,elevenlabs/scribe_v2_medical,
-models,model-elevenlabs-scribe-v3,imported_source,Scribe v3,,,elevenlabs/scribe_v3,
+models,model-elevenlabs-scribe-v3,reviewed,Scribe v3,multimodal_language_model,,elevenlabs/scribe_v3,2026-12-05
+models,model-elevenlabs-scribe-v3-live,reviewed,Scribe v3 Live,multimodal_language_model,,,2026-12-05
+models,model-elevenlabs-scribe-v3-live-medical,reviewed,Scribe v3 Live Medical,multimodal_language_model,,,2026-12-05
 models,model-elorian-labs-glimpse-1-0,imported_source,Glimpse 1.0,,,elorian-labs/glimpse-1.0,
 models,model-essentialai-rnj-1-instruct,imported_source,Rnj-1 Instruct,,,essentialai/rnj-1-instruct,
 models,model-fastino-gliner2-pii,imported_source,GLiNER2 PII,,,fastino/gliner2-pii,
@@ -640,15 +646,15 @@ models,model-kuaishou-kling-image-o1,imported_source,Kling IMAGE O1,,,kuaishou/k
 models,model-kuaishou-kling-image-v2-1,imported_source,Kling IMAGE 2.1,,,kuaishou/kling-image-v2.1,
 models,model-kuaishou-kling-image-v3-0,imported_source,Kling IMAGE 3.0,,,kuaishou/kling-image-v3.0,
 models,model-kuaishou-kling-image-v3-0-omni,imported_source,Kling IMAGE 3.0 Omni,,,kuaishou/kling-image-v3.0-omni,
-models,model-kuaishou-kling-image-v4-0,imported_source,Kling IMAGE 4.0,,,kuaishou/kling-image-v4.0,
+models,model-kuaishou-kling-image-v4-0,reviewed,Kling Image 4.0,image_generation_model,,kuaishou/kling-image-v4.0,2026-12-05
 models,model-kuaishou-kling-v2-5-turbo,imported_source,Kling VIDEO 2.5 Turbo,,,kuaishou/kling-v2.5-turbo,
 models,model-kuaishou-kling-v2-6,imported_source,Kling VIDEO 2.6,,,kuaishou/kling-v2.6,
 models,model-kuaishou-kling-v3-0-omni,imported_source,Kling VIDEO 3.0 Omni,,,kuaishou/kling-v3.0-omni,
 models,model-kuaishou-kling-v3-0-pro,imported_source,Kling VIDEO 3.0 Pro,,,kuaishou/kling-v3.0-pro,
 models,model-kuaishou-kling-v3-0-std,imported_source,Kling VIDEO 3.0 Standard,,,kuaishou/kling-v3.0-std,
 models,model-kuaishou-kling-v3-0-turbo,imported_source,Kling VIDEO 3.0 Turbo,,,kuaishou/kling-v3.0-turbo,
-models,model-kuaishou-kling-v4-0,imported_source,Kling VIDEO 4.0,,,kuaishou/kling-v4.0,
-models,model-kuaishou-kling-v4-0-flash,imported_source,Kling VIDEO 4.0 Flash,,,kuaishou/kling-v4.0-flash,
+models,model-kuaishou-kling-v4-0,reviewed,Kling Video 4.0,video_generation_model,,kuaishou/kling-v4.0,2026-12-05
+models,model-kuaishou-kling-v4-0-flash,reviewed,Kling Video 4.0 Flash,video_generation_model,,kuaishou/kling-v4.0-flash,2026-12-05
 models,model-kuaishou-kling-video-o1,imported_source,Kling VIDEO O1,,,kuaishou/kling-video-o1,
 models,model-kwaipilot-kat-coder-v2-5-dev,reviewed,KAT-Coder-V2.5-Dev,language_model,,,2026-12-04
 models,model-leonardo-lucid-origin,imported_source,Lucid Origin,,,leonardo/lucid-origin,
@@ -699,14 +705,14 @@ models,model-meta-muse-wonder-1-0,reviewed,Muse Wonder,multimodal_language_model
 models,model-meta-muse-wonder-full,reviewed,Muse Wonder Full,multimodal_language_model,,meta/muse-wonder-full,2026-12-05
 models,model-microsoft-mai-code-1-1-flash,reviewed,MAI-Code-1.1-Flash,multimodal_language_model,,microsoft/mai-code-1.1-flash,2026-09-22
 models,model-microsoft-mai-code-1-flash,reviewed,MAI-Code-1-Flash,language_model,,microsoft/mai-code-1-flash,2026-12-02
-models,model-microsoft-mai-code-2,imported_source,MAI Code 2,,,microsoft/mai-code-2,
-models,model-microsoft-mai-code-2-flash,imported_source,MAI Code 2 Flash,,,microsoft/mai-code-2-flash,
+models,model-microsoft-mai-code-2,reviewed,MAI Code 2,multimodal_language_model,,microsoft/mai-code-2,2026-12-05
+models,model-microsoft-mai-code-2-flash,reviewed,MAI Code 2 Flash,multimodal_language_model,,microsoft/mai-code-2-flash,2026-12-05
 models,model-microsoft-mai-image-2-5,imported_source,MAI-Image-2.5,,,microsoft/mai-image-2.5,
 models,model-microsoft-mai-image-2-5-pro,imported_source,MAI-Image-2.5-Pro,,,microsoft/mai-image-2.5-pro,
 models,model-microsoft-mai-image-2-6,imported_source,MAI-Image-2.6,,,microsoft/mai-image-2.6,
 models,model-microsoft-mai-image-2-6-flash,imported_source,MAI-Image-2.6-Flash,,,microsoft/mai-image-2.6-flash,
-models,model-microsoft-mai-image-2-7,imported_source,MAI-Image-2.7,,,microsoft/mai-image-2.7,
-models,model-microsoft-mai-image-2-7-flash,imported_source,MAI-Image-2.7-Flash,,,microsoft/mai-image-2.7-flash,
+models,model-microsoft-mai-image-2-7,reviewed,MAI Image 2.7,image_generation_model,,microsoft/mai-image-2.7,2026-12-05
+models,model-microsoft-mai-image-2-7-flash,reviewed,MAI Image 2.7 Flash,image_generation_model,,microsoft/mai-image-2.7-flash,2026-12-05
 models,model-microsoft-mai-transcribe-1-5,imported_source,MAI-Transcribe-1.5,,,microsoft/mai-transcribe-1.5,
 models,model-microsoft-mai-transcribe-2,imported_source,MAI-Transcribe-2,,,microsoft/mai-transcribe-2,
 models,model-microsoft-mai-transcribe-2-5,reviewed,MAI Transcribe 2.5,multimodal_language_model,,microsoft/mai-transcribe-2.5,2026-12-05
@@ -959,10 +965,10 @@ models,model-openai-gpt-image-1-mini,imported_source,GPT-Image-1 Mini,,,openai/g
 models,model-openai-gpt-image-2,reviewed,GPT-Image-2,image_generation_model,,openai/gpt-image-2,2026-12-04
 models,model-openai-gpt-image-2-5-flare,reviewed,GPT Image 2.5 Flare,image_generation_model,,openai/gpt-image-2.5-flare,2026-10-06
 models,model-openai-gpt-image-2-5-sunburst,reviewed,GPT Image 2.5 Sunburst,image_generation_model,,openai/gpt-image-2.5-sunburst,2026-10-06
-models,model-openai-gpt-image-2-6-flare,imported_source,GPT Image 2.6 Flare,,,openai/gpt-image-2.6-flare,
-models,model-openai-gpt-image-2-6-sunburst,imported_source,GPT Image 2.6 Sunburst,,,openai/gpt-image-2.6-sunburst,
+models,model-openai-gpt-image-2-6-flare,reviewed,GPT Image 2.6 Flare,image_generation_model,,openai/gpt-image-2.6-flare,2026-12-05
+models,model-openai-gpt-image-2-6-sunburst,reviewed,GPT Image 2.6 Sunburst,image_generation_model,,openai/gpt-image-2.6-sunburst,2026-12-05
 models,model-openai-gpt-live-1,imported_source,GPT-Live 1,,,openai/gpt-live-1,
-models,model-openai-gpt-live-1-1,imported_source,GPT-Live 1.1,,,openai/gpt-live-1.1,
+models,model-openai-gpt-live-1-1,reviewed,GPT-Live 1.1,multimodal_language_model,,openai/gpt-live-1.1,2026-12-05
 models,model-openai-gpt-live-transcribe,imported_source,GPT-Live-Transcribe,,,openai/gpt-live-transcribe,
 models,model-openai-gpt-oss-120b,reviewed,gpt-oss-120b,language_model,,openai/gpt-oss-120b,2026-09-11
 models,model-openai-gpt-oss-20b,reviewed,GPT OSS 20B,language_model,,openai/gpt-oss-20b,2026-09-16
@@ -1119,8 +1125,8 @@ models,model-tencent-hy-mt3-30b-a3b,imported_source,Hy-MT3-30B-A3B,,,tencent/hy-
 models,model-tencent-hy-mt3-7b,imported_source,Hy-MT3-7B,,,tencent/hy-mt3-7b,
 models,model-tencent-hy3,reviewed,Hy3,language_model,,tencent/hy3,2026-09-18
 models,model-tencent-hy3-preview,reviewed,Hy3 preview,language_model,,tencent/hy3-preview,2026-09-18
-models,model-tencent-hy4,imported_source,Hy4,,,tencent/hy4,
-models,model-tencent-hy4-flash,imported_source,Hy4 flash,,,tencent/hy4-flash,
+models,model-tencent-hy4,reviewed,Hy4,multimodal_language_model,,tencent/hy4,2026-12-05
+models,model-tencent-hy4-flash,reviewed,Hy4 Flash,multimodal_language_model,,tencent/hy4-flash,2026-12-05
 models,model-tencent-hy4-preview,reviewed,Hy4 preview,language_model,,tencent/hy4-preview,2026-09-18
 models,model-tencent-kinfra-text-embedding-0-6b,imported_source,Kinfra Text Embedding 0.6B,,,tencent/kinfra-text-embedding-0.6b,
 models,model-tencent-kinfra-text-embedding-4b,imported_source,Kinfra Text Embedding 4B,,,tencent/kinfra-text-embedding-4b,
