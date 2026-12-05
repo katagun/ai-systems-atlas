@@ -24946,6 +24946,148 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-magicpath-juice-1",
+      "source_id": null,
+      "name": "Juice-1",
+      "developer": "MagicPath",
+      "url": "https://tryjuice.ai/manifesto",
+      "description": "MagicPath’s design language model generates finished HTML from a design brief and optional image references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Juice-1",
+        "description": "Hosted design language model that creates HTML from a brief and optional image references.",
+        "family": "juice",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Juice-Terms-of-Service"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "NewCompute’s Juice Terms of Service govern the reviewed hosted preview and API access. The terms incorporate the Juice Privacy Policy and describe commercial-use limits.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Juice-Terms-of-Service",
+          "kind": "web_terms",
+          "scope": "Juice research preview and related Juice services, which include the documented hosted API",
+          "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=1e08137b-14ce-4590-83c6-56be20b453a6",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Juice-Terms-of-Service",
+          "kind": "web_terms",
+          "scope": "Privacy Policy explicitly incorporated into the Juice Terms of Service",
+          "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=298fd9b1-5235-430f-885a-9624adc1f60a",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The versioned juice-1 model in NewCompute’s Juice research preview and Juice Platform API. The juice-latest alias follows new releases. The platform delivers an HTML artifact and hosts the images used in the design.",
+      "strengths": [
+        "The publisher documents the exact model ID, image references, and access through a browser preview and API.",
+        "The API exposes the finished HTML artifact and identifies which model generated each design."
+      ],
+      "tradeoffs": [
+        "The documented model access routes operate on Juice’s hosted platform.",
+        "The preview and API have service-specific access and usage limits."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 8.5,
+        "overall": 4.87
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher's Juice-1 research preview announcement",
+          "url": "https://tryjuice.ai/manifesto",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pietro Schirano’s dated Juice-1 announcement",
+          "url": "https://x.com/skirano/status/2128907172826288167",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned Juice-1 model ID and Juice Platform generation reference",
+          "url": "https://tryjuice.ai/platform/docs/generations",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Juice Platform API OpenAPI specification",
+          "url": "https://api.tryjuice.ai/v1/openapi.json",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s Juice-1 model selector in the preview application",
+          "url": "https://tryjuice.ai/create",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Juice access through a web account or an API key",
+          "url": "https://tryjuice.ai/platform/docs/quick-start",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Juice’s own operator and service terms",
+          "url": "https://tryjuice.ai/terms",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://api.tryjuice.ai/v1/openapi.json",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-meituan-longcat-2-0",
       "source_id": "meituan/longcat-2.0",
       "name": "LongCat-2.0",

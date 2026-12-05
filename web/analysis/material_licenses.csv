@@ -243,6 +243,7 @@ models,model-liquidai-lfm3-omni-2b,LicenseRef-LFM-Open-License-1.0,verified
 models,model-liquidai-lfm3-omni-2b,LicenseRef-Liquid-AI-Hosted-Terms,verified
 models,model-liquidai-lfm3-vl-2b,LicenseRef-LFM-Open-License-1.0,verified
 models,model-liquidai-lfm3-vl-2b,LicenseRef-Liquid-AI-Hosted-Terms,verified
+models,model-magicpath-juice-1,LicenseRef-Juice-Terms-of-Service,verified
 models,model-meituan-longcat-2-0,MIT,verified
 models,model-meituan-longcat-2-5-preview,LicenseRef-LongCat-Platform-Terms,verified
 models,model-meta-llama-3-1-70b-instruct,LicenseRef-Llama-3.1-AUP,verified

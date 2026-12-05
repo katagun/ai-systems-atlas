@@ -99,6 +99,7 @@ labs,lab-kling-ai,reviewed,Kling AI,ai_company,,,2026-12-05
 labs,lab-kwaipilot,reviewed,Kwaipilot,ai_company,,,2026-10-14
 labs,lab-limx-dynamics,reviewed,LimX Dynamics,ai_company,,,2026-10-07
 labs,lab-liquid-ai,reviewed,Liquid AI,ai_company,,,2026-10-03
+labs,lab-magicpath,reviewed,MagicPath,ai_company,,,2026-12-05
 labs,lab-meituan,reviewed,Meituan,technology_company,,,2026-09-25
 labs,lab-meta,reviewed,Meta,technology_company,,,2026-09-25
 labs,lab-microsoft,reviewed,Microsoft,technology_company,,,2026-10-03
@@ -683,6 +684,7 @@ models,model-liquidai-lfm3-omni-2b,reviewed,LFM3-Omni-2B,multimodal_language_mod
 models,model-liquidai-lfm3-vl-2b,reviewed,LFM3-VL-2B,multimodal_language_model,,,2026-12-05
 models,model-luma-ray-2,imported_source,Ray2,,,luma/ray-2,
 models,model-lykon-dreamshaper-8-lcm,imported_source,DreamShaper 8 LCM,,,lykon/dreamshaper-8-lcm,
+models,model-magicpath-juice-1,reviewed,Juice-1,multimodal_language_model,,,2026-12-05
 models,model-mancer-weaver,imported_source,Weaver (alpha),,,mancer/weaver,
 models,model-meituan-longcat-2-0,reviewed,LongCat-2.0,language_model,,meituan/longcat-2.0,2026-12-04
 models,model-meituan-longcat-2-5,imported_source,LongCat-2.5,,,meituan/longcat-2.5,

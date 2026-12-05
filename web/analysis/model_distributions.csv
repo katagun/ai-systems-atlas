@@ -311,6 +311,8 @@ model-liquidai-lfm3-omni-2b,developer_api
 model-liquidai-lfm3-omni-2b,downloadable_weights
 model-liquidai-lfm3-vl-2b,developer_api
 model-liquidai-lfm3-vl-2b,downloadable_weights
+model-magicpath-juice-1,developer_api
+model-magicpath-juice-1,developer_application
 model-meituan-longcat-2-0,downloadable_weights
 model-meituan-longcat-2-5-preview,developer_api
 model-meta-llama-3-1-70b-instruct,downloadable_weights
