@@ -16243,6 +16243,301 @@
       "verified_at": "2026-09-30"
     },
     {
+      "id": "model-google-gemini-4-carbon",
+      "source_id": "google/gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+      "description": "Google's Gemini 4 Carbon is a hosted multimodal model for long-horizon coding and knowledge work with text output. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini 4 Carbon",
+        "description": "Google's most capable reasoning model for complex software engineering, deep math and science, high factual accuracy, and long-horizon autonomous agents",
+        "family": "gemini",
+        "release_date": "2026-11-10",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-03",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google's Gemini API Additional Terms, Google APIs Terms, and incorporated Generative AI Prohibited Use Policy govern the reviewed developer route.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "The first-party Gemini API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into Google's Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Use restrictions incorporated into Google's Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 10 release under gemini-4-carbon in Google's first-party Gemini API and AI Studio. Gemini 4 Argon and Hydrogen have separate release identities.",
+      "strengths": [
+        "The API identifies a distinct paid-tier endpoint and documents multimodal inputs and thinking controls",
+        "Google publishes a model card, release documentation, and a release-specific Safety & Security Report"
+      ],
+      "tradeoffs": [
+        "The reviewed API route requires a paid tier",
+        "Google's safety report carries forward precautionary determinations in multiple domains from Gemini 4 Argon"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 4.95
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's dated developer release",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-4-carbon-developers/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind model card",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Carbon Safety & Security Report",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/google/gemini-4-carbon.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "CCL",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "precautionary",
+          "scope": "weights",
+          "statement": "We cannot rule out that Gemini 4 Carbon without out-of-model mitigations reaches the cybersecurity CCL.",
+          "content_sha256": "78179c76c34e3f6f57cbc36fc672c8fb5d15afb0209bd98a46adacebb43774eb"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-google-gemini-4-hydrogen",
+      "source_id": "google/gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+      "description": "Google's Gemini 4 Hydrogen is a hosted multimodal model for everyday coding and workflows with configurable thinking and text output. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini 4 Hydrogen",
+        "description": "Google's Gemini 4 model for everyday coding and agentic workflows, with four thinking levels and a 1M-token context window",
+        "family": "gemini",
+        "release_date": "2026-11-12",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-03",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google's Gemini API Additional Terms, Google APIs Terms, and incorporated Generative AI Prohibited Use Policy govern the reviewed developer route.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "The first-party Gemini API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into Google's Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Use restrictions incorporated into Google's Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 12 Gemini 4 Hydrogen release under gemini-4-hydrogen in the first-party Gemini API and AI Studio. Google documents a separate endpoint and model card from Gemini 4 Carbon.",
+      "strengths": [
+        "Google documents the named API release and broad access across Gemini API tiers",
+        "The model card distinguishes default synchronous output from a separate background decoding mode"
+      ],
+      "tradeoffs": [
+        "Serving and feature availability depend on the Gemini API",
+        "Google reports that targeted biological and cyber testing reached alert thresholds and remained below the corresponding critical thresholds"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 5.09
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's dated developer release",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind model card and alert-threshold table",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Hydrogen Safety & Security Report",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/google/gemini-4-hydrogen.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "CCL",
+          "domains": [
+            "bio_chem",
+            "cyber"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "CCL not reached, following additional targeted testing. CCL alert threshold reached. We continue to deploy mitigations.",
+          "content_sha256": "f8a10d4a8d050bd9cbb98af794692d36f1e3f777e75234eb6bfa267d6754dcb6"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-google-gemini-4-live",
       "source_id": "google/gemini-4-live",
       "name": "Gemini 4 Live",
@@ -22963,6 +23258,146 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-meta-muse-ember-1-0",
+      "source_id": "meta/muse-ember-1.0",
+      "name": "Muse Ember",
+      "developer": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-ember",
+      "description": "Meta's Muse Ember is a multimodal text-output model for repeated coding, tool, and document tasks through the Model API and Muse Code. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Muse Ember",
+        "description": "Muse Ember is Meta's smallest and most efficient reasoning model, built for the work agents repeat all day: tool calls, coding subtasks, routing, extraction, and long-document parsing. It pairs with Muse Wonder or Muse Spark, which plan while Muse Ember handles the volume.",
+        "family": "muse-ember",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 524288
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://research.meta.ai/blog/muse-ember",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Meta-Model-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Meta's Model API Terms and its incorporated geographic and acceptable-use policies govern the hosted model. Muse Code subscription settings determine the applicable use tier.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Use of Meta's hosted Model API and the Muse Code coding harness",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated model designation, geography, and subscription access conditions",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/geographic-use-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated acceptable-use conditions for Meta's hosted services",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/acceptable-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 9 Muse Ember launch at muse-ember-1.0. Muse Wonder and Spark have independently documented release identities.",
+      "strengths": [
+        "Meta documents text, image, audio, video, and PDF inputs under a versioned model ID",
+        "The publisher offers both multiple Model API formats and access through Muse Code"
+      ],
+      "tradeoffs": [
+        "Access is hosted and governed by Meta's geographic conditions",
+        "The public model page targets high-volume execution and documents different intended uses from the Wonder line"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 4.95
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://dev.meta.ai/docs/muse-ember",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta's dated developer release",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta Model API catalog and endpoint entry",
+          "url": "https://dev.meta.ai/docs/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/meta/muse-ember-1.0.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://dev.meta.ai/docs/muse-ember",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-meta-muse-glimmer-30b",
       "source_id": "meta/muse-glimmer-30b",
       "name": "Muse Glimmer 30B",
@@ -23425,6 +23860,488 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-meta-muse-spark-open",
+      "source_id": "meta/muse-spark-open",
+      "name": "Muse Spark Open",
+      "developer": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-spark-open",
+      "description": "Meta's post-trained Muse Spark Open release provides gated checkpoints for self-hosting and is also available through independent inference providers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Muse Spark Open",
+        "description": "Muse Spark Open is an 816B total / 42B active open-weight multimodal reasoning model from Meta for coding and long-horizon agentic work, with 1M-token context.",
+        "family": "muse-spark",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-01-04",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": true,
+        "reported_license": "Muse Model License",
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://research.meta.ai/blog/muse-spark-open",
+            "type": "announcement"
+          },
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+            "type": "model_card"
+          },
+          {
+            "label": "Developer docs",
+            "url": "https://dev.meta.ai/docs/muse-spark-open",
+            "type": "docs"
+          },
+          {
+            "label": "License",
+            "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md",
+            "type": "license"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face (BF16)",
+            "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+          },
+          {
+            "label": "Hugging Face (NVFP4)",
+            "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Muse-Spark-Open",
+        "LicenseRef-Together-API-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "Meta's custom Muse Model License includes a usage policy, attribution, and conditions for some model-as-a-service operators. Together AI applies its service terms to hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Muse-Spark-Open",
+          "scope": "Both Meta-published checkpoint formats and accompanying artifacts under the Muse Model License and its incorporated Exhibit A Usage Policy",
+          "kind": "hub_blob",
+          "repo": "meta-models/Muse-Spark-Open-816B-A42B",
+          "revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+          "path": "LICENSE.md",
+          "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/a604fa753b672b5dca3304d8648cf756120e29db/LICENSE.md",
+          "immutable_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/a604fa753b672b5dca3304d8648cf756120e29db/LICENSE.md",
+          "content_sha256": "458a5c57d8e622e395eb0e59799ba5bba1ea7524ffd120ee6e3018688d7d6ace",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Together-API-Terms",
+          "scope": "Managed access to Muse Spark Open through the Together AI inference service",
+          "kind": "web_terms",
+          "url": "https://www.together.ai/terms-of-service",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The October 15 Muse Spark Open release, including Meta's BF16 reference checkpoint and its NVFP4 format. Hosted versions of Muse Spark 1.3 and Muse Wonder are separate releases.",
+      "strengths": [
+        "Meta documents both checkpoint formats and gives runtime and accelerator compatibility guidance",
+        "Together AI names and serves the release as an independent managed route"
+      ],
+      "tradeoffs": [
+        "The publisher gates checkpoint downloads and applies attribution, use, and commercial hosting conditions",
+        "Both published formats require substantial memory for self-hosting"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 7.5,
+        "deployment_portability": 6,
+        "serving_reach": 8.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 7.23
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://dev.meta.ai/docs/muse-spark-open",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned Meta model card and release preparedness section",
+          "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/a604fa753b672b5dca3304d8648cf756120e29db/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta checkpoint formats and deployment documentation",
+          "url": "https://dev.meta.ai/docs/muse-spark-open/deploy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta evaluation methodology",
+          "url": "https://research.meta.ai/static/muse-spark-open-evaluation-methodology",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Together AI release",
+          "url": "https://www.together.ai/blog/meta-muse-spark-open",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/meta/muse-spark-open.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/a604fa753b672b5dca3304d8648cf756120e29db/README.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-meta-muse-wonder-1-0",
+      "source_id": "meta/muse-wonder-1.0",
+      "name": "Muse Wonder",
+      "developer": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-wonder",
+      "description": "Meta's first Muse Wonder release is a multimodal model for multi-file coding and long-horizon work, available through the Model API and Muse Code. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Muse Wonder",
+        "description": "Muse Wonder is a frontier multimodal reasoning model from Meta for personal and professional agents, long-horizon coding, and computer use. It combines Active Memory, which carries relevant context across conversations, with Active Focus, which keeps it working through blockers toward a goal.",
+        "family": "muse-wonder",
+        "release_date": "2026-10-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://research.meta.ai/blog/muse-wonder",
+            "type": "announcement"
+          },
+          {
+            "label": "Model card",
+            "url": "https://research.meta.ai/static/muse-wonder-model-card",
+            "type": "model_card"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Meta-Model-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Meta's Model API Terms and its incorporated geographic and acceptable-use policies govern the hosted model. Muse Code subscription settings determine the applicable use tier.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Use of Meta's hosted Model API and the Muse Code coding harness",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated model designation, geography, and subscription access conditions",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/geographic-use-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated acceptable-use conditions for Meta's hosted services",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/acceptable-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The October 12 Muse Wonder release, served at muse-wonder-1.0. Muse Wonder Full has a separate subscription access boundary.",
+      "strengths": [
+        "Meta documents a versioned model ID, multiple API formats, and input modalities",
+        "Subscribers can also select the model in Muse Code"
+      ],
+      "tradeoffs": [
+        "Meta's published risk assessment for the family draws on measurements taken on Muse Wonder Full",
+        "Hosted access follows Meta's geographic and service conditions"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 5.02
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://dev.meta.ai/docs/muse-wonder",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta's developer launch and variant availability",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-wonder",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta Superintelligence Labs announcement",
+          "url": "https://research.meta.ai/blog/muse-wonder",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Shared model card with results measured on Muse Wonder Full",
+          "url": "https://research.meta.ai/static/muse-wonder-model-card",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/meta/muse-wonder-1.0.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://dev.meta.ai/docs/muse-wonder",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-meta-muse-wonder-full",
+      "source_id": "meta/muse-wonder-full",
+      "name": "Muse Wonder Full",
+      "developer": "Meta",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-wonder",
+      "description": "Meta's higher-capability Muse Wonder variant is offered through eligible Muse Code subscriptions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Muse Wonder Full",
+        "description": "Muse Wonder Full is the most capable model in Meta's Muse Wonder series, built for long-running professional agents and ultra-long-horizon software engineering. It shares Muse Wonder's Active Memory and Active Focus capabilities and generally scores higher on Meta's agentic and coding evaluations.",
+        "family": "muse-wonder",
+        "release_date": "2026-10-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://research.meta.ai/blog/muse-wonder",
+            "type": "announcement"
+          },
+          {
+            "label": "Model card",
+            "url": "https://research.meta.ai/static/muse-wonder-model-card",
+            "type": "model_card"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Meta-Model-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Meta's Model API Terms and its incorporated geographic and acceptable-use policies govern the hosted model. Muse Code subscription settings determine the applicable use tier.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Use of Meta's hosted Model API and the Muse Code coding harness",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated model designation, geography, and subscription access conditions",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/geographic-use-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated acceptable-use conditions for Meta's hosted services",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/acceptable-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The October 12 Muse Wonder Full release selected in eligible Muse Code subscription plans. Meta documents it separately from the muse-wonder-1.0 API model and that model's maximum reasoning setting.",
+      "strengths": [
+        "Meta gives this release its own name, access plans, and evaluation results",
+        "The shared model card identifies Full as the variant tested for the family's risk assessment"
+      ],
+      "tradeoffs": [
+        "The documented access route is the publisher's coding application on eligible subscription plans",
+        "Geographic availability and subscription data-use terms depend on the selected plan and mode"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 1.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9,
+        "overall": 4.16
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-wonder",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Muse Wonder Model API and Muse Code availability",
+          "url": "https://dev.meta.ai/docs/muse-wonder",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Meta research release",
+          "url": "https://research.meta.ai/blog/muse-wonder",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Release-specific assessments of Muse Wonder Full",
+          "url": "https://research.meta.ai/static/muse-wonder-model-card",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/meta/muse-wonder-full.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://research.meta.ai/static/muse-wonder-model-card",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "high risk",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "precautionary",
+          "scope": "weights",
+          "statement": "Without mitigations, we do not rule out the model reaching this threshold in the Chemical & Biological domain.",
+          "content_sha256": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-microsoft-mai-transcribe-2-5",
@@ -29004,6 +29921,142 @@
       "verified_at": "2026-09-11"
     },
     {
+      "id": "model-moonshotai-kimi-k3-1-pro",
+      "source_id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "developer": "Moonshot AI",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
+      "description": "Moonshot AI's multimodal K3.1 Pro release is available through the Kimi API and as a downloadable checkpoint. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Kimi K3.1 Pro",
+        "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+        "family": "kimi-pro",
+        "release_date": "2026-10-23",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 1048576
+        },
+        "reported_open_weights": true,
+        "reported_license": null,
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Kimi-K3-1-Pro-License",
+        "LicenseRef-Kimi-OpenPlatform-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "Moonshot's custom checkpoint license contains commercial conditions. Kimi OpenPlatform terms govern its hosted API separately.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Kimi-K3-1-Pro-License",
+          "scope": "Kimi K3.1-Pro weights, parameters, configuration, code, and documentation",
+          "kind": "hub_blob",
+          "repo": "moonshotai/Kimi-K3.1-Pro",
+          "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/LICENSE",
+          "immutable_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/LICENSE",
+          "content_sha256": "da05c356f773d22a0e1c6de390f280304d7cee6eb56fa161aa789d30dedba63b",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kimi-OpenPlatform-Terms",
+          "scope": "Moonshot AI's international first-party Kimi OpenPlatform developer API",
+          "kind": "web_terms",
+          "url": "https://platform.kimi.ai/docs/agreement/modeluse.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Kimi K3.1 Pro release, the kimi-k3.1-pro endpoint, and Moonshot's published Kimi-K3.1-Pro checkpoint. Kimi K3 and the separately named Highspeed route sit outside this review.",
+      "strengths": [
+        "Moonshot documents image and video inputs, supported API formats, and reasoning controls",
+        "A versioned checkpoint and model card document local serving and its hardware requirements"
+      ],
+      "tradeoffs": [
+        "The checkpoint license contains attribution and separate-agreement conditions for specified commercial uses",
+        "The full checkpoint requires substantial accelerator memory for local serving"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8.5,
+        "deployment_portability": 6.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.35
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Moonshot AI release announcement",
+          "url": "https://www.kimi.com/blog/kimi-k3-1-pro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned checkpoint and model card",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/moonshotai/kimi-k3.1-pro.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-motif-technologies-motif-3",
       "source_id": "motif-technologies/motif-3",
       "name": "Motif 3",
@@ -29107,6 +30160,131 @@
       ],
       "metadata_verified_at": "2026-09-22",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-naiveai-naive-n0-5-flash",
+      "source_id": null,
+      "name": "Naive-N0.5-Flash",
+      "developer": "NaiveAI",
+      "url": "https://naive.ai/en/research/",
+      "description": "NaiveAI's debut is a text model for coding and research, released with downloadable weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Naive-N0.5-Flash",
+        "description": "NaiveAI's 309B mixture-of-experts text model.",
+        "family": "naive-n0.5",
+        "release_date": "2026-09-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "NaiveAI on Hugging Face",
+            "url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "NaiveAI publishes an MIT file with the weights. The developer platform is a separate access route.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Published weights, configuration, and accompanying inference materials in NaiveAI's checkpoint repository",
+          "kind": "hub_blob",
+          "repo": "NaiveAI/Naive-N0.5-Flash",
+          "revision": "9c9a11e8d2a6b8507d48b533345ef591cf9a6494",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash/blob/9c9a11e8d2a6b8507d48b533345ef591cf9a6494/LICENSE",
+          "immutable_url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash/resolve/9c9a11e8d2a6b8507d48b533345ef591cf9a6494/LICENSE",
+          "content_sha256": "7d33c324345878eb63f723e1693ccb1b50a6c89785174f7512ce6f306309c15e",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The September 27 Naive-N0.5-Flash base distribution in the publisher's official weight repository. The same release has a separate documented NaiveAI API route with invite-based onboarding.",
+      "strengths": [
+        "The publisher provides a pinned checkpoint, model configuration, and an MIT license text",
+        "Its model card identifies runtime options and the long-context configuration"
+      ],
+      "tradeoffs": [
+        "Local serving requires support for the model's architecture and substantial accelerator memory",
+        "The hosted route has separate onboarding and is outside the weight-license review"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 8.5,
+        "deployment_portability": 6.5,
+        "serving_reach": 5.5,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 8.5,
+        "overall": 7.56
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://naive.ai/en/research/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "NaiveAI's debut model and available access routes",
+          "url": "https://naive.ai/en/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned checkpoint and official model card",
+          "url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash/blob/9c9a11e8d2a6b8507d48b533345ef591cf9a6494/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher's separately operated developer API",
+          "url": "https://platform.naive.ai/docs/api-quick-start",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash/blob/9c9a11e8d2a6b8507d48b533345ef591cf9a6494/README.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-nousresearch-hermes-4-405b",
@@ -37931,6 +39109,121 @@
       ],
       "metadata_verified_at": "2026-09-22",
       "verified_at": "2026-09-22"
+    },
+    {
+      "id": "model-openeurollm-prelude-base",
+      "source_id": null,
+      "name": "Prelude 9B",
+      "developer": "OpenEuroLLM",
+      "url": "https://openeurollm.eu/prelude",
+      "description": "OpenEuroLLM's first official model is a downloadable 9B multilingual text base checkpoint. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Prelude 9B",
+        "description": "Multilingual 9B base text model released by the OpenEuroLLM consortium.",
+        "family": "prelude",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "OpenEuroLLM on Hugging Face",
+            "url": "https://huggingface.co/openeurollm/prelude-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "OpenEuroLLM declares Apache 2.0 for this release. The base checkpoint repository records that declaration in its pinned model card.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for the Prelude 9B base weights, related checkpoints, and accompanying released project artifacts",
+          "kind": "web_terms",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The OpenEuroLLM Prelude 9B base release in openeurollm/prelude-base. The consortium also publishes intermediate and annealing checkpoints and describes the instruction-tuned variant separately.",
+      "strengths": [
+        "The release includes weights, tokenizer, training configurations, logs, and evaluation results",
+        "The model card documents the checkpoint format and multiple compatible inference runtimes"
+      ],
+      "tradeoffs": [
+        "The main release is a text base checkpoint for continuation or further training",
+        "The Apache 2.0 claim is supported by the consortium's release declaration and its checkpoint model card"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 7.96
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://openeurollm.eu/prelude",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Consortium debut release and artifact scope",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned base checkpoint model card",
+          "url": "https://huggingface.co/openeurollm/prelude-base/blob/a33d6928281001ff4bbd3abd33d4ccf8b75547df/README.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/openeurollm/prelude-base/blob/a33d6928281001ff4bbd3abd33d4ccf8b75547df/README.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-paperinstruments-ultramarine-1-flash",
