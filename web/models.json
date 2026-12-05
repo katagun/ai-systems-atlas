@@ -13384,6 +13384,954 @@
       "verified_at": "2026-09-04"
     },
     {
+      "id": "model-elevenlabs-music-v2-5",
+      "source_id": null,
+      "name": "Eleven Music v2.5",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/music",
+      "description": "Eleven Music v2.5 generates music from text and composition plans through ElevenLabs' creative app and Music API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Eleven Music v2.5",
+        "description": "Versioned hosted music generation and editing model.",
+        "family": "eleven-music",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms",
+        "LicenseRef-ElevenLabs-Music-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' Music Terms apply in addition to its base service and usage terms, including plan-specific output rights.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Music-Terms",
+          "scope": "Eleven Music models, Music Service inputs and outputs, and plan-specific use rights",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/music-terms",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Music v2.5 release selectable as music_v2_5 in the Music API and in ElevenCreative. Earlier Eleven Music versions and the Sound Effects API are separate release boundaries.",
+      "strengths": [
+        "The publisher documents structured composition plans and optional audio reference",
+        "ElevenLabs provides the exact versioned selector and directs users of earlier versions to this release"
+      ],
+      "tradeoffs": [
+        "Music-specific terms govern permitted inputs and output uses by plan",
+        "Developer API access depends on the publisher's hosted Music API entitlements"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/docs/overview/capabilities/music",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher's Music v2.5 launch",
+          "url": "https://elevenlabs.io/blog/music-v2-5-model",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current ElevenCreative Music product guide",
+          "url": "https://elevenlabs.io/docs/eleven-creative/products/music",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Music API guide naming the release",
+          "url": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/music",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/music-v2-5-model",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-elevenlabs-eleven-v4",
+      "source_id": "elevenlabs/eleven_v4",
+      "name": "Eleven v4",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+      "description": "ElevenLabs' Eleven v4 model provides expressive speech synthesis and multi-speaker dialogue. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Eleven v4",
+        "description": "Expressive multilingual text-to-speech model with audio tags and voice cloning across 90+ languages",
+        "family": "elevenlabs",
+        "release_date": "2026-09-28",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' regional Terms of Service and incorporated Prohibited Use Policy govern the documented hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The September 28 speech synthesis release with the exact model selector eleven_v4. The other Eleven v4 variant is separately documented.",
+      "strengths": [
+        "ElevenLabs documents explicit delivery controls and text-to-dialogue support",
+        "The publisher documents language support, available interfaces, and controls for generated speech"
+      ],
+      "tradeoffs": [
+        "ElevenLabs positions the Turbo sibling for latency-sensitive applications",
+        "The documented developer endpoint and application are managed by ElevenLabs"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 5.02
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs' original v4 and Turbo release",
+          "url": "https://elevenlabs.io/blog/eleven-v4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated developer model announcement",
+          "url": "https://elevenlabs.io/docs/changelog/2026/9/28",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current published model catalog",
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs Trust Center and model cards",
+          "url": "https://compliance.elevenlabs.io/resources",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/elevenlabs/eleven_v4.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/eleven-v4",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-elevenlabs-eleven-v4-turbo",
+      "source_id": "elevenlabs/eleven_v4_turbo",
+      "name": "Eleven v4 Turbo",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+      "description": "ElevenLabs' Eleven v4 Turbo model provides low-latency speech synthesis for real-time applications. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Eleven v4 Turbo",
+        "description": "Low-latency Eleven v4 text-to-speech model for real-time agents",
+        "family": "elevenlabs-turbo",
+        "release_date": "2026-09-28",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' regional Terms of Service and incorporated Prohibited Use Policy govern the documented hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The September 28 speech synthesis release with the exact model selector eleven_v4_turbo. The other Eleven v4 variant is separately documented.",
+      "strengths": [
+        "ElevenLabs documents this distinct model ID for lower-latency speech generation",
+        "The publisher documents language support, available interfaces, and controls for generated speech"
+      ],
+      "tradeoffs": [
+        "Combining speaker controls and streaming options depends on the supported API route",
+        "The documented developer endpoint and application are managed by ElevenLabs"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 5.02
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs' original v4 and Turbo release",
+          "url": "https://elevenlabs.io/blog/eleven-v4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated developer model announcement",
+          "url": "https://elevenlabs.io/docs/changelog/2026/9/28",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current published model catalog",
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs Trust Center and model cards",
+          "url": "https://compliance.elevenlabs.io/resources",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/elevenlabs/eleven_v4_turbo.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/eleven-v4",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-elevenlabs-eleven-text-to-sound-v3",
+      "source_id": null,
+      "name": "ElevenLabs SFX v3",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/sound-effects",
+      "description": "ElevenLabs SFX v3 generates sound effects and short audio from text prompts. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "ElevenLabs SFX v3",
+        "description": "Versioned text-to-sound-effects model.",
+        "family": "eleven-sfx",
+        "release_date": "2026-10-29",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' regional Terms of Service and incorporated Prohibited Use Policy govern the documented hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The SFX v3 release selectable as eleven_text_to_sound_v3 on the Sound Effects API and available in ElevenCreative. Eleven Music has its own generation model and output terms.",
+      "strengths": [
+        "The publisher documents the versioned selector, output formats, and multi-part prompts",
+        "ElevenLabs documents direct API access and use in its creative application"
+      ],
+      "tradeoffs": [
+        "Detailed controls and supported output formats depend on the selected generation options",
+        "The documented route is a hosted sound-effects generator"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 8.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/docs/overview/capabilities/sound-effects",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs SFX v3 launch",
+          "url": "https://elevenlabs.io/blog/sound-effects-v3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated API availability and version migration",
+          "url": "https://elevenlabs.io/docs/changelog/2026/11/2",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/sound-effects-v3",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-elevenlabs-scribe-v3",
+      "source_id": "elevenlabs/scribe_v3",
+      "name": "Scribe v3",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+      "description": "ElevenLabs' Scribe v3 transcribes recorded audio with speaker labels and word-level timestamps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Scribe v3",
+        "description": "Speech-to-text model for recorded audio with speaker diarization, word timestamps and keyterm prompting in 90+ languages",
+        "family": "scribe",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' regional Terms of Service and incorporated Prohibited Use Policy govern the documented hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The recorded-audio speech recognition model named scribe_v3 in the Speech to Text API. Scribe v3 Live and Scribe v3 Live Medical have separate model identities.",
+      "strengths": [
+        "The publisher documents a named batch transcription model and speaker diarization",
+        "The API identifies controls for word timestamps, key terms, and number formatting"
+      ],
+      "tradeoffs": [
+        "The scope is recorded-audio transcription through the hosted API",
+        "Supported language and input options depend on the developer's recording endpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs' Scribe v3 family announcement",
+          "url": "https://elevenlabs.io/blog/scribe-v3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned API release in the changelog",
+          "url": "https://elevenlabs.io/docs/changelog/2026/11/9",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Published ElevenLabs model catalog",
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs Trust Center and model cards",
+          "url": "https://compliance.elevenlabs.io/resources",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/elevenlabs/scribe_v3.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/scribe-v3",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-elevenlabs-scribe-v3-live",
+      "source_id": null,
+      "name": "Scribe v3 Live",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+      "description": "ElevenLabs' Scribe v3 Live streams speech recognition results as audio arrives. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Scribe v3 Live",
+        "description": "Real-time automatic speech recognition for streaming audio.",
+        "family": "scribe-v3",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' regional Terms of Service and incorporated Prohibited Use Policy govern the documented hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The scribe_v3_live model on the real-time Speech to Text API and in ElevenAgents. The batch and medical Scribe v3 versions are separate releases.",
+      "strengths": [
+        "ElevenLabs names the release in the real-time WebSocket API and documents streaming transcript behavior",
+        "ElevenLabs also documents access in ElevenAgents and its adoption as the default ASR model"
+      ],
+      "tradeoffs": [
+        "The documented interface uses a streaming session",
+        "Session limits and supported input formats are set by the hosted API"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs' Scribe v3 family announcement",
+          "url": "https://elevenlabs.io/blog/scribe-v3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher API release identifying scribe_v3_live",
+          "url": "https://elevenlabs.io/docs/changelog/2026/11/9",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenAgents default ASR rollout",
+          "url": "https://elevenlabs.io/docs/changelog/2026/11/30",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs Trust Center and model cards",
+          "url": "https://compliance.elevenlabs.io/resources",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/scribe-v3",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-elevenlabs-scribe-v3-live-medical",
+      "source_id": null,
+      "name": "Scribe v3 Live Medical",
+      "developer": "ElevenLabs",
+      "url": "https://elevenlabs.io/blog/scribe-v3-live-medical",
+      "description": "ElevenLabs' Scribe v3 Live Medical is a real-time transcription model for clinical voice workflows inside ElevenAgents. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Scribe v3 Live Medical",
+        "description": "Real-time speech-to-text model for clinical voice workflows in ElevenAgents.",
+        "family": "scribe-v3",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ElevenLabs-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "ElevenLabs' regional Terms of Service and incorporated Prohibited Use Policy govern the documented hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the Non-EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs API and apps for accounts subject to the EEA Terms of Service",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/terms-of-use-eu",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-ElevenLabs-Service-Terms",
+          "scope": "ElevenLabs' Prohibited Use Policy incorporated into service access",
+          "kind": "web_terms",
+          "url": "https://elevenlabs.io/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 Scribe v3 Live Medical release, selected as scribe_v3_live_medical in ElevenAgents ASR settings. The public Speech to Text API has separate Scribe model routes.",
+      "strengths": [
+        "ElevenLabs publishes the exact configuration value and documents its supported application",
+        "The release targets transcription of clinical terminology while a call is in progress"
+      ],
+      "tradeoffs": [
+        "ElevenLabs describes the transcripts as drafts for authorized review before clinical use",
+        "The published route is ElevenAgents, with workspace and service terms defined by the publisher"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 1.5,
+        "serving_reach": 4.5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 4.43
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://elevenlabs.io/blog/scribe-v3-live-medical",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs model catalog and the release's intended use and limitations",
+          "url": "https://elevenlabs.io/docs/overview/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "ElevenLabs Trust Center",
+          "url": "https://compliance.elevenlabs.io/resources",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://elevenlabs.io/blog/scribe-v3-live-medical",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-google-deep-research-max-preview-04-2026",
       "source_id": "google/deep-research-max-preview-04-2026",
       "name": "Deep Research Max Preview",
@@ -21385,6 +22333,526 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-kuaishou-kling-image-v4-0",
+      "source_id": "kuaishou/kling-image-v4.0",
+      "name": "Kling Image 4.0",
+      "developer": "Kling AI",
+      "url": "https://kling.ai/release-note/release-notes/Kling_Image_4",
+      "description": "Kling Image 4.0 generates and edits images using text and image references, with support for coherent image series. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Kling IMAGE 4.0",
+        "description": "Kling 4.0 image model for text-to-image and image-to-image with reference images and native 8K output",
+        "family": "kling-image",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "url": "https://kling.ai/document-api/api/image/4-0/image-generation",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Kling-AI-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Kling AI's global service terms and incorporated policies govern its app. Paid API access has separately scoped API terms and an SLA.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Paid global developer API access through Kling AI Pte. Ltd. and its affiliates",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/paid-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated developer API data policy",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/privacy-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated SLA for paid API service",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/service-level-agreement",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Base terms for the global Kling AI application and service",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/user-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated global privacy policy",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/privacy-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Terms for the paid Kling AI application",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/payment-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated Community Guidelines for the global platform",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/community-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 Kling Image 4.0 release on both Kling's application and the versioned image generation API. Kling Video 4.0 and 4.0 Flash use separate endpoints.",
+      "strengths": [
+        "Kling documents native 8K for single images and image series",
+        "The publisher documents reference controls, coordinated image sets, and a separate long-image task"
+      ],
+      "tradeoffs": [
+        "Resolution and input requirements differ across single, series, and long-image tasks",
+        "Published access is through Kling's hosted application and paid developer API"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://kling.ai/release-note/release-notes/Kling_Image_4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Kling image API reference and endpoint",
+          "url": "https://kling.ai/document-api/api/image/4-0",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Official Kling Image 4.0 user manual",
+          "url": "https://kling.ai/document-api/api/usage-guide/kling-image-4-0",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated developer API release notes",
+          "url": "https://kling.ai/document-api/updates/api",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Kling application launch history",
+          "url": "https://kling.ai/release-note/release-history",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/kuaishou/kling-image-v4.0.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://kling.ai/release-note/release-notes/Kling_Image_4",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-kuaishou-kling-v4-0",
+      "source_id": "kuaishou/kling-v4.0",
+      "name": "Kling Video 4.0",
+      "developer": "Kling AI",
+      "url": "https://kling.ai/dev/model-release/kling-4",
+      "description": "Kling Video 4.0 is Kling AI's hosted video generation release with text, image, and video references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Kling VIDEO 4.0",
+        "description": "Kling video model with native 30-second generation, multi-keyframe control, omni references, video editing and native audio",
+        "family": "kling",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Kling-AI-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Kling AI's global service terms and incorporated policies govern its app. Paid API access has separately scoped API terms and an SLA.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Paid global developer API access through Kling AI Pte. Ltd. and its affiliates",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/paid-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated developer API data policy",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/privacy-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated SLA for paid API service",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/service-level-agreement",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Base terms for the global Kling AI application and service",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/user-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated global privacy policy",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/privacy-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Terms for the paid Kling AI application",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/payment-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated Community Guidelines for the global platform",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/community-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Kling Video 4.0 release, documented by Kling for the October 15 application launch and October 28 API rollout under its own video model selector. Kling Image 4.0 has a separate output and API identity.",
+      "strengths": [
+        "Kling documents up to 30 seconds of native video generation on the named release",
+        "The developer documents a version-specific API serving text, image, and multimodal reference workflows"
+      ],
+      "tradeoffs": [
+        "Kling documents 4K and HDR options on eligible video endpoints",
+        "Duration, resolution, and supported reference options vary by endpoint and release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://kling.ai/dev/model-release/kling-4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Version-specific video API",
+          "url": "https://kling.ai/document-api/api/video/4-0",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Kling video user manual and release boundaries",
+          "url": "https://kling.ai/document-api/api/usage-guide/kling-4-0",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated API availability and resolution changes",
+          "url": "https://kling.ai/document-api/updates/api",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Kling's application launch history",
+          "url": "https://kling.ai/release-note/release-history",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/kuaishou/kling-v4.0.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://kling.ai/dev/model-release/kling-4",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-kuaishou-kling-v4-0-flash",
+      "source_id": "kuaishou/kling-v4.0-flash",
+      "name": "Kling Video 4.0 Flash",
+      "developer": "Kling AI",
+      "url": "https://kling.ai/dev/model-release/kling-4",
+      "description": "Kling Video 4.0 Flash is Kling AI's hosted video generation release with text, image, and video references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Kling VIDEO 4.0 Flash",
+        "description": "Faster, lower-cost Kling 4.0 tier for 720P video up to 20 seconds with omni references, video editing and native audio",
+        "family": "kling-flash",
+        "release_date": "2026-11-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Kling-AI-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Kling AI's global service terms and incorporated policies govern its app. Paid API access has separately scoped API terms and an SLA.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Paid global developer API access through Kling AI Pte. Ltd. and its affiliates",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/paid-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated developer API data policy",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/privacy-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated SLA for paid API service",
+          "kind": "web_terms",
+          "url": "https://kling.ai/document-api/guides/protocols/service-level-agreement",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Base terms for the global Kling AI application and service",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/user-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated global privacy policy",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/privacy-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Terms for the paid Kling AI application",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/payment-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Kling-AI-Service-Terms",
+          "scope": "Incorporated Community Guidelines for the global platform",
+          "kind": "web_terms",
+          "url": "https://kling.ai/docs/community-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Kling Video 4.0 Flash release, documented by Kling for the November 4 API release and the earlier application rollout under its own video model selector. Kling Image 4.0 has a separate output and API identity.",
+      "strengths": [
+        "Kling documents up to 20 seconds of native video generation on the named release",
+        "The developer documents a version-specific API serving text, image, and multimodal reference workflows"
+      ],
+      "tradeoffs": [
+        "Kling documents the Flash API as a 720p generation route",
+        "Duration, resolution, and supported reference options vary by endpoint and release"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://kling.ai/dev/model-release/kling-4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Version-specific video API",
+          "url": "https://kling.ai/document-api/api/video/4-0-flash",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Kling video user manual and release boundaries",
+          "url": "https://kling.ai/document-api/api/usage-guide/kling-4-0",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated API availability and resolution changes",
+          "url": "https://kling.ai/document-api/updates/api",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Kling's application launch history",
+          "url": "https://kling.ai/release-note/release-history",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/kuaishou/kling-v4.0-flash.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://kling.ai/dev/model-release/kling-4",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-kwaipilot-kat-coder-v2-5-dev",
       "source_id": null,
       "name": "KAT-Coder-V2.5-Dev",
@@ -24338,6 +25806,736 @@
           "scope": "weights",
           "statement": "Without mitigations, we do not rule out the model reaching this threshold in the Chemical & Biological domain.",
           "content_sha256": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-microsoft-mai-code-2",
+      "source_id": "microsoft/mai-code-2",
+      "name": "MAI Code 2",
+      "developer": "Microsoft",
+      "url": "https://microsoft.ai/models/mai-code-2/",
+      "description": "Microsoft's flagship MAI Code 2 release is a multimodal coding model available through eligible GitHub Copilot plans. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "MAI Code 2",
+        "description": "Microsoft's larger agentic coding model for debugging, multi-file changes and repository-wide reasoning",
+        "family": "mai-code",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-GitHub-Copilot-Individual-Terms",
+        "LicenseRef-GitHub-Generative-AI-Services-Terms",
+        "LicenseRef-Microsoft-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "GitHub's Copilot and AI Services terms apply to eligible GitHub subscriptions. Microsoft Product Terms apply to Copilot purchased through Microsoft.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "GitHub Copilot individual access and selection of Microsoft models",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "General GitHub terms for account access and AI features",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "GitHub's incorporated acceptable-use policies",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Generative-AI-Services-Terms",
+          "scope": "Copilot Business and Enterprise subscriptions purchased from GitHub",
+          "kind": "web_terms",
+          "url": "https://github.com/customer-terms/github-generative-ai-services-terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Microsoft-licensed GitHub Copilot subscriptions governed by Microsoft's Product Terms",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 MAI Code 2 release selectable in GitHub Copilot. The smaller MAI Code 2 Flash has its own release record.",
+      "strengths": [
+        "Microsoft identifies the exact model in its release and shared model card",
+        "GitHub documents model selection and eligible Copilot subscriptions"
+      ],
+      "tradeoffs": [
+        "The reviewed access is through Microsoft's GitHub Copilot application",
+        "Microsoft's model card identifies a High risk rating and describes why deployment is safeguarded"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 1.5,
+        "serving_reach": 4,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 4.43
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://microsoft.ai/models/mai-code-2/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft's dated model launch",
+          "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model card and threshold assessment",
+          "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub Copilot release and plan availability",
+          "url": "https://blog.github.com/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current GitHub Copilot model availability",
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/microsoft/mai-code-2.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Our overall risk level for CBRN weapons for MAI Code 2 and MAI Code 2 Flash is High",
+          "content_sha256": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-microsoft-mai-code-2-flash",
+      "source_id": "microsoft/mai-code-2-flash",
+      "name": "MAI Code 2 Flash",
+      "developer": "Microsoft",
+      "url": "https://microsoft.ai/models/mai-code-2/",
+      "description": "Microsoft's MAI Code 2 Flash is a separate multimodal model for routine coding tasks and high-volume developer workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "MAI Code 2 Flash",
+        "description": "Microsoft's lightweight coding model for explanations, targeted edits and routine fixes at high volume",
+        "family": "mai-code-flash",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-GitHub-Copilot-Individual-Terms",
+        "LicenseRef-GitHub-Generative-AI-Services-Terms",
+        "LicenseRef-Microsoft-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "GitHub's Copilot terms govern the GitHub route according to subscription. Azure and Microsoft Online Services terms apply to the Foundry preview.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "GitHub Copilot individual access and selection of Microsoft models",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "General GitHub terms for account access and AI features",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Copilot-Individual-Terms",
+          "scope": "GitHub's incorporated acceptable-use policies",
+          "kind": "web_terms",
+          "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-GitHub-Generative-AI-Services-Terms",
+          "scope": "Copilot Business and Enterprise subscriptions purchased from GitHub",
+          "kind": "web_terms",
+          "url": "https://github.com/customer-terms/github-generative-ai-services-terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Microsoft-licensed GitHub Copilot subscriptions governed by Microsoft's Product Terms",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Microsoft-hosted model deployment using Azure and Microsoft Foundry",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/MicrosoftAzure/all",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Universal terms incorporated for Microsoft Online Services",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Enterprise AI Services Code of Conduct applicable to Microsoft's hosted AI products",
+          "kind": "web_terms",
+          "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 MAI Code 2 Flash release in GitHub Copilot and Microsoft's limited-access Foundry preview. The larger MAI Code 2 and derived MAI Work Flash have separate boundaries.",
+      "strengths": [
+        "The publisher documents the exact lighter-weight sibling and its supported coding workflows",
+        "Microsoft names both Copilot and the limited-access Foundry preview as distribution paths"
+      ],
+      "tradeoffs": [
+        "Foundry access is a limited preview under the publisher's announced terms",
+        "The shared model card attributes a High risk rating to this model from the publisher's own evaluation"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.87
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://microsoft.ai/models/mai-code-2/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft's dated launch and limited-access Foundry preview",
+          "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model card and threshold assessment",
+          "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub Copilot release and plan availability",
+          "url": "https://blog.github.com/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Current GitHub Copilot model availability",
+          "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/microsoft/mai-code-2-flash.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Our overall risk level for CBRN weapons for MAI Code 2 and MAI Code 2 Flash is High",
+          "content_sha256": "40edd05404a00ae453e23b772acfd8097cf70988a10b3fc2368fc7d5bc0eea29"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-microsoft-mai-image-2-7",
+      "source_id": "microsoft/mai-image-2.7",
+      "name": "MAI Image 2.7",
+      "developer": "Microsoft",
+      "url": "https://ai.azure.com/catalog/models/MAI-Image-2.7",
+      "description": "Microsoft's MAI Image 2.7 is a diffusion model for high-fidelity image synthesis and precision editing. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "MAI-Image-2.7",
+        "description": "Image generation and precise multi-reference editing model with transparent backgrounds",
+        "family": "mai-image",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32000,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+            "type": "model_card"
+          },
+          {
+            "label": "Announcement",
+            "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Microsoft-API-Terms",
+        "LicenseRef-Vercel-AI-Gateway-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Microsoft's Azure Product Terms and incorporated Online Services terms govern Foundry access. Vercel applies its own AI Product Terms to AI Gateway access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Microsoft-hosted model deployment using Azure and Microsoft Foundry",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/MicrosoftAzure/all",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Universal terms incorporated for Microsoft Online Services",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Enterprise AI Services Code of Conduct applicable to Microsoft's hosted AI products",
+          "kind": "web_terms",
+          "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Vercel-AI-Gateway-Terms",
+          "scope": "Independent hosted access through Vercel AI Gateway, subject to Vercel's AI-specific terms",
+          "kind": "web_terms",
+          "url": "https://vercel.com/legal/ai-product-terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Vercel-AI-Gateway-Terms",
+          "scope": "Vercel customer terms applicable to AI Gateway access",
+          "kind": "web_terms",
+          "url": "https://vercel.com/legal/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Vercel-AI-Gateway-Terms",
+          "scope": "Vercel's incorporated acceptable-use policy for AI Services",
+          "kind": "web_terms",
+          "url": "https://vercel.com/legal/acceptable-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 MAI-Image-2.7 release, documented as its own model in Microsoft Foundry and as a distinct Vercel AI Gateway route.",
+      "strengths": [
+        "Microsoft documents multi-reference editing, text rendering, and precise localized changes",
+        "Microsoft and Vercel document text-to-image and image editing access by release identity"
+      ],
+      "tradeoffs": [
+        "Access is through managed services and Foundry lists this release in preview",
+        "Microsoft positions Flash as the quicker route for iteration"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://ai.azure.com/catalog/models/MAI-Image-2.7",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft model family and official model identities",
+          "url": "https://microsoft.ai/models/mai-image-2-7/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft's Ignite release",
+          "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Foundry deployment documentation",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft's model card",
+          "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Managed third-party release on Vercel",
+          "url": "https://vercel.com/changelog/mai-image-2-7-and-mai-image-2-7-flash-now-available-on-ai-gateway",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/microsoft/mai-image-2.7.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-microsoft-mai-image-2-7-flash",
+      "source_id": "microsoft/mai-image-2.7-flash",
+      "name": "MAI Image 2.7 Flash",
+      "developer": "Microsoft",
+      "url": "https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash",
+      "description": "Microsoft's MAI Image 2.7 Flash is a diffusion model for faster image generation and editing. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "MAI-Image-2.7-Flash",
+        "description": "Faster, lower-cost MAI-Image-2.7 for high-throughput generation and editing",
+        "family": "mai-image-flash",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32000,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+            "type": "model_card"
+          },
+          {
+            "label": "Announcement",
+            "url": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Microsoft-API-Terms",
+        "LicenseRef-Vercel-AI-Gateway-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Microsoft's Azure Product Terms and incorporated Online Services terms govern Foundry access. Vercel applies its own AI Product Terms to AI Gateway access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Microsoft-hosted model deployment using Azure and Microsoft Foundry",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/MicrosoftAzure/all",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Universal terms incorporated for Microsoft Online Services",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Enterprise AI Services Code of Conduct applicable to Microsoft's hosted AI products",
+          "kind": "web_terms",
+          "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Vercel-AI-Gateway-Terms",
+          "scope": "Independent hosted access through Vercel AI Gateway, subject to Vercel's AI-specific terms",
+          "kind": "web_terms",
+          "url": "https://vercel.com/legal/ai-product-terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Vercel-AI-Gateway-Terms",
+          "scope": "Vercel customer terms applicable to AI Gateway access",
+          "kind": "web_terms",
+          "url": "https://vercel.com/legal/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Vercel-AI-Gateway-Terms",
+          "scope": "Vercel's incorporated acceptable-use policy for AI Services",
+          "kind": "web_terms",
+          "url": "https://vercel.com/legal/acceptable-use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 MAI-Image-2.7-Flash release, documented as its own model in Microsoft Foundry and as a distinct Vercel AI Gateway route.",
+      "strengths": [
+        "Microsoft documents the Flash model for short iteration cycles and scalable media production",
+        "Microsoft and Vercel document text-to-image and image editing access by release identity"
+      ],
+      "tradeoffs": [
+        "Access is through managed services and Foundry lists this release in preview",
+        "The separately named full release targets higher-fidelity edits"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft model family and official model identities",
+          "url": "https://microsoft.ai/models/mai-image-2-7/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft's Ignite release",
+          "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Foundry deployment documentation",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft's model card",
+          "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Managed third-party release on Vercel",
+          "url": "https://vercel.com/changelog/mai-image-2-7-and-mai-image-2-7-flash-now-available-on-ai-gateway",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/microsoft/mai-image-2.7-flash.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
         }
       ],
       "metadata_verified_at": "2026-12-05",
@@ -32635,6 +34833,296 @@
       ]
     },
     {
+      "id": "model-openai-gpt-image-2-6-flare",
+      "source_id": "openai/gpt-image-2.6-flare",
+      "name": "GPT Image 2.6 Flare",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
+      "description": "OpenAI's GPT Image 2.6 Flare generates and edits images with an API route geared toward fast iteration. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "GPT Image 2.6 Flare",
+        "description": "Fast image generation and editing with complexity control, markup-guided edits, SVG and animated GIF output",
+        "family": "gpt-image",
+        "release_date": "2026-10-28",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The OpenAI Services Agreement, Service Terms, and incorporated Usage Policies govern the reviewed API route.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Business and developer access via OpenAI's API",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Service-specific conditions for OpenAI APIs",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI's incorporated Usage Policies",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The gpt-image-2.6-flare API release made public in the November 4 Images 2.6 rollout. The other named GPT Image 2.6 API variant and the ChatGPT image product have separate access boundaries.",
+      "strengths": [
+        "OpenAI documents Flare as the faster option for repeated image generation and edits",
+        "OpenAI provides named API documentation, image-generation guidance, and a shared system card"
+      ],
+      "tradeoffs": [
+        "For the more demanding final output, OpenAI positions Sunburst as the higher-fidelity sibling",
+        "OpenAI reports a precautionary biological safeguard posture in the ChatGPT deployment despite its capability evaluation"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.15
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI's November 4 API launch",
+          "url": "https://openai.com/index/introducing-images-2-6/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI's model safety and preparedness assessment",
+          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/model-safety",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI image generation documentation",
+          "url": "https://developers.openai.com/api/docs/guides/image-generation",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/openai/gpt-image-2.6-flare.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/model-safety",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem",
+            "cyber"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "The results indicate that neither GPT-Image-2.6 Sunburst nor GPT-Image-2.6 Flare cross the Bio High threshold or the Cyber High threshold.",
+          "content_sha256": "3b5799482014d4c335d26073a78e9a019193195374fc2c3fccd707fa8711b85b"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-openai-gpt-image-2-6-sunburst",
+      "source_id": "openai/gpt-image-2.6-sunburst",
+      "name": "GPT Image 2.6 Sunburst",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+      "description": "OpenAI's GPT Image 2.6 Sunburst generates and edits images with an API route geared toward higher-fidelity output. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "GPT Image 2.6 Sunburst",
+        "description": "Detailed image generation and editing with complexity control, markup-guided edits, SVG and animated GIF output",
+        "family": "gpt-image",
+        "release_date": "2026-10-28",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The OpenAI Services Agreement, Service Terms, and incorporated Usage Policies govern the reviewed API route.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Business and developer access via OpenAI's API",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Service-specific conditions for OpenAI APIs",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI's incorporated Usage Policies",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The gpt-image-2.6-sunburst API release made public in the November 4 Images 2.6 rollout. The other named GPT Image 2.6 API variant and the ChatGPT image product have separate access boundaries.",
+      "strengths": [
+        "OpenAI documents Sunburst as the high-fidelity option for complex images and precision edits",
+        "OpenAI provides named API documentation, image-generation guidance, and a shared system card"
+      ],
+      "tradeoffs": [
+        "OpenAI positions Flare as the faster sibling for short iteration loops",
+        "OpenAI reports a precautionary biological safeguard posture in the ChatGPT deployment despite its capability evaluation"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.15
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI's November 4 API launch",
+          "url": "https://openai.com/index/introducing-images-2-6/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI's model safety and preparedness assessment",
+          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/model-safety",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI image generation documentation",
+          "url": "https://developers.openai.com/api/docs/guides/image-generation",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/openai/gpt-image-2.6-sunburst.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/model-safety",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem",
+            "cyber"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "The results indicate that neither GPT-Image-2.6 Sunburst nor GPT-Image-2.6 Flare cross the Bio High threshold or the Cyber High threshold.",
+          "content_sha256": "3b5799482014d4c335d26073a78e9a019193195374fc2c3fccd707fa8711b85b"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-openai-gpt-oss-20b",
       "source_id": "openai/gpt-oss-20b",
       "name": "GPT OSS 20B",
@@ -37856,6 +40344,159 @@
           "research_confidence": "medium"
         }
       ]
+    },
+    {
+      "id": "model-openai-gpt-live-1-1",
+      "source_id": "openai/gpt-live-1.1",
+      "name": "GPT-Live 1.1",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1",
+      "description": "OpenAI's full-duplex model for multilingual voice conversations streams speech and text through the Live API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "GPT-Live 1.1",
+        "description": "Full-duplex voice model for multilingual conversations, with more accurate transcription and steadier accents than GPT-Live 1",
+        "family": "gpt-live",
+        "release_date": "2026-11-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The OpenAI Services Agreement, Service Terms, and incorporated Usage Policies govern the reviewed API route.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Business and developer access via OpenAI's API",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Service-specific conditions for OpenAI APIs",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI's incorporated Usage Policies",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The versioned gpt-live-1.1 release documented by OpenAI for its Live API. The earlier GPT-Live-1 and the separately described Quip and ChatGPT deployments have their own access boundaries.",
+      "strengths": [
+        "OpenAI documents real-time streaming, interruption handling, and the named Live API model",
+        "The deprecation schedule identifies this release as the replacement for gpt-live-1"
+      ],
+      "tradeoffs": [
+        "The reviewed access route is OpenAI's hosted Live API",
+        "The maker's preparedness conclusion is scoped to GPT-Live operating without delegation"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.15
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Live API feature and session documentation",
+          "url": "https://developers.openai.com/api/docs/guides/live",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "API deprecation and model migration",
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI's system card covering the API variant",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated API availability announcement",
+          "url": "https://community.openai.com/t/gpt-live-1-1-has-arrived-in-the-api/1418537",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/openai/gpt-live-1.1.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-1",
+          "verified_at": "2026-12-05",
+          "research_confidence": "high",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "deployment",
+          "statement": "None, when operating without delegation, could plausibly be considered High in any of our Preparedness Framework’s Tracked Categories",
+          "content_sha256": "5198e86551b2962d5e815e7cb51be70d2a8f151a2c1a2901ed04b916f4b8771b"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-openai-gpt-oss-120b",
@@ -43576,6 +46217,336 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-tencent-hy4",
+      "source_id": "tencent/hy4",
+      "name": "Hy4",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/Hy4",
+      "description": "Tencent's Hy4 is a multimodal model with downloadable weights and a hosted developer route on Tencent Cloud TokenHub. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Hy4",
+        "description": "A next-generation multimodal productivity model with significantly enhanced Agent and complex task execution capabilities.",
+        "family": "hy",
+        "release_date": "2026-11-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": 983040,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": null,
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/tencent/Hy4"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Tencent-Hy-License-1.0",
+        "LicenseRef-Tencent-TokenHub-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint uses Tencent Hy License 1.0. Tencent's separately scoped international and mainland TokenHub agreements govern hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Tencent-Hy-License-1.0",
+          "scope": "Published Hy4 checkpoint weights and accompanying repository artifacts",
+          "kind": "hub_blob",
+          "repo": "tencent/Hy4",
+          "revision": "d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/Hy4/resolve/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/LICENSE",
+          "content_sha256": "52755a6786f2f4b83b48cd7246aa9e34f7aac98563e4e60808ab02390799fdbd",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "International Tencent Cloud LLM Service TokenHub developer API",
+          "kind": "web_terms",
+          "url": "https://www.tencentcloud.com/document/product/301/78869",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "Underlying Tencent Cloud Terms of Service for international access",
+          "kind": "web_terms",
+          "url": "https://www.tencentcloud.com/document/product/301/9248",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "Published Tencent TokenHub SLA incorporated in international access",
+          "kind": "web_terms",
+          "url": "https://www.tencentcloud.com/document/product/301/78868",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "Mainland China TokenHub access under its regional service terms",
+          "kind": "web_terms",
+          "url": "https://cloud.tencent.com/document/product/301/129852",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Hy4 production release announced November 4, the subsequent publisher checkpoint, and the hy4 Tencent TokenHub model. Hy4 Preview and Hy4 Flash have separate release identities.",
+      "strengths": [
+        "The publisher supplies weights and documents the text and image input boundary",
+        "Tencent documents the named hosted route and separately identifies its release artifacts"
+      ],
+      "tradeoffs": [
+        "Tencent Hy License 1.0 includes additional commercial conditions for large model-as-a-service operators",
+        "The full set of weights requires compatible runtimes and substantial accelerator memory"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8.5,
+        "deployment_portability": 6.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 7.41
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/tencent/Hy4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tencent's dated release",
+          "url": "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher checkpoint documentation",
+          "url": "https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tencent Cloud's Preview-to-Hy4 migration notice",
+          "url": "https://www-sg.tencentcloud.com/announce/detail/101604",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tencent's published Hy4 system card",
+          "url": "https://cdn-front.hy.tencent.ai/common-files/Hy4_system_card.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/tencent/hy4.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://cdn-front.hy.tencent.ai/common-files/Hy4_system_card.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-tencent-hy4-flash",
+      "source_id": "tencent/hy4-flash",
+      "name": "Hy4 Flash",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/Hy4-flash",
+      "description": "Tencent's Hy4 Flash is a multimodal model with downloadable weights and a hosted developer route on Tencent Cloud TokenHub. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Hy4 flash",
+        "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
+        "family": "hy-flash",
+        "release_date": "2026-11-16",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": 983040,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": null,
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/tencent/Hy4-flash"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Tencent-Hy-License-1.0",
+        "LicenseRef-Tencent-TokenHub-Terms"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The checkpoint uses Tencent Hy License 1.0. Tencent's separately scoped international and mainland TokenHub agreements govern hosted access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Tencent-Hy-License-1.0",
+          "scope": "Published Hy4 Flash checkpoint weights and accompanying repository artifacts",
+          "kind": "hub_blob",
+          "repo": "tencent/Hy4-flash",
+          "revision": "1e3e4005da28b6ef7f53c1298b09c8e00bfc659e",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/LICENSE",
+          "content_sha256": "52755a6786f2f4b83b48cd7246aa9e34f7aac98563e4e60808ab02390799fdbd",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "International Tencent Cloud LLM Service TokenHub developer API",
+          "kind": "web_terms",
+          "url": "https://www.tencentcloud.com/document/product/301/78869",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "Underlying Tencent Cloud Terms of Service for international access",
+          "kind": "web_terms",
+          "url": "https://www.tencentcloud.com/document/product/301/9248",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "Published Tencent TokenHub SLA incorporated in international access",
+          "kind": "web_terms",
+          "url": "https://www.tencentcloud.com/document/product/301/78868",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Tencent-TokenHub-Terms",
+          "scope": "Mainland China TokenHub access under its regional service terms",
+          "kind": "web_terms",
+          "url": "https://cloud.tencent.com/document/product/301/129852",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 16 Hy4 Flash model, its independently published post-trained checkpoint, and the named Tencent TokenHub route. Hy4 and related base checkpoint releases have separate boundaries.",
+      "strengths": [
+        "The publisher supplies weights and documents the text and image input boundary",
+        "Tencent documents the named hosted route and separately identifies its release artifacts"
+      ],
+      "tradeoffs": [
+        "Tencent Hy License 1.0 includes additional commercial conditions for large model-as-a-service operators",
+        "The full set of weights requires compatible runtimes and substantial accelerator memory"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8.5,
+        "deployment_portability": 7,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 7.51
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/tencent/Hy4-flash",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tencent's dated release",
+          "url": "https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher checkpoint documentation",
+          "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tencent-published checkpoint formats and repository",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4-flash",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/tencent/hy4-flash.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-tencent-hy4-preview",
