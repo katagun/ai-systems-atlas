@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-04",
+  "verified_at": "2026-12-05",
   "labs": [
     {
       "id": "lab-agibot",
@@ -4478,7 +4478,117 @@
       ],
       "verified_at": "2026-12-04",
       "display_order": 920
+    },
+    {
+      "id": "lab-openeurollm",
+      "name": "OpenEuroLLM",
+      "url": "https://openeurollm.eu/",
+      "description": "European research consortium developing multilingual language models and publishing the Prelude family. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Charles University in Czechia coordinates the consortium, with AMD Silo AI in Finland as co-lead. OpenEuroLLM publishes Prelude on behalf of the collaboration. The project describes its member institutions and the coordinating institution.",
+      "catalog_names": [
+        "OpenEuroLLM"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://openeurollm.eu/prelude"
+        },
+        {
+          "kind": "news",
+          "url": "https://openeurollm.eu/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/openeurollm"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/openeurollm"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Consortium organization and coordination",
+          "url": "https://openeurollm.eu/launch-press-release",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Prelude publishing and project channels",
+          "url": "https://openeurollm.eu/prelude",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "First official model announcement",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 930
+    },
+    {
+      "id": "lab-naiveai",
+      "name": "NaiveAI",
+      "url": "https://naive.ai/en/",
+      "description": "AI company that develops long-context language models and publishes Naive-N0.5-Flash. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "NaiveAI uses that name on its research, model repository, and developer platform. Its Chinese website identifies the operator as 北京智衍慧生科技有限公司. The English site directs readers to the model and API platform.",
+      "catalog_names": [
+        "NaiveAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://naive.ai/en/"
+        },
+        {
+          "kind": "news",
+          "url": "https://naive.ai/en/research/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/NaiveAI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "First model and publisher-operated channels",
+          "url": "https://naive.ai/en/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Chinese site operator",
+          "url": "https://naiveai.com/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "NaiveAI research release and publisher contacts",
+          "url": "https://naive.ai/en/research/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Developer platform documentation",
+          "url": "https://platform.naive.ai/docs/api-quick-start",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 940
     }
   ],
-  "updated_at": "2026-12-04"
+  "updated_at": "2026-12-05"
 }

@@ -329,6 +329,11 @@
       "definition": "The model developer offers the release through a separately governed managed API."
     },
     {
+      "id": "developer_application",
+      "name": "Developer application",
+      "definition": "The model developer offers the release through its own hosted application or tool."
+    },
+    {
       "id": "third_party_hosting",
       "name": "Third-party hosting",
       "definition": "One or more unrelated inference operators document a hosted path for the release."
@@ -2164,6 +2169,26 @@
     {
       "id": "LicenseRef-StepFun-Platform-Terms",
       "name": "StepFun Open Platform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Kimi-K3-1-Pro-License",
+      "name": "Kimi K3.1-Pro License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Kimi-OpenPlatform-Terms",
+      "name": "Kimi OpenPlatform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Muse-Spark-Open",
+      "name": "Muse Model License for Muse Spark Open",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Together-API-Terms",
+      "name": "Together AI Terms of Service",
       "kind": "proprietary"
     }
   ],

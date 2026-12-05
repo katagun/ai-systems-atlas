@@ -1789,11 +1789,11 @@ test("specifications, packs, and labs carry only their type; imported rows only 
   // distribution mode takes the source-record badge and nothing else.
   for (const record of [
     { review_status: "imported" },
-    { review_status: "imported", model_type: "language_model", distribution_modes: ["downloadable_weights", "developer_api", "third_party_hosting"] },
+    { review_status: "imported", model_type: "language_model", distribution_modes: ["downloadable_weights", "developer_api", "developer_application", "third_party_hosting"] },
   ]) assert.deepEqual(badgeNames(cardBadges("model", record)), ["Source record"], JSON.stringify(record));
   // The gate is an allow-list on review_status: a malformed or future-status
   // record takes no badge, even carrying every mode and a type.
-  assert.deepEqual(cardBadges("model", { model_type: "language_model", distribution_modes: ["downloadable_weights", "developer_api", "third_party_hosting"] }), []);
+  assert.deepEqual(cardBadges("model", { model_type: "language_model", distribution_modes: ["downloadable_weights", "developer_api", "developer_application", "third_party_hosting"] }), []);
   assert.deepEqual(cardBadges("model", { review_status: "retracted", model_type: "language_model" }), []);
   assert.deepEqual(cardBadges("toString", { local_first: true }), []);
   assert.deepEqual(cardBadges("system", { system_family: "constructor", local_first: true }), []);
@@ -1801,7 +1801,7 @@ test("specifications, packs, and labs carry only their type; imported rows only 
 });
 
 // Reviewed-model cards trade their role pill for the same distribution_modes
-// fact printed as up to three emblems, in the taxonomy's own priority order.
+// fact printed as emblems in the taxonomy's own priority order.
 test("reviewed-model badges test distribution_modes, in taxonomy order, and every reviewed model carries at least one", () => {
   assert.deepEqual(
     badgeNames(cardBadges("model", { review_status: "reviewed", distribution_modes: ["downloadable_weights"] })),
@@ -1812,8 +1812,8 @@ test("reviewed-model badges test distribution_modes, in taxonomy order, and ever
     ["Developer API", "Third-party hosting"],
   );
   assert.deepEqual(
-    badgeNames(cardBadges("model", { review_status: "reviewed", distribution_modes: ["third_party_hosting", "developer_api", "downloadable_weights"] })),
-    ["Downloadable weights", "Developer API", "Third-party hosting"],
+    badgeNames(cardBadges("model", { review_status: "reviewed", distribution_modes: ["third_party_hosting", "developer_application", "developer_api", "downloadable_weights"] })),
+    ["Downloadable weights", "Developer API", "Developer application", "Third-party hosting"],
   );
   assert.deepEqual(cardBadges("model", { review_status: "reviewed", distribution_modes: [] }), []);
   assert.deepEqual(cardBadges("model", { review_status: "reviewed" }), []);
@@ -1935,7 +1935,7 @@ test("the legend lists only what the active scope can show", () => {
   assert.deepEqual(badgeLegend("packs").families.map(family => family.id), ["type", "control", "capability", "platform"]);
   // Models lists reviewed and imported rows together, so its legend names the
   // reviewed set and the source-record badge, types first, then the flag.
-  assert.deepEqual(ids(badgeLegend("models")), ["language-model", "multimodal-language-model", "image-generation-model", "video-generation-model", "audio-generation-model", "embedding-model", "rerank-model", "judgment-model", "source-record", "maker_risk_safeguards", "downloadable-weights", "developer-api", "third-party-hosting"]);
+  assert.deepEqual(ids(badgeLegend("models")), ["language-model", "multimodal-language-model", "image-generation-model", "video-generation-model", "audio-generation-model", "embedding-model", "rerank-model", "judgment-model", "source-record", "maker_risk_safeguards", "downloadable-weights", "developer-api", "developer-application", "third-party-hosting"]);
   assert.deepEqual(ids(badgeLegend("specifications")), CARD_BADGE_SETS.spec);
   assert.deepEqual(ids(badgeLegend("labs")), CARD_BADGE_SETS.lab);
   assert.equal(badgeLegend("systems", "constructor"), null);

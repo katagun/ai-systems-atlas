@@ -14,6 +14,8 @@ A model record represents one identifiable model release independently of where 
 
 Models use their own taxonomy and score profile. The Models collection opens on reviewed releases and offers a Review filter for imported records. Everything also includes both reviewed releases and imported models.dev records. The dedicated access score and comparison apply to reviewed releases.
 
+Model distribution can include downloadable weights, a developer API, a developer application, or independent hosting. Use `developer_application` for a release that the developer lets users select in its own hosted application or tool. A release can have both an application and a separately documented developer API.
+
 A models.dev source record is not an Atlas editorial conclusion. It carries only source-attributed identity, modality, capability, limit, date, license-label, open-weight, and link fields. It has no Atlas model type, distribution conclusion, source-model classification, license evidence, score, or `verified_at`. When a reviewed record has the same `source_id`, the UI overlays that reviewed record on the source row instead of showing a duplicate. A reviewed record whose `source_id` is `null` was reviewed before models.dev listed the release; it overlays a source row with the same `id` once one appears.
 
 ## Eligibility

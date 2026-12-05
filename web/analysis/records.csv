@@ -104,11 +104,13 @@ labs,lab-mistral-ai,reviewed,Mistral AI,ai_company,,,2026-09-25
 labs,lab-mixedbread-ai,reviewed,Mixedbread,ai_company,,,2026-10-03
 labs,lab-moonshot-ai,reviewed,Moonshot AI,ai_company,,,2026-09-25
 labs,lab-motif-technologies,reviewed,Motif Technologies,ai_company,,,2026-09-25
+labs,lab-naiveai,reviewed,NaiveAI,ai_company,,,2026-12-05
 labs,lab-nous-research,reviewed,Nous Research,ai_company,,,2026-10-13
 labs,lab-nvidia,reviewed,NVIDIA,technology_company,,,2026-09-25
 labs,lab-one-x-technologies,reviewed,1X Technologies,ai_company,,,2026-10-03
 labs,lab-openai,reviewed,OpenAI,ai_company,,,2026-09-25
 labs,lab-openbmb,reviewed,OpenBMB,ai_company,,,2026-09-25
+labs,lab-openeurollm,reviewed,OpenEuroLLM,public_research,,,2026-12-05
 labs,lab-ornith-ai,reviewed,Ornith AI (DeepReinforce),ai_company,,,2026-09-25
 labs,lab-paper-instruments,reviewed,Paper Instruments,ai_company,,,2026-12-04
 labs,lab-perplexity,reviewed,Perplexity,ai_company,,,2026-09-25
@@ -536,8 +538,8 @@ models,model-google-gemini-3-pro-image,reviewed,Nano Banana Pro,multimodal_langu
 models,model-google-gemini-3-pro-image-preview,reviewed,Nano Banana Pro Preview,multimodal_language_model,,google/gemini-3-pro-image-preview,2026-09-18
 models,model-google-gemini-3-pro-preview,reviewed,Gemini 3 Pro Preview,multimodal_language_model,,google/gemini-3-pro-preview,2026-09-11
 models,model-google-gemini-4-argon,reviewed,Gemini 4 Argon,multimodal_language_model,,,2026-09-30
-models,model-google-gemini-4-carbon,imported_source,Gemini 4 Carbon,,,google/gemini-4-carbon,
-models,model-google-gemini-4-hydrogen,imported_source,Gemini 4 Hydrogen,,,google/gemini-4-hydrogen,
+models,model-google-gemini-4-carbon,reviewed,Gemini 4 Carbon,multimodal_language_model,,google/gemini-4-carbon,2026-12-05
+models,model-google-gemini-4-hydrogen,reviewed,Gemini 4 Hydrogen,multimodal_language_model,,google/gemini-4-hydrogen,2026-12-05
 models,model-google-gemini-4-live,reviewed,Gemini 4 Live,multimodal_language_model,,google/gemini-4-live,2026-12-05
 models,model-google-gemini-4-live-translate,reviewed,Gemini 4 Live Translate,multimodal_language_model,,google/gemini-4-live-translate,2026-12-05
 models,model-google-gemini-4-neon,reviewed,Gemini 4 Neon,multimodal_language_model,,google/gemini-4-neon,2026-12-04
@@ -684,17 +686,17 @@ models,model-meta-llama-guard-3-8b,reviewed,Llama-Guard-3-8B,judgment_model,,met
 models,model-meta-llama-guard-4-12b,reviewed,Llama-Guard-4-12B,judgment_model,,,2026-12-04
 models,model-meta-llama-prompt-guard-2-22m,imported_source,Llama Prompt Guard 2 22M,,,meta/llama-prompt-guard-2-22m,
 models,model-meta-llama-prompt-guard-2-86m,imported_source,Llama Prompt Guard 2 86M,,,meta/llama-prompt-guard-2-86m,
-models,model-meta-muse-ember-1-0,imported_source,Muse Ember,,,meta/muse-ember-1.0,
+models,model-meta-muse-ember-1-0,reviewed,Muse Ember,multimodal_language_model,,meta/muse-ember-1.0,2026-12-05
 models,model-meta-muse-glimmer-30b,reviewed,Muse Glimmer 30B,multimodal_language_model,,meta/muse-glimmer-30b,2026-09-18
 models,model-meta-muse-image-1-0,imported_source,Muse Image,,,meta/muse-image-1.0,
 models,model-meta-muse-spark-1-1,reviewed,Muse Spark 1.1,multimodal_language_model,,meta/muse-spark-1.1,2026-09-18
 models,model-meta-muse-spark-1-2,reviewed,Muse Spark 1.2,multimodal_language_model,,meta/muse-spark-1.2,2026-09-18
 models,model-meta-muse-spark-1-3,reviewed,Muse Spark 1.3,multimodal_language_model,,meta/muse-spark-1.3,2026-09-18
-models,model-meta-muse-spark-open,imported_source,Muse Spark Open,,,meta/muse-spark-open,
+models,model-meta-muse-spark-open,reviewed,Muse Spark Open,multimodal_language_model,,meta/muse-spark-open,2026-12-05
 models,model-meta-muse-video,imported_source,Muse Video,,,meta/muse-video,
 models,model-meta-muse-voice-transcribe-1-0,imported_source,Muse Voice Transcribe 1.0,,,meta/muse-voice-transcribe-1.0,
-models,model-meta-muse-wonder-1-0,imported_source,Muse Wonder,,,meta/muse-wonder-1.0,
-models,model-meta-muse-wonder-full,imported_source,Muse Wonder Full,,,meta/muse-wonder-full,
+models,model-meta-muse-wonder-1-0,reviewed,Muse Wonder,multimodal_language_model,,meta/muse-wonder-1.0,2026-12-05
+models,model-meta-muse-wonder-full,reviewed,Muse Wonder Full,multimodal_language_model,,meta/muse-wonder-full,2026-12-05
 models,model-microsoft-mai-code-1-1-flash,reviewed,MAI-Code-1.1-Flash,multimodal_language_model,,microsoft/mai-code-1.1-flash,2026-09-22
 models,model-microsoft-mai-code-1-flash,reviewed,MAI-Code-1-Flash,language_model,,microsoft/mai-code-1-flash,2026-12-02
 models,model-microsoft-mai-code-2,imported_source,MAI Code 2,,,microsoft/mai-code-2,
@@ -832,7 +834,7 @@ models,model-moonshotai-kimi-k2-instruct,imported_source,Kimi K2 Instruct,,,moon
 models,model-moonshotai-kimi-k2-thinking,reviewed,Kimi K2 Thinking,language_model,,moonshotai/kimi-k2-thinking,2026-09-11
 models,model-moonshotai-kimi-k2-thinking-turbo,imported_source,Kimi K2 Thinking Turbo,,,moonshotai/kimi-k2-thinking-turbo,
 models,model-moonshotai-kimi-k3,reviewed,Kimi K3,multimodal_language_model,,moonshotai/kimi-k3,2026-09-11
-models,model-moonshotai-kimi-k3-1-pro,imported_source,Kimi K3.1 Pro,,,moonshotai/kimi-k3.1-pro,
+models,model-moonshotai-kimi-k3-1-pro,reviewed,Kimi K3.1 Pro,multimodal_language_model,,moonshotai/kimi-k3.1-pro,2026-12-05
 models,model-moonshotai-kimi-k3-1-pro-highspeed,imported_source,Kimi K3.1 Pro Highspeed,,,moonshotai/kimi-k3.1-pro-highspeed,
 models,model-morph-morph-v3-fast,imported_source,Morph V3 Fast,,,morph/morph-v3-fast,
 models,model-morph-morph-v3-large,imported_source,Morph V3 Large,,,morph/morph-v3-large,
@@ -842,6 +844,7 @@ models,model-nace-ai-drex-max,imported_source,Drex Max,,,nace-ai/drex-max,
 models,model-nace-ai-drex-max-finance,imported_source,Drex Max Finance,,,nace-ai/drex-max-finance,
 models,model-nace-ai-drex-v1-5,imported_source,Drex 1.5,,,nace-ai/drex-v1.5,
 models,model-nace-ai-drex-v2-0,imported_source,Drex 2.0,,,nace-ai/drex-v2.0,
+models,model-naiveai-naive-n0-5-flash,reviewed,Naive-N0.5-Flash,language_model,,,2026-12-05
 models,model-nex-agi-nex-n2-pro,imported_source,Nex-N2-Pro,,,nex-agi/nex-n2-pro,
 models,model-nomic-ai-nomic-embed-text-v1,imported_source,Nomic Embed Text v1,,,nomic-ai/nomic-embed-text-v1,
 models,model-nomic-ai-nomic-embed-text-v1-5,imported_source,Nomic Embed Text v1.5,,,nomic-ai/nomic-embed-text-v1.5,
@@ -997,6 +1000,7 @@ models,model-openbmb-minicpm-v-4-7-35b-a3b,imported_source,MiniCPM-V 4.7 35B-A3B
 models,model-openbmb-minicpm5-1b,reviewed,MiniCPM5-1B,language_model,,openbmb/minicpm5-1b,2026-09-22
 models,model-openbmb-minicpm5-2b,reviewed,MiniCPM5-2B,language_model,,openbmb/minicpm5-2b,2026-09-22
 models,model-opendatalab-mineru2-5-2509-1-2b,imported_source,MinerU2.5 2509 1.2B,,,opendatalab/mineru2.5-2509-1.2b,
+models,model-openeurollm-prelude-base,reviewed,Prelude 9B,language_model,,,2026-12-05
 models,model-ovh-olala-mini-7a1b,imported_source,Olala mini 7A1B,,,ovh/olala-mini-7a1b,
 models,model-paddlepaddle-paddleocr-vl,imported_source,PaddleOCR VL,,,paddlepaddle/paddleocr-vl,
 models,model-paperinstruments-ultramarine-1-flash,reviewed,Ultramarine 1 Flash,language_model,,paperinstruments/ultramarine-1-flash,2026-12-04
