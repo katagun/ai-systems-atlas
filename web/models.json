@@ -247,6 +247,405 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-ai2-molmoweb2-27b",
+      "source_id": null,
+      "name": "MolmoWeb 2 27B",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/molmoweb2_27B",
+      "description": "Ai2’s 27B visual language model produces a proposed browser interaction from a screenshot and a text instruction. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MolmoWeb 2 27B",
+        "description": "Ai2’s 27B visual language model produces a proposed browser interaction from a screenshot and a text instruction.",
+        "family": "molmoweb2",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/molmoweb2_27B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Ai2 licenses the final model under Apache 2.0 and publishes separate responsible-use guidance for research and education.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full Apache 2.0 text linked by Ai2 for the 27B final weights",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The final 27B checkpoint Ai2 released December 2. Ai2 separately publishes intermediate training checkpoints and a companion research project.",
+      "strengths": [
+        "Ai2’s largest final checkpoint has the strongest results of the three in its reported comparisons",
+        "Ai2 publishes the final weights, the model card, and the underlying research materials"
+      ],
+      "tradeoffs": [
+        "The larger model requires more memory and compute for local deployment",
+        "Ai2 describes the release as intended for research and educational use"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 8.5,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.77
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/molmoweb2_27B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s December 2 launch",
+          "url": "https://allenai.org/blog/molmoweb2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Three final releases and intermediate checkpoints",
+          "url": "https://huggingface.co/collections/allenai/molmoweb2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model card with the publisher’s license scope",
+          "url": "https://huggingface.co/allenai/molmoweb2_27B/blob/446afc4373b9f5d6d795e51cd6dd9e0023ff0249/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Upstream Qwen checkpoint linked by the model card",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/molmoweb2_27B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-molmoweb2-4b",
+      "source_id": null,
+      "name": "MolmoWeb 2 4B",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/molmoweb2_4B",
+      "description": "Ai2’s 4B visual language model produces a proposed browser interaction from a screenshot and a text instruction. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MolmoWeb 2 4B",
+        "description": "Ai2’s 4B visual language model produces a proposed browser interaction from a screenshot and a text instruction.",
+        "family": "molmoweb2",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/molmoweb2_4B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Ai2 licenses the final model under Apache 2.0 and publishes separate responsible-use guidance for research and education.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full Apache 2.0 text linked by Ai2 for the 4B final weights",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The final 4B checkpoint Ai2 released December 2. Ai2 separately publishes intermediate training checkpoints and a companion research project.",
+      "strengths": [
+        "Ai2’s smallest final checkpoint offers a compact starting point for visual web research",
+        "Ai2 publishes the final weights, the model card, and the underlying research materials"
+      ],
+      "tradeoffs": [
+        "The publisher’s comparisons show size-dependent differences on longer tasks",
+        "Ai2 describes the release as intended for research and educational use"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 8.5,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.87
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/molmoweb2_4B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s December 2 launch",
+          "url": "https://allenai.org/blog/molmoweb2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Three final releases and intermediate checkpoints",
+          "url": "https://huggingface.co/collections/allenai/molmoweb2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model card with the publisher’s license scope",
+          "url": "https://huggingface.co/allenai/molmoweb2_4B/blob/9730f89863586b65a102ff180eb04b34bdbe2110/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Upstream Qwen checkpoint linked by the model card",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/molmoweb2_4B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-molmoweb2-9b",
+      "source_id": null,
+      "name": "MolmoWeb 2 9B",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/molmoweb2_9B",
+      "description": "Ai2’s 9B visual language model produces a proposed browser interaction from a screenshot and a text instruction. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MolmoWeb 2 9B",
+        "description": "Ai2’s 9B visual language model produces a proposed browser interaction from a screenshot and a text instruction.",
+        "family": "molmoweb2",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/molmoweb2_9B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Ai2 licenses the final model under Apache 2.0 and publishes separate responsible-use guidance for research and education.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full Apache 2.0 text linked by Ai2 for the 9B final weights",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The final 9B checkpoint Ai2 released December 2. Ai2 separately publishes intermediate training checkpoints and a companion research project.",
+      "strengths": [
+        "The intermediate checkpoint gives researchers a separate size and deployment option",
+        "Ai2 publishes the final weights, the model card, and the underlying research materials"
+      ],
+      "tradeoffs": [
+        "Published comparisons use English-language evaluation tasks",
+        "Ai2 describes the release as intended for research and educational use"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 8.5,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.87
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/molmoweb2_9B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s December 2 launch",
+          "url": "https://allenai.org/blog/molmoweb2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Three final releases and intermediate checkpoints",
+          "url": "https://huggingface.co/collections/allenai/molmoweb2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model card with the publisher’s license scope",
+          "url": "https://huggingface.co/allenai/molmoweb2_9B/blob/80c62b3f94bebfc9c20d6141695ea8ee75735d42/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Upstream Qwen checkpoint linked by the model card",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/molmoweb2_9B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-ai2-olmo-3-1-32b-think",
       "source_id": null,
       "name": "Olmo 3.1 32B Think",
@@ -34319,6 +34718,130 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-nace-ai-drex-max-v1-2",
+      "source_id": null,
+      "name": "Drex Max v1.2",
+      "developer": "Nace.AI",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "description": "Nace’s hosted decision model reads text and images and returns typed answers with confidence values. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Drex Max v1.2",
+        "description": "Nace’s hosted decision model reads text and images and returns typed answers with confidence values.",
+        "family": "drex-max",
+        "release_date": "2026-11-25",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Nace-AI-Terms-of-Service"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The hosted API is governed by Nace’s Terms of Service and the associated privacy and data-processing documents.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s developer console and Drex hosted API access",
+          "kind": "web_terms",
+          "url": "https://www.nace.ai/policies/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s Data Processing Addendum where it processes personal data on the customer’s behalf",
+          "kind": "web_terms",
+          "url": "https://console.nace.ai/dpa",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s Privacy Notice referenced by the hosted terms",
+          "kind": "web_terms",
+          "url": "https://console.nace.ai/privacy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 25 hosted release identified as drex-max-v1.2. The drex-latest alias follows the default version, and Drex Max Finance remains a distinct API model.",
+      "strengths": [
+        "Nace lists the precise API ID and documents the typed decision outputs",
+        "The API reference names supported image input and a shared request budget"
+      ],
+      "tradeoffs": [
+        "The reviewed access route is Nace’s API",
+        "The developer’s 262,144-token limit applies to the complete request"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.0
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://console.nace.ai/docs/drex/reference/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Nace’s release and general availability announcement",
+          "url": "https://www.nace.ai/blog/introducing-drex-max-v1-2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Nace’s model and decision documentation",
+          "url": "https://console.nace.ai/docs/drex/guides/drex-max",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.nace.ai/blog/introducing-drex-max-v1-2",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-naiveai-naive-n0-5-flash",
       "source_id": null,
       "name": "Naive-N0.5-Flash",
@@ -35801,6 +36324,393 @@
       "verified_at": "2026-09-18"
     },
     {
+      "id": "model-nvidia-nemotron-3-5-bolt-74b-a9b",
+      "source_id": null,
+      "name": "Nemotron 3.5 Bolt 74B A9B",
+      "developer": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+      "description": "NVIDIA’s vision-language model with 74 billion total and about nine billion active parameters generates text for reasoning and application workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nemotron 3.5 Bolt 74B A9B",
+        "description": "NVIDIA’s vision-language model with 74 billion total and about nine billion active parameters generates text for reasoning and application workflows.",
+        "family": "nemotron-bolt",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "OpenMDW-1.1",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-OpenMDW-1.1"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "NVIDIA publishes the checkpoint under the OpenMDW License Agreement 1.1.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenMDW-1.1",
+          "scope": "NVIDIA’s terms for this downloadable model checkpoint and its official precision exports",
+          "kind": "web_terms",
+          "url": "https://openmdw.ai/license/1-1/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The publisher’s 2026-10-15 Nemotron 3.5 Bolt 74B A9B release. Publisher precision packages share this model identity.",
+      "strengths": [
+        "NVIDIA publishes the BF16 checkpoint and a separate 24 GB quantized package of this release",
+        "The model card documents the exact release, supported modalities, and local runtime requirements"
+      ],
+      "tradeoffs": [
+        "Memory needs vary by precision, input size, and runtime",
+        "The documented deployment choices depend on this specific checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 7.59
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s 24 GB quantized package",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "NVIDIA’s Bolt and Super VL family announcement",
+          "url": "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Weights repository model card at the reviewed revision",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/blob/e09a4cedb1787db1760375ee5539f222cae0c672/README.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-nvidia-nemotron-3-5-bolt-e2b",
+      "source_id": null,
+      "name": "Nemotron 3.5 Bolt E2B",
+      "developer": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "description": "NVIDIA’s compact text model post-trained from Gemma 4 E2B generates text for reasoning and application workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nemotron 3.5 Bolt E2B",
+        "description": "NVIDIA’s compact text model post-trained from Gemma 4 E2B generates text for reasoning and application workflows.",
+        "family": "nemotron-bolt",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "OpenMDW-1.1",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-OpenMDW-1.1",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "verified",
+      "license_note": "NVIDIA publishes the checkpoint under the OpenMDW License Agreement 1.1. Apache 2.0 governs the underlying Gemma 4 model.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenMDW-1.1",
+          "scope": "NVIDIA’s terms for this downloadable model checkpoint and its official precision exports",
+          "kind": "web_terms",
+          "url": "https://openmdw.ai/license/1-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Google’s license for the underlying Gemma 4 weights named in NVIDIA’s model card",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The publisher’s 2026-12-04 Nemotron 3.5 Bolt E2B release. Publisher precision packages share this model identity.",
+      "strengths": [
+        "The official BF16 and GGUF downloads serve the same release",
+        "The model card documents the exact release, supported modalities, and local runtime requirements"
+      ],
+      "tradeoffs": [
+        "The publisher scopes this checkpoint to text input and output",
+        "The documented deployment choices depend on this specific checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 7.79
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s Nemotron model release collection",
+          "url": "https://huggingface.co/collections/nvidia/nvidia-nemotron-v3",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Weights repository model card at the reviewed revision",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/a72c56a64fbff24246ca8ffb44e7e445c1d08631/README.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-nvidia-nemotron-3-5-bolt-e4b",
+      "source_id": "nvidia/nemotron-3.5-bolt-e4b",
+      "name": "Nemotron 3.5 Bolt E4B",
+      "developer": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "description": "NVIDIA’s compact text model post-trained from Gemma 4 E4B generates text for reasoning and application workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Nemotron 3.5 Bolt E4B",
+        "description": "Compact NVIDIA text model post-trained from Gemma 4 E4B for reasoning, tool calling and agentic chat",
+        "family": "nemotron-bolt",
+        "release_date": "2026-10-23",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": "OpenMDW-1.1",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-OpenMDW-1.1",
+        "Apache-2.0",
+        "LicenseRef-NVIDIA-API-Trial-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "NVIDIA publishes the checkpoint under the OpenMDW License Agreement 1.1. Apache 2.0 governs the underlying Gemma 4 model. NVIDIA’s hosted API Catalog trial has separate service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenMDW-1.1",
+          "scope": "NVIDIA’s terms for this downloadable model checkpoint and its official precision exports",
+          "kind": "web_terms",
+          "url": "https://openmdw.ai/license/1-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Google’s license for the underlying Gemma 4 weights named in NVIDIA’s model card",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-NVIDIA-API-Trial-Terms",
+          "scope": "NVIDIA API Catalog trial for the named hosted model",
+          "kind": "web_terms",
+          "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The publisher’s 2026-10-23 Nemotron 3.5 Bolt E4B release. Publisher precision packages share this model identity. The reviewed hosted route is its named NVIDIA API Catalog trial.",
+      "strengths": [
+        "NVIDIA documents local BF16 and 4 GB deployments and a hosted trial",
+        "The model card documents the exact release, supported modalities, and local runtime requirements"
+      ],
+      "tradeoffs": [
+        "The model accepts text. Voice applications connect separate speech components",
+        "The documented deployment choices depend on this specific checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 8.28
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Named NVIDIA API Catalog trial",
+          "url": "https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b/apireference",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "NVIDIA’s Bolt and Super VL family announcement",
+          "url": "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Weights repository model card at the reviewed revision",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/blob/45cdd367821cb229f1484dfa665954f738f710dc/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/nvidia/nemotron-3.5-bolt-e4b.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-nvidia-nemotron-3-5-content-safety",
       "source_id": "nvidia/nemotron-3.5-content-safety",
       "name": "Nemotron 3.5 Content Safety",
@@ -36002,6 +36912,149 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-nvidia-nemotron-3-5-super-vl-120b-a12b",
+      "source_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "name": "Nemotron 3.5 Super VL 120B A12B",
+      "developer": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "description": "NVIDIA’s 120 billion parameter vision-language model with about 12 billion active parameters generates text for reasoning and application workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Nemotron 3.5 Super VL 120B A12B",
+        "description": "NVIDIA vision-language reasoning model for text, image, and video understanding and agentic tool use",
+        "family": "nemotron-super",
+        "release_date": "2026-10-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 8192
+        },
+        "reported_open_weights": true,
+        "reported_license": null,
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-OpenMDW-1.1",
+        "LicenseRef-NVIDIA-API-Trial-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "NVIDIA publishes the checkpoint under the OpenMDW License Agreement 1.1. NVIDIA’s hosted API Catalog trial has separate service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenMDW-1.1",
+          "scope": "NVIDIA’s terms for this downloadable model checkpoint and its official precision exports",
+          "kind": "web_terms",
+          "url": "https://openmdw.ai/license/1-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-NVIDIA-API-Trial-Terms",
+          "scope": "NVIDIA API Catalog trial for the named hosted model",
+          "kind": "web_terms",
+          "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The publisher’s 2026-10-15 Nemotron 3.5 Super VL 120B A12B release. Publisher precision packages share this model identity. The reviewed hosted route is its named NVIDIA API Catalog trial.",
+      "strengths": [
+        "NVIDIA documents text, image and video inputs and a hosted trial",
+        "The model card documents the exact release, supported modalities, and local runtime requirements"
+      ],
+      "tradeoffs": [
+        "The maximum context advertised for local inference depends on hardware and configuration",
+        "The documented deployment choices depend on this specific checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 8.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "NVIDIA’s Super VL and Lightning technical report",
+          "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Named NVIDIA API Catalog trial",
+          "url": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/apireference",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "NVIDIA’s Bolt and Super VL family announcement",
+          "url": "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Weights repository model card at the reviewed revision",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/fb0ee0bc6b3f70342afd8d84cb80dbadbaa8a1fe/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/nvidia/nemotron-3.5-super-vl-120b-a12b.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-nvidia-nemotron-cascade-2-30b-a3b",
@@ -48749,6 +49802,286 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-qvac-visionpsy2-490m",
+      "source_id": null,
+      "name": "VisionPsy2-490M",
+      "developer": "Tether AI Research",
+      "url": "https://huggingface.co/qvac/VisionPsy2-490M",
+      "description": "Tether AI Research’s 490M on-device vision-language model accepts images and text and replies in text. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "VisionPsy2-490M",
+        "description": "Tether AI Research’s 490M on-device vision-language model accepts images and text and replies in text.",
+        "family": "visionpsy2",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/qvac/VisionPsy2-490M"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Tether Data identifies Apache 2.0 for the released checkpoint and its Qwen backbone. The model card separately identifies licenses for the training sources.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tether Data’s Apache 2.0 declaration for the VisionPsy2-490M checkpoint, including the upstream Apache-licensed Qwen backbone",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/qvac/VisionPsy2-490M/blob/5a6e1d464f8cda4cbef532d097f936200f7da27c/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The 490M VisionPsy2 checkpoint from the December 3 release. The publisher supplies separate safetensors and GGUF packages for this model.",
+      "strengths": [
+        "The smallest checkpoint targets tightly constrained devices",
+        "The publisher documents multi-image input and packages for local runtimes"
+      ],
+      "tradeoffs": [
+        "The compact vocabulary reduces support for non-Latin scripts",
+        "The model card focuses on research and educational use cases"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.5,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 8.5,
+        "overall": 7.7
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/qvac/VisionPsy2-490M",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tether’s dated announcement",
+          "url": "https://tether.io/news/tethers-850m-vision-ai-model-outscored-larger-google-and-liquid-ai-models-in-tests/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s announcement and package comparison",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model license and provenance at the reviewed revision",
+          "url": "https://huggingface.co/qvac/VisionPsy2-490M/blob/5a6e1d464f8cda4cbef532d097f936200f7da27c/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s alternate-format package",
+          "url": "https://huggingface.co/qvac/VisionPsy2-490M-GGUF",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Upstream Qwen base model",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Full Apache 2.0 text",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/qvac/VisionPsy2-490M",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-qvac-visionpsy2-850m",
+      "source_id": null,
+      "name": "VisionPsy2-850M",
+      "developer": "Tether AI Research",
+      "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+      "description": "Tether AI Research’s 850M on-device vision-language model accepts images and text and replies in text. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "VisionPsy2-850M",
+        "description": "Tether AI Research’s 850M on-device vision-language model accepts images and text and replies in text.",
+        "family": "visionpsy2",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/qvac/VisionPsy2-850M"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Tether Data identifies Apache 2.0 for the released checkpoint and its Qwen backbone. The model card separately identifies licenses for the training sources.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tether Data’s Apache 2.0 declaration for the VisionPsy2-850M checkpoint, including the upstream Apache-licensed Qwen backbone",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/qvac/VisionPsy2-850M/blob/b7281d837ca9cc9e76c956cdb37ee050ad0fffe8/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The 850M VisionPsy2 checkpoint from the December 3 release. The publisher supplies separate safetensors and GGUF packages for this model.",
+      "strengths": [
+        "The larger checkpoint targets multilingual vision and document understanding on devices",
+        "The publisher documents multi-image input and packages for local runtimes"
+      ],
+      "tradeoffs": [
+        "The larger checkpoint uses more device memory than the 490M release",
+        "The model card focuses on research and educational use cases"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.5,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 8.5,
+        "overall": 7.7
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Tether’s dated announcement",
+          "url": "https://tether.io/news/tethers-850m-vision-ai-model-outscored-larger-google-and-liquid-ai-models-in-tests/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s announcement and package comparison",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model license and provenance at the reviewed revision",
+          "url": "https://huggingface.co/qvac/VisionPsy2-850M/blob/b7281d837ca9cc9e76c956cdb37ee050ad0fffe8/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s alternate-format package",
+          "url": "https://huggingface.co/qvac/VisionPsy2-850M-GGUF",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Upstream Qwen base model",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Full Apache 2.0 text",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-thinkingmachines-inkling",

@@ -4905,6 +4905,129 @@
       ],
       "verified_at": "2026-12-05",
       "display_order": 990
+    },
+    {
+      "id": "lab-tether-ai-research",
+      "name": "Tether AI Research",
+      "url": "https://qvac.tether.io/",
+      "description": "Tether’s AI research unit publishes multimodal models for on-device inference through QVAC. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The VisionPsy2 model cards identify Tether AI Research as Tether Data, S.A. de C.V. The group publishes model weights through the QVAC account. QVAC’s website terms identify Tether Operations, S.A. de C.V. as the website operator.",
+      "catalog_names": [
+        "Tether AI Research"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/qvac"
+        },
+        {
+          "kind": "news",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Tether’s VisionPsy2 and QVAC release",
+          "url": "https://tether.io/news/tethers-850m-vision-ai-model-outscored-larger-google-and-liquid-ai-models-in-tests/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s research announcement",
+          "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s account",
+          "url": "https://huggingface.co/qvac",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Model card identifying the publishing entity",
+          "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "QVAC website operator",
+          "url": "https://qvac.tether.io/terms",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 1000,
+      "parent_organization": "Tether"
+    },
+    {
+      "id": "lab-nace-ai",
+      "name": "Nace.AI",
+      "url": "https://www.nace.ai/",
+      "description": "AI company that develops and serves the Drex family of decision models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Nace.AI, Inc. is a Delaware corporation headquartered in Palo Alto. It operates the Drex console and API. Nace documents compatibility with TypeSafe’s clients and distinguishes the services in its migration guide.",
+      "catalog_names": [
+        "Nace.AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://console.nace.ai/docs/drex/reference/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.nace.ai/press"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Nace’s organization and Palo Alto headquarters",
+          "url": "https://www.nace.ai/about",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Principal office and corporate entity in Nace’s DPA",
+          "url": "https://console.nace.ai/dpa",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Drex API terms naming the operator",
+          "url": "https://www.nace.ai/policies/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated Drex Max v1.2 release",
+          "url": "https://www.nace.ai/blog/introducing-drex-max-v1-2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model list",
+          "url": "https://console.nace.ai/docs/drex/reference/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Nace’s TypeSafe migration guide",
+          "url": "https://console.nace.ai/docs/drex/guides/migrate-from-typesafe",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 1010
     }
   ],
   "updated_at": "2026-12-05"

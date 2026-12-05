@@ -1,5 +1,8 @@
 record_id,distribution_mode
 model-169pi-alpie-seed,downloadable_weights
+model-ai2-molmoweb2-27b,downloadable_weights
+model-ai2-molmoweb2-4b,downloadable_weights
+model-ai2-molmoweb2-9b,downloadable_weights
 model-ai2-olmo-3-1-32b-think,downloadable_weights
 model-ai21-jamba-large,downloadable_weights
 model-ai21-jamba-mini,downloadable_weights
@@ -431,6 +434,7 @@ model-moonshotai-kimi-k3,third_party_hosting
 model-moonshotai-kimi-k3-1-pro,developer_api
 model-moonshotai-kimi-k3-1-pro,downloadable_weights
 model-motif-technologies-motif-3,downloadable_weights
+model-nace-ai-drex-max-v1-2,developer_api
 model-naiveai-naive-n0-5-flash,downloadable_weights
 model-nousresearch-hermes-4-405b,downloadable_weights
 model-nvidia-llama-3-1-nemotron-70b-instruct,developer_api
@@ -444,10 +448,16 @@ model-nvidia-llama-3-3-nemotron-super-49b-v1,downloadable_weights
 model-nvidia-llama-3-3-nemotron-super-49b-v1-5,developer_api
 model-nvidia-llama-3-3-nemotron-super-49b-v1-5,downloadable_weights
 model-nvidia-llama-nemotron-embed-1b-v2,downloadable_weights
+model-nvidia-nemotron-3-5-bolt-74b-a9b,downloadable_weights
+model-nvidia-nemotron-3-5-bolt-e2b,downloadable_weights
+model-nvidia-nemotron-3-5-bolt-e4b,developer_api
+model-nvidia-nemotron-3-5-bolt-e4b,downloadable_weights
 model-nvidia-nemotron-3-5-content-safety,developer_api
 model-nvidia-nemotron-3-5-content-safety,downloadable_weights
 model-nvidia-nemotron-3-5-lightning,developer_api
 model-nvidia-nemotron-3-5-lightning,downloadable_weights
+model-nvidia-nemotron-3-5-super-vl-120b-a12b,developer_api
+model-nvidia-nemotron-3-5-super-vl-120b-a12b,downloadable_weights
 model-nvidia-nemotron-3-content-safety,developer_api
 model-nvidia-nemotron-3-content-safety,downloadable_weights
 model-nvidia-nemotron-3-nano-30b-a3b,developer_api
@@ -564,6 +574,8 @@ model-poolside-laguna-xs-2-1,developer_api
 model-poolside-laguna-xs-2-1,downloadable_weights
 model-poolside-laguna-xs-2-1,third_party_hosting
 model-prism-ml-ternary-bonsai-2-27b,downloadable_weights
+model-qvac-visionpsy2-490m,downloadable_weights
+model-qvac-visionpsy2-850m,downloadable_weights
 model-radixark-daisyrose-27b,downloadable_weights
 model-recursive-flint,downloadable_weights
 model-reflection-beam,developer_api
