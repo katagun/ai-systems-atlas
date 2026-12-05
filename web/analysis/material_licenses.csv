@@ -44,6 +44,8 @@ models,model-alibaba-qwen3-embedding-8b,Apache-2.0,verified
 models,model-alibaba-qwen3-max-2026-01-23,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwen3-next-80b-a3b-instruct,Apache-2.0,verified
 models,model-alibaba-qwen3-next-80b-a3b-thinking,Apache-2.0,verified
+models,model-alibaba-qwen4-35b-a3b,Apache-2.0,verified
+models,model-alibaba-qwen4-35b-a3b,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwen4-max,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwq-32b,Apache-2.0,verified
 models,model-alibaba-qwq-plus,LicenseRef-Alibaba-Model-Studio-Agreement,verified
@@ -164,6 +166,8 @@ models,model-google-gemini-3-pro-image,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-3-pro-image-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-3-pro-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-4-argon,LicenseRef-Gemini-API-Terms,verified
+models,model-google-gemini-4-live,LicenseRef-Gemini-API-Terms,verified
+models,model-google-gemini-4-live-translate,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-4-neon,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-robotics-er-1-6-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemma-2-27b-it,LicenseRef-Gemma-Prohibited-Use-Policy,verified
@@ -236,6 +240,7 @@ models,model-meta-muse-spark-1-2,LicenseRef-Meta-Model-API-Terms,verified
 models,model-meta-muse-spark-1-3,LicenseRef-Meta-Model-API-Terms,verified
 models,model-microsoft-mai-code-1-1-flash,LicenseRef-Microsoft-API-Terms,verified
 models,model-microsoft-mai-code-1-flash,LicenseRef-GitHub-Copilot-Individual-Terms,verified
+models,model-microsoft-mai-transcribe-2-5,LicenseRef-Microsoft-API-Terms,verified
 models,model-microsoft-phi-4,MIT,verified
 models,model-microsoft-phi-4-mini,MIT,verified
 models,model-minimax-image-01,LicenseRef-MiniMax-Platform-Terms,verified
@@ -399,6 +404,7 @@ models,model-ricursiveai-ripple-65b-preview,Apache-2.0,verified
 models,model-sakana-sakana-namazu-v1-0,LicenseRef-Sakana-API-ToS,verified
 models,model-stepfun-step-3-5-flash,Apache-2.0,verified
 models,model-stepfun-step-3-7-flash,Apache-2.0,verified
+models,model-stepfun-step-5,LicenseRef-StepFun-Platform-Terms,verified
 models,model-stepfun-step-5-preview,LicenseRef-Proprietary,verified
 models,model-subquadratic-subq-savant-1-4,LicenseRef-Subquadratic-API-Terms,verified
 models,model-swiss-ai-apertus-70b,Apache-2.0,verified

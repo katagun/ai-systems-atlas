@@ -1,16 +1,16 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-04",
-  "source_record_count": 1056,
+  "updated_at": "2026-12-05",
+  "source_record_count": 1059,
   "source": {
     "repo": "anomalyco/models.dev",
     "ref": "dev",
-    "commit": "421259b972fee4fe90a778a44727d3778f059678",
+    "commit": "b65289972e4eb3638d1f877368e393de480d066c",
     "url": "https://github.com/anomalyco/models.dev",
-    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/421259b972fee4fe90a778a44727d3778f059678",
+    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/b65289972e4eb3638d1f877368e393de480d066c",
     "path": "models/**/*.toml",
     "license": "MIT",
-    "sha256": "79bd6bbaffa8896f5063ff417bbf8e23243de012d9e051d6cf109e031a5c4d32"
+    "sha256": "9035f2788a3eadcb193d228611624bae9a6c30fa83bfaaecadb1d9d4d2d441f5"
   },
   "models": [
     {
@@ -4059,6 +4059,49 @@
         "reported_license": null,
         "links": [],
         "weights": []
+      }
+    },
+    {
+      "id": "model-alibaba-qwen4-35b-a3b",
+      "source_id": "alibaba/qwen4-35b-a3b",
+      "source_metadata": {
+        "name": "Qwen4 35B-A3B",
+        "description": "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning",
+        "family": "qwen",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": null,
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+          }
+        ]
       }
     },
     {
@@ -33408,7 +33451,7 @@
         "name": "Sonar",
         "description": "Fast web-grounded Sonar for current answers, citations, and lightweight retrieval",
         "family": "sonar",
-        "release_date": "2024-01-01",
+        "release_date": "2025-01-21",
         "last_updated": "2025-09-01",
         "knowledge_cutoff": "2025-09-01",
         "modalities": {
@@ -33480,7 +33523,7 @@
         "name": "Sonar Pro",
         "description": "Deeper Sonar search model with broader retrieval and stronger synthesis",
         "family": "sonar-pro",
-        "release_date": "2024-01-01",
+        "release_date": "2025-01-21",
         "last_updated": "2025-09-01",
         "knowledge_cutoff": "2025-09-01",
         "modalities": {
@@ -36921,6 +36964,80 @@
           "context": 393216,
           "input": null,
           "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-substrate-ai-orion-plus",
+      "source_id": "substrate-ai/orion-plus",
+      "source_metadata": {
+        "name": "Orion Plus",
+        "description": "Substrate AI's efficient Orion chat and vision model for high-volume, latency-sensitive work: chat, classification and extraction",
+        "family": "orion-plus",
+        "release_date": "2026-09-22",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 32768
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-substrate-ai-orion-pro",
+      "source_id": "substrate-ai/orion-pro",
+      "source_metadata": {
+        "name": "Orion Pro",
+        "description": "Substrate AI's flagship Orion chat and vision model for quality-sensitive work: long documents, complex instructions and multi-step tool calling",
+        "family": "orion-pro",
+        "release_date": "2026-09-22",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 32768
         },
         "reported_open_weights": false,
         "reported_license": null,

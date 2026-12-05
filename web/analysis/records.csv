@@ -253,6 +253,7 @@ models,model-alibaba-qwen3-vl-30b-a3b-instruct,imported_source,Qwen3 VL 30B A3B 
 models,model-alibaba-qwen3-vl-8b-instruct,imported_source,Qwen3 VL 8B Instruct,,,alibaba/qwen3-vl-8b-instruct,
 models,model-alibaba-qwen3-vl-flash,imported_source,Qwen3 VL Flash (Alibaba Cloud),,,alibaba/qwen3-vl-flash,
 models,model-alibaba-qwen3-vl-plus,imported_source,Qwen3-VL Plus,,,alibaba/qwen3-vl-plus,
+models,model-alibaba-qwen4-35b-a3b,reviewed,Qwen4-35B-A3B,multimodal_language_model,,alibaba/qwen4-35b-a3b,2026-12-05
 models,model-alibaba-qwen4-max,reviewed,Qwen4-Max,multimodal_language_model,,alibaba/qwen4-max,2026-12-04
 models,model-alibaba-qwen4-max-preview,imported_source,Qwen4 Max Preview,,,alibaba/qwen4-max-preview,
 models,model-alibaba-qwq-32b,reviewed,QwQ 32B,language_model,,alibaba/qwq-32b,2026-09-16
@@ -537,8 +538,8 @@ models,model-google-gemini-3-pro-preview,reviewed,Gemini 3 Pro Preview,multimoda
 models,model-google-gemini-4-argon,reviewed,Gemini 4 Argon,multimodal_language_model,,,2026-09-30
 models,model-google-gemini-4-carbon,imported_source,Gemini 4 Carbon,,,google/gemini-4-carbon,
 models,model-google-gemini-4-hydrogen,imported_source,Gemini 4 Hydrogen,,,google/gemini-4-hydrogen,
-models,model-google-gemini-4-live,imported_source,Gemini 4 Live,,,google/gemini-4-live,
-models,model-google-gemini-4-live-translate,imported_source,Gemini 4 Live Translate,,,google/gemini-4-live-translate,
+models,model-google-gemini-4-live,reviewed,Gemini 4 Live,multimodal_language_model,,google/gemini-4-live,2026-12-05
+models,model-google-gemini-4-live-translate,reviewed,Gemini 4 Live Translate,multimodal_language_model,,google/gemini-4-live-translate,2026-12-05
 models,model-google-gemini-4-neon,reviewed,Gemini 4 Neon,multimodal_language_model,,google/gemini-4-neon,2026-12-04
 models,model-google-gemini-decision-1,imported_source,Gemini Decision 1,,,google/gemini-decision-1,
 models,model-google-gemini-embedding-001,imported_source,Gemini Embedding 001,,,google/gemini-embedding-001,
@@ -706,7 +707,7 @@ models,model-microsoft-mai-image-2-7,imported_source,MAI-Image-2.7,,,microsoft/m
 models,model-microsoft-mai-image-2-7-flash,imported_source,MAI-Image-2.7-Flash,,,microsoft/mai-image-2.7-flash,
 models,model-microsoft-mai-transcribe-1-5,imported_source,MAI-Transcribe-1.5,,,microsoft/mai-transcribe-1.5,
 models,model-microsoft-mai-transcribe-2,imported_source,MAI-Transcribe-2,,,microsoft/mai-transcribe-2,
-models,model-microsoft-mai-transcribe-2-5,imported_source,MAI-Transcribe-2.5,,,microsoft/mai-transcribe-2.5,
+models,model-microsoft-mai-transcribe-2-5,reviewed,MAI Transcribe 2.5,multimodal_language_model,,microsoft/mai-transcribe-2.5,2026-12-05
 models,model-microsoft-mai-voice-2,imported_source,MAI-Voice-2,,,microsoft/mai-voice-2,
 models,model-microsoft-mai-voice-2-1,imported_source,MAI-Voice-2.1,,,microsoft/mai-voice-2.1,
 models,model-microsoft-mai-voice-2-1-flash,imported_source,MAI-Voice-2.1-Flash,,,microsoft/mai-voice-2.1-flash,
@@ -1092,11 +1093,13 @@ models,model-stepfun-step-1o-turbo-vision,imported_source,Step-1o Turbo Vision,,
 models,model-stepfun-step-3-5-flash,reviewed,Step 3.5 Flash,language_model,,stepfun/step-3.5-flash,2026-09-18
 models,model-stepfun-step-3-5-flash-2603,imported_source,Step 3.5 Flash 2603,,,stepfun/step-3.5-flash-2603,
 models,model-stepfun-step-3-7-flash,reviewed,Step 3.7 Flash,multimodal_language_model,,stepfun/step-3.7-flash,2026-09-18
-models,model-stepfun-step-5,imported_source,Step 5,,,stepfun/step-5,
+models,model-stepfun-step-5,reviewed,Step 5,multimodal_language_model,,stepfun/step-5,2026-12-05
 models,model-stepfun-step-5-preview,reviewed,Step 5 Preview,multimodal_language_model,,stepfun/step-5-preview,2026-09-22
 models,model-stepfun-stepaudio-2-5-chat,imported_source,StepAudio 2.5 Chat,,,stepfun/stepaudio-2.5-chat,
 models,model-subquadratic-subq-savant-1-4,reviewed,SubQ Savant 1.4,language_model,,subquadratic/subq-savant-1.4,2026-12-04
 models,model-subquadratic-subq-snap-1-2,imported_source,SubQ Snap 1.2,,,subquadratic/subq-snap-1.2,
+models,model-substrate-ai-orion-plus,imported_source,Orion Plus,,,substrate-ai/orion-plus,
+models,model-substrate-ai-orion-pro,imported_source,Orion Pro,,,substrate-ai/orion-pro,
 models,model-surogate-rune-26b-a4b,imported_source,Rune 26B-A4B,,,surogate/rune-26b-a4b,
 models,model-swiss-ai-apertus-70b,reviewed,Apertus 70B,language_model,,swiss-ai/apertus-70b,2026-09-18
 models,model-swiss-ai-apertus-8b,reviewed,Apertus 8B,language_model,,swiss-ai/apertus-8b,2026-09-18

@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-04",
+  "verified_at": "2026-12-05",
   "source": {
     "id": "models-dev",
     "name": "models.dev",
     "repo": "anomalyco/models.dev",
-    "commit": "421259b972fee4fe90a778a44727d3778f059678",
+    "commit": "b65289972e4eb3638d1f877368e393de480d066c",
     "url": "https://github.com/anomalyco/models.dev",
     "license": "MIT"
   },
@@ -4669,6 +4669,142 @@
       ],
       "metadata_verified_at": "2026-09-22",
       "verified_at": "2026-09-22"
+    },
+    {
+      "id": "model-alibaba-qwen4-35b-a3b",
+      "source_id": "alibaba/qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "developer": "Alibaba",
+      "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+      "description": "Alibaba's Qwen4 text, image, and video input model with downloadable post-trained weights and a QwenCloud API route. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Qwen4 35B-A3B",
+        "description": "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning",
+        "family": "qwen",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": null,
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Alibaba-Model-Studio-Agreement"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The published checkpoint includes Apache 2.0. Alibaba's Model Studio product terms govern the hosted route separately.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Published model checkpoint, tokenizer, configuration, and accompanying repository files",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen4-35B-A3B",
+          "revision": "849378c8db0d4537b7c6731738147378729d8920",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/849378c8db0d4537b7c6731738147378729d8920/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "International hosted access through Alibaba Cloud Model Studio under section 4.48 of the product terms",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The December 4, 2026 Qwen4-35B-A3B release and its publisher-operated qwen4-35b-a3b API route. The Qwen4-Max release and downstream conversions have their own artifact boundaries.",
+      "strengths": [
+        "The publisher supplies Safetensors weights and documents local serving with multiple inference runtimes",
+        "QwenCloud documents multimodal inputs, the API identifier, and regional deployment options"
+      ],
+      "tradeoffs": [
+        "Running the downloadable model requires a runtime that supports its attention and model architecture",
+        "Built-in tools and the available deployment regions depend on the hosted API surface"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9.0,
+        "deployment_portability": 8.5,
+        "serving_reach": 7.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 9.0,
+        "overall": 8.39
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card and runtime guidance",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "QwenCloud release date and deployment scopes",
+          "url": "https://docs.qwencloud.com/changelog/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/alibaba/qwen4-35b-a3b.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-alibaba-qwen4-max",
@@ -16107,6 +16243,281 @@
       "verified_at": "2026-09-30"
     },
     {
+      "id": "model-google-gemini-4-live",
+      "source_id": "google/gemini-4-live",
+      "name": "Gemini 4 Live",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+      "description": "Google's interactive real-time audio model for conversation and visual input. The Gemini Live API offers streamed audio and text output. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini 4 Live",
+        "description": "Real-time Live API voice model with a fast default mode and configurable background reasoning",
+        "family": "gemini-live",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Gemini API Additional Terms, Google API Terms, and Google's Prohibited Use Policy govern first-party developer access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Use of the first-party Gemini API and Google AI Studio, including the Live API",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Generative AI use policy incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The December 2, 2026 launch of gemini-4-live in the Gemini Live API. The separately identified Live Translate model and the general Gemini developer API models have distinct release boundaries.",
+      "strengths": [
+        "Google documents native inputs for text, images, audio, and video, and output in audio and text",
+        "The developer docs identify the Live API model ID, preview access, and optional background thinking and proactive video"
+      ],
+      "tradeoffs": [
+        "The published developer access is through Google's Live API and AI Studio preview",
+        "Custom voice replication and some live features have additional project or preview eligibility requirements"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.0,
+        "artifact_availability": 1.0,
+        "deployment_portability": 2.0,
+        "serving_reach": 7.0,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9.0,
+        "overall": 4.82
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's dated release and availability notes",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini 4 Audio model card for both releases",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Developer changelog and exact release IDs",
+          "url": "https://aistudio.google.com/docs/changelog",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/google/gemini-4-live.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-google-gemini-4-live-translate",
+      "source_id": "google/gemini-4-live-translate",
+      "name": "Gemini 4 Live Translate",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+      "description": "Google's real-time translation model converts spoken audio into translated speech and can return a text transcript. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini 4 Live Translate",
+        "description": "Real-time speech-to-speech translation model for more than 70 languages on the Live API",
+        "family": "gemini-live-translate",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio",
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 16384,
+          "input": null,
+          "output": 16384
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Gemini API Additional Terms, Google API Terms, and Google's Prohibited Use Policy govern first-party developer access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Use of the first-party Gemini API and Google AI Studio, including the Live API",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Generative AI use policy incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The December 2, 2026 gemini-4-live-translate release in the Gemini Live API. The general voice dialogue model and the translation features built into Google apps are separate access boundaries.",
+      "strengths": [
+        "Google documents an audio-in translation endpoint with speech and transcript outputs and more than 70 languages",
+        "The developer docs identify the model independently from Gemini 4 Live and describe its session and voice options"
+      ],
+      "tradeoffs": [
+        "The Live API docs list 16,384 input and 32,768 output tokens, while the shared model card and imported limits differ. Use the endpoint documentation for deployment",
+        "The reviewed access route is Google's managed Live API and AI Studio"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.0,
+        "artifact_availability": 1.0,
+        "deployment_portability": 2.0,
+        "serving_reach": 7.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 9.0,
+        "overall": 4.88
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Google's dated release and availability notes",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini 4 Audio model card for both releases",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Developer changelog and exact release IDs",
+          "url": "https://aistudio.google.com/docs/changelog",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/google/gemini-4-live-translate.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-google-gemini-4-neon",
       "source_id": "google/gemini-4-neon",
       "name": "Gemini 4 Neon",
@@ -23014,6 +23425,148 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-microsoft-mai-transcribe-2-5",
+      "source_id": "microsoft/mai-transcribe-2.5",
+      "name": "MAI Transcribe 2.5",
+      "developer": "Microsoft",
+      "url": "https://ai.azure.com/catalog/models/MAI-Transcribe-2.5",
+      "description": "Microsoft's multilingual speech-to-text model with language detection, speaker diarization, and word-level timestamps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "MAI-Transcribe-2.5",
+        "description": "Multilingual speech-to-text model across 65 languages with diarization, word timestamps and keyword biasing",
+        "family": "mai-transcribe",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Microsoft-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Microsoft's Azure Product Terms and incorporated Online Services terms govern the Microsoft Foundry Speech route. Vercel offers access under its own service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Hosted model access through Microsoft Foundry and the Azure Speech service",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/MicrosoftAzure/all",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Universal license terms incorporated for Azure online services",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Enterprise AI code of conduct applicable to Microsoft's hosted AI products",
+          "kind": "web_terms",
+          "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The December 3, 2026 MAI Transcribe 2.5 model, selectable by its versioned name through the Microsoft Foundry service for Speech. Earlier Transcribe versions and separately named streaming models have their own identities.",
+      "strengths": [
+        "Microsoft publishes supported region and audio-format guidance and documents direct selection of the 2.5 model",
+        "The publisher documents keyword biasing, speaker labels, and transcript style controls. Vercel independently documents managed access"
+      ],
+      "tradeoffs": [
+        "The documented Azure route requires a supported region and a Foundry Speech resource",
+        "Microsoft documents operational input limits in audio duration and file size rather than model tokens"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.0,
+        "artifact_availability": 1.0,
+        "deployment_portability": 2.0,
+        "serving_reach": 8.0,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.0,
+        "overall": 5.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://ai.azure.com/catalog/models/MAI-Transcribe-2.5",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated Microsoft release and distribution",
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Azure region guidance and exact versioned endpoint selection",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft release model card",
+          "url": "https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Independent managed hosting on Vercel",
+          "url": "https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/microsoft/mai-transcribe-2.5.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-microsoft-mai-code-1-flash",
@@ -40557,6 +41110,130 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-stepfun-step-5",
+      "source_id": "stepfun/step-5",
+      "name": "Step 5",
+      "developer": "StepFun",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+      "description": "StepFun's December 1 release for text, image, and video input with text output, served by StepFun and independent API providers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Step 5",
+        "description": "StepFun's flagship model for agentic work, coding and professional tasks, with native text, image and video input and a 1M-token context window",
+        "family": "step",
+        "release_date": "2026-12-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": 1000000,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-StepFun-Platform-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The hosted StepFun endpoint is governed by the Open Platform Terms of Service. An independent operator applies its own service agreement.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-StepFun-Platform-Terms",
+          "scope": "Use of StepFun's first-party Open Platform API and its hosted model service",
+          "kind": "web_terms",
+          "url": "https://platform.stepfun.ai/docs/en/agreement/userservice",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Step 5 release opened December 1, 2026 and exposed as step-5. The earlier Step 5 Preview checkpoint and the separately named Step 5 Pro are distinct release artifacts.",
+      "strengths": [
+        "StepFun documents a million-token context window and support for Chat Completions, Messages, and Responses API formats",
+        "A dated launch and documented first-party and independent API routes identify the release"
+      ],
+      "tradeoffs": [
+        "This release is documented through hosted APIs. The publisher's downloadable Preview checkpoint has a separate model identity",
+        "The first-party performance controls and input handling are provider-specific"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.0,
+        "artifact_availability": 1.0,
+        "deployment_portability": 2.0,
+        "serving_reach": 8.0,
+        "lifecycle_transparency": 8.0,
+        "documentation_provenance": 8.0,
+        "overall": 4.88
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher release announcement",
+          "url": "https://www.stepfun.com/news/step-5",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "StepFun model lifecycle and migration",
+          "url": "https://platform.stepfun.ai/docs/en/guides/model-migration",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Independent managed access on AGTCloud",
+          "url": "https://agtcloud.cn/en/updates/article-step-5",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/stepfun/step-5.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-stepfun-step-5-preview",

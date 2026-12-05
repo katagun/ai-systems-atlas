@@ -68,6 +68,8 @@ model-alibaba-qwen3-next-80b-a3b-instruct,developer_api
 model-alibaba-qwen3-next-80b-a3b-instruct,downloadable_weights
 model-alibaba-qwen3-next-80b-a3b-thinking,developer_api
 model-alibaba-qwen3-next-80b-a3b-thinking,downloadable_weights
+model-alibaba-qwen4-35b-a3b,developer_api
+model-alibaba-qwen4-35b-a3b,downloadable_weights
 model-alibaba-qwen4-max,developer_api
 model-alibaba-qwq-32b,developer_api
 model-alibaba-qwq-32b,downloadable_weights
@@ -224,6 +226,8 @@ model-google-gemini-3-pro-image,developer_api
 model-google-gemini-3-pro-image-preview,developer_api
 model-google-gemini-3-pro-preview,developer_api
 model-google-gemini-4-argon,developer_api
+model-google-gemini-4-live,developer_api
+model-google-gemini-4-live-translate,developer_api
 model-google-gemini-4-neon,developer_api
 model-google-gemini-robotics-er-1-6-preview,developer_api
 model-google-gemma-2-27b-it,downloadable_weights
@@ -291,6 +295,8 @@ model-meta-muse-spark-1-2,developer_api
 model-meta-muse-spark-1-3,developer_api
 model-microsoft-mai-code-1-1-flash,developer_api
 model-microsoft-mai-code-1-flash,developer_api
+model-microsoft-mai-transcribe-2-5,developer_api
+model-microsoft-mai-transcribe-2-5,third_party_hosting
 model-microsoft-phi-4,downloadable_weights
 model-microsoft-phi-4-mini,developer_api
 model-microsoft-phi-4-mini,downloadable_weights
@@ -511,6 +517,8 @@ model-stepfun-step-3-5-flash,developer_api
 model-stepfun-step-3-5-flash,downloadable_weights
 model-stepfun-step-3-7-flash,developer_api
 model-stepfun-step-3-7-flash,downloadable_weights
+model-stepfun-step-5,developer_api
+model-stepfun-step-5,third_party_hosting
 model-stepfun-step-5-preview,developer_api
 model-subquadratic-subq-savant-1-4,developer_api
 model-swiss-ai-apertus-70b,downloadable_weights

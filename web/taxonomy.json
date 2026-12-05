@@ -2160,6 +2160,11 @@
       "id": "LicenseRef-Paper-Instruments-Commercial-Terms",
       "name": "Paper Instruments Commercial Terms",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-StepFun-Platform-Terms",
+      "name": "StepFun Open Platform Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
