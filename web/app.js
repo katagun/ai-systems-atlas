@@ -4008,7 +4008,7 @@ function browseLabModels(labId) {
   sortValue.models = "release";
   $("#layout-filter").value = layoutValue.models || "cards";
   state.page.models = 1;
-  setDirectoryCollection("models", { updateURL: false, preserveControls: true });
+  setDirectoryCollection("models", { preserveControls: true });
   activateView("directory");
 }
 

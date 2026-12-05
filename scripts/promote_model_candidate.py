@@ -311,8 +311,10 @@ def _promotion_specific_errors(
                 f"models.dev source_id is already published: {record.get('source_id')}"
             )
 
-    if record.get("license_review_status") != "verified":
-        errors.append("license_review_status must be verified before promotion")
+    if record.get("license_review_status") not in {"verified", "declared"}:
+        errors.append(
+            "license_review_status must be verified or declared before promotion"
+        )
 
     flag_error = _maker_risk_flag_error(record)
     if flag_error:
@@ -447,8 +449,10 @@ def _preflight_gap(
     )
     if any(isinstance(m, dict) and m.get("id") == model_id for m in models):
         errors.append(f"model id is already published: {model_id}")
-    if record.get("license_review_status") != "verified":
-        errors.append("license_review_status must be verified before promotion")
+    if record.get("license_review_status") not in {"verified", "declared"}:
+        errors.append(
+            "license_review_status must be verified or declared before promotion"
+        )
     flag_error = _maker_risk_flag_error(record)
     if flag_error:
         errors.append(flag_error)

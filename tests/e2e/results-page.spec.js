@@ -104,6 +104,12 @@ test("Browse all in Models clears the search and lists the lab's releases newest
   await expect(searchBox(page)).toHaveValue("");
   await expect(sortControl(page, "models")).toHaveValue("release");
   await expect(page.locator("#model-grid .project-card").first()).toBeVisible();
+  await expect(page).toHaveURL(/collection=models/);
+  await expect(page).toHaveURL(new RegExp(`lab=${id}`));
+  await expect(page).not.toHaveURL(/record=/);
+  await page.reload();
+  await expectFilter(page, "models", "lab", id);
+  await expect(sortControl(page, "models")).toHaveValue("release");
   await search(page, "reasoning");
   await expect(sortControl(page, "models")).toHaveValue("match");
   await search(page, "");

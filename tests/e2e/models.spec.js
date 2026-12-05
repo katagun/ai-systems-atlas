@@ -50,14 +50,12 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
 
   await clearFilters(page, "models");
   await setFilter(page, "models", "distribution", "developer_api");
-  // More than one page at 96: name page one, then page two.
+  // Verify each page, including a partial last page as the catalog grows.
   const apiNames = catalogCounts.reviewedModelsWithDistribution("developer_api");
-  await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(0, 96));
-  await page.locator("#model-pager [data-pager-next]").click();
-  await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(96, 192));
-  if (apiNames.length > 192) {
-    await page.locator("#model-pager [data-pager-next]").click();
-    await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(192));
+  const pageSize = 96;
+  for (let offset = 0; offset < apiNames.length; offset += pageSize) {
+    if (offset > 0) await page.locator("#model-pager [data-pager-next]").click();
+    await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(offset, offset + pageSize));
   }
 
   await clearFilters(page, "models");
