@@ -29,13 +29,13 @@ systems: 283
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 413
-models_dev_source_records: 1056
-model_candidates: 596
+model_releases: 418
+models_dev_source_records: 1059
+model_candidates: 594
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 82 covering 413 releases
+labs: 82 covering 418 releases
 robots: 17
 ```
 
@@ -50,6 +50,8 @@ Everything from here down is human-owned and is not generated. Where a sentence 
 The 2026-12-04 catch-up batch reviewed GPT-6.2 Astra and Sol, Claude Fable 5.2 and Haiku 5.5, Gemini 4 Neon, Qwen4-Max, GLM-5.4, MiniMax M4, and FLUX 3.1 Image. These records cover available managed access. The MiniMax announcement describes a future weight release. Alibaba's retired Qwen4-Max preview points to the current release in the unpublished dispositions file. The batch records first-party sources and access scores under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
 
 The 2026-12-04 lab and release batch reviewed Amazon Ergo 1.0, Inkling 2 Small and Mini, and releases from Subquadratic, 169Pi, RadixArk, Recursive, Ricursive Intelligence, Paper Instruments, and the Institute of Foundation Models. K2 Horizon and Jais 3 each have one record per final language checkpoint. The two Inkling 2 records cite the applicable Model Acceptable Use Policy separately from the Apache 2.0 declarations. Jais 3 and Alpie Seed also carry publisher-declared license status for their downstream checkpoints. The recorded license scopes distinguish hosted and downloadable terms.
+
+The 2026-12-05 model batch reviewed Qwen4-35B-A3B, Step 5, Gemini 4 Live, Gemini 4 Live Translate, and MAI Transcribe 2.5. It pins the Qwen checkpoint's Apache 2.0 text and records the terms for the hosted routes. The Live Translate entry cites Google's endpoint-specific limits where they differ from the shared Gemini 4 Audio card or imported metadata.
 
 ### Flagship coding systems
 
