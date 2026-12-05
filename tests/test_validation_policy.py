@@ -4195,7 +4195,8 @@ class ValidationPolicyTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         models_path = root / "directory" / "models.json"
         document = json.loads(models_path.read_text(encoding="utf-8"))
-        first, second = document["models"][0], document["models"][1]
+        first = next(model for model in document["models"] if model["source_id"])
+        second = next(model for model in document["models"] if model is not first)
         # first stays linked to its own row by source_id, but freezes its id so
         # the row's original id is free; a null-source copy then claims that id.
         claimed_row_id = first["id"]
@@ -4230,7 +4231,7 @@ class ValidationPolicyTests(unittest.TestCase):
         normal link-pending state (ADR 038), not a collision."""
 
         def mutate(models: list[dict]) -> None:
-            models[0]["source_id"] = None
+            next(model for model in models if model["source_id"])["source_id"] = None
 
         errors = self._with_null_source_models(mutate)
 
