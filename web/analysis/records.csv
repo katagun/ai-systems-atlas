@@ -245,7 +245,7 @@ models,model-alibaba-qwen3-vl-30b-a3b-instruct,imported_source,Qwen3 VL 30B A3B 
 models,model-alibaba-qwen3-vl-8b-instruct,imported_source,Qwen3 VL 8B Instruct,,,alibaba/qwen3-vl-8b-instruct,
 models,model-alibaba-qwen3-vl-flash,imported_source,Qwen3 VL Flash (Alibaba Cloud),,,alibaba/qwen3-vl-flash,
 models,model-alibaba-qwen3-vl-plus,imported_source,Qwen3-VL Plus,,,alibaba/qwen3-vl-plus,
-models,model-alibaba-qwen4-max,imported_source,Qwen4 Max,,,alibaba/qwen4-max,
+models,model-alibaba-qwen4-max,reviewed,Qwen4-Max,multimodal_language_model,,alibaba/qwen4-max,2026-12-04
 models,model-alibaba-qwen4-max-preview,imported_source,Qwen4 Max Preview,,,alibaba/qwen4-max-preview,
 models,model-alibaba-qwq-32b,reviewed,QwQ 32B,language_model,,alibaba/qwq-32b,2026-09-16
 models,model-alibaba-qwq-plus,reviewed,QwQ-Plus,language_model,,alibaba/qwq-plus,2026-12-02
@@ -282,10 +282,10 @@ models,model-anthropic-claude-3-7-sonnet-20250219,imported_source,Claude Sonnet 
 models,model-anthropic-claude-3-haiku-20240307,imported_source,Claude Haiku 3,,,anthropic/claude-3-haiku-20240307,
 models,model-anthropic-claude-fable-5,reviewed,Claude Fable 5,multimodal_language_model,,anthropic/claude-fable-5,2026-09-18
 models,model-anthropic-claude-fable-5-1,reviewed,Claude Fable 5.1,multimodal_language_model,,anthropic/claude-fable-5-1,2026-09-18
-models,model-anthropic-claude-fable-5-2,imported_source,Claude Fable 5.2,,,anthropic/claude-fable-5-2,
+models,model-anthropic-claude-fable-5-2,reviewed,Claude Fable 5.2,multimodal_language_model,,anthropic/claude-fable-5-2,2026-12-04
 models,model-anthropic-claude-haiku-4-5,reviewed,Claude Haiku 4.5,multimodal_language_model,,anthropic/claude-haiku-4-5,2026-09-11
 models,model-anthropic-claude-haiku-4-5-20251001,imported_source,Claude Haiku 4.5,,,anthropic/claude-haiku-4-5-20251001,
-models,model-anthropic-claude-haiku-5-5,imported_source,Claude Haiku 5.5,,,anthropic/claude-haiku-5-5,
+models,model-anthropic-claude-haiku-5-5,reviewed,Claude Haiku 5.5,multimodal_language_model,,anthropic/claude-haiku-5-5,2026-12-04
 models,model-anthropic-claude-mythos-5,reviewed,Claude Mythos 5,multimodal_language_model,,anthropic/claude-mythos-5,2026-09-18
 models,model-anthropic-claude-mythos-5-1,reviewed,Claude Mythos 5.1,multimodal_language_model,,,2026-09-20
 models,model-anthropic-claude-opus-4-0,imported_source,Claude Opus 4 (latest),,,anthropic/claude-opus-4-0,
@@ -341,7 +341,7 @@ models,model-black-forest-labs-flux-2-klein-4b,imported_source,FLUX.2 [klein] 4B
 models,model-black-forest-labs-flux-2-klein-9b,imported_source,FLUX.2 [klein] 9B,,,black-forest-labs/flux-2-klein-9b,
 models,model-black-forest-labs-flux-2-max,imported_source,FLUX.2 [max],,,black-forest-labs/flux-2-max,
 models,model-black-forest-labs-flux-2-pro,imported_source,FLUX.2 [pro],,,black-forest-labs/flux-2-pro,
-models,model-black-forest-labs-flux-3-1-image,imported_source,FLUX 3.1 Image,,,black-forest-labs/flux-3.1-image,
+models,model-black-forest-labs-flux-3-1-image,reviewed,FLUX 3.1 Image,image_generation_model,,black-forest-labs/flux-3.1-image,2026-12-04
 models,model-black-forest-labs-flux-3-image,imported_source,FLUX 3 Image,,,black-forest-labs/flux-3-image,
 models,model-black-forest-labs-flux-3-image-klein,imported_source,FLUX 3 Image Klein,,,black-forest-labs/flux-3-image-klein,
 models,model-black-forest-labs-flux-3-video,imported_source,FLUX 3 Video,,,black-forest-labs/flux-3-video,
@@ -531,7 +531,7 @@ models,model-google-gemini-4-carbon,imported_source,Gemini 4 Carbon,,,google/gem
 models,model-google-gemini-4-hydrogen,imported_source,Gemini 4 Hydrogen,,,google/gemini-4-hydrogen,
 models,model-google-gemini-4-live,imported_source,Gemini 4 Live,,,google/gemini-4-live,
 models,model-google-gemini-4-live-translate,imported_source,Gemini 4 Live Translate,,,google/gemini-4-live-translate,
-models,model-google-gemini-4-neon,imported_source,Gemini 4 Neon,,,google/gemini-4-neon,
+models,model-google-gemini-4-neon,reviewed,Gemini 4 Neon,multimodal_language_model,,google/gemini-4-neon,2026-12-04
 models,model-google-gemini-decision-1,imported_source,Gemini Decision 1,,,google/gemini-decision-1,
 models,model-google-gemini-embedding-001,imported_source,Gemini Embedding 001,,,google/gemini-embedding-001,
 models,model-google-gemini-embedding-2,imported_source,Gemini Embedding 2,,,google/gemini-embedding-2,
@@ -727,7 +727,7 @@ models,model-minimax-minimax-m2-her,imported_source,MiniMax-M2 Her,,,minimax/Min
 models,model-minimax-minimax-m3,reviewed,MiniMax-M3,multimodal_language_model,,minimax/MiniMax-M3,2026-09-16
 models,model-minimax-minimax-m3-1-flash,imported_source,MiniMax-M3.1-Flash,,,minimax/MiniMax-M3.1-Flash,
 models,model-minimax-minimax-m3-1-flash-preview,imported_source,MiniMax-M3.1-Flash-Preview,,,minimax/MiniMax-M3.1-Flash-Preview,
-models,model-minimax-minimax-m4,imported_source,MiniMax-M4,,,minimax/MiniMax-M4,
+models,model-minimax-minimax-m4,reviewed,MiniMax M4,multimodal_language_model,,minimax/MiniMax-M4,2026-12-04
 models,model-minimax-minimax-text-01,imported_source,MiniMax Text 01 (MiniMax),,,minimax/MiniMax-Text-01,
 models,model-minimax-speech-02-hd,imported_source,Speech 02 HD,,,minimax/speech-02-hd,
 models,model-minimax-speech-02-turbo,imported_source,Speech 02 Turbo,,,minimax/speech-02-turbo,
@@ -916,9 +916,9 @@ models,model-openai-gpt-5-search-api,imported_source,GPT-5 Search API,,,openai/g
 models,model-openai-gpt-6-1-sol,reviewed,GPT-6.1 Sol,multimodal_language_model,,openai/gpt-6.1-sol,2026-10-06
 models,model-openai-gpt-6-1-sol-healthcare,imported_source,GPT-6.1 Sol Healthcare,,,openai/gpt-6.1-sol-healthcare,
 models,model-openai-gpt-6-1-terra,imported_source,GPT-6.1 Terra,,,openai/gpt-6.1-terra,
-models,model-openai-gpt-6-2-astra,imported_source,GPT-6.2 Astra,,,openai/gpt-6.2-astra,
+models,model-openai-gpt-6-2-astra,reviewed,GPT-6.2 Astra,multimodal_language_model,,openai/gpt-6.2-astra,2026-12-04
 models,model-openai-gpt-6-2-astra-healthcare,imported_source,GPT-6.2 Astra Healthcare,,,openai/gpt-6.2-astra-healthcare,
-models,model-openai-gpt-6-2-sol,imported_source,GPT-6.2 Sol,,,openai/gpt-6.2-sol,
+models,model-openai-gpt-6-2-sol,reviewed,GPT-6.2 Sol,multimodal_language_model,,openai/gpt-6.2-sol,2026-12-04
 models,model-openai-gpt-6-2-sol-healthcare,imported_source,GPT-6.2 Sol Healthcare,,,openai/gpt-6.2-sol-healthcare,
 models,model-openai-gpt-6-astra,reviewed,GPT-6 Astra,multimodal_language_model,,openai/gpt-6-astra,2026-09-11
 models,model-openai-gpt-6-astra-fast,imported_source,GPT-6 Astra (Fast),,,openai/gpt-6-astra-fast,
@@ -1207,7 +1207,7 @@ models,model-zhipuai-glm-5-3,reviewed,GLM-5.3,language_model,,zhipuai/glm-5.3,20
 models,model-zhipuai-glm-5-3-flash,reviewed,GLM-5.3-Flash,multimodal_language_model,,zhipuai/glm-5.3-flash,2026-12-04
 models,model-zhipuai-glm-5-3-flashx,imported_source,GLM-5.3-FlashX,,,zhipuai/glm-5.3-flashx,
 models,model-zhipuai-glm-5-3-flashx-legal,imported_source,GLM-5.3-FlashX-Legal,,,zhipuai/glm-5.3-flashx-legal,
-models,model-zhipuai-glm-5-4,imported_source,GLM-5.4,,,zhipuai/glm-5.4,
+models,model-zhipuai-glm-5-4,reviewed,GLM-5.4,multimodal_language_model,,zhipuai/glm-5.4,2026-12-04
 models,model-zhipuai-glm-5-turbo,reviewed,GLM-5-Turbo,language_model,,zhipuai/glm-5-turbo,2026-09-18
 models,model-zhipuai-glm-5v-turbo,reviewed,GLM-5V-Turbo,multimodal_language_model,,zhipuai/glm-5v-turbo,2026-09-18
 models,model-zhipuai-glm-asr-2512,imported_source,GLM-ASR-2512,,,zhipuai/glm-asr-2512,

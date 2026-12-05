@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-10-14",
+  "verified_at": "2026-12-04",
   "source": {
     "id": "models-dev",
     "name": "models.dev",
@@ -4548,6 +4548,124 @@
       "verified_at": "2026-09-22"
     },
     {
+      "id": "model-alibaba-qwen4-max",
+      "source_id": "alibaba/qwen4-max",
+      "name": "Qwen4-Max",
+      "developer": "Alibaba",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+      "description": "Alibaba’s November Qwen4 flagship release, with text, image, and video input and text output through its managed Model Studio API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Qwen4 Max",
+        "description": "Flagship multimodal model for coding, office productivity, frontend design, and complex agentic tasks",
+        "family": "qwen-max",
+        "release_date": "2026-11-16",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Alibaba-Model-Studio-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Section 4.48 governs access through Alibaba Cloud Model Studio and describes member content and model service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Section 4.48 governs access through Alibaba Cloud Model Studio and describes member content and model service terms.",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the November 16, 2026 Qwen4-Max release identified as qwen4-max. Alibaba retired the preview and now routes its old ID to this release. The Qwen4-35B-A3B weights, Qwen applications, and the previous Qwen3.8 Max line are distinct boundaries.",
+      "strengths": [
+        "Alibaba documents the exact model identifier, deployment scopes by region, and compatible API surfaces.",
+        "The model documentation records the preview’s retirement and its automatic redirection to the standard release."
+      ],
+      "tradeoffs": [
+        "The documented Model Studio path requires managed access. No downloadable weights for Qwen4-Max are documented in the reviewed sources.",
+        "The public API documentation names qwen4-max and gives no dated revision that callers can pin."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 4.4
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/alibaba/qwen4-max.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Alibaba’s release and Qwen4-Max access overview",
+          "url": "https://www.alibabacloud.com/blog/qwen4-max-explained-what-alibaba-clouds-new-flagship-model-can-do_603825",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Model Studio release and preview retirement notice",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-product-updates",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-alibaba-qwq-32b",
       "source_id": "alibaba/qwq-32b",
       "name": "QwQ 32B",
@@ -5415,6 +5533,142 @@
       ]
     },
     {
+      "id": "model-anthropic-claude-fable-5-2",
+      "source_id": "anthropic/claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "developer": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "description": "Anthropic’s November Fable release accepts text and images, returns text, and is available through the Claude API and managed cloud platforms. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Claude Fable 5.2",
+        "description": "Claude model for demanding reasoning and long-horizon agentic work",
+        "family": "claude-fable",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Anthropic-Commercial-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Anthropic’s Commercial Terms govern use of Anthropic API keys and incorporate its usage restrictions. Independent managed hosts have their own service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic’s Commercial Terms govern use of Anthropic API keys and incorporate its usage restrictions. Independent managed hosts have their own service terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the pinned claude-fable-5-2 model ID and the general-access deployment from November 9, 2026. Mythos 5.2 shares the underlying model but has a separate restricted deployment. The review treats the two access boundaries separately.",
+      "strengths": [
+        "Anthropic documents a pinned model ID and retirement no sooner than November 9, 2027.",
+        "Amazon Bedrock documents the named Fable 5.2 release, and Anthropic lists Google Cloud and Microsoft Foundry identifiers."
+      ],
+      "tradeoffs": [
+        "Anthropic offers managed access without downloadable weights.",
+        "Adaptive thinking remains on for this model. Anthropic documents migration considerations for applications that previously disabled it."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 9,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.06
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/anthropic/claude-fable-5-2.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s dated release announcement",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s pinned model-ID policy",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s release-specific system card",
+          "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s Responsible Scaling Policy index",
+          "url": "https://www.anthropic.com/responsible-scaling-policy",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Amazon Bedrock’s Anthropic offerings",
+          "url": "https://aws.amazon.com/bedrock/anthropic/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-anthropic-claude-haiku-4-5",
       "source_id": "anthropic/claude-haiku-4-5",
       "name": "Claude Haiku 4.5",
@@ -5533,6 +5787,151 @@
           "research_confidence": "high"
         }
       ]
+    },
+    {
+      "id": "model-anthropic-claude-haiku-5-5",
+      "source_id": "anthropic/claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "developer": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+      "description": "The October 7 Claude Haiku release for high-volume workloads, accepting text and images and returning text through managed APIs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Claude Haiku 5.5",
+        "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
+        "family": "claude-haiku",
+        "release_date": "2026-10-07",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Anthropic-Commercial-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Anthropic’s Commercial Terms govern use of Anthropic API keys and incorporate its usage restrictions. Independent managed hosts have their own service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic’s Commercial Terms govern use of Anthropic API keys and incorporate its usage restrictions. Independent managed hosts have their own service terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the pinned claude-haiku-5-5 release. The Claude application, Haiku 4.5, and the contract and region controls of independent managed hosts are separate boundaries.",
+      "strengths": [
+        "Anthropic names the pinned API model, release date, and retirement no sooner than October 7, 2027.",
+        "The Claude API and Amazon Bedrock document this release. Anthropic also lists Google Cloud and Microsoft Foundry identifiers."
+      ],
+      "tradeoffs": [
+        "The documented routes require managed access. No downloadable weights are documented.",
+        "Host-specific model IDs and endpoint support differ, so switching hosts requires checking the destination documentation."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 9,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.06
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/anthropic/claude-haiku-5-5.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s dated release announcement",
+          "url": "https://www.anthropic.com/claude-haiku-5-5",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s pinned model-ID policy",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s release-specific system card",
+          "url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s Responsible Scaling Policy index",
+          "url": "https://www.anthropic.com/responsible-scaling-policy",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Amazon Bedrock’s Anthropic offerings",
+          "url": "https://aws.amazon.com/bedrock/anthropic/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "CB-1 and Autonomy-1",
+          "domains": [
+            "bio_chem",
+            "autonomy"
+          ],
+          "determination": "precautionary",
+          "scope": "deployment",
+          "statement": "However, we do treat Haiku 5.5 as meeting our CB-1 and Autonomy-1 thresholds, and we apply the corresponding mitigations from our RSP.",
+          "url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+          "verified_at": "2026-12-04",
+          "research_confidence": "high",
+          "unpinnable": true
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-anthropic-claude-mythos-5",
@@ -7971,6 +8370,136 @@
         }
       ],
       "metadata_verified_at": "2026-10-13",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-black-forest-labs-flux-3-1-image",
+      "source_id": "black-forest-labs/flux-3.1-image",
+      "name": "FLUX 3.1 Image",
+      "developer": "Black Forest Labs",
+      "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+      "description": "The December 3 Black Forest Labs release for image generation and editing through the managed BFL API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "FLUX 3.1 Image",
+        "description": "Image generation and editing model up to 4K with fast and quality modes, masks, bounding boxes and up to ten references",
+        "family": "flux",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-BFL-FLUX-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The FLUX API Service Terms limit use of the BFL-hosted API and specify rights and restrictions for inputs, outputs, and access. The incorporated Developer Terms govern the BFL developer account and developer services. Independent fal access is under its own agreement.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-BFL-FLUX-API-Terms",
+          "scope": "The FLUX API Service Terms limit use of the BFL-hosted API and specify rights and restrictions for inputs, outputs, and access.",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/flux-api-service-terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-BFL-FLUX-API-Terms",
+          "scope": "The incorporated Developer Terms govern the BFL developer account and developer services. Independent fal access is under its own agreement.",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/developer-terms-of-service",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers FLUX 3.1 Image, including the Fast and Quality profiles in the developer documentation. FLUX 3 Image, FLUX Video, downloadable dev variants, and the Image Studio product are separate boundaries.",
+      "strengths": [
+        "Black Forest Labs documents the Fast and Quality profiles, image inputs, and supported generation and edit modes.",
+        "fal publishes a separately operated API for this release and names Black Forest Labs as the developer."
+      ],
+      "tradeoffs": [
+        "The reviewed endpoints are managed services. The release documentation gives no downloadable weight artifact.",
+        "Endpoint identifiers and supported modes should be checked separately for the BFL API and fal."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 4.54
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/black-forest-labs/flux-3.1-image.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Black Forest Labs’ December 3 release and availability announcement",
+          "url": "https://bfl.ai/blog/flux-3-1",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Black Forest Labs’ responsible AI development policy",
+          "url": "https://bfl.ai/legal/responsible-ai-development-policy",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "fal API documentation for FLUX 3.1 Image",
+          "url": "https://fal.ai/models/blackforestlabs/flux-3.1/text-to-image/api",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://bfl.ai/blog/flux-3-1",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
     },
     {
@@ -15286,6 +15815,134 @@
       "verified_at": "2026-09-30"
     },
     {
+      "id": "model-google-gemini-4-neon",
+      "source_id": "google/gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-neon",
+      "description": "The November 18 Gemini 4 release served through Google’s Gemini API. It accepts multiple input formats, returns text, and has a documented stable API identifier. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini 4 Neon",
+        "description": "Google's Gemini 4 model for fast, frontier-level coding, knowledge work and science workflows, with four thinking levels and a 1M-token context window",
+        "family": "gemini",
+        "release_date": "2026-11-18",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-03",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Gemini API Additional Terms apply to use of Google’s Gemini API and Google AI Studio, incorporating the Google APIs Terms of Service.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "The Gemini API Additional Terms apply to use of Google’s Gemini API and Google AI Studio, incorporating the Google APIs Terms of Service.",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the gemini-4-neon model release. Google AI Studio and the Gemini app are service and product access surfaces. Gemini 4 Argon, Carbon, Hydrogen, and Live are distinct releases.",
+      "strengths": [
+        "Google publishes the stable model identifier, supported inputs, and API constraints.",
+        "The dated DeepMind model card describes the release and its relationship to earlier Gemini 4 models."
+      ],
+      "tradeoffs": [
+        "The developer API lists Neon on its paid tier. The reviewed distribution path requires managed access.",
+        "Google publishes no downloadable Neon weights in the reviewed documentation."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 4.52
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/google/gemini-4-neon.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-neon",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Google’s November 18 release announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and carried-forward threshold assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "CCL",
+          "domains": [
+            "bio_chem",
+            "cyber"
+          ],
+          "determination": "precautionary",
+          "scope": "deployment",
+          "statement": "CCL cannot be ruled out (carried forward from Argon). We continue to deploy mitigations.",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+          "verified_at": "2026-12-04",
+          "research_confidence": "high",
+          "content_sha256": "c9446b81242a2a2b196e023b7e637397ba4cbc7f2e44ce59362b51d36b345cf4"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-google-deep-research-preview-04-2026",
       "source_id": "google/deep-research-preview-04-2026",
       "name": "Gemini Deep Research Preview",
@@ -21036,6 +21693,122 @@
       ],
       "metadata_verified_at": "2026-10-06",
       "verified_at": "2026-12-02"
+    },
+    {
+      "id": "model-minimax-minimax-m4",
+      "source_id": "minimax/MiniMax-M4",
+      "name": "MiniMax M4",
+      "developer": "MiniMax",
+      "url": "https://www.minimax.io/blog/m4",
+      "description": "The December 3 MiniMax flagship, available through the MiniMax API for multimodal inputs and text generation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "MiniMax-M4",
+        "description": "MiniMax flagship natively multimodal model for long-horizon coding and agentic tasks",
+        "family": "minimax-m",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-MiniMax-Platform-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The MiniMax Open Platform Terms govern the hosted MiniMax API path and its use restrictions.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-MiniMax-Platform-Terms",
+          "scope": "The MiniMax Open Platform Terms govern the hosted MiniMax API path and its use restrictions.",
+          "kind": "web_terms",
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the December 3 MiniMax-M4 release documented in the MiniMax Open Platform. MiniMax Code is a separate product. The announcement describes the weight release as future work after evaluation.",
+      "strengths": [
+        "MiniMax documents the exact API model ID and describes text, image, and video input on its developer platform.",
+        "The release announcement distinguishes current API availability from its plan to publish weights later."
+      ],
+      "tradeoffs": [
+        "No usable weight artifact or weight license is documented for this release as reviewed.",
+        "The Open Platform lists the named model ID without a dated snapshot or retirement commitment."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 6,
+        "documentation_provenance": 8,
+        "overall": 4.14
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/minimax/MiniMax-M4.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://www.minimax.io/blog/m4",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "MiniMax Open Platform model list",
+          "url": "https://platform.minimax.io/docs/guides/models-intro",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "MiniMax’s official M4 technical report repository",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.minimax.io/blog/m4",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
     },
     {
       "id": "model-minimax-minimax-m1",
@@ -32967,6 +33740,282 @@
       ]
     },
     {
+      "id": "model-openai-gpt-6-2-astra",
+      "source_id": "openai/gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "description": "OpenAI’s November 17 flagship GPT-6.2 release for demanding reasoning and professional work, accepting text and images and returning text through a managed API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GPT-6.2 Astra",
+        "description": "A frontier reasoning model for coding, computer use, and professional work such as slides, spreadsheets, and documents.",
+        "family": "gpt-astra",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The OpenAI Services Agreement governs business and developer access through OpenAI’s API and incorporates applicable service terms. Azure Foundry is a separately governed service.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "The OpenAI Services Agreement governs business and developer access through OpenAI’s API and incorporates applicable service terms. Azure Foundry is a separately governed service.",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the November 17, 2026 API release named gpt-6.2-astra. OpenAI documents the model ID, while Azure Foundry lists version 2026-11-17. The ChatGPT deployment, later GPT-6.2 revisions in ChatGPT, and healthcare variants have distinct access and deployment boundaries.",
+      "strengths": [
+        "OpenAI identifies the model and both supported API surfaces in its dated release documentation.",
+        "Microsoft Foundry lists the corresponding November 17 model version as a separate managed route."
+      ],
+      "tradeoffs": [
+        "The reviewed distribution paths are managed services. OpenAI publishes no downloadable weights for the release.",
+        "Foundry region and deployment options are governed by Microsoft. The dated Foundry version is specific to that host."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 4.68
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/openai/gpt-6.2-astra.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI launch announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI API release changelog",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI system card for the two API releases",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft Foundry model and version catalog",
+          "url": "https://learn.microsoft.com/en-gb/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "Critical",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Based on our evaluations, we have determined that GPT-6.2 Astra and GPT-6.2 Sol both meet the Critical threshold for Cybersecurity capabilities.",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+          "verified_at": "2026-12-04",
+          "research_confidence": "high",
+          "content_sha256": "a90c0544d522271011f24a6b22c5f6c24cd8d75ef801b94cfa34ed9078c1ea30"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-openai-gpt-6-2-sol",
+      "source_id": "openai/gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "description": "OpenAI’s November 17 GPT-6.2 release for everyday coding and multi-step work, accepting text and images and returning text through a managed API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GPT-6.2 Sol",
+        "description": "An efficient reasoning model for everyday work, multistep agentic workflows, and coding.",
+        "family": "gpt-sol",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The OpenAI Services Agreement governs business and developer access through OpenAI’s API and incorporates applicable service terms. Azure Foundry is a separately governed service.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "The OpenAI Services Agreement governs business and developer access through OpenAI’s API and incorporates applicable service terms. Azure Foundry is a separately governed service.",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the November 17, 2026 API release named gpt-6.2-sol. OpenAI documents the model ID, while Azure Foundry lists version 2026-11-17. The ChatGPT deployment, later GPT-6.2 revisions in ChatGPT, and healthcare variants have distinct access and deployment boundaries.",
+      "strengths": [
+        "OpenAI identifies the model and both supported API surfaces in its dated release documentation.",
+        "Microsoft Foundry lists the corresponding November 17 model version as a separate managed route."
+      ],
+      "tradeoffs": [
+        "The reviewed distribution paths are managed services. OpenAI publishes no downloadable weights for the release.",
+        "Foundry region and deployment options are governed by Microsoft. The dated Foundry version is specific to that host."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 4.68
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/openai/gpt-6.2-sol.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI launch announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI API release changelog",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI system card for the two API releases",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft Foundry model and version catalog",
+          "url": "https://learn.microsoft.com/en-gb/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "Critical",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Based on our evaluations, we have determined that GPT-6.2 Astra and GPT-6.2 Sol both meet the Critical threshold for Cybersecurity capabilities.",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+          "verified_at": "2026-12-04",
+          "research_confidence": "high",
+          "content_sha256": "a90c0544d522271011f24a6b22c5f6c24cd8d75ef801b94cfa34ed9078c1ea30"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-04"
+    },
+    {
       "id": "model-openai-gpt-audio",
       "source_id": null,
       "name": "GPT-Audio",
@@ -42776,6 +43825,125 @@
         }
       ],
       "metadata_verified_at": "2026-09-12",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-zhipuai-glm-5-4",
+      "source_id": "zhipuai/glm-5.4",
+      "name": "GLM-5.4",
+      "developer": "Z.ai",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "description": "Z.ai’s November flagship GLM release for multimodal input and text output, served through the glm-5.4 model ID. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GLM-5.4",
+        "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
+        "family": "glm",
+        "release_date": "2026-11-23",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-ZAI-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Z.ai’s Terms of Use and Additional Terms for API Services govern managed access to glm-5.4 through the Z.ai platform.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ZAI-API-Terms",
+          "scope": "Z.ai’s Terms of Use and Additional Terms for API Services govern managed access to glm-5.4 through the Z.ai platform.",
+          "kind": "web_terms",
+          "url": "https://docs.z.ai/legal-agreement/terms-of-use",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "access_boundary": "The record covers the managed GLM-5.4 release documented by Z.ai and Mistral. Independent hosting has separate service terms. GLM-5.3 and its published weights carry their own license and distribution boundary.",
+      "strengths": [
+        "Z.ai names the glm-5.4 identifier and publishes supported input formats, API details, and Coding Plan availability.",
+        "Mistral documents a separately operated model endpoint for this release."
+      ],
+      "tradeoffs": [
+        "The Z.ai documentation establishes managed access and does not publish GLM-5.4 weights or a downloadable artifact license.",
+        "The developer docs give a model identifier and do not provide a fixed dated API snapshot or a retirement date."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 6,
+        "documentation_provenance": 8,
+        "overall": 4.42
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/421259b972fee4fe90a778a44727d3778f059678/models/zhipuai/glm-5.4.toml",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Official release or model documentation",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Z.ai API and Coding Plan service terms",
+          "url": "https://docs.z.ai/legal-agreement/terms-of-use",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral model documentation for its GLM-5.4 serving route",
+          "url": "https://docs.mistral.ai/models/zai-glm-5-4",
+          "verified_at": "2026-12-04"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4",
+          "verified_at": "2026-12-04",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
     },
     {

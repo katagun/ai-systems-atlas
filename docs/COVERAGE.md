@@ -29,13 +29,13 @@ systems: 283
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 383
+model_releases: 392
 models_dev_source_records: 1056
-model_candidates: 614
+model_candidates: 604
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 75 covering 383 releases
+labs: 75 covering 392 releases
 robots: 17
 ```
 
@@ -44,6 +44,10 @@ The block is the only place these counts are written down: a second copy is a se
 ## Coverage signals (editorial)
 
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
+
+### Major model releases
+
+The 2026-12-04 catch-up batch reviewed GPT-6.2 Astra and Sol, Claude Fable 5.2 and Haiku 5.5, Gemini 4 Neon, Qwen4-Max, GLM-5.4, MiniMax M4, and FLUX 3.1 Image. These records cover available managed access. The MiniMax announcement describes a future weight release. Alibaba's retired Qwen4-Max preview points to the current release in the unpublished dispositions file. The batch records first-party sources and access scores under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
 
 ### Model license evidence
 

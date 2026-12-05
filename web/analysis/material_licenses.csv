@@ -43,6 +43,7 @@ models,model-alibaba-qwen3-embedding-8b,Apache-2.0,verified
 models,model-alibaba-qwen3-max-2026-01-23,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwen3-next-80b-a3b-instruct,Apache-2.0,verified
 models,model-alibaba-qwen3-next-80b-a3b-thinking,Apache-2.0,verified
+models,model-alibaba-qwen4-max,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwq-32b,Apache-2.0,verified
 models,model-alibaba-qwq-plus,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-amazon-nova-2-lite,LicenseRef-AWS-Service-Terms,verified
@@ -51,7 +52,9 @@ models,model-amazon-nova-micro,LicenseRef-AWS-Service-Terms,verified
 models,model-amazon-nova-pro,LicenseRef-AWS-Service-Terms,verified
 models,model-anthropic-claude-fable-5,LicenseRef-Anthropic-Commercial-Terms,verified
 models,model-anthropic-claude-fable-5-1,LicenseRef-Anthropic-Commercial-Terms,verified
+models,model-anthropic-claude-fable-5-2,LicenseRef-Anthropic-Commercial-Terms,verified
 models,model-anthropic-claude-haiku-4-5,LicenseRef-Anthropic-Commercial-Terms,verified
+models,model-anthropic-claude-haiku-5-5,LicenseRef-Anthropic-Commercial-Terms,verified
 models,model-anthropic-claude-mythos-5,LicenseRef-Anthropic-Commercial-Terms,verified
 models,model-anthropic-claude-mythos-5-1,LicenseRef-Anthropic-Commercial-Terms,verified
 models,model-anthropic-claude-opus-4-5-20251101,LicenseRef-Anthropic-Commercial-Terms,verified
@@ -72,6 +75,7 @@ models,model-arcee-ai-trinity-nano-preview,LicenseRef-OpenMDW-1.1,verified
 models,model-baai-bge-m3,MIT,verified
 models,model-baidu-ernie-4-5-21b-a3b,Apache-2.0,verified
 models,model-bfl-flux-2-dev,LicenseRef-FLUX-Dev-Non-Commercial-2.0,verified
+models,model-black-forest-labs-flux-3-1-image,LicenseRef-BFL-FLUX-API-Terms,verified
 models,model-bytedance-seed-seed-1-6,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-1-6-flash,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-1-6-vision,LicenseRef-Proprietary,verified
@@ -157,6 +161,7 @@ models,model-google-gemini-3-pro-image,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-3-pro-image-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-3-pro-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-4-argon,LicenseRef-Gemini-API-Terms,verified
+models,model-google-gemini-4-neon,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-robotics-er-1-6-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemma-2-27b-it,LicenseRef-Gemma-Prohibited-Use-Policy,verified
 models,model-google-gemma-2-27b-it,LicenseRef-Gemma-Terms-of-Use,verified
@@ -227,6 +232,7 @@ models,model-minimax-minimax-m2-5,LicenseRef-MiniMax-M2.5-Model,verified
 models,model-minimax-minimax-m2-5,LicenseRef-MiniMax-M2.5-Modified-MIT,verified
 models,model-minimax-minimax-m2-7,LicenseRef-MiniMax-M2.7-License,verified
 models,model-minimax-minimax-m3,LicenseRef-MiniMax-M3-Community,verified
+models,model-minimax-minimax-m4,LicenseRef-MiniMax-Platform-Terms,verified
 models,model-mistral-codestral-22b-v0-1,LicenseRef-Mistral-Non-Production-License,verified
 models,model-mistral-codestral-2508,LicenseRef-Proprietary,verified
 models,model-mistral-devstral-2512,LicenseRef-Mistral-Modified-MIT,verified
@@ -334,6 +340,8 @@ models,model-openai-gpt-5-mini,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-5-nano,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-5-pro,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-1-sol,LicenseRef-OpenAI-Services-Agreement,verified
+models,model-openai-gpt-6-2-astra,LicenseRef-OpenAI-Services-Agreement,verified
+models,model-openai-gpt-6-2-sol,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-astra,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-luna,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-sol,LicenseRef-OpenAI-Services-Agreement,verified
@@ -440,6 +448,7 @@ models,model-zhipuai-glm-5-1,MIT,verified
 models,model-zhipuai-glm-5-2,MIT,verified
 models,model-zhipuai-glm-5-3,LicenseRef-GLM-5.3,verified
 models,model-zhipuai-glm-5-3-flash,MIT,verified
+models,model-zhipuai-glm-5-4,LicenseRef-ZAI-API-Terms,verified
 models,model-zhipuai-glm-5-turbo,LicenseRef-ZAI-API-Terms,verified
 models,model-zhipuai-glm-5v-turbo,LicenseRef-ZAI-API-Terms,verified
 models,model-zhipuai-glm-image,Apache-2.0,declared
