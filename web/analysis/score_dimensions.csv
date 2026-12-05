@@ -2048,6 +2048,13 @@ models,model-liquidai-lfm3-vl-2b,model_access,license_clarity,6.5
 models,model-liquidai-lfm3-vl-2b,model_access,lifecycle_transparency,8
 models,model-liquidai-lfm3-vl-2b,model_access,overall,7.88
 models,model-liquidai-lfm3-vl-2b,model_access,serving_reach,6.5
+models,model-magicpath-juice-1,model_access,artifact_availability,1
+models,model-magicpath-juice-1,model_access,deployment_portability,2
+models,model-magicpath-juice-1,model_access,documentation_provenance,8.5
+models,model-magicpath-juice-1,model_access,license_clarity,5
+models,model-magicpath-juice-1,model_access,lifecycle_transparency,8.5
+models,model-magicpath-juice-1,model_access,overall,4.87
+models,model-magicpath-juice-1,model_access,serving_reach,7
 models,model-meituan-longcat-2-0,model_access,artifact_availability,9
 models,model-meituan-longcat-2-0,model_access,deployment_portability,6
 models,model-meituan-longcat-2-0,model_access,documentation_provenance,8

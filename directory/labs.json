@@ -4847,6 +4847,64 @@
       "verified_at": "2026-12-05",
       "display_order": 980,
       "parent_organization": "Baseten Labs, Inc."
+    },
+    {
+      "id": "lab-magicpath",
+      "name": "MagicPath",
+      "url": "https://www.magicpath.ai/",
+      "description": "AI design company whose Juice team publishes the Juice-1 design language model and its hosted developer platform. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "NewCompute, Inc. is the legal entity named in both the MagicPath and Juice service terms. Juice’s terms give a New York registration address. Juice publishes the model and operates the platform under its own brand.",
+      "catalog_names": [
+        "MagicPath"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://tryjuice.ai/platform/docs/generations"
+        },
+        {
+          "kind": "news",
+          "url": "https://tryjuice.ai/manifesto"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "MagicPath’s product and company site",
+          "url": "https://www.magicpath.ai/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "MagicPath service terms naming NewCompute, Inc.",
+          "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=f25195ef-bf63-48c0-b780-fc93bd67577a",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Juice service terms naming the operator and registration address",
+          "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=1e08137b-14ce-4590-83c6-56be20b453a6",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Juice’s model launch and research preview",
+          "url": "https://tryjuice.ai/manifesto",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Juice Platform model list",
+          "url": "https://tryjuice.ai/platform/docs/generations",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 990
     }
   ],
   "updated_at": "2026-12-05"

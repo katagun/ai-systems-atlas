@@ -2245,6 +2245,11 @@
       "id": "LicenseRef-Baseten-Terms-and-Conditions",
       "name": "Baseten Terms and Conditions",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Juice-Terms-of-Service",
+      "name": "Juice Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
