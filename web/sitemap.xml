@@ -119,6 +119,7 @@
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-mixedbread-ai/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-moonshot-ai/</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-motif-technologies/</loc><lastmod>2026-09-25</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/labs/lab-nace-ai/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-naiveai/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-nous-research/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-nvidia/</loc><lastmod>2026-09-25</lastmod></url>
@@ -148,6 +149,7 @@
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-subquadratic/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-swiss-ai-initiative/</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-tencent/</loc><lastmod>2026-09-25</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/labs/lab-tether-ai-research/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-thinking-machines-lab/</loc><lastmod>2026-09-25</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-tii/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-trendyol/</loc><lastmod>2026-09-25</lastmod></url>
@@ -179,6 +181,9 @@
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/web-llm/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/xinference/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-169pi-alpie-seed/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-molmoweb2-27b/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-molmoweb2-4b/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-molmoweb2-9b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmo-3-1-32b-think/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai21-jamba-large/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai21-jamba-mini/</loc><lastmod>2026-09-22</lastmod></url>
@@ -471,6 +476,7 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-moonshotai-kimi-k3-1-pro/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-moonshotai-kimi-k3/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-motif-technologies-motif-3/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-nace-ai-drex-max-v1-2/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-naiveai-naive-n0-5-flash/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nousresearch-hermes-4-405b/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-llama-3-1-nemotron-70b-instruct/</loc><lastmod>2026-09-18</lastmod></url>
@@ -479,8 +485,12 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-llama-3-3-nemotron-super-49b-v1-5/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-llama-3-3-nemotron-super-49b-v1/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-llama-nemotron-embed-1b-v2/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-5-bolt-74b-a9b/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-5-bolt-e2b/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-5-bolt-e4b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-5-content-safety/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-5-lightning/</loc><lastmod>2026-09-18</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-5-super-vl-120b-a12b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-content-safety/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-nano-30b-a3b/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning/</loc><lastmod>2026-09-18</lastmod></url>
@@ -560,6 +570,8 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-poolside-laguna-xs-2-1/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-poolside-laguna-xs-2/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-prism-ml-ternary-bonsai-2-27b/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-qvac-visionpsy2-490m/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-qvac-visionpsy2-850m/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-radixark-daisyrose-27b/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-recursive-flint/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-reflection-beam/</loc><lastmod>2026-12-02</lastmod></url>

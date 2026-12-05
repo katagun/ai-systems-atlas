@@ -108,6 +108,7 @@ labs,lab-mistral-ai,reviewed,Mistral AI,ai_company,,,2026-09-25
 labs,lab-mixedbread-ai,reviewed,Mixedbread,ai_company,,,2026-10-03
 labs,lab-moonshot-ai,reviewed,Moonshot AI,ai_company,,,2026-09-25
 labs,lab-motif-technologies,reviewed,Motif Technologies,ai_company,,,2026-09-25
+labs,lab-nace-ai,reviewed,Nace.AI,ai_company,,,2026-12-05
 labs,lab-naiveai,reviewed,NaiveAI,ai_company,,,2026-12-05
 labs,lab-nous-research,reviewed,Nous Research,ai_company,,,2026-10-13
 labs,lab-nvidia,reviewed,NVIDIA,technology_company,,,2026-09-25
@@ -137,6 +138,7 @@ labs,lab-stepfun,reviewed,StepFun,ai_company,,,2026-10-03
 labs,lab-subquadratic,reviewed,Subquadratic,ai_company,,,2026-12-04
 labs,lab-swiss-ai-initiative,reviewed,Swiss AI Initiative,public_research,,,2026-09-25
 labs,lab-tencent,reviewed,Tencent,technology_company,,,2026-09-25
+labs,lab-tether-ai-research,reviewed,Tether AI Research,ai_company,,,2026-12-05
 labs,lab-thinking-machines-lab,reviewed,Thinking Machines Lab,ai_company,,,2026-09-25
 labs,lab-tii,reviewed,Technology Innovation Institute,public_research,,,2026-10-13
 labs,lab-trendyol,reviewed,Trendyol,technology_company,,,2026-09-25
@@ -152,6 +154,9 @@ labs,lab-xiaomi,reviewed,Xiaomi,technology_company,,,2026-09-25
 labs,lab-z-ai,reviewed,Z.ai,ai_company,,,2026-09-25
 models,model-169pi-alpie-seed,reviewed,Alpie Seed,multimodal_language_model,,,2026-12-04
 models,model-abacusai-dracarys-llama-3-1-70b-instruct,imported_source,Dracarys Llama 3.1 70B Instruct,,,abacusai/dracarys-llama-3.1-70b-instruct,
+models,model-ai2-molmoweb2-27b,reviewed,MolmoWeb 2 27B,multimodal_language_model,,,2026-12-05
+models,model-ai2-molmoweb2-4b,reviewed,MolmoWeb 2 4B,multimodal_language_model,,,2026-12-05
+models,model-ai2-molmoweb2-9b,reviewed,MolmoWeb 2 9B,multimodal_language_model,,,2026-12-05
 models,model-ai2-olmo-3-1-32b-think,reviewed,Olmo 3.1 32B Think,language_model,,,2026-12-04
 models,model-ai21-jamba-large,reviewed,Jamba Large 1.6,language_model,,ai21/jamba-large,2026-09-22
 models,model-ai21-jamba-mini,reviewed,Jamba Mini 1.6,language_model,,ai21/jamba-mini,2026-09-22
@@ -862,6 +867,7 @@ models,model-morph-reflex,imported_source,Reflex,,,morph/reflex,
 models,model-motif-technologies-motif-3,reviewed,Motif 3,language_model,,motif-technologies/motif-3,2026-12-04
 models,model-nace-ai-drex-max,imported_source,Drex Max,,,nace-ai/drex-max,
 models,model-nace-ai-drex-max-finance,imported_source,Drex Max Finance,,,nace-ai/drex-max-finance,
+models,model-nace-ai-drex-max-v1-2,reviewed,Drex Max v1.2,judgment_model,,,2026-12-05
 models,model-nace-ai-drex-v1-5,imported_source,Drex 1.5,,,nace-ai/drex-v1.5,
 models,model-nace-ai-drex-v2-0,imported_source,Drex 2.0,,,nace-ai/drex-v2.0,
 models,model-naiveai-naive-n0-5-flash,reviewed,Naive-N0.5-Flash,language_model,,,2026-12-05
@@ -884,7 +890,9 @@ models,model-nvidia-llama-nemotron-embed-vl-1b-v2,imported_source,Llama Nemotron
 models,model-nvidia-llama-nemotron-rerank-vl-1b-v2,imported_source,Llama Nemotron Rerank VL 1B v2,,,nvidia/llama-nemotron-rerank-vl-1b-v2,
 models,model-nvidia-mistral-nemotron,imported_source,Mistral Nemotron,,,nvidia/mistral-nemotron,
 models,model-nvidia-nemotron-3-5-asr-streaming-multilingual-0-6b,imported_source,Nemotron 3.5 ASR Streaming Multilingual 0.6B,,,nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b,
-models,model-nvidia-nemotron-3-5-bolt-e4b,imported_source,Nemotron 3.5 Bolt E4B,,,nvidia/nemotron-3.5-bolt-e4b,
+models,model-nvidia-nemotron-3-5-bolt-74b-a9b,reviewed,Nemotron 3.5 Bolt 74B A9B,multimodal_language_model,,,2026-12-05
+models,model-nvidia-nemotron-3-5-bolt-e2b,reviewed,Nemotron 3.5 Bolt E2B,language_model,,,2026-12-05
+models,model-nvidia-nemotron-3-5-bolt-e4b,reviewed,Nemotron 3.5 Bolt E4B,language_model,,nvidia/nemotron-3.5-bolt-e4b,2026-12-05
 models,model-nvidia-nemotron-3-5-content-safety,reviewed,Nemotron 3.5 Content Safety,multimodal_language_model,,nvidia/nemotron-3.5-content-safety,2026-09-18
 models,model-nvidia-nemotron-3-5-embed-1b,imported_source,Nemotron 3.5 Embed 1B,,,nvidia/nemotron-3.5-embed-1b,
 models,model-nvidia-nemotron-3-5-embed-8b,imported_source,Nemotron 3.5 Embed 8B,,,nvidia/nemotron-3.5-embed-8b,
@@ -892,7 +900,7 @@ models,model-nvidia-nemotron-3-5-lightning,reviewed,Nemotron 3.5 Lightning 30B A
 models,model-nvidia-nemotron-3-5-rerank-1b,imported_source,Nemotron 3.5 Rerank 1B,,,nvidia/nemotron-3.5-rerank-1b,
 models,model-nvidia-nemotron-3-5-rerank-8b,imported_source,Nemotron 3.5 Rerank 8B,,,nvidia/nemotron-3.5-rerank-8b,
 models,model-nvidia-nemotron-3-5-super-120b-a12b,imported_source,Nemotron 3.5 Super 120B A12B,,,nvidia/nemotron-3.5-super-120b-a12b,
-models,model-nvidia-nemotron-3-5-super-vl-120b-a12b,imported_source,Nemotron 3.5 Super VL 120B A12B,,,nvidia/nemotron-3.5-super-vl-120b-a12b,
+models,model-nvidia-nemotron-3-5-super-vl-120b-a12b,reviewed,Nemotron 3.5 Super VL 120B A12B,multimodal_language_model,,nvidia/nemotron-3.5-super-vl-120b-a12b,2026-12-05
 models,model-nvidia-nemotron-3-5-transcribe-30b-a4b,imported_source,Nemotron 3.5 Transcribe,,,nvidia/nemotron-3.5-transcribe-30b-a4b,
 models,model-nvidia-nemotron-3-content-safety,reviewed,Nemotron 3 Content Safety,multimodal_language_model,,nvidia/nemotron-3-content-safety,2026-09-18
 models,model-nvidia-nemotron-3-embed-1b,imported_source,Nemotron 3 Embed 1B,,,nvidia/nemotron-3-embed-1b,
@@ -1051,6 +1059,8 @@ models,model-pruna-p-image-edit,imported_source,P-Image-Edit,,,pruna/p-image-edi
 models,model-pruna-p-image-edit-lora,imported_source,P-Image-Edit-LoRA,,,pruna/p-image-edit-lora,
 models,model-quiverai-arrow-2,imported_source,Arrow 2,,,quiverai/arrow-2,
 models,model-quiverai-arrow-2-telos,imported_source,Arrow 2 Telos,,,quiverai/arrow-2-telos,
+models,model-qvac-visionpsy2-490m,reviewed,VisionPsy2-490M,multimodal_language_model,,,2026-12-05
+models,model-qvac-visionpsy2-850m,reviewed,VisionPsy2-850M,multimodal_language_model,,,2026-12-05
 models,model-radixark-daisyrose-27b,reviewed,DaisyRose-27B,multimodal_language_model,,radixark/daisyrose-27b,2026-12-04
 models,model-recraft-recraft-creative-upscale,imported_source,Recraft Creative Upscale,,,recraft/recraft-creative-upscale,
 models,model-recraft-recraft-crisp-upscale,imported_source,Recraft Crisp Upscale,,,recraft/recraft-crisp-upscale,

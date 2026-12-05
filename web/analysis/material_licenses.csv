@@ -1,5 +1,8 @@
 collection,record_id,license_id,license_review_status
 models,model-169pi-alpie-seed,Apache-2.0,declared
+models,model-ai2-molmoweb2-27b,Apache-2.0,verified
+models,model-ai2-molmoweb2-4b,Apache-2.0,verified
+models,model-ai2-molmoweb2-9b,Apache-2.0,verified
 models,model-ai2-olmo-3-1-32b-think,Apache-2.0,verified
 models,model-ai21-jamba-large,LicenseRef-Jamba-Open-Model-License,verified
 models,model-ai21-jamba-mini,LicenseRef-Jamba-Open-Model-License,verified
@@ -345,6 +348,7 @@ models,model-moonshotai-kimi-k3,LicenseRef-Kimi-K3-License,verified
 models,model-moonshotai-kimi-k3-1-pro,LicenseRef-Kimi-K3-1-Pro-License,verified
 models,model-moonshotai-kimi-k3-1-pro,LicenseRef-Kimi-OpenPlatform-Terms,verified
 models,model-motif-technologies-motif-3,MIT,verified
+models,model-nace-ai-drex-max-v1-2,LicenseRef-Nace-AI-Terms-of-Service,verified
 models,model-naiveai-naive-n0-5-flash,MIT,verified
 models,model-nousresearch-hermes-4-405b,LicenseRef-Llama-3.1-AUP,verified
 models,model-nousresearch-hermes-4-405b,LicenseRef-Llama-3.1-Community,verified
@@ -366,8 +370,16 @@ models,model-nvidia-llama-3-3-nemotron-super-49b-v1-5,LicenseRef-NVIDIA-Open-Mod
 models,model-nvidia-llama-nemotron-embed-1b-v2,Apache-2.0,verified
 models,model-nvidia-llama-nemotron-embed-1b-v2,LicenseRef-Llama-3.2-Community,verified
 models,model-nvidia-llama-nemotron-embed-1b-v2,LicenseRef-NVIDIA-Open-Model,verified
+models,model-nvidia-nemotron-3-5-bolt-74b-a9b,LicenseRef-OpenMDW-1.1,verified
+models,model-nvidia-nemotron-3-5-bolt-e2b,Apache-2.0,verified
+models,model-nvidia-nemotron-3-5-bolt-e2b,LicenseRef-OpenMDW-1.1,verified
+models,model-nvidia-nemotron-3-5-bolt-e4b,Apache-2.0,verified
+models,model-nvidia-nemotron-3-5-bolt-e4b,LicenseRef-NVIDIA-API-Trial-Terms,verified
+models,model-nvidia-nemotron-3-5-bolt-e4b,LicenseRef-OpenMDW-1.1,verified
 models,model-nvidia-nemotron-3-5-content-safety,LicenseRef-OpenMDW-1.1,verified
 models,model-nvidia-nemotron-3-5-lightning,LicenseRef-OpenMDW-1.1,verified
+models,model-nvidia-nemotron-3-5-super-vl-120b-a12b,LicenseRef-NVIDIA-API-Trial-Terms,verified
+models,model-nvidia-nemotron-3-5-super-vl-120b-a12b,LicenseRef-OpenMDW-1.1,verified
 models,model-nvidia-nemotron-3-content-safety,LicenseRef-Gemma-Prohibited-Use-Policy,verified
 models,model-nvidia-nemotron-3-content-safety,LicenseRef-Gemma-Terms-of-Use,verified
 models,model-nvidia-nemotron-3-content-safety,LicenseRef-NVIDIA-Nemotron-Open-Model,verified
@@ -454,6 +466,8 @@ models,model-poolside-laguna-s-2-1,LicenseRef-OpenMDW-1.1,verified
 models,model-poolside-laguna-xs-2,Apache-2.0,verified
 models,model-poolside-laguna-xs-2-1,LicenseRef-OpenMDW-1.1,verified
 models,model-prism-ml-ternary-bonsai-2-27b,Apache-2.0,verified
+models,model-qvac-visionpsy2-490m,Apache-2.0,declared
+models,model-qvac-visionpsy2-850m,Apache-2.0,declared
 models,model-radixark-daisyrose-27b,Apache-2.0,verified
 models,model-recursive-flint,Apache-2.0,verified
 models,model-reflection-beam,Apache-2.0,verified

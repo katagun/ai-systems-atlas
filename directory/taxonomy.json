@@ -2250,6 +2250,16 @@
       "id": "LicenseRef-Juice-Terms-of-Service",
       "name": "Juice Terms of Service",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Nace-AI-Terms-of-Service",
+      "name": "Nace.AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-NVIDIA-API-Trial-Terms",
+      "name": "NVIDIA API Trial Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
