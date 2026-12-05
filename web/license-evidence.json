@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-02",
+  "verified_at": "2026-12-04",
   "policy": "Each project records scoped evidence for every declared license or commercial term; repository evidence pins the reviewed Git blob SHA.",
   "entries": [
     {
@@ -496,6 +496,20 @@
           "url": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md",
           "blob_sha": "645a5d67c6d1e16437bec850dad5bd3b6c81f77c",
           "immutable_url": "https://api.github.com/repos/anthropics/claude-code/git/blobs/645a5d67c6d1e16437bec850dad5bd3b6c81f77c"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Commercial use of the proprietary Claude Code distribution under the terms referenced by its repository license",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-04"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Commercial use of the proprietary Claude Code distribution under the terms referenced by its repository license",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-04"
         }
       ]
     },
@@ -615,7 +629,7 @@
       "items": [
         {
           "license_id": "Apache-2.0",
-          "scope": "repository",
+          "scope": "Apache-licensed Codex repository, including the CLI and app server",
           "kind": "git_blob",
           "path": "LICENSE",
           "url": "https://github.com/openai/codex/blob/main/LICENSE",
@@ -2446,7 +2460,7 @@
       "items": [
         {
           "license_id": "MIT",
-          "scope": "repository",
+          "scope": "MIT-licensed repository for the OpenCode coding agent and its shipped clients and service",
           "kind": "git_blob",
           "path": "LICENSE",
           "url": "https://github.com/anomalyco/opencode/blob/dev/LICENSE",

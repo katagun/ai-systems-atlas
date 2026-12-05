@@ -141,7 +141,7 @@ test("the local runtimes scope filters, sorts, and opens its own detail dialog",
   await setFilter(page, "runtimes", "type", "desktop_runner");
   await expect(names).toHaveCount(4);
   await setFilter(page, "runtimes", "accelerator", "vulkan");
-  await expect(names).toHaveText(["LM Studio"]);
+  await expect(names).toHaveText(["LM Studio", "Ollama"]);
 
   await clearFilters(page, "runtimes");
   await sortControl(page, "runtimes").selectOption("name");

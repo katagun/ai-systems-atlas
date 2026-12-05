@@ -3,24 +3,24 @@
   "inputs": {
     "inference-services.json": "ee50776f1e37af5a49f4afa1032b9cbc3e27dbf9cf45fd223d461ceeb1600945",
     "labs.json": "4be6337ab31d3cacdf239deefa85d02202f4af14949057bb874e92ab35142fd5",
-    "license-evidence.json": "e95249289366ff7512d158aca1f2330abc53f442ea870647df5f155ad56ad0ad",
-    "local-runtimes.json": "2b5aa3e7de3ca870b3d3255c78079554bccb6cd543f69578c08ca5beafd30d17",
+    "license-evidence.json": "6b0da0bec6644407a838decfcb932a36c9268ebd686714480fd24fe020c2853a",
+    "local-runtimes.json": "5ebbd9a8b93abce9ef3b3b188332cff08a8270af2da5780ea13c3b0172dfd9da",
     "models-dev.json": "592ec7458e5858d3e7f6a60c4b171137f3510041e24c697a8ad2bf10898979cc",
     "models.json": "9831a192a9d9bb9c51c4113812be982e91fa928032664c3688d6640da4718346",
     "packs.json": "d70c5cc5dd17e2cc1cfa3ebfa2557bd3b9770b9a6868027dda116e60f34b2b69",
-    "projects.json": "42e8c99fc914e04ee168838b4c8e2626507460cf47189319455e827383534a0d",
+    "projects.json": "745c67df93a743677df491bcdcba93a8f36cae00a1abb4591cea02a3e121b5bb",
     "robots.json": "c41118ab23fcdded68029b280cd1d9010b98ba7c9f8f37ad51614e02a1a39ea2",
     "specifications.json": "c69d59bb790aefaf4dc918f894c170b560ac8a74d35d91b147fc29509f4f2a04"
   },
-  "source_revision": "d6542e2948e6f97e1cf0706e601550ffeaa05d89",
+  "source_revision": "f7dd859d62e8ca1563c1d2c7f8764dd7b310616c",
   "tables": {
     "data_dictionary": {
       "rows": 37,
       "sha256": "e33c9b55336eeaf2a33d11bf31b3fd54a9b0c18ae4e49e597e0a5ca5fa22c437"
     },
     "evidence": {
-      "rows": 896,
-      "sha256": "db68b64e8f82d4cb09e7d82aad66375508c3c4d1f32ad0775a8eeb74512084d2"
+      "rows": 900,
+      "sha256": "d0242b604db887e4088f0aad731a76534a6361a306e773082c5180c354118eff"
     },
     "material_licenses": {
       "rows": 839,
@@ -32,11 +32,11 @@
     },
     "records": {
       "rows": 1563,
-      "sha256": "dbb5a77b97c7ee628dd67e0cf7fdcd5ee0ce879aa30dfb18640334a1877b083a"
+      "sha256": "fca8fa5ea66be630b4293cf12a55dfe1aee59aebbbfe273b12db65e3add9dc47"
     },
     "score_dimensions": {
       "rows": 5868,
-      "sha256": "8ce0293f6777189948534467177ccd4b20d0edf1242a1ea16e14751d5df2bd03"
+      "sha256": "409c3ac9456a35533b85b1f7ec08f3cb99f5f62a68913ddf2c5cdd21489cba93"
     }
   }
 }

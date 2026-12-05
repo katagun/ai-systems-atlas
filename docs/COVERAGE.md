@@ -49,6 +49,14 @@ Everything from here down is human-owned and is not generated. Where a sentence 
 
 The 2026-12-04 catch-up batch reviewed GPT-6.2 Astra and Sol, Claude Fable 5.2 and Haiku 5.5, Gemini 4 Neon, Qwen4-Max, GLM-5.4, MiniMax M4, and FLUX 3.1 Image. These records cover available managed access. The MiniMax announcement describes a future weight release. Alibaba's retired Qwen4-Max preview points to the current release in the unpublished dispositions file. The batch records first-party sources and access scores under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
 
+### Flagship coding systems
+
+The 2026-12-04 review updated Codex, Claude Code, and OpenCode. Codex's Apache license covers the CLI and app server. The Local-first badge now reflects the training data defaults for personal ChatGPT accounts. [Codex app server](https://learn.chatgpt.com/docs/app-server), [OpenAI data controls](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt).
+
+The Claude Code entry now includes its optional managed execution environment and distinguishes local transcripts from provider-side retention. [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web), [Anthropic data usage](https://code.claude.com/docs/en/data-usage).
+
+OpenCode's entry now covers its second-generation shared service and the browser built into its desktop client. [OpenCode service troubleshooting](https://opencode.ai/docs/troubleshooting/), [OpenCode desktop browser release](https://opencode.ai/changelog/v2.4.0).
+
 ### Model license evidence
 
 The 2026-12-04 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) migration batch re-read the 23 model license citations that pointed to mutable Hugging Face branches. The batch pinned 22 license-file citations by publisher commit and file SHA-256. GLM-Image now cites its pinned model card for the publisher's weight-license declarations and scopes the GitHub Apache 2.0 evidence to source code. The owner spot-checked GLM-Image, Gemma-SEA-LION-v4-27B-IT, and Altar-1 under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md). The broader review of declaration-only records remains in the backlog.

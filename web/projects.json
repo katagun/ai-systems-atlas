@@ -2471,12 +2471,12 @@
       "agent_relation": "agent_runtime",
       "status": "active",
       "license_review_status": "verified",
-      "verified_at": "2026-08-25",
+      "verified_at": "2026-12-04",
       "id": "claude-code",
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "description": "Proprietary Anthropic coding agent for terminal, IDE, GitHub, and programmatic workflows.",
+      "description": "Proprietary coding agent with a local terminal and IDE workflow, the Claude Agent SDK, and optional Anthropic-hosted cloud sessions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "coding_agent",
       "provider_relationship": "provider_native",
       "model_backends": [
@@ -2497,7 +2497,7 @@
         "versioned",
         "consolidation"
       ],
-      "canonical_data": "local working tree, project instructions, and resumable Claude Code sessions",
+      "canonical_data": "local working tree, CLAUDE.md instructions, and resumable session transcripts",
       "deployment": [
         "desktop",
         "ide_extension",
@@ -2528,7 +2528,7 @@
       "stars": 158083,
       "stars_verified_at": "2026-12-04",
       "historical_stars": null,
-      "current_repo_note": "The public repository is canonical, but the operational distribution remains proprietary under Anthropic commercial terms.",
+      "current_repo_note": "Anthropic publishes a proprietary license for the repository and points commercial use to its Commercial Terms of Service. Cloud sessions execute in an Anthropic-managed VM.",
       "pushed_at": "2026-12-04T01:30:03Z",
       "forks": 25173,
       "open_issues": 15966,
@@ -2546,15 +2546,15 @@
         "overall": 8.67
       },
       "strengths": [
-        "Strong repository-scale editing, shell use, and Git workflows",
-        "Granular permissions, hooks, MCP, subagents, and resumable sessions",
-        "Terminal, IDE, GitHub, and SDK surfaces"
+        "Documented permission rules, hooks, subagents, MCP, and resumable local sessions",
+        "Managed deployment options include Anthropic, Amazon Bedrock, Google Cloud, and Microsoft Foundry endpoints for Claude",
+        "Terminal, IDE, GitHub, and SDK surfaces support interactive and programmatic workflows"
       ],
       "weaknesses": [
-        "Operational implementation is proprietary and coupled to Anthropic models",
-        "Model processing is remote even though tools and files can remain local"
+        "Anthropic's supported deployments are built around Claude models. Local tool execution still sends prompts to the configured model provider.",
+        "Local clients store transcripts in plaintext. Anthropic retention and model-improvement use vary by plan and data settings, and cloud and Remote Control sessions have separate data flows."
       ],
-      "why_it_matters": "A major provider-native reference for controlled coding agents and the runtime exposed through Claude Agent SDKs.",
+      "why_it_matters": "A reference for administering a provider-native coding agent across a developer's machine and managed cloud sessions.",
       "research_confidence": "high",
       "licenses": [
         "LicenseRef-Proprietary"
@@ -2936,7 +2936,7 @@
       "name": "Codex",
       "repo": "openai/codex",
       "url": "https://github.com/openai/codex",
-      "description": "Local coding agent for reading, changing, and running code from the terminal.",
+      "description": "Open-source coding-agent engine and CLI with a local app server for client integrations and resumable coding sessions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "coding_agent",
       "secondary_roles": [],
       "agent_relation": "agent_runtime",
@@ -2954,10 +2954,8 @@
       "memory_lifecycle": [
         "versioned"
       ],
-      "canonical_data": "working tree and session state",
+      "canonical_data": "local working tree, project instructions, and persisted Codex threads",
       "deployment": [
-        "desktop",
-        "ide_extension",
         "local_cli"
       ],
       "agent_interfaces": [
@@ -2974,39 +2972,40 @@
         "shell_execution",
         "research",
         "multi_agent",
+        "persistent_state",
         "mcp"
       ],
-      "local_first": true,
+      "local_first": false,
       "human_editable": true,
       "provenance": "strong",
       "status": "active",
       "stars": 137313,
       "stars_verified_at": "2026-12-04",
       "historical_stars": null,
-      "current_repo_note": null,
+      "current_repo_note": "Reviewed scope is the Apache-licensed repository, including the CLI and app server. OpenAI's branded desktop and editor clients use the engine. The hosted task service is a separate boundary.",
       "score": {
         "task_reliability": 8.8,
         "tool_use": 9.0,
         "autonomy": 8.6,
         "human_control": 8.3,
         "observability_recovery": 8.2,
-        "data_sovereignty": 7.5,
-        "interoperability": 7.8,
+        "data_sovereignty": 7.0,
+        "interoperability": 8.3,
         "maturity": 8.7,
         "overall": 8.43
       },
       "strengths": [
-        "Strong repository-scale execution",
-        "Explicit approvals and sandboxing",
-        "Terminal, IDE, SDK, and MCP surfaces"
+        "Runs interactive and noninteractive coding workflows with local session persistence, workspace controls, and configurable approvals",
+        "The app server exposes thread history, approvals, and streamed agent events to clients",
+        "Supports MCP, project-level AGENTS.md instructions, and local model runtimes such as Ollama and LM Studio"
       ],
       "weaknesses": [
-        "Best experience depends on hosted models",
-        "Long autonomous runs still require review"
+        "Personal ChatGPT accounts enable training data sharing by default. Business workspaces, API organizations, and local model deployments have different data controls.",
+        "Model and feature availability depend on the selected backend. Some OpenAI integrations require ChatGPT sign-in."
       ],
-      "why_it_matters": "A reference implementation for controlled, tool-using coding agents.",
+      "why_it_matters": "A reference for embedding a local coding-agent engine in terminals, editors, and custom clients.",
       "research_confidence": "high",
-      "verified_at": "2026-08-23",
+      "verified_at": "2026-12-04",
       "pushed_at": "2026-12-04T14:11:13Z",
       "forks": 21748,
       "open_issues": 29502,
@@ -3016,7 +3015,11 @@
         "Apache-2.0"
       ],
       "source_model": "open_source",
-      "license_review_status": "verified"
+      "license_review_status": "verified",
+      "provider_relationship": "provider_native",
+      "model_backends": [
+        "openai"
+      ]
     },
     {
       "id": "continue",
@@ -12971,13 +12974,14 @@
       "name": "OpenCode",
       "repo": "anomalyco/opencode",
       "url": "https://github.com/anomalyco/opencode",
-      "description": "Provider-flexible open-source coding agent with terminal and desktop interfaces.",
+      "description": "Open-source coding agent with a shared session service, terminal and desktop clients, and replaceable model providers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "coding_agent",
       "secondary_roles": [],
       "agent_relation": "agent_runtime",
       "architectures": [
         "plain_files",
-        "event_log"
+        "event_log",
+        "relational_db"
       ],
       "retrieval_modes": [
         "keyword",
@@ -12989,7 +12993,7 @@
       "memory_lifecycle": [
         "versioned"
       ],
-      "canonical_data": "working tree and session state",
+      "canonical_data": "working tree, project instructions, the OpenCode session database, and the desktop browser profile when used",
       "deployment": [
         "desktop",
         "local_cli",
@@ -12998,7 +13002,8 @@
       "agent_interfaces": [
         "terminal",
         "ide",
-        "web_app"
+        "web_app",
+        "api_sdk"
       ],
       "execution_boundaries": [
         "host"
@@ -13006,7 +13011,9 @@
       "agent_capabilities": [
         "code_editing",
         "shell_execution",
+        "browser_control",
         "multi_agent",
+        "persistent_state",
         "mcp"
       ],
       "local_first": true,
@@ -13016,30 +13023,30 @@
       "stars": 230995,
       "stars_verified_at": "2026-12-04",
       "historical_stars": null,
-      "current_repo_note": null,
+      "current_repo_note": "Review covers OpenCode 2 and its self-operated service. Hosted OpenCode Console and model-access plans have separate service boundaries.",
       "score": {
         "task_reliability": 8.3,
         "tool_use": 8.7,
         "autonomy": 8.4,
         "human_control": 8.6,
-        "observability_recovery": 7.8,
+        "observability_recovery": 8.1,
         "data_sovereignty": 8.3,
         "interoperability": 9.0,
         "maturity": 8.2,
-        "overall": 8.4
+        "overall": 8.44
       },
       "strengths": [
-        "Strong model-provider portability",
-        "Multiple interfaces",
-        "Open extension surface"
+        "Hosted providers, compatible custom endpoints, and local runtimes can be selected through model and provider configuration",
+        "Terminal, desktop, and web clients connect to a shared service with persistent sessions on the machine running it",
+        "The desktop client includes a browser whose persistent profile and tabs can be used by the agent"
       ],
       "weaknesses": [
-        "Fast-moving interfaces can churn",
-        "Safety depends on configured tools and permissions"
+        "OpenCode 2 introduced service and configuration changes. The older hosted session-sharing links and commands were retired.",
+        "Tool permissions and the chosen provider's data policy determine what the agent can access and where requests go"
       ],
-      "why_it_matters": "A strong benchmark for provider-neutral coding-agent design.",
+      "why_it_matters": "Shows how a single self-operated coding-agent service can support multiple clients and model providers.",
       "research_confidence": "high",
-      "verified_at": "2026-08-23",
+      "verified_at": "2026-12-04",
       "pushed_at": "2026-12-04T14:06:47Z",
       "forks": 31560,
       "open_issues": 4167,
@@ -13049,7 +13056,15 @@
         "MIT"
       ],
       "source_model": "open_source",
-      "license_review_status": "verified"
+      "license_review_status": "verified",
+      "provider_relationship": "provider_agnostic",
+      "model_backends": [
+        "anthropic",
+        "openai",
+        "google",
+        "openai_compatible",
+        "local_runtime"
+      ]
     },
     {
       "id": "opencursor",
