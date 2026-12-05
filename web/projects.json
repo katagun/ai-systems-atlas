@@ -2554,7 +2554,7 @@
         "Anthropic's supported deployments are built around Claude models. Local tool execution still sends prompts to the configured model provider.",
         "Local clients store transcripts in plaintext. Anthropic retention and model-improvement use vary by plan and data settings, and cloud and Remote Control sessions have separate data flows."
       ],
-      "why_it_matters": "A reference for administering a provider-native coding agent across a developer's machine and managed cloud sessions.",
+      "why_it_matters": "A reference for administering a provider-native coding agent across a developer's machine and managed cloud sessions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "high",
       "licenses": [
         "LicenseRef-Proprietary"
@@ -3003,7 +3003,7 @@
         "Personal ChatGPT accounts enable training data sharing by default. Business workspaces, API organizations, and local model deployments have different data controls.",
         "Model and feature availability depend on the selected backend. Some OpenAI integrations require ChatGPT sign-in."
       ],
-      "why_it_matters": "A reference for embedding a local coding-agent engine in terminals, editors, and custom clients.",
+      "why_it_matters": "A reference for embedding a local coding-agent engine in terminals, editors, and custom clients. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "high",
       "verified_at": "2026-12-04",
       "pushed_at": "2026-12-04T14:11:13Z",
@@ -13044,7 +13044,7 @@
         "OpenCode 2 introduced service and configuration changes. The older hosted session-sharing links and commands were retired.",
         "Tool permissions and the chosen provider's data policy determine what the agent can access and where requests go"
       ],
-      "why_it_matters": "Shows how a single self-operated coding-agent service can support multiple clients and model providers.",
+      "why_it_matters": "Shows how a single self-operated coding-agent service can support multiple clients and model providers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "high",
       "verified_at": "2026-12-04",
       "pushed_at": "2026-12-04T14:06:47Z",
