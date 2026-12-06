@@ -2280,6 +2280,16 @@
       "id": "LicenseRef-DeepL-Pro-Voice-API-Terms",
       "name": "DeepL Pro and Voice API Terms",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Volcano-Engine-Ark-Terms",
+      "name": "Volcano Engine Ark Platform and Model Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-SenseTime-TokenPlan-Terms",
+      "name": "SenseTime TokenPlan User Agreement",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

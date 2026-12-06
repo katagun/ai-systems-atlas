@@ -247,6 +247,126 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-ai2-dr-tulu2-4b",
+      "source_id": null,
+      "name": "DR-Tulu2-4B",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "description": "Ai2’s 4B downloadable language model is post-trained for multi-step research and long-form answers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "DR-Tulu2-4B",
+        "description": "Ai2’s 4B downloadable language model is post-trained for multi-step research and long-form answers.",
+        "family": "dr-tulu",
+        "release_date": "2026-12-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/DR-Tulu2-4B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Ai2 licenses the checkpoint under Apache 2.0 and refers readers to its Responsible Use Guidelines for research and educational use.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Complete Apache 2.0 text linked by the publisher from the exact checkpoint’s model card",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The final DR-Tulu2-4B weights from Ai2’s December 1 release, based on Qwen3.5-4B. The weights are one component of the published research system.",
+      "strengths": [
+        "Ai2 publishes the final checkpoint and documents its Qwen3.5-4B lineage and training method",
+        "The model card documents a 128K-token training context and a text research interface"
+      ],
+      "tradeoffs": [
+        "An end-to-end research workflow requires a separate search environment or service",
+        "The publisher describes an English-language research use case"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 8.03
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated release announcement",
+          "url": "https://allenai.org/blog/dr-tulu2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint model card",
+          "url": "https://huggingface.co/allenai/DR-Tulu2-4B/blob/bde87918a2252548660c1ed7cdb46bc87fc341d9/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2 Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-ai2-molmoweb2-27b",
       "source_id": null,
       "name": "MolmoWeb 2 27B",
@@ -638,6 +758,671 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/allenai/molmoweb2_9B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-olmicro-1-4b-base",
+      "source_id": null,
+      "name": "Olmicro 1.4B Base",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/olmicro-1.4b-base",
+      "description": "Ai2’s 1.4B-parameter Olmicro base checkpoint is a compact text model built for language model research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Olmicro 1.4B Base",
+        "description": "Ai2’s 1.4B-parameter Olmicro base checkpoint is a compact text model built for language model research.",
+        "family": "olmicro",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/olmicro-1.4b-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Ai2 declares Apache 2.0 for this checkpoint and points to its Responsible Use Guidelines. The reviewed model repository carries a license declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher’s Apache 2.0 declaration for this exact final checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/allenai/olmicro-1.4b-base/blob/fa0993b51e6b1d0152332f4988edb7ddf9c66aeb/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final 1.4B base checkpoint in Ai2’s November 30 Olmicro release. Ai2 publishes intermediate training checkpoints on separate branches.",
+      "strengths": [
+        "Second-largest checkpoint and the smaller of the two billion-parameter sizes",
+        "The model configuration documents a 65,536-token context"
+      ],
+      "tradeoffs": [
+        "The base checkpoint is intended for research, continued training, and text completion",
+        "The reviewed distribution is the downloadable checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.72
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/olmicro-1.4b-base",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated Olmicro release",
+          "url": "https://allenai.org/blog/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s technical release guide",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint model card",
+          "url": "https://huggingface.co/allenai/olmicro-1.4b-base/blob/fa0993b51e6b1d0152332f4988edb7ddf9c66aeb/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned configuration for the final weights",
+          "url": "https://huggingface.co/allenai/olmicro-1.4b-base/blob/fa0993b51e6b1d0152332f4988edb7ddf9c66aeb/config.json",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2 Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/olmicro-1.4b-base",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-olmicro-2-7b-base",
+      "source_id": null,
+      "name": "Olmicro 2.7B Base",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
+      "description": "Ai2’s 2.7B-parameter Olmicro base checkpoint is a compact text model built for language model research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Olmicro 2.7B Base",
+        "description": "Ai2’s 2.7B-parameter Olmicro base checkpoint is a compact text model built for language model research.",
+        "family": "olmicro",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/olmicro-2.7b-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Ai2 declares Apache 2.0 for this checkpoint and points to its Responsible Use Guidelines. The reviewed model repository carries a license declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher’s Apache 2.0 declaration for this exact final checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final 2.7B base checkpoint in Ai2’s November 30 Olmicro release. Ai2 publishes intermediate training checkpoints on separate branches.",
+      "strengths": [
+        "Largest final checkpoint in the family, with the highest model memory requirement of the five",
+        "The model configuration documents a 65,536-token context"
+      ],
+      "tradeoffs": [
+        "The base checkpoint is intended for research, continued training, and text completion",
+        "The reviewed distribution is the downloadable checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.62
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated Olmicro release",
+          "url": "https://allenai.org/blog/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s technical release guide",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint model card",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned configuration for the final weights",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base/blob/7a7826f1f95306b8e8f11da69a4ae6905dceab89/config.json",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2 Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-olmicro-275m-base",
+      "source_id": null,
+      "name": "Olmicro 275M Base",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/olmicro-275m-base",
+      "description": "Ai2’s 275M-parameter Olmicro base checkpoint is a compact text model built for language model research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Olmicro 275M Base",
+        "description": "Ai2’s 275M-parameter Olmicro base checkpoint is a compact text model built for language model research.",
+        "family": "olmicro",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/olmicro-275m-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Ai2 declares Apache 2.0 for this checkpoint and points to its Responsible Use Guidelines. The reviewed model repository carries a license declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher’s Apache 2.0 declaration for this exact final checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/allenai/olmicro-275m-base/blob/04437a6ce781aa9fbd3063f74d372cf7e1999c06/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final 275M base checkpoint in Ai2’s November 30 Olmicro release. Ai2 publishes intermediate training checkpoints on separate branches.",
+      "strengths": [
+        "Smallest checkpoint in the family, with the lowest model memory requirement of the five",
+        "The model configuration documents a 65,536-token context"
+      ],
+      "tradeoffs": [
+        "The base checkpoint is intended for research, continued training, and text completion",
+        "The reviewed distribution is the downloadable checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 9.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.82
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/olmicro-275m-base",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated Olmicro release",
+          "url": "https://allenai.org/blog/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s technical release guide",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint model card",
+          "url": "https://huggingface.co/allenai/olmicro-275m-base/blob/04437a6ce781aa9fbd3063f74d372cf7e1999c06/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned configuration for the final weights",
+          "url": "https://huggingface.co/allenai/olmicro-275m-base/blob/04437a6ce781aa9fbd3063f74d372cf7e1999c06/config.json",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2 Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/olmicro-275m-base",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-olmicro-450m-base",
+      "source_id": null,
+      "name": "Olmicro 450M Base",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/olmicro-450m-base",
+      "description": "Ai2’s 450M-parameter Olmicro base checkpoint is a compact text model built for language model research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Olmicro 450M Base",
+        "description": "Ai2’s 450M-parameter Olmicro base checkpoint is a compact text model built for language model research.",
+        "family": "olmicro",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/olmicro-450m-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Ai2 declares Apache 2.0 for this checkpoint and points to its Responsible Use Guidelines. The reviewed model repository carries a license declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher’s Apache 2.0 declaration for this exact final checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/allenai/olmicro-450m-base/blob/24b0186980af347b9bad0ffc5b43363fef50892b/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final 450M base checkpoint in Ai2’s November 30 Olmicro release. Ai2 publishes intermediate training checkpoints on separate branches.",
+      "strengths": [
+        "Second-smallest checkpoint, for experiments between the 275M and 810M sizes",
+        "The model configuration documents a 65,536-token context"
+      ],
+      "tradeoffs": [
+        "The base checkpoint is intended for research, continued training, and text completion",
+        "The reviewed distribution is the downloadable checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 9.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.82
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/olmicro-450m-base",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated Olmicro release",
+          "url": "https://allenai.org/blog/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s technical release guide",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint model card",
+          "url": "https://huggingface.co/allenai/olmicro-450m-base/blob/24b0186980af347b9bad0ffc5b43363fef50892b/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned configuration for the final weights",
+          "url": "https://huggingface.co/allenai/olmicro-450m-base/blob/24b0186980af347b9bad0ffc5b43363fef50892b/config.json",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2 Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/olmicro-450m-base",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-olmicro-810m-base",
+      "source_id": null,
+      "name": "Olmicro 810M Base",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/olmicro-810m-base",
+      "description": "Ai2’s 810M-parameter Olmicro base checkpoint is a compact text model built for language model research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Olmicro 810M Base",
+        "description": "Ai2’s 810M-parameter Olmicro base checkpoint is a compact text model built for language model research.",
+        "family": "olmicro",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/olmicro-810m-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Ai2 declares Apache 2.0 for this checkpoint and points to its Responsible Use Guidelines. The reviewed model repository carries a license declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher’s Apache 2.0 declaration for this exact final checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/allenai/olmicro-810m-base/blob/20b0f7e2f60945e1c301a59587f093e934395854/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The final 810M base checkpoint in Ai2’s November 30 Olmicro release. Ai2 publishes intermediate training checkpoints on separate branches.",
+      "strengths": [
+        "Middle checkpoint in the family’s five-size release",
+        "The model configuration documents a 65,536-token context"
+      ],
+      "tradeoffs": [
+        "The base checkpoint is intended for research, continued training, and text completion",
+        "The reviewed distribution is the downloadable checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.72
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/olmicro-810m-base",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated Olmicro release",
+          "url": "https://allenai.org/blog/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s technical release guide",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint model card",
+          "url": "https://huggingface.co/allenai/olmicro-810m-base/blob/20b0f7e2f60945e1c301a59587f093e934395854/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned configuration for the final weights",
+          "url": "https://huggingface.co/allenai/olmicro-810m-base/blob/20b0f7e2f60945e1c301a59587f093e934395854/config.json",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2 Responsible Use Guidelines",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/olmicro-810m-base",
           "verified_at": "2026-12-05",
           "research_confidence": "medium"
         }
@@ -10986,6 +11771,325 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-bytedance-seed-seedance-2-5",
+      "source_id": "bytedance-seed/seedance-2.5",
+      "name": "Seedance 2.5",
+      "developer": "ByteDance Seed",
+      "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+      "description": "ByteDance Seed’s Seedance 2.5 generates video with synchronized audio and can edit or extend clips using multimodal references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Seedance 2.5",
+        "description": "ByteDance multimodal audio-video model with up to 30-second single-pass generation, multi-round extension, reference inputs and timestamp-level editing.",
+        "family": "seedance",
+        "release_date": "2026-07-31",
+        "last_updated": "2026-10-04",
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Volcano-Engine-Ark-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The reviewed mainland Ark API route is governed by Volcano Engine platform, Doubao model, and incorporated service terms. Customer orders may add conditions.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine Ark platform-specific terms for the mainland China API",
+          "kind": "web_terms",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-platform-terms.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "First-party Doubao model service agreement",
+          "kind": "web_terms",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/doubao-model-service-agreement.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine service terms incorporated in the Ark agreement",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-termsof-service?lang=zh",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine product and service agreement incorporated in the Ark terms",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine privacy policy incorporated in the Ark agreement",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy?lang=zh",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine Ark breach-of-contract rules for model usage",
+          "kind": "web_terms",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/breach-of-contract-rules.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Seedance 2.5 release served by the mainland China Volcano Engine Ark API as doubao-seedance-2-5-260628. Ark documents 4–30 second output per generation.",
+      "strengths": [
+        "Ark documents up to 50 combined image, video, and audio references within the limits for each modality",
+        "Ark documents support for video editing, extension, and synchronized audio generation"
+      ],
+      "tradeoffs": [
+        "Ark lists 4K as the highest output resolution for this endpoint",
+        "Hosted access is subject to account permissions and mainland Ark terms"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 4.91
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine’s release-specific capability matrix and exact Ark model ID",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine Ark model catalog",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine Ark release changelog",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/bytedance-seed/seedance-2.5.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-bytedance-seed-seedance-2-5-flash",
+      "source_id": "bytedance-seed/seedance-2.5-flash",
+      "name": "Seedance 2.5 Flash",
+      "developer": "ByteDance Seed",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5.md",
+      "description": "ByteDance Seed’s Seedance 2.5 Flash generates video with synchronized audio and can edit or extend clips using multimodal references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Seedance 2.5 Flash",
+        "description": "Faster, lower-cost Seedance 2.5 variant for up to 30-second video generation, editing and extension from text, image, video and audio references.",
+        "family": "seedance-flash",
+        "release_date": "2026-11-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Volcano-Engine-Ark-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The reviewed mainland Ark API route is governed by Volcano Engine platform, Doubao model, and incorporated service terms. Customer orders may add conditions.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine Ark platform-specific terms for the mainland China API",
+          "kind": "web_terms",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-platform-terms.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "First-party Doubao model service agreement",
+          "kind": "web_terms",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/doubao-model-service-agreement.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine service terms incorporated in the Ark agreement",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-termsof-service?lang=zh",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine product and service agreement incorporated in the Ark terms",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine privacy policy incorporated in the Ark agreement",
+          "kind": "web_terms",
+          "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy?lang=zh",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Volcano-Engine-Ark-Terms",
+          "scope": "Volcano Engine Ark breach-of-contract rules for model usage",
+          "kind": "web_terms",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/breach-of-contract-rules.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Seedance 2.5 Flash release served by the mainland China Volcano Engine Ark API as doubao-seedance-2-5-flash-261115. Ark documents 4–30 second output per generation.",
+      "strengths": [
+        "Ark documents up to 20 combined image, video, and audio references within the limits for each modality",
+        "Ark documents support for video editing, extension, and synchronized audio generation"
+      ],
+      "tradeoffs": [
+        "Ark lists 720p as the highest output resolution for this endpoint and reserves draft mode for the standard release",
+        "Hosted access is subject to account permissions and mainland Ark terms"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 4.91
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine Ark model catalog",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Volcano Engine Ark release changelog",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/b65289972e4eb3638d1f877368e393de480d066c/models/bytedance-seed/seedance-2.5-flash.toml",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5.md",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-bytedance-seed-ui-tars-1-5-7b",
@@ -31375,6 +32479,133 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-mistral-mistral-multimodal-embed-1b",
+      "source_id": null,
+      "name": "Clipstral",
+      "developer": "Mistral AI",
+      "url": "https://docs.mistral.ai/models/mistral-multimodal-embed",
+      "description": "Mistral AI’s Clipstral maps images, video, and multilingual text into a shared embedding space for retrieval and classification. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Mistral Multimodal Embed",
+        "description": "Mistral AI’s Clipstral maps images, video, and multilingual text into a shared embedding space for retrieval and classification.",
+        "family": "mistral-multimodal-embed",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Mistral AI ships Apache 2.0 license text with the downloadable model.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Apache 2.0 license in the exact Clipstral weights repository",
+          "kind": "hub_blob",
+          "repo": "mistralai/Mistral-Multimodal-Embed-1B",
+          "revision": "bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff/LICENSE",
+          "immutable_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/resolve/bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff/LICENSE",
+          "content_sha256": "56c6305bcec42b766e93e39d38cdce24f61588719afee085d86c0fa741c20a61",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 30 Clipstral v1.0 release, also called Mistral Multimodal Embed. Its publisher weights are named Mistral-Multimodal-Embed-1B.",
+      "strengths": [
+        "Mistral documents shared 1,024-dimensional vectors for image, video, and multilingual text inputs",
+        "The exact checkpoint and its Apache license are available from Mistral AI"
+      ],
+      "tradeoffs": [
+        "The output is a vector for use in a downstream index or application",
+        "Local deployment has to account for the size and resolution of visual inputs"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.27
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://docs.mistral.ai/models/mistral-multimodal-embed",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral AI’s dated release",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Mistral’s exact model entry in its AI governance center",
+          "url": "https://legal.mistral.ai/ai-governance/models/mistral-mutlimodal-embed/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff/README.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-mistral-codestral-2508",
       "source_id": null,
       "name": "Codestral 25.08",
@@ -48238,6 +49469,378 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-sensenova-sensenova-6-8-flash",
+      "source_id": null,
+      "name": "SenseNova 6.8 Flash",
+      "developer": "SenseTime",
+      "url": "https://sensetime.com/en/news/sensenova-6-8-flash-release-20261103-1421",
+      "description": "SenseNova 6.8 Flash is SenseTime’s hosted multimodal language model for interpreting images and generating text for office and design tasks. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "SenseNova 6.8 Flash",
+        "description": "SenseNova 6.8 Flash is SenseTime’s hosted multimodal language model for interpreting images and generating text for office and design tasks.",
+        "family": "sensenova-6.8",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-SenseTime-TokenPlan-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "SenseTime TokenPlan’s user agreement and privacy policy govern this API route. Account permissions and any purchase terms apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-SenseTime-TokenPlan-Terms",
+          "scope": "SenseTime TokenPlan user agreement explicitly covering both reviewed model IDs",
+          "kind": "web_terms",
+          "url": "https://token.sensetime.com/docs/guides/agreement/user",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-SenseTime-TokenPlan-Terms",
+          "scope": "Privacy policy incorporated into the TokenPlan agreement",
+          "kind": "web_terms",
+          "url": "https://token.sensetime.com/docs/guides/agreement/policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The official SenseNova 6.8 Flash release made available in November through SenseTime TokenPlan as sensenova-6.8-flash. TokenPlan lists a separate Flash Lite endpoint.",
+      "strengths": [
+        "TokenPlan documents chat with text and image inputs for the exact Flash ID",
+        "SenseTime describes using outputs in office and design workflows, including presentation and web artifacts"
+      ],
+      "tradeoffs": [
+        "API permissions and available interfaces depend on the TokenPlan account",
+        "Rendered office and design artifacts can depend on the application and its tools"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 4.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://sensetime.com/en/news/sensenova-6-8-flash-release-20261103-1421",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "SenseTime’s mainland release announcement",
+          "url": "https://sensetime.com/cn/news/sensenova-6-8-flash-release-20261103-1421",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact TokenPlan model ID",
+          "url": "https://token.sensetime.com/docs/guides/account/model-list",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact chat API and supported text and image inputs",
+          "url": "https://token.sensetime.com/docs/api-reference/endpoint/llm/chat",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://token.sensetime.com/docs/guides/account/model-list",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-sensenova-sensenova-u1-6-8b-mot",
+      "source_id": null,
+      "name": "SenseNova U1.6",
+      "developer": "SenseTime",
+      "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+      "description": "SenseTime’s open-weight U1.6 model generates, edits, and interprets images with one checkpoint. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "SenseNova U1.6",
+        "description": "SenseTime’s open-weight U1.6 model generates, edits, and interprets images with one checkpoint.",
+        "family": "sensenova-u",
+        "release_date": "2026-11-24",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image",
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "SenseTime publishes the checkpoint and its license file under Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Apache 2.0 license served in the exact SenseNova U1.6 weight repository",
+          "kind": "hub_blob",
+          "repo": "sensenova/SenseNova-U1.6-8B-MoT",
+          "revision": "e90ed88a9645ce5a416f70c1322103db70377dfe",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/blob/e90ed88a9645ce5a416f70c1322103db70377dfe/LICENSE",
+          "immutable_url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/resolve/e90ed88a9645ce5a416f70c1322103db70377dfe/LICENSE",
+          "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The original 8B sharded BF16 checkpoint in SenseTime’s November 24 U1.6 release. The release also provides adapters and repackaged or quantized weights for this checkpoint.",
+      "strengths": [
+        "The same checkpoint handles text-to-image generation, image edits, and image understanding",
+        "The publisher shows native self-correction for text in generated graphics"
+      ],
+      "tradeoffs": [
+        "Full BF16 deployment requires local accelerator capacity",
+        "The model card identifies limitations with dense text, layout, and some fine visual details"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.07
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "SenseTime’s dated U1.6 release",
+          "url": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Official SenseNova U repository and release notes",
+          "url": "https://github.com/OpenSenseNova/SenseNova-U1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned checkpoint card and artifact boundaries",
+          "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/blob/e90ed88a9645ce5a416f70c1322103db70377dfe/README.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-sensenova-sensenova-u1-6-lite",
+      "source_id": null,
+      "name": "SenseNova U1.6 Lite",
+      "developer": "SenseTime",
+      "url": "https://sensenova.ai/u1-6-lite",
+      "description": "SenseNova U1.6 Lite is SenseTime’s hosted image generation release for illustration, posters, and other design work. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "SenseNova U1.6 Lite",
+        "description": "SenseNova U1.6 Lite is SenseTime’s hosted image generation release for illustration, posters, and other design work.",
+        "family": "sensenova-u",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-SenseTime-TokenPlan-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "SenseTime TokenPlan’s user agreement and privacy policy govern this API route. Account permissions and any purchase terms apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-SenseTime-TokenPlan-Terms",
+          "scope": "SenseTime TokenPlan user agreement explicitly covering both reviewed model IDs",
+          "kind": "web_terms",
+          "url": "https://token.sensetime.com/docs/guides/agreement/user",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-SenseTime-TokenPlan-Terms",
+          "scope": "Privacy policy incorporated into the TokenPlan agreement",
+          "kind": "web_terms",
+          "url": "https://token.sensetime.com/docs/guides/agreement/policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The hosted image generation model exposed by SenseTime TokenPlan as sensenova-u1.6-lite. SenseTime documented the Lite service as available in its November 24 announcement.",
+      "strengths": [
+        "SenseTime publishes an exact image-generation model ID and dedicated product page",
+        "The publisher demonstrates iterative self-correction for generated designs"
+      ],
+      "tradeoffs": [
+        "TokenPlan model access depends on account permissions",
+        "The reviewed route is the hosted image-generation API"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 4.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://sensenova.ai/u1-6-lite",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "SenseTime’s U1.6 announcement identifying the hosted Lite model",
+          "url": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact TokenPlan model ID",
+          "url": "https://token.sensetime.com/docs/guides/account/model-list",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "TokenPlan image generation guide",
+          "url": "https://token.sensetime.com/docs/guides/image/overview",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://token.sensetime.com/docs/guides/account/model-list",
           "verified_at": "2026-12-05",
           "research_confidence": "medium"
         }

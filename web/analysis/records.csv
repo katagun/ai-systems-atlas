@@ -134,6 +134,7 @@ labs,lab-sakana-ai,reviewed,Sakana AI,ai_company,,,2026-09-28
 labs,lab-salesforce,reviewed,Salesforce,technology_company,,,2026-12-05
 labs,lab-sarvam-ai,reviewed,Sarvam AI,ai_company,,,2026-12-05
 labs,lab-seekr-technologies,reviewed,Seekr Technologies,ai_company,,,2026-10-12
+labs,lab-sensetime,reviewed,SenseTime,ai_company,,,2026-12-05
 labs,lab-shanghai-ai-laboratory,reviewed,Shanghai AI Laboratory,public_research,,,2026-10-13
 labs,lab-stanford-nlp,reviewed,Stanford NLP Group,public_research,,,2026-09-29
 labs,lab-stepfun,reviewed,StepFun,ai_company,,,2026-10-03
@@ -156,9 +157,15 @@ labs,lab-xiaomi,reviewed,Xiaomi,technology_company,,,2026-09-25
 labs,lab-z-ai,reviewed,Z.ai,ai_company,,,2026-09-25
 models,model-169pi-alpie-seed,reviewed,Alpie Seed,multimodal_language_model,,,2026-12-04
 models,model-abacusai-dracarys-llama-3-1-70b-instruct,imported_source,Dracarys Llama 3.1 70B Instruct,,,abacusai/dracarys-llama-3.1-70b-instruct,
+models,model-ai2-dr-tulu2-4b,reviewed,DR-Tulu2-4B,language_model,,,2026-12-05
 models,model-ai2-molmoweb2-27b,reviewed,MolmoWeb 2 27B,multimodal_language_model,,,2026-12-05
 models,model-ai2-molmoweb2-4b,reviewed,MolmoWeb 2 4B,multimodal_language_model,,,2026-12-05
 models,model-ai2-molmoweb2-9b,reviewed,MolmoWeb 2 9B,multimodal_language_model,,,2026-12-05
+models,model-ai2-olmicro-1-4b-base,reviewed,Olmicro 1.4B Base,language_model,,,2026-12-05
+models,model-ai2-olmicro-2-7b-base,reviewed,Olmicro 2.7B Base,language_model,,,2026-12-05
+models,model-ai2-olmicro-275m-base,reviewed,Olmicro 275M Base,language_model,,,2026-12-05
+models,model-ai2-olmicro-450m-base,reviewed,Olmicro 450M Base,language_model,,,2026-12-05
+models,model-ai2-olmicro-810m-base,reviewed,Olmicro 810M Base,language_model,,,2026-12-05
 models,model-ai2-olmo-3-1-32b-think,reviewed,Olmo 3.1 32B Think,language_model,,,2026-12-04
 models,model-ai21-jamba-large,reviewed,Jamba Large 1.6,language_model,,ai21/jamba-large,2026-09-22
 models,model-ai21-jamba-mini,reviewed,Jamba Mini 1.6,language_model,,ai21/jamba-mini,2026-09-22
@@ -398,8 +405,8 @@ models,model-bytedance-seed-seedance-1-5-pro,imported_source,Seedance 1.5 Pro,,,
 models,model-bytedance-seed-seedance-2-0,imported_source,Seedance 2.0,,,bytedance-seed/seedance-2.0,
 models,model-bytedance-seed-seedance-2-0-fast,imported_source,Seedance 2.0 Fast,,,bytedance-seed/seedance-2.0-fast,
 models,model-bytedance-seed-seedance-2-0-mini,imported_source,Seedance 2.0 Mini,,,bytedance-seed/seedance-2.0-mini,
-models,model-bytedance-seed-seedance-2-5,imported_source,Seedance 2.5,,,bytedance-seed/seedance-2.5,
-models,model-bytedance-seed-seedance-2-5-flash,imported_source,Seedance 2.5 Flash,,,bytedance-seed/seedance-2.5-flash,
+models,model-bytedance-seed-seedance-2-5,reviewed,Seedance 2.5,video_generation_model,,bytedance-seed/seedance-2.5,2026-12-05
+models,model-bytedance-seed-seedance-2-5-flash,reviewed,Seedance 2.5 Flash,video_generation_model,,bytedance-seed/seedance-2.5-flash,2026-12-05
 models,model-bytedance-seed-seedream-4-5,imported_source,Seedream 4.5,,,bytedance-seed/seedream-4.5,
 models,model-bytedance-seed-seedream-5-0-flash,imported_source,Seedream 5.0 Flash,,,bytedance-seed/seedream-5.0-flash,
 models,model-bytedance-seed-seedream-5-0-lite,imported_source,Seedream 5.0 Lite,,,bytedance-seed/seedream-5.0-lite,
@@ -828,6 +835,7 @@ models,model-mistral-mistral-medium-3-1,reviewed,Mistral Medium 3.1,multimodal_l
 models,model-mistral-mistral-medium-3-5,imported_source,Mistral Medium 3.5,,,mistral/mistral-medium-3-5,
 models,model-mistral-mistral-medium-latest,imported_source,Mistral Medium (latest),,,mistral/mistral-medium-latest,
 models,model-mistral-mistral-moderation-2603,imported_source,Mistral Moderation 26.03,,,mistral/mistral-moderation-2603,
+models,model-mistral-mistral-multimodal-embed-1b,reviewed,Clipstral,embedding_model,,,2026-12-05
 models,model-mistral-mistral-nemo,reviewed,Mistral Nemo,language_model,,mistral/mistral-nemo,2026-09-18
 models,model-mistral-mistral-ocr-2512,imported_source,Mistral OCR 3,,,mistral/mistral-ocr-2512,
 models,model-mistral-mistral-ocr-4-1,imported_source,Mistral OCR 4.1,,,mistral/mistral-ocr-4-1,
@@ -1120,6 +1128,9 @@ models,model-sarvam-sarvam-105b,imported_source,Sarvam 105B,,,sarvam/sarvam-105b
 models,model-sarvam-sarvam-105b-1711,reviewed,Sarvam-105B-1711,language_model,,,2026-12-05
 models,model-sarvam-sarvam-prism,imported_source,Sarvam Prism,,,sarvam/sarvam-prism,
 models,model-sdaia-allam-2-7b,imported_source,ALLaM-2-7b,,,sdaia/allam-2-7b,
+models,model-sensenova-sensenova-6-8-flash,reviewed,SenseNova 6.8 Flash,multimodal_language_model,,,2026-12-05
+models,model-sensenova-sensenova-u1-6-8b-mot,reviewed,SenseNova U1.6,image_generation_model,,,2026-12-05
+models,model-sensenova-sensenova-u1-6-lite,reviewed,SenseNova U1.6 Lite,image_generation_model,,,2026-12-05
 models,model-sentence-transformers-all-minilm-l12-v2,imported_source,all-MiniLM-L12-v2,,,sentence-transformers/all-minilm-l12-v2,
 models,model-sentence-transformers-all-minilm-l6-v2,imported_source,all-MiniLM-L6-v2,,,sentence-transformers/all-minilm-l6-v2,
 models,model-sentence-transformers-all-mpnet-base-v2,imported_source,all-mpnet-base-v2,,,sentence-transformers/all-mpnet-base-v2,

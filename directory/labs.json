@@ -5166,6 +5166,90 @@
       ],
       "verified_at": "2026-12-05",
       "display_order": 1030
+    },
+    {
+      "id": "lab-sensetime",
+      "name": "SenseTime",
+      "url": "https://www.sensetime.com/en/",
+      "description": "AI company that develops the SenseNova model families and publishes both downloadable checkpoints and hosted developer APIs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "SenseTime Group Inc. is incorporated in the Cayman Islands. Its 2026 interim report identifies a mainland head office in Shanghai and a Hong Kong head office. Shanghai SenseTime Intelligent Technology Co., Ltd. operates the reviewed TokenPlan API. SenseTime publishes the downloadable releases through OpenSenseNova and its sensenova Hugging Face organization.",
+      "catalog_names": [
+        "SenseTime"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://token.sensetime.com/docs/guides/account/model-list"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/OpenSenseNova"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/sensenova"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.sensetime.com/en/news"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "SenseTime’s corporate profile",
+          "url": "https://www.sensetime.com/en/about",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "SenseTime Group interim report, corporate information and head offices",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300702.pdf#page=4",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "TokenPlan agreement identifying the operator",
+          "url": "https://token.sensetime.com/docs/guides/agreement/user",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher source-code organization",
+          "url": "https://github.com/OpenSenseNova",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model organization",
+          "url": "https://huggingface.co/sensenova",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "SenseTime’s U1.6 release",
+          "url": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "SenseTime’s 6.8 Flash release",
+          "url": "https://sensetime.com/en/news/sensenova-6-8-flash-release-20261103-1421",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "TokenPlan model catalog",
+          "url": "https://token.sensetime.com/docs/guides/account/model-list",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "verified_at": "2026-12-05",
+      "display_order": 1040
     }
   ],
   "updated_at": "2026-12-05"
