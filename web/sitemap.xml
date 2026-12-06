@@ -145,6 +145,7 @@
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-salesforce/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-sarvam-ai/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-seekr-technologies/</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/labs/lab-sensetime/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-shanghai-ai-laboratory/</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-stanford-nlp/</loc><lastmod>2026-09-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/labs/lab-stepfun/</loc><lastmod>2026-10-03</lastmod></url>
@@ -183,9 +184,15 @@
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/web-llm/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/local-runtimes/xinference/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-169pi-alpie-seed/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-dr-tulu2-4b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-molmoweb2-27b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-molmoweb2-4b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-molmoweb2-9b/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmicro-1-4b-base/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmicro-2-7b-base/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmicro-275m-base/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmicro-450m-base/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmicro-810m-base/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai2-olmo-3-1-32b-think/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai21-jamba-large/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-ai21-jamba-mini/</loc><lastmod>2026-09-22</lastmod></url>
@@ -277,6 +284,8 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-2-0-pro/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-2-1-pro/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seed-2-1-turbo/</loc><lastmod>2026-09-18</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seedance-2-5-flash/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-seedance-2-5/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-bytedance-seed-ui-tars-1-5-7b/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-cognition-swe-2-1/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-cohere-c4ai-aya-expanse-32b/</loc><lastmod>2026-09-16</lastmod></url>
@@ -465,6 +474,7 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-medium-2505/</loc><lastmod>2026-09-16</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-medium-2604/</loc><lastmod>2026-09-11</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-medium-3-1/</loc><lastmod>2026-10-06</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-multimodal-embed-1b/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-nemo/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-small-24b-instruct-2501/</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-mistral-mistral-small-2506/</loc><lastmod>2026-09-16</lastmod></url>
@@ -589,6 +599,9 @@
   <url><loc>https://peacefulcoexistance.com/records/models/model-sakana-sakana-namazu-v1-0/</loc><lastmod>2026-09-28</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-salesforce-sov-omni-1-mini/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-sarvam-sarvam-105b-1711/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-sensenova-sensenova-6-8-flash/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-sensenova-sensenova-u1-6-8b-mot/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://peacefulcoexistance.com/records/models/model-sensenova-sensenova-u1-6-lite/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-stepfun-step-3-5-flash/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-stepfun-step-3-7-flash/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://peacefulcoexistance.com/records/models/model-stepfun-step-5-preview/</loc><lastmod>2026-09-22</lastmod></url>

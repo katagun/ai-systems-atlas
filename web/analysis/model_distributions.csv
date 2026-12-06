@@ -1,8 +1,14 @@
 record_id,distribution_mode
 model-169pi-alpie-seed,downloadable_weights
+model-ai2-dr-tulu2-4b,downloadable_weights
 model-ai2-molmoweb2-27b,downloadable_weights
 model-ai2-molmoweb2-4b,downloadable_weights
 model-ai2-molmoweb2-9b,downloadable_weights
+model-ai2-olmicro-1-4b-base,downloadable_weights
+model-ai2-olmicro-2-7b-base,downloadable_weights
+model-ai2-olmicro-275m-base,downloadable_weights
+model-ai2-olmicro-450m-base,downloadable_weights
+model-ai2-olmicro-810m-base,downloadable_weights
 model-ai2-olmo-3-1-32b-think,downloadable_weights
 model-ai21-jamba-large,downloadable_weights
 model-ai21-jamba-mini,downloadable_weights
@@ -151,6 +157,8 @@ model-bytedance-seed-seed-2-0-mini,developer_api
 model-bytedance-seed-seed-2-0-pro,developer_api
 model-bytedance-seed-seed-2-1-pro,developer_api
 model-bytedance-seed-seed-2-1-turbo,developer_api
+model-bytedance-seed-seedance-2-5,developer_api
+model-bytedance-seed-seedance-2-5-flash,developer_api
 model-bytedance-seed-ui-tars-1-5-7b,downloadable_weights
 model-cognition-swe-2-1,developer_application
 model-cohere-c4ai-aya-expanse-32b,developer_api
@@ -410,6 +418,7 @@ model-mistral-mistral-medium-2604,developer_api
 model-mistral-mistral-medium-2604,downloadable_weights
 model-mistral-mistral-medium-2604,third_party_hosting
 model-mistral-mistral-medium-3-1,developer_api
+model-mistral-mistral-multimodal-embed-1b,downloadable_weights
 model-mistral-mistral-nemo,developer_api
 model-mistral-mistral-nemo,downloadable_weights
 model-mistral-mistral-nemo,third_party_hosting
@@ -597,6 +606,9 @@ model-sakana-sakana-namazu-v1-0,third_party_hosting
 model-salesforce-sov-omni-1-mini,downloadable_weights
 model-sarvam-sarvam-105b-1711,developer_api
 model-sarvam-sarvam-105b-1711,downloadable_weights
+model-sensenova-sensenova-6-8-flash,developer_api
+model-sensenova-sensenova-u1-6-8b-mot,downloadable_weights
+model-sensenova-sensenova-u1-6-lite,developer_api
 model-stepfun-step-3-5-flash,developer_api
 model-stepfun-step-3-5-flash,downloadable_weights
 model-stepfun-step-3-7-flash,developer_api
