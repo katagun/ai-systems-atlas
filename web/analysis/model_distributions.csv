@@ -152,6 +152,7 @@ model-bytedance-seed-seed-2-0-pro,developer_api
 model-bytedance-seed-seed-2-1-pro,developer_api
 model-bytedance-seed-seed-2-1-turbo,developer_api
 model-bytedance-seed-ui-tars-1-5-7b,downloadable_weights
+model-cognition-swe-2-1,developer_application
 model-cohere-c4ai-aya-expanse-32b,developer_api
 model-cohere-c4ai-aya-expanse-32b,downloadable_weights
 model-cohere-c4ai-aya-expanse-8b,downloadable_weights
@@ -180,6 +181,7 @@ model-cohere-command-r7b-arabic-02-2025,developer_api
 model-cohere-command-r7b-arabic-02-2025,downloadable_weights
 model-cohere-north-mini-code-1-0,developer_api
 model-cohere-north-mini-code-1-0,downloadable_weights
+model-deepl-aure-v2,developer_api
 model-deepreinforce-ornith-1-0-35b,downloadable_weights
 model-deepreinforce-ornith-1-0-397b,downloadable_weights
 model-deepreinforce-ornith-1-0-9b,downloadable_weights
@@ -277,6 +279,10 @@ model-ibm-granite-4-h-micro,third_party_hosting
 model-ibm-granite-4-h-small,developer_api
 model-ibm-granite-4-h-small,downloadable_weights
 model-ibm-granite-4-h-small,third_party_hosting
+model-ibm-granite-docling-v2-2b,downloadable_weights
+model-ibm-granite-docling-v2-500m,downloadable_weights
+model-ibm-granite-embedding-748m-vision-r2,downloadable_weights
+model-ibm-granite-vision-5-0-4b,downloadable_weights
 model-ifm-jais-3-0-9b,downloadable_weights
 model-ifm-jais-3-3-7b,downloadable_weights
 model-ifm-jais-3-32b,downloadable_weights
@@ -352,6 +358,8 @@ model-microsoft-mai-image-2-7,developer_api
 model-microsoft-mai-image-2-7,third_party_hosting
 model-microsoft-mai-image-2-7-flash,developer_api
 model-microsoft-mai-image-2-7-flash,third_party_hosting
+model-microsoft-mai-realtime-1,developer_api
+model-microsoft-mai-realtime-1,developer_application
 model-microsoft-mai-transcribe-2-5,developer_api
 model-microsoft-mai-transcribe-2-5,third_party_hosting
 model-microsoft-phi-4,downloadable_weights
@@ -587,6 +595,8 @@ model-ricursiveai-ripple-65b-preview,third_party_hosting
 model-sakana-sakana-namazu-v1-0,developer_api
 model-sakana-sakana-namazu-v1-0,third_party_hosting
 model-salesforce-sov-omni-1-mini,downloadable_weights
+model-sarvam-sarvam-105b-1711,developer_api
+model-sarvam-sarvam-105b-1711,downloadable_weights
 model-stepfun-step-3-5-flash,developer_api
 model-stepfun-step-3-5-flash,downloadable_weights
 model-stepfun-step-3-7-flash,developer_api

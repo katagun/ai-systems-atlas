@@ -11093,6 +11093,129 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-cognition-swe-2-1",
+      "source_id": null,
+      "name": "SWE-2.1",
+      "developer": "Cognition",
+      "url": "https://cognition.com/blog/swe-2-1",
+      "description": "Cognition’s software-engineering language model is offered by name in the Devin product family. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "SWE-2.1",
+        "description": "Cognition’s software-engineering language model is offered by name in the Devin product family.",
+        "family": "swe",
+        "release_date": "2026-11-24",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Cognition-Platform-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Cognition’s Platform Terms of Service and incorporated Acceptable Use Policy govern Devin access. Separate enterprise agreements can apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Cognition-Platform-Terms",
+          "scope": "Cognition’s Devin application and CLI model access",
+          "kind": "web_terms",
+          "url": "https://cognition.com/legal/platform-terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Cognition-Platform-Terms",
+          "scope": "Acceptable Use Policy incorporated by Cognition’s platform terms",
+          "kind": "web_terms",
+          "url": "https://cognition.com/legal/acceptable-use-policy",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Cognition-Platform-Terms",
+          "scope": "Cognition’s enterprise access terms where separately contracted",
+          "kind": "web_terms",
+          "url": "https://cognition.com/legal/enterprise-terms-of-service",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The SWE-2.1 release Cognition announced on November 24 for Devin Desktop, Cloud, and CLI. Cognition describes Ultrafast as a faster serving mode for the same model.",
+      "strengths": [
+        "Cognition documents a separate SWE-2.1 release and lists multiple Devin surfaces that support it",
+        "Devin CLI documentation describes selection of the SWE model family in the model picker"
+      ],
+      "tradeoffs": [
+        "Reviewed access is through Cognition’s Devin products",
+        "The model is evaluated for software engineering, with results that vary by task and serving mode"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 5.5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 4.6
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://cognition.com/blog/swe-2-1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Cognition’s Devin CLI model selection documentation",
+          "url": "https://docs.devin.ai/cli/models",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Cognition’s Devin product documentation",
+          "url": "https://docs.devin.ai/get-started/devin-intro",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://cognition.com/blog/swe-2-1",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-cohere-command-a-03-2025",
       "source_id": "cohere/command-a-03-2025",
       "name": "Command A",
@@ -12665,6 +12788,135 @@
       ],
       "metadata_verified_at": "2026-09-16",
       "verified_at": "2026-09-16"
+    },
+    {
+      "id": "model-deepl-aure-v2",
+      "source_id": null,
+      "name": "Aure v2",
+      "developer": "DeepL",
+      "url": "https://www.deepl.com/en/press-release/aure-v2",
+      "description": "DeepL’s speech-to-speech model translates live spoken audio into synthesized speech. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Aure v2",
+        "description": "DeepL’s speech-to-speech model translates live spoken audio into synthesized speech.",
+        "family": "aure",
+        "release_date": "2026-11-26",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-DeepL-Pro-Voice-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Voice API is governed by the applicable DeepL agreement and published privacy terms. DeepL specifies the model’s access conditions in the Voice API documentation.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-DeepL-Pro-Voice-API-Terms",
+          "scope": "DeepL Pro Terms and Conditions, including the Voice API service specification",
+          "kind": "web_terms",
+          "url": "https://www.deepl.com/en/pro-license",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-DeepL-Pro-Voice-API-Terms",
+          "scope": "DeepL Enterprise Terms and Conditions where separately contracted",
+          "kind": "web_terms",
+          "url": "https://www.deepl.com/en/pro-license-enterprise",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-DeepL-Pro-Voice-API-Terms",
+          "scope": "DeepL’s published privacy terms for its services",
+          "kind": "web_terms",
+          "url": "https://www.deepl.com/en/privacy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The Aure v2 speech translation release announced November 26. The Voice API automatically routes eligible speaker-matched sessions to this model, using supported language pairs, an explicit source language, and the documented settings. Other Voice sessions may use standard translated speech.",
+      "strengths": [
+        "DeepL documents the exact eligibility conditions for automatically routing sessions to Aure v2",
+        "The Voice API describes streaming translated speech and DeepL lists supported languages"
+      ],
+      "tradeoffs": [
+        "Availability depends on API subscription and the session meeting the release’s eligibility rules",
+        "The reviewed release is exposed through a qualifying Voice API session"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 4.8
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://www.deepl.com/en/press-release/aure-v2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "DeepL’s exact description of Voice API routing to Aure v2",
+          "url": "https://developers.deepl.com/docs/voice/understanding-voice-sessions",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Audio session requirements for the Aure v2 route",
+          "url": "https://developers.deepl.com/docs/voice/voice-api-requirements",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "DeepL’s Aure speech model page",
+          "url": "https://www.deepl.com/en/products/voice/aure",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.deepl.com/en/press-release/aure-v2",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
     },
     {
       "id": "model-deepreinforce-ornith-1-0-35b",
@@ -21302,6 +21554,489 @@
       "verified_at": "2026-09-11"
     },
     {
+      "id": "model-ibm-granite-docling-v2-2b",
+      "source_id": null,
+      "name": "Granite Docling V2 2B",
+      "developer": "IBM",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+      "description": "IBM’s larger document model converts page images into structured Doclang text. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Granite Docling V2 2B",
+        "description": "IBM’s larger document model converts page images into structured Doclang text.",
+        "family": "granite-docling",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "IBM publishes this checkpoint under Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full license IBM links from the Granite Docling V2 2B weights card",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The open Granite Docling V2 2B checkpoint released on November 30. IBM’s hosted Docling V2 Flash variants have separate release boundaries.",
+      "strengths": [
+        "The 2B checkpoint handles document layout, reading order, tables, and inline math",
+        "IBM publishes the exact checkpoint, usage documentation, and deployment guidance"
+      ],
+      "tradeoffs": [
+        "The larger checkpoint uses more local memory than the 500M release",
+        "The reviewed route is the downloadable model checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 8.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "IBM’s dated document-model release",
+          "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact model-card revision and license scope",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b/blob/1188de9c73d1944d15bbd03ea8691fffe9d1ac09/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "IBM’s Docling V2 publisher release and output format",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ibm-granite-docling-v2-500m",
+      "source_id": null,
+      "name": "Granite Docling V2 500M",
+      "developer": "IBM",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+      "description": "IBM’s compact document model converts page images into structured Doclang text. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Granite Docling V2 500M",
+        "description": "IBM’s compact document model converts page images into structured Doclang text.",
+        "family": "granite-docling",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "IBM publishes this checkpoint under Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full license IBM links from the Granite Docling V2 500M weights card",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The open Granite Docling V2 500M checkpoint released on November 30. IBM’s hosted Docling V2 Flash variants have separate release boundaries.",
+      "strengths": [
+        "IBM documents a compact 500M checkpoint with layout information, bounding boxes, and structured tables",
+        "IBM publishes the exact checkpoint, usage documentation, and deployment guidance"
+      ],
+      "tradeoffs": [
+        "The smaller checkpoint trades model capacity for lower resource use",
+        "The reviewed route is the downloadable model checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 8.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "IBM’s dated document-model release",
+          "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact model-card revision and license scope",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m/blob/5c755096c2bda47ca448794fb842f758dd959a58/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "IBM’s Docling V2 publisher release and output format",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ibm-granite-embedding-748m-vision-r2",
+      "source_id": null,
+      "name": "Granite Embedding 748M Vision R2",
+      "developer": "IBM",
+      "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+      "description": "IBM’s embedding model represents text queries and document pages in a common vector space. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Granite Embedding 748M Vision R2",
+        "description": "IBM’s embedding model represents text queries and document pages in a common vector space.",
+        "family": "granite-embedding",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "IBM publishes this checkpoint under Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Apache 2.0 text in IBM’s exact embedding weights repository",
+          "kind": "hub_blob",
+          "repo": "ibm-granite/granite-embedding-748m-vision-r2",
+          "revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2/blob/7998c8b63ecc66aa266005eff1bba8b920c1b2d5/LICENSE",
+          "immutable_url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2/resolve/7998c8b63ecc66aa266005eff1bba8b920c1b2d5/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The downloadable Granite Embedding 748M Vision R2 checkpoint from IBM’s November 30 document-model release.",
+      "strengths": [
+        "The model card documents single-vector and multi-vector output and support for document pages as images",
+        "IBM publishes the exact checkpoint, usage documentation, and deployment guidance"
+      ],
+      "tradeoffs": [
+        "The model emits embeddings for retrieval and requires a downstream index or application",
+        "The reviewed route is the downloadable model checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 8.18
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "IBM’s dated document-model release",
+          "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact model-card revision and license scope",
+          "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2/blob/7998c8b63ecc66aa266005eff1bba8b920c1b2d5/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher license at the reviewed revision",
+          "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2/blob/7998c8b63ecc66aa266005eff1bba8b920c1b2d5/LICENSE",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ibm-granite-vision-5-0-4b",
+      "source_id": null,
+      "name": "Granite Vision 5.0 4B",
+      "developer": "IBM",
+      "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b",
+      "description": "IBM’s vision-language model extracts structured information from charts, tables, and forms. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Granite Vision 5.0 4B",
+        "description": "IBM’s vision-language model extracts structured information from charts, tables, and forms.",
+        "family": "granite-vision",
+        "release_date": "2026-11-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "IBM publishes this checkpoint under Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full license IBM links from the Granite Vision 5.0 4B weights card",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The downloadable Granite Vision 5.0 4B checkpoint from IBM’s November 30 document-model release.",
+      "strengths": [
+        "IBM documents chart and table extraction, key-value tasks, and JSON output",
+        "IBM publishes the exact checkpoint, usage documentation, and deployment guidance"
+      ],
+      "tradeoffs": [
+        "IBM publishes separate models for full-page conversion and document retrieval",
+        "The reviewed route is the downloadable model checkpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 8.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "IBM’s dated document-model release",
+          "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Exact model-card revision and license scope",
+          "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b/blob/3f336654d2c97e104c69039dbaa86aad50754069/README.md",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
       "id": "model-ibm-granite-4-h-micro",
       "source_id": "ibm/granite-4-h-micro",
       "name": "Granite-4.0-H-Micro",
@@ -28892,6 +29627,151 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-microsoft-mai-realtime-1",
+      "source_id": null,
+      "name": "MAI Realtime 1",
+      "developer": "Microsoft",
+      "url": "https://microsoft.ai/models/mai-realtime-1/",
+      "description": "Microsoft’s real-time speech-to-speech model is designed for interactive conversations with spoken responses. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "MAI Realtime 1",
+        "description": "Microsoft’s real-time speech-to-speech model is designed for interactive conversations with spoken responses.",
+        "family": "mai-realtime",
+        "release_date": "2026-11-17",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Microsoft-Web-Terms",
+        "LicenseRef-Microsoft-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "MAI Labs links Microsoft’s Terms of Use and its privacy notice. Foundry preview access has separate Azure product and Microsoft AI service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Microsoft-Web-Terms",
+          "scope": "Microsoft Terms of Use linked directly from the MAI Labs model preview",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/en-us/legal/terms-of-use",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-Web-Terms",
+          "scope": "Privacy notice linked from the MAI Labs preview",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/en-us/privacy/data-privacy-notice",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Azure Product Terms for Microsoft Foundry access",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/MicrosoftAzure/all",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Universal terms incorporated for Microsoft Online Services",
+          "kind": "web_terms",
+          "url": "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Microsoft-API-Terms",
+          "scope": "Code of Conduct for Microsoft AI Services",
+          "kind": "web_terms",
+          "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 17 MAI Realtime 1 voice model offered in the named MAI Labs preview and on a limited-access basis in Microsoft Foundry.",
+      "strengths": [
+        "The publisher documents spoken input and output and a named live conversation preview",
+        "Microsoft describes interruption handling and support for real-time tool use for application developers"
+      ],
+      "tradeoffs": [
+        "Microsoft Foundry access requires approval for the limited preview",
+        "The MAI Labs preview requires sign-in and microphone access"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 8.5,
+        "overall": 4.73
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://microsoft.ai/models/mai-realtime-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated Microsoft release and access routes",
+          "url": "https://microsoft.ai/news/introducing-mai-realtime-1/",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Named speech-to-speech preview in MAI Labs",
+          "url": "https://labs.microsoft.ai/?model=mai-realtime-1",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Microsoft Foundry release announcement",
+          "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://microsoft.ai/news/introducing-mai-realtime-1/",
           "verified_at": "2026-12-05",
           "research_confidence": "medium"
         }
@@ -47203,6 +48083,161 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+          "verified_at": "2026-12-05",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-05",
+      "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-sarvam-sarvam-105b-1711",
+      "source_id": null,
+      "name": "Sarvam-105B-1711",
+      "developer": "Sarvam AI",
+      "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16",
+      "description": "Sarvam AI’s text model updates the Sarvam 105B family for conversational and tool-using applications, with support for Indian languages. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Sarvam-105B-1711",
+        "description": "Sarvam AI’s text model updates the Sarvam 105B family for conversational and tool-using applications, with support for Indian languages.",
+        "family": "sarvam-105b",
+        "release_date": "2026-11-22",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Sarvam-AI-Service-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Sarvam declares Apache 2.0 for the published weights. The two hosted endpoint routes are subject to Sarvam’s service terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Sarvam’s Apache 2.0 declaration for the November 22 weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16/blob/a57c9d7a039433d097809c065ab6e71890950fd5/README.md",
+          "verified_at": "2026-12-05",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Sarvam-AI-Service-Terms",
+          "scope": "Sarvam developer API service access for the named hosted endpoints",
+          "kind": "web_terms",
+          "url": "https://www.sarvam.ai/terms-of-service",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "license_id": "LicenseRef-Sarvam-AI-Service-Terms",
+          "scope": "Sarvam’s incorporated data-handling notice for the hosted route",
+          "kind": "web_terms",
+          "url": "https://www.sarvam.ai/privacy-policy",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "access_boundary": "The November 22 checkpoint published in BF16 and NVFP4. Sarvam’s dated changelog says its existing sarvam-105b and sarvam-105b-conversations API IDs were switched to these weights.",
+      "strengths": [
+        "The publisher provides two precision formats for the same checkpoint",
+        "Sarvam documents the exact checkpoint migration for both hosted endpoints"
+      ],
+      "tradeoffs": [
+        "The two hosted endpoints expose different context limits",
+        "Running the full-precision model requires more local memory than the quantized build"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 8.03
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Sarvam’s dated checkpoint announcement",
+          "url": "https://www.sarvam.ai/blogs/sarvam-105b-1711",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s matching NVFP4 package",
+          "url": "https://huggingface.co/sarvamai/sarvam-105b-1711",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s license declaration at the reviewed BF16 revision",
+          "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16/blob/a57c9d7a039433d097809c065ab6e71890950fd5/README.md",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Full Apache 2.0 license text",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Dated API migration of both model IDs",
+          "url": "https://docs.sarvam.ai/changelog/2026/11/22",
+          "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Official hosted model specifications",
+          "url": "https://docs.sarvam.ai/api/token-factory/models/sarvam-105b",
+          "verified_at": "2026-12-05"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/sarvamai/sarvam-105b-1711-bf16",
           "verified_at": "2026-12-05",
           "research_confidence": "medium"
         }
