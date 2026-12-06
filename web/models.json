@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-05",
+  "verified_at": "2026-12-06",
   "source": {
     "id": "models-dev",
     "name": "models.dev",
@@ -365,6 +365,294 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-ai2-molmo3-4b",
+      "source_id": null,
+      "name": "Molmo 3 4B",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/Molmo3-4B",
+      "description": "Ai2’s Molmo 3 4B checkpoint combines image and video understanding with 3D grounding and spatial reasoning. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Molmo 3 4B",
+        "description": "Ai2’s Molmo 3 4B checkpoint combines image and video understanding with 3D grounding and spatial reasoning.",
+        "family": "molmo",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/Molmo3-4B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Ai2-Responsible-Use-Guidelines"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Ai2 identifies Apache 2.0 as the checkpoint license. The model card also states that use is subject to Ai2’s Responsible Use Guidelines.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full Apache 2.0 text linked from Ai2’s exact Molmo 3 4B card",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+          "scope": "Responsible Use Guidelines expressly referenced in the model card",
+          "kind": "web_terms",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+          "scope": "Ai2 website terms referenced in the Responsible Use Guidelines",
+          "kind": "web_terms",
+          "url": "https://allenai.org/terms/2026-12-01",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+          "scope": "Ai2 privacy notice referenced in the Responsible Use Guidelines",
+          "kind": "web_terms",
+          "url": "https://allenai.org/privacy/2026-12-01",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The final downloadable 4B vision-language checkpoint from Ai2’s December 3 Molmo 3 release.",
+      "strengths": [
+        "The model supports image and video questions, spatial grounding, and segmentation",
+        "Ai2 publishes checkpoint weights, training data, and training code for the family"
+      ],
+      "tradeoffs": [
+        "The smaller checkpoint uses fewer resources for local inference",
+        "Spatial estimates and grounding can vary with the view and the quality of the input"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 8.02
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/Molmo3-4B",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated announcement for both sizes",
+          "url": "https://allenai.org/blog/molmo3",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s Molmo 3 release collection",
+          "url": "https://huggingface.co/collections/allenai/molmo3",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint card including usage terms",
+          "url": "https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/Molmo3-4B",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "model-ai2-molmo3-8b",
+      "source_id": null,
+      "name": "Molmo 3 8B",
+      "developer": "Ai2",
+      "url": "https://huggingface.co/allenai/Molmo3-8B",
+      "description": "Ai2’s Molmo 3 8B checkpoint combines image and video understanding with 3D grounding and spatial reasoning. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Molmo 3 8B",
+        "description": "Ai2’s Molmo 3 8B checkpoint combines image and video understanding with 3D grounding and spatial reasoning.",
+        "family": "molmo",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/allenai/Molmo3-8B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Ai2-Responsible-Use-Guidelines"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Ai2 identifies Apache 2.0 as the checkpoint license. The model card also states that use is subject to Ai2’s Responsible Use Guidelines.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full Apache 2.0 text linked from Ai2’s exact Molmo 3 8B card",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+          "scope": "Responsible Use Guidelines expressly referenced in the model card",
+          "kind": "web_terms",
+          "url": "https://allenai.org/responsible-use",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+          "scope": "Ai2 website terms referenced in the Responsible Use Guidelines",
+          "kind": "web_terms",
+          "url": "https://allenai.org/terms/2026-12-01",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+          "scope": "Ai2 privacy notice referenced in the Responsible Use Guidelines",
+          "kind": "web_terms",
+          "url": "https://allenai.org/privacy/2026-12-01",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The final downloadable 8B vision-language checkpoint from Ai2’s December 3 Molmo 3 release.",
+      "strengths": [
+        "The model supports image and video questions, spatial grounding, and segmentation",
+        "Ai2 publishes checkpoint weights, training data, and training code for the family"
+      ],
+      "tradeoffs": [
+        "The larger checkpoint requires more local memory than the 4B release",
+        "Spatial estimates and grounding can vary with the view and the quality of the input"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 7.92
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/allenai/Molmo3-8B",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Ai2’s dated announcement for both sizes",
+          "url": "https://allenai.org/blog/molmo3",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s Molmo 3 release collection",
+          "url": "https://huggingface.co/collections/allenai/molmo3",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned final-checkpoint card including usage terms",
+          "url": "https://huggingface.co/allenai/Molmo3-8B/blob/c142d44cd6a01715a847701b4e6c6c40a5476590/README.md",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/allenai/Molmo3-8B",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
     },
     {
       "id": "model-ai2-molmoweb2-27b",
@@ -10472,6 +10760,139 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-black-forest-labs-flung-8b",
+      "source_id": null,
+      "name": "FLUNG 8B",
+      "developer": "Black Forest Labs",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "description": "Black Forest Labs’ FLUNG 8B is a downloadable English language research model that generates text using continuous flow matching. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "FLUNG 8B",
+        "description": "Black Forest Labs’ FLUNG 8B is a downloadable English language research model that generates text using continuous flow matching.",
+        "family": "flung",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "CC-BY-NC-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/black-forest-labs/flung-8b"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-NC-4.0",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "CC BY-NC 4.0 covers the FLUNG weights and code. Apache 2.0 covers the separate Qwen3 tokenizer files.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-NC-4.0",
+          "scope": "FLUNG weights and inference code",
+          "kind": "hub_blob",
+          "repo": "black-forest-labs/flung-8b",
+          "revision": "38e2406e4850e04e78f2032a7ad4c07e57ce81fe",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b/blob/38e2406e4850e04e78f2032a7ad4c07e57ce81fe/LICENSE",
+          "immutable_url": "https://huggingface.co/black-forest-labs/flung-8b/resolve/38e2406e4850e04e78f2032a7ad4c07e57ce81fe/LICENSE",
+          "content_sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3 tokenizer files only, as scoped by the checkpoint’s tokenizer notice",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The FLUNG 8B research checkpoint described in Black Forest Labs’ December 3 announcement and published in its weights repository on December 4.",
+      "strengths": [
+        "The publisher releases the checkpoint, inference code, and a technical account of the flow-based approach",
+        "The model card identifies the original Qwen3 tokenizer and its separate license"
+      ],
+      "tradeoffs": [
+        "The weights and inference code are licensed for noncommercial use",
+        "The publisher describes this as a research artifact, with local deployment relying on its model implementation"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 6.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.55
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Black Forest Labs’ technical announcement",
+          "url": "https://bfl.ai/research/flung",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned release and license scope",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b/blob/38e2406e4850e04e78f2032a7ad4c07e57ce81fe/README.md",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned tokenizer notice",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b/blob/38e2406e4850e04e78f2032a7ad4c07e57ce81fe/NOTICE_TOKENIZER",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/black-forest-labs/flung-8b",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
       "id": "model-black-forest-labs-flux-3-1-image",
       "source_id": "black-forest-labs/flux-3.1-image",
       "name": "FLUX 3.1 Image",
@@ -16572,6 +16993,376 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-fish-audio-s3-pro",
+      "source_id": null,
+      "name": "Fish Audio S3 Pro",
+      "developer": "Fish Audio",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro",
+      "description": "S3 Pro is Fish Audio’s hosted text-to-speech model for expressive, multi-speaker speech generation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Fish Audio S3 Pro",
+        "description": "S3 Pro is Fish Audio’s hosted text-to-speech model for expressive, multi-speaker speech generation.",
+        "family": "fish-audio-s3",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Fish-Audio-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Fish Audio’s published service terms and privacy policy apply to the reviewed route. Enterprise customers can have separate API terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio terms for first-party service and API use",
+          "kind": "web_terms",
+          "url": "https://fish.audio/terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio privacy policy incorporated in its terms of use",
+          "kind": "web_terms",
+          "url": "https://fish.audio/privacy/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio Customer Agreement for separately contracted enterprise API access",
+          "kind": "web_terms",
+          "url": "https://fish.audio/enterprise-terms/",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The December 2 S3 Pro speech synthesis release in Fish Audio’s API and first-party text-to-speech application. Fish Audio identifies s3-pro-free as a separate access tier for the same model.",
+      "strengths": [
+        "The publisher documents spoken output and controls for delivery, expression, and speaker selection",
+        "Fish Audio documents named developer API and first-party application access"
+      ],
+      "tradeoffs": [
+        "Access is through Fish Audio’s hosted platform",
+        "Enterprise access and trial-tier service guarantees differ"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9,
+        "overall": 5.05
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Fish Audio’s dated S3 Pro release and availability",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Official model catalog and serving tier distinction",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "model-fish-audio-transcribe-2-pro",
+      "source_id": null,
+      "name": "Fish Audio Transcribe 2 Pro",
+      "developer": "Fish Audio",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2",
+      "description": "Fish Audio’s file-based speech recognition model transcribes recordings, including conversations with several speakers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Fish Audio Transcribe 2 Pro",
+        "description": "Fish Audio’s file-based speech recognition model transcribes recordings, including conversations with several speakers.",
+        "family": "fish-audio-transcribe",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Fish-Audio-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Fish Audio’s published service terms and privacy policy apply to the reviewed route. Enterprise customers can have separate API terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio terms for first-party service and API use",
+          "kind": "web_terms",
+          "url": "https://fish.audio/terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio privacy policy incorporated in its terms of use",
+          "kind": "web_terms",
+          "url": "https://fish.audio/privacy/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio Customer Agreement for separately contracted enterprise API access",
+          "kind": "web_terms",
+          "url": "https://fish.audio/enterprise-terms/",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The December 2 recorded-audio release served through Fish Audio’s file transcription API as transcribe-2-pro.",
+      "strengths": [
+        "The API documents speaker labels, optional timestamps, language hints, and vocabulary hints",
+        "The official model catalog names the exact API release"
+      ],
+      "tradeoffs": [
+        "The reviewed endpoint processes recordings and returns a transcript",
+        "Availability is through the Fish Audio developer API"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Fish Audio’s dated release naming both transcription models",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s model catalog",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "model-fish-audio-transcribe-stream-2",
+      "source_id": null,
+      "name": "Fish Audio Transcribe Stream 2",
+      "developer": "Fish Audio",
+      "url": "https://docs.fish.audio/features/speech-to-text/realtime",
+      "description": "Fish Audio’s real-time speech recognition model streams transcripts and detects the end of a speaking turn. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Fish Audio Transcribe Stream 2",
+        "description": "Fish Audio’s real-time speech recognition model streams transcripts and detects the end of a speaking turn.",
+        "family": "fish-audio-transcribe",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Fish-Audio-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Fish Audio’s published service terms and privacy policy apply to the reviewed route. Enterprise customers can have separate API terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio terms for first-party service and API use",
+          "kind": "web_terms",
+          "url": "https://fish.audio/terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio privacy policy incorporated in its terms of use",
+          "kind": "web_terms",
+          "url": "https://fish.audio/privacy/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Fish-Audio-Service-Terms",
+          "scope": "Fish Audio Customer Agreement for separately contracted enterprise API access",
+          "kind": "web_terms",
+          "url": "https://fish.audio/enterprise-terms/",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The December 2 live transcription release served by Fish Audio’s WebSocket API as transcribe-stream-2.",
+      "strengths": [
+        "The publisher documents turn detection and streaming transcript events for live audio",
+        "The official model catalog names the exact API release"
+      ],
+      "tradeoffs": [
+        "The reviewed endpoint depends on an active streaming connection",
+        "Availability is through the Fish Audio developer API"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://docs.fish.audio/features/speech-to-text/realtime",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Fish Audio’s dated release naming both transcription models",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s model catalog",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
     },
     {
       "id": "model-google-deep-research-max-preview-04-2026",
@@ -46677,6 +47468,126 @@
       ]
     },
     {
+      "id": "model-openbmb-minicpm5-15b-a2-5b",
+      "source_id": null,
+      "name": "MiniCPM5-15B-A2.5B",
+      "developer": "OpenBMB",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "description": "OpenBMB’s sparse MiniCPM5 language model is designed for local text generation with 15B total and 2.5B active parameters. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MiniCPM5-15B-A2.5B",
+        "description": "OpenBMB’s sparse MiniCPM5 language model is designed for local text generation with 15B total and 2.5B active parameters.",
+        "family": "minicpm5",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The publisher applies Apache 2.0 to its final downloadable checkpoint and links the full license text in the MiniCPM repository.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Full OpenBMB Apache 2.0 license linked by the final checkpoint’s model card",
+          "kind": "web_terms",
+          "url": "https://github.com/OpenBMB/MiniCPM/blob/8f2016e2220fd2c97ac4063d7cf5579dedd69034/LICENSE",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The final post-trained MiniCPM5-15B-A2.5B weights OpenBMB released on December 3. OpenBMB also publishes training-stage checkpoints and quantizations.",
+      "strengths": [
+        "OpenBMB publishes the exact final model and hardware-specific deployment documentation",
+        "The model card covers English and Chinese text and describes the sparse architecture"
+      ],
+      "tradeoffs": [
+        "Local memory needs depend on the selected weight format and context length",
+        "This review represents the final downloadable weights"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 8.23
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "OpenBMB’s dated MiniCPM changelog",
+          "url": "https://github.com/OpenBMB/MiniCPM/#-changelog",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned card for the final weight release",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "OpenBMB documentation for this checkpoint",
+          "url": "https://openbmb.cn/docs/en/models/minicpm-text/minicpm5-15b-a2.5b",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
       "id": "model-openbmb-minicpm5-1b",
       "source_id": "openbmb/minicpm5-1b",
       "name": "MiniCPM5-1B",
@@ -49322,6 +50233,306 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-sand-ai-magi-2",
+      "source_id": null,
+      "name": "MAGI-2",
+      "developer": "Sand AI",
+      "url": "https://platform.sandai.cn/docs/model-pricing/",
+      "description": "Sand AI’s 480B MAGI-2 flagship generates and edits video with synchronized audio from text and multimodal references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "MAGI-2",
+        "description": "Sand AI’s 480B MAGI-2 flagship generates and edits video with synchronized audio from text and multimodal references.",
+        "family": "magi-2",
+        "release_date": "2026-11-24",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Sand-AI-Open-Platform-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The mainland Open Platform agreement, privacy policy, and billing rules govern the reviewed MAGI-2 API route.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Sand-AI-Open-Platform-Terms",
+          "scope": "Open Platform user agreement for mainland MAGI model API access",
+          "kind": "web_terms",
+          "url": "https://sandai.cn/terms-of-service/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Sand-AI-Open-Platform-Terms",
+          "scope": "Open Platform privacy policy incorporated in the user agreement",
+          "kind": "web_terms",
+          "url": "https://sandai.cn/privacy-policy/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Sand-AI-Open-Platform-Terms",
+          "scope": "Published Open Platform account and billing rules incorporated in the user agreement",
+          "kind": "web_terms",
+          "url": "https://platform.sandai.cn/docs/credits/",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The 480B MAGI-2 flagship announced November 24 and exposed as magi-2 by Sand AI’s mainland Open Platform API. Sand AI documents it separately from the downloadable 114B Preview.",
+      "strengths": [
+        "Sand AI documents text, image, video, and audio references within one generation request",
+        "The official model catalog and API reference document 1080p video with audio"
+      ],
+      "tradeoffs": [
+        "The reviewed route requires access to the mainland Open Platform and an enabled model",
+        "Sand AI can update the underlying API model version under its platform terms"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 4.85
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://platform.sandai.cn/docs/model-pricing/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Sand AI’s dated MAGI-2 flagship announcement",
+          "url": "https://sand.ai/blog/magi-2/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Mainland Open Platform API reference",
+          "url": "https://platform.sandai.cn/docs/api-reference/",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://platform.sandai.cn/docs/model-pricing/",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "model-sand-ai-magi-2-preview",
+      "source_id": null,
+      "name": "MAGI-2 Preview",
+      "developer": "Sand AI",
+      "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+      "description": "Sand AI’s downloadable 114B MAGI-2 Preview generates short video with synchronized audio from a prompt and an optional starting image. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "MAGI-2 Preview",
+        "description": "Sand AI’s downloadable 114B MAGI-2 Preview generates short video with synchronized audio from a prompt and an optional starting image.",
+        "family": "magi-2",
+        "release_date": "2026-08-05",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/sand-ai/MAGI-2-preview"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Stability-AI-Community-License"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Sand AI declares Apache 2.0 for its Preview release. The bundled Qwen and Wan components carry Apache 2.0 terms. The Stable Audio Open audio decoder adds the Stability AI Community License and its incorporated Acceptable Use Policy.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Sand AI preview package declaration scoped to the publisher’s own weights and linked inference-license text",
+          "kind": "web_terms",
+          "url": "https://github.com/SandAI-org/MAGI-2-preview/blob/f68a0f9bbccbea56e0177a9bd912abc3b18ffe61/LICENSE",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-27B text encoder bundled in the release",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-27B",
+          "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/81a287ca484a5e71148f5beb7f367bb5286d70f9/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/81a287ca484a5e71148f5beb7f367bb5286d70f9/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Apache 2.0 text for the Wan2.2 video VAE lineage identified by Sand AI",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Stability-AI-Community-License",
+          "scope": "Stable Audio Open 1.0 audio decoder distributed with the Preview package",
+          "kind": "hub_blob",
+          "repo": "stabilityai/stable-audio-open-1.0",
+          "revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+          "path": "LICENSE.md",
+          "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/f21265c1e2710b3bd2386596943f0007f55f802e/LICENSE.md",
+          "immutable_url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/resolve/f21265c1e2710b3bd2386596943f0007f55f802e/LICENSE.md",
+          "content_sha256": "d6f6b1a4dce5c852bd6d7d9482d002baf0ccdb71e662250b73be9eec8764ee8d",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "license_id": "LicenseRef-Stability-AI-Community-License",
+          "scope": "Stability AI Acceptable Use Policy incorporated by the Stable Audio Open license",
+          "kind": "web_terms",
+          "url": "https://stability.ai/use-policy",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "access_boundary": "The August 5 MAGI-2 Preview package, including the original Sand AI preview and refiner checkpoints and its bundled inference components.",
+      "strengths": [
+        "The public package includes the model and refiner weights for local audio-video generation",
+        "Sand AI documents text-to-video and starting-image generation with synchronized audio"
+      ],
+      "tradeoffs": [
+        "The published inference configuration produces 10-second clips and requires substantial accelerator memory",
+        "The included Stable Audio Open component carries separate terms for use and redistribution"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 5.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 8.5,
+        "overall": 7.17
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Sand AI’s dated MAGI-2 Preview release",
+          "url": "https://sandai.cn/blog/magi-2-preview/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s exact Preview package and inference repository",
+          "url": "https://github.com/SandAI-org/MAGI-2-preview",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned card identifying all bundled weights",
+          "url": "https://huggingface.co/sand-ai/MAGI-2-preview/blob/2dea51b64db47ee5b4402d36fd90829a0c58913b/README.md",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Wan publisher card for the bundled video VAE",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Stability AI publisher card for the bundled audio decoder",
+          "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
+    },
+    {
       "id": "model-sarvam-sarvam-105b-1711",
       "source_id": null,
       "name": "Sarvam-105B-1711",
@@ -49955,6 +51166,133 @@
       ],
       "metadata_verified_at": "2026-10-13",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-soket-ai-eka-1",
+      "source_id": null,
+      "name": "EKA-1",
+      "developer": "Soket AI",
+      "url": "https://huggingface.co/soketlabs/EKA-1",
+      "description": "Soket AI’s first Project EKA checkpoint is a sparse multilingual text model for mathematics, code, and reasoning. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "EKA-1",
+        "description": "Soket AI’s first Project EKA checkpoint is a sparse multilingual text model for mathematics, code, and reasoning.",
+        "family": "eka",
+        "release_date": "2026-12-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/soketlabs/EKA-1"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Soket AI declares Apache 2.0 for EKA-1 in both its release project and checkpoint metadata. The reviewed checkpoint package carries a license declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Soket AI’s Apache 2.0 declaration for EKA-1 on its project page",
+          "kind": "web_terms",
+          "url": "https://soket.ai/project-eka",
+          "verified_at": "2026-12-06",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The downloadable EKA-1 checkpoint Soket released December 1, following the IndiaAI Mission’s November 3 announcement.",
+      "strengths": [
+        "The publisher documents 26.3B total parameters, 3.6B active per token, and a 65,536-token context",
+        "The model has documented coverage of Indian and other languages"
+      ],
+      "tradeoffs": [
+        "The public checkpoint uses the model-specific runtime support documented by Soket",
+        "The model card reports variable instruction adherence and describes its training-stage limits"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 8.5,
+        "overall": 7.29
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model documentation",
+          "url": "https://huggingface.co/soketlabs/EKA-1",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Soket AI’s dated open-weights release",
+          "url": "https://soket.ai/news/eka-1-launch-and-seed-round",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Project EKA release and license declaration",
+          "url": "https://soket.ai/project-eka",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Soket AI’s EKA-1 technical account",
+          "url": "https://soket.ai/research/eka_1",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned checkpoint card",
+          "url": "https://huggingface.co/soketlabs/EKA-1/blob/089c9ebe87304f72188f216096a5707e21de21ae/README.md",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/soketlabs/EKA-1",
+          "verified_at": "2026-12-06",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-06",
+      "verified_at": "2026-12-06"
     },
     {
       "id": "model-xai-grok-4-20-multi-agent",

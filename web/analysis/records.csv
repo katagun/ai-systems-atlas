@@ -89,6 +89,7 @@ labs,lab-deepseek,reviewed,DeepSeek,ai_company,,,2026-09-25
 labs,lab-elevenlabs,reviewed,ElevenLabs,ai_company,,,2026-12-05
 labs,lab-engineered-arts,reviewed,Engineered Arts,ai_company,,,2026-10-07
 labs,lab-figure-ai,reviewed,Figure AI,ai_company,,,2026-10-03
+labs,lab-fish-audio,reviewed,Fish Audio,ai_company,,,2026-12-06
 labs,lab-galbot,reviewed,Galbot,ai_company,,,2026-10-07
 labs,lab-google,reviewed,Google,technology_company,,,2026-10-03
 labs,lab-hello-robot,reviewed,Hello Robot,ai_company,,,2026-10-03
@@ -132,10 +133,12 @@ labs,lab-ricursive-intelligence,reviewed,Ricursive Intelligence,ai_company,,,202
 labs,lab-safe-superintelligence,reviewed,Safe Superintelligence,ai_company,,,2026-10-03
 labs,lab-sakana-ai,reviewed,Sakana AI,ai_company,,,2026-09-28
 labs,lab-salesforce,reviewed,Salesforce,technology_company,,,2026-12-05
+labs,lab-sand-ai,reviewed,Sand AI,ai_company,,,2026-12-06
 labs,lab-sarvam-ai,reviewed,Sarvam AI,ai_company,,,2026-12-05
 labs,lab-seekr-technologies,reviewed,Seekr Technologies,ai_company,,,2026-10-12
 labs,lab-sensetime,reviewed,SenseTime,ai_company,,,2026-12-05
 labs,lab-shanghai-ai-laboratory,reviewed,Shanghai AI Laboratory,public_research,,,2026-10-13
+labs,lab-soket-ai,reviewed,Soket AI,ai_company,,,2026-12-06
 labs,lab-stanford-nlp,reviewed,Stanford NLP Group,public_research,,,2026-09-29
 labs,lab-stepfun,reviewed,StepFun,ai_company,,,2026-10-03
 labs,lab-subquadratic,reviewed,Subquadratic,ai_company,,,2026-12-04
@@ -158,6 +161,8 @@ labs,lab-z-ai,reviewed,Z.ai,ai_company,,,2026-09-25
 models,model-169pi-alpie-seed,reviewed,Alpie Seed,multimodal_language_model,,,2026-12-04
 models,model-abacusai-dracarys-llama-3-1-70b-instruct,imported_source,Dracarys Llama 3.1 70B Instruct,,,abacusai/dracarys-llama-3.1-70b-instruct,
 models,model-ai2-dr-tulu2-4b,reviewed,DR-Tulu2-4B,language_model,,,2026-12-05
+models,model-ai2-molmo3-4b,reviewed,Molmo 3 4B,multimodal_language_model,,,2026-12-06
+models,model-ai2-molmo3-8b,reviewed,Molmo 3 8B,multimodal_language_model,,,2026-12-06
 models,model-ai2-molmoweb2-27b,reviewed,MolmoWeb 2 27B,multimodal_language_model,,,2026-12-05
 models,model-ai2-molmoweb2-4b,reviewed,MolmoWeb 2 4B,multimodal_language_model,,,2026-12-05
 models,model-ai2-molmoweb2-9b,reviewed,MolmoWeb 2 9B,multimodal_language_model,,,2026-12-05
@@ -363,6 +368,7 @@ models,model-baseten-groundhog-1,reviewed,groundhog-1,judgment_model,,baseten/gr
 models,model-baseten-joey-1,imported_source,joey-1,,,baseten/joey-1,
 models,model-baseten-mammoth-1,imported_source,mammoth-1,,,baseten/mammoth-1,
 models,model-bfl-flux-2-dev,reviewed,FLUX.2 [dev],image_generation_model,,,2026-10-01
+models,model-black-forest-labs-flung-8b,reviewed,FLUNG 8B,language_model,,,2026-12-06
 models,model-black-forest-labs-flux-1-dev,imported_source,FLUX.1 [dev],,,black-forest-labs/flux-1-dev,
 models,model-black-forest-labs-flux-1-kontext-dev,imported_source,FLUX.1 Kontext [dev],,,black-forest-labs/flux-1-kontext-dev,
 models,model-black-forest-labs-flux-1-schnell,imported_source,FLUX.1 [schnell],,,black-forest-labs/flux-1-schnell,
@@ -516,8 +522,11 @@ models,model-fish-audio-drama-3,imported_source,Drama 3,,,fish-audio/drama-3,
 models,model-fish-audio-s1,imported_source,S1,,,fish-audio/s1,
 models,model-fish-audio-s2-1-pro,imported_source,S2.1 Pro,,,fish-audio/s2.1-pro,
 models,model-fish-audio-s2-pro,imported_source,S2 Pro,,,fish-audio/s2-pro,
+models,model-fish-audio-s3-pro,reviewed,Fish Audio S3 Pro,audio_generation_model,,,2026-12-06
 models,model-fish-audio-transcribe-1,imported_source,Transcribe 1,,,fish-audio/transcribe-1,
 models,model-fish-audio-transcribe-1-pro,imported_source,Transcribe 1 Pro,,,fish-audio/transcribe-1-pro,
+models,model-fish-audio-transcribe-2-pro,reviewed,Fish Audio Transcribe 2 Pro,multimodal_language_model,,,2026-12-06
+models,model-fish-audio-transcribe-stream-2,reviewed,Fish Audio Transcribe Stream 2,multimodal_language_model,,,2026-12-06
 models,model-google-chirp-3,imported_source,Chirp 3,,,google/chirp-3,
 models,model-google-deep-research-max-preview-04-2026,reviewed,Deep Research Max Preview,multimodal_language_model,,google/deep-research-max-preview-04-2026,2026-09-18
 models,model-google-deep-research-preview-04-2026,reviewed,Gemini Deep Research Preview,multimodal_language_model,,google/deep-research-preview-04-2026,2026-09-18
@@ -1042,6 +1051,7 @@ models,model-openai-whisper-large-v3-turbo,imported_source,Whisper Large v3 Turb
 models,model-openai-whisper-tiny,imported_source,Whisper Tiny,,,openai/whisper-tiny,
 models,model-openbmb-minicpm-v-4-7-1b,imported_source,MiniCPM-V 4.7 1B,,,openbmb/minicpm-v-4.7-1b,
 models,model-openbmb-minicpm-v-4-7-35b-a3b,imported_source,MiniCPM-V 4.7 35B-A3B,,,openbmb/minicpm-v-4.7-35b-a3b,
+models,model-openbmb-minicpm5-15b-a2-5b,reviewed,MiniCPM5-15B-A2.5B,language_model,,,2026-12-06
 models,model-openbmb-minicpm5-1b,reviewed,MiniCPM5-1B,language_model,,openbmb/minicpm5-1b,2026-09-22
 models,model-openbmb-minicpm5-2b,reviewed,MiniCPM5-2B,language_model,,openbmb/minicpm5-2b,2026-09-22
 models,model-opendatalab-mineru2-5-2509-1-2b,imported_source,MinerU2.5 2509 1.2B,,,opendatalab/mineru2.5-2509-1.2b,
@@ -1121,6 +1131,8 @@ models,model-sakana-fugu-ultra-v2,imported_source,Fugu Ultra v2,,,sakana/fugu-ul
 models,model-sakana-sakana-namazu,imported_source,Sakana Namazu,,,sakana/sakana-namazu,
 models,model-sakana-sakana-namazu-v1-0,reviewed,Sakana Namazu v1.0,multimodal_language_model,,,2026-09-28
 models,model-salesforce-sov-omni-1-mini,reviewed,SOV-Omni-1-Mini,multimodal_language_model,,,2026-12-05
+models,model-sand-ai-magi-2,reviewed,MAGI-2,video_generation_model,,,2026-12-06
+models,model-sand-ai-magi-2-preview,reviewed,MAGI-2 Preview,video_generation_model,,,2026-12-06
 models,model-sao10k-l3-1-euryale-70b,imported_source,Llama 3.1 Euryale 70B v2.2,,,sao10k/l3.1-euryale-70b,
 models,model-sao10k-l3-3-euryale-70b,imported_source,Llama 3.3 Euryale 70B,,,sao10k/l3.3-euryale-70b,
 models,model-sao10k-l3-lunaris-8b,imported_source,Llama 3 8B Lunaris,,,sao10k/l3-lunaris-8b,
@@ -1140,6 +1152,7 @@ models,model-sentence-transformers-multi-qa-mpnet-base-dot-v1,imported_source,mu
 models,model-sentence-transformers-paraphrase-minilm-l6-v2,imported_source,paraphrase-MiniLM-L6-v2,,,sentence-transformers/paraphrase-minilm-l6-v2,
 models,model-sesame-csm-1b,imported_source,CSM 1B,,,sesame/csm-1b,
 models,model-shibing624-text2vec-base-chinese,imported_source,text2vec-base-chinese,,,shibing624/text2vec-base-chinese,
+models,model-soket-ai-eka-1,reviewed,EKA-1,language_model,,,2026-12-06
 models,model-sourceful-riverflow-v2-5-fast,imported_source,Riverflow 2.5 Fast,,,sourceful/riverflow-v2.5-fast,
 models,model-sourceful-riverflow-v2-5-pro,imported_source,Riverflow 2.5 Pro,,,sourceful/riverflow-v2.5-pro,
 models,model-sourceful-riverflow-v2-fast,imported_source,Riverflow 2.0 Fast,,,sourceful/riverflow-v2-fast,
