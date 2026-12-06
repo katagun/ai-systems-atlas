@@ -1,6 +1,8 @@
 record_id,distribution_mode
 model-169pi-alpie-seed,downloadable_weights
 model-ai2-dr-tulu2-4b,downloadable_weights
+model-ai2-molmo3-4b,downloadable_weights
+model-ai2-molmo3-8b,downloadable_weights
 model-ai2-molmoweb2-27b,downloadable_weights
 model-ai2-molmoweb2-4b,downloadable_weights
 model-ai2-molmoweb2-9b,downloadable_weights
@@ -145,6 +147,7 @@ model-baseten-groundhog-1,developer_api
 model-baseten-groundhog-1,downloadable_weights
 model-bfl-flux-2-dev,downloadable_weights
 model-bfl-flux-2-dev,third_party_hosting
+model-black-forest-labs-flung-8b,downloadable_weights
 model-black-forest-labs-flux-3-1-image,developer_api
 model-black-forest-labs-flux-3-1-image,third_party_hosting
 model-bytedance-seed-seed-1-6,developer_api
@@ -223,6 +226,10 @@ model-elevenlabs-scribe-v3,developer_api
 model-elevenlabs-scribe-v3-live,developer_api
 model-elevenlabs-scribe-v3-live,developer_application
 model-elevenlabs-scribe-v3-live-medical,developer_application
+model-fish-audio-s3-pro,developer_api
+model-fish-audio-s3-pro,developer_application
+model-fish-audio-transcribe-2-pro,developer_api
+model-fish-audio-transcribe-stream-2,developer_api
 model-google-deep-research-max-preview-04-2026,developer_api
 model-google-deep-research-preview-04-2026,developer_api
 model-google-diffusiongemma-26b-a4b-it,developer_api
@@ -572,6 +579,7 @@ model-openai-o3,developer_api
 model-openai-o3-mini,developer_api
 model-openai-o3-pro,developer_api
 model-openai-o4-mini,developer_api
+model-openbmb-minicpm5-15b-a2-5b,downloadable_weights
 model-openbmb-minicpm5-1b,downloadable_weights
 model-openbmb-minicpm5-2b,downloadable_weights
 model-openeurollm-prelude-base,downloadable_weights
@@ -604,11 +612,14 @@ model-ricursiveai-ripple-65b-preview,third_party_hosting
 model-sakana-sakana-namazu-v1-0,developer_api
 model-sakana-sakana-namazu-v1-0,third_party_hosting
 model-salesforce-sov-omni-1-mini,downloadable_weights
+model-sand-ai-magi-2,developer_api
+model-sand-ai-magi-2-preview,downloadable_weights
 model-sarvam-sarvam-105b-1711,developer_api
 model-sarvam-sarvam-105b-1711,downloadable_weights
 model-sensenova-sensenova-6-8-flash,developer_api
 model-sensenova-sensenova-u1-6-8b-mot,downloadable_weights
 model-sensenova-sensenova-u1-6-lite,developer_api
+model-soket-ai-eka-1,downloadable_weights
 model-stepfun-step-3-5-flash,developer_api
 model-stepfun-step-3-5-flash,downloadable_weights
 model-stepfun-step-3-7-flash,developer_api

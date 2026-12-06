@@ -2290,6 +2290,26 @@
       "id": "LicenseRef-SenseTime-TokenPlan-Terms",
       "name": "SenseTime TokenPlan User Agreement",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+      "name": "Ai2 Responsible Use Guidelines",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Sand-AI-Open-Platform-Terms",
+      "name": "Sand AI Open Platform User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Stability-AI-Community-License",
+      "name": "Stability AI Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Fish-Audio-Service-Terms",
+      "name": "Fish Audio Service Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
