@@ -102,7 +102,7 @@ test("Elements previews organization marks, never monograms, and keeps mobile co
   expect(codingLabs.slice(0, 3)).toEqual(["lab-openai", "lab-anthropic", "lab-google"]);
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route("**/logos.json*", async route => { await gate; await route.continue(); });
+  await page.route("**/home-marks.json*", async route => { await gate; await route.continue(); });
   await page.goto("/");
   const tile = page.locator('[data-element="coding_agent"]');
   await expect(tile.locator("[data-mark]")).toHaveCount(0);
@@ -128,7 +128,7 @@ test("Elements previews organization marks, never monograms, and keeps mobile co
 test("a role list still opens when logos fail", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.route("**/logos.json*", route => route.abort());
+  await page.route("**/home-marks.json*", route => route.abort());
   await page.goto("/?element=coding_agent");
   await expect(page.locator("#project-grid tbody .link-button").first()).toHaveText(coding[0].name);
   await expect(page.locator(".element-tile .card-monogram")).toHaveCount(0);

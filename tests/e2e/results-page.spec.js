@@ -356,7 +356,7 @@ test("the Lab filter narrows inference services to one lab's, and a reload keeps
   await setFilter(page, "inference", "lab", value);
   await expect(page).toHaveURL(new RegExp(`lab=${value}`));
   await expect(page.locator("#inference-result-count")).toHaveText(new RegExp(`^${count} services?\\b`));
-  const names = await page.evaluate(id => state.labs.find(lab => lab.id === id).catalog_names, value);
+  const names = require("../../web/labs.json").labs.find(lab => lab.id === value).catalog_names;
   for (const operator of await page.locator("#inference-grid .project-card .repo").allTextContents()) expect(names, "every listed service is the lab's").toContain(operator.trim());
   await page.reload();
   await expectFilter(page, "inference", "lab", value);
@@ -379,7 +379,7 @@ test("a group with one value in use hides until it has two", async ({ page }) =>
 
 // Choosing a role replaces the Finder's role set, so a role outside the set
 // counts what choosing it lists, and can be chosen.
-/* global state */
+/* global labDirectory, state */
 test("beside a Finder role set, a role outside it counts what choosing it lists", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?view=finder");
@@ -873,7 +873,7 @@ test("Models' Lab group offers only labs that join a model", async ({ page }) =>
   const counts = await group.locator('.filter-option:has(input:not([value=""])) .filter-count').allTextContents();
   expect(counts.length).toBeGreaterThan(8);
   expect(counts.filter(count => Number(count) === 0), "no lab counts 0").toEqual([]);
-  expect(await page.evaluate(() => state.labs.some(lab => lab.name === "Unitree Robotics")), "Unitree Robotics is a lab").toBe(true);
+  expect(await page.evaluate(() => labDirectory().some(lab => lab.name === "Unitree Robotics")), "Unitree Robotics is a lab").toBe(true);
   await expect(group.locator(".filter-option").filter({ hasText: /^Unitree Robotics/ })).toHaveCount(0);
 });
 

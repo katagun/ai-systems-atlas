@@ -21,7 +21,7 @@ const SUBSETS = ["latin", "latin-ext"];
 // `css` names the package stylesheet whose @font-face block carries that
 // variant's weight range, stretch range, and unicode range.
 const FACES = [
-  { family: "Bricolage Grotesque", pkg: "@fontsource-variable/bricolage-grotesque", slug: "bricolage-grotesque", variants: ["standard-normal"], css: () => "standard.css" },
+  { family: "Bricolage Grotesque", pkg: "@fontsource-variable/bricolage-grotesque", slug: "bricolage-grotesque", variants: ["wght-normal"], css: () => "wght.css" },
   { family: "IBM Plex Sans", pkg: "@fontsource/ibm-plex-sans", slug: "ibm-plex-sans", variants: ["400-normal", "500-normal", "600-normal"], css: variant => `${variant.split("-")[0]}.css` },
   { family: "JetBrains Mono", pkg: "@fontsource-variable/jetbrains-mono", slug: "jetbrains-mono", variants: ["wght-normal"], css: () => "wght.css" },
 ];

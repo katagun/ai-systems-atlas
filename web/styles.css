@@ -531,7 +531,7 @@ h1 {
 .door-jobs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; }
 .door-jobs-label { margin: 0; color: var(--muted); font: 500 .68rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .door-jobs ul { display: contents; list-style: none; }
-.door-job { padding: .45rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-chip); background: var(--glass-weak); color: var(--text); font: 500 .85rem var(--font-body); cursor: pointer; }
+.door-job { padding: .45rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-chip); background: var(--glass-weak); color: var(--text); font: 600 .85rem var(--font-body); cursor: pointer; }
 .door-job:hover { border-color: var(--cyan); color: var(--cyan); }
 .stage-tabs { align-self: stretch; width: 100%; border-bottom: 1px solid var(--line); }
 .stage-tabs .tab { font-size: .95rem; }
@@ -1260,6 +1260,21 @@ body.has-badge-legend footer { margin-bottom: var(--legend-h); }
 .definitions article { padding: 1.4rem; border-top: 2px solid var(--line-strong); background: transparent; }
 .definitions h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
 .definitions p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+#load-status {
+  position: fixed;
+  inset: auto 1rem calc(1rem + var(--mobile-nav-h, 0px)) auto;
+  z-index: 30;
+  max-width: min(28rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: .7rem 1rem;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-small);
+  font-size: .9rem;
+}
+
+#name-preview { color: var(--muted); font-size: .9rem; }
+
 .notice {
   margin: 1rem 0;
   padding: 1rem;
@@ -1791,7 +1806,7 @@ footer #data-date, footer .footer-meta {
   .atlas-app .elements { margin: 0; }
   .atlas-app .elements > .elements-heading { display: none; }
   .element-family-tabs { display: flex; margin-bottom: .6rem; border-bottom: 1px solid var(--line); }
-  .element-family-tabs button { flex: 1; min-height: 48px; padding: .5rem .25rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 500 .85rem var(--font-body); cursor: pointer; }
+  .element-family-tabs button { flex: 1; min-height: 48px; padding: .5rem .25rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 600 .85rem var(--font-body); cursor: pointer; }
   .element-family-tabs button[aria-pressed="true"] { border-bottom-color: var(--cyan); color: var(--cyan); }
   .atlas-app .element-groups { display: grid; grid-template-columns: 1fr; gap: .6rem; }
   .atlas-app .element-group:not(.mobile-family-active) { display: none; }
@@ -1812,7 +1827,7 @@ footer #data-date, footer .footer-meta {
   .atlas-app .tile-count small { font-size: .65rem; }
   .atlas-app .tile-wide { order: 1; }
   .mobile-nav { display: flex; position: fixed; inset: auto 0 0; z-index: 30; min-height: var(--mobile-nav-h); padding: .25rem max(.25rem, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(.25rem, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--panel); }
-  .mobile-nav button { display: flex; flex: 1; min-width: 0; min-height: 60px; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border: 0; background: none; color: var(--muted); font: 500 .7rem var(--font-body); cursor: pointer; }
+  .mobile-nav button { display: flex; flex: 1; min-width: 0; min-height: 60px; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border: 0; background: none; color: var(--muted); font: 600 .7rem var(--font-body); cursor: pointer; }
   .mobile-nav svg { width: 22px; height: 22px; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .mobile-nav button[aria-current="page"] { color: var(--cyan); }
   .atlas-app .badge-legend { bottom: var(--mobile-nav-h); }

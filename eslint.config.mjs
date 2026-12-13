@@ -26,7 +26,7 @@ export default [
   { ignores: ["node_modules/**", "web/records/**", "playwright-report/**", "test-results/**"] },
   {
     // The browser bundle. AppCore is defined by app-core.js, loaded first.
-    files: ["web/app.js"],
+    files: ["web/app.js", "web/home.js"],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: "script",

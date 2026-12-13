@@ -35,6 +35,12 @@ async function withRobots(page) {
 // stays meaningful (and would fail if the renderStats() hidden-toggle line
 // were ever deleted) regardless of real catalog data.
 async function withEmptyRobots(page) {
+  await page.route("**/home.json*", async route => {
+    const data = await (await route.fetch()).json();
+    data.tiles = data.tiles.filter(tile => tile.id !== "robots");
+    data.tiles.find(tile => tile.id === "all").count -= catalogCounts.robots;
+    await route.fulfill({ json: data });
+  });
   await page.route(/\/app\/robots\.json/, route => route.fulfill({ json: { verified_at: "2026-09-20", robots: [] } }));
   await page.route(/\/app\/search\/robots\.json/, route => route.fulfill({ json: {} }));
 }

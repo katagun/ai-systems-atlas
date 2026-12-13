@@ -17,6 +17,7 @@ from __future__ import annotations
 import gzip
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -543,23 +544,35 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                     detail.pop("license_review_status")
             payloads[f"app/detail/{kind}/{record['id']}.json"] = dumps(detail)
     payloads["app/model-source-details.json"] = dumps(model_source_details)
+    payloads.update(view_payloads(payloads))
     return payloads
 
 
-# The nine payloads `bootstrap()` awaits as one Promise.all, in its own order.
-# Derived from COLLECTIONS so a new collection cannot be added to one without the
-# other, with the shared taxonomy payload appended. docs/WEB.md carries the same
-# list in prose; these two are the ones code reads, and the budget below is
-# measured against what the page actually blocks on.
-BOOT_PAYLOADS = (
-    *(f"app/{collection}.json" for collection, *_ in COLLECTIONS),
-    "taxonomy.json",
-)
+def view_payloads(payloads: dict[str, str]) -> dict[str, str]:
+    """Use the browser's own join, count, and sort rules at generation time."""
+    data = {key: json.loads(payloads[f"app/{key}.json"]) for key, *_ in COLLECTIONS}
+    inputs = {
+        key: json.loads((ROOT / "web" / f"{key}.json").read_text(encoding="utf-8"))
+        for key in ("logos", "taxonomy")
+    }
+    result = subprocess.run(
+        ["node", str(ROOT / "scripts/build_views.mjs")],
+        input=dumps({"data": data, **inputs}),
+        text=True,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        check=True,
+    )
+    return {
+        f"app/views/{name}.json": dumps(value)
+        for name, value in json.loads(result.stdout).items()
+    }
 
-# The blocking budget in docs/WEB.md. Measured at 101.6 KB gzipped on 2026-09-29
-# against this 60 KB, so it is currently over; the item in BACKLOG.md that owns
-# the reduction reads the measurement from here rather than restating it.
-BOOT_BUDGET_KB = 60
+
+# The homepage loads only its summary. Include the optional marks as well so
+# changes to the logo set cannot inflate the first visit unnoticed.
+BOOT_PAYLOADS = ("app/views/home.json", "app/views/home-marks.json")
+BOOT_BUDGET_KB = 10
 
 
 def boot_payload_counts(web: Path) -> list[tuple[str, int]]:
@@ -616,6 +629,10 @@ def main(argv: list[str]) -> int:
                 f"web/{path} is not produced by the catalog"
                 for path in sorted(committed - set(payloads))
             ]
+        counts = boot_payload_counts(web)
+        if sum(size for _, size in counts) > BOOT_BUDGET_KB * 1024:
+            print(render_boot_counts(counts), file=sys.stderr)
+            return 1
         if problems:
             print(
                 "\n".join(
