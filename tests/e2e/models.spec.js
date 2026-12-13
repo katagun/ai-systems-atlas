@@ -6,6 +6,16 @@ const { clearFilters, recordView, search, setFilter } = require("./helpers/resul
 const QWEN = "model-alibaba-qwen2-5-coder-0-5b";
 const DEEPSEEK = "model-deepseek-deepseek-v4-pro";
 
+const MODEL_PAGE_SIZE = 96;
+
+async function expectModelPages(page, names, headings) {
+  expect(names.length).toBeGreaterThan(0);
+  for (let offset = 0; offset < names.length; offset += MODEL_PAGE_SIZE) {
+    if (offset > 0) await page.locator("#model-pager [data-pager-next]").click();
+    await expect(headings).toHaveText(names.slice(offset, offset + MODEL_PAGE_SIZE));
+  }
+}
+
 test("Models exposes every source record and keeps Atlas reviews distinct", async ({ page }) => {
   await page.goto("/?collection=models");
 
@@ -18,46 +28,26 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
     catalogCounts.topReviewedModelName(),
   );
 
-  // Filtered expectations name every match, so page past the default 24.
-  await page.locator('#model-pager select[aria-label="Results per page"]').selectOption("96");
+  await page.locator('#model-pager select[aria-label="Results per page"]').selectOption(String(MODEL_PAGE_SIZE));
+
+  // Source and modality filters can also match unreviewed imports after the reviewed rows.
+  const reviewed = page.locator("#model-grid .project-card:not(.imported-model-card) h2");
+  const all = page.locator("#model-grid .project-card h2");
 
   await setFilter(page, "models", "sourceModel", "source_available");
-  await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-    catalogCounts.reviewedModelsWithSourceModel("source_available"),
-  );
+  await expectModelPages(page, catalogCounts.reviewedModelsWithSourceModel("source_available"), reviewed);
+
   await clearFilters(page, "models");
   await setFilter(page, "models", "license", "CC-BY-NC-4.0");
-  await expect(page.locator("#model-grid .project-card h2")).toHaveText(
-    catalogCounts.reviewedModelsWithLicense("CC-BY-NC-4.0"),
-  );
+  await expectModelPages(page, catalogCounts.reviewedModelsWithLicense("CC-BY-NC-4.0"), all);
 
   await clearFilters(page, "models");
   await setFilter(page, "models", "modality", "image");
-  // More than one page at 96: name page one, then page two.
-  const imageNames = catalogCounts.reviewedModelsWithModality("image");
-  await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-    imageNames.slice(0, 96),
-  );
-  await page.locator("#model-pager [data-pager-next]").click();
-  await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-    imageNames.slice(96, 192),
-  );
-  if (imageNames.length > 192) {
-    await page.locator("#model-pager [data-pager-next]").click();
-    await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-      imageNames.slice(192),
-    );
-  }
+  await expectModelPages(page, catalogCounts.reviewedModelsWithModality("image"), reviewed);
 
   await clearFilters(page, "models");
   await setFilter(page, "models", "distribution", "developer_api");
-  // Verify each page, including a partial last page as the catalog grows.
-  const apiNames = catalogCounts.reviewedModelsWithDistribution("developer_api");
-  const pageSize = 96;
-  for (let offset = 0; offset < apiNames.length; offset += pageSize) {
-    if (offset > 0) await page.locator("#model-pager [data-pager-next]").click();
-    await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(offset, offset + pageSize));
-  }
+  await expectModelPages(page, catalogCounts.reviewedModelsWithDistribution("developer_api"), all);
 
   await clearFilters(page, "models");
   await page.locator(`#model-grid [data-model="${QWEN}"]`).click();

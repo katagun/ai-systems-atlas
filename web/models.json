@@ -2268,6 +2268,284 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-alibaba-happywan",
+      "source_id": "alibaba/happywan",
+      "name": "HappyWan",
+      "developer": "Alibaba",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/happywan",
+      "description": "Alibaba’s standard reference video model generates clips from prompts and media, uses start or end frames and extends existing videos. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "HappyWan",
+        "description": "All-in-one video model for generating, editing and extending videos up to 45 seconds",
+        "family": "happywan",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Alibaba-Model-Studio-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Alibaba Cloud’s product terms govern inference through Model Studio. Account terms cover uploaded material. API access grants no right to redistribute the underlying model.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Section 4.48 on Model Studio, inputs, output rights and service restrictions",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Member accounts and treatment of submitted material",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Data handling for the international service",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Scope and exclusions of the model inference service commitment",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-model-studio-model-inference-service-level-agreement",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 7, 2026 international Model Studio launch identifies happywan as the standard version. Regional deployments and generation modes belong to that release.",
+      "strengths": [
+        "The model page specifies which frame controls and reference inputs can be combined.",
+        "Alibaba Cloud identifies the service provider, deployment scope and input types for happywan."
+      ],
+      "tradeoffs": [
+        "Clip duration and resolution depend on the generation mode.",
+        "The reviewed route depends on Alibaba Cloud credentials and regional availability. There is no downloadable checkpoint in this release."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 4.73
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/alibaba/happywan.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model capabilities and deployment scope",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dated international release entry",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model Studio governing agreements",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/related-agreements",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-alibaba-happywan-prime",
+      "source_id": "alibaba/happywan-prime",
+      "name": "HappyWan Prime",
+      "developer": "Alibaba",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
+      "description": "Alibaba’s faster HappyWan variant generates and extends video from prompts, keyframes and reference media. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "HappyWan Prime",
+        "description": "Faster HappyWan for generating, editing and extending videos up to 45 seconds",
+        "family": "happywan",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Alibaba-Model-Studio-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Alibaba Cloud’s product terms govern inference through Model Studio. Account terms cover uploaded material. API access grants no right to redistribute the underlying model.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Section 4.48 on Model Studio, inputs, output rights and service restrictions",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Member accounts and treatment of submitted material",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Data handling for the international service",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Scope and exclusions of the model inference service commitment",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-model-studio-model-inference-service-level-agreement",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 7, 2026 international Model Studio launch identifies happywan-prime as the fast version. Regional deployments and generation modes belong to that release.",
+      "strengths": [
+        "Prime has a dedicated model ID for the faster variant of the standard workflow.",
+        "Alibaba Cloud identifies the service provider, deployment scope and input types for happywan-prime."
+      ],
+      "tradeoffs": [
+        "Prime uses a distinct request identifier from the standard model.",
+        "The reviewed route depends on Alibaba Cloud credentials and regional availability. There is no downloadable checkpoint in this release."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 4.73
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/alibaba/happywan-prime.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model capabilities and deployment scope",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dated international release entry",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model Studio governing agreements",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/related-agreements",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/happywan-prime",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-alibaba-qwen-plus-2025-12-01",
       "source_id": null,
       "name": "Qwen Plus 2025-12-01",
@@ -2385,6 +2663,137 @@
       ],
       "metadata_verified_at": "2026-09-28",
       "verified_at": "2026-09-28"
+    },
+    {
+      "id": "model-alibaba-qwen-audio-3-1-understanding",
+      "source_id": null,
+      "name": "Qwen-Audio-3.1-Understanding",
+      "developer": "Alibaba",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
+      "description": "Alibaba’s audio-language model answers questions about recordings and produces speaker-attributed transcripts from speech. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Qwen-Audio-3.1-Understanding",
+        "description": "Alibaba’s audio-language model answers questions about recordings and produces speaker-attributed transcripts from speech.",
+        "family": "qwen-audio",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Alibaba-Model-Studio-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Alibaba Cloud’s product terms govern inference through Model Studio. Account terms cover uploaded material. API access grants no right to redistribute the underlying model.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Section 4.48 on Model Studio, inputs, output rights and service restrictions",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Member accounts and treatment of submitted material",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Data handling for the international service",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Alibaba-Model-Studio-Agreement",
+          "scope": "Scope and exclusions of the model inference service commitment",
+          "kind": "web_terms",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-model-studio-model-inference-service-level-agreement",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "This review covers the December 8, 2026 international Model Studio release of qwen-audio-3.1-understanding. The ASR, live audio and speech synthesis models have separate identities.",
+      "strengths": [
+        "The documentation distinguishes audio questions from multi-speaker transcription.",
+        "Alibaba Cloud identifies the service provider, deployment scope and input types for qwen-audio-3.1-understanding."
+      ],
+      "tradeoffs": [
+        "The endpoint returns text. It does not provide a synthesized audio response.",
+        "The reviewed route depends on Alibaba Cloud credentials and regional availability. There is no downloadable checkpoint in this release."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 4.73
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model capabilities and deployment scope",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dated international release entry",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model Studio governing agreements",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/related-agreements",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-alibaba-qwen-image-2-1",
@@ -10422,6 +10831,279 @@
       ],
       "metadata_verified_at": "2026-10-13",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-paddlepaddle-paddleocr-vl-1-8",
+      "source_id": null,
+      "name": "PaddleOCR-VL-1.8",
+      "developer": "Baidu",
+      "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+      "description": "Baidu’s 0.9B vision-language checkpoint recognizes document regions and returns text, tables and formulas for the PaddleOCR parsing pipeline. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "PaddleOCR-VL-1.8",
+        "description": "Baidu’s 0.9B vision-language checkpoint recognizes document regions and returns text, tables and formulas for the PaddleOCR parsing pipeline.",
+        "family": "paddleocr-vl",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image",
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "PaddlePaddle declares Apache 2.0 for the checkpoint. Its repository has no dedicated license file at the reviewed revision. The PaddleOCR software project publishes its own Apache 2.0 text.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for the PaddleOCR-VL-1.8 checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/blob/104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "This review covers the recognition checkpoint released on December 3, 2026. Layout detection by PP-DocLayoutV4 and cross-page reconstruction belong to the surrounding software.",
+      "strengths": [
+        "The project documents the recognizer and layout stage separately.",
+        "The technical report identifies the Baidu team behind the release."
+      ],
+      "tradeoffs": [
+        "Whole-page structure depends on additional pipeline components.",
+        "The card’s relative license link does not resolve to a packaged license file in this revision."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.52
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "PaddlePaddle model card and release entry",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/blob/104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Baidu technical report",
+          "url": "https://arxiv.org/pdf/2612.04209",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Recognition and layout pipeline",
+          "url": "https://www.paddleocr.ai/latest/en/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.html",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Baidu release announcement",
+          "url": "https://cloud.baidu.com/support/news?action=detail&id=3293",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "License for the separate PaddleOCR codebase",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-baidu-unlimited-svg",
+      "source_id": null,
+      "name": "Unlimited-SVG",
+      "developer": "Baidu",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "description": "Baidu’s image-to-text model redraws raster images as editable SVG markup. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Unlimited-SVG",
+        "description": "Baidu’s image-to-text model redraws raster images as editable SVG markup.",
+        "family": "unlimited-svg",
+        "release_date": "2026-12-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image",
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/baidu/Unlimited-SVG"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Baidu publishes MIT text in both the checkpoint and code repositories. The DeepSeek-OCR base also carries MIT terms.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Baidu model repository and checkpoint",
+          "kind": "hub_blob",
+          "repo": "baidu/Unlimited-SVG",
+          "revision": "b639846504cd82058351bd2db65da17c4a848b6c",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/b639846504cd82058351bd2db65da17c4a848b6c/LICENSE",
+          "immutable_url": "https://huggingface.co/baidu/Unlimited-SVG/resolve/b639846504cd82058351bd2db65da17c4a848b6c/LICENSE",
+          "content_sha256": "574897fbc28338fab9e68c92e2ee17b5a011e0e7dca3dab94974a1db80863c56",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Baidu reference implementation",
+          "kind": "web_terms",
+          "url": "https://github.com/baidu/Unlimited-SVG/blob/ce85aa4c17bd2f2fa52a6f0e1d862223bbe407cb/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "DeepSeek-OCR base named by Baidu",
+          "kind": "hub_blob",
+          "repo": "deepseek-ai/DeepSeek-OCR",
+          "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/9f30c71f441d010e5429c532364a86705536c53a/LICENSE",
+          "immutable_url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR/resolve/9f30c71f441d010e5429c532364a86705536c53a/LICENSE",
+          "content_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 1, 2026 checkpoint emits text containing SVG elements. Rendering the vector graphic happens downstream. Community demos are outside the reviewed distribution.",
+      "strengths": [
+        "Baidu provides the checkpoint, preprocessing code and generation examples.",
+        "The model card documents how to extract SVG from the generated text."
+      ],
+      "tradeoffs": [
+        "Local use requires support for the supplied model code.",
+        "Complex drawings can require long sequences and the caller must check that the markup is complete."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.87
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Checkpoint, architecture and SVG output",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/b639846504cd82058351bd2db65da17c4a848b6c/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reference implementation and release date",
+          "url": "https://github.com/baidu/Unlimited-SVG",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/baidu/Unlimited-SVG",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-baseten-bison-1",
@@ -23114,6 +23796,149 @@
       "verified_at": "2026-10-06"
     },
     {
+      "id": "model-google-magenta-realtime-3",
+      "source_id": null,
+      "name": "Magenta RealTime 3",
+      "developer": "Google",
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "description": "Google’s live accompaniment model listens to an incoming audio stream and generates synchronized music with text or audio style cues. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Magenta RealTime 3",
+        "description": "Google’s live accompaniment model listens to an incoming audio stream and generates synchronized music with text or audio style cues.",
+        "family": "magenta-realtime",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "CC-BY-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/google/magenta-realtime-3"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-4.0",
+        "Apache-2.0",
+        "LicenseRef-Magenta-RealTime-3-Usage"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Google licenses the weights under CC BY 4.0 and the code under Apache 2.0. The model card also prohibits generating material that infringes the rights of others and assigns responsibility for outputs to users.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-4.0",
+          "scope": "Attribution license for model weights",
+          "kind": "web_terms",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Magenta RealTime reference code",
+          "kind": "web_terms",
+          "url": "https://github.com/magenta/magenta-realtime/blob/2adbefaa4d312f8f795deb201d239560e58370eb/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Magenta-RealTime-3-Usage",
+          "scope": "Additional usage conditions on materials and generated audio",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/google/magenta-realtime-3/blob/d432ee581d834114ee99e1b11cca1b1d91f5b61b/README.md",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "This record covers the December 8, 2026 Magenta RealTime 3 audio checkpoint. The desktop app and the earlier Magenta RealTime models have separate release boundaries.",
+      "strengths": [
+        "Google publishes the checkpoint and a local reference implementation.",
+        "The project documents both continuous audio input and style conditioning."
+      ],
+      "tradeoffs": [
+        "Real-time operation depends on compatible audio hardware and inference software.",
+        "The attribution requirement for weights is separate from the code license."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.64
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Google model card and usage terms",
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/google/magenta-realtime-3/blob/d432ee581d834114ee99e1b11cca1b1d91f5b61b/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dated release and architecture",
+          "url": "https://magenta.withgoogle.com/magenta-realtime-3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Accompaniment app and resources",
+          "url": "https://magenta.withgoogle.com/mrt3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reference code",
+          "url": "https://github.com/magenta/magenta-realtime",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/google/magenta-realtime-3",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-google-medgemma-2-26b-a4b-it",
       "source_id": null,
       "name": "MedGemma 2 26B A4B",
@@ -25309,6 +26134,149 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://ideogram.ai/models/4.6-dev/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-inclusionai-ling-3-2-flash",
+      "source_id": "inclusionai/ling-3.2-flash",
+      "name": "Ling 3.2 Flash",
+      "developer": "Inclusion AI (Ant Group)",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "description": "InclusionAI’s multimodal mixture-of-experts model processes text, images and video in a million-token context window. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Ling 3.2 Flash",
+        "description": "Native multimodal MoE model with 560B total and 25B active parameters for complex visual understanding, multimodal agents, 3D interaction, and medical imaging",
+        "family": "ling-flash",
+        "release_date": "2026-11-05",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 32768
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "LicenseRef-InclusionAI-Model-Use"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "InclusionAI declares MIT in the checkpoint metadata without a separate license file. Its organization page also prohibits use that violates third-party rights.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Publisher’s license declaration for Ling-3.2-flash",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/e3042e5f03c61d012b1574a0956bb03b16f464fc/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-InclusionAI-Model-Use",
+          "scope": "Publisher notice on use of its models and third-party rights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/inclusionAI",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "This review covers the Ling-3.2-flash checkpoint uploaded in December 2026. The earlier November date in models.dev is upstream release metadata. Ling 3.2 Air is a separate model.",
+      "strengths": [
+        "The lab publishes weights and configuration for the Flash checkpoint.",
+        "The card provides deployment examples for both SGLang and vLLM."
+      ],
+      "tradeoffs": [
+        "The full mixture of experts requires substantial accelerator memory despite sparse activation.",
+        "The reviewed distribution covers the publisher’s weights only."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 5.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 6.72
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/inclusionai/ling-3.2-flash.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model card and deployment requirements",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/e3042e5f03c61d012b1574a0956bb03b16f464fc/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Ling 3.2 model collection",
+          "url": "https://huggingface.co/collections/inclusionAI/ling-32",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weight upload history",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
           "verified_at": "2026-12-13",
           "research_confidence": "medium"
         }
@@ -33313,6 +34281,574 @@
       "verified_at": "2026-09-11"
     },
     {
+      "id": "model-microsoft-sico-gui-0-8b",
+      "source_id": null,
+      "name": "Sico-GUI-0.8B",
+      "developer": "Microsoft",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+      "description": "Microsoft’s 0.8B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Sico-GUI-0.8B",
+        "description": "Microsoft’s 0.8B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call.",
+        "family": "sico-gui",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "verified",
+      "license_note": "Microsoft releases Sico-GUI-0.8B under MIT and requires compliance with the underlying Qwen3.5-0.8B license. The base checkpoint carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft Sico project license",
+          "kind": "web_terms",
+          "url": "https://github.com/microsoft/Sico/blob/10b3805cc757ef19731e23f92840a13665e3ce9e/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft’s MIT designation for Sico-GUI-0.8B and its base license requirement",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B/blob/47fd0a531fb595765c3aac35f39eda6fa68201db/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-0.8B base checkpoint explicitly covered by Microsoft’s model card",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 4, 2026 release is the 0.8B fine-tune of Qwen3.5-0.8B. The model produces text containing a JSON action. An external Android harness interprets the command.",
+      "strengths": [
+        "The publisher provides weights and a model-specific input and output format.",
+        "Microsoft links the exact base model and the Sico evaluation harness."
+      ],
+      "tradeoffs": [
+        "An Android environment and an action executor are required for interactive tasks.",
+        "The model depends on screenshot context and summaries supplied by the caller."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.85
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Microsoft checkpoint and output specification",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B/blob/47fd0a531fb595765c3aac35f39eda6fa68201db/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Sico research project and Android harness",
+          "url": "https://github.com/microsoft/Sico",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base model named by Microsoft",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-microsoft-sico-gui-2b",
+      "source_id": null,
+      "name": "Sico-GUI-2B",
+      "developer": "Microsoft",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+      "description": "Microsoft’s 2B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Sico-GUI-2B",
+        "description": "Microsoft’s 2B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call.",
+        "family": "sico-gui",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/microsoft/Sico-GUI-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "verified",
+      "license_note": "Microsoft releases Sico-GUI-2B under MIT and requires compliance with the underlying Qwen3.5-2B license. The base checkpoint carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft Sico project license",
+          "kind": "web_terms",
+          "url": "https://github.com/microsoft/Sico/blob/10b3805cc757ef19731e23f92840a13665e3ce9e/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft’s MIT designation for Sico-GUI-2B and its base license requirement",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-2B/blob/6eb7330c22c38265627c6021bb6ce4d84358edee/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-2B base checkpoint explicitly covered by Microsoft’s model card",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-2B",
+          "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-2B/blob/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 4, 2026 release is the 2B fine-tune of Qwen3.5-2B. The model produces text containing a JSON action. An external Android harness interprets the command.",
+      "strengths": [
+        "The publisher provides weights and a model-specific input and output format.",
+        "Microsoft links the exact base model and the Sico evaluation harness."
+      ],
+      "tradeoffs": [
+        "An Android environment and an action executor are required for interactive tasks.",
+        "The model depends on screenshot context and summaries supplied by the caller."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.85
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Microsoft checkpoint and output specification",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-2B/blob/6eb7330c22c38265627c6021bb6ce4d84358edee/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Sico research project and Android harness",
+          "url": "https://github.com/microsoft/Sico",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base model named by Microsoft",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-microsoft-sico-gui-4b",
+      "source_id": null,
+      "name": "Sico-GUI-4B",
+      "developer": "Microsoft",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "description": "Microsoft’s 4B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Sico-GUI-4B",
+        "description": "Microsoft’s 4B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call.",
+        "family": "sico-gui",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/microsoft/Sico-GUI-4B"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "verified",
+      "license_note": "Microsoft releases Sico-GUI-4B under MIT and requires compliance with the underlying Qwen3.5-4B license. The base checkpoint carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft Sico project license",
+          "kind": "web_terms",
+          "url": "https://github.com/microsoft/Sico/blob/10b3805cc757ef19731e23f92840a13665e3ce9e/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft’s MIT designation for Sico-GUI-4B and its base license requirement",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-4B/blob/957a5a826427f933853282d9ae7a0bfe83120ada/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-4B base checkpoint explicitly covered by Microsoft’s model card",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-4B",
+          "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 4, 2026 release is the 4B fine-tune of Qwen3.5-4B. The model produces text containing a JSON action. An external Android harness interprets the command.",
+      "strengths": [
+        "The publisher provides weights and a model-specific input and output format.",
+        "Microsoft links the exact base model and the Sico evaluation harness."
+      ],
+      "tradeoffs": [
+        "An Android environment and an action executor are required for interactive tasks.",
+        "The model depends on screenshot context and summaries supplied by the caller."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.85
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Microsoft checkpoint and output specification",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-4B/blob/957a5a826427f933853282d9ae7a0bfe83120ada/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Sico research project and Android harness",
+          "url": "https://github.com/microsoft/Sico",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base model named by Microsoft",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-microsoft-sico-gui-9b",
+      "source_id": null,
+      "name": "Sico-GUI-9B",
+      "developer": "Microsoft",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "description": "Microsoft’s 9B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Sico-GUI-9B",
+        "description": "Microsoft’s 9B Android checkpoint reads a task, screenshots and prior step summaries, then writes a step summary and a structured tool call.",
+        "family": "sico-gui",
+        "release_date": "2026-12-04",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/microsoft/Sico-GUI-9B"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "verified",
+      "license_note": "Microsoft releases Sico-GUI-9B under MIT and requires compliance with the underlying Qwen3.5-9B license. The base checkpoint carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft Sico project license",
+          "kind": "web_terms",
+          "url": "https://github.com/microsoft/Sico/blob/10b3805cc757ef19731e23f92840a13665e3ce9e/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Microsoft’s MIT designation for Sico-GUI-9B and its base license requirement",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-9B/blob/8c59be47808e93a8b3eda960c1691d2eb5b00d84/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-9B base checkpoint explicitly covered by Microsoft’s model card",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 4, 2026 release is the 9B fine-tune of Qwen3.5-9B. The model produces text containing a JSON action. An external Android harness interprets the command.",
+      "strengths": [
+        "The publisher provides weights and a model-specific input and output format.",
+        "Microsoft links the exact base model and the Sico evaluation harness."
+      ],
+      "tradeoffs": [
+        "An Android environment and an action executor are required for interactive tasks.",
+        "The model depends on screenshot context and summaries supplied by the caller."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.75
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Microsoft checkpoint and output specification",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-9B/blob/8c59be47808e93a8b3eda960c1691d2eb5b00d84/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Sico research project and Android harness",
+          "url": "https://github.com/microsoft/Sico",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base model named by Microsoft",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-minimax-image-01",
       "source_id": "minimax/image-01",
       "name": "MiniMax image-01",
@@ -37405,6 +38941,276 @@
       "verified_at": "2026-09-18"
     },
     {
+      "id": "model-mistral-voxtral-mini-transcribe-3-0",
+      "source_id": "mistral/voxtral-mini-transcribe-3-0",
+      "name": "Voxtral Mini Transcribe 3",
+      "developer": "Mistral AI",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+      "description": "Mistral’s Mini model transcribes recorded speech with speaker labels, timestamps and vocabulary hints. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Voxtral Mini Transcribe 3",
+        "description": "Speech-to-text model with transcription, diarization and timestamps at a low price point",
+        "family": "voxtral-transcribe",
+        "release_date": "2026-10-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Mistral-AI-Studio-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Mistral’s commercial terms restrict preview access to professional testing. Mistral may train on preview inputs and outputs even when the customer opts out for other products. The additional terms and usage policy also apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Commercial account access and section 4.3 preview conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Hosted services and audio product conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/additional-terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Mandatory usage policy for Mistral infrastructure",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/usage-policy/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The October 20, 2026 public preview uses the versioned ID voxtral-mini-transcribe-3-0. It processes recordings separately from the Realtime release. The rolling latest alias is excluded.",
+      "strengths": [
+        "The file transcription endpoint documents timestamps, diarization and contextual hints.",
+        "The model card pairs a versioned API identifier with a dated lifecycle entry."
+      ],
+      "tradeoffs": [
+        "Live audio streams require the Realtime release.",
+        "The reviewed model is a managed preview with no downloadable weights. Preview data terms differ from those of generally available models."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 4.92
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/mistral/voxtral-mini-transcribe-3-0.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned model card and preview status",
+          "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Voxtral 3 release notes",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Official release dates and lifecycle status",
+          "url": "https://legal.mistral.ai/ai-governance/models/voxtral-3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model family and access",
+          "url": "https://mistral.ai/news/voxtral-3/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-mistral-voxtral-mini-transcribe-realtime-3-0",
+      "source_id": "mistral/voxtral-mini-transcribe-realtime-3-0",
+      "name": "Voxtral Mini Transcribe Realtime 3",
+      "developer": "Mistral AI",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+      "description": "Mistral’s streaming speech recognizer converts incoming audio to text with turn detection and configurable delay. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Voxtral Mini Transcribe Realtime 3",
+        "description": "Low-latency streaming speech-to-text model with turn detection for voice agents",
+        "family": "voxtral-transcribe",
+        "release_date": "2026-10-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Mistral-AI-Studio-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Mistral’s commercial terms restrict preview access to professional testing. Mistral may train on preview inputs and outputs even when the customer opts out for other products. The additional terms and usage policy also apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Commercial account access and section 4.3 preview conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Hosted services and audio product conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/additional-terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Mandatory usage policy for Mistral infrastructure",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/usage-policy/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The October 20, 2026 public preview uses the versioned ID voxtral-mini-transcribe-realtime-3-0. The similarly named offline Mini model takes prerecorded audio. The rolling latest alias is excluded.",
+      "strengths": [
+        "The streaming interface exposes turn detection and delay controls.",
+        "The model card pairs a versioned API identifier with a dated lifecycle entry."
+      ],
+      "tradeoffs": [
+        "Clients need to maintain a live session and handle partial transcripts.",
+        "The reviewed model is a managed preview with no downloadable weights. Preview data terms differ from those of generally available models."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 4.92
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/mistral/voxtral-mini-transcribe-realtime-3-0.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned model card and preview status",
+          "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Voxtral 3 release notes",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Official release dates and lifecycle status",
+          "url": "https://legal.mistral.ai/ai-governance/models/voxtral-3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model family and access",
+          "url": "https://mistral.ai/news/voxtral-3/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-mistral-voxtral-small-24b-2507",
       "source_id": "mistral/voxtral-small-24b-2507",
       "name": "Voxtral Small 24B 2507",
@@ -37516,6 +39322,276 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-mistral-voxtral-small-transcribe-3-0",
+      "source_id": "mistral/voxtral-small-transcribe-3-0",
+      "name": "Voxtral Small Transcribe 3",
+      "developer": "Mistral AI",
+      "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+      "description": "Mistral’s larger Voxtral 3 transcription model converts recordings into timestamped text with speaker identification. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Voxtral Small Transcribe 3",
+        "description": "Mistral's flagship speech-to-text model for transcription, diarization and timestamps",
+        "family": "voxtral-transcribe",
+        "release_date": "2026-10-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Mistral-AI-Studio-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Mistral’s commercial terms restrict preview access to professional testing. Mistral may train on preview inputs and outputs even when the customer opts out for other products. The additional terms and usage policy also apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Commercial account access and section 4.3 preview conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Hosted services and audio product conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/additional-terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Mandatory usage policy for Mistral infrastructure",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/usage-policy/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The October 20, 2026 public preview uses the versioned ID voxtral-small-transcribe-3-0. The Small checkpoint has a separate versioned ID from both Mini transcription models. The rolling latest alias is excluded.",
+      "strengths": [
+        "The service supports diarization and timestamps for recorded speech.",
+        "The model card pairs a versioned API identifier with a dated lifecycle entry."
+      ],
+      "tradeoffs": [
+        "The streaming Mini endpoint has a different request flow.",
+        "The reviewed model is a managed preview with no downloadable weights. Preview data terms differ from those of generally available models."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 4.92
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/mistral/voxtral-small-transcribe-3-0.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned model card and preview status",
+          "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Voxtral 3 release notes",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Official release dates and lifecycle status",
+          "url": "https://legal.mistral.ai/ai-governance/models/voxtral-3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model family and access",
+          "url": "https://mistral.ai/news/voxtral-3/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-mistral-voxtral-mini-tts-3-0",
+      "source_id": "mistral/voxtral-mini-tts-3-0",
+      "name": "Voxtral TTS 3",
+      "developer": "Mistral AI",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+      "description": "Mistral’s Voxtral 3 speech synthesis model turns written text into spoken audio with control over delivery. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Voxtral TTS 3",
+        "description": "Multilingual text-to-speech model with zero-shot and professional voice cloning and streaming",
+        "family": "voxtral-tts",
+        "release_date": "2026-10-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Mistral-AI-Studio-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Mistral’s commercial terms restrict preview access to professional testing. Mistral may train on preview inputs and outputs even when the customer opts out for other products. The additional terms and usage policy also apply.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Commercial account access and section 4.3 preview conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Hosted services and audio product conditions",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/additional-terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Mistral-AI-Studio-Terms",
+          "scope": "Mandatory usage policy for Mistral infrastructure",
+          "kind": "web_terms",
+          "url": "https://legal.mistral.ai/terms/usage-policy/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The October 20, 2026 public preview uses the versioned ID voxtral-mini-tts-3-0. Mistral also calls this release Voxtral Mini TTS 3. The two names refer to the same model. The rolling latest alias is excluded.",
+      "strengths": [
+        "The hosted speech endpoint supports streaming audio output.",
+        "The model card pairs a versioned API identifier with a dated lifecycle entry."
+      ],
+      "tradeoffs": [
+        "The additional audio terms require explicit consent for voice cloning.",
+        "The reviewed model is a managed preview with no downloadable weights. Preview data terms differ from those of generally available models."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9.5,
+        "overall": 4.92
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/mistral/voxtral-mini-tts-3-0.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Versioned model card and preview status",
+          "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Voxtral 3 release notes",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Official release dates and lifecycle status",
+          "url": "https://legal.mistral.ai/ai-governance/models/voxtral-3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model family and access",
+          "url": "https://mistral.ai/news/voxtral-3/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-mixedbread-toast-1",
