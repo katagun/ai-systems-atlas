@@ -5667,6 +5667,350 @@
       "verified_at": "2026-12-13",
       "display_order": 1100,
       "parent_organization": "BOSS Zhipin"
+    },
+    {
+      "id": "lab-lightricks",
+      "name": "Lightricks",
+      "url": "https://www.lightricks.com/about",
+      "description": "Lightricks develops the LTX family of video models and builds creative tools for photo and video editing. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "il",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Lightricks publishes LTX weights and training software under its company name. Its privacy policy identifies Israel as the location of its headquarters.",
+      "catalog_names": [
+        "Lightricks"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Lightricks"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Lightricks"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.ltx.io/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://www.lightricks.com/about",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/Lightricks",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/Lightricks",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and legal entity",
+          "url": "https://static.lightricks.com/legal/privacy-policy.html",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted video model release notes",
+          "url": "https://docs.ltx.io/changelog",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1110
+    },
+    {
+      "id": "lab-zyphra",
+      "name": "Zyphra",
+      "url": "https://www.zyphra.com/",
+      "description": "Zyphra develops language and audio models and publishes research on training and serving them across hardware platforms. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Zyphra describes itself as based in San Francisco. The company publishes ZAYA, Zamba and Zonos through the same model organization.",
+      "catalog_names": [
+        "Zyphra"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Zyphra"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Zyphra"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://www.zyphra.com/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/Zyphra",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/Zyphra",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Company location and mission",
+          "url": "https://www.zyphra.com/careers",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "ZAYA diffusion research",
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1120
+    },
+    {
+      "id": "lab-lumine-research",
+      "name": "Lumine Research",
+      "url": "https://www.lumine2-ai.org/",
+      "description": "Lumine Research studies how vision-language models use screen images and prior observations to play games. It releases checkpoints, inference software and gameplay data. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The team identifies as a university group on its model profile. Its project and publication profiles give no separate headquarters for Lumine Research.",
+      "catalog_names": [
+        "Lumine Research"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/LumineResearch"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/LumineResearch"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://www.lumine2-ai.org/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/LumineResearch",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/LumineResearch",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Companion English checkpoint",
+          "url": "https://huggingface.co/LumineResearch/Lumine2-EN",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Research code and model scope",
+          "url": "https://github.com/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1130
+    },
+    {
+      "id": "lab-ace-music",
+      "name": "ACE-Music",
+      "url": "https://acemusic.ai/acemusic-v1-flash/",
+      "description": "The ACE-Music team develops song generation models and releases local inference software for the Flash edition. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The model and code repositories use ACE-Music. TimeDomain, Inc. licenses the Flash release and operates ACE Music. Its terms list a registered office in Delaware.",
+      "catalog_names": [
+        "ACE-Music"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ACE-Music"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ACE-Music"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://acemusic.ai/acemusic-v1-flash/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/ACE-Music",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/ACE-Music",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and registered office",
+          "url": "https://acemusic.ai/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Flash model licensor",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1140
+    },
+    {
+      "id": "lab-krafton",
+      "name": "KRAFTON",
+      "url": "https://krafton.ai/en/",
+      "description": "KRAFTON’s AI team develops the Raon language models and researches how AI agents interact with game environments. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The game company publishes weights as KRAFTON and research code as KRAFTON AI. Its AI site lists a Seoul address, and KRAFTON operates the Raon service.",
+      "catalog_names": [
+        "KRAFTON"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/KRAFTON"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/krafton-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://krafton-ai.github.io/blog/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://raon.krafton.ai/en/docs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://krafton.ai/en/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/KRAFTON",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/krafton-ai",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Raon family and release history",
+          "url": "https://raon.krafton.ai/en",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "KRAFTON service operator",
+          "url": "https://raon.krafton.ai/en/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "AI research blog",
+          "url": "https://krafton-ai.github.io/blog/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted catalog",
+          "url": "https://raon.krafton.ai/en/docs",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1150
     }
   ],
   "updated_at": "2026-12-13"

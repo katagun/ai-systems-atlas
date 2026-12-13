@@ -134,6 +134,144 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-ace-music-ace-music-v1-flash",
+      "source_id": null,
+      "name": "ACE-Music-V1-Flash",
+      "developer": "ACE-Music",
+      "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "description": "ACE-Music’s local song generator turns a description and optional lyrics into stereo audio with vocals or instrumental music. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "ACE-Music-V1-Flash",
+        "description": "ACE-Music’s local song generator turns a description and optional lyrics into stereo audio with vocals or instrumental music.",
+        "family": "ACE Music",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "ACE Music v1 Flash Community License Agreement",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-ACE-Music-v1-Flash-Community",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "TimeDomain’s community license covers Flash and imposes attribution, use and distribution rules. Crossing $500,000 in defined annual revenue triggers notice and separate licensing requirements. The underlying Qwen component carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ACE-Music-v1-Flash-Community",
+          "scope": "Flash model components, derivatives and the acceptable use policy in Exhibit A",
+          "kind": "hub_blob",
+          "repo": "ACE-Music/ACE-Music-V1-Flash",
+          "revision": "24af681c6be59f85cca8213a898de2e0b854ea04",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE",
+          "immutable_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/resolve/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE",
+          "content_sha256": "a1a67b8bb86ac2b13a203a5029acf119c79b72f6e7c8715d848d5fe1316a4f16",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Apache terms for the Qwen3.5-2B-Base component identified in Exhibit B",
+          "kind": "hub_blob",
+          "repo": "ACE-Music/ACE-Music-V1-Flash",
+          "revision": "24af681c6be59f85cca8213a898de2e0b854ea04",
+          "path": "LICENSE-APACHE-2.0.txt",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE-APACHE-2.0.txt",
+          "immutable_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/resolve/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE-APACHE-2.0.txt",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "This review covers the local Flash weights, including the language model, diffusion transformer and decoder. The hosted ACE Music v1 service and the application code have separate terms.",
+      "strengths": [
+        "The published package supports local generation from prompts and lyrics.",
+        "The model card lists component files and hardware-specific configurations."
+      ],
+      "tradeoffs": [
+        "Running the model requires several components and compatible inference software.",
+        "Redistribution and commercial deployment require checking the credit and revenue clauses."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.09
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Local model and component list",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Flash project page",
+          "url": "https://acemusic.ai/acemusic-v1-flash/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Initial release",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.1.0",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-aisingapore-gemma-sea-lion-v4-27b-it",
       "source_id": "aisingapore/gemma-sea-lion-v4-27b-it",
       "name": "Gemma-SEA-LION-v4-27B-IT",
@@ -11705,6 +11843,166 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-black-forest-labs-flux-3-1-video",
+      "source_id": "black-forest-labs/flux-3.1-video",
+      "name": "FLUX 3.1 Video",
+      "developer": "Black Forest Labs",
+      "url": "https://docs.bfl.ai/flux_3_1/flux31_video_overview",
+      "description": "Black Forest Labs generates video with synchronized sound from text, still images, clips and audio references. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "FLUX 3.1 Video",
+        "description": "Video model with synchronized audio for text, start-frame, multi-reference and editing workflows, up to 4K",
+        "family": "flux-video",
+        "release_date": "2026-12-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "url": "https://docs.bfl.ml/flux_3_1/flux31_video_overview",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-BFL-FLUX-API-Terms",
+        "LicenseRef-BFL-Website-FLUX-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "BFL’s API agreement and developer terms govern first-party API access. Studio and independent hosting have their own service conditions.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-BFL-FLUX-API-Terms",
+          "scope": "The FLUX API Service Terms limit use of the BFL-hosted API and specify rights and restrictions for inputs, outputs, and access.",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/flux-api-service-terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-BFL-FLUX-API-Terms",
+          "scope": "The incorporated Developer Terms govern the BFL developer account and developer services. Independent fal access is under its own agreement.",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/developer-terms-of-service",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-BFL-FLUX-API-Terms",
+          "scope": "Developer services for users in the EU",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/eu-developer-terms-of-service",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-BFL-FLUX-API-Terms",
+          "scope": "Incorporated FLUX usage restrictions",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/usage-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-BFL-Website-FLUX-Terms",
+          "scope": "BFL hosted web interface and Playground",
+          "kind": "web_terms",
+          "url": "https://bfl.ai/legal/terms-of-service",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The flux-3.1-video release covers generation and editing. FLUX 3.1 Image and earlier FLUX Video releases have separate identifiers.",
+      "strengths": [
+        "BFL documents reference inputs and the request format for the video endpoint.",
+        "The developer offers a Studio workflow and fal offers a separate hosted route."
+      ],
+      "tradeoffs": [
+        "The publisher provides no downloadable checkpoint for this release.",
+        "Integration details and account requirements vary between operators."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8.5,
+        "overall": 4.61
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/black-forest-labs/flux-3.1-video.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "BFL model guide and Studio access",
+          "url": "https://docs.bfl.ai/flux_3_1/flux31_video_overview",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Independent fal video interface",
+          "url": "https://fal.ai/flux-3.1-video",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher development policy",
+          "url": "https://bfl.ai/legal/responsible-ai-development-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Black Forest Labs release announcement",
+          "url": "https://bfl.ai/blog/flux-3-1-video",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.bfl.ai/flux_3_1/flux31_video_overview",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-bfl-flux-2-dev",
       "source_id": null,
       "name": "FLUX.2 [dev]",
@@ -22627,6 +22925,298 @@
       "verified_at": "2026-09-18"
     },
     {
+      "id": "model-google-gemini-transcribe-1",
+      "source_id": "google/gemini-transcribe-1",
+      "name": "Gemini Transcribe 1",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+      "description": "Google’s speech recognition model turns recorded audio into text with optional speaker labels and word timestamps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Gemini Transcribe 1",
+        "description": "Speech-to-text model for recordings up to 8 hours with word-level timestamps, speaker diarization, custom vocabulary, and Smart transcription",
+        "family": "gemini-transcribe",
+        "release_date": "2026-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Gemini API Additional Terms incorporate Google’s API terms and generative AI use policy. Access covers hosted inference through the API and AI Studio.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "First-party Gemini API and Google AI Studio access to Gemini Transcribe 1",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Generative AI use policy incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 10 release uses gemini-transcribe-1 for recorded audio through Interactions and generateContent. Streaming has a separate model ID.",
+      "strengths": [
+        "The guide covers custom vocabulary, speaker separation and recordings up to eight hours.",
+        "Google publishes the model ID, release date and an assessment based on other Gemini 3 models."
+      ],
+      "tradeoffs": [
+        "Applications that need incremental text during a call must use a separate streaming interface.",
+        "Deployment depends on Google’s hosted service. The release has no published self-hosting package."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/google/gemini-transcribe-1.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the cited Gemini 3.1 Pro baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Gemini Transcribe models are not likely to reach any T/CCLs.",
+          "content_sha256": "e4d6a18f4f6afe31cfdef4d56f7ad9435a44ab6fe4e3f9e966ef94a0d4159716"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-google-gemini-transcribe-live-1",
+      "source_id": "google/gemini-transcribe-live-1",
+      "name": "Gemini Transcribe Live 1",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+      "description": "Google’s streaming speech recognition model returns text as audio arrives, with vocabulary hints for names and specialist terms. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Gemini Transcribe Live 1",
+        "description": "Low-latency streaming speech-to-text model for 8 kHz and 16 kHz PCM audio with custom vocabulary and Smart transcription",
+        "family": "gemini-transcribe",
+        "release_date": "2026-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": 8192
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Gemini API Additional Terms incorporate Google’s API terms and generative AI use policy. Access covers hosted inference through the API and AI Studio.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "First-party Gemini API and Google AI Studio access to Gemini Transcribe Live 1",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Generative AI use policy incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 10 release uses gemini-transcribe-live-1 on the Live API. The recording model and speech translation releases have their own IDs.",
+      "strengths": [
+        "Google documents session setup, voice activity detection and both 8 kHz and 16 kHz PCM input.",
+        "Google publishes the model ID, release date and an assessment based on other Gemini 3 models."
+      ],
+      "tradeoffs": [
+        "The live release lacks the recording model’s speaker labels.",
+        "Deployment depends on Google’s hosted service. The release has no published self-hosting package."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/google/gemini-transcribe-live-1.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the cited Gemini 3.1 Pro baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Gemini Transcribe models are not likely to reach any T/CCLs.",
+          "content_sha256": "e4d6a18f4f6afe31cfdef4d56f7ad9435a44ab6fe4e3f9e966ef94a0d4159716"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-google-gemma-2-27b-it",
       "source_id": null,
       "name": "Gemma 2 27B IT",
@@ -24537,6 +25127,155 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-google-gemini-nano-banana-3",
+      "source_id": "google/gemini-nano-banana-3",
+      "name": "Nano Banana 3",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+      "description": "Google’s image generator creates and edits images from prompts and visual references. It can return transparent images and separate parts of a composition into layers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Nano Banana 3",
+        "description": "Image model for generation and editing with native transparency, layer decomposition, object segmentation, and up to 8K output",
+        "family": "nano-banana",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text",
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Gemini API Additional Terms incorporate Google’s API terms and generative AI use policy. Access covers hosted inference through the API and AI Studio.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "First-party Gemini API and Google AI Studio access to Nano Banana 3",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "General Google API terms incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Generative AI use policy incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 8 release uses gemini-nano-banana-3 for generation, editing and upscaling. These operations share one model ID.",
+      "strengths": [
+        "The API documents mask inputs, transparency controls and editable SVG layers.",
+        "Google publishes the model ID, release date and an assessment based on other Gemini 3 models."
+      ],
+      "tradeoffs": [
+        "The available file formats and output sizes depend on the requested operation.",
+        "Deployment depends on Google’s hosted service. The release has no published self-hosting package."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/google/gemini-nano-banana-3.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the cited Gemini 3.1 Pro baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Nano Banana 3 is also unlikely to reach any T/CCLs.",
+          "content_sha256": "5d50ccd5f54dd9839f18b761356791e4dfde6f1925180115f4376a7f35cf6a7c"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-google-gemini-3-pro-image",
@@ -28682,6 +29421,267 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-krafton-raon-1-mini",
+      "source_id": null,
+      "name": "Raon-1 mini",
+      "developer": "KRAFTON",
+      "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "description": "KRAFTON’s Korean and English language model routes tokens through a subset of experts and lets users adjust reasoning effort. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Raon-1 mini",
+        "description": "KRAFTON’s Korean and English language model routes tokens through a subset of experts and lets users adjust reasoning effort.",
+        "family": "Raon-1",
+        "release_date": "2026-11-25",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-KRAFTON-Raon-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Apache 2.0 covers the downloadable weights. KRAFTON’s service terms and privacy policy apply to the separately hosted API and playground.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "KRAFTON’s downloadable Raon-1-mini weights",
+          "kind": "hub_blob",
+          "repo": "KRAFTON/Raon-1-mini",
+          "revision": "cbb5887d8e04eb8f24b587f23e4947abb8f9bb9c",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/cbb5887d8e04eb8f24b587f23e4947abb8f9bb9c/LICENSE",
+          "immutable_url": "https://huggingface.co/KRAFTON/Raon-1-mini/resolve/cbb5887d8e04eb8f24b587f23e4947abb8f9bb9c/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-KRAFTON-Raon-Terms",
+          "scope": "Hosted Raon-1 mini API and playground",
+          "kind": "web_terms",
+          "url": "https://raon.krafton.ai/en/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-KRAFTON-Raon-Terms",
+          "scope": "Data handling for the Raon service",
+          "kind": "web_terms",
+          "url": "https://raon.krafton.ai/en/privacy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The final Raon-1 mini checkpoint and raon-1-mini API release are distinct from mini Preview and the dense nano checkpoint.",
+      "strengths": [
+        "The model card provides local inference examples for the released weights.",
+        "KRAFTON also documents hosted API formats and a guest playground."
+      ],
+      "tradeoffs": [
+        "Local deployment must account for all expert weights even when only a subset is active.",
+        "KRAFTON says it uses playground data for training."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 8.32
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "KRAFTON weight repository",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/cbb5887d8e04eb8f24b587f23e4947abb8f9bb9c/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Raon-1 mini release and Preview history",
+          "url": "https://raon.krafton.ai/en",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted model identifier",
+          "url": "https://raon.krafton.ai/en/docs",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "KRAFTON guest playground",
+          "url": "https://raon-console.krafton.ai/playground/guest",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-krafton-raon-1-nano",
+      "source_id": null,
+      "name": "Raon-1 nano",
+      "developer": "KRAFTON",
+      "url": "https://huggingface.co/KRAFTON/Raon-1-nano",
+      "description": "KRAFTON’s dense language model follows instructions and calls tools in Korean and English. It uses a separate embedding table for each layer. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Raon-1 nano",
+        "description": "KRAFTON’s dense language model follows instructions and calls tools in Korean and English. It uses a separate embedding table for each layer.",
+        "family": "Raon-1",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/KRAFTON/Raon-1-nano"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "KRAFTON includes Apache 2.0 with the nano weights. The Raon-1 mini hosted service has its own agreement.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "KRAFTON’s downloadable Raon-1-nano weights",
+          "kind": "hub_blob",
+          "repo": "KRAFTON/Raon-1-nano",
+          "revision": "b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano/blob/b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb/LICENSE",
+          "immutable_url": "https://huggingface.co/KRAFTON/Raon-1-nano/resolve/b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The dense nano checkpoint has 1.5 billion effective parameters and 3.1 billion in total including the embedding table. KRAFTON’s documented hosted model ID is for mini.",
+      "strengths": [
+        "The model card provides local inference examples for the released weights.",
+        "The card explains the embedding layout and the difference between effective and total parameters."
+      ],
+      "tradeoffs": [
+        "Memory planning must include the embedding tables as well as the active parameters.",
+        "The reviewed sources document no managed nano endpoint."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 7.72
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "KRAFTON weight repository",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano/blob/b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb/README.md",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-nano",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-kwaipilot-kat-coder-v2-5-dev",
       "source_id": null,
       "name": "KAT-Coder-V2.5-Dev",
@@ -28794,6 +29794,136 @@
       ],
       "metadata_verified_at": "2026-10-14",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-lightricks-ltx-2-5",
+      "source_id": null,
+      "name": "LTX-2.5",
+      "developer": "Lightricks",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "description": "Lightricks’ video model produces moving images and synchronized sound from prompts and visual inputs. The publisher distributes full and distilled transformers with separate encoders and decoders. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "LTX-2.5",
+        "description": "Lightricks’ video model produces moving images and synchronized sound from prompts and visual inputs. The publisher distributes full and distilled transformers with separate encoders and decoders.",
+        "family": "LTX",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "LTX-2.x Community License Agreement",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-LTX-2-x-Community",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The LTX-2.x community agreement applies to the weights. At $10 million or more in annual revenue across the defined group, commercial use requires a paid agreement. Gemma 4 material carries Apache 2.0 terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LTX-2-x-Community",
+          "scope": "LTX-2.5 model weights and derivatives, including use and redistribution conditions",
+          "kind": "web_terms",
+          "url": "https://github.com/Lightricks/LTX-2/blob/c3a7efb18256cba2d76cc32f5b47811d7c9ad642/LICENSE-2_x",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Underlying Gemma 4 material in the custom 12B text encoder",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The downloadable LTX-2.5 release includes the dev and distilled configurations. The hosted Pro and Fast API releases and optional upscalers are outside this review.",
+      "strengths": [
+        "Lightricks lists each required component and provides setup instructions for local inference.",
+        "The full transformer supports fine-tuning and the distilled version has a documented inference schedule."
+      ],
+      "tradeoffs": [
+        "The download requires sharing account information with Lightricks.",
+        "The license imposes commercial and redistribution conditions. Some packaged files work only with ComfyUI."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 7,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 6.5
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lightricks component list and access gate",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Local generation and tuning",
+          "url": "https://docs.ltx.io/open-source-model/getting-started/overview",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Official pipeline implementation",
+          "url": "https://github.com/Lightricks/LTX-2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Separate hosted versions",
+          "url": "https://docs.ltx.io/changelog",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-liquidai-d1-2b",
@@ -30013,6 +31143,304 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-lumineresearch-lumine2",
+      "source_id": null,
+      "name": "Lumine 2",
+      "developer": "Lumine Research",
+      "url": "https://huggingface.co/LumineResearch/Lumine2",
+      "description": "The research team’s vision-language checkpoint reads gameplay frames and writes keyboard and mouse commands as text, sometimes preceded by a short plan. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Lumine 2",
+        "description": "The research team’s vision-language checkpoint reads gameplay frames and writes keyboard and mouse commands as text, sometimes preceded by a short plan.",
+        "family": "Lumine 2",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/LumineResearch/Lumine2"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The project applies Apache 2.0 to its original model weights. The Qwen3.5-9B base uses the same license. Dataset annotations and game content have separate rights.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Lumine 2 project license for original materials",
+          "kind": "web_terms",
+          "url": "https://github.com/LumineResearch/Lumine2/blob/5c02a7786ae020e8b7accbd8303d0adf32a446bd/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Project scope expressly includes the original model weights",
+          "kind": "web_terms",
+          "url": "https://github.com/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Checkpoint-specific weight declaration",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/LumineResearch/Lumine2/blob/64536d015fde3c5b519b05b314ada4c64beb646f/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-9B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "This is the Lumine2 checkpoint. The model generates text tokens for a separate client to interpret. The client, inference server and gameplay dataset are separate artifacts.",
+      "strengths": [
+        "The technical report evaluates this checkpoint and the card shows its text format.",
+        "The team publishes a compatible server and documents how it manages frame history."
+      ],
+      "tradeoffs": [
+        "The model usually writes its plans in Chinese even when the interface is in English.",
+        "Interactive use requires the client and a server that understands the model’s special tokens."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.33
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weight repository",
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/LumineResearch/Lumine2/blob/64536d015fde3c5b519b05b314ada4c64beb646f/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Project license scope and inference stack",
+          "url": "https://github.com/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Initial release of both checkpoints",
+          "url": "https://github.com/LumineResearch/Lumine2/commit/a383527d2f4c515e7f680a3aeca8d7502e0c4e69",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-lumineresearch-lumine2-en",
+      "source_id": null,
+      "name": "Lumine 2-EN",
+      "developer": "Lumine Research",
+      "url": "https://huggingface.co/LumineResearch/Lumine2-EN",
+      "description": "Lumine Research trained this checkpoint with more English data so that it can write plans in English alongside text commands for a game client. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Lumine 2-EN",
+        "description": "Lumine Research trained this checkpoint with more English data so that it can write plans in English alongside text commands for a game client.",
+        "family": "Lumine 2",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/LumineResearch/Lumine2-EN"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The project applies Apache 2.0 to its original model weights. The Qwen3.5-9B base uses the same license. Dataset annotations and game content have separate rights.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Lumine 2 project license for original materials",
+          "kind": "web_terms",
+          "url": "https://github.com/LumineResearch/Lumine2/blob/5c02a7786ae020e8b7accbd8303d0adf32a446bd/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Project scope expressly includes the original model weights",
+          "kind": "web_terms",
+          "url": "https://github.com/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Checkpoint-specific weight declaration",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/LumineResearch/Lumine2-EN/blob/6bad6ea536dd9464fdc27b0953f494fe3b519bbb/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.5-9B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "This is the Lumine2-EN checkpoint. The model generates text tokens for a separate client to interpret. The client, inference server and gameplay dataset are separate artifacts.",
+      "strengths": [
+        "The card explains how the prompt and interface language influence its plans.",
+        "The team publishes a compatible server and documents how it manages frame history."
+      ],
+      "tradeoffs": [
+        "The team reports its full evaluation for the original checkpoint only.",
+        "Interactive use requires the client and a server that understands the model’s special tokens."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.33
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weight repository",
+          "url": "https://huggingface.co/LumineResearch/Lumine2-EN",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/LumineResearch/Lumine2-EN/blob/6bad6ea536dd9464fdc27b0953f494fe3b519bbb/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Project license scope and inference stack",
+          "url": "https://github.com/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Initial release of both checkpoints",
+          "url": "https://github.com/LumineResearch/Lumine2/commit/a383527d2f4c515e7f680a3aeca8d7502e0c4e69",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/LumineResearch/Lumine2-EN",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-magicpath-juice-1",
@@ -31892,6 +33320,134 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-meta-muse-ember-1-1",
+      "source_id": "meta/muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "developer": "Meta",
+      "url": "https://dev.meta.ai/docs/muse-ember",
+      "description": "Meta’s multimodal model handles repeated subtasks such as extracting fields from documents, routing requests and calling tools. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Muse Ember 1.1",
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
+        "family": "muse-ember",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 524288
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Meta-Model-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Meta’s Model API terms cover the API and Muse Code. Geographic and acceptable-use policies apply to those services.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Use of Meta's hosted Model API and the Muse Code coding harness",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated model designation, geography, and subscription access conditions",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/geographic-use-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Meta-Model-API-Terms",
+          "scope": "Incorporated acceptable-use conditions for Meta's hosted services",
+          "kind": "web_terms",
+          "url": "https://dev.meta.ai/legal/acceptable-use-policy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "Meta lists muse-ember-1.1 alongside the original muse-ember-1.0. This review covers the newer version in standard mode on Model API and in Muse Code.",
+      "strengths": [
+        "Meta documents how to select either Ember version with the same request format.",
+        "Users can access the release from a coding tool or through the API."
+      ],
+      "tradeoffs": [
+        "Access depends on Meta’s hosted infrastructure and account eligibility.",
+        "Neither Ember version offers a Contributor mode."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 5.02
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/meta/muse-ember-1.1.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Meta versions and availability",
+          "url": "https://dev.meta.ai/docs/muse-ember",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Meta model releases",
+          "url": "https://ai.meta.com/llama/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://dev.meta.ai/docs/muse-ember",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-meta-muse-glimmer-30b",
@@ -40890,6 +42446,136 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-nace-ai-drex-max-v2",
+      "source_id": "nace-ai/drex-max-v2",
+      "name": "Drex Max v2",
+      "developer": "Nace.AI",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "description": "Nace’s decision model evaluates questions about text, structured data and images and returns probabilities for the available choices. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Drex Max v2",
+        "description": "27B multimodal System One decision model, fine-tuned from Drex Max v1.2, that returns typed, calibrated probabilities over text, JSON or images without generating text",
+        "family": "drex",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Documentation",
+            "url": "https://console.nace.ai/docs/drex/guides/drex-max",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Nace-AI-Terms-of-Service"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Nace’s terms govern console and API access. Its privacy notice and, where applicable, data processing addendum cover customer data.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s developer console and Drex hosted API access",
+          "kind": "web_terms",
+          "url": "https://www.nace.ai/policies/terms-of-service",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s Data Processing Addendum where it processes personal data on the customer’s behalf",
+          "kind": "web_terms",
+          "url": "https://console.nace.ai/dpa",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s Privacy Notice referenced by the hosted terms",
+          "kind": "web_terms",
+          "url": "https://console.nace.ai/privacy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 11 release has the versioned ID drex-max-v2. Nace also lists v1.2 and points the moving drex-latest alias to v2.",
+      "strengths": [
+        "Nace lists release dates, exact IDs and retired versions.",
+        "The guide describes how to request typed decisions over shared inputs."
+      ],
+      "tradeoffs": [
+        "The output is a decision distribution with no free-form explanation.",
+        "Questions and shared inputs consume the same request budget on Nace’s service."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.0
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/nace-ai/drex-max-v2.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Served models and alias history",
+          "url": "https://console.nace.ai/docs/drex/reference/models",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Drex Max decision interface",
+          "url": "https://console.nace.ai/docs/drex/guides/drex-max",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://console.nace.ai/docs/drex/reference/models",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-naiveai-naive-n0-5-flash",
@@ -63017,6 +64703,129 @@
       ],
       "metadata_verified_at": "2026-10-06",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-zyphra-zaya1-5-8b-diffusion",
+      "source_id": null,
+      "name": "ZAYA1.5-8B-Diffusion",
+      "developer": "Zyphra",
+      "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+      "description": "Zyphra’s language model drafts a block of text tokens with masked diffusion and checks those tokens autoregressively with the same weights. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "ZAYA1.5-8B-Diffusion",
+        "description": "Zyphra’s language model drafts a block of text tokens with masked diffusion and checks those tokens autoregressively with the same weights.",
+        "family": "ZAYA1.5",
+        "release_date": "2026-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Zyphra names Apache 2.0 on the card and in the release post. The reviewed weight repository has no separate license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Zyphra’s Apache 2.0 declaration for the released checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion/blob/78515d407392a24f39c3791254ec3e149de85153/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Developer release statement identifying the model and license",
+          "kind": "web_terms",
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The release is the self-speculative ZAYA1.5-8B-Diffusion checkpoint. The draft and verification passes use a single model.",
+      "strengths": [
+        "The publisher supplies weights and serving examples for vLLM.",
+        "The release post explains the two decoding stages and identifies the active and total parameter counts."
+      ],
+      "tradeoffs": [
+        "Reproducing the decoding method requires runtime support for the draft and verification passes.",
+        "The license assessment rests on publisher declarations."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 6.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Zyphra release and architecture",
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weight repository",
+          "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion/blob/78515d407392a24f39c3791254ec3e149de85153/README.md",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     }
   ]
 }

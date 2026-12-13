@@ -5233,60 +5233,6 @@
       ]
     },
     {
-      "id": "model-black-forest-labs-flux-3-1-video",
-      "source_id": "black-forest-labs/flux-3.1-video",
-      "source_metadata": {
-        "name": "FLUX 3.1 Video",
-        "description": "Video model with synchronized audio for text, start-frame, multi-reference and editing workflows, up to 4K",
-        "family": "flux-video",
-        "release_date": "2026-12-09",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "audio"
-          ],
-          "output": [
-            "video"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 0,
-          "input": null,
-          "output": 0
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [
-          {
-            "url": "https://docs.bfl.ml/flux_3_1/flux31_video_overview",
-            "type": "docs"
-          }
-        ],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-13",
-      "last_seen_at": "2026-12-13",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-black-forest-labs-flux-kontext-max",
       "source_id": "black-forest-labs/flux-kontext-max",
       "source_metadata": {
@@ -10240,55 +10186,6 @@
       ]
     },
     {
-      "id": "model-google-gemini-nano-banana-3",
-      "source_id": "google/gemini-nano-banana-3",
-      "source_metadata": {
-        "name": "Nano Banana 3",
-        "description": "Image model for generation and editing with native transparency, layer decomposition, object segmentation, and up to 8K output",
-        "family": "nano-banana",
-        "release_date": "2026-12-08",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text",
-            "image"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 131072,
-          "input": null,
-          "output": 65536
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-13",
-      "last_seen_at": "2026-12-13",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-google-gemini-omni-1-1-flash",
       "source_id": "google/gemini-omni-1.1-flash",
       "source_metadata": {
@@ -10474,98 +10371,6 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-13",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-google-gemini-transcribe-1",
-      "source_id": "google/gemini-transcribe-1",
-      "source_metadata": {
-        "name": "Gemini Transcribe 1",
-        "description": "Speech-to-text model for recordings up to 8 hours with word-level timestamps, speaker diarization, custom vocabulary, and Smart transcription",
-        "family": "gemini-transcribe",
-        "release_date": "2026-12-10",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "audio"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1048576,
-          "input": null,
-          "output": 262144
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-13",
-      "last_seen_at": "2026-12-13",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-google-gemini-transcribe-live-1",
-      "source_id": "google/gemini-transcribe-live-1",
-      "source_metadata": {
-        "name": "Gemini Transcribe Live 1",
-        "description": "Low-latency streaming speech-to-text model for 8 kHz and 16 kHz PCM audio with custom vocabulary and Smart transcription",
-        "family": "gemini-transcribe",
-        "release_date": "2026-12-10",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "audio"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 32768,
-          "input": null,
-          "output": 8192
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-13",
       "last_seen_at": "2026-12-13",
       "review_required": [
         "official_identity",
@@ -14872,56 +14677,6 @@
       ]
     },
     {
-      "id": "model-meta-muse-ember-1-1",
-      "source_id": "meta/muse-ember-1.1",
-      "source_metadata": {
-        "name": "Muse Ember 1.1",
-        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
-        "family": "muse-ember",
-        "release_date": "2026-12-08",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "pdf",
-            "audio"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1048576,
-          "input": null,
-          "output": 524288
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-13",
-      "last_seen_at": "2026-12-13",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-meta-muse-image-1-0",
       "source_id": "meta/muse-image-1.0",
       "source_metadata": {
@@ -18932,59 +18687,6 @@
       },
       "status": "provisional",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-13",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
-      "id": "model-nace-ai-drex-max-v2",
-      "source_id": "nace-ai/drex-max-v2",
-      "source_metadata": {
-        "name": "Drex Max v2",
-        "description": "27B multimodal System One decision model, fine-tuned from Drex Max v1.2, that returns typed, calibrated probabilities over text, JSON or images without generating text",
-        "family": "drex",
-        "release_date": "2026-12-11",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 262144,
-          "input": null,
-          "output": 0
-        },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [
-          {
-            "label": "Documentation",
-            "url": "https://console.nace.ai/docs/drex/guides/drex-max",
-            "type": "docs"
-          }
-        ],
-        "weights": []
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-13",
       "last_seen_at": "2026-12-13",
       "review_required": [
         "official_identity",
