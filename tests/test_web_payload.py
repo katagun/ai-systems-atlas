@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -420,27 +421,41 @@ class WebPayloadTests(unittest.TestCase):
             )
 
     def test_search_index_holds_lowercased_prose(self) -> None:
-        """Every indexed field of every collection reaches the index, lowercased."""
-        for collection, name, key, _ in COLLECTIONS:
+        """Round-trip every card through the real browser matcher, imports included."""
+        inputs = []
+        expected = {}
+        for collection, name, key, kind in COLLECTIONS:
+            records = (
+                model_records(self.catalog)
+                if collection == "models"
+                else self.catalog[name][key]
+            )
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
-            for record in self.catalog[name][key]:
-                text = index[record["id"]]
-                self.assertEqual(text, text.lower(), f"{collection}/{record['id']}")
-                for field in SEARCH_FIELDS[collection]:
-                    value = record.get(field)
-                    if value is None:
-                        continue
-                    items = value if isinstance(value, list) else [value]
-                    for item in items:
-                        # A robot's named_models entry is indexed by its name
-                        # alone (searchable_text), never as the whole dict.
-                        if isinstance(item, dict):
-                            item = item["name"]
-                        self.assertIn(
-                            str(item).lower(),
-                            text,
-                            f"{collection}/{record['id']}.{field}",
-                        )
+            rows = json.loads(self.payloads[f"app/{collection}.json"])[collection]
+            inputs.append([kind, rows, index])
+            for record in records:
+                expected[f"{kind}:{record['id']}"] = " ".join(
+                    build_web_payload.searchable_text(record.get(field))
+                    for field in SEARCH_FIELDS[collection]
+                ).lower()
+
+        script = """
+        const {searchFields} = require("./web/app-core.js");
+        const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+        const text = {};
+        for (const [kind, rows, index] of data) {
+          for (const row of rows) text[kind + ":" + row.id] = searchFields(kind, row, {index}).text;
+        }
+        process.stdout.write(JSON.stringify(text));
+        """
+        actual = json.loads(
+            subprocess.check_output(
+                ["node", "-e", script], input=json.dumps(inputs).encode(), cwd=ROOT
+            )
+        )
+        self.assertEqual(set(expected), set(actual))
+        for ref, text in expected.items():
+            self.assertEqual(text, actual[ref], ref)
 
     def test_payloads_never_carry_the_published_policy_string(self) -> None:
         self.assertNotIn("policy", json.loads(self.payloads["app/systems.json"]))

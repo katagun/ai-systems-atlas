@@ -411,6 +411,30 @@ def searchable_text(value) -> str:
     return str(value)
 
 
+def search_entry(collection: str, record: dict) -> str:
+    """Reuse the ordered scalar prefix already on each card.
+
+    A leading tab names card fields up to the next tab. The suffix is
+    ordinary indexed text. Keep model descriptions here too, since they
+    may still be downloading or unavailable when a query arrives.
+    """
+    fields = SEARCH_FIELDS[collection]
+    shared = []
+    if collection in {"systems", "inference", "runtimes", "models", "labs"}:
+        for field in fields:
+            if field not in BOOT_FIELDS[collection] or (
+                collection == "models" and field == "description"
+            ):
+                break
+            if not isinstance(record.get(field), (str, type(None))):
+                break
+            shared.append(field)
+    suffix = " ".join(
+        searchable_text(record.get(field)) for field in fields[len(shared) :]
+    ).lower()
+    return f"\t{' '.join(shared)}\t{suffix}" if shared else suffix
+
+
 RECENT_LIMIT = 3
 
 
@@ -519,13 +543,7 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
         payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
 
         payloads[f"app/search/{collection}.json"] = dumps(
-            {
-                record["id"]: " ".join(
-                    searchable_text(record.get(field))
-                    for field in SEARCH_FIELDS[collection]
-                ).lower()
-                for record in records
-            }
+            {record["id"]: search_entry(collection, record) for record in records}
         )
 
         for record, entry in zip(records, entries, strict=True):

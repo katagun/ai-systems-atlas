@@ -3694,3 +3694,27 @@ test("Models first cards and artwork match both full catalog orderings within tr
     if (key) assert.deepEqual(subset.icons[key], full.icons[key], row.id);
   }
 });
+
+test("Everything preview matches mixed browsing and stays within its compressed budget", () => {
+  const { gzipSync } = require("node:zlib");
+  const size = name => gzipSync(fs.readFileSync(path.join(webRoot, name)), { level: 9 }).length;
+  const rows = name => readWebJSON("app/" + name + ".json")[name];
+  const first = filterDirectoryEntries(rows("systems"), rows("inference"), rows("runtimes"), rows("models"),
+    {}, rows("packs"), rows("robots"), rows("labs"), rows("specifications")).slice(0, 6);
+  const preview = readWebJSON("app/views/all-start.json");
+  assert.deepEqual(preview.map(row => [row.ref, row.name]),
+    first.map(({ kind, record }) => [kind + ":" + record.id, record.name]));
+  assert.ok(preview.every(row => !("score" in row) && parseRecordReference(row.ref)));
+  assert.ok(size("app/views/all-start.json") < 3 * 1024);
+  const total = fs.readdirSync(path.join(webRoot, "app/search"))
+    .reduce((sum, name) => sum + size("app/search/" + name), 0);
+  assert.ok(total < 300 * 1024, "Combined editorial indexes exceed 300 KiB");
+});
+
+test("compact indexes preserve phrases at the boundary between card and editorial text", () => {
+  const row = { id: "example", name: "Atlas", description: "Open source" };
+  const compact = searchFields("system", row, { index: { example: "\tname description\tlicensed software" } });
+  const original = searchFields("system", row, { index: { example: "atlas open source licensed software" } });
+  assert.deepEqual(compact, original);
+  assert.ok(holdsPhrase(compact.text, parseSearchQuery("source licensed")));
+});

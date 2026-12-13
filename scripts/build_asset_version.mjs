@@ -51,7 +51,7 @@ const DATA_FILES = [
   "exclusions.json",
   "app/systems.json", "app/inference.json", "app/runtimes.json", "app/specifications.json",
   "app/models.json", "app/packs.json", "app/labs.json", "app/robots.json",
-  "app/model-source-details.json", "app/views/model-start.json", "app/views/model-descriptions.json", "app/views/model-marks.json",
+  "app/model-source-details.json", "app/views/all-start.json", "app/views/model-start.json", "app/views/model-descriptions.json", "app/views/model-marks.json",
   "app/search/systems.json", "app/search/inference.json",
   "app/search/runtimes.json", "app/search/specifications.json", "app/search/models.json",
   "app/search/packs.json", "app/search/labs.json", "app/search/robots.json",

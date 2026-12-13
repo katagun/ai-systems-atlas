@@ -47,6 +47,15 @@ const lookup = labs.map(({ id, name, headquarters, research_locations, catalog_n
 const names = core.collectionEntries("all", catalog).map(record => {
   return [record.short_name || record.name, record.developer || record.manufacturer || record.operator || record.maintainer || ""];
 });
+// Mixed browsing starts in the same A–Z order as the full Directory.
+// Link to the record in its own namespace, with no cross-profile scores.
+const firstEntries = core.filterDirectoryEntries(projects, catalog.services, catalog.runtimes, models,
+  {}, catalog.packs, catalog.robots, labs, catalog.specifications).slice(0, 6)
+  .map(({ kind, record }) => ({
+    ref: kind + ":" + record.id, name: record.name,
+    label: ({ spec: "Specification", inference: "Inference service", pack: "Agent pack", runtime: "Local runtime" })[kind] || kind,
+    description: record.description || record.developer || "",
+  }));
 const home = {
   reviewed: data.models.reviewed_count,
   covered: models.filter(m => m.review_status === "reviewed" && index.byName.has(m.developer)).length,
@@ -129,6 +138,7 @@ for (const model of models) {
 }
 
 process.stdout.write(JSON.stringify({
+  "all-start": firstEntries,
   "model-start": start, "model-descriptions": descriptions, "model-marks": modelMarks,
   home, "lab-map": lookup, "quick-search": names, "home-marks": marks, explore, "lab-links": relations,
 }));
