@@ -14,10 +14,17 @@ window.AtlasHome = (() => {
     }
   })();
 
+  function stampedURL(file, version = dataVersions[file]) {
+    // The deploy stamper emits 12 hex digits. An invalid stamp must never
+    // change the request path or supply extra query parameters.
+    if (typeof version !== "string" || !/^(?:BUILD|[a-f0-9]{12})$/.test(version)) return file;
+    return file + "?v=" + encodeURIComponent(version);
+  }
+
   async function loadJSON(path) {
     // Record detail shares one stamp rather than carrying 271 hashes in the page.
     const version = dataVersions[path] || (path.startsWith("app/detail/") ? dataVersions["app/detail"] : undefined);
-    const url = version ? `${path}?v=${version}` : path;
+    const url = stampedURL(path, version);
     const response = await fetch(url, { signal: AbortSignal.timeout?.(20000) });
     if (!response.ok) throw new Error(`Unable to load ${path}`);
     return response.json();
@@ -136,7 +143,8 @@ window.AtlasHome = (() => {
         // deploy hash but give each explicit retry a fresh request.
         const attempt = scriptAttempts.get(file) || 0;
         scriptAttempts.set(file, attempt + 1);
-        tag.src = file + "?v=" + dataVersions[file] + (attempt ? "&retry=" + attempt : "");
+        const url = stampedURL(file);
+        tag.src = attempt ? url + (url.includes("?") ? "&" : "?") + "retry=" + attempt : url;
         tag.onload = resolve;
         tag.onerror = () => { scripts.delete(file); tag.remove(); reject(new Error(file)); };
         document.head.append(tag);
@@ -152,7 +160,7 @@ window.AtlasHome = (() => {
       link.rel = "preload";
       link.as = "script";
       link.dataset.catalog = "";
-      link.href = "app.js?v=" + dataVersions["app.js"];
+      link.href = stampedURL("app.js");
       document.head.append(link);
     }
     return loadScript("app-core.js").then(() => loadScript("app.js"));

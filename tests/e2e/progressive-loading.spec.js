@@ -151,3 +151,20 @@ test("the phone retry control leaves the bottom navigation accessible", async ({
   await retry.click();
   await expect(page.locator("#model-grid .card-open").first()).toBeVisible();
 });
+
+test("malformed asset stamps cannot add URL parameters to scripts or data", async ({ page }) => {
+  await page.route("**/?collection=models", async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replaceAll(':"BUILD"', ':"bad&extra=value"');
+    await route.fulfill({ response, body });
+  });
+  const urls = [];
+  page.on("request", request => urls.push(new URL(request.url())));
+  await page.goto("/?collection=models");
+  await expect(page.locator("#model-grid .card-open").first()).toBeVisible();
+  for (const path of ["/app-core.js", "/app.js", "/app/models.json"]) {
+    const matches = urls.filter(url => url.pathname === path);
+    expect(matches.length).toBeGreaterThan(0);
+    for (const url of matches) expect(url.search).toBe("");
+  }
+});
