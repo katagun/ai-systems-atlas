@@ -145,6 +145,8 @@ labs,lab-sarvam-ai,reviewed,Sarvam AI,ai_company,,,2026-12-05
 labs,lab-seekr-technologies,reviewed,Seekr Technologies,ai_company,,,2026-10-12
 labs,lab-sensetime,reviewed,SenseTime,ai_company,,,2026-12-05
 labs,lab-shanghai-ai-laboratory,reviewed,Shanghai AI Laboratory,public_research,,,2026-10-13
+labs,lab-shanghai-innovation-institute,reviewed,Shanghai Innovation Institute,public_research,,,2026-12-13
+labs,lab-shengshu,reviewed,ShengShu Technology,ai_company,,,2026-12-13
 labs,lab-soket-ai,reviewed,Soket AI,ai_company,,,2026-12-06
 labs,lab-stanford-nlp,reviewed,Stanford NLP Group,public_research,,,2026-09-29
 labs,lab-stepfun,reviewed,StepFun,ai_company,,,2026-10-03
@@ -381,6 +383,8 @@ models,model-baidu-cobuddy,imported_source,CoBuddy,,,baidu/cobuddy,
 models,model-baidu-ernie-4-5-21b-a3b,reviewed,ERNIE 4.5 21B A3B,language_model,,baidu/ernie-4.5-21b-a3b,2026-12-04
 models,model-baidu-ernie-4-5-300b-a47b,imported_source,ERNIE 4.5 300B A47B,,,baidu/ernie-4.5-300b-a47b,
 models,model-baidu-ernie-4-5-vl-424b-a47b,imported_source,ERNIE 4.5 VL 424B A47B ,,,baidu/ernie-4.5-vl-424b-a47b,
+models,model-baidu-ernie-5-5-flash-base,reviewed,ERNIE 5.5 Flash Base,language_model,,,2026-12-13
+models,model-baidu-ernie-5-5-flash-preview,reviewed,ERNIE 5.5 Flash Preview,language_model,,,2026-12-13
 models,model-baidu-unlimited-svg,reviewed,Unlimited-SVG,multimodal_language_model,,,2026-12-13
 models,model-baseten-bison-1,reviewed,bison-1,judgment_model,,baseten/bison-1,2026-12-05
 models,model-baseten-elephant-1,imported_source,elephant-1,,,baseten/elephant-1,
@@ -948,8 +952,12 @@ models,model-nace-ai-drex-max-v2,reviewed,Drex Max v2,judgment_model,,nace-ai/dr
 models,model-nace-ai-drex-v1-5,imported_source,Drex 1.5,,,nace-ai/drex-v1.5,
 models,model-nace-ai-drex-v2-0,imported_source,Drex 2.0,,,nace-ai/drex-v2.0,
 models,model-naiveai-naive-n0-5-flash,reviewed,Naive-N0.5-Flash,language_model,,,2026-12-05
+models,model-nanbeige-nanbeige4-3-33b,reviewed,Nanbeige4.3-33B,language_model,,,2026-12-13
+models,model-nanbeige-nanbeige4-3-33b-base,reviewed,Nanbeige4.3-33B-Base,language_model,,,2026-12-13
 models,model-nanbeige-nanbeige4-3-3b,reviewed,Nanbeige4.3-3B,language_model,,,2026-12-13
 models,model-nex-agi-nex-n2-pro,imported_source,Nex-N2-Pro,,,nex-agi/nex-n2-pro,
+models,model-nex-agi-nex-n3-266b-base,reviewed,Nex N3-266B-Base,language_model,,,2026-12-13
+models,model-nex-agi-nex-n3-266b-phase3,reviewed,Nex N3-266B-Phase3,language_model,,,2026-12-13
 models,model-nomic-ai-nomic-embed-text-v1,imported_source,Nomic Embed Text v1,,,nomic-ai/nomic-embed-text-v1,
 models,model-nomic-ai-nomic-embed-text-v1-5,imported_source,Nomic Embed Text v1.5,,,nomic-ai/nomic-embed-text-v1.5,
 models,model-nousresearch-hermes-2-pro-llama-3-8b,imported_source,Hermes 2 Pro Llama 3 8B,,,nousresearch/hermes-2-pro-llama-3-8b,
@@ -995,6 +1003,8 @@ models,model-nvidia-nemotron-nano-9b-v2,reviewed,Nemotron Nano 9B v2,language_mo
 models,model-nvidia-nemotron-voicechat,imported_source,Nemotron VoiceChat,,,nvidia/nemotron-voicechat,
 models,model-nvidia-parakeet-tdt-0-6b-v3,imported_source,Parakeet TDT 0.6B v3,,,nvidia/parakeet-tdt-0.6b-v3,
 models,model-nvidia-riva-translate-4b-instruct-v2,imported_source,Riva Translate 4B Instruct v2,,,nvidia/riva-translate-4b-instruct-v2,
+models,model-nvidia-sana-video-2-5-base,reviewed,SANA-Video 2.5 Base,video_generation_model,,,2026-12-13
+models,model-nvidia-sana-video-2-5-few-step,reviewed,SANA-Video 2.5 Few-Step,video_generation_model,,,2026-12-13
 models,model-openai-gpt-3-5-turbo,reviewed,GPT-3.5 Turbo,language_model,,openai/gpt-3.5-turbo,2026-12-04
 models,model-openai-gpt-4,reviewed,GPT-4,language_model,,openai/gpt-4,2026-12-04
 models,model-openai-gpt-4-1,reviewed,GPT-4.1,multimodal_language_model,,openai/gpt-4.1,2026-12-04
@@ -1199,6 +1209,7 @@ models,model-sarvam-sarvam-105b-1711,reviewed,Sarvam-105B-1711,language_model,,,
 models,model-sarvam-sarvam-prism,imported_source,Sarvam Prism,,,sarvam/sarvam-prism,
 models,model-sdaia-allam-2-7b,imported_source,ALLaM-2-7b,,,sdaia/allam-2-7b,
 models,model-sensenova-sensenova-6-8-flash,reviewed,SenseNova 6.8 Flash,multimodal_language_model,,,2026-12-05
+models,model-sensenova-sensenova-realita-v1-0,reviewed,SenseNova-Realita V1.0,video_generation_model,,,2026-12-13
 models,model-sensenova-sensenova-u1-6-8b-mot,reviewed,SenseNova U1.6,image_generation_model,,,2026-12-05
 models,model-sensenova-sensenova-u1-6-lite,reviewed,SenseNova U1.6 Lite,image_generation_model,,,2026-12-05
 models,model-sentence-transformers-all-minilm-l12-v2,imported_source,all-MiniLM-L12-v2,,,sentence-transformers/all-minilm-l12-v2,
@@ -1209,6 +1220,8 @@ models,model-sentence-transformers-clip-vit-b-32-multilingual-v1,imported_source
 models,model-sentence-transformers-multi-qa-mpnet-base-dot-v1,imported_source,multi-qa-mpnet-base-dot-v1,,,sentence-transformers/multi-qa-mpnet-base-dot-v1,
 models,model-sentence-transformers-paraphrase-minilm-l6-v2,imported_source,paraphrase-MiniLM-L6-v2,,,sentence-transformers/paraphrase-minilm-l6-v2,
 models,model-sesame-csm-1b,imported_source,CSM 1B,,,sesame/csm-1b,
+models,model-shengshu-vidu-s3-avatar,reviewed,Vidu S3 Avatar,video_generation_model,,,2026-12-13
+models,model-shengshu-vidu-s3-editing,reviewed,Vidu S3 Editing,video_generation_model,,,2026-12-13
 models,model-shibing624-text2vec-base-chinese,imported_source,text2vec-base-chinese,,,shibing624/text2vec-base-chinese,
 models,model-soket-ai-eka-1,reviewed,EKA-1,language_model,,,2026-12-06
 models,model-sourceful-riverflow-v2-5-fast,imported_source,Riverflow 2.5 Fast,,,sourceful/riverflow-v2.5-fast,
@@ -1267,6 +1280,11 @@ models,model-tencent-kinfra-text-embedding-0-6b,imported_source,Kinfra Text Embe
 models,model-tencent-kinfra-text-embedding-4b,imported_source,Kinfra Text Embedding 4B,,,tencent/kinfra-text-embedding-4b,
 models,model-tencent-kinfra-vl-embedding-2b,imported_source,Kinfra VL Embedding 2B,,,tencent/kinfra-vl-embedding-2b,
 models,model-tencent-kinfra-vl-embedding-8b,imported_source,Kinfra VL Embedding 8B,,,tencent/kinfra-vl-embedding-8b,
+models,model-tencent-wemm-embedding-omni-0-9b,reviewed,WeMM-Embedding-Omni-0.9B,embedding_model,,,2026-12-13
+models,model-tencent-wemm-embedding-omni-35b-a3b,reviewed,WeMM-Embedding-Omni-35B-A3B,embedding_model,,,2026-12-13
+models,model-tencent-wemm-embedding-omni-3b,reviewed,WeMM-Embedding-Omni-3B,embedding_model,,,2026-12-13
+models,model-tencent-wemm-embedding-omni-5b,reviewed,WeMM-Embedding-Omni-5B,embedding_model,,,2026-12-13
+models,model-tencent-wemm-embedding-omni-9b,reviewed,WeMM-Embedding-Omni-9B,embedding_model,,,2026-12-13
 models,model-thedrummer-cydonia-24b-v4-1,imported_source,Cydonia 24B V4.1,,,thedrummer/cydonia-24b-v4.1,
 models,model-thedrummer-skyfall-36b-v2,imported_source,Skyfall 36B V2,,,thedrummer/skyfall-36b-v2,
 models,model-thedrummer-unslopnemo-12b,imported_source,UnslopNemo 12B,,,thedrummer/unslopnemo-12b,

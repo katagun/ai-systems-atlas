@@ -10971,6 +10971,274 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-baidu-ernie-5-5-flash-base",
+      "source_id": null,
+      "name": "ERNIE 5.5 Flash Base",
+      "developer": "Baidu",
+      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+      "description": "Baidu’s 280B mixture-of-experts language model activates 14B parameters per token. This checkpoint captures the end of pretraining for teams adapting the model to new domains. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "ERNIE 5.5 Flash Base",
+        "description": "Baidu’s 280B mixture-of-experts language model activates 14B parameters per token. This checkpoint captures the end of pretraining for teams adapting the model to new domains.",
+        "family": "ERNIE 5.5",
+        "release_date": "2026-11-05",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "ERNIE 5.5 Flash Base Model License Agreement v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-ERNIE-5.5-Flash-Base"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "Baidu excludes the EU, UK and South Korea. Commercial use requires attribution and, at up to $50 million in related annual revenue, advance notice. Above that level Baidu requires prior written authorization.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-ERNIE-5.5-Flash-Base",
+          "scope": "Base weights, derivatives, commercial conditions and Exhibit A use policy",
+          "kind": "hub_blob",
+          "repo": "baidu/ERNIE-5.5-Flash-Base",
+          "revision": "028544b2ffceea189b2d8768ed2b9d09b06f2343",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/blob/028544b2ffceea189b2d8768ed2b9d09b06f2343/LICENSE",
+          "immutable_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/resolve/028544b2ffceea189b2d8768ed2b9d09b06f2343/LICENSE",
+          "content_sha256": "f896ab9f174d0d55943d6c90ec26ba919ec59e03620982370d27181d4497b254",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The November 5 Base release precedes mid-training and post-training. It includes alternate precision formats. The later Flash Preview has a separate grant.",
+      "strengths": [
+        "Baidu documents the architecture and supplies deployment instructions.",
+        "The repository includes the agreement for the Base weights."
+      ],
+      "tradeoffs": [
+        "The license limits where the weights and derivatives can be used.",
+        "The pretrained checkpoint needs adaptation for instruction-following tasks."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 6.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/blob/028544b2ffceea189b2d8768ed2b9d09b06f2343/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Baidu release chronology",
+          "url": "https://ernie.baidu.com/research",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-baidu-ernie-5-5-flash-preview",
+      "source_id": null,
+      "name": "ERNIE 5.5 Flash Preview",
+      "developer": "Baidu",
+      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+      "description": "Baidu’s post-trained ERNIE 5.5 Flash model handles long text, tool calls and coding tasks. Mid-training extended its training context to one million tokens. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "ERNIE 5.5 Flash Preview",
+        "description": "Baidu’s post-trained ERNIE 5.5 Flash model handles long text, tool calls and coding tasks. Mid-training extended its training context to one million tokens.",
+        "family": "ERNIE 5.5",
+        "release_date": "2026-11-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Baidu-Qianfan-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Baidu explicitly applies Apache 2.0 to the Preview weights. The Base release retains its separate license. Qianfan access follows the platform and cloud service agreements.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Baidu’s Apache grant for the Preview weights",
+          "kind": "hub_blob",
+          "repo": "baidu/ERNIE-5.5-Flash-Preview",
+          "revision": "32b76b6af10728554292bfc0f53e5dbb827109b4",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/32b76b6af10728554292bfc0f53e5dbb827109b4/LICENSE",
+          "immutable_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/resolve/32b76b6af10728554292bfc0f53e5dbb827109b4/LICENSE",
+          "content_sha256": "b9f4eb32dc463a1b46d6d4b344a2947ad17981934be5d615a184b9afc5e77ff0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Baidu-Qianfan-Terms",
+          "scope": "Qianfan hosted model and developer account",
+          "kind": "web_terms",
+          "url": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Baidu-Qianfan-Terms",
+          "scope": "General cloud service access incorporated by Qianfan",
+          "kind": "web_terms",
+          "url": "https://intl.cloud.baidu.com/en/doc/Agreements/s/yjwvy1x03-intl-en",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Baidu-Qianfan-Terms",
+          "scope": "Online orders for paid cloud services",
+          "kind": "web_terms",
+          "url": "https://intl.cloud.baidu.com/en/doc/Agreements/s/smesahnoh-intl-en",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Baidu-Qianfan-Terms",
+          "scope": "Privacy terms incorporated by Qianfan",
+          "kind": "web_terms",
+          "url": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "Baidu announced Qianfan access on November 11 and subsequently released the Preview weights. The precision variants belong to the same post-trained release.",
+      "strengths": [
+        "The release supports local deployment and first-party API access.",
+        "Baidu documents the differences from Base and provides several weight formats."
+      ],
+      "tradeoffs": [
+        "Baidu describes Preview as an intermediate stage of post-training.",
+        "The service agreement and account conditions apply when using the hosted API."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.98
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/32b76b6af10728554292bfc0f53e5dbb827109b4/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Baidu announcement and Qianfan availability",
+          "url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-paddlepaddle-paddleocr-vl-1-8",
       "source_id": null,
       "name": "PaddleOCR-VL-1.8",
@@ -42703,6 +42971,244 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-nanbeige-nanbeige4-3-33b",
+      "source_id": null,
+      "name": "Nanbeige4.3-33B",
+      "developer": "Nanbeige LLM Lab",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+      "description": "Nanbeige LLM Lab trained this English and Chinese language model for coding and multi-step work with tools. It serves as the teacher for smaller models in the series. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nanbeige4.3-33B",
+        "description": "Nanbeige LLM Lab trained this English and Chinese language model for coding and multi-step work with tools. It serves as the teacher for smaller models in the series.",
+        "family": "Nanbeige4.3",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The publisher declares Apache 2.0 for the checkpoint in the model card. The weight repository contains no standalone license text.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for Nanbeige4.3-33B weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/blob/df919e1e2cf077a22204c78b6c826bf3db18bc08/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for the underlying Base weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base/blob/e061adde974ffea8cd3586ae43d08ac640afe56e/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The lab identifies its separate 33B Base checkpoint as the starting point for this post-trained version.",
+      "strengths": [
+        "The lab documents Transformers, SGLang and vLLM deployment.",
+        "The publisher links the teacher to a specific pretrained model."
+      ],
+      "tradeoffs": [
+        "The 33B model requires substantial memory at full precision.",
+        "Running tools requires an external execution environment."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 7.14
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/blob/df919e1e2cf077a22204c78b6c826bf3db18bc08/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Related checkpoint",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-nanbeige-nanbeige4-3-33b-base",
+      "source_id": null,
+      "name": "Nanbeige4.3-33B-Base",
+      "developer": "Nanbeige LLM Lab",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base",
+      "description": "This 33B pretrained language model generates English and Chinese text. It gives teams a starting point for further training before adapting it to conversation or tool use. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nanbeige4.3-33B-Base",
+        "description": "This 33B pretrained language model generates English and Chinese text. It gives teams a starting point for further training before adapting it to conversation or tool use.",
+        "family": "Nanbeige4.3",
+        "release_date": null,
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The publisher declares Apache 2.0 for the checkpoint in the model card. The weight repository contains no standalone license text.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for Nanbeige4.3-33B-Base weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base/blob/e061adde974ffea8cd3586ae43d08ac640afe56e/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The Base weights support text completion. The lab publishes the post-trained teacher as Nanbeige4.3-33B.",
+      "strengths": [
+        "The lab documents Transformers, SGLang and vLLM deployment.",
+        "The lab provides weights for independent training and evaluation."
+      ],
+      "tradeoffs": [
+        "The 33B model requires substantial memory at full precision.",
+        "Chat and tool use require additional training."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 7.14
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base/blob/e061adde974ffea8cd3586ae43d08ac640afe56e/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Related checkpoint",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B-Base",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-nanbeige-nanbeige4-3-3b",
       "source_id": null,
       "name": "Nanbeige4.3-3B",
@@ -45420,6 +45926,361 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-nvidia-sana-video-2-5-base",
+      "source_id": null,
+      "name": "SANA-Video 2.5 Base",
+      "developer": "NVIDIA",
+      "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+      "description": "NVIDIA’s 16B text-to-video model generates 5 to 15 seconds of 768p video with synchronized stereo audio. The base pipeline uses 30 sampling steps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "SANA-Video 2.5 Base",
+        "description": "NVIDIA’s 16B text-to-video model generates 5 to 15 seconds of 768p video with synchronized stereo audio. The base pipeline uses 30 sampling steps.",
+        "family": "SANA-Video",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-MiniMax-H3-Community",
+        "LicenseRef-LTX-2-x-Community"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "NVIDIA declares Apache 2.0 for SANA weights. The required MiniMax H3 component excludes the US, EU, UK and South Korea and carries commercial conditions. LTX requires a commercial agreement at $10 million or more in group annual revenue.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "NVIDIA declaration for SANA-Video 2.5 Base weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/NOTICE",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Qwen3-VL-4B-Instruct text encoder",
+          "kind": "hub_blob",
+          "repo": "Efficient-Large-Model/SANA-Video_2.5",
+          "revision": "ec70d70e060b94bacf1843b5e9b5664620583486",
+          "path": "text_encoder/LICENSE",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/text_encoder/LICENSE",
+          "immutable_url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/resolve/ec70d70e060b94bacf1843b5e9b5664620583486/text_encoder/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-MiniMax-H3-Community",
+          "scope": "MiniMax H3 audio autoencoder",
+          "kind": "hub_blob",
+          "repo": "Efficient-Large-Model/SANA-Video_2.5",
+          "revision": "ec70d70e060b94bacf1843b5e9b5664620583486",
+          "path": "LICENSE_MiniMax_H3",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/LICENSE_MiniMax_H3",
+          "immutable_url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/resolve/ec70d70e060b94bacf1843b5e9b5664620583486/LICENSE_MiniMax_H3",
+          "content_sha256": "59b99642b95ea21630e311198ddbfffbfe05aadba0c2f5d884cbdf4efcc90f44",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-LTX-2-x-Community",
+          "scope": "Separately downloaded LTX-2.5 video autoencoder",
+          "kind": "web_terms",
+          "url": "https://github.com/Lightricks/LTX-2/blob/c3a7efb18256cba2d76cc32f5b47811d7c9ad642/LICENSE-2_x",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The Base download uses SANA_Video_2.5.safetensors. NVIDIA publishes the distilled model as a separate checkpoint.",
+      "strengths": [
+        "The publisher provides a runnable pipeline and separate checkpoint files.",
+        "The pipeline produces sound and moving images together."
+      ],
+      "tradeoffs": [
+        "The reference pipeline needs additional components from two other publishers.",
+        "Hardware and memory requirements depend on clip length."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 8,
+        "deployment_portability": 5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 6.51
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Project and examples",
+          "url": "https://nvlabs.github.io/Sana/Video25/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "December 7 release",
+          "url": "https://github.com/NVlabs/Sana/commit/f348d414272a80c3786f8236a7e7098d69dfe404",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Inference implementation",
+          "url": "https://github.com/NVlabs/Sana",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Video autoencoder",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-nvidia-sana-video-2-5-few-step",
+      "source_id": null,
+      "name": "SANA-Video 2.5 Few-Step",
+      "developer": "NVIDIA",
+      "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+      "description": "NVIDIA distilled its 16B audiovisual generator for shorter sampling runs. It produces 768p video and synchronized stereo sound from a text prompt in four or eight steps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "SANA-Video 2.5 Few-Step",
+        "description": "NVIDIA distilled its 16B audiovisual generator for shorter sampling runs. It produces 768p video and synchronized stereo sound from a text prompt in four or eight steps.",
+        "family": "SANA-Video",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-MiniMax-H3-Community",
+        "LicenseRef-LTX-2-x-Community",
+        "LicenseRef-Hugging-Face-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "NVIDIA declares Apache 2.0 for SANA weights. The required MiniMax H3 component excludes the US, EU, UK and South Korea and carries commercial conditions. LTX requires a commercial agreement at $10 million or more in group annual revenue.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "NVIDIA declaration for SANA-Video 2.5 Few-Step weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/NOTICE",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Qwen3-VL-4B-Instruct text encoder",
+          "kind": "hub_blob",
+          "repo": "Efficient-Large-Model/SANA-Video_2.5",
+          "revision": "ec70d70e060b94bacf1843b5e9b5664620583486",
+          "path": "text_encoder/LICENSE",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/text_encoder/LICENSE",
+          "immutable_url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/resolve/ec70d70e060b94bacf1843b5e9b5664620583486/text_encoder/LICENSE",
+          "content_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-MiniMax-H3-Community",
+          "scope": "MiniMax H3 audio autoencoder and disclosed distillation teacher",
+          "kind": "hub_blob",
+          "repo": "Efficient-Large-Model/SANA-Video_2.5",
+          "revision": "ec70d70e060b94bacf1843b5e9b5664620583486",
+          "path": "LICENSE_MiniMax_H3",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/LICENSE_MiniMax_H3",
+          "immutable_url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/resolve/ec70d70e060b94bacf1843b5e9b5664620583486/LICENSE_MiniMax_H3",
+          "content_sha256": "59b99642b95ea21630e311198ddbfffbfe05aadba0c2f5d884cbdf4efcc90f44",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-LTX-2-x-Community",
+          "scope": "Separately downloaded LTX-2.5 video autoencoder",
+          "kind": "web_terms",
+          "url": "https://github.com/Lightricks/LTX-2/blob/c3a7efb18256cba2d76cc32f5b47811d7c9ad642/LICENSE-2_x",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Hugging-Face-Terms",
+          "scope": "Use of the publisher demo on Hugging Face Spaces",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/terms-of-service",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The two sampling schedules use the same SANA_Video_2.5_fewstep.safetensors weights. NVIDIA identifies MiniMax H3 as the teacher and uses the distilled pipeline in the demo.",
+      "strengths": [
+        "The publisher provides a runnable pipeline and separate checkpoint files.",
+        "The demo lets users try the distilled model before installing it."
+      ],
+      "tradeoffs": [
+        "The reference pipeline needs additional components from two other publishers.",
+        "Hardware and memory requirements depend on clip length."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 8,
+        "deployment_portability": 5,
+        "serving_reach": 5,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 6.79
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5/blob/ec70d70e060b94bacf1843b5e9b5664620583486/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Project and examples",
+          "url": "https://nvlabs.github.io/Sana/Video25/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "December 7 release",
+          "url": "https://github.com/NVlabs/Sana/commit/f348d414272a80c3786f8236a7e7098d69dfe404",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Inference implementation",
+          "url": "https://github.com/NVlabs/Sana",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Video autoencoder",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher demo",
+          "url": "https://huggingface.co/spaces/Efficient-Large-Model/SANA-Video-2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Demo pipeline selection",
+          "url": "https://huggingface.co/spaces/Efficient-Large-Model/SANA-Video-2.5/blob/598a15608b3217d2fcaac18400aaf5ba60de77ff/app.py",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-openai-gpt-image-2-5-flare",
@@ -56156,6 +57017,142 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-sensenova-sensenova-realita-v1-0",
+      "source_id": null,
+      "name": "SenseNova-Realita V1.0",
+      "developer": "SenseTime",
+      "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0",
+      "description": "SenseTime’s character video model animates a reference image across successive scenes. It can generate speech, follow supplied audio or use a voice sample to guide the soundtrack. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "SenseNova-Realita V1.0",
+        "description": "SenseTime’s character video model animates a reference image across successive scenes. It can generate speech, follow supplied audio or use a voice sample to guide the soundtrack.",
+        "family": "SenseNova-Realita",
+        "release_date": "2026-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MiniMax H3 Community License Agreement",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-MiniMax-H3-Community"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "SenseTime applies MiniMax H3 terms to H3 components and model derivatives. They exclude the US, EU, UK and South Korea and require commercial branding and prior written authorization above $20 million in annual commercial product or service revenue. Apache 2.0 covers the inference code.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-MiniMax-H3-Community",
+          "scope": "MiniMax H3 components and model derivatives",
+          "kind": "hub_blob",
+          "repo": "MiniMaxAI/MiniMax-H3",
+          "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE",
+          "immutable_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/resolve/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE",
+          "content_sha256": "59b99642b95ea21630e311198ddbfffbfe05aadba0c2f5d884cbdf4efcc90f44",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-MiniMax-H3-Community",
+          "scope": "SenseTime’s application of H3 terms to Realita weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0/blob/c251b63131951406d0febb6c307eba453ef234eb/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The December 10 inference release documents three generation modes for V1.0. FP8 and GGUF are alternative formats for the same release.",
+      "strengths": [
+        "The publisher documents how to change prompts between video segments.",
+        "The reference implementation supports driving audio and voice samples."
+      ],
+      "tradeoffs": [
+        "Using a person’s likeness or voice requires the appropriate permissions.",
+        "The license restricts where teams can deploy the weights."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 6.78
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0/blob/c251b63131951406d0febb6c307eba453ef234eb/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Inference release and formats",
+          "url": "https://github.com/OpenSenseNova/SenseNova-Realita",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher gallery",
+          "url": "https://www.sensenova.ai/realita",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-internlm-internlm3-8b-instruct",
       "source_id": null,
       "name": "InternLM3 8B Instruct",
@@ -56262,6 +57259,735 @@
       ],
       "metadata_verified_at": "2026-10-13",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-nex-agi-nex-n3-266b-base",
+      "source_id": null,
+      "name": "Nex N3-266B-Base",
+      "developer": "Shanghai Innovation Institute",
+      "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+      "description": "Shanghai Innovation Institute’s mixture-of-experts language model supports a million-token context. The team publishes the final pretrained weights for evaluation and further training. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nex N3-266B-Base",
+        "description": "Shanghai Innovation Institute’s mixture-of-experts language model supports a million-token context. The team publishes the final pretrained weights for evaluation and further training.",
+        "family": "Nex N3",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The model card and project declare Apache 2.0 for the weights. The weight repository has no separate license file. The pretraining dataset has its own terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for the Nex-N3-266B-Base weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base/blob/483262ce54287000e00556569d61ef7f62586b74/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Release statement covering both Nex N3 checkpoints",
+          "kind": "web_terms",
+          "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The Base checkpoint follows the final learning-rate reduction at 15.8 trillion training tokens. Phase3 captures the preceding training stage.",
+      "strengths": [
+        "The release pairs final weights with evaluation recipes and a documented training schedule.",
+        "The publisher provides deployment instructions and identifies the two stages separately."
+      ],
+      "tradeoffs": [
+        "Teams planning a different final training schedule may need to start from Phase3.",
+        "These raw base weights require additional training for conversational use."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 7.19
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base/blob/483262ce54287000e00556569d61ef7f62586b74/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "December 8 release and training stages",
+          "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-nex-agi-nex-n3-266b-phase3",
+      "source_id": null,
+      "name": "Nex N3-266B-Phase3",
+      "developer": "Shanghai Innovation Institute",
+      "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3",
+      "description": "Shanghai Innovation Institute released this intermediate language model so teams can continue pretraining on their own data and choose how to reduce the learning rate. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nex N3-266B-Phase3",
+        "description": "Shanghai Innovation Institute released this intermediate language model so teams can continue pretraining on their own data and choose how to reduce the learning rate.",
+        "family": "Nex N3",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The model card and project declare Apache 2.0 for the weights. The weight repository has no separate license file. The pretraining dataset has its own terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Publisher declaration for the Nex-N3-266B-Phase3 weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3/blob/200b5384cf859745abcb06320862516b8b6f699f/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Release statement covering both Nex N3 checkpoints",
+          "kind": "web_terms",
+          "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "Phase3 is the separately downloadable checkpoint at 15.4 trillion tokens, before the final learning-rate reduction. The later Base checkpoint includes that training step.",
+      "strengths": [
+        "The team specifies the training stage, context length and learning rate at the handoff.",
+        "The publisher provides deployment instructions and identifies the two stages separately."
+      ],
+      "tradeoffs": [
+        "Continuing pretraining requires choosing a schedule and providing training data and compute.",
+        "These raw base weights require additional training for conversational use."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 7.19
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3/blob/200b5384cf859745abcb06320862516b8b6f699f/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "December 8 release and training stages",
+          "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-shengshu-vidu-s3-avatar",
+      "source_id": null,
+      "name": "Vidu S3 Avatar",
+      "developer": "ShengShu Technology",
+      "url": "https://huggingface.co/GensPI/Vidu-S3",
+      "description": "Vidu S3 Avatar turns a portrait, a text prompt and driving speech into a continuous video of a talking character. It supports both live interaction and offline generation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Vidu S3 Avatar",
+        "description": "Vidu S3 Avatar turns a portrait, a text prompt and driving speech into a continuous video of a talking character. It supports both live interaction and offline generation.",
+        "family": "Vidu S3",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Vidu S3 Community Model License Agreement",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/GensPI/Vidu-S3"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Vidu-S3-Community",
+        "Apache-2.0",
+        "LicenseRef-Gemma-Terms-of-Use",
+        "LicenseRef-Gemma-Prohibited-Use-Policy",
+        "MIT",
+        "LicenseRef-Vidu-API-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The S3 weight license excludes the US, EU, UK and South Korea. Commercial use requires branding. Above $1 million in related annual revenue across affiliates, users must notify ShengShu and obtain written authorization. Separate terms cover the encoders and hosted services.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Vidu-S3-Community",
+          "scope": "Avatar backbone and refiner weights, LightVAE decoder weights and use restrictions",
+          "kind": "hub_blob",
+          "repo": "GensPI/Vidu-S3",
+          "revision": "5d05d01b66e3b75620781a2152bafa1824c0dd00",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/LICENSE",
+          "immutable_url": "https://huggingface.co/GensPI/Vidu-S3/resolve/5d05d01b66e3b75620781a2152bafa1824c0dd00/LICENSE",
+          "content_sha256": "473efa7cd22fa952b69cb406ade1213e099677beeae6f3fe711bf39087d9895e",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Wan-derived portions of LightVAE code",
+          "kind": "hub_blob",
+          "repo": "GensPI/Vidu-S3",
+          "revision": "5d05d01b66e3b75620781a2152bafa1824c0dd00",
+          "path": "lightvae/LICENSE.Wan-Apache-2.0",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/lightvae/LICENSE.Wan-Apache-2.0",
+          "immutable_url": "https://huggingface.co/GensPI/Vidu-S3/resolve/5d05d01b66e3b75620781a2152bafa1824c0dd00/lightvae/LICENSE.Wan-Apache-2.0",
+          "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Separately downloaded Wan2.2 video encoder",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Terms-of-Use",
+          "scope": "T5Gemma text encoder and tokenizer",
+          "kind": "web_terms",
+          "url": "https://gemma.ai/resources/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Prohibited-Use-Policy",
+          "scope": "T5Gemma use restrictions",
+          "kind": "web_terms",
+          "url": "https://gemma.ai/resources/prohibited-use/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "ShengShu Audio VAE weights",
+          "kind": "hub_blob",
+          "repo": "GensPI/Vidu-S3",
+          "revision": "5d05d01b66e3b75620781a2152bafa1824c0dd00",
+          "path": "audio_vae/LICENSE",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/audio_vae/LICENSE",
+          "immutable_url": "https://huggingface.co/GensPI/Vidu-S3/resolve/5d05d01b66e3b75620781a2152bafa1824c0dd00/audio_vae/LICENSE",
+          "content_sha256": "3131a7ec21539653da1025bab63fbe4a476a27bdd14190aab169d29476080344",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Descript Audio Codec portions of the audio code",
+          "kind": "hub_blob",
+          "repo": "GensPI/Vidu-S3",
+          "revision": "5d05d01b66e3b75620781a2152bafa1824c0dd00",
+          "path": "audio_vae/LICENSE.DAC-MIT",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/audio_vae/LICENSE.DAC-MIT",
+          "immutable_url": "https://huggingface.co/GensPI/Vidu-S3/resolve/5d05d01b66e3b75620781a2152bafa1824c0dd00/audio_vae/LICENSE.DAC-MIT",
+          "content_sha256": "5d7a5f644313f30aad5ef032669ada67efdacefecb2c7d7b875683698bd70e87",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Meta speech encoder for Avatar",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/facebook/wav2vec2-base-960h/blob/22aad52d435eb6dbaf354bdad9b0da84ce7d6156/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "Hosted Vidu Stream API",
+          "kind": "web_terms",
+          "url": "https://platform.vidu.com/docs/terms-and-policies/terms-of-use",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "API data handling",
+          "kind": "web_terms",
+          "url": "https://platform.vidu.com/docs/terms-and-policies/privacy-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "Vidu web application",
+          "kind": "web_terms",
+          "url": "https://www.vidu.com/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "Web application privacy policy",
+          "kind": "web_terms",
+          "url": "https://www.vidu.com/privacy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "ShengShu released Avatar weights on December 7. Avatar Pro activates 24B of 133B parameters. The dense Mini has 19B parameters. Both use the same 13B refiner.",
+      "strengths": [
+        "The publisher supplies the weights and an inference implementation.",
+        "Vidu documents how to connect to the live Avatar API."
+      ],
+      "tradeoffs": [
+        "Local inference requires separate encoder downloads and acceptance of Google’s Gemma terms.",
+        "The recommended multi-GPU setup limits local use."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8,
+        "deployment_portability": 5,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.1
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/GensPI/Vidu-S3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://www.genspi.com/en/vidu-s3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model comparison and app",
+          "url": "https://www.vidu.com/vidu-stream",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Streaming API guide",
+          "url": "https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/quick-start",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Inference code",
+          "url": "https://github.com/shengshu-ai/Vidu-S3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Component licenses",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/THIRD_PARTY_NOTICES.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Attributions",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/NOTICE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Text encoder access",
+          "url": "https://huggingface.co/google/t5gemma-9b-9b-prefixlm-it",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/GensPI/Vidu-S3",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-shengshu-vidu-s3-editing",
+      "source_id": null,
+      "name": "Vidu S3 Editing",
+      "developer": "ShengShu Technology",
+      "url": "https://huggingface.co/GensPI/Vidu-S3",
+      "description": "Vidu S3 Editing transforms an incoming video stream as it plays. A prompt and optional reference images guide changes to the scene or character. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Vidu S3 Editing",
+        "description": "Vidu S3 Editing transforms an incoming video stream as it plays. A prompt and optional reference images guide changes to the scene or character.",
+        "family": "Vidu S3",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Vidu S3 Community Model License Agreement",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/GensPI/Vidu-S3"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Vidu-S3-Community",
+        "Apache-2.0",
+        "LicenseRef-Gemma-Terms-of-Use",
+        "LicenseRef-Gemma-Prohibited-Use-Policy",
+        "LicenseRef-Vidu-API-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The S3 weight license excludes the US, EU, UK and South Korea. Commercial use requires branding. Above $1 million in related annual revenue across affiliates, users must notify ShengShu and obtain written authorization. Separate terms cover the encoders and hosted services.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Vidu-S3-Community",
+          "scope": "Editing backbone and refiner weights, LightVAE decoder weights and use restrictions",
+          "kind": "hub_blob",
+          "repo": "GensPI/Vidu-S3",
+          "revision": "5d05d01b66e3b75620781a2152bafa1824c0dd00",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/LICENSE",
+          "immutable_url": "https://huggingface.co/GensPI/Vidu-S3/resolve/5d05d01b66e3b75620781a2152bafa1824c0dd00/LICENSE",
+          "content_sha256": "473efa7cd22fa952b69cb406ade1213e099677beeae6f3fe711bf39087d9895e",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Wan-derived portions of LightVAE code",
+          "kind": "hub_blob",
+          "repo": "GensPI/Vidu-S3",
+          "revision": "5d05d01b66e3b75620781a2152bafa1824c0dd00",
+          "path": "lightvae/LICENSE.Wan-Apache-2.0",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/lightvae/LICENSE.Wan-Apache-2.0",
+          "immutable_url": "https://huggingface.co/GensPI/Vidu-S3/resolve/5d05d01b66e3b75620781a2152bafa1824c0dd00/lightvae/LICENSE.Wan-Apache-2.0",
+          "content_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Separately downloaded Wan2.2 video encoder",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Terms-of-Use",
+          "scope": "T5Gemma text encoder and tokenizer",
+          "kind": "web_terms",
+          "url": "https://gemma.ai/resources/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Prohibited-Use-Policy",
+          "scope": "T5Gemma use restrictions",
+          "kind": "web_terms",
+          "url": "https://gemma.ai/resources/prohibited-use/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "Hosted Vidu Stream API",
+          "kind": "web_terms",
+          "url": "https://platform.vidu.com/docs/terms-and-policies/terms-of-use",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "API data handling",
+          "kind": "web_terms",
+          "url": "https://platform.vidu.com/docs/terms-and-policies/privacy-policy",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "Vidu web application",
+          "kind": "web_terms",
+          "url": "https://www.vidu.com/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Vidu-API-Terms",
+          "scope": "Web application privacy policy",
+          "kind": "web_terms",
+          "url": "https://www.vidu.com/privacy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "ShengShu released Editing weights on December 7. Editing Pro activates 16B of 125B parameters. The dense Mini has 12.8B parameters. Both use the same 6B refiner.",
+      "strengths": [
+        "The publisher supplies the weights and an inference implementation.",
+        "Vidu documents how to connect to the live Editing API."
+      ],
+      "tradeoffs": [
+        "Local inference requires separate encoder downloads and acceptance of Google’s Gemma terms.",
+        "The recommended multi-GPU setup limits local use."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8,
+        "deployment_portability": 5,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.1
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/GensPI/Vidu-S3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher release",
+          "url": "https://www.genspi.com/en/vidu-s3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model comparison and app",
+          "url": "https://www.vidu.com/vidu-stream",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Streaming API guide",
+          "url": "https://platform.vidu.com/vidu-stream/doc/s3-editing/quick-start",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Inference code",
+          "url": "https://github.com/shengshu-ai/Vidu-S3",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Component licenses",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/THIRD_PARTY_NOTICES.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Attributions",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/NOTICE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Text encoder access",
+          "url": "https://huggingface.co/google/t5gemma-9b-9b-prefixlm-it",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/GensPI/Vidu-S3",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-soket-ai-eka-1",
@@ -58874,6 +60600,616 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-tencent-wemm-embedding-omni-0-9b",
+      "source_id": null,
+      "name": "WeMM-Embedding-Omni-0.9B",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
+      "description": "Tencent’s WeChat Vision team built this 0.9B embedding model to search across text, images, documents, audio and video. The smallest dense checkpoint supports compact indexes down to 64 dimensions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "WeMM-Embedding-Omni-0.9B",
+        "description": "Tencent’s WeChat Vision team built this 0.9B embedding model to search across text, images, documents, audio and video. The smallest dense checkpoint supports compact indexes down to 64 dimensions.",
+        "family": "WeMM-Embedding-Omni",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Tencent applies Apache 2.0 to the WeMM-Embedding-Omni weights. Third-party materials retain their original terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tencent’s 0.9B model weights and included license notices",
+          "kind": "hub_blob",
+          "repo": "tencent/WeMM-Embedding-Omni-0.9B",
+          "revision": "00dba0629250efbe7947dab08b010f05c147c0bf",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B/blob/00dba0629250efbe7947dab08b010f05c147c0bf/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B/resolve/00dba0629250efbe7947dab08b010f05c147c0bf/LICENSE",
+          "content_sha256": "b11527fe7f4001d1e9391cfe7824a05f7c194fa25e28714a4b382dfd9a4c909b",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 8 Omni 0.9B checkpoint returns 1,024 dimensions by default. Shorter vector settings and quantized exports share this model identity.",
+      "strengths": [
+        "The card documents native pooling and normalization at each supported length.",
+        "The model embeds videos together with their soundtracks."
+      ],
+      "tradeoffs": [
+        "The processor checks for Transformers 5.11.0 when it loads.",
+        "The query encoder and document index must use the same vector length."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.64
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B/blob/00dba0629250efbe7947dab08b010f05c147c0bf/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "WeChat Vision release dates and checkpoint comparison",
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-tencent-wemm-embedding-omni-35b-a3b",
+      "source_id": null,
+      "name": "WeMM-Embedding-Omni-35B-A3B",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B",
+      "description": "Tencent’s WeChat Vision team built this 35B-A3B embedding model to search across text, images, documents, audio and video. Its mixture-of-experts backbone activates roughly three billion parameters per token. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "WeMM-Embedding-Omni-35B-A3B",
+        "description": "Tencent’s WeChat Vision team built this 35B-A3B embedding model to search across text, images, documents, audio and video. Its mixture-of-experts backbone activates roughly three billion parameters per token.",
+        "family": "WeMM-Embedding-Omni",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Tencent applies Apache 2.0 to the WeMM-Embedding-Omni weights. Third-party materials retain their original terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tencent’s 35B-A3B model weights and included license notices",
+          "kind": "hub_blob",
+          "repo": "tencent/WeMM-Embedding-Omni-35B-A3B",
+          "revision": "cb01418f36cfba753248daaf3dbbea5ebb0e5fa9",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B/blob/cb01418f36cfba753248daaf3dbbea5ebb0e5fa9/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B/resolve/cb01418f36cfba753248daaf3dbbea5ebb0e5fa9/LICENSE",
+          "content_sha256": "b11527fe7f4001d1e9391cfe7824a05f7c194fa25e28714a4b382dfd9a4c909b",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 8 Omni 35B-A3B checkpoint returns 2,048 dimensions by default. Shorter vector settings and quantized exports share this model identity.",
+      "strengths": [
+        "The card documents native pooling and normalization at each supported length.",
+        "The model embeds videos together with their soundtracks."
+      ],
+      "tradeoffs": [
+        "The processor checks for Transformers 5.11.0 when it loads.",
+        "Multi-GPU inference requires extra attention and convolution packages."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.44
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B/blob/cb01418f36cfba753248daaf3dbbea5ebb0e5fa9/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "WeChat Vision release dates and checkpoint comparison",
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-tencent-wemm-embedding-omni-3b",
+      "source_id": null,
+      "name": "WeMM-Embedding-Omni-3B",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B",
+      "description": "Tencent’s WeChat Vision team built this 3B embedding model to search across text, images, documents, audio and video. The repository uses this dense checkpoint in its CUDA examples for mixed document and media retrieval. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "WeMM-Embedding-Omni-3B",
+        "description": "Tencent’s WeChat Vision team built this 3B embedding model to search across text, images, documents, audio and video. The repository uses this dense checkpoint in its CUDA examples for mixed document and media retrieval.",
+        "family": "WeMM-Embedding-Omni",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Tencent applies Apache 2.0 to the WeMM-Embedding-Omni weights. Third-party materials retain their original terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tencent’s 3B model weights and included license notices",
+          "kind": "hub_blob",
+          "repo": "tencent/WeMM-Embedding-Omni-3B",
+          "revision": "5d22bf22a487733d94df703154a964ac8c5cb71e",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B/blob/5d22bf22a487733d94df703154a964ac8c5cb71e/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B/resolve/5d22bf22a487733d94df703154a964ac8c5cb71e/LICENSE",
+          "content_sha256": "b11527fe7f4001d1e9391cfe7824a05f7c194fa25e28714a4b382dfd9a4c909b",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 8 Omni 3B checkpoint returns 2,048 dimensions by default. Shorter vector settings and quantized exports share this model identity.",
+      "strengths": [
+        "The card documents native pooling and normalization at each supported length.",
+        "The model embeds videos together with their soundtracks."
+      ],
+      "tradeoffs": [
+        "The processor checks for Transformers 5.11.0 when it loads.",
+        "The query encoder and document index must use the same vector length."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.64
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B/blob/5d22bf22a487733d94df703154a964ac8c5cb71e/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "WeChat Vision release dates and checkpoint comparison",
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-tencent-wemm-embedding-omni-5b",
+      "source_id": null,
+      "name": "WeMM-Embedding-Omni-5B",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B",
+      "description": "Tencent’s WeChat Vision team built this 5B embedding model to search across text, images, documents, audio and video. This dense checkpoint supports shorter vectors of up to 1,024 dimensions alongside its full output. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "WeMM-Embedding-Omni-5B",
+        "description": "Tencent’s WeChat Vision team built this 5B embedding model to search across text, images, documents, audio and video. This dense checkpoint supports shorter vectors of up to 1,024 dimensions alongside its full output.",
+        "family": "WeMM-Embedding-Omni",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Tencent applies Apache 2.0 to the WeMM-Embedding-Omni weights. Third-party materials retain their original terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tencent’s 5B model weights and included license notices",
+          "kind": "hub_blob",
+          "repo": "tencent/WeMM-Embedding-Omni-5B",
+          "revision": "cc910c9ed7b254210c7c9ccf3dd88f29b58cab17",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B/blob/cc910c9ed7b254210c7c9ccf3dd88f29b58cab17/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B/resolve/cc910c9ed7b254210c7c9ccf3dd88f29b58cab17/LICENSE",
+          "content_sha256": "b11527fe7f4001d1e9391cfe7824a05f7c194fa25e28714a4b382dfd9a4c909b",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 8 Omni 5B checkpoint returns 2,560 dimensions by default. Shorter vector settings and quantized exports share this model identity.",
+      "strengths": [
+        "The card documents native pooling and normalization at each supported length.",
+        "The model embeds videos together with their soundtracks."
+      ],
+      "tradeoffs": [
+        "The processor checks for Transformers 5.11.0 when it loads.",
+        "The query encoder and document index must use the same vector length."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.64
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B/blob/cc910c9ed7b254210c7c9ccf3dd88f29b58cab17/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "WeChat Vision release dates and checkpoint comparison",
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-tencent-wemm-embedding-omni-9b",
+      "source_id": null,
+      "name": "WeMM-Embedding-Omni-9B",
+      "developer": "Tencent",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
+      "description": "Tencent’s WeChat Vision team built this 9B embedding model to search across text, images, documents, audio and video. The largest dense checkpoint in this release also supports a 2,048-dimensional index. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "WeMM-Embedding-Omni-9B",
+        "description": "Tencent’s WeChat Vision team built this 9B embedding model to search across text, images, documents, audio and video. The largest dense checkpoint in this release also supports a 2,048-dimensional index.",
+        "family": "WeMM-Embedding-Omni",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Tencent applies Apache 2.0 to the WeMM-Embedding-Omni weights. Third-party materials retain their original terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Tencent’s 9B model weights and included license notices",
+          "kind": "hub_blob",
+          "repo": "tencent/WeMM-Embedding-Omni-9B",
+          "revision": "223395cdeca9858535f65248692801396313c131",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B/blob/223395cdeca9858535f65248692801396313c131/LICENSE",
+          "immutable_url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B/resolve/223395cdeca9858535f65248692801396313c131/LICENSE",
+          "content_sha256": "b11527fe7f4001d1e9391cfe7824a05f7c194fa25e28714a4b382dfd9a4c909b",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 8 Omni 9B checkpoint returns 4,096 dimensions by default. Shorter vector settings and quantized exports share this model identity.",
+      "strengths": [
+        "The card documents native pooling and normalization at each supported length.",
+        "The model embeds videos together with their soundtracks."
+      ],
+      "tradeoffs": [
+        "The processor checks for Transformers 5.11.0 when it loads.",
+        "The query encoder and document index must use the same vector length."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.64
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher weights and model description",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B/blob/223395cdeca9858535f65248692801396313c131/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "WeChat Vision release dates and checkpoint comparison",
+          "url": "https://github.com/Tencent/WeMM-Embedding",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-qvac-visionpsy2-490m",
