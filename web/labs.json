@@ -6011,6 +6011,158 @@
       ],
       "verified_at": "2026-12-13",
       "display_order": 1150
+    },
+    {
+      "id": "lab-shanghai-innovation-institute",
+      "name": "Shanghai Innovation Institute",
+      "url": "https://www.sii.edu.cn/xygk/list.htm",
+      "description": "Shanghai Innovation Institute conducts AI research and trains researchers with partner universities. Its Nex team publishes language model checkpoints and documents how it trained them. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The institute identifies its Shanghai campus and university partnerships. Its Nex team distributes model weights under the nex-agi account and publishes training details through sii-nex.",
+      "catalog_names": [
+        "Shanghai Innovation Institute"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/sii-nex"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/nex-agi"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://nex.sii.edu.cn/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Institute profile and address",
+          "url": "https://www.sii.edu.cn/xygk/list.htm",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Nex research and releases",
+          "url": "https://nex.sii.edu.cn/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/sii-nex",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights organization",
+          "url": "https://huggingface.co/nex-agi",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Nex N3 release",
+          "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base checkpoint",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1160
+    },
+    {
+      "id": "lab-shengshu",
+      "name": "ShengShu Technology",
+      "url": "https://www.genspi.com/en/about/",
+      "description": "ShengShu Technology develops models for generating and editing video. Its Vidu S3 releases support live character animation and video editing through downloadable weights and streaming services. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Beijing Shengshu Technology Co., Ltd. licenses the S3 weights published through GensPI. ShengShu AI HK Limited operates the Vidu API. The company lists multiple offices without identifying a single headquarters.",
+      "catalog_names": [
+        "ShengShu Technology"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/shengshu-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/GensPI"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.genspi.com/en/news/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://www.genspi.com/en/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and locations",
+          "url": "https://www.genspi.com/en/about/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model and product catalog",
+          "url": "https://www.genspi.com/en/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Company news",
+          "url": "https://www.genspi.com/en/news/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/shengshu-ai",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights organization",
+          "url": "https://huggingface.co/GensPI",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Vidu S3 release",
+          "url": "https://www.genspi.com/en/vidu-s3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "S3 weight licensor",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "API operator",
+          "url": "https://platform.vidu.com/docs/terms-and-policies/terms-of-use",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1170
     }
   ],
   "updated_at": "2026-12-13"

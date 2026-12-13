@@ -2365,6 +2365,36 @@
       "id": "LicenseRef-BFL-Website-FLUX-Terms",
       "name": "Black Forest Labs Website and FLUX Terms of Service",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Hugging-Face-Terms",
+      "name": "Hugging Face Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ERNIE-5.5-Flash-Base",
+      "name": "ERNIE 5.5 Flash Base Model License Agreement v1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Baidu-Qianfan-Terms",
+      "name": "Baidu Qianfan Platform User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Vidu-S3-Community",
+      "name": "Vidu S3 Community Model License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Vidu-API-Terms",
+      "name": "Vidu Website and API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-MiniMax-H3-Community",
+      "name": "MiniMax H3 Community License Agreement",
+      "kind": "restricted"
     }
   ],
   "source_models": [
