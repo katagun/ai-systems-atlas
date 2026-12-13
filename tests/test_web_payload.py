@@ -36,7 +36,8 @@ class WebPayloadTests(unittest.TestCase):
         cls.payloads = build_payloads(cls.catalog)
 
     def test_every_published_field_lands_in_boot_or_detail(self) -> None:
-        """Detail is the complement of boot: no field is dropped, none is duplicated."""
+        """The initial and deferred card fields together complement detail."""
+        deferred = json.loads(self.payloads["app/views/model-descriptions.json"])
         for collection, name, key, kind in COLLECTIONS:
             boot = {
                 item["id"]: item
@@ -46,6 +47,10 @@ class WebPayloadTests(unittest.TestCase):
             }
             for record in self.catalog[name][key]:
                 entry = boot[record["id"]]
+                if collection == "models" and record["id"] in deferred:
+                    self.assertNotIn("description", entry)
+                    self.assertEqual(deferred[record["id"]], record["description"])
+                    entry["description"] = deferred[record["id"]]
                 detail = json.loads(
                     self.payloads[f"app/detail/{kind}/{record['id']}.json"]
                 )

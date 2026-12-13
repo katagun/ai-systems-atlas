@@ -545,6 +545,14 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
             payloads[f"app/detail/{kind}/{record['id']}.json"] = dumps(detail)
     payloads["app/model-source-details.json"] = dumps(model_source_details)
     payloads.update(view_payloads(payloads))
+    # The view builder uses the browser's sort rules to decide which card
+    # descriptions are deferred. Keep a single copy of each in the app.
+    deferred = json.loads(payloads["app/views/model-descriptions.json"])
+    models = json.loads(payloads["app/models.json"])
+    for entry in models["models"]:
+        if entry["id"] in deferred:
+            del entry["description"]
+    payloads["app/models.json"] = dumps(models)
     return payloads
 
 

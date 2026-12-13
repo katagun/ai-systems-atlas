@@ -141,6 +141,7 @@ function installData() {
     state.reviewedModelCount = models.reviewed_count;
     state.modelSourceCount = models.source_record_count;
     state.modelUnlistedCount = models.unlisted_reviewed_count;
+    applyModelDescriptions();
   }
   const rebuild = added.size || !state.labIndex || datasets.size !== installedSize;
   if (rebuild) {
@@ -264,7 +265,7 @@ function runAction(action) {
 
 home.open = async function bootstrap(action, active) {
   if (!await prepare(actionScopes(action), () => home.open(action, active), active) || !active()) return;
-  home.detach();
+  const handoff = home.detach();
   mobileElementFamily = home.family;
   bindEvents();
   if (action.restore) restoreFromURL({ boot: true });
@@ -272,6 +273,15 @@ home.open = async function bootstrap(action, active) {
     state.urlReady = true;
     showFrontDoor({ updateURL: false });
     runAction(action);
+  }
+  if (activeScope() === "models") {
+    const input = $("#results-search");
+    if (handoff.query) {
+      input.value = handoff.query;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (handoff.search) input.focus({ preventScroll: true });
+    if (handoff.model) $(`#model-grid [data-model="${CSS.escape(handoff.model)}"]`)?.focus({ preventScroll: true });
   }
   if ($("#door-search").value && state.directoryStage === "door") $("#door-search").dispatchEvent(new Event("input", { bubbles: true }));
   syncStickyClearance();
@@ -287,7 +297,8 @@ function cardMark(record, kind = null) {
   const icon = state.logos.icons[marks[markId]];
   const monogram = AppCore.monogramGlyph(AppCore.markMonogramName(kind, record, markId, state.labIndex));
   if (icon) return `<span class="card-mark" data-mark="${escapeHTML(markId)}" aria-hidden="true"><svg viewBox="0 0 24 24">${icon.body}</svg></span>`;
-  return `<span class="card-mark card-monogram" data-mark="${escapeHTML(markId)}" aria-hidden="true">${escapeHTML(monogram)}</span>`;
+  const direct = kind === "model" ? ` data-model-mark="${escapeHTML(record.id)}"` : "";
+  return `<span class="card-mark card-monogram"${direct} data-mark="${escapeHTML(markId)}" aria-hidden="true">${escapeHTML(monogram)}</span>`;
 }
 
 // A card says where the organization behind it is based and where its work
@@ -327,7 +338,18 @@ function cardMarkWithGeography(kind, record) {
 }
 
 let marksRequest;
-function loadMarks() {
+let modelMarksRequest;
+function loadMarks(scope) {
+  if (scope === "models") {
+    if (marksRequest) return;
+    modelMarksRequest ??= loadJSON("app/views/model-marks.json").then(logos => {
+      // A later navigation may already have installed the complete set.
+      if (marksRequest || !logos?.records || !logos.icons) return;
+      state.logos = logos;
+      paintMarks();
+    }).catch(() => { modelMarksRequest = null; });
+    return;
+  }
   marksRequest ??= loadJSON("logos.json").then(logos => {
     state.logos = logos;
 
@@ -337,6 +359,9 @@ function loadMarks() {
 
 function paintMarks(root = document) {
   $$("[data-mark]", root).forEach(mark => {
+    // A model can override its lab's mark. Its mapping may arrive after
+    // the monogram was drawn using the lab alone.
+    if (state.logos.records[mark.dataset.modelMark]) mark.dataset.mark = mark.dataset.modelMark;
     const icon = state.logos.icons[state.logos.records[mark.dataset.mark]];
     if (!icon) return;
     mark.classList.remove("card-monogram");
@@ -1195,7 +1220,7 @@ function showFrontDoor({ updateURL = true } = {}) {
 // The heading stays in the page, visually hidden, because activateView lands
 // focus on it when a switch into the Directory leaves another view.
 function showResults() {
-  loadMarks();
+  loadMarks(state.directoryCollection);
   state.directoryStage = "results";
   $("#front-door").hidden = true;
   $("#hero-kicker").hidden = true;
@@ -2097,6 +2122,56 @@ function runtimeCard(runtime, { mixed = false } = {}) {
   </article>`;
 }
 
+// The first pages already carry their prose. Other cards, mixed results
+// and dialogs share one optional download. Never replace a focused card
+// or repaint a previous page when the request completes.
+let modelDescriptions;
+let descriptionRequest;
+function applyModelDescriptions() {
+  if (!modelDescriptions) return;
+  for (const model of state.models) {
+    if (isReviewedModel(model) && !model.description && Object.hasOwn(modelDescriptions, model.id)) {
+      model.description = modelDescriptions[model.id];
+    }
+  }
+  matchCache.key = null;
+}
+
+function loadModelDescriptions() {
+  descriptionRequest ??= loadJSON("app/views/model-descriptions.json").then(data => {
+    if (!data || typeof data !== "object" || Array.isArray(data)
+        || Object.values(data).some(text => typeof text !== "string" || !text)
+        || state.models.some(row => isReviewedModel(row) && !row.description && !Object.hasOwn(data, row.id))) {
+      throw new Error("Invalid model descriptions");
+    }
+    modelDescriptions = data;
+    applyModelDescriptions();
+  }).catch(() => { descriptionRequest = null; }).then(() => {
+    for (const node of $$("[data-model-description]")) {
+      const text = modelDescriptions?.[node.dataset.modelDescription];
+      node.textContent = text || "Description unavailable.";
+      if (!modelDescriptions) {
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "link-button";
+        retry.textContent = "Retry descriptions";
+        retry.onclick = () => {
+          loadModelDescriptions().then(() => { if (isSearching()) renderSearchSurfaces(); });
+        };
+        node.append(" ", retry);
+      }
+    }
+  });
+  return descriptionRequest;
+}
+
+function modelDescription(model) {
+  if (model.description) return `<p>${escapeHTML(model.description)}</p>`;
+  if (modelDescriptions) return "<p>Description unavailable.</p>";
+  loadModelDescriptions();
+  return `<p data-model-description="${escapeHTML(model.id)}">Loading description…</p>`;
+}
+
 function reviewedModelCard(model, { mixed = false } = {}) {
   const score = mixed ? "" : `<div class="score-ring" aria-label="Model-access score ${escapeHTML(model.score.overall)} out of 10">${escapeHTML(model.score.overall)}</div>`;
   const label = mixed ? `Model release · ${taxonomyName("model_types", model.model_type)}` : taxonomyName("model_types", model.model_type);
@@ -2106,7 +2181,7 @@ function reviewedModelCard(model, { mixed = false } = {}) {
   return `<article class="project-card model-card${mixed ? " mixed-directory-card" : ""}">
         <div class="card-top"><div class="card-identity">${cardMarkWithGeography("model", model)}<div><p class="family-label">${escapeHTML(label)}</p><h2>${escapeHTML(model.name)}</h2><div class="repo">${escapeHTML(model.developer)}</div></div></div>${score}</div>
         <div class="license-row"><span class="source-badge">${escapeHTML(modelLicenseName(model.source_model))}</span>${model.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("")}${declaredLicenseBadge(model)}</div>
-        <p>${escapeHTML(model.description)}</p>
+        ${modelDescription(model)}
         ${modelSourceMeta(model)}
         ${badgeRow(AppCore.cardBadges("model", model), AppCore.cardFlags("model", model), model)}
         <div class="card-footer"><span>${footer}</span>${actions}</div>
@@ -3848,13 +3923,16 @@ const searchIndexFailed = new Set();
 function loadSearchIndex(collection) {
   if (searchIndexes[collection]) return null;
   if (!searchIndexRequests[collection]) {
-    searchIndexRequests[collection] = loadJSON(`app/search/${collection}.json`)
-      .then(index => {
-        if (!index || typeof index !== "object" || Array.isArray(index)) throw new Error(`app/search/${collection}.json is not an index`);
-        searchIndexes[collection] = index;
-        searchIndexFailed.delete(collection);
-      })
-      .catch(() => { delete searchIndexRequests[collection]; searchIndexFailed.add(collection); });
+    // Description matches have their own search weight. Settle both
+    // together so a restored page is ranked exactly like a typed query.
+    searchIndexRequests[collection] = Promise.all([
+      loadJSON(`app/search/${collection}.json`),
+      collection === "models" ? loadModelDescriptions() : null,
+    ]).then(([index]) => {
+      if (!index || typeof index !== "object" || Array.isArray(index)) throw new Error(`app/search/${collection}.json is not an index`);
+      searchIndexes[collection] = index;
+      searchIndexFailed.delete(collection);
+    }).catch(() => { delete searchIndexRequests[collection]; searchIndexFailed.add(collection); });
   }
   return searchIndexRequests[collection];
 }
@@ -3864,6 +3942,9 @@ function loadSearchIndex(collection) {
 // no second repaint to it (CR-21). A failed index waits for a focused search
 // box, the one caller that passes `retry`, as an empty result leaves it.
 function fetchSearchIndex(collection, { retry = false } = {}) {
+  if (retry && collection === "models" && searchIndexes.models && !descriptionRequest) {
+    loadModelDescriptions().then(renderSearchSurfaces);
+  }
   if (searchIndexes[collection] || searchIndexRequests[collection]) return;
   if (searchIndexFailed.has(collection) && !retry) return;
   loadSearchIndex(collection).then(renderSearchSurfaces);
@@ -3930,7 +4011,7 @@ function modelDialogMarkup(model) {
   const openWeightsLabel = attribution.listed ? "Open weights reported" : "Open weights";
   const licenseLabel = attribution.listed ? "License reported" : "License named by the developer";
   const scoreRows = profile.dimensions.map(dimension => `<tr><td title="${escapeHTML(dimension.definition)}">${escapeHTML(label(dimension.id))} · ${Math.round(dimension.weight * 100)}%</td><td>${detailScore(model.score[dimension.id])}</td></tr>`).join("");
-  return `<p class="eyebrow">${escapeHTML(taxonomyName("model_types", model.model_type))} · ${escapeHTML(profile.name)} ${escapeHTML(model.score.overall)}</p><h1>${escapeHTML(model.name)}</h1><p>${escapeHTML(model.description)}</p>
+  return `<p class="eyebrow">${escapeHTML(taxonomyName("model_types", model.model_type))} · ${escapeHTML(profile.name)} ${escapeHTML(model.score.overall)}</p><h1>${escapeHTML(model.name)}</h1>${modelDescription(model)}
     <div class="detail-grid">
       <section class="detail-block"><h3>Model identity</h3><p><strong>Developer:</strong> ${escapeHTML(model.developer)}</p>${labLinksMarkup("model", model)}<p>${attribution.listed ? `<strong>models.dev ID:</strong> ${escapeHTML(model.source_id)}` : escapeHTML(AppCore.UNLISTED_MODEL_LABEL)}</p><p><strong>Distribution:</strong> ${escapeHTML(model.distribution_modes.map(item => taxonomyName("model_distribution_modes", item)).join(" · "))}</p><p>${model.url ? `<a href="${escapeHTML(model.url)}" target="_blank" rel="noreferrer">Open official model page ↗</a>` : "—"}</p></section>
       <section class="detail-block"><h3>${escapeHTML(profile.name)}</h3><table class="score-table">${scoreRows}<tr><td><strong>Overall</strong></td><td>${escapeHTML(model.score.overall)}</td></tr></table><p class="unscored-note">Access and deployability only. This score excludes output quality, benchmark rank, parameter count, price, latency, and throughput.</p></section>

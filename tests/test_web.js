@@ -3667,3 +3667,30 @@ test("Systems' family and Finder role set narrow outside the rail's groups, in o
     "the results list exactly what the predicate keeps",
   );
 });
+
+test("Models first cards and artwork match both full catalog orderings within transfer budgets", () => {
+  const { gzipSync } = require("node:zlib");
+  for (const [file, limit] of [["views/model-start", 5], ["models", 55], ["views/model-marks", 30]]) {
+    const bytes = fs.readFileSync(path.join(webRoot, "app", file + ".json"));
+    assert.ok(gzipSync(bytes, { level: 9 }).length <= limit * 1024, file + " exceeds " + limit + " KiB");
+  }
+  const start = readWebJSON("app/views/model-start.json");
+  const { models, reviewed_count } = readWebJSON("app/models.json");
+  assert.equal(start.total, models.length);
+  assert.equal(start.reviewed, reviewed_count);
+  for (const options of [{ sort: "score" }, { sort: "release", reviewed: "1" }]) {
+    const page = filterModels(models, options).slice(0, 24);
+    assert.ok(page.every(row => row.description));
+    assert.deepEqual(start[options.sort].map(row => [row.id, row.name, row.score, row.description]),
+      page.slice(0, 6).map(row => [row.id, row.name, row.score.overall, row.description]));
+  }
+  const full = readWebJSON("logos.json");
+  const subset = readWebJSON("app/views/model-marks.json");
+  const labs = buildLabIndex(readWebJSON("app/views/lab-map.json"), models);
+  for (const row of models) {
+    const mark = markRecordId("model", row, labs, full.records);
+    const key = full.records[mark];
+    assert.equal(subset.records[mark], key, row.id);
+    if (key) assert.deepEqual(subset.icons[key], full.icons[key], row.id);
+  }
+});
