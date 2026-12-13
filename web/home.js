@@ -21,7 +21,27 @@ window.AtlasHome = (() => {
     return file + "?v=" + encodeURIComponent(version);
   }
 
+  // Start the Models dependencies alongside the catalog scripts. Each
+  // promise is handed off once to the normal dataset loader, including
+  // failures, so its standard validation, retry and caching rules apply.
+  const early = new Map();
+  function warmModels(withDescriptions) {
+    const paths = ["app/models.json", "taxonomy.json", "app/views/lab-map.json"];
+    if (withDescriptions) paths.push("app/views/model-descriptions.json");
+    for (const path of paths) {
+      if (early.has(path)) continue;
+      const request = loadJSON(path);
+      request.catch(() => {}); // The reader can leave before the handoff.
+      early.set(path, request);
+    }
+  }
+
   async function loadJSON(path) {
+    if (early.has(path)) {
+      const request = early.get(path);
+      early.delete(path);
+      return request;
+    }
     // Record detail shares one stamp rather than carrying 271 hashes in the page.
     const version = dataVersions[path] || (path.startsWith("app/detail/") ? dataVersions["app/detail"] : undefined);
     const url = stampedURL(path, version);
@@ -165,7 +185,64 @@ window.AtlasHome = (() => {
     }
     return loadScript("app-core.js").then(() => loadScript("app.js"));
   }
+  // Only exact, unfiltered entry points have a known first page. A
+  // comparison, saved page, query or other facet must restore as-is.
+  function startingOrder(action, params) {
+    if (action.openStage === "model") return "release";
+    if (action.openCollection === "models" && !action.facetKey) return "score";
+    if (!action.restore) return null;
+    if (params.size === 1 && (params.get("collection") === "models" || params.get("view") === "models")) return "score";
+    if (params.size === 3 && params.get("collection") === "models"
+        && params.get("reviewed") === "1" && params.get("sort") === "release") return "release";
+    return null;
+  }
+
+  let firstModels;
+  let pendingPreview;
+  function showFirstModels(data, order) {
+    const rows = data[order];
+    if (!rows?.length || $("#door-search").value) return;
+    const newest = order === "release";
+    const query = newest ? "?collection=models&reviewed=1&sort=release" : "?collection=models";
+    const cards = rows.map(row => {
+      const href = query + "&record=" + encodeURIComponent("model:" + row.id);
+      return `<article class="project-card model-card">
+        <div class="card-top"><div class="card-identity"><span class="card-mark card-monogram" aria-hidden="true">${escapeHTML(row.glyph)}</span><div><p class="family-label">${escapeHTML(row.type)}</p><h2>${escapeHTML(row.name)}</h2><div class="repo">${escapeHTML(row.developer)}</div></div></div><div class="score-ring" aria-label="Model-access score ${escapeHTML(row.score)} out of 10">${escapeHTML(row.score)}</div></div>
+        <div class="license-row"><span class="source-badge">${escapeHTML(row.source)}</span>${row.licenses.map(id => `<span class="license-badge">${escapeHTML(id)}</span>`).join("")}${row.declared ? '<span class="review-badge">Publisher-declared license</span>' : ""}</div>
+        <p>${escapeHTML(row.description)}</p>
+        <div class="card-footer"><a class="card-open" data-start-model="${escapeHTML(row.id)}" href="${escapeHTML(href)}">View details<span class="visually-hidden"> for ${escapeHTML(row.name)}</span> →</a></div>
+      </article>`;
+    }).join("");
+    $("#model-start").dataset.order = order;
+    $("#model-start-title").textContent = newest ? "Newest reviewed models" : "Models by access score";
+    $("#models-kicker").textContent = data.kicker;
+    $(".result-count").textContent = (newest ? data.reviewed : data.total) + " models · Loading filters and more results…";
+    $(".project-grid").setAttribute("aria-label", $("#model-start-title").textContent);
+    $(".project-grid").innerHTML = cards;
+    $("#filter-rail .filter-groups").textContent = "Loading filters…";
+    toggleFirstModels(true);
+    window.scrollTo({ top: 0 });
+  }
+
+  function toggleFirstModels(open) {
+    document.documentElement.classList.remove("loading-models");
+    if (open === $("#directory").classList.contains("starting-models")) return;
+    $("#directory").classList.toggle("starting-models", open);
+    $("#directory").classList.toggle("is-results", open);
+    $("#directory-title").classList.toggle("visually-hidden", open);
+    $("#results-frame").classList.toggle("has-rail", open);
+    for (const node of $$('#model-start, #results-frame, #filter-rail, .collection-panel, [data-scope-note="models"]')) node.hidden = !open;
+    for (const node of $$('#hero-kicker, #front-door, [data-scope-note="all"]')) node.hidden = open;
+    if (!open) {
+      $(".project-grid").replaceChildren();
+      $("#filter-rail .filter-groups").replaceChildren();
+      $("#model-start-search").value = "";
+    }
+  }
+
   function showError(label, retry) {
+    pendingPreview = null;
+    toggleFirstModels(false);
     const node = $("#load-status");
     node.hidden = false;
     node.textContent = label + " ";
@@ -180,11 +257,29 @@ window.AtlasHome = (() => {
   let intent = 0;
   async function start(action) {
     const serial = ++intent;
+    if (serial > 1) toggleFirstModels(false);
     const status = $("#load-status");
-    status.textContent = "Loading…";
+    status.textContent = document.documentElement.classList.contains("loading-models") ? "Loading models…" : "Loading…";
     status.hidden = false;
     try {
-      await Promise.all([catalog(), ensureHome()]);
+      const params = new URLSearchParams(location.search);
+      const order = startingOrder(action, params);
+      if (order) {
+        pendingPreview = serial;
+        firstModels ??= loadJSON("app/views/model-start.json");
+        firstModels.then(data => {
+          if (serial === intent && serial === pendingPreview && !startup.signal.aborted) showFirstModels(data, order);
+        }).catch(() => { firstModels = null; });
+      }
+      const scriptsReady = catalog();
+      const directModels = action.restore && (params.get("view") === "models"
+        || (!params.get("view") && (params.get("collection") === "models"
+          || params.get("record")?.startsWith("model:") || params.get("compare")?.startsWith("model:"))));
+      if (directModels || action.openStage === "model" || action.openCollection === "models") {
+        // A restored search or later page can need prose outside either first page.
+        warmModels(directModels && (params.has("q") || Number(params.get("page")) > 1));
+      }
+      await Promise.all([scriptsReady, ensureHome()]);
       if (intent !== serial) return;
       await api.open(action, () => serial === intent);
     } catch (error) {
@@ -265,7 +360,14 @@ window.AtlasHome = (() => {
   api.marks = () => {
     marks ??= loadJSON("app/views/home-marks.json").then(paintHomeMarks).catch(() => { marks = null; });
   };
-  api.detach = () => { startup.abort(); $("#name-preview").hidden = true; };
+  api.detach = () => {
+    startup.abort();
+    $("#name-preview").hidden = true;
+    const input = $("#model-start-search");
+    const handoff = { query: input.value, search: document.activeElement === input, model: document.activeElement?.dataset.startModel };
+    toggleFirstModels(false);
+    return handoff;
+  };
 
   function syncLayout() {
     const tools = $(".header-tools");
@@ -297,6 +399,7 @@ window.AtlasHome = (() => {
     if (d.openView) closeDocsMenu();
     if (d.mobileNav === "home" || d.tab === "directory") {
       ++intent;
+      toggleFirstModels(false);
       $("#name-preview").hidden = true;
       $("#load-status").hidden = true;
       window.scrollTo({ top: 0 });
@@ -308,7 +411,8 @@ window.AtlasHome = (() => {
   listen(document, "keydown", event => {
     if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input, textarea, select, dialog")) return;
     event.preventDefault();
-    if (mobile.matches) start({ mobileNav: "search" });
+    if (!$("#model-start").hidden) $("#model-start-search").focus();
+    else if (mobile.matches) start({ mobileNav: "search" });
     else $("#door-search").focus();
   });
   listen($("#door-search"), "focus", warmSearch);

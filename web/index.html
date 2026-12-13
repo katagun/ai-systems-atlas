@@ -9,6 +9,11 @@
     // Stamp a stored theme choice before first paint so the page never flashes
     // the wrong palette. home.js owns the control; this only reads the choice.
     (function () {
+      // Avoid painting the home tiles underneath a direct Models visit.
+      var params = new URLSearchParams(location.search);
+      if (params.get("collection") === "models" || params.get("view") === "models") {
+        document.documentElement.classList.add("loading-models");
+      }
       try {
         var theme = localStorage.getItem("theme");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
@@ -107,6 +112,10 @@
         <div class="elements-heading collection-index-heading"><h2>Browse every collection</h2><p>Models, services, runtimes, and other record types keep their own boundaries.</p></div>
         <nav id="collection-index" class="collection-index" aria-label="Collections"></nav>
       </div>
+      <section id="model-start" aria-labelledby="model-start-title" hidden>
+        <h2 id="model-start-title"></h2>
+        <label class="search-field"><span class="visually-hidden">Search models</span><input id="model-start-search" type="search" placeholder="Search models" autocomplete="off"></label>
+      </section>
       <nav id="scope-strip" class="scope-strip" aria-label="Directory collections" hidden></nav>
       <div id="results-bar" class="results-bar" hidden>
         <label class="search-field results-search"><span class="visually-hidden">Search</span><input id="results-search" type="search" placeholder="Search systems, models, services, runtimes, packs, robots, labs, and specifications" autocomplete="off"><span class="search-count" aria-hidden="true"></span></label>
@@ -456,7 +465,7 @@
   </dialog>
 
   <footer><div class="footer-actions"><nav class="footer-nav" aria-label="Site map"><a href="./">Catalog</a><a href="?view=finder">Finder</a><a href="?view=explore">Explore</a><a href="?view=taxonomy">Concepts</a><a href="?view=api">Published data</a><a href="blog/">Blog</a></nav><a class="suggest-link" href="https://github.com/katagun/ai-systems-atlas/issues/new?template=system-suggestion.yml" target="_blank" rel="noreferrer">Suggest a system</a></div><span>Systems score within families. Reviewed models, inference services, and local runtimes each use a separate score; source imports and specifications are unscored.</span><span>Product marks identify their owners' products and imply no affiliation or endorsement.</span><span>Atlas-authored data is <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>; models.dev source metadata is MIT-attributed; site software is Apache-2.0.</span><span id="data-date"></span></footer>
-  <script type="application/json" id="data-versions">{"app-core.js":"BUILD","app.js":"BUILD","app/views/home.json":"BUILD","app/views/home-marks.json":"BUILD","app/views/lab-map.json":"BUILD","app/views/quick-search.json":"BUILD","app/views/lab-links.json":"BUILD","app/views/explore.json":"BUILD","projects.json":"BUILD","taxonomy.json":"BUILD","license-evidence.json":"BUILD","specifications.json":"BUILD","inference-services.json":"BUILD","local-runtimes.json":"BUILD","models.json":"BUILD","models-dev.json":"BUILD","logos.json":"BUILD","exclusions.json":"BUILD","app/systems.json":"BUILD","app/inference.json":"BUILD","app/runtimes.json":"BUILD","app/specifications.json":"BUILD","app/models.json":"BUILD","app/packs.json":"BUILD","app/labs.json":"BUILD","app/robots.json":"BUILD","app/model-source-details.json":"BUILD","app/search/systems.json":"BUILD","app/search/inference.json":"BUILD","app/search/runtimes.json":"BUILD","app/search/specifications.json":"BUILD","app/search/models.json":"BUILD","app/search/packs.json":"BUILD","app/search/labs.json":"BUILD","app/search/robots.json":"BUILD","app/detail":"BUILD"}</script>
+  <script type="application/json" id="data-versions">{"app-core.js":"BUILD","app.js":"BUILD","app/views/home.json":"BUILD","app/views/home-marks.json":"BUILD","app/views/lab-map.json":"BUILD","app/views/quick-search.json":"BUILD","app/views/lab-links.json":"BUILD","app/views/explore.json":"BUILD","projects.json":"BUILD","taxonomy.json":"BUILD","license-evidence.json":"BUILD","specifications.json":"BUILD","inference-services.json":"BUILD","local-runtimes.json":"BUILD","models.json":"BUILD","models-dev.json":"BUILD","logos.json":"BUILD","exclusions.json":"BUILD","app/systems.json":"BUILD","app/inference.json":"BUILD","app/runtimes.json":"BUILD","app/specifications.json":"BUILD","app/models.json":"BUILD","app/packs.json":"BUILD","app/labs.json":"BUILD","app/robots.json":"BUILD","app/model-source-details.json":"BUILD","app/views/model-start.json":"BUILD","app/views/model-descriptions.json":"BUILD","app/views/model-marks.json":"BUILD","app/search/systems.json":"BUILD","app/search/inference.json":"BUILD","app/search/runtimes.json":"BUILD","app/search/specifications.json":"BUILD","app/search/models.json":"BUILD","app/search/packs.json":"BUILD","app/search/labs.json":"BUILD","app/search/robots.json":"BUILD","app/detail":"BUILD"}</script>
   <script src="home.js?v=BUILD" defer></script>
 </body>
 </html>

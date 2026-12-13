@@ -87,6 +87,48 @@ const relations = Object.fromEntries(labs.map(lab => {
   }
   return [lab.id, row];
 }));
+// Both Models entry points start with complete cards. Keep every filter,
+// sort and comparison field on every row, but move the remaining prose
+// out of the initial request. Use the same two orderings as the app.
+const firstByScore = core.filterModels(models, { sort: "score" }).slice(0, 24);
+const firstByRelease = core.filterModels(models, { sort: "release", reviewed: "1" }).slice(0, 24);
+const initialModels = new Set([...firstByScore, ...firstByRelease]);
+
+// The two common landing orders can show linked cards even before the
+// application scripts arrive. Never present an import as a scored review.
+function firstCards(rows) {
+  const lead = rows.slice(0, 6);
+  if (lead.some(row => row.review_status !== "reviewed")) return [];
+  return lead.map(row => ({
+    id: row.id, name: row.name, developer: row.developer, description: row.description,
+    score: row.score.overall, licenses: row.licenses,
+    type: taxonomy.model_types.find(type => type.id === row.model_type)?.name,
+    source: taxonomy.source_models.find(type => type.id === row.source_model)?.model_name,
+    declared: row.license_review_status === "declared",
+    glyph: core.monogramGlyph(core.markMonogramName("model", row, core.markRecordId("model", row, index, logos.records), index)),
+  }));
+}
+const start = {
+  score: firstCards(firstByScore), release: firstCards(firstByRelease),
+  total: models.length, reviewed: data.models.reviewed_count,
+  kicker: core.modelsKickerText(data.models.source_record_count, data.models.reviewed_count, data.models.unlisted_reviewed_count),
+};
+const descriptions = Object.fromEntries(models
+  .filter(model => !initialModels.has(model) && model.description)
+  .map(model => [model.id, model.description]));
+
+// Models uses both direct marks and lab marks. Keep the original icon keys
+// so the full catalog can replace this subset without changing the cards.
+const modelMarks = { records: {}, icons: {} };
+for (const model of models) {
+  const id = core.markRecordId("model", model, index, logos.records);
+  const key = logos.records[id];
+  if (!key) continue;
+  modelMarks.records[id] = key;
+  modelMarks.icons[key] = logos.icons[key];
+}
+
 process.stdout.write(JSON.stringify({
+  "model-start": start, "model-descriptions": descriptions, "model-marks": modelMarks,
   home, "lab-map": lookup, "quick-search": names, "home-marks": marks, explore, "lab-links": relations,
 }));

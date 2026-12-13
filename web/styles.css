@@ -730,6 +730,24 @@ h1 {
 #filter-sheet-done { flex: none; width: 100%; margin-top: .5rem; }
 #directory.view.is-results { padding-top: .75rem; }
 
+/* Reserve the strip and toolbar space while Models becomes interactive. */
+.loading-models #main { min-height: 100vh; }
+.loading-models #directory { visibility: hidden; }
+#model-start { min-height: 8.9rem; }
+/* The newest view carries an active reviewed-only filter chip. */
+#model-start[data-order="release"] { margin-bottom: 2.3rem; }
+#main:has(.starting-models) #load-status { display: none; }
+.starting-models .card-footer { margin-top: 5.5rem; }
+[data-model-description] button { position: relative; z-index: 2; }
+#model-start-title { margin: 0; padding: .6rem 0 1.75rem; font-size: 1.25rem; }
+#model-start .search-field { max-width: 46rem; }
+#directory.starting-models .filter-rail { color: var(--muted); font-size: .9rem; }
+#directory.starting-models .card-footer a { color: var(--cyan); font-weight: 600; }
+@media (max-width: 767px) {
+  #model-start { min-height: 12.5rem; }
+  #model-start-title { padding-block: 1.2rem 2rem; }
+}
+
 label span {
   display: block;
   margin: 0 0 .42rem .1rem;
