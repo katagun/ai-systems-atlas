@@ -116,6 +116,12 @@ models,model-bytedance-seed-seed-2-1-turbo,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seedance-2-5,LicenseRef-Volcano-Engine-Ark-Terms,verified
 models,model-bytedance-seed-seedance-2-5-flash,LicenseRef-Volcano-Engine-Ark-Terms,verified
 models,model-bytedance-seed-ui-tars-1-5-7b,Apache-2.0,verified
+models,model-cloudflare-clef,Apache-2.0,verified
+models,model-cloudflare-clef,LicenseRef-Cloudflare-Workers-AI-Terms,verified
+models,model-cloudflare-clef-2,Apache-2.0,verified
+models,model-cloudflare-clef-2,LicenseRef-Cloudflare-Workers-AI-Terms,verified
+models,model-cloudflare-clef-flash,Apache-2.0,verified
+models,model-cloudflare-clef-flash,LicenseRef-Cloudflare-Workers-AI-Terms,verified
 models,model-cognition-swe-2-1,LicenseRef-Cognition-Platform-Terms,verified
 models,model-cohere-c4ai-aya-expanse-32b,CC-BY-NC-4.0,verified
 models,model-cohere-c4ai-aya-expanse-32b,LicenseRef-Cohere-Labs-AUP,verified
@@ -125,6 +131,10 @@ models,model-cohere-c4ai-aya-vision-32b,CC-BY-NC-4.0,verified
 models,model-cohere-c4ai-aya-vision-32b,LicenseRef-Cohere-Labs-AUP,verified
 models,model-cohere-c4ai-aya-vision-8b,CC-BY-NC-4.0,verified
 models,model-cohere-c4ai-aya-vision-8b,LicenseRef-Cohere-Labs-AUP,verified
+models,model-cohere-cohere-transcribe-2-0,Apache-2.0,declared
+models,model-cohere-cohere-transcribe-2-0,LicenseRef-Cohere-API-Terms,declared
+models,model-cohere-cohere-transcribe-2-0-nano,Apache-2.0,declared
+models,model-cohere-cohere-transcribe-2-0-nano,LicenseRef-Cohere-API-Terms,declared
 models,model-cohere-command-a-03-2025,CC-BY-NC-4.0,verified
 models,model-cohere-command-a-03-2025,LicenseRef-Cohere-Labs-AUP,verified
 models,model-cohere-command-a-plus-05-2026,Apache-2.0,verified
@@ -237,6 +247,9 @@ models,model-ibm-granite-docling-v2-2b,Apache-2.0,verified
 models,model-ibm-granite-docling-v2-500m,Apache-2.0,verified
 models,model-ibm-granite-embedding-748m-vision-r2,Apache-2.0,verified
 models,model-ibm-granite-vision-5-0-4b,Apache-2.0,verified
+models,model-ideogram-ideogram-4-6,LicenseRef-Ideogram-API-Terms,verified
+models,model-ideogram-ideogram-4-6-dev,Apache-2.0,verified
+models,model-ideogram-ideogram-4-6-dev,LicenseRef-Ideogram-4-6-Non-Commercial,verified
 models,model-ifm-jais-3-0-9b,Apache-2.0,declared
 models,model-ifm-jais-3-3-7b,Apache-2.0,declared
 models,model-ifm-jais-3-32b,Apache-2.0,declared
@@ -376,6 +389,7 @@ models,model-moonshotai-kimi-k3-1-pro,LicenseRef-Kimi-OpenPlatform-Terms,verifie
 models,model-motif-technologies-motif-3,MIT,verified
 models,model-nace-ai-drex-max-v1-2,LicenseRef-Nace-AI-Terms-of-Service,verified
 models,model-naiveai-naive-n0-5-flash,MIT,verified
+models,model-nanbeige-nanbeige4-3-3b,Apache-2.0,declared
 models,model-nousresearch-hermes-4-405b,LicenseRef-Llama-3.1-AUP,verified
 models,model-nousresearch-hermes-4-405b,LicenseRef-Llama-3.1-Community,verified
 models,model-nvidia-llama-3-1-nemotron-70b-instruct,LicenseRef-Llama-3.1-AUP,verified
@@ -454,6 +468,7 @@ models,model-openai-gpt-5-pro,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-1-sol,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-2-astra,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-2-sol,LicenseRef-OpenAI-Services-Agreement,verified
+models,model-openai-gpt-6-3-astra,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-astra,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-luna,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-gpt-6-sol,LicenseRef-OpenAI-Services-Agreement,verified
@@ -534,6 +549,9 @@ models,model-thinkingmachines-inkling,Apache-2.0,verified
 models,model-thinkingmachines-inkling-2-mini,Apache-2.0,declared
 models,model-thinkingmachines-inkling-2-mini,LicenseRef-Thinking-Machines-Model-AUP,declared
 models,model-thinkingmachines-inkling-2-mini,LicenseRef-Thinking-Machines-Service-Terms,declared
+models,model-thinkingmachines-inkling-2-mini-base,Apache-2.0,verified
+models,model-thinkingmachines-inkling-2-mini-base,LicenseRef-Thinking-Machines-Model-AUP,verified
+models,model-thinkingmachines-inkling-2-mini-base,LicenseRef-Thinking-Machines-Service-Terms,verified
 models,model-thinkingmachines-inkling-2-small,Apache-2.0,declared
 models,model-thinkingmachines-inkling-2-small,LicenseRef-Thinking-Machines-Model-AUP,declared
 models,model-thinkingmachines-inkling-2-small,LicenseRef-Thinking-Machines-Service-Terms,declared

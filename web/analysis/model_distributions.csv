@@ -163,6 +163,12 @@ model-bytedance-seed-seed-2-1-turbo,developer_api
 model-bytedance-seed-seedance-2-5,developer_api
 model-bytedance-seed-seedance-2-5-flash,developer_api
 model-bytedance-seed-ui-tars-1-5-7b,downloadable_weights
+model-cloudflare-clef,developer_api
+model-cloudflare-clef,downloadable_weights
+model-cloudflare-clef-2,developer_api
+model-cloudflare-clef-2,downloadable_weights
+model-cloudflare-clef-flash,developer_api
+model-cloudflare-clef-flash,downloadable_weights
 model-cognition-swe-2-1,developer_application
 model-cohere-c4ai-aya-expanse-32b,developer_api
 model-cohere-c4ai-aya-expanse-32b,downloadable_weights
@@ -170,6 +176,10 @@ model-cohere-c4ai-aya-expanse-8b,downloadable_weights
 model-cohere-c4ai-aya-vision-32b,developer_api
 model-cohere-c4ai-aya-vision-32b,downloadable_weights
 model-cohere-c4ai-aya-vision-8b,downloadable_weights
+model-cohere-cohere-transcribe-2-0,developer_api
+model-cohere-cohere-transcribe-2-0,downloadable_weights
+model-cohere-cohere-transcribe-2-0-nano,developer_api
+model-cohere-cohere-transcribe-2-0-nano,downloadable_weights
 model-cohere-command-a-03-2025,developer_api
 model-cohere-command-a-03-2025,downloadable_weights
 model-cohere-command-a-03-2025,third_party_hosting
@@ -298,6 +308,8 @@ model-ibm-granite-docling-v2-2b,downloadable_weights
 model-ibm-granite-docling-v2-500m,downloadable_weights
 model-ibm-granite-embedding-748m-vision-r2,downloadable_weights
 model-ibm-granite-vision-5-0-4b,downloadable_weights
+model-ideogram-ideogram-4-6,developer_api
+model-ideogram-ideogram-4-6-dev,downloadable_weights
 model-ifm-jais-3-0-9b,downloadable_weights
 model-ifm-jais-3-3-7b,downloadable_weights
 model-ifm-jais-3-32b,downloadable_weights
@@ -460,6 +472,7 @@ model-moonshotai-kimi-k3-1-pro,downloadable_weights
 model-motif-technologies-motif-3,downloadable_weights
 model-nace-ai-drex-max-v1-2,developer_api
 model-naiveai-naive-n0-5-flash,downloadable_weights
+model-nanbeige-nanbeige4-3-3b,downloadable_weights
 model-nousresearch-hermes-4-405b,downloadable_weights
 model-nvidia-llama-3-1-nemotron-70b-instruct,developer_api
 model-nvidia-llama-3-1-nemotron-70b-instruct,downloadable_weights
@@ -550,6 +563,8 @@ model-openai-gpt-6-2-astra,developer_api
 model-openai-gpt-6-2-astra,third_party_hosting
 model-openai-gpt-6-2-sol,developer_api
 model-openai-gpt-6-2-sol,third_party_hosting
+model-openai-gpt-6-3-astra,developer_api
+model-openai-gpt-6-3-astra,third_party_hosting
 model-openai-gpt-6-astra,developer_api
 model-openai-gpt-6-astra,third_party_hosting
 model-openai-gpt-6-luna,developer_api
@@ -648,6 +663,8 @@ model-thinkingmachines-inkling,third_party_hosting
 model-thinkingmachines-inkling-2-mini,developer_api
 model-thinkingmachines-inkling-2-mini,downloadable_weights
 model-thinkingmachines-inkling-2-mini,third_party_hosting
+model-thinkingmachines-inkling-2-mini-base,developer_api
+model-thinkingmachines-inkling-2-mini-base,downloadable_weights
 model-thinkingmachines-inkling-2-small,developer_api
 model-thinkingmachines-inkling-2-small,downloadable_weights
 model-thinkingmachines-inkling-2-small,third_party_hosting

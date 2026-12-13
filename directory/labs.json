@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-06",
+  "verified_at": "2026-12-13",
   "labs": [
     {
       "id": "lab-agibot",
@@ -5494,7 +5494,180 @@
       ],
       "verified_at": "2026-12-06",
       "display_order": 1070
+    },
+    {
+      "id": "lab-cloudflare",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com/",
+      "description": "Cloudflare develops Clef decision models and operates the Workers AI inference service and AI Gateway. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Cloudflare lists San Francisco as its headquarters. Its Cloudflare account publishes Clef weights, while Workers AI serves those models alongside releases from other developers.",
+      "catalog_names": [
+        "Cloudflare"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://developers.cloudflare.com/workers-ai/models/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Cloudflare"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company history and headquarters",
+          "url": "https://www.cloudflare.com/our-story/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Clef development and release",
+          "url": "https://blog.cloudflare.com/clef-decision-models/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Cloudflare weights",
+          "url": "https://huggingface.co/Cloudflare",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI inventory",
+          "url": "https://developers.cloudflare.com/workers-ai/models/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI and AI Gateway service terms",
+          "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1080
+    },
+    {
+      "id": "lab-ideogram",
+      "name": "Ideogram",
+      "url": "https://ideogram.ai/",
+      "description": "Ideogram develops image generation and editing models for its creative tools, developer API and downloadable releases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ca",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Ideogram identifies Toronto as its headquarters and San Francisco as a second office. Its API agreement names Ideogram AI, Inc. and its 4.6 weights agreement names Ideogram, Inc.",
+      "catalog_names": [
+        "Ideogram"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://ideogram.ai/features/about/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ideogram-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ideogram-oss"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Headquarters, offices and model history",
+          "url": "https://ideogram.ai/features/about/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Developer agreement",
+          "url": "https://ideogram.ai/legal/api-tos/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights agreement",
+          "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dev model and code",
+          "url": "https://ideogram.ai/models/4.6-dev/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights organization",
+          "url": "https://huggingface.co/ideogram-ai",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/ideogram-oss",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1090
+    },
+    {
+      "id": "lab-nanbeige",
+      "name": "Nanbeige LLM Lab",
+      "url": "https://huggingface.co/Nanbeige",
+      "description": "The language model research team at BOSS Zhipin develops Nanbeige checkpoints and publishes training and inference software. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Nanbeige identifies itself as a research team at BOSS Zhipin. The team’s model and code profiles give no separate headquarters for the lab.",
+      "catalog_names": [
+        "Nanbeige LLM Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Nanbeige"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Nanbeige"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research team, parent and model collections",
+          "url": "https://huggingface.co/Nanbeige",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Lab code organization",
+          "url": "https://github.com/Nanbeige",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "3B checkpoint and training method",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1100,
+      "parent_organization": "BOSS Zhipin"
     }
   ],
-  "updated_at": "2026-12-06"
+  "updated_at": "2026-12-13"
 }

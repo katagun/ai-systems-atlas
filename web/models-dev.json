@@ -1,16 +1,16 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-05",
-  "source_record_count": 1059,
+  "updated_at": "2026-12-13",
+  "source_record_count": 1117,
   "source": {
     "repo": "anomalyco/models.dev",
     "ref": "dev",
-    "commit": "b65289972e4eb3638d1f877368e393de480d066c",
+    "commit": "7c19fb989181a3f7a75eb3bc9dc24829a3826098",
     "url": "https://github.com/anomalyco/models.dev",
-    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/b65289972e4eb3638d1f877368e393de480d066c",
+    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/7c19fb989181a3f7a75eb3bc9dc24829a3826098",
     "path": "models/**/*.toml",
     "license": "MIT",
-    "sha256": "9035f2788a3eadcb193d228611624bae9a6c30fa83bfaaecadb1d9d4d2d441f5"
+    "sha256": "53ec760e5a74719f5708f411ec684ffb19e3eba4245dee983f948f83ad13149b"
   },
   "models": [
     {
@@ -369,6 +369,43 @@
       }
     },
     {
+      "id": "model-alibaba-decision-model",
+      "source_id": "alibaba/decision-model",
+      "source_metadata": {
+        "name": "Decision Model",
+        "description": "Alibaba Model Studio decision model that returns probabilities and confidence for typed classification, yes/no and score questions about text and images",
+        "family": "qwen-decision",
+        "release_date": "2026-11-25",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 268288,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-alibaba-gte-large-en-v1-5",
       "source_id": "alibaba/gte-large-en-v1.5",
       "source_metadata": {
@@ -484,6 +521,84 @@
       }
     },
     {
+      "id": "model-alibaba-happywan",
+      "source_id": "alibaba/happywan",
+      "source_metadata": {
+        "name": "HappyWan",
+        "description": "All-in-one video model for generating, editing and extending videos up to 45 seconds",
+        "family": "happywan",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-alibaba-happywan-prime",
+      "source_id": "alibaba/happywan-prime",
+      "source_metadata": {
+        "name": "HappyWan Prime",
+        "description": "Faster HappyWan for generating, editing and extending videos up to 45 seconds",
+        "family": "happywan",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-alibaba-qwen-audio-3-0-asr-flash",
       "source_id": "alibaba/qwen-audio-3.0-asr-flash",
       "source_metadata": {
@@ -491,6 +606,42 @@
         "description": "Hosted speech recognition model with dialect and 30-language support for audio-to-text transcription up to 5 minutes",
         "family": "qwen-asr-flash",
         "release_date": "2026-06",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-alibaba-qwen-audio-3-0-asr-flash-filetrans",
+      "source_id": "alibaba/qwen-audio-3.0-asr-flash-filetrans",
+      "source_metadata": {
+        "name": "Qwen-Audio-3.0-ASR Flash Filetrans",
+        "description": "Async speech recognition model for long recordings up to 12 hours, with dialect support, hotwords and speaker diarization",
+        "family": "qwen-asr-flash",
+        "release_date": "2026-07-30",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -628,6 +779,42 @@
       }
     },
     {
+      "id": "model-alibaba-qwen-audio-3-1-asr-flash-filetrans",
+      "source_id": "alibaba/qwen-audio-3.1-asr-flash-filetrans",
+      "source_metadata": {
+        "name": "Qwen-Audio-3.1-ASR Flash Filetrans",
+        "description": "Async speech recognition model for long recordings up to 12 hours, with dialect support and speaker diarization",
+        "family": "qwen-asr-flash",
+        "release_date": "2026-09-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-alibaba-qwen-audio-3-1-tts-flash",
       "source_id": "alibaba/qwen-audio-3.1-tts-flash",
       "source_metadata": {
@@ -640,6 +827,43 @@
         "modalities": {
           "input": [
             "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-alibaba-qwen-audio-3-1-tts-next",
+      "source_id": "alibaba/qwen-audio-3.1-tts-next",
+      "source_metadata": {
+        "name": "Qwen-Audio-3.1-TTS Next",
+        "description": "Audio generation model producing speech, dialogue, sound effects and ambience from text and reference audio",
+        "family": "qwen-tts",
+        "release_date": "2026-10-22",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
           ],
           "output": [
             "audio"
@@ -3636,7 +3860,7 @@
       "source_id": "alibaba/qwen3.7-text-embedding",
       "source_metadata": {
         "name": "Qwen3.7 Text Embedding",
-        "description": "Multilingual Qwen3.7 text embedding model with 256 to 2,560 dimensions and 128K-token inputs",
+        "description": "Multilingual Qwen3.7 text embedding model with 256 to 2,560 dimensions and 131,072-token inputs",
         "family": "qwen-embedding",
         "release_date": "2026-07-15",
         "last_updated": null,
@@ -3657,7 +3881,7 @@
           "temperature": null
         },
         "limits": {
-          "context": 128000,
+          "context": 131072,
           "input": null,
           "output": 0
         },
@@ -6718,6 +6942,78 @@
       }
     },
     {
+      "id": "model-assemblyai-assemblyai-tts-1",
+      "source_id": "assemblyai/assemblyai-tts-1",
+      "source_metadata": {
+        "name": "AssemblyAI-TTS-1",
+        "description": "Streaming text-to-speech model for voice agents in six languages",
+        "family": "assemblyai-tts",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-assemblyai-assemblyai-tts-1-1",
+      "source_id": "assemblyai/assemblyai-tts-1-1",
+      "source_metadata": {
+        "name": "AssemblyAI-TTS-1.1",
+        "description": "Streaming text-to-speech model for voice agents in 25 languages, with better prosody than TTS 1",
+        "family": "assemblyai-tts",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-assemblyai-universal-3-5-pro",
       "source_id": "assemblyai/universal-3-5-pro",
       "source_metadata": {
@@ -7026,6 +7322,47 @@
           {
             "label": "Hugging Face",
             "url": "https://huggingface.co/BAAI/bge-multilingual-gemma2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "model-baai-bge-reranker-base",
+      "source_id": "baai/bge-reranker-base",
+      "source_metadata": {
+        "name": "BGE Reranker Base",
+        "description": "Chinese and English cross-encoder that scores query-document relevance",
+        "family": "bge-reranker",
+        "release_date": "2023-09-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 512,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/BAAI/bge-reranker-base"
           }
         ]
       }
@@ -8039,6 +8376,50 @@
       }
     },
     {
+      "id": "model-black-forest-labs-flux-3-1-video",
+      "source_id": "black-forest-labs/flux-3.1-video",
+      "source_metadata": {
+        "name": "FLUX 3.1 Video",
+        "description": "Video model with synchronized audio for text, start-frame, multi-reference and editing workflows, up to 4K",
+        "family": "flux-video",
+        "release_date": "2026-12-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "url": "https://docs.bfl.ml/flux_3_1/flux31_video_overview",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      }
+    },
+    {
       "id": "model-black-forest-labs-flux-kontext-max",
       "source_id": "black-forest-labs/flux-kontext-max",
       "source_metadata": {
@@ -8306,7 +8687,7 @@
           "temperature": null
         },
         "limits": {
-          "context": 128000,
+          "context": 131072,
           "input": null,
           "output": 0
         },
@@ -8533,8 +8914,8 @@
           "temperature": null
         },
         "limits": {
-          "context": 256000,
-          "input": 224000,
+          "context": 262144,
+          "input": 229376,
           "output": 131072
         },
         "reported_open_weights": false,
@@ -8572,8 +8953,8 @@
           "temperature": null
         },
         "limits": {
-          "context": 256000,
-          "input": 224000,
+          "context": 262144,
+          "input": 229376,
           "output": 131072
         },
         "reported_open_weights": false,
@@ -8610,9 +8991,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 256000,
-          "input": 224000,
-          "output": 128000
+          "context": 262144,
+          "input": 229376,
+          "output": 131072
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -8649,9 +9030,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 1024000,
+          "context": 1048576,
           "input": null,
-          "output": 256000
+          "output": 262144
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -8687,9 +9068,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 1024000,
+          "context": 1048576,
           "input": null,
-          "output": 256000
+          "output": 262144
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -8725,9 +9106,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 256000,
+          "context": 262144,
           "input": null,
-          "output": 256000
+          "output": 262144
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -8799,9 +9180,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 128000,
-          "input": 128000,
-          "output": 32000
+          "context": 131072,
+          "input": 131072,
+          "output": 32768
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -8817,7 +9198,7 @@
         "description": "Rolling ByteDance Seed model for rapidly updated reasoning, coding, and agent capabilities",
         "family": "seed",
         "release_date": "2026-06-23",
-        "last_updated": null,
+        "last_updated": "2026-11-05",
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
@@ -8837,9 +9218,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 1024000,
+          "context": 1048576,
           "input": null,
-          "output": 256000
+          "output": 262144
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -9980,6 +10361,88 @@
           {
             "label": "Hugging Face",
             "url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+          }
+        ]
+      }
+    },
+    {
+      "id": "model-cohere-cohere-transcribe-2-0",
+      "source_id": "cohere/cohere-transcribe-2.0",
+      "source_metadata": {
+        "name": "Cohere Transcribe 2",
+        "description": "Open 2B speech recognition model with word timestamps and language detection across 14 languages",
+        "family": "cohere-transcribe",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "model-cohere-cohere-transcribe-2-0-nano",
+      "source_id": "cohere/cohere-transcribe-2.0-nano",
+      "source_metadata": {
+        "name": "Cohere Transcribe 2 Nano",
+        "description": "Small 450M Transcribe 2 model with word timestamps for edge devices and high-volume transcription",
+        "family": "cohere-transcribe-nano",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
           }
         ]
       }
@@ -11195,6 +11658,42 @@
       }
     },
     {
+      "id": "model-deepgram-aura-1",
+      "source_id": "deepgram/aura-1",
+      "source_metadata": {
+        "name": "Aura-1",
+        "description": "Low-latency text-to-speech model for conversational voice agents",
+        "family": "aura",
+        "release_date": "2024-03-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-deepgram-aura-2",
       "source_id": "deepgram/aura-2",
       "source_metadata": {
@@ -11754,7 +12253,7 @@
           "output": 8192
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Apache-2.0",
         "links": [],
         "weights": [
           {
@@ -12288,7 +12787,7 @@
           "output": 384000
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "MIT",
         "links": [],
         "weights": [
           {
@@ -12453,7 +12952,7 @@
           "output": 384000
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "MIT",
         "links": [],
         "weights": [
           {
@@ -12494,7 +12993,7 @@
           "output": 384000
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "MIT",
         "links": [],
         "weights": [
           {
@@ -13376,6 +13875,42 @@
       }
     },
     {
+      "id": "model-fish-audio-s3-pro",
+      "source_id": "fish-audio/s3-pro",
+      "source_metadata": {
+        "name": "S3 Pro",
+        "description": "Multilingual text-to-speech model with bracket directions, scoped tags, and multi-speaker dialogue",
+        "family": "fish-s-pro",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-fish-audio-transcribe-1",
       "source_id": "fish-audio/transcribe-1",
       "source_metadata": {
@@ -13441,6 +13976,79 @@
           "context": 0,
           "input": null,
           "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-fish-audio-transcribe-2-pro",
+      "source_id": "fish-audio/transcribe-2-pro",
+      "source_metadata": {
+        "name": "Transcribe 2 Pro",
+        "description": "Speech-to-text model with speaker markers, event cues, written or spoken numbers, and key terms",
+        "family": "fish-transcribe-pro",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-gnani-evon-v3-5",
+      "source_id": "gnani/evon-v3.5",
+      "source_metadata": {
+        "name": "Evon v3.5",
+        "description": "Gnani AI's multilingual text model for conversations, reasoning and tool calling in Indian languages and English.",
+        "family": "evon",
+        "release_date": "2026-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 131072
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -15725,6 +16333,45 @@
       }
     },
     {
+      "id": "model-google-gemini-nano-banana-3",
+      "source_id": "google/gemini-nano-banana-3",
+      "source_metadata": {
+        "name": "Nano Banana 3",
+        "description": "Image model for generation and editing with native transparency, layer decomposition, object segmentation, and up to 8K output",
+        "family": "nano-banana",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text",
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-google-gemini-omni-1-1-flash",
       "source_id": "google/gemini-omni-1.1-flash",
       "source_metadata": {
@@ -15949,6 +16596,78 @@
           "context": 131072,
           "input": null,
           "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-google-gemini-transcribe-1",
+      "source_id": "google/gemini-transcribe-1",
+      "source_metadata": {
+        "name": "Gemini Transcribe 1",
+        "description": "Speech-to-text model for recordings up to 8 hours with word-level timestamps, speaker diarization, custom vocabulary, and Smart transcription",
+        "family": "gemini-transcribe",
+        "release_date": "2026-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-google-gemini-transcribe-live-1",
+      "source_id": "google/gemini-transcribe-live-1",
+      "source_metadata": {
+        "name": "Gemini Transcribe Live 1",
+        "description": "Low-latency streaming speech-to-text model for 8 kHz and 16 kHz PCM audio with custom vocabulary and Smart transcription",
+        "family": "gemini-transcribe",
+        "release_date": "2026-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": 8192
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -17385,6 +18104,47 @@
       }
     },
     {
+      "id": "model-ibm-granite-embedding-278m-multilingual",
+      "source_id": "ibm/granite-embedding-278m-multilingual",
+      "source_metadata": {
+        "name": "Granite Embedding 278M Multilingual",
+        "description": "Multilingual text embedding model for retrieval, search and text similarity",
+        "family": "granite-embedding",
+        "release_date": "2024-12-18",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 512,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual"
+          }
+        ]
+      }
+    },
+    {
       "id": "model-inception-mercury-2",
       "source_id": "inception/mercury-2",
       "source_metadata": {
@@ -17563,6 +18323,47 @@
         "reported_license": null,
         "links": [],
         "weights": []
+      }
+    },
+    {
+      "id": "model-inclusionai-ling-2-6-flash",
+      "source_id": "inclusionai/ling-2.6-flash",
+      "source_metadata": {
+        "name": "Ling 2.6 Flash",
+        "description": "Hybrid-linear MoE instruct model with 104B total and 7.4B active parameters, tuned for fast, token-efficient agents",
+        "family": "ling-flash",
+        "release_date": "2026-04-28",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 32768
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/inclusionAI/Ling-2.6-flash"
+          }
+        ]
       }
     },
     {
@@ -17850,6 +18651,49 @@
       }
     },
     {
+      "id": "model-inclusionai-ling-3-2-air",
+      "source_id": "inclusionai/ling-3.2-air",
+      "source_metadata": {
+        "name": "Ling 3.2 Air",
+        "description": "Open-weight native multimodal MoE model with 124B total and 5.5B active parameters for coding, agent workflows, and document reasoning",
+        "family": "ling-air",
+        "release_date": "2026-11-24",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 32768
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.2-air"
+          }
+        ]
+      }
+    },
+    {
       "id": "model-inclusionai-ling-3-2-flash",
       "source_id": "inclusionai/ling-3.2-flash",
       "source_metadata": {
@@ -17881,10 +18725,21 @@
           "input": null,
           "output": 32768
         },
-        "reported_open_weights": false,
-        "reported_license": null,
-        "links": [],
-        "weights": []
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+          }
+        ]
       }
     },
     {
@@ -18001,6 +18856,47 @@
         "reported_license": null,
         "links": [],
         "weights": []
+      }
+    },
+    {
+      "id": "model-inclusionai-ring-2-6-1t",
+      "source_id": "inclusionai/ring-2.6-1t",
+      "source_metadata": {
+        "name": "Ring 2.6 1T",
+        "description": "Trillion-parameter MoE reasoning model for long-horizon agent workflows, with high and xhigh reasoning effort",
+        "family": "ring",
+        "release_date": "2026-05-14",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/inclusionAI/Ring-2.6-1T"
+          }
+        ]
       }
     },
     {
@@ -19583,6 +20479,47 @@
       }
     },
     {
+      "id": "model-liquid-lfm3-1-7b",
+      "source_id": "liquid/lfm3-1.7b",
+      "source_metadata": {
+        "name": "LFM3-1.7B",
+        "description": "Small open Liquid reasoning model for local agents, tool calling and structured outputs",
+        "family": "lfm",
+        "release_date": "2026-10-27",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": "LFM Open License v1.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+          }
+        ]
+      }
+    },
+    {
       "id": "model-luma-ray-2",
       "source_id": "luma/ray-2",
       "source_metadata": {
@@ -19727,7 +20664,7 @@
           "output": 131072
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "MIT",
         "links": [],
         "weights": [
           {
@@ -20551,6 +21488,46 @@
             "type": "announcement"
           }
         ],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-meta-muse-ember-1-1",
+      "source_id": "meta/muse-ember-1.1",
+      "source_metadata": {
+        "name": "Muse Ember 1.1",
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
+        "family": "muse-ember",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 524288
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
         "weights": []
       }
     },
@@ -22461,6 +23438,45 @@
       }
     },
     {
+      "id": "model-minimax-minimax-h3-max-turbo",
+      "source_id": "minimax/MiniMax-H3-Max-Turbo",
+      "source_metadata": {
+        "name": "MiniMax H3 Max Turbo",
+        "description": "Faster, lower-cost version of MiniMax H3 Max, post-trained by fal.ai on MiniMax H3, at 480p and 768p",
+        "family": "minimax-h-max",
+        "release_date": "2026-09-02",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-minimax-minimax-hailuo-02",
       "source_id": "minimax/MiniMax-Hailuo-02",
       "source_metadata": {
@@ -23023,7 +24039,7 @@
       "id": "model-minimax-minimax-text-01",
       "source_id": "minimax/MiniMax-Text-01",
       "source_metadata": {
-        "name": "MiniMax Text 01 (MiniMax)",
+        "name": "MiniMax-Text-01",
         "description": "MiniMax model for chat, coding, office work, and agentic tasks",
         "family": "minimax",
         "release_date": "2025-01-15",
@@ -23049,10 +24065,15 @@
           "input": null,
           "output": 131072
         },
-        "reported_open_weights": false,
-        "reported_license": null,
+        "reported_open_weights": true,
+        "reported_license": "MiniMax Model License",
         "links": [],
-        "weights": []
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01"
+          }
+        ]
       }
     },
     {
@@ -23780,14 +24801,16 @@
       "source_id": "mistral/magistral-medium-latest",
       "source_metadata": {
         "name": "Magistral Medium (latest)",
-        "description": "Mistral reasoning model for transparent analysis, math, and complex decisions",
+        "description": "Balanced Mistral model for enterprise assistants, multilingual work, and tools",
         "family": "magistral-medium",
-        "release_date": "2025-03-17",
-        "last_updated": "2025-03-20",
-        "knowledge_cutoff": "2025-06",
+        "release_date": "2026-04-28",
+        "last_updated": null,
+        "knowledge_cutoff": null,
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image",
+            "pdf"
           ],
           "output": [
             "text"
@@ -23801,14 +24824,19 @@
           "temperature": null
         },
         "limits": {
-          "context": 128000,
+          "context": 262144,
           "input": null,
-          "output": 16384
+          "output": 262144
         },
-        "reported_open_weights": false,
-        "reported_license": null,
+        "reported_open_weights": true,
+        "reported_license": "Modified MIT",
         "links": [],
-        "weights": []
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+          }
+        ]
       }
     },
     {
@@ -24551,11 +25579,11 @@
       "source_id": "mistral/mistral-large-latest",
       "source_metadata": {
         "name": "Mistral Large (latest)",
-        "description": "Flagship Mistral model for advanced reasoning, coding, and multilingual work",
+        "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
         "family": "mistral-large",
-        "release_date": "2024-11-01",
-        "last_updated": "2025-12-02",
-        "knowledge_cutoff": "2024-11",
+        "release_date": "2026-10-05",
+        "last_updated": null,
+        "knowledge_cutoff": null,
         "modalities": {
           "input": [
             "text",
@@ -24573,17 +25601,17 @@
           "temperature": null
         },
         "limits": {
-          "context": 262144,
+          "context": 1048576,
           "input": null,
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Mistral Ecosystem Open Weight License",
         "links": [],
         "weights": [
           {
             "label": "Hugging Face",
-            "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512"
+            "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
           }
         ]
       }
@@ -24904,6 +25932,45 @@
             "url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407"
           }
         ]
+      }
+    },
+    {
+      "id": "model-mistral-mistral-ocr-2505",
+      "source_id": "mistral/mistral-ocr-2505",
+      "source_metadata": {
+        "name": "Mistral OCR 2",
+        "description": "Document OCR model that extracts interleaved text and images, with structured document annotations",
+        "family": "mistral-ocr",
+        "release_date": "2025-05-22",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image",
+            "pdf",
+            "text"
+          ],
+          "output": [
+            "text",
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 16384,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
       }
     },
     {
@@ -26062,7 +27129,7 @@
           "output": 98304
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26185,7 +27252,7 @@
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26226,7 +27293,7 @@
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26269,7 +27336,7 @@
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26312,7 +27379,7 @@
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26355,7 +27422,7 @@
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26398,7 +27465,7 @@
           "output": 262144
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Modified MIT",
         "links": [],
         "weights": [
           {
@@ -26479,7 +27546,7 @@
           "output": 1048576
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Kimi K3 License",
         "links": [],
         "weights": [
           {
@@ -26522,7 +27589,7 @@
           "output": 1048576
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Kimi K3.1 Pro License",
         "links": [],
         "weights": [
           {
@@ -26565,7 +27632,7 @@
           "output": 1048576
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Kimi K3.1 Pro License",
         "links": [],
         "weights": [
           {
@@ -26640,6 +27707,42 @@
           "context": 262144,
           "input": null,
           "output": 131072
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-morph-prism-text",
+      "source_id": "morph/prism-text",
+      "source_metadata": {
+        "name": "Prism",
+        "description": "Morph's AI text detection model that scores the probability a text was written by AI and which provider's model wrote it",
+        "family": "morph-prism",
+        "release_date": "2026-12-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 16384,
+          "input": null,
+          "output": 0
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -26787,6 +27890,49 @@
         "description": "Multimodal System One decision model for finance that returns typed, calibrated probabilities over text, JSON or images without generating text",
         "family": "drex",
         "release_date": "2026-11-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Documentation",
+            "url": "https://console.nace.ai/docs/drex/guides/drex-max",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-nace-ai-drex-max-v2",
+      "source_id": "nace-ai/drex-max-v2",
+      "source_metadata": {
+        "name": "Drex Max v2",
+        "description": "27B multimodal System One decision model, fine-tuned from Drex Max v1.2, that returns typed, calibrated probabilities over text, JSON or images without generating text",
+        "family": "drex",
+        "release_date": "2026-12-11",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -28790,7 +29936,7 @@
         "family": "gpt",
         "release_date": "2023-11-06",
         "last_updated": "2024-04-09",
-        "knowledge_cutoff": "2023-11",
+        "knowledge_cutoff": "2023-12",
         "modalities": {
           "input": [
             "text"
@@ -28863,7 +30009,7 @@
         "family": "gpt",
         "release_date": "2025-04-14",
         "last_updated": null,
-        "knowledge_cutoff": "2024-04",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -28901,7 +30047,7 @@
         "family": "gpt-mini",
         "release_date": "2025-04-14",
         "last_updated": null,
-        "knowledge_cutoff": "2024-04",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -28939,7 +30085,7 @@
         "family": "gpt-nano",
         "release_date": "2025-04-14",
         "last_updated": null,
-        "knowledge_cutoff": "2024-04",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -28976,7 +30122,7 @@
         "family": "gpt",
         "release_date": "2024-05-13",
         "last_updated": "2024-08-06",
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -29014,7 +30160,7 @@
         "family": "gpt",
         "release_date": "2024-05-13",
         "last_updated": null,
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -29051,7 +30197,7 @@
         "family": "gpt",
         "release_date": "2024-08-06",
         "last_updated": null,
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -29088,7 +30234,7 @@
         "family": "gpt",
         "release_date": "2024-11-20",
         "last_updated": null,
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -29125,7 +30271,7 @@
         "family": "gpt-mini",
         "release_date": "2024-07-18",
         "last_updated": null,
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -29365,9 +30511,9 @@
           "temperature": null
         },
         "limits": {
-          "context": 400000,
-          "input": 272000,
-          "output": 128000
+          "context": 128000,
+          "input": null,
+          "output": 16384
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -29499,7 +30645,7 @@
         "family": "gpt-mini",
         "release_date": "2025-08-07",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05-30",
+        "knowledge_cutoff": "2024-05-31",
         "modalities": {
           "input": [
             "text",
@@ -29536,7 +30682,7 @@
         "family": "gpt-nano",
         "release_date": "2025-08-07",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05-30",
+        "knowledge_cutoff": "2024-05-31",
         "modalities": {
           "input": [
             "text",
@@ -30727,6 +31873,44 @@
       }
     },
     {
+      "id": "model-openai-gpt-6-luna-healthcare",
+      "source_id": "openai/gpt-6-luna-healthcare",
+      "source_metadata": {
+        "name": "GPT-6 Luna Healthcare",
+        "description": "GPT-6 Luna paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+        "family": "gpt-luna",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
       "id": "model-openai-gpt-6-sol",
       "source_id": "openai/gpt-6-sol",
       "source_metadata": {
@@ -30848,6 +32032,44 @@
         "description": "Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
         "family": "gpt-terra",
         "release_date": "2026-10-26",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-openai-gpt-6-1-terra-healthcare",
+      "source_id": "openai/gpt-6.1-terra-healthcare",
+      "source_metadata": {
+        "name": "GPT-6.1 Terra Healthcare",
+        "description": "GPT-6.1 Terra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+        "family": "gpt-terra",
+        "release_date": "2026-12-11",
         "last_updated": null,
         "knowledge_cutoff": "2026-06-01",
         "modalities": {
@@ -31007,6 +32229,84 @@
             "text",
             "image",
             "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-openai-gpt-6-3-astra",
+      "source_id": "openai/gpt-6.3-astra",
+      "source_metadata": {
+        "name": "GPT-6.3 Astra",
+        "description": "OpenAI's flagship reasoning model for complex coding, visual design, research and professional work, with native audio understanding.",
+        "family": "gpt-astra",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-openai-gpt-6-3-astra-healthcare",
+      "source_id": "openai/gpt-6.3-astra-healthcare",
+      "source_metadata": {
+        "name": "GPT-6.3 Astra Healthcare",
+        "description": "GPT-6.3 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+        "family": "gpt-astra",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf",
+            "audio"
           ],
           "output": [
             "text"
@@ -32071,7 +33371,7 @@
         "family": "o",
         "release_date": "2024-12-05",
         "last_updated": null,
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -32109,7 +33409,7 @@
         "family": "o-pro",
         "release_date": "2025-03-19",
         "last_updated": null,
-        "knowledge_cutoff": "2023-09",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text",
@@ -32146,7 +33446,7 @@
         "family": "o",
         "release_date": "2025-04-16",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -32184,7 +33484,7 @@
         "family": "o-deep-research",
         "release_date": "2025-06-26",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -32221,7 +33521,7 @@
         "family": "o-mini",
         "release_date": "2024-12-20",
         "last_updated": "2025-01-29",
-        "knowledge_cutoff": "2024-05",
+        "knowledge_cutoff": "2023-10",
         "modalities": {
           "input": [
             "text"
@@ -32257,7 +33557,7 @@
         "family": "o-pro",
         "release_date": "2025-06-10",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -32294,7 +33594,7 @@
         "family": "o-mini",
         "release_date": "2025-04-16",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -32331,7 +33631,7 @@
         "family": "o-deep-research-mini",
         "release_date": "2025-06-26",
         "last_updated": null,
-        "knowledge_cutoff": "2024-05",
+        "knowledge_cutoff": "2024-06",
         "modalities": {
           "input": [
             "text",
@@ -35096,6 +36396,53 @@
       }
     },
     {
+      "id": "model-recursive-flint-v1-1",
+      "source_id": "recursive/flint-v1.1",
+      "source_metadata": {
+        "name": "Flint 1.1",
+        "description": "Open-weight mixture-of-experts coding model with about 2.5B active parameters, post-trained for reliable tool calling across agent harnesses",
+        "family": "flint",
+        "release_date": "2026-12-02",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 262144
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+          }
+        ]
+      }
+    },
+    {
       "id": "model-reflection-beam-1-0-501b-a23b",
       "source_id": "reflection/beam-1.0-501b-a23b",
       "source_metadata": {
@@ -36574,6 +37921,85 @@
       }
     },
     {
+      "id": "model-sourceful-riverflow-v2-6-pro",
+      "source_id": "sourceful/riverflow-v2.6-pro",
+      "source_metadata": {
+        "name": "Riverflow 2.6 Pro",
+        "description": "Flagship Riverflow 2.6 agentic image model with custom output sizes, brief-derived judging and 4K output",
+        "family": "riverflow-pro",
+        "release_date": "2026-10-29",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-diffusion-3-5-large",
+      "source_id": "stabilityai/stable-diffusion-3.5-large",
+      "source_metadata": {
+        "name": "Stable Diffusion 3.5 Large",
+        "description": "8B-parameter text-to-image and image-to-image model from Stability AI",
+        "family": "stable-diffusion",
+        "release_date": "2024-10-22",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Stability AI Community License",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large"
+          }
+        ]
+      }
+    },
+    {
       "id": "model-stabilityai-stable-diffusion-xl-base-1-0",
       "source_id": "stabilityai/stable-diffusion-xl-base-1.0",
       "source_metadata": {
@@ -36613,6 +38039,557 @@
             "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
           }
         ]
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-conservative-upscale",
+      "source_id": "stabilityai/stable-image-conservative-upscale",
+      "source_metadata": {
+        "name": "Stable Image Conservative Upscale",
+        "description": "Upscales images 20 to 40 times to 4K while keeping the original detail",
+        "family": null,
+        "release_date": "2024-05-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-control-sketch",
+      "source_id": "stabilityai/stable-image-control-sketch",
+      "source_metadata": {
+        "name": "Stable Image Control Sketch",
+        "description": "Turns rough sketches into refined images guided by a prompt",
+        "family": null,
+        "release_date": "2024-04-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-control-structure",
+      "source_id": "stabilityai/stable-image-control-structure",
+      "source_metadata": {
+        "name": "Stable Image Control Structure",
+        "description": "Generates images that keep the structure of an input image",
+        "family": null,
+        "release_date": "2024-04-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-core",
+      "source_id": "stabilityai/stable-image-core",
+      "source_metadata": {
+        "name": "Stable Image Core",
+        "description": "Stability AI's fast, affordable text-to-image service",
+        "family": null,
+        "release_date": "2024-03-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-creative-upscale",
+      "source_id": "stabilityai/stable-image-creative-upscale",
+      "source_metadata": {
+        "name": "Stable Image Creative Upscale",
+        "description": "Upscales degraded images to 4K, adding creative detail",
+        "family": null,
+        "release_date": "2024-03-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-erase-object",
+      "source_id": "stabilityai/stable-image-erase-object",
+      "source_metadata": {
+        "name": "Stable Image Erase Object",
+        "description": "Removes unwanted objects from an image using a mask",
+        "family": null,
+        "release_date": "2024-05-20",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-fast-upscale",
+      "source_id": "stabilityai/stable-image-fast-upscale",
+      "source_metadata": {
+        "name": "Stable Image Fast Upscale",
+        "description": "Quickly upscales images 4x, up to 4 megapixels",
+        "family": null,
+        "release_date": "2024-09-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-inpaint",
+      "source_id": "stabilityai/stable-image-inpaint",
+      "source_metadata": {
+        "name": "Stable Image Inpaint",
+        "description": "Fills masked regions of an image with new content from a prompt",
+        "family": null,
+        "release_date": "2024-03-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-outpaint",
+      "source_id": "stabilityai/stable-image-outpaint",
+      "source_metadata": {
+        "name": "Stable Image Outpaint",
+        "description": "Extends an image beyond its borders in any direction",
+        "family": null,
+        "release_date": "2024-03-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-remove-background",
+      "source_id": "stabilityai/stable-image-remove-background",
+      "source_metadata": {
+        "name": "Stable Image Remove Background",
+        "description": "Segments the foreground of an image and removes the background",
+        "family": null,
+        "release_date": "2024-03-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-search-and-recolor",
+      "source_id": "stabilityai/stable-image-search-and-recolor",
+      "source_metadata": {
+        "name": "Stable Image Search and Recolor",
+        "description": "Finds an object in an image from a prompt and changes its color",
+        "family": null,
+        "release_date": "2024-08-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-search-and-replace",
+      "source_id": "stabilityai/stable-image-search-and-replace",
+      "source_metadata": {
+        "name": "Stable Image Search and Replace",
+        "description": "Finds an object in an image from a prompt and replaces it with new content",
+        "family": null,
+        "release_date": "2024-03-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-style-guide",
+      "source_id": "stabilityai/stable-image-style-guide",
+      "source_metadata": {
+        "name": "Stable Image Style Guide",
+        "description": "Generates images from a prompt in the style of a reference image",
+        "family": null,
+        "release_date": "2024-07-25",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-style-transfer",
+      "source_id": "stabilityai/stable-image-style-transfer",
+      "source_metadata": {
+        "name": "Stable Image Style Transfer",
+        "description": "Applies the style of a reference image to a target image",
+        "family": null,
+        "release_date": "2025-04-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-stabilityai-stable-image-ultra",
+      "source_id": "stabilityai/stable-image-ultra",
+      "source_metadata": {
+        "name": "Stable Image Ultra",
+        "description": "Stability AI's highest-quality text-to-image service, powered by Stable Diffusion 3.5 Large",
+        "family": null,
+        "release_date": "2024-06-05",
+        "last_updated": "2024-11-07",
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
       }
     },
     {
@@ -36658,7 +38635,7 @@
       "source_id": "stepfun/step-3.5-flash",
       "source_metadata": {
         "name": "Step 3.5 Flash",
-        "description": "StepFun flash lane for quick multimodal reasoning and coding assistance",
+        "description": "StepFun flash lane for quick reasoning and coding assistance",
         "family": "step-flash",
         "release_date": "2026-01-29",
         "last_updated": "2026-02-13",
@@ -36699,7 +38676,7 @@
       "source_id": "stepfun/step-3.5-flash-2603",
       "source_metadata": {
         "name": "Step 3.5 Flash 2603",
-        "description": "StepFun flash model for efficient multimodal reasoning, coding, and tool use",
+        "description": "StepFun flash model for efficient reasoning, coding, and tool use",
         "family": "step-flash",
         "release_date": "2026-04-02",
         "last_updated": null,
@@ -36724,15 +38701,10 @@
           "input": 256000,
           "output": 256000
         },
-        "reported_open_weights": true,
+        "reported_open_weights": false,
         "reported_license": null,
         "links": [],
-        "weights": [
-          {
-            "label": "Hugging Face",
-            "url": "https://huggingface.co/stepfun-ai/Step-3.5-Flash"
-          }
-        ]
+        "weights": []
       }
     },
     {
@@ -36942,6 +38914,43 @@
         "description": "Subquadratic's long-context decision model that returns calibrated probabilities for typed yes/no, choice and score questions about text and images",
         "family": "subq-snap",
         "release_date": "2026-11-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 393216,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-subquadratic-subq-snap-1-3",
+      "source_id": "subquadratic/subq-snap-1.3",
+      "source_metadata": {
+        "name": "SubQ Snap 1.3",
+        "description": "Subquadratic's long-context decision model that returns calibrated probabilities for typed yes/no, choice and score questions about text and up to 16 images",
+        "family": "subq-snap",
+        "release_date": "2026-12-07",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -37345,7 +39354,7 @@
           "output": 4096
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Apache-2.0",
         "links": [],
         "weights": [
           {
@@ -37386,7 +39395,7 @@
           "output": 4096
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Apache-2.0",
         "links": [],
         "weights": [
           {
@@ -37427,7 +39436,7 @@
           "output": 4096
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Apache-2.0",
         "links": [],
         "weights": [
           {
@@ -37624,7 +39633,7 @@
           "output": 128000
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Apache-2.0",
         "links": [],
         "weights": [
           {
@@ -37665,7 +39674,7 @@
           "output": 64000
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Tencent Hy Community License Agreement",
         "links": [],
         "weights": [
           {
@@ -37707,7 +39716,7 @@
           "output": 65536
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Tencent Hy License, Version 1.0",
         "links": [],
         "weights": [
           {
@@ -37749,7 +39758,7 @@
           "output": 65536
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Tencent Hy License, Version 1.0",
         "links": [],
         "weights": [
           {
@@ -37790,7 +39799,7 @@
           "output": 65536
         },
         "reported_open_weights": true,
-        "reported_license": null,
+        "reported_license": "Apache-2.0",
         "links": [],
         "weights": [
           {
@@ -37849,6 +39858,82 @@
         "modalities": {
           "input": [
             "text"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-tencent-kinfra-vl-embedding-2b",
+      "source_id": "tencent/kinfra-vl-embedding-2b",
+      "source_metadata": {
+        "name": "Kinfra VL Embedding 2B",
+        "description": "Lightweight Tencent multimodal embedding model for text, image, and video input, producing 2,048-dimensional vectors for fast multimodal and video retrieval",
+        "family": "kinfra-embedding",
+        "release_date": "2026-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 32768,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-tencent-kinfra-vl-embedding-8b",
+      "source_id": "tencent/kinfra-vl-embedding-8b",
+      "source_metadata": {
+        "name": "Kinfra VL Embedding 8B",
+        "description": "High-accuracy Tencent multimodal embedding model for text, image, and video input, producing 4,096-dimensional vectors for precision multimodal retrieval",
+        "family": "kinfra-embedding",
+        "release_date": "2026-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
           ],
           "output": [
             "embedding"
@@ -38086,7 +40171,7 @@
         "family": "inkling",
         "release_date": "2026-07-15",
         "last_updated": null,
-        "knowledge_cutoff": null,
+        "knowledge_cutoff": "2026-04",
         "modalities": {
           "input": [
             "text",
@@ -38130,11 +40215,11 @@
       "source_id": "thinkingmachines/inkling-2-mini",
       "source_metadata": {
         "name": "Inkling 2 Mini",
-        "description": "Looped MoE reasoning model (26.4B total, 3.4B active) for agentic coding, vision, and knowledge work",
+        "description": "Looped MoE reasoning model (26.4B total, 5.4B active with looping) for agentic coding, vision, and knowledge work",
         "family": "inkling-mini",
         "release_date": "2026-11-20",
         "last_updated": null,
-        "knowledge_cutoff": null,
+        "knowledge_cutoff": "2026-09",
         "modalities": {
           "input": [
             "text",
@@ -38177,6 +40262,53 @@
       }
     },
     {
+      "id": "model-thinkingmachines-inkling-2-mini-base",
+      "source_id": "thinkingmachines/inkling-2-mini-base",
+      "source_metadata": {
+        "name": "Inkling 2 Mini Base",
+        "description": "Pretrained Inkling 2 Mini base checkpoint for fine-tuning and research, without post-training",
+        "family": "inkling-mini-base",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+          }
+        ]
+      }
+    },
+    {
       "id": "model-thinkingmachines-inkling-2-small",
       "source_id": "thinkingmachines/inkling-2-small",
       "source_metadata": {
@@ -38185,7 +40317,7 @@
         "family": "inkling-small",
         "release_date": "2026-11-05",
         "last_updated": "2026-11-12",
-        "knowledge_cutoff": null,
+        "knowledge_cutoff": "2026-09",
         "modalities": {
           "input": [
             "text",
@@ -38242,7 +40374,7 @@
         "family": "inkling-small",
         "release_date": "2026-07-30",
         "last_updated": null,
-        "knowledge_cutoff": null,
+        "knowledge_cutoff": "2026-04",
         "modalities": {
           "input": [
             "text",
@@ -38478,6 +40610,44 @@
           "context": 500,
           "input": null,
           "output": 512
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      }
+    },
+    {
+      "id": "model-twelvelabs-pegasus1-5",
+      "source_id": "twelvelabs/pegasus1.5",
+      "source_metadata": {
+        "name": "Pegasus 1.5",
+        "description": "TwelveLabs video language model that turns whole videos into summaries, answers and structured, timestamped metadata",
+        "family": null,
+        "release_date": "2026-04-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 261120,
+          "input": null,
+          "output": 98304
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -38750,6 +40920,42 @@
             "url": "https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0"
           }
         ]
+      }
+    },
+    {
+      "id": "model-upstage-solar-mini-4-5",
+      "source_id": "upstage/solar-mini-4-5",
+      "source_metadata": {
+        "name": "Solar Mini 4.5",
+        "description": "Upstage's cost-efficient compact model for agentic use",
+        "family": "solar-mini",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-08",
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": 131072
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
       }
     },
     {
@@ -41779,7 +43985,7 @@
         "name": "GLM-5-Turbo",
         "description": "Faster GLM-5 lane for coding agents that need lower latency",
         "family": "glm-turbo",
-        "release_date": "2026-03-16",
+        "release_date": "2026-03-15",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -41856,7 +44062,7 @@
         "name": "GLM-5.2",
         "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
         "family": "glm",
-        "release_date": "2026-06-13",
+        "release_date": "2026-06-16",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -42104,7 +44310,7 @@
         "name": "GLM-5V-Turbo",
         "description": "Fast GLM vision model for screenshots, documents, and multimodal agent tasks",
         "family": "glmv-turbo",
-        "release_date": "2026-04-01",
+        "release_date": "2026-04-02",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -42252,6 +44458,47 @@
           {
             "label": "Hugging Face",
             "url": "https://huggingface.co/zai-org/GLM-OCR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "model-zhipuai-glm-tts",
+      "source_id": "zhipuai/glm-tts",
+      "source_metadata": {
+        "name": "GLM-TTS",
+        "description": "Expressive Chinese and English text-to-speech model with emotion-aware prosody and streaming output",
+        "family": "glm-tts",
+        "release_date": "2025-12-10",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/zai-org/GLM-TTS"
           }
         ]
       }

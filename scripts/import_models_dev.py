@@ -54,7 +54,7 @@ PARTIAL_DATE = re.compile(r"\d{4}-\d{2}(?:-\d{2})?")
 # record rather than becoming a review candidate it can never be typed as.
 ELIGIBLE_OUTPUT_MODALITIES = {"text", "image", "video", "audio", "embedding"}
 SOURCE_MODALITIES = ELIGIBLE_OUTPUT_MODALITIES | {"pdf"}
-MEDIA_TYPES = re.compile(r"(text|image|video|audio)/[a-z0-9][a-z0-9.+_-]*")
+MEDIA_TYPES = re.compile(r"(text|image|video|audio)/[a-zA-Z0-9][a-zA-Z0-9.+_-]*")
 SOURCE_MODALITY_ALIASES = {
     "application/pdf": "pdf",
     "decision": "text",
