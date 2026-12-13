@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-05",
+  "verified_at": "2026-12-06",
   "labs": [
     {
       "id": "lab-agibot",
@@ -5250,7 +5250,251 @@
       ],
       "verified_at": "2026-12-05",
       "display_order": 1040
+    },
+    {
+      "id": "lab-sand-ai",
+      "name": "Sand AI",
+      "url": "https://sandai.cn/",
+      "description": "AI company that develops audiovisual generation models and publishes the MAGI family through hosted and downloadable releases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "sg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Sand AI develops the MAGI family under the Sand.ai name. The company’s global privacy policy identifies its headquarters in Singapore. Shanghai SandAI Technology Co., Ltd. operates the mainland Open Platform under the published mainland user agreement.",
+      "catalog_names": [
+        "Sand AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://platform.sandai.cn/docs/model-pricing/"
+        },
+        {
+          "kind": "news",
+          "url": "https://sandai.cn/research/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/SandAI-org"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/sand-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher profile and model-development identity",
+          "url": "https://sandai.cn/about-us/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Sand AI’s published Singapore headquarters",
+          "url": "https://sand.ai/privacy-policy/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Mainland Open Platform agreement identifying its operator",
+          "url": "https://sandai.cn/terms-of-service/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Mainland API model catalog",
+          "url": "https://platform.sandai.cn/docs/model-pricing/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher research and release index",
+          "url": "https://sandai.cn/research/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher code organization",
+          "url": "https://github.com/SandAI-org",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher weights organization",
+          "url": "https://huggingface.co/sand-ai",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "verified_at": "2026-12-06",
+      "display_order": 1050
+    },
+    {
+      "id": "lab-fish-audio",
+      "name": "Fish Audio",
+      "url": "https://fish.audio/",
+      "description": "AI company that develops speech synthesis and speech recognition models and serves them through its voice platform. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Hanabi AI Inc., a Delaware corporation doing business as Fish Audio, identifies itself as the service operator. Fish Audio’s own press release gives Palo Alto, California as its headquarters. Fish Audio publishes developer documentation and model research under the same name.",
+      "catalog_names": [
+        "Fish Audio"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.fish.audio/developer-guide/getting-started/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://fish.audio/blog/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/fishaudio"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/fishaudio"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Fish Audio’s company announcement and Palo Alto headquarters",
+          "url": "https://www.prnewswire.com/news-releases/fish-audio-raises-52m-in-seed-funding-after-turning-passion-project-into-one-of-voice-ais-fastest-growing-companies-302836233.html",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Terms identifying Hanabi AI Inc.",
+          "url": "https://fish.audio/terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Developer agreement identifying the API operator",
+          "url": "https://fish.audio/enterprise-terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Official API model catalog",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s S3 Pro release",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s Transcribe 2 release",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Release notes for the platform",
+          "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s model organization",
+          "url": "https://huggingface.co/fishaudio",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher code organization",
+          "url": "https://github.com/fishaudio",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "verified_at": "2026-12-06",
+      "display_order": 1060
+    },
+    {
+      "id": "lab-soket-ai",
+      "name": "Soket AI",
+      "url": "https://soket.ai/",
+      "description": "AI research and product company that develops multilingual language models through Project EKA. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Soket AI’s company profile gives its headquarters as Bengaluru, India and uses the Soket AI Labs name. Soket publishes EKA-1 as the first model in Project EKA through its soketlabs organization.",
+      "catalog_names": [
+        "Soket AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://soket.ai/project-eka"
+        },
+        {
+          "kind": "news",
+          "url": "https://soket.ai/news"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/soketlabs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/soketlabs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and Bengaluru headquarters",
+          "url": "https://soket.ai/about",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Project EKA model program",
+          "url": "https://soket.ai/project-eka",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "EKA-1 weights announcement",
+          "url": "https://soket.ai/news/eka-1-launch-and-seed-round",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher news site",
+          "url": "https://soket.ai/news",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher weights organization",
+          "url": "https://huggingface.co/soketlabs",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher code organization",
+          "url": "https://github.com/soketlabs",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "verified_at": "2026-12-06",
+      "display_order": 1070
     }
   ],
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-06"
 }

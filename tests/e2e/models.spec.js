@@ -25,6 +25,7 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
   await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
     catalogCounts.reviewedModelsWithSourceModel("source_available"),
   );
+  await clearFilters(page, "models");
   await setFilter(page, "models", "license", "CC-BY-NC-4.0");
   await expect(page.locator("#model-grid .project-card h2")).toHaveText(
     catalogCounts.reviewedModelsWithLicense("CC-BY-NC-4.0"),

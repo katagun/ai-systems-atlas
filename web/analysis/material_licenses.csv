@@ -1,6 +1,10 @@
 collection,record_id,license_id,license_review_status
 models,model-169pi-alpie-seed,Apache-2.0,declared
 models,model-ai2-dr-tulu2-4b,Apache-2.0,verified
+models,model-ai2-molmo3-4b,Apache-2.0,verified
+models,model-ai2-molmo3-4b,LicenseRef-Ai2-Responsible-Use-Guidelines,verified
+models,model-ai2-molmo3-8b,Apache-2.0,verified
+models,model-ai2-molmo3-8b,LicenseRef-Ai2-Responsible-Use-Guidelines,verified
 models,model-ai2-molmoweb2-27b,Apache-2.0,verified
 models,model-ai2-molmoweb2-4b,Apache-2.0,verified
 models,model-ai2-molmoweb2-9b,Apache-2.0,verified
@@ -96,6 +100,8 @@ models,model-baseten-groundhog-1,Apache-2.0,verified
 models,model-baseten-groundhog-1,LicenseRef-Baseten-Terms-and-Conditions,verified
 models,model-baseten-groundhog-1,MIT,verified
 models,model-bfl-flux-2-dev,LicenseRef-FLUX-Dev-Non-Commercial-2.0,verified
+models,model-black-forest-labs-flung-8b,Apache-2.0,verified
+models,model-black-forest-labs-flung-8b,CC-BY-NC-4.0,verified
 models,model-black-forest-labs-flux-3-1-image,LicenseRef-BFL-FLUX-API-Terms,verified
 models,model-bytedance-seed-seed-1-6,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-1-6-flash,LicenseRef-Proprietary,verified
@@ -162,6 +168,9 @@ models,model-elevenlabs-music-v2-5,LicenseRef-ElevenLabs-Service-Terms,verified
 models,model-elevenlabs-scribe-v3,LicenseRef-ElevenLabs-Service-Terms,verified
 models,model-elevenlabs-scribe-v3-live,LicenseRef-ElevenLabs-Service-Terms,verified
 models,model-elevenlabs-scribe-v3-live-medical,LicenseRef-ElevenLabs-Service-Terms,verified
+models,model-fish-audio-s3-pro,LicenseRef-Fish-Audio-Service-Terms,verified
+models,model-fish-audio-transcribe-2-pro,LicenseRef-Fish-Audio-Service-Terms,verified
+models,model-fish-audio-transcribe-stream-2,LicenseRef-Fish-Audio-Service-Terms,verified
 models,model-google-deep-research-max-preview-04-2026,LicenseRef-Gemini-API-Terms,verified
 models,model-google-deep-research-preview-04-2026,LicenseRef-Gemini-API-Terms,verified
 models,model-google-diffusiongemma-26b-a4b-it,Apache-2.0,verified
@@ -467,6 +476,7 @@ models,model-openai-o3,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-o3-mini,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-o3-pro,LicenseRef-OpenAI-Services-Agreement,verified
 models,model-openai-o4-mini,LicenseRef-OpenAI-Services-Agreement,verified
+models,model-openbmb-minicpm5-15b-a2-5b,Apache-2.0,verified
 models,model-openbmb-minicpm5-1b,Apache-2.0,verified
 models,model-openbmb-minicpm5-2b,Apache-2.0,verified
 models,model-openeurollm-prelude-base,Apache-2.0,declared
@@ -493,11 +503,15 @@ models,model-ricursiveai-ripple-65b-preview,Apache-2.0,verified
 models,model-sakana-sakana-namazu-v1-0,LicenseRef-Sakana-API-ToS,verified
 models,model-salesforce-sov-omni-1-mini,Apache-2.0,declared
 models,model-salesforce-sov-omni-1-mini,MIT,declared
+models,model-sand-ai-magi-2,LicenseRef-Sand-AI-Open-Platform-Terms,verified
+models,model-sand-ai-magi-2-preview,Apache-2.0,verified
+models,model-sand-ai-magi-2-preview,LicenseRef-Stability-AI-Community-License,verified
 models,model-sarvam-sarvam-105b-1711,Apache-2.0,declared
 models,model-sarvam-sarvam-105b-1711,LicenseRef-Sarvam-AI-Service-Terms,declared
 models,model-sensenova-sensenova-6-8-flash,LicenseRef-SenseTime-TokenPlan-Terms,verified
 models,model-sensenova-sensenova-u1-6-8b-mot,Apache-2.0,verified
 models,model-sensenova-sensenova-u1-6-lite,LicenseRef-SenseTime-TokenPlan-Terms,verified
+models,model-soket-ai-eka-1,Apache-2.0,declared
 models,model-stepfun-step-3-5-flash,Apache-2.0,verified
 models,model-stepfun-step-3-7-flash,Apache-2.0,verified
 models,model-stepfun-step-5,LicenseRef-StepFun-Platform-Terms,verified
