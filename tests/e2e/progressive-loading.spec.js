@@ -102,9 +102,15 @@ test("early typing previews names and hands the last query to full search", asyn
 
 for (const file of ["home.json", "app-core.js", "app.js", "taxonomy.json"]) {
   test(`the page can retry ${file} without reloading`, async ({ page }) => {
-    await page.route(`**/${file}*`, route => route.abort(), { times: 1 });
+    // Firefox can request the script again after a preload fails. Keep
+    // the resource offline until the reader actually sees the retry action.
+    const pattern = `**/${file}*`;
+    await page.route(pattern, route => route.abort());
     await page.goto(file === "home.json" ? "/" : "/?collection=models");
-    await page.getByRole("button", { name: "Retry" }).click({ timeout: 5000 });
+    const retry = page.getByRole("button", { name: "Retry" });
+    await expect(retry).toBeVisible();
+    await page.unroute(pattern);
+    await retry.click();
     await expect(page.locator(file === "home.json" ? "[data-tile]" : "#model-grid .project-card").first()).toBeVisible();
   });
 }
