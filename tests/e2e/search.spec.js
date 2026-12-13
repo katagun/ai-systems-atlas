@@ -1055,7 +1055,7 @@ for (const colorScheme of ["light", "dark"]) {
     await expectLegible(systems.getByRole("button", { name: "Try the Finder" }), "Try the Finder");
 
     await page.goto("/");
-    await page.waitForFunction(() => state.urlReady);
+    await page.locator("[data-tile]").first().waitFor();
     await allSearch(page).fill("Zyxwvut Frobnicator");
     await expectLegible(page.locator("#all-directory-grid .empty-search").getByRole("link", { name: "Suggest it for review" }), "Suggest it for review");
     // Any Finder goal with records to shortlist, asked for by its own label.

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f9fc">
   <script>
     // Stamp a stored theme choice before first paint so the page never flashes
-    // the wrong palette. app.js owns the control; this only reads the choice.
+    // the wrong palette. home.js owns the control; this only reads the choice.
     (function () {
       try {
         var theme = localStorage.getItem("theme");
@@ -75,6 +75,7 @@
   </dialog>
 
   <main id="main">
+    <div id="load-status" class="notice" role="status" hidden></div>
     <section id="directory" class="view is-active" aria-labelledby="directory-title">
       <p class="eyebrow door-kicker" id="hero-kicker">Systems, models, services, runtimes, packs, robots, labs, and specifications</p>
       <h1 id="directory-title" class="door-title" tabindex="-1"><bdi id="directory-count">The</bdi> elements of <span>AI</span></h1>
@@ -83,6 +84,7 @@
           <p class="hero-copy">Find your AI tools. Know their terms.<span class="desktop-explore-link"> <a href="?view=explore">Explore the data</a>.</span></p>
         </div>
         <label class="search-field door-search"><span>Search</span><input id="door-search" type="search" placeholder="Search everything in the Atlas" autocomplete="off"></label>
+        <p id="name-preview" role="status" hidden></p>
         <nav class="door-jobs" aria-label="Start from a job">
           <p class="door-jobs-label">Start from a job</p>
           <ul id="door-jobs" role="list"></ul>
@@ -119,7 +121,7 @@
         </div>
       </div>
 
-      <div id="results-frame" class="results-frame">
+      <div id="results-frame" class="results-frame" hidden>
         <aside id="filter-rail" class="filter-rail" aria-labelledby="filter-rail-title" hidden>
           <button id="skip-to-results" class="rail-skip" type="button">Skip to results</button>
           <h2 id="filter-rail-title" class="visually-hidden">Filters</h2>
@@ -454,8 +456,7 @@
   </dialog>
 
   <footer><div class="footer-actions"><nav class="footer-nav" aria-label="Site map"><a href="./">Catalog</a><a href="?view=finder">Finder</a><a href="?view=explore">Explore</a><a href="?view=taxonomy">Concepts</a><a href="?view=api">Published data</a><a href="blog/">Blog</a></nav><a class="suggest-link" href="https://github.com/katagun/ai-systems-atlas/issues/new?template=system-suggestion.yml" target="_blank" rel="noreferrer">Suggest a system</a></div><span>Systems score within families. Reviewed models, inference services, and local runtimes each use a separate score; source imports and specifications are unscored.</span><span>Product marks identify their owners' products and imply no affiliation or endorsement.</span><span>Atlas-authored data is <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>; models.dev source metadata is MIT-attributed; site software is Apache-2.0.</span><span id="data-date"></span></footer>
-  <script type="application/json" id="data-versions">{"projects.json":"BUILD","taxonomy.json":"BUILD","license-evidence.json":"BUILD","specifications.json":"BUILD","inference-services.json":"BUILD","local-runtimes.json":"BUILD","models.json":"BUILD","models-dev.json":"BUILD","logos.json":"BUILD","exclusions.json":"BUILD","app/systems.json":"BUILD","app/inference.json":"BUILD","app/runtimes.json":"BUILD","app/specifications.json":"BUILD","app/models.json":"BUILD","app/packs.json":"BUILD","app/labs.json":"BUILD","app/robots.json":"BUILD","app/model-source-details.json":"BUILD","app/search/systems.json":"BUILD","app/search/inference.json":"BUILD","app/search/runtimes.json":"BUILD","app/search/specifications.json":"BUILD","app/search/models.json":"BUILD","app/search/packs.json":"BUILD","app/search/labs.json":"BUILD","app/search/robots.json":"BUILD","app/detail":"BUILD"}</script>
-  <script src="app-core.js?v=BUILD" defer></script>
-  <script src="app.js?v=BUILD" defer></script>
+  <script type="application/json" id="data-versions">{"app-core.js":"BUILD","app.js":"BUILD","app/views/home.json":"BUILD","app/views/home-marks.json":"BUILD","app/views/lab-map.json":"BUILD","app/views/quick-search.json":"BUILD","app/views/lab-links.json":"BUILD","app/views/explore.json":"BUILD","projects.json":"BUILD","taxonomy.json":"BUILD","license-evidence.json":"BUILD","specifications.json":"BUILD","inference-services.json":"BUILD","local-runtimes.json":"BUILD","models.json":"BUILD","models-dev.json":"BUILD","logos.json":"BUILD","exclusions.json":"BUILD","app/systems.json":"BUILD","app/inference.json":"BUILD","app/runtimes.json":"BUILD","app/specifications.json":"BUILD","app/models.json":"BUILD","app/packs.json":"BUILD","app/labs.json":"BUILD","app/robots.json":"BUILD","app/model-source-details.json":"BUILD","app/search/systems.json":"BUILD","app/search/inference.json":"BUILD","app/search/runtimes.json":"BUILD","app/search/specifications.json":"BUILD","app/search/models.json":"BUILD","app/search/packs.json":"BUILD","app/search/labs.json":"BUILD","app/search/robots.json":"BUILD","app/detail":"BUILD"}</script>
+  <script src="home.js?v=BUILD" defer></script>
 </body>
 </html>

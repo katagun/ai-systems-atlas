@@ -43,9 +43,9 @@ ROOT = Path(__file__).resolve().parents[1]
 STEPS: list[tuple[str, list[str]]] = [
     ("sync catalog mirrors", ["uv", "run", "python", "scripts/sync_web_data.py"]),
     ("analysis exports", ["uv", "run", "python", "scripts/build_analysis_exports.py"]),
+    ("card marks", ["node", "scripts/build_logos.mjs"]),
     ("app payloads", ["uv", "run", "python", "scripts/build_web_payload.py"]),
     ("share pages", ["uv", "run", "python", "scripts/build_share_pages.py"]),
-    ("card marks", ["node", "scripts/build_logos.mjs"]),
     ("web fonts", ["node", "scripts/build_fonts.mjs"]),
     ("blog", ["uv", "run", "python", "scripts/build_blog.py"]),
 ]

@@ -45,6 +45,7 @@ const DATA_VERSIONS_PROBE = /<script type="application\/json" id="data-versions"
 // let the browser keep 261 KB of gzipped JSON between visits: a change to any
 // of them changes its URL, so a stale copy can never be served under it.
 const DATA_FILES = [
+  "app-core.js", "app.js", "app/views/home.json", "app/views/home-marks.json", "app/views/lab-map.json", "app/views/quick-search.json", "app/views/lab-links.json", "app/views/explore.json",
   "projects.json", "taxonomy.json", "license-evidence.json", "specifications.json",
   "inference-services.json", "local-runtimes.json", "models.json", "models-dev.json", "logos.json",
   "exclusions.json",

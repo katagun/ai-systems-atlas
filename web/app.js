@@ -18,8 +18,8 @@ const state = {
   projects: [], specifications: [], inferenceServices: [], localRuntimes: [], models: [], packs: [], labs: [], robots: [], taxonomy: null,
   labIndex: null, labMembership: null,
   reviewedModelCount: 0, modelSourceCount: 0,
-  licenses: new Map(), logos: { icons: {}, records: {} }, logosLoaded: false,
-  directoryCollection: "all", directoryStage: "door", recent: {}, directoryRoles: null, directoryRolesLabel: null, badgeLegendPreference: null,
+  licenses: new Map(), logos: { icons: {}, records: {} },
+  directoryCollection: "all", directoryStage: "door", directoryRoles: null, directoryRolesLabel: null, badgeLegendPreference: null,
   comparison: { kind: null, profile: null, ids: [], limitReached: false },
   finder: { direction: "", goal: "", priority: "balanced" },
   pageSize: readStoredPageSize(),
@@ -59,84 +59,224 @@ const label = value => String(value || "")
 const projectLocation = project => project.repo || new URL(project.url).hostname.replace(/^www\./, "");
 const isReviewedModel = model => model.review_status === "reviewed";
 
-// Content hashes stamped into index.html by scripts/build_asset_version.mjs.
-// They let the catalog files be cached: the URL changes whenever the data does,
-// so `no-store` — which threw away 261 KB of gzipped JSON on every single load,
-// including the ETag the server offered — is no longer needed to stay current.
-const dataVersions = (() => {
-  try {
-    return JSON.parse(document.getElementById("data-versions")?.textContent || "{}");
-  } catch {
-    return {};
-  }
-})();
-
-async function loadJSON(path) {
-  // Record detail shares one stamp rather than carrying 271 hashes in the page.
-  const version = dataVersions[path] || (path.startsWith("app/detail/") ? dataVersions["app/detail"] : undefined);
-  const response = await fetch(version ? `${path}?v=${version}` : path);
-  if (!response.ok) throw new Error(`Unable to load ${path}`);
-  return response.json();
+const home = window.AtlasHome;
+const loadJSON = home.loadJSON;
+const closeDocsMenu = home.closeDocsMenu;
+const datasets = new Map();
+const pendingDatasets = new Map();
+const collectionFields = {
+  systems: "projects", models: "models", labs: "labs", inference: "inferenceServices",
+  runtimes: "localRuntimes", robots: "robots", specifications: "specifications", packs: "packs",
+};
+const recordScopes = { system: "systems", runtime: "runtimes", spec: "specifications", model: "models", lab: "labs", robot: "robots", inference: "inference", pack: "packs" };
+const stageScopes = { system: "systems", model: "models", lab: "labs", robot: "robots" };
+function needs(scope) {
+  if (scope === "all") return [...CATALOG_INDEXES, "lab-links"];
+  if (scope === "finder") return ["systems", "inference", "runtimes", "lab-map"];
+  if (scope === "explore") return ["explore", "runtimes"];
+  if (scope === "labs") return ["labs", "lab-links"];
+  if (scope === "packs") return ["packs", "systems", "specifications", "lab-map"];
+  if (Object.hasOwn(collectionFields, scope)) return [scope, "lab-map"];
+  return [];
 }
 
-async function bootstrap() {
-  // The published endpoints are an API, not this page's payload: the page reads
-  // a projection of them shaped for a first render. See ADR 026. Only the files
-  // the first paint reads are awaited here — taxonomy.json is small and wholly
-  // needed, so it stays a direct read of the endpoint. Everything else arrives
-  // on demand: a record's detail when a dialog or comparison needs it, a search
-  // index when a search box takes focus, logos.json off the critical path.
-  const [systems, inference, runtimes, specifications, models, taxonomy, packs, labs, robots] = await Promise.all([
-    loadJSON("app/systems.json"), loadJSON("app/inference.json"), loadJSON("app/runtimes.json"),
-    loadJSON("app/specifications.json"), loadJSON("app/models.json"), loadJSON("taxonomy.json"),
-    loadJSON("app/packs.json"), loadJSON("app/labs.json"), loadJSON("app/robots.json")
-  ]);
-  state.projects = systems.systems;
-  state.systemReviewDates = systems.review_dates || {};
-  state.inferenceServices = inference.inference;
-  state.localRuntimes = runtimes.runtimes;
-  state.runtimesVerifiedAt = runtimes.verified_at;
-  state.specifications = specifications.specifications;
-  state.models = models.models;
-  state.reviewedModelCount = models.reviewed_count;
-  state.modelSourceCount = models.source_record_count;
-  state.modelUnlistedCount = models.unlisted_reviewed_count;
-  state.modelsVerifiedAt = models.verified_at;
-  state.taxonomy = taxonomy;
-  state.packs = packs.packs;
-  state.labs = labs.labs;
-  state.labIndex = AppCore.buildLabIndex(state.labs, state.models);
-  state.robots = robots.robots;
-  state.labMembership = AppCore.buildLabMembership(state.labs, collectionPayloads());
-  state.recent = { systems: systems.recent || [], inference: inference.recent || [], runtimes: runtimes.recent || [], specifications: specifications.recent || [], models: models.recent || [], packs: packs.recent || [], labs: labs.recent || [], robots: robots.recent || [] };
-  const dataDate = [systems.generated_at, specifications.verified_at, inference.verified_at, runtimes.verified_at, models.verified_at, models.source_updated_at, packs.verified_at, labs.verified_at, robots.verified_at]
-    .filter(Boolean)
-    .sort()
-    .at(-1);
-  $("#data-date").textContent = `Data updated ${dataDate}`;
-  populateFilters();
-  populateCollectionFilters();
+function urlScopes() {
+  const p = new URLSearchParams(location.search);
+  const view = p.get("view");
+  // Match restoreFromURL: dropping an unknown view can reveal a collection.
+  if (view && !AppCore.parseViewId(view) && !AppCore.parseViewAlias(view)) p.delete("view");
+  const record = AppCore.parseRecordReference(p.get("record"));
+  const scopes = [];
+  if (p.has("element")) scopes.push("systems");
+  else if (AppCore.directoryStageFromURL(p) !== "door") scopes.push(AppCore.scopeFromURL(p) || view);
+  if (record) scopes.push(recordScopes[record.kind]);
+  if (p.get("job")) scopes.push("finder");
+  if (p.get("q") && scopes.length === 0) scopes.push("all");
+  return scopes;
+}
+
+function actionScopes(action) {
+  if (action.restore) return urlScopes();
+  if (action.query || action.mobileNav === "search") return ["all"];
+  if (action.doorGoal) return ["finder"];
+  if (action.element) return ["systems"];
+  if (action.openStage) return [stageScopes[action.openStage]];
+  return [action.openCollection || action.mobileNav || action.mobileView || action.openView || action.openTab || action.tab];
+}
+
+function fetchDataset(key) {
+  if (datasets.has(key)) return Promise.resolve();
+  if (pendingDatasets.has(key)) return pendingDatasets.get(key);
+  const collection = Object.hasOwn(collectionFields, key);
+  const path = collection ? `app/${key}.json` : key === "taxonomy" ? "taxonomy.json" : `app/views/${key}.json`;
+  const request = loadJSON(path).then(data => {
+    if (!data || typeof data !== "object" || Array.isArray(data) !== (key === "lab-map")
+        || (collection && (!Array.isArray(data[key]) || data[key].some(row => !row?.id || !row.name)))
+        || (key === "lab-links" && Object.values(data).some(row => !Array.isArray(row?.models)))
+        || (key === "taxonomy" && !Array.isArray(data.system_families))
+        || (key === "explore" && !data.access)) throw new Error(path);
+    datasets.set(key, data);
+  }).finally(() => pendingDatasets.delete(key));
+  pendingDatasets.set(key, request);
+  return request;
+}
+
+const installed = new Set();
+let installedSize = 0;
+const labDirectory = () => installed.has("labs") ? state.labs : datasets.get("lab-map") || [];
+function installData() {
+  state.taxonomy = datasets.get("taxonomy");
+  const added = new Set();
+  for (const [key, field] of Object.entries(collectionFields)) {
+    if (datasets.has(key) && !installed.has(key)) {
+      state[field] = datasets.get(key)[key];
+      added.add(key);
+      installed.add(key);
+    }
+  }
+  if (added.has("systems")) state.systemReviewDates = datasets.get("systems").review_dates || {};
+  if (added.has("runtimes")) state.runtimesVerifiedAt = datasets.get("runtimes").verified_at;
+  if (added.has("models")) {
+    const models = datasets.get("models");
+    state.reviewedModelCount = models.reviewed_count;
+    state.modelSourceCount = models.source_record_count;
+    state.modelUnlistedCount = models.unlisted_reviewed_count;
+  }
+  const rebuild = added.size || !state.labIndex || datasets.size !== installedSize;
+  if (rebuild) {
+    finderGoalList = null;
+    state.labIndex = AppCore.buildLabIndex(labDirectory(), state.models);
+    state.labMembership = AppCore.buildLabMembership(labDirectory(), collectionPayloads());
+    matchCache.key = null;
+  }
+  if (rebuild && datasets.has("lab-links")) {
+    for (const [id, row] of Object.entries(datasets.get("lab-links"))) {
+      state.labMembership.distributionsOf.set(id, [...new Set(row.models.flatMap(model => model.distribution_modes))]);
+    }
+  }
+  if (added.has("systems")) populateFilters();
+  added.delete("labs");
+  if (installed.has("labs") && datasets.has("lab-links") && !installed.has("lab-links")) {
+    installed.add("lab-links");
+    added.add("labs");
+  }
+  populateCollectionFilters(added);
   populateLabFilters();
-  populateRuntimeMatrixFilters();
-  renderStats();
-  renderFinder();
-  renderDoorJobs();
-  renderElements();
-  renderTaxonomy();
-  renderModelAccess();
-  renderSystemDeployment(systems.active_review_dates);
-  renderLabRelationships();
+  installedSize = datasets.size;
+  if (partial && !missing(["all"]).length) partial = false;
+}
+
+let routeSerial = 0;
+const missing = scopes => [...new Set(scopes.flatMap(needs))].filter(key =>
+  !datasets.has(key) && !(key === "lab-map" && datasets.has("labs")));
+function cancelPendingRoute() {
+  ++routeSerial;
+  $("#load-status").hidden = true;
+}
+
+// All can paint a partial list. A direct link to a particular record, page
+// or facet must wait for its dependencies before URL validation runs.
+let widening = null;
+let partial = false;
+function reportPartial(failures) {
+  partial = failures.length > 0;
+  if (partial) home.showError(`Partial results. Could not load ${failures.join(", ")}.`, widenCatalog);
+}
+
+function settle(keys) {
+  return Promise.allSettled(keys.map(fetchDataset)).then(results =>
+    keys.filter((key, i) => results[i].status === "rejected"));
+}
+
+function widenCatalog(request) {
+  if (widening) return;
+  widening = (request || settle(missing(["all"]))).then(failures => {
+    widening = null;
+    installData();
+    if (!isSearching() && activeScope() !== "all") return;
+    reportPartial(failures);
+    renderSearchSurfaces();
+  });
+}
+
+async function prepare(scopes, retry, active = () => true) {
+  const serial = ++routeSerial;
+  const status = $("#load-status");
+  status.hidden = false;
+  status.textContent = "Loading…";
+  const all = scopes.includes("all");
+  const required = ["taxonomy", ...missing(scopes.filter(scope => scope !== "all"))];
+  const rest = all ? settle(missing(["all"])) : null;
+  const failures = await settle(required);
+  if (!active() || serial !== routeSerial) return false;
+  if (failures.length) {
+    home.showError(`Could not load ${failures.join(", ")}.`, retry);
+    return false;
+  }
+  if (all) {
+    // Avoid a flicker on fast connections. If a collection stalls, draw the
+    // others and update the active search once the remaining requests settle.
+    const paged = new URLSearchParams(location.search).has("page");
+    const failed = paged ? await rest : await Promise.race([rest, new Promise(resolve => setTimeout(resolve, 250))]);
+    if (!active() || serial !== routeSerial) return false;
+    if (failed) reportPartial(failed);
+    else widenCatalog(rest);
+  }
+  if (!all || !partial) status.hidden = true;
+  installData();
+  return true;
+}
+
+// Keep synchronous behavior (notably focus and history) for cached routes.
+// While loading, a newer navigation supersedes an older one.
+function deferScope(scope, resume) {
+  if (scope === "all" && (widening || partial)) {
+    if (partial) reportPartial(missing(["all"]));
+    return false;
+  }
+  if (!missing([scope]).length) {
+    if (datasets.size !== installedSize) installData();
+    return false;
+  }
+  prepare([scope], resume).then(ok => { if (ok) resume(); });
+  return true;
+}
+
+function runAction(action) {
+  if (action.query) {
+    $("#door-search").dispatchEvent(new Event("input", { bubbles: true }));
+  } else if (action.mobileNav === "search") openMobileSearch();
+  else if (action.element) openRole(action.element);
+  else if (action.openStage) openNewest(action.openStage);
+  else if (action.openCollection) {
+    const facet = action.facetKey ? { key: action.facetKey, value: action.facetValue } : null;
+    openCollection(action.openCollection, { facet });
+  } else if (action.doorGoal) openFinderAt(action.doorDirection, action.doorGoal);
+  else if (!action.restore) {
+    const view = actionScopes(action)[0];
+    if (action.mobileNav || action.mobileView) {
+      try { window.history.pushState(null, "", location.href); } catch {}
+    }
+    activateView(view);
+    if (action.mobileNav || action.mobileView) document.getElementById($(".view.is-active").getAttribute("aria-labelledby"))?.focus({ preventScroll: true });
+  }
+}
+
+home.open = async function bootstrap(action, active) {
+  if (!await prepare(actionScopes(action), () => home.open(action, active), active) || !active()) return;
+  home.detach();
+  mobileElementFamily = home.family;
   bindEvents();
-  restoreFromURL({ boot: true });
-  // Text typed on the front door before its listener was bound is still a
-  // search; it lands in results the way a keystroke after boot would.
+  if (action.restore) restoreFromURL({ boot: true });
+  else {
+    state.urlReady = true;
+    showFrontDoor({ updateURL: false });
+    runAction(action);
+  }
   if ($("#door-search").value && state.directoryStage === "door") $("#door-search").dispatchEvent(new Event("input", { bubbles: true }));
-  loadMarks();
-  // The header's and the strip's webfonts can land after this measures them,
-  // so the sticky heights are taken again once every font has loaded.
   syncStickyClearance();
   document.fonts.ready.then(syncStickyClearance);
-}
+};
 
 // Marks are decorative next to the record name, so they stay hidden from
 // assistive technology. Icon bodies come from the vendored, build-sanitized
@@ -186,25 +326,13 @@ function cardMarkWithGeography(kind, record) {
   return `<span class="card-mark-wrap">${mark}${flags}</span>`;
 }
 
-// An Elements preview shows the organization, so it shows the organization's
-// logo or nothing. A lab without a mark is left out of the preview entirely
-// (ADR 049), which is why this has no monogram arm and returns "".
-function labMark(lab) {
-  const icon = state.logos.icons[state.logos.records[lab.id]];
-  if (!icon) return "";
-  return `<span class="card-mark" data-mark="${escapeHTML(lab.id)}" aria-hidden="true"><svg viewBox="0 0 24 24">${icon.body}</svg></span>`;
-}
-
-// The icon bodies are the largest file the page loads and nothing about the
-// page depends on them: a card without one already renders its monogram. So
-// they arrive after the first paint, and every mark on screen is filled in
-// once they do. Cards rendered later pick their icon up through cardMark.
-// Elements previews wait for the same file, because whether a lab has a logo
-// decides whether it is previewed at all.
+let marksRequest;
 function loadMarks() {
-  return loadJSON("logos.json")
-    .then(logos => { state.logos = logos; state.logosLoaded = true; paintElementMarks(); paintMarks(); })
-    .catch(() => {});
+  marksRequest ??= loadJSON("logos.json").then(logos => {
+    state.logos = logos;
+
+    paintMarks();
+  }).catch(() => { marksRequest = null; });
 }
 
 function paintMarks(root = document) {
@@ -496,6 +624,10 @@ function resetCollection(scope) {
 // Every search index, loaded once a query is present: the strip counts the
 // query in every collection (CATALOG_INDEXES).
 function loadCatalogIndexes() {
+  if (missing(["all"]).length) {
+    if (partial) reportPartial(missing(["all"]));
+    else widenCatalog();
+  }
   for (const name of CATALOG_INDEXES) fetchSearchIndex(name);
 }
 
@@ -712,7 +844,6 @@ function populateFilters() {
   const family = $("#family-filter");
   state.taxonomy.system_families.forEach(item => family.insertAdjacentHTML("beforeend", `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`));
   family.value = defaults.family;
-  $("#sort-filter").value = defaults.sort;
   populateRoleFilter();
   state.taxonomy.agent_relations.forEach(item => $("#agent-filter").insertAdjacentHTML("beforeend", `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`));
   state.taxonomy.architectures.forEach(item => $("#architecture-filter").insertAdjacentHTML("beforeend", `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`));
@@ -823,13 +954,15 @@ function populateLabFilters() {
     ["#runtime-lab-filter", state.localRuntimes], ["#model-lab-filter", state.models],
     ["#specification-lab-filter", state.specifications],
   ]) {
-    AppCore.joinedLabs(state.labs, records, state.labMembership).forEach(lab =>
+    if (!records.length || $(selector).options.length > 1) continue;
+    AppCore.joinedLabs(labDirectory(), records, state.labMembership).forEach(lab =>
       $(selector).insertAdjacentHTML("beforeend", `<option value="${escapeHTML(lab.id)}">${escapeHTML(lab.name)}</option>`));
   }
 }
 
-function populateCollectionFilters() {
-  for (const collection of Object.values(COLLECTION_FILTERS)) {
+function populateCollectionFilters(added) {
+  for (const [key, collection] of Object.entries(COLLECTION_FILTERS)) {
+    if (!added.has(key)) continue;
     const records = collection.records();
     for (const [group, selector, values] of collection.groups) {
       const published = new Set(records.flatMap(values));
@@ -883,13 +1016,6 @@ function applyDirectoryDefaults() {
   syncBadgeLegend();
 }
 
-// The headline holds "The" until the boot payloads give it a count. The kicker
-// above it is static markup that names the kinds and carries no number, so the
-// count is shown once.
-function renderStats() {
-  const { count } = AppCore.collectionCount("all", collectionPayloads());
-  $("#directory-count").textContent = count.toLocaleString("en-US");
-}
 
 // Every registry function reads the boot payloads in this shape.
 function collectionPayloads() {
@@ -918,94 +1044,17 @@ function stateDot(kind) {
   return "";
 }
 
-// The three records the payload names as reviewed most recently, painted the
-// way a card's mark is: an icon once logos.json lands, a monogram until then.
-function tileMarks(id) {
-  const records = (state.recent[id] || [])
-    .map(recordId => AppCore.collectionEntries(id, collectionPayloads()).find(record => record.id === recordId))
-    .filter(Boolean);
-  if (!records.length) return "";
-  const markKind = id === "models" ? "model" : null;
-  return `<span class="tile-marks" aria-hidden="true">${records.map(record => cardMark(record, markKind)).join("")}</span>`;
-}
-
-// The index: one tile per registry entry, hidden while its collection is
-// empty (the Robots rule from ADR 037, now general). A tile carries emblem,
-// name, count with its split, the largest categories as links, three marks,
-// and a state dot. It carries no definition; those stay in Taxonomy.
 function renderCollectionIndex() {
-  const payloads = collectionPayloads();
-  $("#collection-index").innerHTML = AppCore.COLLECTIONS.map(entry => {
-    const { count, note } = AppCore.collectionCount(entry.id, payloads);
-    if (AppCore.collectionHidden(entry.id, payloads)) return "";
-    const categories = AppCore.collectionCategories(entry.id, payloads);
-    const categoryList = categories.length
-      ? `<ul class="tile-categories" role="list">${categories.map(category => `<li><button type="button" class="tile-category" data-open-collection="${escapeHTML(entry.id)}" data-facet-key="${escapeHTML(category.key)}" data-facet-value="${escapeHTML(category.value)}">${escapeHTML(category.label)} <strong>${category.count}</strong></button></li>`).join("")}</ul>`
-      : "";
-    return `<article class="tile${entry.id === "all" ? " tile-wide" : ""}" data-tile="${escapeHTML(entry.id)}">
-      <button type="button" class="tile-open" data-open-collection="${escapeHTML(entry.id)}">${collectionEmblem(entry)}<span class="tile-name">${escapeHTML(entry.name)}</span><span class="tile-count"><strong>${count}</strong>${note ? `<small>${escapeHTML(note)}</small>` : ""}</span></button>
-      ${categoryList}${tileMarks(entry.id)}${stateDot(collectionStateFor(entry.id))}
-    </article>`;
-  }).join("");
+  for (const tile of $$("#collection-index [data-tile]")) {
+    tile.querySelector(".state-dot")?.remove();
+    tile.insertAdjacentHTML("beforeend", stateDot(collectionStateFor(tile.dataset.tile)));
+  }
 }
 
-// Elements uses the boot records for navigation. A role opens that role's
-// systems in the results list; it does not keep a record of its own.
-let elementGroups = [];
-// Phones show one family at a time. Agents leads the tabs and is the family
-// shown until a restored role reveals its own.
-const MOBILE_ELEMENT_FAMILIES = ["agent_system", "memory_system", "assistant_system"];
-let mobileElementFamily = MOBILE_ELEMENT_FAMILIES[0];
+let mobileElementFamily = "agent_system";
 const mobileLayout = window.matchMedia("(max-width: 767px)");
 const compactResults = window.matchMedia("(max-width: 1000px)");
 
-// A role tile previews the organizations that build its systems, so every mark
-// on it is a company logo. A lab with no mark contributes nothing rather than a
-// monogram placeholder, and a role whose systems no lab owns previews nothing at
-// all. Marks arrive after first paint, so the strip renders empty and
-// paintElementMarks fills it; the three slots and the remainder count are
-// decided there, over the labs that actually have a mark.
-function elementMarks(role) {
-  return `<span class="element-marks" data-element-marks="${escapeHTML(role.id)}" aria-hidden="true"></span>`;
-}
-
-function paintElementMarks(root = document) {
-  // Whether a lab has a mark decides whether it is previewed, so an unloaded
-  // mark map previews nothing and would empty every strip rather than fill it.
-  if (!state.logosLoaded) return;
-  const marks = state.logos.records;
-  const marked = new Set(Object.keys(marks).filter(id => marks[id]));
-  $$("[data-element-marks]", root).forEach(strip => {
-    const role = elementGroups.flatMap(group => group.roles).find(item => item.id === strip.dataset.elementMarks);
-    if (!role) return;
-    const labs = AppCore.elementLabs(role.records, state.labIndex, marked);
-    if (!labs.length) {
-      strip.remove();
-      return;
-    }
-    const remaining = limit => labs.length > limit ? `+${labs.length - limit}` : "";
-    strip.title = `Organizations in this role: ${labs.map(lab => lab.name).join(", ")}`;
-    strip.innerHTML = `${labs.slice(0, 3).map(labMark).join("")}<span class="element-more-desktop">${remaining(3)}</span><span class="element-more-mobile">${remaining(2)}</span>`;
-    paintMarks(strip);
-  });
-}
-
-function renderElements() {
-  elementGroups = AppCore.systemElements(state.projects, state.taxonomy);
-  $("#elements-count").textContent = `${elementGroups.reduce((sum, group) => sum + group.count, 0)} active systems · ${elementGroups.reduce((sum, group) => sum + group.roles.length, 0)} operational roles`;
-  const tabGroups = MOBILE_ELEMENT_FAMILIES
-    .map(id => elementGroups.find(group => group.id === id))
-    .filter(Boolean)
-    .concat(elementGroups.filter(group => !MOBILE_ELEMENT_FAMILIES.includes(group.id)));
-  $("#element-family-tabs").innerHTML = tabGroups.map(group => `<button type="button" data-element-family-tab="${escapeHTML(group.id)}" aria-pressed="false" aria-controls="element-group-${escapeHTML(group.id)}">${escapeHTML(AppCore.FAMILY_SHORT_NAMES[group.id] || group.name)}</button>`).join("");
-  $("#element-groups").innerHTML = elementGroups.map(group => `<section class="element-group" id="element-group-${escapeHTML(group.id)}" data-element-family="${escapeHTML(group.id)}" aria-labelledby="element-family-${escapeHTML(group.id)}">
-    <div class="element-family-heading"><h3 id="element-family-${escapeHTML(group.id)}">${escapeHTML(group.name)}</h3><span>${group.count} active</span></div>
-    <div class="element-tiles">${group.roles.map(role => `<button type="button" class="element-tile" data-element="${escapeHTML(role.id)}" aria-pressed="false"${role.records.length ? "" : " disabled"} aria-label="${escapeHTML(role.name)}, ${role.records.length} active systems. Show these systems"><span class="element-count">${role.records.length}</span><span class="element-symbol" aria-hidden="true">${escapeHTML(role.symbol)}</span><span class="element-name">${escapeHTML(role.name)}</span>${elementMarks(role)}</button>`).join("")}</div></section>`).join("");
-  syncElementFamilies();
-  // A repaint after the marks have loaded previews straight away; the first
-  // paint waits for loadMarks.
-  paintElementMarks();
-}
 
 function syncElementFamilies() {
   $$("[data-element-family-tab]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.elementFamilyTab === mobileElementFamily)));
@@ -1021,8 +1070,8 @@ function rememberCollectionControls(scope) {
 // list. Name order is the handoff so the list is not a ranking; a family is
 // selected, so the catalog's own score column is present.
 function openRole(roleId) {
-  const role = elementGroups.flatMap(group => group.roles).find(item => item.id === roleId)
-    || state.taxonomy.primary_roles.find(item => item.id === roleId);
+  if (deferScope("systems", () => openRole(roleId))) return;
+  const role = state.taxonomy.primary_roles.find(item => item.id === roleId);
   if (!role) return;
   const family = role.family;
   if (state.directoryCollection !== "systems") rememberCollectionControls(state.directoryCollection);
@@ -1051,6 +1100,7 @@ function openRole(roleId) {
 // same results surface. Models are Atlas-reviewed releases by release date, and
 // systems are active records by review date. Each opens as cards.
 function openNewest(kind) {
+  if (deferScope(stageScopes[kind], () => openNewest(kind))) return;
   const scope = { model: "models", system: "systems", lab: "labs", robot: "robots" }[kind];
   if (!scope) return;
   if (state.directoryCollection !== scope) rememberCollectionControls(state.directoryCollection);
@@ -1104,12 +1154,6 @@ function absorbElementParams(url) {
   writeURL(url);
 }
 
-function renderDoorJobs() {
-  $("#door-jobs").innerHTML = AppCore.FINDER_DIRECTIONS.map(direction => {
-    const goal = AppCore.FINDER_GOALS[direction.id][0];
-    return `<li><button type="button" class="door-job" data-door-direction="${escapeHTML(direction.id)}" data-door-goal="${escapeHTML(goal.id)}">${escapeHTML(goal.label)}</button></li>`;
-  }).join("");
-}
 
 // Leaving the front door pushes one history entry, so Back returns to it;
 // every change inside results keeps replacing (front-door spec, "URL state
@@ -1127,6 +1171,7 @@ function leaveFrontDoor() {
 // The front door is a clean start: the query is cleared, so no tile opens
 // with a search the door's empty box never showed.
 function showFrontDoor({ updateURL = true } = {}) {
+  home.marks();
   state.directoryStage = "door";
   if (currentQuery()) clearQuery();
   $$(".collection-panel").forEach(panel => { panel.hidden = true; });
@@ -1150,6 +1195,7 @@ function showFrontDoor({ updateURL = true } = {}) {
 // The heading stays in the page, visually hidden, because activateView lands
 // focus on it when a switch into the Directory leaves another view.
 function showResults() {
+  loadMarks();
   state.directoryStage = "results";
   $("#front-door").hidden = true;
   $("#hero-kicker").hidden = true;
@@ -1178,9 +1224,8 @@ function renderScopeStrip() {
   const focusKey = focused?.dataset.openCollection !== undefined
     ? `[data-open-collection="${focused.dataset.openCollection}"]`
     : focused?.dataset.familyEntry !== undefined ? `[data-family-entry="${focused.dataset.familyEntry}"]` : null;
-  const payloads = collectionPayloads();
   const entries = AppCore.COLLECTIONS.map(entry => {
-    if (AppCore.collectionHidden(entry.id, payloads)) return "";
+    if (!home.summary.tiles.some(tile => tile.id === entry.id)) return "";
     const pressed = entry.id === state.directoryCollection;
     // Keep an initial as a fallback for any future collection without a glyph.
     const emblem = collectionEmblem(entry) || `<span class="scope-monogram" aria-hidden="true">${escapeHTML(AppCore.monogramGlyph(entry.name))}</span>`;
@@ -1215,7 +1260,8 @@ function syncScopeStrip() {
   const matchWord = count => (count === 1 ? " match" : " matches");
   for (const button of strip.querySelectorAll(".scope-entry")) {
     const id = button.dataset.openCollection;
-    const count = searching ? counts[id] : AppCore.collectionCount(id, payloads).count;
+    const count = searching ? counts[id] : installed.has(id)
+      ? AppCore.collectionCount(id, payloads).count : home.summary.tiles.find(tile => tile.id === id).count;
     button.querySelector(".scope-count").textContent = String(count);
     button.querySelector(".scope-count-label").textContent = searching ? matchWord(count) : "";
     // A dot is replaced only when it changes, so a click on it is not lost.
@@ -1472,6 +1518,7 @@ function syncBottomClearance() {
 // specification answers follows the reader from the All results into Labs
 // or Specifications; the front door clears it on arrival.
 function openCollection(id, { facet = null } = {}) {
+  if (deferScope(id, () => openCollection(id, { facet }))) return;
   const entry = AppCore.COLLECTIONS.find(item => item.id === id);
   if (!entry) return;
   const fromDoor = leaveFrontDoor();
@@ -1868,14 +1915,9 @@ function packCard(pack, { mixed = false } = {}) {
   </article>`;
 }
 
-// A lab's other records are joined by the names the catalog already uses for it
-// (ADR 041); the join runs over the boot records this page holds.
+// Labels for cross-collection links are generated from the same joins as the catalog.
 function labRelationsFor(lab) {
-  return AppCore.labRelations(lab, {
-    models: state.models, projects: state.projects, services: state.inferenceServices,
-    runtimes: state.localRuntimes, specifications: state.specifications, packs: state.packs,
-    robots: state.robots,
-  });
+  return datasets.get("lab-links")?.[lab.id] || AppCore.labRelations(lab, collectionPayloads());
 }
 
 const labDistributionOrder = () => state.taxonomy.model_distribution_modes.map(item => item.id);
@@ -2124,8 +2166,7 @@ function systemListRow(project, context) {
 }
 
 function renderAllDirectoryEntries() {
-  // The mixed directory searches every collection the site publishes, so it reads
-  // each one's index namespace; each is absent until that collection's index lands,
+  // Each collection has its own index. It is absent until the download finishes,
   // and the filter falls back to the boot record for whichever is still missing.
   const entries = AppCore.filterDirectoryEntries(state.projects, state.inferenceServices, state.localRuntimes, state.models, {
     term: currentQuery(),
@@ -2140,7 +2181,7 @@ function renderAllDirectoryEntries() {
     labelOf: searchLabel,
   }, state.packs, state.robots, state.labs, state.specifications);
   state.resultCounts.all = entries.length;
-  $("#all-directory-result-count").textContent = `${entries.length} ${entries.length === 1 ? "entry" : "entries"} · Scores hidden across collections`;
+  $("#all-directory-result-count").textContent = `${widening ? "Loading more · " : partial ? "Partial results · " : ""}${entries.length} ${entries.length === 1 ? "entry" : "entries"} · Scores hidden across collections`;
   setSearchCount("all", entries.length);
   renderJobHint("all", currentQuery());
   const paged = AppCore.paginate(entries, { page: state.page.all, pageSize: state.pageSize });
@@ -2295,8 +2336,8 @@ const COLLECTIONS = {
     empty: "No labs match these filters.",
     open: id => openLab(id),
     context() {
-      const covered = state.models.filter(model => isReviewedModel(model) && state.labIndex.byName.has(model.developer)).length;
-      $("#labs-kicker").textContent = `${state.labs.length} labs · developers of ${covered} of ${state.reviewedModelCount} reviewed releases`;
+      const covered = home.summary.covered;
+      $("#labs-kicker").textContent = `${state.labs.length} labs · developers of ${covered} of ${home.summary.reviewed} reviewed releases`;
       return { suffix: " · Unscored", comparable: false };
     },
     records: term => AppCore.filterLabs(state.labs, {
@@ -2569,7 +2610,7 @@ function systemAnalysisTable(id, caption, heading, rows, columns, facet, rowFace
 }
 
 function renderSystemDeployment(dates) {
-  const summary = AppCore.systemDeploymentSummary(state.projects, state.taxonomy);
+  const summary = datasets.get("explore").deployment;
   const dated = dates?.first ? `Editorial review dates ${dates.first} to ${dates.last}` : "No editorial review dates recorded";
   $("#deployment-data-note").textContent = `${summary.total} active reviewed systems · ${summary.excluded} inactive records excluded · ${dated} · ${dates?.missing ?? summary.total} without a recorded review date`;
   if (!summary.total) {
@@ -2601,7 +2642,7 @@ function renderSystemDeployment(dates) {
 // their member systems in place — provider relationships have no catalog
 // facet, so no filter link could name exactly the cell's records.
 function renderTraitCooccurrence() {
-  const cooccur = AppCore.systemTraitCooccurrence(state.projects, state.taxonomy);
+  const cooccur = datasets.get("explore").traits;
   const linkedCell = (count, total, params, name) => {
     const share = accessPercent(count, total);
     const contents = `<strong>${count}</strong><span>${share}%</span>`;
@@ -2623,13 +2664,13 @@ function renderTraitCooccurrence() {
     <tbody>${rows}</tbody></table></div>`;
   const sections = cooccur.families.map(family => {
     const params = values => new URLSearchParams({ collection: "systems", family: family.id, sort: "name", ...values });
-    const ldRows = family.localDeployment.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.records.length} active systems</small></th>${row.cells.map((cell, index) => {
+    const ldRows = family.localDeployment.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.total} active systems</small></th>${row.cells.map((cell, index) => {
       const mode = cooccur.deployments[index];
       return linkedCell(cell.count, family.count, params({ localOnly: row.id, deployment: mode.id }),
         `${family.name}, local-first ${row.name}, ${mode.name}: ${cell.count} of ${family.count} active systems. Browse systems`);
     }).join("")}</tr>`).join("");
-    const plRows = family.providerLocal.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.records.length} active systems</small></th>${row.cells.map(cell => memberCell(cell, family.count)).join("")}</tr>`).join("");
-    const pdRows = family.providerDeployment.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.records.length} active systems</small></th>${row.cells.map(cell => memberCell(cell, family.count)).join("")}</tr>`).join("");
+    const plRows = family.providerLocal.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.total} active systems</small></th>${row.cells.map(cell => memberCell(cell, family.count)).join("")}</tr>`).join("");
+    const pdRows = family.providerDeployment.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.total} active systems</small></th>${row.cells.map(cell => memberCell(cell, family.count)).join("")}</tr>`).join("");
     return `<h4>${escapeHTML(family.name)}: trait co-occurrence</h4>`
       + table(`cooccur-local-deployment-${family.id}`, `Local-first by deployment for ${family.name}. Counts and percentages of the family's ${family.count} active systems; deployment columns overlap.`,
         "Local-first", ldRows, cooccur.deployments)
@@ -2660,8 +2701,8 @@ function modelAccessCell(mode, row) {
 }
 
 function renderModelAccess() {
-  const summary = AppCore.modelAccessSummary(state.models, AppCore.modelLicenseCategories(state.taxonomy.source_models), state.taxonomy.model_distribution_modes);
-  const date = state.modelsVerifiedAt ? ` · Catalog review date ${state.modelsVerifiedAt}` : "";
+  const summary = datasets.get("explore").access;
+  const date = datasets.get("explore").verified ? ` · Catalog review date ${datasets.get("explore").verified}` : "";
   $("#explore-data-note").textContent = `${summary.total} reviewed releases · ${summary.excluded} imported records excluded${date}`;
   if (!summary.total) {
     $("#model-access-content").innerHTML = '<p class="notice">No reviewed model releases are available for this view.</p>';
@@ -2674,7 +2715,7 @@ function renderModelAccess() {
     return `<li>${mode.count ? `<a href="${escapeHTML(modelAccessURL(mode.id))}" aria-label="${escapeHTML(name)}">${contents}</a>` : `<div>${contents}</div>`}</li>`;
   }).join("");
   const rows = summary.rows.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.count} ${row.count === 1 ? "release" : "releases"}</small></th>${row.modes.map(mode => modelAccessCell(mode, row)).join("")}</tr>`).join("");
-  const combos = AppCore.modelAccessCombinations(state.models, state.taxonomy.model_distribution_modes);
+  const combos = datasets.get("explore").combinations;
   const comboRows = combos.groups.map(group => {
     const share = accessPercent(group.count, combos.total);
     const members = group.members.map(member => `<li><button type="button" class="link-button" data-model="${escapeHTML(member.id)}">${escapeHTML(member.name)}</button></li>`).join("");
@@ -2724,11 +2765,11 @@ function renderModelAccess() {
 // coverage. Counts link to the lab's Models list; labs with no releases
 // disclose in place and open record dialogs.
 function renderLabRelationships() {
-  if (!state.labs.length) {
+  if (!datasets.get("explore").developers.rows.length) {
     $("#lab-relationships-content").innerHTML = '<p class="notice">No labs are available for this view.</p>';
     return;
   }
-  const summary = AppCore.labDeveloperSummary(state.labs, state.models);
+  const summary = datasets.get("explore").developers;
   $("#lab-relationships-data-note").textContent = `${summary.total} reviewed releases across ${summary.rows.length} labs.`;
   const rows = summary.rows.map(row => {
     const contents = `<strong>${row.count}</strong>`;
@@ -2941,6 +2982,7 @@ function revealFinderPriorities({ fromTop = false } = {}) {
 // The job is already chosen, so the screen opens with its shortlist rather
 // than with a question standing between the reader and it.
 function openFinderAt(direction, goal) {
+  if (deferScope("finder", () => openFinderAt(direction, goal))) return;
   chooseFinderGoal(goal, direction);
   writeFinderURL();
   activateView("finder");
@@ -3218,7 +3260,8 @@ function emptyStateMarkup(scope, fallback) {
   const selector = SCOPE_CONTROLS[scope]?.q;
   const term = selector ? $(selector).value : "";
   if (!isSearching(term)) return `<div class="notice">${fallback}</div>`;
-  const settled = !catalogIndexesPending();
+  if (partial && !widening) return '<p class="notice">Some collections are unavailable. Retry to check the entire catalog.</p>';
+  const settled = !catalogIndexesPending() && !widening;
   const { hidden, elsewhere, searchAll, found } = settled ? emptyResultMatches(scope, term) : { hidden: [], elsewhere: [], searchAll: false, found: false };
   const typed = comparableName(term);
   const names = AppCore.suggestNames(facetedRecords(scope), term).filter(name => comparableName(name) !== typed);
@@ -3937,9 +3980,9 @@ function labDialogMarkup(lab) {
   const modes = AppCore.labDistributionModes(relations.models, labDistributionOrder());
   const modeCounts = modes.map(mode => `${escapeHTML(taxonomyName("model_distribution_modes", mode))}: ${relations.models.filter(model => (model.distribution_modes || []).includes(mode)).length}`).join(" · ");
   const recent = releases.slice(0, LAB_RECENT_RELEASES).map(model => `<li><button type="button" class="link-button" data-open-model="${escapeHTML(model.id)}">${escapeHTML(model.name)}</button><span class="evidence-date">${escapeHTML(AppCore.releaseDate(model) || "release date not reported")}</span></li>`).join("");
-  const total = relations.models.length + relations.sourceRows.length;
-  const pending = relations.sourceRows.length
-    ? `<p>models.dev also lists ${relations.sourceRows.length} ${relations.sourceRows.length === 1 ? "release" : "releases"} under ${escapeHTML(relations.namespaces.join(", "))} that the Atlas has not reviewed.</p>`
+  const total = relations.models.length + (relations.sourceCount ?? relations.sourceRows.length);
+  const pending = relations.sourceCount
+    ? `<p>models.dev also lists ${relations.sourceCount} ${relations.sourceCount === 1 ? "release" : "releases"} under ${escapeHTML(relations.namespaces.join(", "))} that the Atlas has not reviewed.</p>`
     : "";
   const others = [
     ["Local runtimes it maintains", relations.runtimes, "data-open-runtime"],
@@ -3999,6 +4042,7 @@ function bindLabDialogLinks() {
 // releases, so it clears the search first, as the Finder's handoff does, and
 // release is then the sort clearing a later query returns to.
 function browseLabModels(labId) {
+  if (deferScope("models", () => browseLabModels(labId))) return;
   $("#record-dialog").close();
   clearQuery();
   wearResults("models");
@@ -4090,6 +4134,7 @@ function paintRecordDialog(dialog, record) {
 }
 
 function openRecordDialog(kind, id) {
+  if (state.urlReady && deferScope(recordScopes[kind], () => openRecordDialog(kind, id))) return true;
   const dialog = RECORD_DIALOGS[kind];
   const record = dialog.find(id);
   if (!record) return false;
@@ -4289,7 +4334,10 @@ function restoreFromURL({ boot = false } = {}) {
   }
   writeDirectoryURL();
   writeScopeURL();
-  if (restored.q) loadRestoredSearch(scope, restored.page);
+  if (restored.q) {
+    if (!partial && missing(["all"]).length) widenCatalog();
+    loadRestoredSearch(scope, restored.page);
+  }
   // A shared comparison link opens its table; Back to a comparison restores
   // only the selection. It opens last, since its loading notice lives in the
   // tray, which the view switch above repaints.
@@ -4523,7 +4571,20 @@ function writeViewURL(id) {
 // to the page. When focus is leaving another view, it lands on the new view's
 // heading instead, or on `focusTarget`, without scrolling. Boot, the header's
 // tabs, and dialogs all sit outside every view, so they keep their focus.
+const renderedViews = new Set();
 function activateView(id, { focusTarget } = {}) {
+  if (deferScope(id, () => activateView(id, { focusTarget }))) return;
+  if (!renderedViews.has(id)) {
+    if (id === "taxonomy") renderTaxonomy();
+    if (id === "finder") { loadMarks(); renderFinder(); }
+    if (id === "explore") {
+      populateRuntimeMatrixFilters();
+      renderModelAccess();
+      renderSystemDeployment(datasets.get("explore").dates);
+      renderLabRelationships();
+    }
+    renderedViews.add(id);
+  }
   // Read before anything repaints: a repaint can detach the focused element.
   const leaving = document.activeElement?.closest?.(".view");
   const alias = AppCore.parseViewAlias ? AppCore.parseViewAlias(id) : null;
@@ -4580,40 +4641,6 @@ function activateView(id, { focusTarget } = {}) {
 // is worth fetching.
 const SEARCH_SCOPES = { "#results-search": CATALOG_INDEXES, "#door-search": CATALOG_INDEXES };
 
-// Docs groups the explanatory views so the primary row stays on the catalog
-// loop. It is a plain menu: toggle on click, close on Escape, outside click,
-// or selection, with focus returned to the button on Escape.
-function closeDocsMenu({ focusButton = false } = {}) {
-  const menu = $("#docs-menu-list");
-  const button = $(".docs-button");
-  if (!menu || !button || menu.hidden) return;
-  menu.hidden = true;
-  button.setAttribute("aria-expanded", "false");
-  if (focusButton) button.focus();
-}
-
-function initDocsMenu() {
-  const button = $(".docs-button");
-  const menu = $("#docs-menu-list");
-  if (!button || !menu) return;
-  button.addEventListener("click", () => {
-    const open = menu.hidden;
-    menu.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-  });
-  menu.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeDocsMenu({ focusButton: true });
-    }
-  });
-  document.addEventListener("click", event => {
-    if (!menu.hidden && !event.target.closest(".docs-menu")) closeDocsMenu();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeDocsMenu();
-  });
-}
 
 // Mobile navigation uses existing views and search state; no parallel catalog.
 function syncMobileNavigation() {
@@ -4637,6 +4664,7 @@ function focusResultsSearch() {
 }
 
 function openMobileSearch() {
+  if (state.directoryStage === "door" && deferScope("all", openMobileSearch)) return;
   const onDirectory = $("#directory").classList.contains("is-active");
   if (onDirectory && state.directoryStage === "results") {
     focusResultsSearch();
@@ -4719,6 +4747,10 @@ function initMobileNavigation() {
 }
 
 function bindEvents() {
+  // A cached destination also supersedes a slow earlier request.
+  document.addEventListener("click", event => {
+    if (event.target.closest("[data-tab], [data-mobile-nav], [data-open-view], [data-open-tab], [data-open-collection], [data-open-stage], [data-element], [data-door-goal], .brand-link, .card-open")) cancelPendingRoute();
+  }, true);
   Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector }) => $(selector).addEventListener("change", updateRuntimeMatrix));
   $("#matrix-reset").addEventListener("click", () => {
     Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector, fallback }) => { $(selector).value = fallback; });
@@ -4760,7 +4792,7 @@ function bindEvents() {
   }));
   $$('[data-open-tab]').forEach(button => button.addEventListener("click", () => activateView(button.dataset.openTab)));
   $$('[data-open-view]').forEach(button => button.addEventListener("click", () => { closeDocsMenu(); activateView(button.dataset.openView); }));
-  initDocsMenu();
+
   initMobileNavigation();
   // The brand mark links home. A plain left click stays in the single-page
   // app on the directory landing view; modified clicks and new tabs follow
@@ -4772,13 +4804,14 @@ function bindEvents() {
     activateView("directory");
     showFrontDoor();
   });
-  // Fetching on focus rather than on the first keystroke usually beats the
-  // second character, so the widened results arrive before anyone sees the
-  // narrow ones. Either box searches every collection, so it loads every index.
+  // Warm only the current collection on focus. A query searches every scope.
   for (const [selector, collections] of Object.entries(SEARCH_SCOPES)) {
     const input = $(selector);
     const loadIndexes = () => {
-      for (const collection of collections) fetchSearchIndex(collection, { retry: true });
+      const focused = state.directoryCollection;
+      for (const collection of collections) {
+        if (isSearching() || collection === focused || searchIndexFailed.has(collection)) fetchSearchIndex(collection, { retry: true });
+      }
     };
     input.addEventListener("focus", loadIndexes);
     // Boot data can take longer to parse as catalogs grow. If someone focuses
@@ -4802,6 +4835,7 @@ function bindEvents() {
   $("#door-search").addEventListener("input", event => {
     const value = event.target.value;
     if (!value) return;
+    if (deferScope("all", () => $("#door-search").dispatchEvent(new Event("input")))) return;
     event.target.value = "";
     state.page.all = 1;
     const target = $("#results-search");
@@ -4948,7 +4982,12 @@ function bindEvents() {
   $("#record-dialog .dialog-close").addEventListener("click", () => $("#record-dialog").close());
   $("#record-dialog").addEventListener("click", event => { if (event.target === $("#record-dialog")) $("#record-dialog").close(); });
   RECORD_DIALOG_SELECTORS.forEach(selector => $(selector).addEventListener("close", clearRecordURL));
-  window.addEventListener("popstate", () => { if (window.location.search !== settledSearch) restoreFromURL(); });
+  window.addEventListener("popstate", function restoreHistory() {
+    cancelPendingRoute();
+    if (window.location.search === settledSearch) return;
+    if (!missing(urlScopes()).length) { installData(); restoreFromURL(); return; }
+    prepare(urlScopes(), restoreHistory).then(ok => { if (ok) restoreFromURL(); });
+  });
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-copy-record-link]");
     if (button) copyRecordLink(button);
@@ -5001,48 +5040,3 @@ function bindEvents() {
   $("#comparison-dialog .dialog-close").addEventListener("click", () => $("#comparison-dialog").close());
   $("#comparison-dialog").addEventListener("click", event => { if (event.target === $("#comparison-dialog")) $("#comparison-dialog").close(); });
 }
-
-// Theme: "system" leaves the root unstamped so the OS preference decides;
-// "light" and "dark" stamp data-theme and persist. The inline script in
-// index.html applies a stored choice before first paint; this keeps the
-// control, the storage, and the browser chrome colour in step afterwards.
-const THEME_STORAGE_KEY = "theme";
-
-function readThemePreference() {
-  try {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === "light" || stored === "dark" ? stored : "system";
-  } catch {
-    return "system";
-  }
-}
-
-function syncThemeColor() {
-  const background = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-  const meta = $('meta[name="theme-color"]');
-  if (meta && background) meta.setAttribute("content", background);
-}
-
-function applyThemePreference(preference) {
-  if (preference === "system") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = preference;
-  try {
-    if (preference === "system") localStorage.removeItem(THEME_STORAGE_KEY);
-    else localStorage.setItem(THEME_STORAGE_KEY, preference);
-  } catch {
-    // Storage may be unavailable; the choice still applies for this page.
-  }
-  $("#theme-toggle")?.setAttribute("aria-label", `Theme: ${preference}`);
-  syncThemeColor();
-}
-
-function bindTheme() {
-  applyThemePreference(readThemePreference());
-  $("#theme-toggle")?.addEventListener("click", () => applyThemePreference(AppCore.cycleThemePreference(readThemePreference())));
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
-}
-
-bindTheme();
-bootstrap().catch(error => {
-  document.body.innerHTML = `<main><div class="notice">peacefulcoexistance failed to load: ${escapeHTML(error.message)}</div></main>`;
-});

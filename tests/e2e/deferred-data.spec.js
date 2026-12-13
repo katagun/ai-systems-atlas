@@ -89,18 +89,19 @@ test("focusing search loads the index and widens the results", async ({ page }) 
   await expect(page.locator("#project-grid .project-card").first()).toBeVisible();
 });
 
-test("focusing common Directory search loads all four collection indexes", async ({ page }) => {
+test("common search loads the compact name index on focus and widens on input", async ({ page }) => {
   const requested = dataRequests(page);
   await page.goto("/");
   await allSearch(page).focus();
-
+  await expect.poll(() => requested.filter(path => path === "/app/views/quick-search.json").length).toBe(1);
+  expect(requested.some(path => path.startsWith("/app/search/"))).toBe(false);
+  await searchAll(page, "retirement");
   for (const collection of ["systems", "inference", "runtimes", "models"]) {
     await expect.poll(() => requested.filter(path => path.endsWith(`/app/search/${collection}.json`)).length).toBe(1);
   }
 
   // "retirement" is detail-only reviewed prose and reaches the mixed view
   // solely through the model search index.
-  await searchAll(page, "retirement");
   await expect(page.locator('#all-directory-grid [data-model="model-anthropic-claude-sonnet-4-6"]')).toBeVisible();
 });
 

@@ -28,7 +28,7 @@ test("the headline reads The elements of AI until its count arrives, and the kic
   await page.setViewportSize({ width: 1440, height: 900 });
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  await page.route(/\/app\/systems\.json/, async route => {
+  await page.route(/\/home\.json/, async route => {
     await held;
     await route.continue();
   });
@@ -135,7 +135,7 @@ test("typing on the front door searches everything and lands in results", async 
 // Before boot only the door's search is on screen, and a boot that is slow to
 // land must not lose what was typed into it.
 test("text typed on the front door before the page finishes loading still searches", async ({ page }) => {
-  await page.route(/\/app\/systems\.json/, async route => {
+  await page.route(/\/home\.json/, async route => {
     await new Promise(resolve => setTimeout(resolve, 1500));
     await route.continue();
   });
@@ -222,11 +222,11 @@ test("a category link opens its collection narrowed to that category alone", asy
 
 // Each search index the door's search fetches on focus repaints the grids as
 // it lands; the index must not be rebuilt under a reader's focus then.
-test("a focused tile keeps its focus while the search indexes land", async ({ page }) => {
+test("a focused tile keeps its focus while the name index lands", async ({ page }) => {
   // Hold the indexes until a tile has focus, so they land under it.
   let release;
   const held = new Promise(resolve => { release = resolve; });
-  await page.route(/\/app\/search\/[a-z]+\.json(\?.*)?$/, async route => {
+  await page.route("**/quick-search.json*", async route => {
     await held;
     await route.continue();
   });
@@ -237,9 +237,9 @@ test("a focused tile keeps its focus while the search indexes land", async ({ pa
   const tile = collectionEntry(page, "all");
   await tile.focus();
   await expect(tile).toBeFocused();
+  const landed = page.waitForResponse("**/quick-search.json*");
   release();
-  await page.waitForFunction(() =>
-    ["systems", "inference", "runtimes", "models", "packs", "robots"].every(key => searchIndexes[key] !== undefined));
+  await landed;
   await expect(tile).toBeFocused();
 });
 
@@ -264,7 +264,7 @@ test("a Finder job opens the Finder at its priority question", async ({ page }) 
 });
 
 test("tiles carry the three most recently reviewed marks and no example ranking", async ({ page }) => {
-  // logos.json lands after first paint and fills each mark that has an icon; a
+  // home-marks.json lands after first paint and fills each mark that has an icon; a
   // record with no mark keeps its monogram. Which of the newest records carry a
   // vendored mark changes with every promotion, and on 2026-10-13 none of the
   // twenty-four did, so the expectation is read from the files the page loads
@@ -275,7 +275,7 @@ test("tiles carry the three most recently reviewed marks and no example ranking"
     .flatMap(name => require(`../../web/app/${name}.json`).recent || []);
   // Each payload lists its recent records by id, not as objects.
   const vendored = recent.filter(id => logos.records[id] && logos.icons[logos.records[id]]).length;
-  const logosLanded = page.waitForResponse(response => response.url().includes("logos.json"));
+  const logosLanded = page.waitForResponse(response => response.url().includes("home-marks.json"));
   await page.goto("/");
   await expect(page.locator('[data-tile="inference"] .tile-marks .card-mark')).toHaveCount(3);
   await logosLanded;
