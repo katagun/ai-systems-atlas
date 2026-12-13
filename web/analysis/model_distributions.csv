@@ -1,5 +1,6 @@
 record_id,distribution_mode
 model-169pi-alpie-seed,downloadable_weights
+model-ace-music-ace-music-v1-flash,downloadable_weights
 model-ai2-dr-tulu2-4b,downloadable_weights
 model-ai2-molmo3-4b,downloadable_weights
 model-ai2-molmo3-8b,downloadable_weights
@@ -154,6 +155,9 @@ model-bfl-flux-2-dev,third_party_hosting
 model-black-forest-labs-flung-8b,downloadable_weights
 model-black-forest-labs-flux-3-1-image,developer_api
 model-black-forest-labs-flux-3-1-image,third_party_hosting
+model-black-forest-labs-flux-3-1-video,developer_api
+model-black-forest-labs-flux-3-1-video,developer_application
+model-black-forest-labs-flux-3-1-video,third_party_hosting
 model-bytedance-seed-seed-1-6,developer_api
 model-bytedance-seed-seed-1-6-flash,developer_api
 model-bytedance-seed-seed-1-6-vision,developer_api
@@ -282,7 +286,13 @@ model-google-gemini-4-hydrogen,developer_api
 model-google-gemini-4-live,developer_api
 model-google-gemini-4-live-translate,developer_api
 model-google-gemini-4-neon,developer_api
+model-google-gemini-nano-banana-3,developer_api
+model-google-gemini-nano-banana-3,developer_application
 model-google-gemini-robotics-er-1-6-preview,developer_api
+model-google-gemini-transcribe-1,developer_api
+model-google-gemini-transcribe-1,developer_application
+model-google-gemini-transcribe-live-1,developer_api
+model-google-gemini-transcribe-live-1,developer_application
 model-google-gemma-2-27b-it,downloadable_weights
 model-google-gemma-3-12b-it,downloadable_weights
 model-google-gemma-3-27b-it,downloadable_weights
@@ -333,6 +343,10 @@ model-inclusionai-ling-3-0-flash-fin,third_party_hosting
 model-inclusionai-ling-3-0-flash-vl,downloadable_weights
 model-inclusionai-ling-3-2-flash,downloadable_weights
 model-internlm-internlm3-8b-instruct,downloadable_weights
+model-krafton-raon-1-mini,developer_api
+model-krafton-raon-1-mini,developer_application
+model-krafton-raon-1-mini,downloadable_weights
+model-krafton-raon-1-nano,downloadable_weights
 model-kuaishou-kling-image-v4-0,developer_api
 model-kuaishou-kling-image-v4-0,developer_application
 model-kuaishou-kling-v4-0,developer_api
@@ -340,6 +354,7 @@ model-kuaishou-kling-v4-0,developer_application
 model-kuaishou-kling-v4-0-flash,developer_api
 model-kuaishou-kling-v4-0-flash,developer_application
 model-kwaipilot-kat-coder-v2-5-dev,downloadable_weights
+model-lightricks-ltx-2-5,downloadable_weights
 model-liquidai-d1-2b,downloadable_weights
 model-liquidai-d1-omni-2b,downloadable_weights
 model-liquidai-lfm2-5-2-6b,downloadable_weights
@@ -353,6 +368,8 @@ model-liquidai-lfm3-omni-2b,developer_api
 model-liquidai-lfm3-omni-2b,downloadable_weights
 model-liquidai-lfm3-vl-2b,developer_api
 model-liquidai-lfm3-vl-2b,downloadable_weights
+model-lumineresearch-lumine2,downloadable_weights
+model-lumineresearch-lumine2-en,downloadable_weights
 model-magicpath-juice-1,developer_api
 model-magicpath-juice-1,developer_application
 model-meituan-longcat-2-0,downloadable_weights
@@ -372,6 +389,8 @@ model-meta-llama-guard-3-8b,downloadable_weights
 model-meta-llama-guard-4-12b,downloadable_weights
 model-meta-muse-ember-1-0,developer_api
 model-meta-muse-ember-1-0,developer_application
+model-meta-muse-ember-1-1,developer_api
+model-meta-muse-ember-1-1,developer_application
 model-meta-muse-glimmer-30b,downloadable_weights
 model-meta-muse-glimmer-30b,third_party_hosting
 model-meta-muse-spark-1-1,developer_api
@@ -485,6 +504,7 @@ model-moonshotai-kimi-k3-1-pro,developer_api
 model-moonshotai-kimi-k3-1-pro,downloadable_weights
 model-motif-technologies-motif-3,downloadable_weights
 model-nace-ai-drex-max-v1-2,developer_api
+model-nace-ai-drex-max-v2,developer_api
 model-naiveai-naive-n0-5-flash,downloadable_weights
 model-nanbeige-nanbeige4-3-3b,downloadable_weights
 model-nousresearch-hermes-4-405b,downloadable_weights
@@ -768,3 +788,4 @@ model-zhipuai-glm-5-turbo,developer_api
 model-zhipuai-glm-5v-turbo,developer_api
 model-zhipuai-glm-image,developer_api
 model-zhipuai-glm-image,downloadable_weights
+model-zyphra-zaya1-5-8b-diffusion,downloadable_weights

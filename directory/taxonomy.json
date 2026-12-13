@@ -2345,6 +2345,26 @@
       "id": "LicenseRef-InclusionAI-Model-Use",
       "name": "InclusionAI Model Use Notice",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-LTX-2-x-Community",
+      "name": "LTX-2.x Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-ACE-Music-v1-Flash-Community",
+      "name": "ACE Music v1 Flash Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-KRAFTON-Raon-Terms",
+      "name": "KRAFTON Raon-1 mini Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-BFL-Website-FLUX-Terms",
+      "name": "Black Forest Labs Website and FLUX Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

@@ -1,5 +1,7 @@
 collection,record_id,license_id,license_review_status
 models,model-169pi-alpie-seed,Apache-2.0,declared
+models,model-ace-music-ace-music-v1-flash,Apache-2.0,verified
+models,model-ace-music-ace-music-v1-flash,LicenseRef-ACE-Music-v1-Flash-Community,verified
 models,model-ai2-dr-tulu2-4b,Apache-2.0,verified
 models,model-ai2-molmo3-4b,Apache-2.0,verified
 models,model-ai2-molmo3-4b,LicenseRef-Ai2-Responsible-Use-Guidelines,verified
@@ -107,6 +109,8 @@ models,model-bfl-flux-2-dev,LicenseRef-FLUX-Dev-Non-Commercial-2.0,verified
 models,model-black-forest-labs-flung-8b,Apache-2.0,verified
 models,model-black-forest-labs-flung-8b,CC-BY-NC-4.0,verified
 models,model-black-forest-labs-flux-3-1-image,LicenseRef-BFL-FLUX-API-Terms,verified
+models,model-black-forest-labs-flux-3-1-video,LicenseRef-BFL-FLUX-API-Terms,verified
+models,model-black-forest-labs-flux-3-1-video,LicenseRef-BFL-Website-FLUX-Terms,verified
 models,model-bytedance-seed-seed-1-6,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-1-6-flash,LicenseRef-Proprietary,verified
 models,model-bytedance-seed-seed-1-6-vision,LicenseRef-Proprietary,verified
@@ -222,7 +226,10 @@ models,model-google-gemini-4-hydrogen,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-4-live,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-4-live-translate,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-4-neon,LicenseRef-Gemini-API-Terms,verified
+models,model-google-gemini-nano-banana-3,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemini-robotics-er-1-6-preview,LicenseRef-Gemini-API-Terms,verified
+models,model-google-gemini-transcribe-1,LicenseRef-Gemini-API-Terms,verified
+models,model-google-gemini-transcribe-live-1,LicenseRef-Gemini-API-Terms,verified
 models,model-google-gemma-2-27b-it,LicenseRef-Gemma-Prohibited-Use-Policy,verified
 models,model-google-gemma-2-27b-it,LicenseRef-Gemma-Terms-of-Use,verified
 models,model-google-gemma-3-12b-it,LicenseRef-Gemma-Prohibited-Use-Policy,verified
@@ -275,10 +282,15 @@ models,model-inclusionai-ling-3-0-flash-vl,MIT,verified
 models,model-inclusionai-ling-3-2-flash,LicenseRef-InclusionAI-Model-Use,declared
 models,model-inclusionai-ling-3-2-flash,MIT,declared
 models,model-internlm-internlm3-8b-instruct,Apache-2.0,verified
+models,model-krafton-raon-1-mini,Apache-2.0,verified
+models,model-krafton-raon-1-mini,LicenseRef-KRAFTON-Raon-Terms,verified
+models,model-krafton-raon-1-nano,Apache-2.0,verified
 models,model-kuaishou-kling-image-v4-0,LicenseRef-Kling-AI-Service-Terms,verified
 models,model-kuaishou-kling-v4-0,LicenseRef-Kling-AI-Service-Terms,verified
 models,model-kuaishou-kling-v4-0-flash,LicenseRef-Kling-AI-Service-Terms,verified
 models,model-kwaipilot-kat-coder-v2-5-dev,Apache-2.0,verified
+models,model-lightricks-ltx-2-5,Apache-2.0,verified
+models,model-lightricks-ltx-2-5,LicenseRef-LTX-2-x-Community,verified
 models,model-liquidai-d1-2b,LicenseRef-LFM-Open-License-1.0,verified
 models,model-liquidai-d1-omni-2b,LicenseRef-LFM-Open-License-1.0,verified
 models,model-liquidai-lfm2-5-2-6b,LicenseRef-LFM-Open-License-1.0,verified
@@ -291,6 +303,8 @@ models,model-liquidai-lfm3-omni-2b,LicenseRef-LFM-Open-License-1.0,verified
 models,model-liquidai-lfm3-omni-2b,LicenseRef-Liquid-AI-Hosted-Terms,verified
 models,model-liquidai-lfm3-vl-2b,LicenseRef-LFM-Open-License-1.0,verified
 models,model-liquidai-lfm3-vl-2b,LicenseRef-Liquid-AI-Hosted-Terms,verified
+models,model-lumineresearch-lumine2,Apache-2.0,verified
+models,model-lumineresearch-lumine2-en,Apache-2.0,verified
 models,model-magicpath-juice-1,LicenseRef-Juice-Terms-of-Service,verified
 models,model-meituan-longcat-2-0,MIT,verified
 models,model-meituan-longcat-2-5-preview,LicenseRef-LongCat-Platform-Terms,verified
@@ -319,6 +333,7 @@ models,model-meta-llama-guard-3-8b,LicenseRef-Llama-3.1-Community,verified
 models,model-meta-llama-guard-4-12b,LicenseRef-Llama-4-AUP,verified
 models,model-meta-llama-guard-4-12b,LicenseRef-Llama-4-Community,verified
 models,model-meta-muse-ember-1-0,LicenseRef-Meta-Model-API-Terms,verified
+models,model-meta-muse-ember-1-1,LicenseRef-Meta-Model-API-Terms,verified
 models,model-meta-muse-glimmer-30b,Apache-2.0,verified
 models,model-meta-muse-spark-1-1,LicenseRef-Meta-Model-API-Terms,verified
 models,model-meta-muse-spark-1-2,LicenseRef-Meta-Model-API-Terms,verified
@@ -409,6 +424,7 @@ models,model-moonshotai-kimi-k3-1-pro,LicenseRef-Kimi-K3-1-Pro-License,verified
 models,model-moonshotai-kimi-k3-1-pro,LicenseRef-Kimi-OpenPlatform-Terms,verified
 models,model-motif-technologies-motif-3,MIT,verified
 models,model-nace-ai-drex-max-v1-2,LicenseRef-Nace-AI-Terms-of-Service,verified
+models,model-nace-ai-drex-max-v2,LicenseRef-Nace-AI-Terms-of-Service,verified
 models,model-naiveai-naive-n0-5-flash,MIT,verified
 models,model-nanbeige-nanbeige4-3-3b,Apache-2.0,declared
 models,model-nousresearch-hermes-4-405b,LicenseRef-Llama-3.1-AUP,verified
@@ -642,6 +658,7 @@ models,model-zhipuai-glm-5-turbo,LicenseRef-ZAI-API-Terms,verified
 models,model-zhipuai-glm-5v-turbo,LicenseRef-ZAI-API-Terms,verified
 models,model-zhipuai-glm-image,Apache-2.0,declared
 models,model-zhipuai-glm-image,MIT,declared
+models,model-zyphra-zaya1-5-8b-diffusion,Apache-2.0,declared
 packs,agent-toolkit,MIT,
 packs,agentic-project-management,MPL-2.0,
 packs,ai-berkshire,MIT,
