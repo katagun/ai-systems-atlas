@@ -3373,6 +3373,7 @@ function catalogIndexesPending() {
 // Until every index has settled, part of the catalog is searched by its boot
 // fields alone, so only did-you-mean, which reads names, and the Finder show.
 function emptyStateMarkup(scope, fallback) {
+  if (scope === "all" && widening) return '<p class="notice">Loading the remaining collections…</p>';
   const selector = SCOPE_CONTROLS[scope]?.q;
   const term = selector ? $(selector).value : "";
   if (!isSearching(term)) return `<div class="notice">${fallback}</div>`;

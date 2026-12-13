@@ -126,6 +126,17 @@ test("optional first links can fail and a saved second page skips them entirely"
   expect(attempts).toBe(1);
 });
 
+test("an empty partial catalog waits for the remaining collections before declaring a miss", async ({ page }) => {
+  const release = await hold(page, "**/app/models.json*");
+  await page.goto("/?collection=all&q=ZyxwvutQzz");
+  const grid = page.locator("#all-directory-grid");
+  await expect(grid).toContainText("Loading the remaining collections");
+  await expect(grid).not.toContainText("No matches");
+  release();
+  await expect(grid).toContainText("No matches for “ZyxwvutQzz”");
+  await expect(page.locator("#search-progress")).toBeHidden();
+});
+
 test("a missing collection preserves an early query through partial results and retry", async ({ page }) => {
   const release = await hold(page, "**/app-core.js*");
   await page.route("**/app/models.json*", route => route.abort(), { times: 1 });
