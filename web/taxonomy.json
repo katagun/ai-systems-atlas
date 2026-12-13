@@ -2310,6 +2310,26 @@
       "id": "LicenseRef-Fish-Audio-Service-Terms",
       "name": "Fish Audio Service Terms",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+      "name": "Cloudflare Workers AI Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cohere-API-Terms",
+      "name": "Cohere API and SaaS Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ideogram-API-Terms",
+      "name": "Ideogram Developer API Agreement and Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ideogram-4-6-Non-Commercial",
+      "name": "Ideogram 4.6 Non-Commercial Model Agreement",
+      "kind": "restricted"
     }
   ],
   "source_models": [

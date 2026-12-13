@@ -165,7 +165,8 @@ class ModelsDevImportTests(unittest.TestCase):
 
     def test_mime_formats_and_structured_outputs_use_atlas_modalities(self) -> None:
         release = model_record(
-            "acme/media", output=["video/mp4", "decision", "reranking"]
+            "acme/media",
+            output=["video/mp4", "decision", "reranking", "audio/PCMU", "audio/pcmu"],
         )
         release["modalities"]["input"] = ["image/jpeg", "image/png", "application/pdf"]
         rows, eligible = normalize_catalog(
@@ -173,7 +174,7 @@ class ModelsDevImportTests(unittest.TestCase):
         )
         self.assertEqual(1, eligible)
         self.assertEqual(
-            {"input": ["image", "pdf"], "output": ["video", "text"]},
+            {"input": ["image", "pdf"], "output": ["video", "text", "audio"]},
             rows[0]["source_metadata"]["modalities"],
         )
 

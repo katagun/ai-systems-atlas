@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-06",
+  "verified_at": "2026-12-13",
   "source": {
     "id": "models-dev",
     "name": "models.dev",
     "repo": "anomalyco/models.dev",
-    "commit": "b65289972e4eb3638d1f877368e393de480d066c",
+    "commit": "7c19fb989181a3f7a75eb3bc9dc24829a3826098",
     "url": "https://github.com/anomalyco/models.dev",
     "license": "MIT"
   },
@@ -12618,6 +12618,503 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-cloudflare-clef",
+      "source_id": "cloudflare/clef",
+      "name": "Clef",
+      "developer": "Cloudflare",
+      "url": "https://huggingface.co/Cloudflare/clef",
+      "description": "Cloudflare’s 27B decision model assigns probabilities to a predefined set of answers about text, structured data and images. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Clef",
+        "description": "Cloudflare's open-weight decision model that returns probabilities for typed choice, score and yes/no questions about text or images",
+        "family": "clef",
+        "release_date": "2026-10-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 65536,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://blog.cloudflare.com/clef-decision-models/",
+            "type": "announcement"
+          },
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/Cloudflare/clef",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/Cloudflare/clef"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Cloudflare-Workers-AI-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The Clef repository and its Qwen3.8 27B backbone each carry Apache 2.0. The account agreement and Workers AI terms apply to the managed route.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Clef weights and supplied implementation",
+          "kind": "hub_blob",
+          "repo": "Cloudflare/clef",
+          "revision": "171287b2571042abec9e7b99752aee58216b0ed0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Cloudflare/clef/blob/171287b2571042abec9e7b99752aee58216b0ed0/LICENSE",
+          "immutable_url": "https://huggingface.co/Cloudflare/clef/resolve/171287b2571042abec9e7b99752aee58216b0ed0/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Qwen3.8 27B backbone",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+          "scope": "Cloudflare account and self-serve subscription",
+          "kind": "web_terms",
+          "url": "https://www.cloudflare.com/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+          "scope": "Workers AI product conditions",
+          "kind": "web_terms",
+          "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The October 1, 2026 release pairs Cloudflare/clef with the Workers AI listing for clef. The record covers the 27B backbone with Cloudflare’s decision head.",
+      "strengths": [
+        "Cloudflare publishes the checkpoint and schema processing code together.",
+        "Workers AI exposes the model for callers who prefer a hosted endpoint."
+      ],
+      "tradeoffs": [
+        "Local deployment requires the model-specific processor and decision head.",
+        "The caller supplies the answer choices. Scores do not provide free-form text generation."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.21
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/cloudflare/clef.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint and inference interface",
+          "url": "https://huggingface.co/Cloudflare/clef",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Cloudflare/clef/blob/171287b2571042abec9e7b99752aee58216b0ed0/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Cloudflare launch and model identity",
+          "url": "https://blog.cloudflare.com/clef-decision-models/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI model inventory",
+          "url": "https://developers.cloudflare.com/workers-ai/models/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Cloudflare/clef",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-cloudflare-clef-2",
+      "source_id": null,
+      "name": "Clef 2",
+      "developer": "Cloudflare",
+      "url": "https://huggingface.co/Cloudflare/clef-2",
+      "description": "Cloudflare’s second-generation decision model uses a Qwen4 backbone to return probabilities for allowed answers across text, images and structured data. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Clef 2",
+        "description": "Cloudflare’s second-generation decision model uses a Qwen4 backbone to return probabilities for allowed answers across text, images and structured data.",
+        "family": "clef",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Cloudflare/clef-2"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Cloudflare-Workers-AI-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The Clef 2 repository and its Qwen4-35B-A3B backbone each carry Apache 2.0. The account agreement and Workers AI terms apply to the managed route.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Clef 2 weights and supplied implementation",
+          "kind": "hub_blob",
+          "repo": "Cloudflare/clef-2",
+          "revision": "0fe0dd34811ce7402715d7f37ea48ae3147394df",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/LICENSE",
+          "immutable_url": "https://huggingface.co/Cloudflare/clef-2/resolve/0fe0dd34811ce7402715d7f37ea48ae3147394df/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Qwen4-35B-A3B backbone",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen4-35B-A3B",
+          "revision": "849378c8db0d4537b7c6731738147378729d8920",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/849378c8db0d4537b7c6731738147378729d8920/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+          "scope": "Cloudflare account and self-serve subscription",
+          "kind": "web_terms",
+          "url": "https://www.cloudflare.com/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+          "scope": "Workers AI product conditions",
+          "kind": "web_terms",
+          "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 11, 2026 release pairs Cloudflare/clef-2 with the Workers AI listing for clef-2. The record covers the 35B backbone with Cloudflare’s decision head.",
+      "strengths": [
+        "Cloudflare publishes the checkpoint and schema processing code together.",
+        "Workers AI exposes the model for callers who prefer a hosted endpoint."
+      ],
+      "tradeoffs": [
+        "Local deployment requires the model-specific processor and decision head.",
+        "The caller supplies the answer choices. Scores do not provide free-form text generation."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.21
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint and inference interface",
+          "url": "https://huggingface.co/Cloudflare/clef-2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Cloudflare launch and model identity",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI model inventory",
+          "url": "https://developers.cloudflare.com/workers-ai/models/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-cloudflare-clef-flash",
+      "source_id": "cloudflare/clef-flash",
+      "name": "Clef Flash",
+      "developer": "Cloudflare",
+      "url": "https://huggingface.co/Cloudflare/clef-flash",
+      "description": "Cloudflare’s smaller Clef checkpoint uses a 9B backbone to score typed questions about text and visual inputs. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Clef Flash",
+        "description": "Cloudflare's fast 9B open-weight decision model that returns probabilities for typed choice, score and yes/no questions about text or images",
+        "family": "clef-flash",
+        "release_date": "2026-10-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://blog.cloudflare.com/clef-decision-models/",
+            "type": "announcement"
+          },
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/Cloudflare/clef-flash",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/Cloudflare/clef-flash"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Cloudflare-Workers-AI-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The Clef Flash repository and its Qwen3.5 9B backbone each carry Apache 2.0. The account agreement and Workers AI terms apply to the managed route.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Clef Flash weights and supplied implementation",
+          "kind": "hub_blob",
+          "repo": "Cloudflare/clef-flash",
+          "revision": "22b75507981345858dd152fbd9a6f8c0c4068b0a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Cloudflare/clef-flash/blob/22b75507981345858dd152fbd9a6f8c0c4068b0a/LICENSE",
+          "immutable_url": "https://huggingface.co/Cloudflare/clef-flash/resolve/22b75507981345858dd152fbd9a6f8c0c4068b0a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Qwen3.5 9B backbone",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+          "scope": "Cloudflare account and self-serve subscription",
+          "kind": "web_terms",
+          "url": "https://www.cloudflare.com/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+          "scope": "Workers AI product conditions",
+          "kind": "web_terms",
+          "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The October 1, 2026 release pairs Cloudflare/clef-flash with the Workers AI listing for clef-flash. The record covers the 9B backbone with Cloudflare’s decision head.",
+      "strengths": [
+        "Cloudflare publishes the checkpoint and schema processing code together.",
+        "Workers AI exposes the model for callers who prefer a hosted endpoint."
+      ],
+      "tradeoffs": [
+        "Local deployment requires the model-specific processor and decision head.",
+        "The caller supplies the answer choices. Scores do not provide free-form text generation."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.31
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/cloudflare/clef-flash.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint and inference interface",
+          "url": "https://huggingface.co/Cloudflare/clef-flash",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Cloudflare/clef-flash/blob/22b75507981345858dd152fbd9a6f8c0c4068b0a/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Cloudflare launch and model identity",
+          "url": "https://blog.cloudflare.com/clef-decision-models/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI model inventory",
+          "url": "https://developers.cloudflare.com/workers-ai/models/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Cloudflare/clef-flash",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-cognition-swe-2-1",
       "source_id": null,
       "name": "SWE-2.1",
@@ -12739,6 +13236,318 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-cohere-cohere-transcribe-2-0",
+      "source_id": "cohere/cohere-transcribe-2.0",
+      "name": "Cohere Transcribe 2",
+      "developer": "Cohere",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "description": "Cohere’s 2B-parameter speech recognizer transcribes recordings in 14 languages with automatic language detection and word timestamps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Cohere Transcribe 2",
+        "description": "Open 2B speech recognition model with word timestamps and language detection across 14 languages",
+        "family": "cohere-transcribe",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Cohere-API-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Cohere identifies the weights as Apache 2.0 in its release table and model card. The checkpoint lacks a separate license file. The API is subject to Cohere’s service terms and usage policy.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Cohere’s license declaration for the cohere-transcribe-2.0 weights",
+          "kind": "web_terms",
+          "url": "https://docs.cohere.com/changelog/transcribe-2",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Cohere-API-Terms",
+          "scope": "Hosted API access and keys",
+          "kind": "web_terms",
+          "url": "https://cohere.com/terms-of-use",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cohere-API-Terms",
+          "scope": "Production service and customer applications",
+          "kind": "web_terms",
+          "url": "https://cohere.com/saas-agreement",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cohere-API-Terms",
+          "scope": "Use restrictions incorporated by the SaaS agreement",
+          "kind": "web_terms",
+          "url": "https://cohere.com/usage-policy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 7, 2026 release pairs the 2B checkpoint with the cohere-transcribe-2.0 API identifier. Nano and the earlier Arabic-specific model are separate releases.",
+      "strengths": [
+        "The weights support local transcription with Transformers or vLLM.",
+        "The Audio Transcriptions API exposes the same model by its own identifier."
+      ],
+      "tradeoffs": [
+        "Local use requires a compatible audio processing and inference stack.",
+        "Hosted transcription has file size limits and requires a Cohere API key."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.18
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/cohere/cohere-transcribe-2.0.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/blob/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Release table and API identifiers",
+          "url": "https://docs.cohere.com/changelog/transcribe-2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Transcription formats and limits",
+          "url": "https://docs.cohere.com/docs/transcribe",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "API key requirements",
+          "url": "https://docs.cohere.com/docs/going-live",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.cohere.com/changelog/transcribe-2",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-cohere-cohere-transcribe-2-0-nano",
+      "source_id": "cohere/cohere-transcribe-2.0-nano",
+      "name": "Cohere Transcribe 2 Nano",
+      "developer": "Cohere",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "description": "Cohere’s 450M-parameter speech recognizer produces timestamped text in 14 languages on smaller devices. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Cohere Transcribe 2 Nano",
+        "description": "Small 450M Transcribe 2 model with word timestamps for edge devices and high-volume transcription",
+        "family": "cohere-transcribe-nano",
+        "release_date": "2026-12-07",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Cohere-API-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Cohere identifies the weights as Apache 2.0 in its release table and model card. The checkpoint lacks a separate license file. The API is subject to Cohere’s service terms and usage policy.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Cohere’s license declaration for the cohere-transcribe-2.0-nano weights",
+          "kind": "web_terms",
+          "url": "https://docs.cohere.com/changelog/transcribe-2",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Cohere-API-Terms",
+          "scope": "Hosted API access and keys",
+          "kind": "web_terms",
+          "url": "https://cohere.com/terms-of-use",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cohere-API-Terms",
+          "scope": "Production service and customer applications",
+          "kind": "web_terms",
+          "url": "https://cohere.com/saas-agreement",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Cohere-API-Terms",
+          "scope": "Use restrictions incorporated by the SaaS agreement",
+          "kind": "web_terms",
+          "url": "https://cohere.com/usage-policy",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 7, 2026 release pairs the 450M Nano checkpoint with the cohere-transcribe-2.0-nano API identifier. The 2B release has a different checkpoint and API ID.",
+      "strengths": [
+        "The weights support local transcription with Transformers or vLLM.",
+        "The Audio Transcriptions API exposes the same model by its own identifier."
+      ],
+      "tradeoffs": [
+        "Local use requires a compatible audio processing and inference stack.",
+        "Hosted transcription has file size limits and requires a Cohere API key."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 9,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 8.28
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/cohere/cohere-transcribe-2.0-nano.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher checkpoint",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/blob/bb5db01cc62986c11ea68c7e141ca95a262cc35b/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Release table and API identifiers",
+          "url": "https://docs.cohere.com/changelog/transcribe-2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Transcription formats and limits",
+          "url": "https://docs.cohere.com/docs/transcribe",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "API key requirements",
+          "url": "https://docs.cohere.com/docs/going-live",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-cohere-command-a-03-2025",
@@ -24243,6 +25052,269 @@
       ],
       "metadata_verified_at": "2026-10-06",
       "verified_at": "2026-10-06"
+    },
+    {
+      "id": "model-ideogram-ideogram-4-6",
+      "source_id": null,
+      "name": "Ideogram 4.6",
+      "developer": "Ideogram",
+      "url": "https://ideogram.ai/models/4.6/",
+      "description": "Ideogram’s hosted image model generates images from text and edits existing images with the Generate and Precise Edit endpoints. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Ideogram 4.6",
+        "description": "Ideogram’s hosted image model generates images from text and edits existing images with the Generate and Precise Edit endpoints.",
+        "family": "ideogram",
+        "release_date": "2026-11-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Ideogram-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Developer API Agreement incorporates Ideogram’s platform terms and privacy policy. Its usage rules apply to the hosted service.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Ideogram-API-Terms",
+          "scope": "Developer integration and API access",
+          "kind": "web_terms",
+          "url": "https://ideogram.ai/legal/api-tos/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Ideogram-API-Terms",
+          "scope": "Incorporated platform terms",
+          "kind": "web_terms",
+          "url": "https://ideogram.ai/legal/tos/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Ideogram-API-Terms",
+          "scope": "Use restrictions",
+          "kind": "web_terms",
+          "url": "https://ideogram.ai/legal/usage-policy/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Ideogram-API-Terms",
+          "scope": "Privacy policy referenced by the API agreement",
+          "kind": "web_terms",
+          "url": "https://ideogram.ai/legal/privacy/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The November 19, 2026 release covers Ideogram’s hosted 4.6 model. The later 4.6 Dev checkpoint has its own agreement and lacks parts of the hosted editing pipeline.",
+      "strengths": [
+        "The publisher identifies both generation and editing routes.",
+        "Ideogram lists the launch date in its release history."
+      ],
+      "tradeoffs": [
+        "The hosted pipeline requires service access.",
+        "The API agreement lets the provider change the model and interface. No immutable deployment identifier is documented here."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5.5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 4.73
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Hosted model and API operations",
+          "url": "https://ideogram.ai/models/4.6/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dated model history",
+          "url": "https://ideogram.ai/features/about/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://ideogram.ai/models/4.6/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-ideogram-ideogram-4-6-dev",
+      "source_id": null,
+      "name": "Ideogram 4.6 Dev",
+      "developer": "Ideogram",
+      "url": "https://ideogram.ai/models/4.6-dev/",
+      "description": "Ideogram’s downloadable 9.3B image model edits images from text instructions and generates new images from prompts. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "image_generation_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Ideogram 4.6 Dev",
+        "description": "Ideogram’s downloadable 9.3B image model edits images from text instructions and generates new images from prompts.",
+        "family": "ideogram",
+        "release_date": "2026-12-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Ideogram 4.6 Non-Commercial",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Ideogram-4-6-Non-Commercial",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "Ideogram’s 4.6 agreement permits noncommercial use and limited commercial use below US$1 million in combined annual revenue, including affiliates. Commercial model hosting requires separate written permission. The usage policy applies to the weights. The code carries Apache 2.0, which Qwen also declares for the text encoder.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Ideogram-4-6-Non-Commercial",
+          "scope": "Weights, derivatives, use limits and eligible commercial use",
+          "kind": "web_terms",
+          "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Ideogram-4-6-Non-Commercial",
+          "scope": "Acceptable use rules incorporated by the model agreement",
+          "kind": "web_terms",
+          "url": "https://ideogram.ai/legal/usage-policy/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Inference code and magic-prompt implementation",
+          "kind": "web_terms",
+          "url": "https://github.com/ideogram-oss/ideogram4.6/blob/8d4685de27e2ba222dee8c757842c923f4cbb67d/LICENSE.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3-VL-8B-Instruct text encoder license declaration",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "This December 9, 2026 release covers the full-precision Dev checkpoint. FP8 and NF4 packages are quantizations of the same release. The hosted 4.6 service has a separate record.",
+      "strengths": [
+        "The model card specifies the components and memory requirements for local deployment.",
+        "The publisher provides a reference implementation and Diffusers support for the full-precision checkpoint."
+      ],
+      "tradeoffs": [
+        "Access to the weights requires accepting the model agreement.",
+        "The commercial exception has revenue, distribution and recordkeeping conditions."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7.5,
+        "artifact_availability": 7.5,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 7.16
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Release date and Dev model specifications",
+          "url": "https://ideogram.ai/models/4.6-dev/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Gated weights and packaging",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reference code and license boundaries",
+          "url": "https://github.com/ideogram-oss/ideogram4.6",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://ideogram.ai/models/4.6-dev/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-inclusionai-ling-3-0-flash",
@@ -37869,6 +38941,121 @@
       "verified_at": "2026-12-05"
     },
     {
+      "id": "model-nanbeige-nanbeige4-3-3b",
+      "source_id": null,
+      "name": "Nanbeige4.3-3B",
+      "developer": "Nanbeige LLM Lab",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "description": "Nanbeige’s compact language model combines a recurrent architecture with training from the larger Nanbeige4.3-33B teacher for reasoning and tool use. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Nanbeige4.3-3B",
+        "description": "Nanbeige’s compact language model combines a recurrent architecture with training from the larger Nanbeige4.3-33B teacher for reasoning and tool use.",
+        "family": "nanbeige",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Nanbeige declares Apache 2.0 in the checkpoint metadata. The reviewed repository revision contains no standalone license file.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Nanbeige’s Apache 2.0 declaration for its 3B checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/blob/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12/README.md",
+          "verified_at": "2026-12-13",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The record covers the 3B checkpoint uploaded on December 8, 2026. The 33B teacher, quantized files and speculative decoding packages are outside this record.",
+      "strengths": [
+        "The lab provides model files and tokenizer configuration in one repository.",
+        "The model card includes deployment examples for local inference."
+      ],
+      "tradeoffs": [
+        "The implementation depends on support for the model’s loop structure.",
+        "This review establishes the downloadable checkpoint only. The upload date does not establish the time of public announcement."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 3,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 7.13
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Official 3B weights",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/blob/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher upload history",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/commits/main",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
+    },
+    {
       "id": "model-nousresearch-hermes-4-405b",
       "source_id": "nousresearch/hermes-4-405b",
       "name": "Hermes 4 405B",
@@ -46011,6 +47198,153 @@
       ],
       "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-openai-gpt-6-3-astra",
+      "source_id": "openai/gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "description": "OpenAI’s reasoning model for coding, visual design and research accepts audio directly in the Responses API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GPT-6.3 Astra",
+        "description": "OpenAI's flagship reasoning model for complex coding, visual design, research and professional work, with native audio understanding.",
+        "family": "gpt-astra",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-05-18",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "OpenAI’s Services Agreement, Service Terms and Usage Policies govern direct API access. Amazon Bedrock has its own account and service terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Business and developer access to the OpenAI API",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "API-specific service conditions",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Permitted uses of OpenAI services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 11, 2026 release of gpt-6.3-astra covers the standard API model. Healthcare configurations and ChatGPT deployments are outside this review.",
+      "strengths": [
+        "OpenAI documents both Responses and Chat Completions access.",
+        "Amazon Bedrock lists a separate deployment of the December 11 release."
+      ],
+      "tradeoffs": [
+        "Both routes require a managed service. No downloadable checkpoint is offered.",
+        "The OpenAI model ID has no date suffix. Bedrock deployment identifiers depend on the requested region."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9.5,
+        "overall": 4.97
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/openai/gpt-6.3-astra.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model ID, inputs and supported endpoints",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "December 11 API release",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "GPT-6.3 Astra system card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Bedrock model and launch date",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "verified_at": "2026-12-13",
+          "research_confidence": "high",
+          "tier_term": "Critical",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Under our Preparedness Framework, GPT-6.3 Astra meets the Critical threshold for Cybersecurity capabilities and the High thresholds for Biological and Chemical capabilities and AI Self-Improvement.",
+          "content_sha256": "ec94a252711844114963b3e9f25206c5236990a126995a22b3c7fbe9010a889d"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-openai-gpt-audio",
@@ -54325,6 +55659,165 @@
       ],
       "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-thinkingmachines-inkling-2-mini-base",
+      "source_id": "thinkingmachines/inkling-2-mini-base",
+      "name": "Inkling 2 Mini Base",
+      "developer": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/",
+      "description": "The pretrained text and image checkpoint behind Inkling 2 Mini produces text completions for research and fine-tuning. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Inkling 2 Mini Base",
+        "description": "Pretrained Inkling 2 Mini base checkpoint for fine-tuning and research, without post-training",
+        "family": "inkling-mini-base",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 524288,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [
+          {
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+            "type": "model_card"
+          }
+        ],
+        "weights": [
+          {
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Thinking-Machines-Model-AUP",
+        "LicenseRef-Thinking-Machines-Service-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "verified",
+      "license_note": "The publisher links Apache 2.0 for the weights and applies its Model Acceptable Use Policy to the materials and derivatives. Tinker use carries separate service terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Apache 2.0 text linked from the published base checkpoint",
+          "kind": "web_terms",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Thinking-Machines-Model-AUP",
+          "scope": "Conditions on use of the model materials and modifications",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/model-acceptable-use-policy/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "license_id": "LicenseRef-Thinking-Machines-Service-Terms",
+          "scope": "Hosted sampling and fine-tuning on Tinker",
+          "kind": "web_terms",
+          "url": "https://thinkingmachines.ai/legal/terms/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "access_boundary": "The December 11 base checkpoint precedes the supervised and reinforcement learning stages used for Inkling 2 Mini. The assistant and the larger Small release have separate records.",
+      "strengths": [
+        "A pinned model card identifies the downloadable checkpoint.",
+        "Tinker provides raw completions and LoRA fine-tuning for the base model."
+      ],
+      "tradeoffs": [
+        "The checkpoint expects continuation prompts and lacks the assistant’s chat training.",
+        "The publisher’s model use policy applies even to self-hosted copies."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 8.04
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/7c19fb989181a3f7a75eb3bc9dc24829a3826098/models/thinkingmachines/inkling-2-mini-base.toml",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base model card and risk assessment",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Release and Tinker access",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned publisher model card",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/b733a3f3232b24bf3f8015d80ca16705d972d40a/README.md",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Tinker model catalog",
+          "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/",
+          "verified_at": "2026-12-13",
+          "research_confidence": "medium",
+          "tier_term": "material incremental risk beyond what is already available in the open-weight ecosystem",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "Across all areas, our analysis supports that Inkling 2 Mini Base is not likely to present material incremental risk beyond what is already available in the open-weight ecosystem.",
+          "content_sha256": "1ba081042ef326dbbfd61b367d2a7a1c514e5aca3d99053f133d7ad1658ae57f"
+        }
+      ],
+      "metadata_verified_at": "2026-12-13",
+      "verified_at": "2026-12-13"
     },
     {
       "id": "model-thinkingmachines-inkling-2-small",

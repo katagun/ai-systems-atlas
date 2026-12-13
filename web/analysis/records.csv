@@ -81,6 +81,7 @@ labs,lab-black-forest-labs,reviewed,Black Forest Labs,ai_company,,,2026-10-01
 labs,lab-booster-robotics,reviewed,Booster Robotics,ai_company,,,2026-10-07
 labs,lab-boston-dynamics,reviewed,Boston Dynamics,technology_company,,,2026-10-03
 labs,lab-bytedance,reviewed,ByteDance,technology_company,,,2026-09-25
+labs,lab-cloudflare,reviewed,Cloudflare,technology_company,,,2026-12-13
 labs,lab-cognition-ai,reviewed,Cognition AI,ai_company,,,2026-12-05
 labs,lab-cohere,reviewed,Cohere,ai_company,,,2026-10-03
 labs,lab-deep-robotics,reviewed,DEEP Robotics,ai_company,,,2026-10-07
@@ -96,6 +97,7 @@ labs,lab-hello-robot,reviewed,Hello Robot,ai_company,,,2026-10-03
 labs,lab-higgsfield-ai,reviewed,Higgsfield AI,ai_company,,,2026-10-03
 labs,lab-hugging-face,reviewed,Hugging Face,technology_company,,,2026-09-29
 labs,lab-ibm,reviewed,IBM,technology_company,,,2026-10-03
+labs,lab-ideogram,reviewed,Ideogram,ai_company,,,2026-12-13
 labs,lab-institute-of-foundation-models,reviewed,Institute of Foundation Models,public_research,,,2026-12-04
 labs,lab-kling-ai,reviewed,Kling AI,ai_company,,,2026-12-05
 labs,lab-kwaipilot,reviewed,Kwaipilot,ai_company,,,2026-10-14
@@ -112,6 +114,7 @@ labs,lab-moonshot-ai,reviewed,Moonshot AI,ai_company,,,2026-09-25
 labs,lab-motif-technologies,reviewed,Motif Technologies,ai_company,,,2026-09-25
 labs,lab-nace-ai,reviewed,Nace.AI,ai_company,,,2026-12-05
 labs,lab-naiveai,reviewed,NaiveAI,ai_company,,,2026-12-05
+labs,lab-nanbeige,reviewed,Nanbeige LLM Lab,ai_company,,,2026-12-13
 labs,lab-nous-research,reviewed,Nous Research,ai_company,,,2026-10-13
 labs,lab-nvidia,reviewed,NVIDIA,technology_company,,,2026-09-25
 labs,lab-one-x-technologies,reviewed,1X Technologies,ai_company,,,2026-10-03
@@ -181,14 +184,20 @@ models,model-aion-labs-aion-3-0-mini,imported_source,Aion-3.0-Mini,,,aion-labs/a
 models,model-aion-labs-aion-rp-llama-3-1-8b,imported_source,Aion-RP 1.0 (8B),,,aion-labs/aion-rp-llama-3.1-8b,
 models,model-aisingapore-gemma-sea-lion-v4-27b-it,reviewed,Gemma-SEA-LION-v4-27B-IT,multimodal_language_model,,aisingapore/gemma-sea-lion-v4-27b-it,2026-12-04
 models,model-aleph-alpha-kolibri-1,reviewed,Kolibri 1,language_model,,,2026-12-04
+models,model-alibaba-decision-model,imported_source,Decision Model,,,alibaba/decision-model,
 models,model-alibaba-gte-large-en-v1-5,imported_source,GTE Large EN v1.5,,,alibaba/gte-large-en-v1.5,
 models,model-alibaba-happyhorse-1-0,imported_source,HappyHorse-1.0,,,alibaba/happyhorse-1.0,
 models,model-alibaba-happyhorse-1-1,imported_source,HappyHorse-1.1,,,alibaba/happyhorse-1.1,
+models,model-alibaba-happywan,imported_source,HappyWan,,,alibaba/happywan,
+models,model-alibaba-happywan-prime,imported_source,HappyWan Prime,,,alibaba/happywan-prime,
 models,model-alibaba-qwen-audio-3-0-asr-flash,imported_source,Qwen-Audio-3.0-ASR Flash,,,alibaba/qwen-audio-3.0-asr-flash,
+models,model-alibaba-qwen-audio-3-0-asr-flash-filetrans,imported_source,Qwen-Audio-3.0-ASR Flash Filetrans,,,alibaba/qwen-audio-3.0-asr-flash-filetrans,
 models,model-alibaba-qwen-audio-3-0-tts-flash,imported_source,Qwen-Audio-3.0-TTS Flash,,,alibaba/qwen-audio-3.0-tts-flash,
 models,model-alibaba-qwen-audio-3-0-tts-plus,imported_source,Qwen-Audio-3.0-TTS Plus,,,alibaba/qwen-audio-3.0-tts-plus,
 models,model-alibaba-qwen-audio-3-1-asr-flash,imported_source,Qwen-Audio-3.1-ASR Flash,,,alibaba/qwen-audio-3.1-asr-flash,
+models,model-alibaba-qwen-audio-3-1-asr-flash-filetrans,imported_source,Qwen-Audio-3.1-ASR Flash Filetrans,,,alibaba/qwen-audio-3.1-asr-flash-filetrans,
 models,model-alibaba-qwen-audio-3-1-tts-flash,imported_source,Qwen-Audio-3.1-TTS Flash,,,alibaba/qwen-audio-3.1-tts-flash,
+models,model-alibaba-qwen-audio-3-1-tts-next,imported_source,Qwen-Audio-3.1-TTS Next,,,alibaba/qwen-audio-3.1-tts-next,
 models,model-alibaba-qwen-audio-3-1-tts-plus,imported_source,Qwen-Audio-3.1-TTS Plus,,,alibaba/qwen-audio-3.1-tts-plus,
 models,model-alibaba-qwen-flash,imported_source,Qwen Flash,,,alibaba/qwen-flash,
 models,model-alibaba-qwen-image,imported_source,Qwen-Image,,,alibaba/qwen-image,
@@ -347,6 +356,8 @@ models,model-arcee-ai-trinity-large-preview,reviewed,Trinity Large Preview,langu
 models,model-arcee-ai-trinity-large-thinking,reviewed,Trinity Large Thinking,language_model,,arcee-ai/trinity-large-thinking,2026-09-18
 models,model-arcee-ai-trinity-mini,reviewed,Trinity Mini,language_model,,arcee-ai/trinity-mini,2026-09-18
 models,model-arcee-ai-trinity-nano-preview,reviewed,Trinity Nano Preview,language_model,,arcee-ai/trinity-nano-preview,2026-09-18
+models,model-assemblyai-assemblyai-tts-1,imported_source,AssemblyAI-TTS-1,,,assemblyai/assemblyai-tts-1,
+models,model-assemblyai-assemblyai-tts-1-1,imported_source,AssemblyAI-TTS-1.1,,,assemblyai/assemblyai-tts-1-1,
 models,model-assemblyai-universal-3-5-pro,imported_source,Universal-3.5 Pro,,,assemblyai/universal-3-5-pro,
 models,model-assemblyai-universal-3-6-pro,imported_source,Universal-3.6 Pro,,,assemblyai/universal-3-6-pro,
 models,model-assemblyai-universal-3-pro,imported_source,Universal-3 Pro,,,assemblyai/universal-3-pro,
@@ -355,6 +366,7 @@ models,model-baai-bge-en-icl,imported_source,BGE EN ICL,,,baai/bge-en-icl,
 models,model-baai-bge-large-en-v1-5,imported_source,BGE Large EN v1.5,,,baai/bge-large-en-v1.5,
 models,model-baai-bge-m3,reviewed,BGE M3,embedding_model,,baai/bge-m3,2026-12-04
 models,model-baai-bge-multilingual-gemma2,imported_source,BGE Multilingual Gemma2,,,baai/bge-multilingual-gemma2,
+models,model-baai-bge-reranker-base,imported_source,BGE Reranker Base,,,baai/bge-reranker-base,
 models,model-baai-bge-reranker-v2-m3,imported_source,BGE Reranker V2 M3,,,baai/bge-reranker-v2-m3,
 models,model-baai-bge-small-en-v1-5,imported_source,BGE Small EN v1.5,,,baai/bge-small-en-v1.5,
 models,model-baichuan-baichuan-m2-32b,imported_source,Baichuan M2 32B,,,baichuan/baichuan-m2-32b,
@@ -379,6 +391,7 @@ models,model-black-forest-labs-flux-2-klein-9b,imported_source,FLUX.2 [klein] 9B
 models,model-black-forest-labs-flux-2-max,imported_source,FLUX.2 [max],,,black-forest-labs/flux-2-max,
 models,model-black-forest-labs-flux-2-pro,imported_source,FLUX.2 [pro],,,black-forest-labs/flux-2-pro,
 models,model-black-forest-labs-flux-3-1-image,reviewed,FLUX 3.1 Image,image_generation_model,,black-forest-labs/flux-3.1-image,2026-12-04
+models,model-black-forest-labs-flux-3-1-video,imported_source,FLUX 3.1 Video,,,black-forest-labs/flux-3.1-video,
 models,model-black-forest-labs-flux-3-image,imported_source,FLUX 3 Image,,,black-forest-labs/flux-3-image,
 models,model-black-forest-labs-flux-3-image-klein,imported_source,FLUX 3 Image Klein,,,black-forest-labs/flux-3-image-klein,
 models,model-black-forest-labs-flux-3-video,imported_source,FLUX 3 Video,,,black-forest-labs/flux-3-video,
@@ -423,8 +436,9 @@ models,model-bytedance-seed-ui-tars-1-5-7b,reviewed,UI-TARS-1.5-7B,multimodal_la
 models,model-canopylabs-orpheus-3b-0-1-ft,imported_source,Orpheus 3B,,,canopylabs/orpheus-3b-0.1-ft,
 models,model-canopylabs-orpheus-arabic-saudi,imported_source,Orpheus Arabic Saudi,,,canopylabs/orpheus-arabic-saudi,
 models,model-canopylabs-orpheus-v1-english,imported_source,Orpheus V1 English,,,canopylabs/orpheus-v1-english,
-models,model-cloudflare-clef,imported_source,Clef,,,cloudflare/clef,
-models,model-cloudflare-clef-flash,imported_source,Clef Flash,,,cloudflare/clef-flash,
+models,model-cloudflare-clef,reviewed,Clef,judgment_model,,cloudflare/clef,2026-12-13
+models,model-cloudflare-clef-2,reviewed,Clef 2,judgment_model,,,2026-12-13
+models,model-cloudflare-clef-flash,reviewed,Clef Flash,judgment_model,,cloudflare/clef-flash,2026-12-13
 models,model-cognition-swe-2-1,reviewed,SWE-2.1,language_model,,,2026-12-05
 models,model-cognitivecomputations-dolphin-mistral-24b-venice-edition,imported_source,Uncensored,,,cognitivecomputations/dolphin-mistral-24b-venice-edition,
 models,model-cohere-c4ai-aya-expanse-32b,reviewed,Aya Expanse 32B,language_model,,cohere/c4ai-aya-expanse-32b,2026-09-16
@@ -432,6 +446,8 @@ models,model-cohere-c4ai-aya-expanse-8b,reviewed,Aya Expanse 8B,language_model,,
 models,model-cohere-c4ai-aya-vision-32b,reviewed,Aya Vision 32B,multimodal_language_model,,cohere/c4ai-aya-vision-32b,2026-09-16
 models,model-cohere-c4ai-aya-vision-8b,reviewed,Aya Vision 8B,multimodal_language_model,,cohere/c4ai-aya-vision-8b,2026-09-16
 models,model-cohere-cohere-transcribe-03-2026,imported_source,Cohere Transcribe,,,cohere/cohere-transcribe-03-2026,
+models,model-cohere-cohere-transcribe-2-0,reviewed,Cohere Transcribe 2,multimodal_language_model,,cohere/cohere-transcribe-2.0,2026-12-13
+models,model-cohere-cohere-transcribe-2-0-nano,reviewed,Cohere Transcribe 2 Nano,multimodal_language_model,,cohere/cohere-transcribe-2.0-nano,2026-12-13
 models,model-cohere-cohere-transcribe-arabic-07-2026,imported_source,Cohere Transcribe Arabic,,,cohere/cohere-transcribe-arabic-07-2026,
 models,model-cohere-command-a,imported_source,Command A,,,cohere/command-a,
 models,model-cohere-command-a-03-2025,reviewed,Command A,language_model,,cohere/command-a-03-2025,2026-09-11
@@ -463,6 +479,7 @@ models,model-cohere-tiny-aya-earth,imported_source,Tiny Aya Earth,,,cohere/tiny-
 models,model-cohere-tiny-aya-fire,imported_source,Tiny Aya Fire,,,cohere/tiny-aya-fire,
 models,model-cohere-tiny-aya-global,imported_source,Tiny Aya Global,,,cohere/tiny-aya-global,
 models,model-cohere-tiny-aya-water,imported_source,Tiny Aya Water,,,cohere/tiny-aya-water,
+models,model-deepgram-aura-1,imported_source,Aura-1,,,deepgram/aura-1,
 models,model-deepgram-aura-2,imported_source,Aura-2,,,deepgram/aura-2,
 models,model-deepgram-flux-tts,imported_source,Flux TTS,,,deepgram/flux-tts,
 models,model-deepgram-nova-3,imported_source,Nova-3,,,deepgram/nova-3,
@@ -527,6 +544,7 @@ models,model-fish-audio-transcribe-1,imported_source,Transcribe 1,,,fish-audio/t
 models,model-fish-audio-transcribe-1-pro,imported_source,Transcribe 1 Pro,,,fish-audio/transcribe-1-pro,
 models,model-fish-audio-transcribe-2-pro,reviewed,Fish Audio Transcribe 2 Pro,multimodal_language_model,,,2026-12-06
 models,model-fish-audio-transcribe-stream-2,reviewed,Fish Audio Transcribe Stream 2,multimodal_language_model,,,2026-12-06
+models,model-gnani-evon-v3-5,imported_source,Evon v3.5,,,gnani/evon-v3.5,
 models,model-google-chirp-3,imported_source,Chirp 3,,,google/chirp-3,
 models,model-google-deep-research-max-preview-04-2026,reviewed,Deep Research Max Preview,multimodal_language_model,,google/deep-research-max-preview-04-2026,2026-09-18
 models,model-google-deep-research-preview-04-2026,reviewed,Gemini Deep Research Preview,multimodal_language_model,,google/deep-research-preview-04-2026,2026-09-18
@@ -585,12 +603,15 @@ models,model-google-gemini-embedding-2-preview,imported_source,Gemini Embedding 
 models,model-google-gemini-flash-latest,imported_source,Gemini Flash Latest,,,google/gemini-flash-latest,
 models,model-google-gemini-flash-lite-latest,imported_source,Gemini Flash-Lite Latest,,,google/gemini-flash-lite-latest,
 models,model-google-gemini-nano-banana-2-1,imported_source,Nano Banana 2.1,,,google/gemini-nano-banana-2.1,
+models,model-google-gemini-nano-banana-3,imported_source,Nano Banana 3,,,google/gemini-nano-banana-3,
 models,model-google-gemini-omni-1-1-flash,imported_source,Gemini Omni 1.1 Flash,,,google/gemini-omni-1.1-flash,
 models,model-google-gemini-omni-1-2-flash,imported_source,Gemini Omni 1.2 Flash,,,google/gemini-omni-1.2-flash,
 models,model-google-gemini-omni-flash-preview,imported_source,Gemini Omni Flash Preview,,,google/gemini-omni-flash-preview,
 models,model-google-gemini-robotics-er-1-6-preview,reviewed,Gemini Robotics-ER 1.6 Preview,multimodal_language_model,,google/gemini-robotics-er-1.6-preview,2026-09-18
 models,model-google-gemini-robotics-er-2-preview,imported_source,Gemini Robotics-ER 2 Preview,,,google/gemini-robotics-er-2-preview,
 models,model-google-gemini-robotics-er-2-streaming-preview,imported_source,Gemini Robotics-ER 2 Streaming Preview,,,google/gemini-robotics-er-2-streaming-preview,
+models,model-google-gemini-transcribe-1,imported_source,Gemini Transcribe 1,,,google/gemini-transcribe-1,
+models,model-google-gemini-transcribe-live-1,imported_source,Gemini Transcribe Live 1,,,google/gemini-transcribe-live-1,
 models,model-google-gemma-2-27b-it,reviewed,Gemma 2 27B IT,language_model,,,2026-10-06
 models,model-google-gemma-2-2b-it,imported_source,Gemma 2 2B IT,,,google/gemma-2-2b-it,
 models,model-google-gemma-3-12b-it,reviewed,Gemma 3 12B IT,multimodal_language_model,,google/gemma-3-12b-it,2026-09-18
@@ -631,8 +652,11 @@ models,model-ibm-granite-4-h-micro,reviewed,Granite-4.0-H-Micro,language_model,,
 models,model-ibm-granite-4-h-small,reviewed,Granite-4.0-H-Small,language_model,,ibm/granite-4-h-small,2026-09-11
 models,model-ibm-granite-docling-v2-2b,reviewed,Granite Docling V2 2B,multimodal_language_model,,,2026-12-05
 models,model-ibm-granite-docling-v2-500m,reviewed,Granite Docling V2 500M,multimodal_language_model,,,2026-12-05
+models,model-ibm-granite-embedding-278m-multilingual,imported_source,Granite Embedding 278M Multilingual,,,ibm/granite-embedding-278m-multilingual,
 models,model-ibm-granite-embedding-748m-vision-r2,reviewed,Granite Embedding 748M Vision R2,embedding_model,,,2026-12-05
 models,model-ibm-granite-vision-5-0-4b,reviewed,Granite Vision 5.0 4B,multimodal_language_model,,,2026-12-05
+models,model-ideogram-ideogram-4-6,reviewed,Ideogram 4.6,image_generation_model,,,2026-12-13
+models,model-ideogram-ideogram-4-6-dev,reviewed,Ideogram 4.6 Dev,image_generation_model,,,2026-12-13
 models,model-ifm-jais-3-0-9b,reviewed,Jais 3 0.9B,language_model,,,2026-12-04
 models,model-ifm-jais-3-3-7b,reviewed,Jais 3 3.7B,language_model,,,2026-12-04
 models,model-ifm-jais-3-32b,reviewed,Jais 3 32B,language_model,,,2026-12-04
@@ -650,6 +674,7 @@ models,model-inception-mercury-2-5,imported_source,Mercury 2.5,,,inception/mercu
 models,model-inception-mercury-3,imported_source,Mercury 3,,,inception/mercury-3,
 models,model-inception-mercury-decide,imported_source,Mercury Decide,,,inception/mercury-decide,
 models,model-inception-mercury-edit-2,imported_source,Mercury Edit 2,,,inception/mercury-edit-2,
+models,model-inclusionai-ling-2-6-flash,imported_source,Ling 2.6 Flash,,,inclusionai/ling-2.6-flash,
 models,model-inclusionai-ling-3-0-flash,reviewed,Ling-3.0-flash,language_model,,,2026-12-04
 models,model-inclusionai-ling-3-0-flash-fin,reviewed,Ling-3.0-flash-Fin,language_model,,inclusionai/ling-3.0-flash-fin,2026-12-04
 models,model-inclusionai-ling-3-0-flash-sante,imported_source,Ling 3.0 Flash Sante,,,inclusionai/ling-3.0-flash-sante,
@@ -657,10 +682,12 @@ models,model-inclusionai-ling-3-0-flash-vl,reviewed,Ling-3.0-flash-VL,multimodal
 models,model-inclusionai-ling-3-0-tiny,imported_source,Ling 3.0 Tiny,,,inclusionai/ling-3.0-tiny,
 models,model-inclusionai-ling-3-1-flash,imported_source,Ling 3.1 Flash,,,inclusionai/ling-3.1-flash,
 models,model-inclusionai-ling-3-1-flash-1019,imported_source,Ling 3.1 Flash 1019,,,inclusionai/ling-3.1-flash-1019,
+models,model-inclusionai-ling-3-2-air,imported_source,Ling 3.2 Air,,,inclusionai/ling-3.2-air,
 models,model-inclusionai-ling-3-2-flash,imported_source,Ling 3.2 Flash,,,inclusionai/ling-3.2-flash,
 models,model-inclusionai-lingsante-3-1-air-vl,imported_source,LingSante 3.1 Air VL,,,inclusionai/lingsante-3.1-air-vl,
 models,model-inclusionai-ming-image-0-1-design,imported_source,Ming Image 0.1 Design,,,inclusionai/ming-image-0.1-design,
 models,model-inclusionai-ming-image-0-1-design-layer,imported_source,Ming Image 0.1 Design Layer,,,inclusionai/ming-image-0.1-design-layer,
+models,model-inclusionai-ring-2-6-1t,imported_source,Ring 2.6 1T,,,inclusionai/ring-2.6-1t,
 models,model-inference-net-schematron-v2-small,imported_source,Schematron V2 Small,,,inference-net/schematron-v2-small,
 models,model-inference-net-schematron-v2-turbo,imported_source,Schematron V2 Turbo,,,inference-net/schematron-v2-turbo,
 models,model-internlm-internlm3-8b-instruct,reviewed,InternLM3 8B Instruct,language_model,,,2026-12-04
@@ -703,6 +730,7 @@ models,model-liquid-d1,imported_source,Liquid d1,,,liquid/d1,
 models,model-liquid-lfm2-24b-a2b,imported_source,LFM2 24B A2B,,,liquid/lfm2-24b-a2b,
 models,model-liquid-lfm2-5-24b-a2b,imported_source,LFM2.5-24B-A2B,,,liquid/lfm2.5-24b-a2b,
 models,model-liquid-lfm2-5-embedding-350m,imported_source,LFM2.5-Embedding-350M,,,liquid/lfm2.5-embedding-350m,
+models,model-liquid-lfm3-1-7b,imported_source,LFM3-1.7B,,,liquid/lfm3-1.7b,
 models,model-liquidai-d1-2b,reviewed,d1-2B,judgment_model,,,2026-12-05
 models,model-liquidai-d1-omni-2b,reviewed,d1-Omni-2B,judgment_model,,,2026-12-05
 models,model-liquidai-lfm2-5-2-6b,reviewed,LFM2.5-2.6B,language_model,,,2026-12-04
@@ -736,6 +764,7 @@ models,model-meta-llama-guard-4-12b,reviewed,Llama-Guard-4-12B,judgment_model,,,
 models,model-meta-llama-prompt-guard-2-22m,imported_source,Llama Prompt Guard 2 22M,,,meta/llama-prompt-guard-2-22m,
 models,model-meta-llama-prompt-guard-2-86m,imported_source,Llama Prompt Guard 2 86M,,,meta/llama-prompt-guard-2-86m,
 models,model-meta-muse-ember-1-0,reviewed,Muse Ember,multimodal_language_model,,meta/muse-ember-1.0,2026-12-05
+models,model-meta-muse-ember-1-1,imported_source,Muse Ember 1.1,,,meta/muse-ember-1.1,
 models,model-meta-muse-glimmer-30b,reviewed,Muse Glimmer 30B,multimodal_language_model,,meta/muse-glimmer-30b,2026-09-18
 models,model-meta-muse-image-1-0,imported_source,Muse Image,,,meta/muse-image-1.0,
 models,model-meta-muse-spark-1-1,reviewed,Muse Spark 1.1,multimodal_language_model,,meta/muse-spark-1.1,2026-09-18
@@ -785,6 +814,7 @@ models,model-minimax-minimax-h3-image,imported_source,MiniMax H3 Image,,,minimax
 models,model-minimax-minimax-h3-image-highspeed,imported_source,MiniMax H3 Image Highspeed,,,minimax/MiniMax-H3-Image-Highspeed,
 models,model-minimax-minimax-h3-lite,imported_source,MiniMax H3 Lite,,,minimax/MiniMax-H3-Lite,
 models,model-minimax-minimax-h3-max,imported_source,MiniMax H3 Max,,,minimax/MiniMax-H3-Max,
+models,model-minimax-minimax-h3-max-turbo,imported_source,MiniMax H3 Max Turbo,,,minimax/MiniMax-H3-Max-Turbo,
 models,model-minimax-minimax-hailuo-02,imported_source,Hailuo 02,,,minimax/MiniMax-Hailuo-02,
 models,model-minimax-minimax-hailuo-2-3,imported_source,Hailuo 2.3,,,minimax/MiniMax-Hailuo-2.3,
 models,model-minimax-minimax-hailuo-2-3-fast,imported_source,Hailuo 2.3 Fast,,,minimax/MiniMax-Hailuo-2.3-Fast,
@@ -801,7 +831,7 @@ models,model-minimax-minimax-m3,reviewed,MiniMax-M3,multimodal_language_model,,m
 models,model-minimax-minimax-m3-1-flash,imported_source,MiniMax-M3.1-Flash,,,minimax/MiniMax-M3.1-Flash,
 models,model-minimax-minimax-m3-1-flash-preview,imported_source,MiniMax-M3.1-Flash-Preview,,,minimax/MiniMax-M3.1-Flash-Preview,
 models,model-minimax-minimax-m4,reviewed,MiniMax M4,multimodal_language_model,,minimax/MiniMax-M4,2026-12-04
-models,model-minimax-minimax-text-01,imported_source,MiniMax Text 01 (MiniMax),,,minimax/MiniMax-Text-01,
+models,model-minimax-minimax-text-01,imported_source,MiniMax-Text-01,,,minimax/MiniMax-Text-01,
 models,model-minimax-speech-02-hd,imported_source,Speech 02 HD,,,minimax/speech-02-hd,
 models,model-minimax-speech-02-turbo,imported_source,Speech 02 Turbo,,,minimax/speech-02-turbo,
 models,model-minimax-speech-2-6-hd,imported_source,Speech 2.6 HD,,,minimax/speech-2.6-hd,
@@ -846,6 +876,7 @@ models,model-mistral-mistral-medium-latest,imported_source,Mistral Medium (lates
 models,model-mistral-mistral-moderation-2603,imported_source,Mistral Moderation 26.03,,,mistral/mistral-moderation-2603,
 models,model-mistral-mistral-multimodal-embed-1b,reviewed,Clipstral,embedding_model,,,2026-12-05
 models,model-mistral-mistral-nemo,reviewed,Mistral Nemo,language_model,,mistral/mistral-nemo,2026-09-18
+models,model-mistral-mistral-ocr-2505,imported_source,Mistral OCR 2,,,mistral/mistral-ocr-2505,
 models,model-mistral-mistral-ocr-2512,imported_source,Mistral OCR 3,,,mistral/mistral-ocr-2512,
 models,model-mistral-mistral-ocr-4-1,imported_source,Mistral OCR 4.1,,,mistral/mistral-ocr-4-1,
 models,model-mistral-mistral-saba,imported_source,Saba,,,mistral/mistral-saba,
@@ -889,14 +920,17 @@ models,model-moonshotai-kimi-k3-1-pro,reviewed,Kimi K3.1 Pro,multimodal_language
 models,model-moonshotai-kimi-k3-1-pro-highspeed,imported_source,Kimi K3.1 Pro Highspeed,,,moonshotai/kimi-k3.1-pro-highspeed,
 models,model-morph-morph-v3-fast,imported_source,Morph V3 Fast,,,morph/morph-v3-fast,
 models,model-morph-morph-v3-large,imported_source,Morph V3 Large,,,morph/morph-v3-large,
+models,model-morph-prism-text,imported_source,Prism,,,morph/prism-text,
 models,model-morph-reflex,imported_source,Reflex,,,morph/reflex,
 models,model-motif-technologies-motif-3,reviewed,Motif 3,language_model,,motif-technologies/motif-3,2026-12-04
 models,model-nace-ai-drex-max,imported_source,Drex Max,,,nace-ai/drex-max,
 models,model-nace-ai-drex-max-finance,imported_source,Drex Max Finance,,,nace-ai/drex-max-finance,
 models,model-nace-ai-drex-max-v1-2,reviewed,Drex Max v1.2,judgment_model,,,2026-12-05
+models,model-nace-ai-drex-max-v2,imported_source,Drex Max v2,,,nace-ai/drex-max-v2,
 models,model-nace-ai-drex-v1-5,imported_source,Drex 1.5,,,nace-ai/drex-v1.5,
 models,model-nace-ai-drex-v2-0,imported_source,Drex 2.0,,,nace-ai/drex-v2.0,
 models,model-naiveai-naive-n0-5-flash,reviewed,Naive-N0.5-Flash,language_model,,,2026-12-05
+models,model-nanbeige-nanbeige4-3-3b,reviewed,Nanbeige4.3-3B,language_model,,,2026-12-13
 models,model-nex-agi-nex-n2-pro,imported_source,Nex-N2-Pro,,,nex-agi/nex-n2-pro,
 models,model-nomic-ai-nomic-embed-text-v1,imported_source,Nomic Embed Text v1,,,nomic-ai/nomic-embed-text-v1,
 models,model-nomic-ai-nomic-embed-text-v1-5,imported_source,Nomic Embed Text v1.5,,,nomic-ai/nomic-embed-text-v1.5,
@@ -994,15 +1028,19 @@ models,model-openai-gpt-5-search-api,imported_source,GPT-5 Search API,,,openai/g
 models,model-openai-gpt-6-1-sol,reviewed,GPT-6.1 Sol,multimodal_language_model,,openai/gpt-6.1-sol,2026-10-06
 models,model-openai-gpt-6-1-sol-healthcare,imported_source,GPT-6.1 Sol Healthcare,,,openai/gpt-6.1-sol-healthcare,
 models,model-openai-gpt-6-1-terra,imported_source,GPT-6.1 Terra,,,openai/gpt-6.1-terra,
+models,model-openai-gpt-6-1-terra-healthcare,imported_source,GPT-6.1 Terra Healthcare,,,openai/gpt-6.1-terra-healthcare,
 models,model-openai-gpt-6-2-astra,reviewed,GPT-6.2 Astra,multimodal_language_model,,openai/gpt-6.2-astra,2026-12-04
 models,model-openai-gpt-6-2-astra-healthcare,imported_source,GPT-6.2 Astra Healthcare,,,openai/gpt-6.2-astra-healthcare,
 models,model-openai-gpt-6-2-sol,reviewed,GPT-6.2 Sol,multimodal_language_model,,openai/gpt-6.2-sol,2026-12-04
 models,model-openai-gpt-6-2-sol-healthcare,imported_source,GPT-6.2 Sol Healthcare,,,openai/gpt-6.2-sol-healthcare,
+models,model-openai-gpt-6-3-astra,reviewed,GPT-6.3 Astra,multimodal_language_model,,openai/gpt-6.3-astra,2026-12-13
+models,model-openai-gpt-6-3-astra-healthcare,imported_source,GPT-6.3 Astra Healthcare,,,openai/gpt-6.3-astra-healthcare,
 models,model-openai-gpt-6-astra,reviewed,GPT-6 Astra,multimodal_language_model,,openai/gpt-6-astra,2026-09-11
 models,model-openai-gpt-6-astra-fast,imported_source,GPT-6 Astra (Fast),,,openai/gpt-6-astra-fast,
 models,model-openai-gpt-6-astra-healthcare,imported_source,GPT-6 Astra Healthcare,,,openai/gpt-6-astra-healthcare,
 models,model-openai-gpt-6-cyber,imported_source,GPT-6 Cyber,,,openai/gpt-6-cyber,
 models,model-openai-gpt-6-luna,reviewed,GPT-6 Luna,multimodal_language_model,,openai/gpt-6-luna,2026-10-06
+models,model-openai-gpt-6-luna-healthcare,imported_source,GPT-6 Luna Healthcare,,,openai/gpt-6-luna-healthcare,
 models,model-openai-gpt-6-sol,reviewed,GPT-6 Sol,multimodal_language_model,,openai/gpt-6-sol,2026-10-06
 models,model-openai-gpt-audio,reviewed,GPT-Audio,multimodal_language_model,,,2026-12-04
 models,model-openai-gpt-audio-1-5,imported_source,GPT-Audio-1.5,,,openai/gpt-audio-1.5,
@@ -1113,6 +1151,7 @@ models,model-recraft-recraft-v4-styles-pro-vector,imported_source,Recraft V4 Sty
 models,model-recraft-recraft-v4-styles-vector,imported_source,Recraft V4 Styles Vector,,,recraft/recraft-v4-styles-vector,
 models,model-recraft-recraft-v4-vector,imported_source,Recraft V4 Vector,,,recraft/recraft-v4-vector,
 models,model-recursive-flint,reviewed,Flint,language_model,,recursive/flint,2026-12-04
+models,model-recursive-flint-v1-1,imported_source,Flint 1.1,,,recursive/flint-v1.1,
 models,model-reflection-beam,reviewed,Beam,language_model,,reflection/beam-1.0-501b-a23b,2026-12-02
 models,model-rekaai-reka-edge,imported_source,Reka Edge,,,rekaai/reka-edge,
 models,model-rekaai-reka-flash-3,reviewed,Reka Flash 3,language_model,,rekaai/reka-flash-3,2026-10-14
@@ -1155,9 +1194,26 @@ models,model-shibing624-text2vec-base-chinese,imported_source,text2vec-base-chin
 models,model-soket-ai-eka-1,reviewed,EKA-1,language_model,,,2026-12-06
 models,model-sourceful-riverflow-v2-5-fast,imported_source,Riverflow 2.5 Fast,,,sourceful/riverflow-v2.5-fast,
 models,model-sourceful-riverflow-v2-5-pro,imported_source,Riverflow 2.5 Pro,,,sourceful/riverflow-v2.5-pro,
+models,model-sourceful-riverflow-v2-6-pro,imported_source,Riverflow 2.6 Pro,,,sourceful/riverflow-v2.6-pro,
 models,model-sourceful-riverflow-v2-fast,imported_source,Riverflow 2.0 Fast,,,sourceful/riverflow-v2-fast,
 models,model-sourceful-riverflow-v2-pro,imported_source,Riverflow 2.0 Pro,,,sourceful/riverflow-v2-pro,
+models,model-stabilityai-stable-diffusion-3-5-large,imported_source,Stable Diffusion 3.5 Large,,,stabilityai/stable-diffusion-3.5-large,
 models,model-stabilityai-stable-diffusion-xl-base-1-0,imported_source,Stable Diffusion XL Base 1.0,,,stabilityai/stable-diffusion-xl-base-1.0,
+models,model-stabilityai-stable-image-conservative-upscale,imported_source,Stable Image Conservative Upscale,,,stabilityai/stable-image-conservative-upscale,
+models,model-stabilityai-stable-image-control-sketch,imported_source,Stable Image Control Sketch,,,stabilityai/stable-image-control-sketch,
+models,model-stabilityai-stable-image-control-structure,imported_source,Stable Image Control Structure,,,stabilityai/stable-image-control-structure,
+models,model-stabilityai-stable-image-core,imported_source,Stable Image Core,,,stabilityai/stable-image-core,
+models,model-stabilityai-stable-image-creative-upscale,imported_source,Stable Image Creative Upscale,,,stabilityai/stable-image-creative-upscale,
+models,model-stabilityai-stable-image-erase-object,imported_source,Stable Image Erase Object,,,stabilityai/stable-image-erase-object,
+models,model-stabilityai-stable-image-fast-upscale,imported_source,Stable Image Fast Upscale,,,stabilityai/stable-image-fast-upscale,
+models,model-stabilityai-stable-image-inpaint,imported_source,Stable Image Inpaint,,,stabilityai/stable-image-inpaint,
+models,model-stabilityai-stable-image-outpaint,imported_source,Stable Image Outpaint,,,stabilityai/stable-image-outpaint,
+models,model-stabilityai-stable-image-remove-background,imported_source,Stable Image Remove Background,,,stabilityai/stable-image-remove-background,
+models,model-stabilityai-stable-image-search-and-recolor,imported_source,Stable Image Search and Recolor,,,stabilityai/stable-image-search-and-recolor,
+models,model-stabilityai-stable-image-search-and-replace,imported_source,Stable Image Search and Replace,,,stabilityai/stable-image-search-and-replace,
+models,model-stabilityai-stable-image-style-guide,imported_source,Stable Image Style Guide,,,stabilityai/stable-image-style-guide,
+models,model-stabilityai-stable-image-style-transfer,imported_source,Stable Image Style Transfer,,,stabilityai/stable-image-style-transfer,
+models,model-stabilityai-stable-image-ultra,imported_source,Stable Image Ultra,,,stabilityai/stable-image-ultra,
 models,model-stepfun-step-1o-turbo-vision,imported_source,Step-1o Turbo Vision,,,stepfun/step-1o-turbo-vision,
 models,model-stepfun-step-3-5-flash,reviewed,Step 3.5 Flash,language_model,,stepfun/step-3.5-flash,2026-09-18
 models,model-stepfun-step-3-5-flash-2603,imported_source,Step 3.5 Flash 2603,,,stepfun/step-3.5-flash-2603,
@@ -1167,6 +1223,7 @@ models,model-stepfun-step-5-preview,reviewed,Step 5 Preview,multimodal_language_
 models,model-stepfun-stepaudio-2-5-chat,imported_source,StepAudio 2.5 Chat,,,stepfun/stepaudio-2.5-chat,
 models,model-subquadratic-subq-savant-1-4,reviewed,SubQ Savant 1.4,language_model,,subquadratic/subq-savant-1.4,2026-12-04
 models,model-subquadratic-subq-snap-1-2,imported_source,SubQ Snap 1.2,,,subquadratic/subq-snap-1.2,
+models,model-subquadratic-subq-snap-1-3,imported_source,SubQ Snap 1.3,,,subquadratic/subq-snap-1.3,
 models,model-substrate-ai-orion-plus,imported_source,Orion Plus,,,substrate-ai/orion-plus,
 models,model-substrate-ai-orion-pro,imported_source,Orion Pro,,,substrate-ai/orion-pro,
 models,model-surogate-rune-26b-a4b,imported_source,Rune 26B-A4B,,,surogate/rune-26b-a4b,
@@ -1189,6 +1246,8 @@ models,model-tencent-hy4-flash,reviewed,Hy4 Flash,multimodal_language_model,,ten
 models,model-tencent-hy4-preview,reviewed,Hy4 preview,language_model,,tencent/hy4-preview,2026-09-18
 models,model-tencent-kinfra-text-embedding-0-6b,imported_source,Kinfra Text Embedding 0.6B,,,tencent/kinfra-text-embedding-0.6b,
 models,model-tencent-kinfra-text-embedding-4b,imported_source,Kinfra Text Embedding 4B,,,tencent/kinfra-text-embedding-4b,
+models,model-tencent-kinfra-vl-embedding-2b,imported_source,Kinfra VL Embedding 2B,,,tencent/kinfra-vl-embedding-2b,
+models,model-tencent-kinfra-vl-embedding-8b,imported_source,Kinfra VL Embedding 8B,,,tencent/kinfra-vl-embedding-8b,
 models,model-thedrummer-cydonia-24b-v4-1,imported_source,Cydonia 24B V4.1,,,thedrummer/cydonia-24b-v4.1,
 models,model-thedrummer-skyfall-36b-v2,imported_source,Skyfall 36B V2,,,thedrummer/skyfall-36b-v2,
 models,model-thedrummer-unslopnemo-12b,imported_source,UnslopNemo 12B,,,thedrummer/unslopnemo-12b,
@@ -1196,6 +1255,7 @@ models,model-thenlper-gte-base,imported_source,GTE Base,,,thenlper/gte-base,
 models,model-thenlper-gte-large,imported_source,GTE Large,,,thenlper/gte-large,
 models,model-thinkingmachines-inkling,reviewed,Inkling,multimodal_language_model,,thinkingmachines/inkling,2026-12-04
 models,model-thinkingmachines-inkling-2-mini,reviewed,Inkling 2 Mini,multimodal_language_model,,thinkingmachines/inkling-2-mini,2026-12-04
+models,model-thinkingmachines-inkling-2-mini-base,reviewed,Inkling 2 Mini Base,multimodal_language_model,,thinkingmachines/inkling-2-mini-base,2026-12-13
 models,model-thinkingmachines-inkling-2-small,reviewed,Inkling 2 Small,multimodal_language_model,,thinkingmachines/inkling-2-small,2026-12-04
 models,model-thinkingmachines-inkling-small,reviewed,Inkling-Small,multimodal_language_model,,thinkingmachines/inkling-small,2026-12-04
 models,model-tiiuae-falcon-h1-7b-instruct,reviewed,Falcon-H1 7B Instruct,language_model,,,2026-12-04
@@ -1204,6 +1264,7 @@ models,model-trendyol-asure-12b,reviewed,Trendyol-LLM-Asure-12B,multimodal_langu
 models,model-turion-turion-extract-alpha,imported_source,Turion Extract alpha,,,turion/turion-extract-alpha,
 models,model-turion-turion-jev-31b,imported_source,Turion Jev 31B,,,turion/turion-jev-31b,
 models,model-twelvelabs-marengo3-0,imported_source,Marengo 3.0,,,twelvelabs/marengo3.0,
+models,model-twelvelabs-pegasus1-5,imported_source,Pegasus 1.5,,,twelvelabs/pegasus1.5,
 models,model-typesafe-jev-1-13-0,reviewed,Jev 1.13,judgment_model,,,2026-09-20
 models,model-typesafe-jev-1-14-0,imported_source,Jev 1.14,,,typesafe/jev-1.14.0,
 models,model-typesafe-jev-latest,imported_source,Jev,,,typesafe/jev-latest,
@@ -1211,6 +1272,7 @@ models,model-unbiased-pareto,imported_source,Pareto,,,unbiased/pareto,
 models,model-unbiased-pareto-26-10,imported_source,Pareto 26.10,,,unbiased/pareto-26.10,
 models,model-undi95-remm-slerp-l2-13b,imported_source,ReMM SLERP 13B,,,undi95/remm-slerp-l2-13b,
 models,model-upstage-solar-10-7b-instruct-v1-0,imported_source,SOLAR 10.7B Instruct v1.0,,,upstage/solar-10.7b-instruct-v1.0,
+models,model-upstage-solar-mini-4-5,imported_source,Solar Mini 4.5,,,upstage/solar-mini-4-5,
 models,model-upstage-solar-mini4,reviewed,Solar Mini 4,language_model,,,2026-09-28
 models,model-upstage-solar-open2-250b,reviewed,Solar Open 2,language_model,,,2026-12-04
 models,model-upstage-solar-pro2,reviewed,Solar Pro 2,language_model,,upstage/solar-pro2,2026-09-18
@@ -1305,6 +1367,7 @@ models,model-zhipuai-glm-5v-turbo,reviewed,GLM-5V-Turbo,multimodal_language_mode
 models,model-zhipuai-glm-asr-2512,imported_source,GLM-ASR-2512,,,zhipuai/glm-asr-2512,
 models,model-zhipuai-glm-image,reviewed,GLM-Image,image_generation_model,,zhipuai/glm-image,2026-12-04
 models,model-zhipuai-glm-ocr,imported_source,GLM-OCR,,,zhipuai/glm-ocr,
+models,model-zhipuai-glm-tts,imported_source,GLM-TTS,,,zhipuai/glm-tts,
 packs,agent-toolkit,reviewed,agent-toolkit,marketplace,active,,2026-09-17
 packs,agentic-project-management,reviewed,Agentic Project Management,process_kit,active,,2026-10-07
 packs,ai-berkshire,reviewed,AI Berkshire,skills_bundle,active,,2026-09-25
