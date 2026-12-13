@@ -2330,6 +2330,21 @@
       "id": "LicenseRef-Ideogram-4-6-Non-Commercial",
       "name": "Ideogram 4.6 Non-Commercial Model Agreement",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mistral-AI-Studio-Terms",
+      "name": "Mistral AI Commercial and Additional Product Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Magenta-RealTime-3-Usage",
+      "name": "Magenta RealTime 3 Usage Terms",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-InclusionAI-Model-Use",
+      "name": "InclusionAI Model Use Notice",
+      "kind": "restricted"
     }
   ],
   "source_models": [

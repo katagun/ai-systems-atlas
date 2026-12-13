@@ -20,6 +20,9 @@ models,model-aikido-altar-1,LicenseRef-GLM-5.3,verified
 models,model-aisingapore-gemma-sea-lion-v4-27b-it,LicenseRef-Gemma-Terms-of-Use,verified
 models,model-aisingapore-gemma-sea-lion-v4-27b-it,MIT,verified
 models,model-aleph-alpha-kolibri-1,Apache-2.0,verified
+models,model-alibaba-happywan,LicenseRef-Alibaba-Model-Studio-Agreement,verified
+models,model-alibaba-happywan-prime,LicenseRef-Alibaba-Model-Studio-Agreement,verified
+models,model-alibaba-qwen-audio-3-1-understanding,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwen-image-2-1,LicenseRef-Qwen-Research-License-Agreement,verified
 models,model-alibaba-qwen-plus-2025-12-01,LicenseRef-Alibaba-Model-Studio-Agreement,verified
 models,model-alibaba-qwen2-5-72b-instruct,LicenseRef-Qwen-License-Agreement,verified
@@ -93,6 +96,7 @@ models,model-arcee-ai-trinity-mini,LicenseRef-OpenMDW-1.1,verified
 models,model-arcee-ai-trinity-nano-preview,LicenseRef-OpenMDW-1.1,verified
 models,model-baai-bge-m3,MIT,verified
 models,model-baidu-ernie-4-5-21b-a3b,Apache-2.0,verified
+models,model-baidu-unlimited-svg,MIT,verified
 models,model-baseten-bison-1,Apache-2.0,verified
 models,model-baseten-bison-1,LicenseRef-Baseten-Terms-and-Conditions,verified
 models,model-baseten-bison-1,MIT,verified
@@ -234,6 +238,9 @@ models,model-google-gemma-4-e2b-it,Apache-2.0,verified
 models,model-google-gemma-4-e4b-it,Apache-2.0,verified
 models,model-google-lyria-3-clip-preview,LicenseRef-Gemini-API-Terms,verified
 models,model-google-lyria-3-pro-preview,LicenseRef-Gemini-API-Terms,verified
+models,model-google-magenta-realtime-3,Apache-2.0,verified
+models,model-google-magenta-realtime-3,CC-BY-4.0,verified
+models,model-google-magenta-realtime-3,LicenseRef-Magenta-RealTime-3-Usage,verified
 models,model-google-medgemma-2-26b-a4b-it,LicenseRef-Google-HAI-DEF-Prohibited-Use,verified
 models,model-google-medgemma-2-26b-a4b-it,LicenseRef-Google-HAI-DEF-Terms,verified
 models,model-google-medgemma-2-e4b-it,LicenseRef-Google-HAI-DEF-Prohibited-Use,verified
@@ -265,6 +272,8 @@ models,model-ifm-k2-horizon-mova-36b-a4b,Apache-2.0,verified
 models,model-inclusionai-ling-3-0-flash,MIT,verified
 models,model-inclusionai-ling-3-0-flash-fin,MIT,verified
 models,model-inclusionai-ling-3-0-flash-vl,MIT,verified
+models,model-inclusionai-ling-3-2-flash,LicenseRef-InclusionAI-Model-Use,declared
+models,model-inclusionai-ling-3-2-flash,MIT,declared
 models,model-internlm-internlm3-8b-instruct,Apache-2.0,verified
 models,model-kuaishou-kling-image-v4-0,LicenseRef-Kling-AI-Service-Terms,verified
 models,model-kuaishou-kling-v4-0,LicenseRef-Kling-AI-Service-Terms,verified
@@ -335,6 +344,14 @@ models,model-microsoft-mai-realtime-1,LicenseRef-Microsoft-Web-Terms,verified
 models,model-microsoft-mai-transcribe-2-5,LicenseRef-Microsoft-API-Terms,verified
 models,model-microsoft-phi-4,MIT,verified
 models,model-microsoft-phi-4-mini,MIT,verified
+models,model-microsoft-sico-gui-0-8b,Apache-2.0,verified
+models,model-microsoft-sico-gui-0-8b,MIT,verified
+models,model-microsoft-sico-gui-2b,Apache-2.0,verified
+models,model-microsoft-sico-gui-2b,MIT,verified
+models,model-microsoft-sico-gui-4b,Apache-2.0,verified
+models,model-microsoft-sico-gui-4b,MIT,verified
+models,model-microsoft-sico-gui-9b,Apache-2.0,verified
+models,model-microsoft-sico-gui-9b,MIT,verified
 models,model-minimax-image-01,LicenseRef-MiniMax-Platform-Terms,verified
 models,model-minimax-minimax-01,LicenseRef-MiniMax-Model-License,verified
 models,model-minimax-minimax-m1,Apache-2.0,verified
@@ -374,7 +391,11 @@ models,model-mistral-mistral-small-3-1-24b-instruct-2503,Apache-2.0,verified
 models,model-mistral-mixtral-8x22b-instruct,Apache-2.0,verified
 models,model-mistral-pixtral-12b,Apache-2.0,verified
 models,model-mistral-voxtral-mini-3b-2507,Apache-2.0,verified
+models,model-mistral-voxtral-mini-transcribe-3-0,LicenseRef-Mistral-AI-Studio-Terms,verified
+models,model-mistral-voxtral-mini-transcribe-realtime-3-0,LicenseRef-Mistral-AI-Studio-Terms,verified
+models,model-mistral-voxtral-mini-tts-3-0,LicenseRef-Mistral-AI-Studio-Terms,verified
 models,model-mistral-voxtral-small-24b-2507,Apache-2.0,verified
+models,model-mistral-voxtral-small-transcribe-3-0,LicenseRef-Mistral-AI-Studio-Terms,verified
 models,model-mixedbread-toast-1,LicenseRef-Mixedbread-Service-Terms,verified
 models,model-moonshotai-kimi-k2,LicenseRef-Kimi-K2-Modified-MIT,verified
 models,model-moonshotai-kimi-k2-0905,LicenseRef-Kimi-K2-Modified-MIT,verified
@@ -495,6 +516,7 @@ models,model-openbmb-minicpm5-15b-a2-5b,Apache-2.0,verified
 models,model-openbmb-minicpm5-1b,Apache-2.0,verified
 models,model-openbmb-minicpm5-2b,Apache-2.0,verified
 models,model-openeurollm-prelude-base,Apache-2.0,declared
+models,model-paddlepaddle-paddleocr-vl-1-8,Apache-2.0,declared
 models,model-paperinstruments-ultramarine-1-flash,LicenseRef-Paper-Instruments-Commercial-Terms,verified
 models,model-paperinstruments-ultramarine-1-flash,LicenseRef-Paper-Instruments-Service-Terms,verified
 models,model-paperinstruments-ultramarine-1-flash,LicenseRef-Ultramarine-1-Flash,verified

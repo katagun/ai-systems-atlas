@@ -18,6 +18,9 @@ model-aikido-altar-1,downloadable_weights
 model-aisingapore-gemma-sea-lion-v4-27b-it,downloadable_weights
 model-aisingapore-gemma-sea-lion-v4-27b-it,third_party_hosting
 model-aleph-alpha-kolibri-1,downloadable_weights
+model-alibaba-happywan,developer_api
+model-alibaba-happywan-prime,developer_api
+model-alibaba-qwen-audio-3-1-understanding,developer_api
 model-alibaba-qwen-image-2-1,downloadable_weights
 model-alibaba-qwen-plus-2025-12-01,developer_api
 model-alibaba-qwen2-5-72b-instruct,downloadable_weights
@@ -141,6 +144,7 @@ model-arcee-ai-trinity-mini,third_party_hosting
 model-arcee-ai-trinity-nano-preview,downloadable_weights
 model-baai-bge-m3,downloadable_weights
 model-baidu-ernie-4-5-21b-a3b,downloadable_weights
+model-baidu-unlimited-svg,downloadable_weights
 model-baseten-bison-1,developer_api
 model-baseten-bison-1,downloadable_weights
 model-baseten-groundhog-1,developer_api
@@ -293,6 +297,7 @@ model-google-gemma-4-e2b-it,downloadable_weights
 model-google-gemma-4-e4b-it,downloadable_weights
 model-google-lyria-3-clip-preview,developer_api
 model-google-lyria-3-pro-preview,developer_api
+model-google-magenta-realtime-3,downloadable_weights
 model-google-medgemma-2-26b-a4b-it,downloadable_weights
 model-google-medgemma-2-e4b-it,downloadable_weights
 model-google-veo-3-1-generate-preview,developer_api
@@ -326,6 +331,7 @@ model-inclusionai-ling-3-0-flash,downloadable_weights
 model-inclusionai-ling-3-0-flash-fin,downloadable_weights
 model-inclusionai-ling-3-0-flash-fin,third_party_hosting
 model-inclusionai-ling-3-0-flash-vl,downloadable_weights
+model-inclusionai-ling-3-2-flash,downloadable_weights
 model-internlm-internlm3-8b-instruct,downloadable_weights
 model-kuaishou-kling-image-v4-0,developer_api
 model-kuaishou-kling-image-v4-0,developer_application
@@ -392,6 +398,10 @@ model-microsoft-mai-transcribe-2-5,third_party_hosting
 model-microsoft-phi-4,downloadable_weights
 model-microsoft-phi-4-mini,developer_api
 model-microsoft-phi-4-mini,downloadable_weights
+model-microsoft-sico-gui-0-8b,downloadable_weights
+model-microsoft-sico-gui-2b,downloadable_weights
+model-microsoft-sico-gui-4b,downloadable_weights
+model-microsoft-sico-gui-9b,downloadable_weights
 model-minimax-image-01,developer_api
 model-minimax-minimax-01,downloadable_weights
 model-minimax-minimax-m1,downloadable_weights
@@ -451,8 +461,12 @@ model-mistral-mistral-small-3-1-24b-instruct-2503,downloadable_weights
 model-mistral-mixtral-8x22b-instruct,downloadable_weights
 model-mistral-pixtral-12b,downloadable_weights
 model-mistral-voxtral-mini-3b-2507,downloadable_weights
+model-mistral-voxtral-mini-transcribe-3-0,developer_api
+model-mistral-voxtral-mini-transcribe-realtime-3-0,developer_api
+model-mistral-voxtral-mini-tts-3-0,developer_api
 model-mistral-voxtral-small-24b-2507,developer_api
 model-mistral-voxtral-small-24b-2507,downloadable_weights
+model-mistral-voxtral-small-transcribe-3-0,developer_api
 model-mixedbread-toast-1,developer_api
 model-mixedbread-toast-1,third_party_hosting
 model-moonshotai-kimi-k2,downloadable_weights
@@ -598,6 +612,7 @@ model-openbmb-minicpm5-15b-a2-5b,downloadable_weights
 model-openbmb-minicpm5-1b,downloadable_weights
 model-openbmb-minicpm5-2b,downloadable_weights
 model-openeurollm-prelude-base,downloadable_weights
+model-paddlepaddle-paddleocr-vl-1-8,downloadable_weights
 model-paperinstruments-ultramarine-1-flash,developer_api
 model-paperinstruments-ultramarine-1-flash,downloadable_weights
 model-perplexity-sonar,developer_api
