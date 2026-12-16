@@ -171,6 +171,7 @@ let routeSerial = 0;
 const missing = scopes => [...new Set(scopes.flatMap(needs))].filter(key =>
   !datasets.has(key) && !(key === "lab-map" && datasets.has("labs")));
 function cancelPendingRoute() {
+  home.endAll(true);
   ++routeSerial;
   $("#load-status").hidden = true;
 }
@@ -181,7 +182,7 @@ let widening = null;
 let partial = false;
 function reportPartial(failures) {
   partial = failures.length > 0;
-  if (partial) home.showError(`Partial results. Could not load ${failures.join(", ")}.`, widenCatalog);
+  if (partial) home.showError(`Partial results. Could not load ${failures.join(", ")}.`, widenCatalog, { partial: true });
 }
 
 function settle(keys) {
@@ -196,7 +197,7 @@ function widenCatalog(request) {
     installData();
     if (!isSearching() && activeScope() !== "all") return;
     reportPartial(failures);
-    renderSearchSurfaces();
+    renderSearchSurfaces("all");
   });
 }
 
@@ -218,7 +219,8 @@ async function prepare(scopes, retry, active = () => true) {
     // Avoid a flicker on fast connections. If a collection stalls, draw the
     // others and update the active search once the remaining requests settle.
     const paged = new URLSearchParams(location.search).has("page");
-    const failed = paged ? await rest : await Promise.race([rest, new Promise(resolve => setTimeout(resolve, 250))]);
+    const grace = home.startingAll() && !currentQuery() ? 850 : 250;
+    const failed = paged ? await rest : await Promise.race([rest, new Promise(resolve => setTimeout(resolve, grace))]);
     if (!active() || serial !== routeSerial) return false;
     if (failed) reportPartial(failed);
     else widenCatalog(rest);
@@ -268,11 +270,34 @@ home.open = async function bootstrap(action, active) {
   const handoff = home.detach();
   mobileElementFamily = home.family;
   bindEvents();
-  if (action.restore) restoreFromURL({ boot: true });
-  else {
+  if (action.restore) {
+    if (handoff.all) {
+      // Only plain Everything and query URLs have an editable preview.
+      const url = new URL(location.href);
+      if (handoff.all.value) url.searchParams.set("q", handoff.all.value);
+      else url.searchParams.delete("q");
+      url.searchParams.set("collection", "all");
+      writeURL(url);
+    }
+    restoreFromURL({ boot: true });
+  } else {
     state.urlReady = true;
-    showFrontDoor({ updateURL: false });
+    if (!handoff.all) showFrontDoor({ updateURL: false });
     runAction(action);
+  }
+  if (handoff.all) {
+    const { focus, start, end, ref } = handoff.all;
+    if (focus) {
+      const input = $("#results-search");
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(start, end);
+    }
+    const record = AppCore.parseRecordReference(ref);
+    if (record) {
+      const { kind, id } = record;
+      const key = { system: "project", spec: "specification", runtime: "local-runtime", inference: "inference-service" }[kind] || kind;
+      $(`#all-directory-grid [data-${key}="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+    }
   }
   if (activeScope() === "models") {
     const input = $("#results-search");
@@ -612,6 +637,7 @@ function resetPages() {
 // What a change to the one query resets: every collection's page, and each
 // sort as syncMatchSort decides (docs/WEB.md, Phase 3 spec section 1).
 function resetForQuery() {
+  restoredSearch = null;
   resetPages();
   syncMatchSorts();
 }
@@ -646,14 +672,31 @@ function resetCollection(scope) {
   else syncScopeStrip();
 }
 
-// Every search index, loaded once a query is present: the strip counts the
-// query in every collection (CATALOG_INDEXES).
+// The active collection gets the connection first. Always give other
+// collections a turn, even when the selected index stalls. Counts stay
+// provisional until the rows and every editorial index have settled.
+let pendingScope;
 function loadCatalogIndexes() {
-  if (missing(["all"]).length) {
-    if (partial) reportPartial(missing(["all"]));
-    else widenCatalog();
-  }
-  for (const name of CATALOG_INDEXES) fetchSearchIndex(name);
+  const scope = state.directoryCollection;
+  if (pendingScope === scope) return;
+  pendingScope = scope;
+  const startOthers = () => {
+    if (pendingScope !== scope) return;
+    pendingScope = null;
+    if (!isSearching()) return;
+    if (missing(["all"]).length) {
+      if (partial) reportPartial(missing(["all"]));
+      else widenCatalog();
+    }
+    for (const name of CATALOG_INDEXES) fetchSearchIndex(name);
+  };
+  if (scope === "all") return startOthers();
+  const primary = scope === "packs" ? ["packs", "systems"] : [scope];
+  primary.forEach(name => fetchSearchIndex(name));
+  const requests = primary.map(name => searchIndexRequests[name]).filter(Boolean);
+  if (!requests.length) return startOthers();
+  const deadline = setTimeout(startOthers, 1500);
+  Promise.all(requests).then(() => { clearTimeout(deadline); startOthers(); });
 }
 
 // Typing repaints once the reader pauses (CR-21): the results, the strip's
@@ -680,8 +723,10 @@ function flushResults() {
 // A change to the query's text starts every collection on its first page.
 // Typing on continues the same query, so a sort chosen during it stays.
 function onQueryInput() {
+  if (home.startingAll()) return;
   resetForQuery();
   if (isSearching()) loadCatalogIndexes();
+  else loadMarks(state.directoryCollection);
   scheduleResults();
 }
 
@@ -757,17 +802,10 @@ function restoreScopeFromURL(scope) {
 // restored page to the pages the boot records alone fill, which can be fewer
 // than the index fills, so each repaint puts that page back first, until the
 // URL shows the reader has changed something since the page settled.
+let restoredSearch;
 function loadRestoredSearch(scope, page) {
-  let restoredPage = page;
-  let settled = window.location.href;
-  for (const collection of SEARCH_SCOPES[SCOPE_CONTROLS[scope].q]) {
-    loadSearchIndex(collection)?.then(() => {
-      if (window.location.href !== settled) restoredPage = undefined;
-      if (restoredPage) state.page[scope] = restoredPage;
-      renderSearchSurfaces();
-      settled = window.location.href;
-    });
-  }
+  restoredSearch = page ? { scope, page, url: location.href } : null;
+  loadCatalogIndexes();
 }
 
 function clearComparison({ updateURL = true } = {}) {
@@ -1220,7 +1258,8 @@ function showFrontDoor({ updateURL = true } = {}) {
 // The heading stays in the page, visually hidden, because activateView lands
 // focus on it when a switch into the Directory leaves another view.
 function showResults() {
-  loadMarks(state.directoryCollection);
+  home.endAll();
+  if (!isSearching() || !catalogIndexesPending()) loadMarks(state.directoryCollection);
   state.directoryStage = "results";
   $("#front-door").hidden = true;
   $("#hero-kicker").hidden = true;
@@ -1280,6 +1319,11 @@ function syncScopeStrip() {
   if (strip.hidden || !strip.firstElementChild) return;
   const payloads = collectionPayloads();
   const searching = isSearching();
+  const progress = $("#search-progress");
+  const pending = searching && (widening || catalogIndexesPending());
+  progress.hidden = !pending;
+  const message = pending ? "Updating counts…" : "";
+  if (progress.textContent !== message) progress.textContent = message;
   const matched = searching ? currentMatches() : null;
   const counts = searching ? AppCore.collectionMatchCounts(matched, payloads) : null;
   const matchWord = count => (count === 1 ? " match" : " matches");
@@ -1568,7 +1612,7 @@ function openCollection(id, { facet = null } = {}) {
   }
   // The door that held the pressed tile or link is hidden now, so focus
   // moves to the collection's own entry in the strip rather than the page.
-  if (fromDoor) $('#scope-strip .scope-row [aria-pressed="true"]')?.focus({ preventScroll: true });
+  if (fromDoor && document.activeElement !== $("#results-search")) $('#scope-strip .scope-row [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 
 // The Systems tile's dot promises a comparison in progress or a Finder role
@@ -2936,11 +2980,23 @@ function renderPacks() {
 // (setDirectoryCollection), so a hidden grid is not repainted here. While the
 // reader is still typing, the repaint that waits for the pause reads the
 // index instead, so an index landing mid-word paints nothing (CR-21).
-function renderSearchSurfaces() {
+function renderSearchSurfaces(changed) {
+  const scope = state.directoryCollection;
+  const complete = !widening && !catalogIndexesPending();
+  if ((complete || !isSearching()) && activeScope()) loadMarks(scope);
+  if (restoredSearch && (restoredSearch.url !== location.href || scope !== restoredSearch.scope)) restoredSearch = null;
   if (!resultsTimer) {
-    pageRenderer(state.directoryCollection)?.();
+    // An unrelated index only changes the strip, except when the empty
+    // state needs to point the reader to matches in other collections.
+    if (!changed || scope === "all" || scope === changed || (scope === "packs" && changed === "systems")
+        || !state.resultCounts[scope] || restoredSearch) {
+      if (restoredSearch) state.page[scope] = restoredSearch.page;
+      pageRenderer(scope)?.();
+      if (restoredSearch) restoredSearch.url = location.href;
+    }
     syncScopeStrip();
   }
+  if (complete) restoredSearch = null;
   if (state.directoryRoles) renderFinder();
 }
 
@@ -3302,25 +3358,10 @@ function suggestionURL(term) {
 // Every search index an empty result reads: All's six kinds, then Labs and
 // Specifications (emptyResultMatches).
 const CATALOG_INDEXES = ["systems", "inference", "runtimes", "models", "packs", "robots", "labs", "specifications"];
-const catalogIndexWaits = new Set();
-
-// Whether any of those indexes is still on its way. Each one neither loaded
-// nor failed is fetched, and the search surfaces repaint once as it lands. A
-// failed index counts as settled: an empty result never asks for it again,
-// so an index that keeps failing cannot loop.
+// The scheduler owns requests. Rendering an empty result must not bypass
+// the selected collection or repeatedly request an unavailable index.
 function catalogIndexesPending() {
-  let pending = false;
-  for (const collection of CATALOG_INDEXES) {
-    if (searchIndexes[collection] || searchIndexFailed.has(collection)) continue;
-    pending = true;
-    if (catalogIndexWaits.has(collection)) continue;
-    catalogIndexWaits.add(collection);
-    loadSearchIndex(collection)?.then(() => {
-      catalogIndexWaits.delete(collection);
-      renderSearchSurfaces();
-    });
-  }
-  return pending;
+  return CATALOG_INDEXES.some(key => !searchIndexes[key] && !searchIndexFailed.has(key));
 }
 
 // An empty result names what the reader can do next (R-P1-11, R-P1-15): a
@@ -3332,6 +3373,7 @@ function catalogIndexesPending() {
 // Until every index has settled, part of the catalog is searched by its boot
 // fields alone, so only did-you-mean, which reads names, and the Finder show.
 function emptyStateMarkup(scope, fallback) {
+  if (scope === "all" && widening) return '<p class="notice">Loading the remaining collections…</p>';
   const selector = SCOPE_CONTROLS[scope]?.q;
   const term = selector ? $(selector).value : "";
   if (!isSearching(term)) return `<div class="notice">${fallback}</div>`;
@@ -3929,7 +3971,10 @@ function loadSearchIndex(collection) {
       loadJSON(`app/search/${collection}.json`),
       collection === "models" ? loadModelDescriptions() : null,
     ]).then(([index]) => {
-      if (!index || typeof index !== "object" || Array.isArray(index)) throw new Error(`app/search/${collection}.json is not an index`);
+      if (!index || typeof index !== "object" || Array.isArray(index)
+          || Object.values(index).some(text => typeof text !== "string" || (text.startsWith("\t") && !/^\t[a-z_ ]+\t/.test(text)))) {
+        throw new Error(`app/search/${collection}.json is not an index`);
+      }
       searchIndexes[collection] = index;
       searchIndexFailed.delete(collection);
     }).catch(() => { delete searchIndexRequests[collection]; searchIndexFailed.add(collection); });
@@ -3947,7 +3992,7 @@ function fetchSearchIndex(collection, { retry = false } = {}) {
   }
   if (searchIndexes[collection] || searchIndexRequests[collection]) return;
   if (searchIndexFailed.has(collection) && !retry) return;
-  loadSearchIndex(collection).then(renderSearchSurfaces);
+  loadSearchIndex(collection).then(() => renderSearchSurfaces(collection));
 }
 
 const reportedCapability = value => value == null ? "Not reported" : value ? "Yes" : "No";
@@ -4416,7 +4461,6 @@ function restoreFromURL({ boot = false } = {}) {
   writeDirectoryURL();
   writeScopeURL();
   if (restored.q) {
-    if (!partial && missing(["all"]).length) widenCatalog();
     loadRestoredSearch(scope, restored.page);
   }
   // A shared comparison link opens its table; Back to a comparison restores
@@ -4745,7 +4789,14 @@ function focusResultsSearch() {
 }
 
 function openMobileSearch() {
-  if (state.directoryStage === "door" && deferScope("all", openMobileSearch)) return;
+  if (state.directoryStage === "door" && missing(["all"]).length && !partial && !widening) {
+    if (!$("#directory").classList.contains("is-active")) {
+      try { window.history.pushState(null, "", location.href); } catch {}
+      activateView("directory");
+    }
+    home.beginAll(true);
+    if (deferScope("all", openMobileSearch)) return;
+  }
   const onDirectory = $("#directory").classList.contains("is-active");
   if (onDirectory && state.directoryStage === "results") {
     focusResultsSearch();
@@ -4830,6 +4881,11 @@ function initMobileNavigation() {
 function bindEvents() {
   // A cached destination also supersedes a slow earlier request.
   document.addEventListener("click", event => {
+    if (home.startingAll() && event.target.closest('[data-mobile-nav="search"]')) {
+      event.stopPropagation();
+      $("#results-search").focus();
+      return;
+    }
     if (event.target.closest("[data-tab], [data-mobile-nav], [data-open-view], [data-open-tab], [data-open-collection], [data-open-stage], [data-element], [data-door-goal], .brand-link, .card-open")) cancelPendingRoute();
   }, true);
   Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector }) => $(selector).addEventListener("change", updateRuntimeMatrix));
@@ -4891,7 +4947,7 @@ function bindEvents() {
     const loadIndexes = () => {
       const focused = state.directoryCollection;
       for (const collection of collections) {
-        if (isSearching() || collection === focused || searchIndexFailed.has(collection)) fetchSearchIndex(collection, { retry: true });
+        if (collection === focused || searchIndexFailed.has(collection)) fetchSearchIndex(collection, { retry: true });
       }
     };
     input.addEventListener("focus", loadIndexes);

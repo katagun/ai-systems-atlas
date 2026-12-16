@@ -815,9 +815,19 @@
   function searchFields(kind, record, { index, labelOf, textFields } = {}) {
     const maker = record.repo || record.operator || record.maintainer || record.developer
       || record.steward || record.manufacturer || (record.stewards || []).join(" ");
-    const prose = (textFields || SEARCH_TEXT_FIELDS[kind] || ["name", "description"])
-      .flatMap(field => Array.isArray(record[field]) ? record[field] : [record[field]])
-      .filter(Boolean).join(" ");
+    // Restore the exact word sequence, including phrase matches across
+    // field boundaries. Plain strings (and absent indexes) still work.
+    let text = index?.[record.id];
+    if (text?.startsWith("\t")) {
+      const end = text.indexOf("\t", 1);
+      const prefix = text.slice(1, end).split(" ").map(key => record[key]).join(" ");
+      text = prefix.toLowerCase() + " " + text.slice(end + 1);
+    }
+    if (!text) {
+      text = (textFields || SEARCH_TEXT_FIELDS[kind] || ["name", "description"])
+        .flatMap(field => Array.isArray(record[field]) ? record[field] : [record[field]])
+        .filter(Boolean).join(" ");
+    }
     return {
       name: [record.name, record.short_name].filter(Boolean).join(" "),
       // Each whole name on its own, for the name leads: a short name such as
@@ -826,7 +836,7 @@
       label: labelOf ? labelOf(kind, record) : "",
       maker: maker || "",
       description: record.description || "",
-      text: (index && index[record.id]) || prose,
+      text,
     };
   }
 

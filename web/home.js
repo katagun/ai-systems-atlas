@@ -21,19 +21,16 @@ window.AtlasHome = (() => {
     return file + "?v=" + encodeURIComponent(version);
   }
 
-  // Start the Models dependencies alongside the catalog scripts. Each
-  // promise is handed off once to the normal dataset loader, including
-  // failures, so its standard validation, retry and caching rules apply.
+  // Navigation can change while scripts load. Share in-flight requests,
+  // including failures, until the normal dataset loader takes ownership.
   const early = new Map();
-  function warmModels(withDescriptions) {
-    const paths = ["app/models.json", "taxonomy.json", "app/views/lab-map.json"];
-    if (withDescriptions) paths.push("app/views/model-descriptions.json");
-    for (const path of paths) {
-      if (early.has(path)) continue;
-      const request = loadJSON(path);
-      request.catch(() => {}); // The reader can leave before the handoff.
-      early.set(path, request);
-    }
+  const requested = new Set();
+  function warm(path) {
+    if (requested.has(path)) return;
+    requested.add(path);
+    const request = loadJSON(path);
+    request.catch(() => {}); // The reader can leave before the handoff.
+    early.set(path, request);
   }
 
   async function loadJSON(path) {
@@ -139,12 +136,11 @@ window.AtlasHome = (() => {
   }
   // The label preview is provisional. Full matching, ordering and URL updates
   // belong to the results view, which takes over as soon as it can.
-  function preview() {
-    const query = $("#door-search").value.trim().toLowerCase();
-    const line = $("#name-preview");
+  function preview(input = $("#door-search"), line = $("#name-preview")) {
+    const query = input.value.trim().toLowerCase();
     if (!query) { line.hidden = true; return; }
     warmSearch().then(rows => {
-      if (startup.signal.aborted || query !== $("#door-search").value.trim().toLowerCase()) return;
+      if (query !== input.value.trim().toLowerCase() || (line.id === "name-preview" ? startup.signal.aborted : !api.startingAll())) return;
       const matches = rows.filter(row => row.some(field => field.toLowerCase().includes(query)));
       line.textContent = matches.length
         ? "Name matches include " + matches.slice(0, 3).map(row => row[0]).join(", ") + ". Searching the full catalog…"
@@ -152,6 +148,49 @@ window.AtlasHome = (() => {
       line.hidden = false;
     });
   }
+  // Use the real search field from the first tap, including on phones
+  // where a delayed focus call cannot summon the keyboard.
+  let firstEntries;
+  api.startingAll = () => !$("#all-start").hidden;
+  api.beginAll = (focus, term = "") => {
+    const input = $("#results-search");
+    document.documentElement.classList.remove("loading-route");
+    $("#directory").classList.add("starting-all", "is-results");
+    $('[data-mobile-nav="home"]').removeAttribute("aria-current");
+    $('[data-mobile-nav="search"]').setAttribute("aria-current", "page");
+    $("#results-bar").hidden = $("#all-start").hidden = false;
+    input.value = term;
+    window.scrollTo({ top: 0 });
+    if (focus) input.focus({ preventScroll: true });
+    showEarlyMatches();
+  };
+  function showEarlyMatches() {
+    if (!api.startingAll()) return;
+    const input = $("#results-search");
+    const progress = $("#all-progress");
+    const links = $("#all-start nav");
+    links.hidden = Boolean(input.value.trim());
+    progress.textContent = links.hidden ? "Searching the catalog…" : "Loading the full A–Z list…";
+    if (links.hidden) return preview(input, progress);
+    firstEntries ??= loadJSON("app/views/all-start.json");
+    firstEntries.then(rows => {
+      if (!api.startingAll() || links.hidden || links.childElementCount) return;
+      links.innerHTML = rows.map(row => `<a class="project-card" href="?collection=all&amp;record=${encodeURIComponent(row.ref)}" data-first-entry="${escapeHTML(row.ref)}">
+        <span class="family-label">${escapeHTML(row.label)}</span><h2>${escapeHTML(row.name)}</h2><p>${escapeHTML(row.description)}</p></a>`).join("");
+    }).catch(() => { firstEntries = null; });
+  }
+  $("#results-search").addEventListener("input", showEarlyMatches);
+  api.endAll = (cancel = false) => {
+    if (!api.startingAll()) return;
+    $("#directory").classList.remove("starting-all", "is-results");
+    $('[data-mobile-nav="search"]').removeAttribute("aria-current");
+    $('[data-mobile-nav="home"]').setAttribute("aria-current", "page");
+    $("#all-start").hidden = true;
+    if (cancel) {
+      $("#results-bar").hidden = true;
+      $("#results-search").value = "";
+    }
+  };
   const scripts = new Map();
   const scriptAttempts = new Map();
   function loadScript(file) {
@@ -225,7 +264,7 @@ window.AtlasHome = (() => {
   }
 
   function toggleFirstModels(open) {
-    document.documentElement.classList.remove("loading-models");
+    document.documentElement.classList.remove("loading-route");
     if (open === $("#directory").classList.contains("starting-models")) return;
     $("#directory").classList.toggle("starting-models", open);
     $("#directory").classList.toggle("is-results", open);
@@ -240,8 +279,9 @@ window.AtlasHome = (() => {
     }
   }
 
-  function showError(label, retry) {
+  function showError(label, retry, { partial = false } = {}) {
     pendingPreview = null;
+    if (!partial) api.endAll(true);
     toggleFirstModels(false);
     const node = $("#load-status");
     node.hidden = false;
@@ -257,12 +297,18 @@ window.AtlasHome = (() => {
   let intent = 0;
   async function start(action) {
     const serial = ++intent;
-    if (serial > 1) toggleFirstModels(false);
+    if (serial > 1) { toggleFirstModels(false); api.endAll(true); }
     const status = $("#load-status");
-    status.textContent = document.documentElement.classList.contains("loading-models") ? "Loading models…" : "Loading…";
+    status.textContent = "Loading…";
     status.hidden = false;
     try {
       const params = new URLSearchParams(location.search);
+      const all = action.restore && (params.get("collection") === "all" || params.has("q"))
+        && [...params.keys()].every(key => key === "q" || key === "collection")
+        && (!params.has("collection") || params.get("collection") === "all");
+      if (all || action.openCollection === "all" || action.mobileNav === "search") {
+        api.beginAll(action.mobileNav === "search", all ? params.get("q") || "" : "");
+      }
       const order = startingOrder(action, params);
       if (order) {
         pendingPreview = serial;
@@ -272,12 +318,21 @@ window.AtlasHome = (() => {
         }).catch(() => { firstModels = null; });
       }
       const scriptsReady = catalog();
+      warm("taxonomy.json");
+      // Start A–Z data before the scripts finish, so the preview hands
+      // off to a complete first page on ordinary connections.
+      if (action.openCollection === "all" || (all && !params.get("q"))) {
+        for (const key of ["systems", "models", "labs", "inference", "runtimes", "robots", "packs", "specifications"]) warm("app/" + key + ".json");
+        warm("app/views/lab-links.json");
+      }
       const directModels = action.restore && (params.get("view") === "models"
         || (!params.get("view") && (params.get("collection") === "models"
           || params.get("record")?.startsWith("model:") || params.get("compare")?.startsWith("model:"))));
       if (directModels || action.openStage === "model" || action.openCollection === "models") {
         // A restored search or later page can need prose outside either first page.
-        warmModels(directModels && (params.has("q") || Number(params.get("page")) > 1));
+        warm("app/models.json");
+        warm("app/views/lab-map.json");
+        if (directModels && (params.has("q") || Number(params.get("page")) > 1)) warm("app/views/model-descriptions.json");
       }
       await Promise.all([scriptsReady, ensureHome()]);
       if (intent !== serial) return;
@@ -364,7 +419,10 @@ window.AtlasHome = (() => {
     startup.abort();
     $("#name-preview").hidden = true;
     const input = $("#model-start-search");
-    const handoff = { query: input.value, search: document.activeElement === input, model: document.activeElement?.dataset.startModel };
+    const box = $("#results-search");
+    const all = api.startingAll() && { value: box.value, focus: document.activeElement === box,
+      start: box.selectionStart, end: box.selectionEnd, ref: document.activeElement?.dataset.firstEntry };
+    const handoff = { all, query: input.value, search: document.activeElement === input, model: document.activeElement?.dataset.startModel };
     toggleFirstModels(false);
     return handoff;
   };
@@ -393,12 +451,18 @@ window.AtlasHome = (() => {
     if (!button) return;
     const d = button.dataset;
     if (d.elementFamilyTab) { api.family = d.elementFamilyTab; syncFamily(); return; }
+    if (d.mobileNav === "search" && api.startingAll()) { $("#results-search").focus(); return; }
     if (d.mobileNav === "more") { $("#mobile-more").showModal(); return; }
     if (button.id === "mobile-more-close") { $("#mobile-more").close(); return; }
     if (d.mobileView) $("#mobile-more").close();
     if (d.openView) closeDocsMenu();
     if (d.mobileNav === "home" || d.tab === "directory") {
+      if (api.startingAll() && location.search) {
+        try { history.pushState(null, "", location.pathname); } catch {}
+        api.marks();
+      }
       ++intent;
+      api.endAll(true);
       toggleFirstModels(false);
       $("#name-preview").hidden = true;
       $("#load-status").hidden = true;
@@ -411,7 +475,8 @@ window.AtlasHome = (() => {
   listen(document, "keydown", event => {
     if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.target.closest("input, textarea, select, dialog")) return;
     event.preventDefault();
-    if (!$("#model-start").hidden) $("#model-start-search").focus();
+    if (api.startingAll()) $("#results-search").focus();
+    else if (!$("#model-start").hidden) $("#model-start-search").focus();
     else if (mobile.matches) start({ mobileNav: "search" });
     else $("#door-search").focus();
   });
