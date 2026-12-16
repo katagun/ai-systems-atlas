@@ -55,10 +55,17 @@ for (const url of [route, "/?collection=all&q=Ollama"]) {
 }
 
 test("a direct search works before the loader and keeps an early edit", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const styles = await hold(page, "**/styles.css*");
   const release = await hold(page, "**/home.js*");
   await page.goto(route, { waitUntil: "commit" });
   const input = page.locator("#results-search");
   await expect(page.locator("#all-start a").first()).toContainText("Ollama");
+  const top = await input.evaluate(node => node.getBoundingClientRect().top);
+  styles();
+  await page.waitForFunction(() => !document.getElementById("search-critical"));
+  const styledTop = await input.evaluate(node => node.getBoundingClientRect().top);
+  expect(Math.abs(styledTop - top)).toBeLessThan(6);
   await input.fill("Kilo Code");
   release();
   await expect(page.locator("#all-directory-grid h2").first()).toHaveText("Kilo Code");
