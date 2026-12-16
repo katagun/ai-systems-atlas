@@ -126,6 +126,22 @@ test("optional first links can fail and a saved second page skips them entirely"
   expect(attempts).toBe(1);
 });
 
+test("a saved search shows a late first match while other collections are still loading", async ({ page }) => {
+  const releaseOthers = await hold(page, "**/app/{systems,inference,packs,robots,specifications,labs,models}.json*");
+  const releaseRuntimes = await hold(page, "**/app/runtimes.json*");
+  await page.goto("/?collection=all&q=Ollama");
+  const grid = page.locator("#all-directory-grid");
+  await expect(grid).toContainText("Loading the remaining collections");
+  releaseRuntimes();
+  await expect(grid.locator("h2").first()).toHaveText("Ollama");
+  await expect(grid.locator(".card-open").first()).toBeEnabled();
+  await expect(page.locator("#search-progress")).toBeVisible();
+  releaseOthers();
+  await expect(page.locator("#search-progress")).toBeHidden();
+  await expect(grid.locator("h2").first()).toHaveText("Ollama");
+  await expect(page).toHaveURL(/q=Ollama/);
+});
+
 test("an empty partial catalog waits for the remaining collections before declaring a miss", async ({ page }) => {
   const release = await hold(page, "**/app/models.json*");
   await page.goto("/?collection=all&q=ZyxwvutQzz");

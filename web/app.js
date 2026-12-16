@@ -116,6 +116,7 @@ function fetchDataset(key) {
         || (key === "taxonomy" && !Array.isArray(data.system_families))
         || (key === "explore" && !data.access)) throw new Error(path);
     datasets.set(key, data);
+    if (collection && widening) scheduleFirstMatch();
   }).finally(() => pendingDatasets.delete(key));
   pendingDatasets.set(key, request);
   return request;
@@ -188,6 +189,23 @@ function reportPartial(failures) {
 function settle(keys) {
   return Promise.allSettled(keys.map(fetchDataset)).then(results =>
     keys.filter((key, i) => results[i].status === "rejected"));
+}
+
+// A matching collection can miss the initial paint by milliseconds. While
+// the grid is empty, install arrivals together once per frame. Once a match
+// is usable, leave it in place until the usual index or completion updates.
+let firstMatchFrame = false;
+function scheduleFirstMatch() {
+  if (firstMatchFrame) return;
+  const request = widening;
+  firstMatchFrame = true;
+  requestAnimationFrame(() => {
+    firstMatchFrame = false;
+    if (request !== widening || activeScope() !== "all" || !isSearching()
+        || state.resultCounts.all || installedSize === datasets.size) return;
+    installData();
+    renderSearchSurfaces("all");
+  });
 }
 
 function widenCatalog(request) {
