@@ -739,11 +739,11 @@ h1 {
 #main:has(#element-groups:empty) { min-height: 100vh; }
 #all-heading { display: none; }
 .starting-all #all-heading { display: block; margin: 0; padding-top: .5rem; min-height: 4.2rem; font-size: 1.35rem; }
-#all-start .project-card { min-height: 0; gap: .55rem; }
-#all-start h2 { margin: 0; }
+:is(#all-start, #all-directory-grid[data-term]) .project-card { min-height: 0; gap: .55rem; }
+:is(#all-start, #all-directory-grid[data-term]) h2 { margin: 0; }
 #all-start nav { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-#all-start a { text-decoration: none; color: var(--text); }
-#all-start a:hover { border-color: var(--cyan); }
+:is(#all-start, #all-directory-grid[data-term]) a { text-decoration: none; color: var(--text); }
+:is(#all-start, #all-directory-grid[data-term]) a:hover { border-color: var(--cyan); }
 #all-start .family-label { text-transform: uppercase; }
 #all-progress, #search-progress { color: var(--muted); margin: .5rem 0; font-size: .88rem; }
 #all-start nav[hidden] { display: none; }
