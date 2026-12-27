@@ -72,9 +72,9 @@ async function expectNoGitHubClaim(card) {
   await expect(card.locator(".card-footer")).not.toContainText("GitHub");
 }
 
-// Runs in the page: how many lines an element's visible text occupies.
-// Screen-reader text is clipped beside the line, so it is not counted.
-const visibleLineCount = element => {
+// Read the whole viewport in one pass. Screen-reader text is clipped beside
+// the line, so it is not counted.
+const wrappedLabels = elements => elements.filter(element => {
   const tops = new Set();
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -83,8 +83,11 @@ const visibleLineCount = element => {
     range.selectNodeContents(node);
     for (const rect of range.getClientRects()) tops.add(Math.round(rect.top));
   }
-  return tops.size;
-};
+  return tops.size > 1;
+}).map(element => {
+  const heading = element.closest(".project-card, .finder-result").querySelector("h2, h3");
+  return `${heading.textContent}: ${element.textContent}`;
+});
 
 test("landing cards show the star count of starred systems and runtimes", async ({ page }) => {
   await page.goto("/");
@@ -140,13 +143,8 @@ for (const width of [390, 1280]) {
     await page.goto("/?collection=runtimes");
     const buttons = page.locator("#runtime-grid .card-footer button");
     await expect(buttons.first()).toBeVisible();
-    const wrapped = [];
-    for (const button of await buttons.all()) {
-      if (await button.evaluate(visibleLineCount) > 1) {
-        wrapped.push(await button.evaluate(item => `${item.closest(".project-card").querySelector("h2").textContent}: ${item.textContent}`));
-      }
-    }
-    expect(wrapped).toEqual([]);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await buttons.evaluateAll(wrappedLabels)).toEqual([]);
   });
 }
 
@@ -210,12 +208,12 @@ test("a star count never splits from its star on a narrow Finder card", async ({
   await chooseFinderGoal(page, "coding");
   const counts = page.locator(".finder-results .card-stars");
   await expect(counts.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
   const split = [];
   for (let width = 320; width <= 430; width += 5) {
     await page.setViewportSize({ width, height: 900 });
-    for (const count of await counts.all()) {
-      if (await count.evaluate(visibleLineCount) > 1) split.push(`${width}px: ${await count.textContent()}`);
-    }
+    const wrapped = await counts.evaluateAll(wrappedLabels);
+    for (const label of wrapped) split.push(`${width}px: ${label}`);
   }
   expect(split).toEqual([]);
 });

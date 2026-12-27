@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { projects } = require("../../directory/projects.json");
 const taxonomy = require("../../directory/taxonomy.json");
+const { expectTouchTargets } = require("./helpers/layout");
 const { expectFilter, recordHeading, recordView, sortControl } = require("./helpers/results");
 const active = projects.filter(record => record.status === "active");
 const coding = active.filter(record => record.primary_role === "coding_agent").sort((a, b) => a.name.localeCompare(b.name));
@@ -8,14 +9,17 @@ const coding = active.filter(record => record.primary_role === "coding_agent").s
 test("a role opens its systems as a name-sorted list and loads no detail until a row opens", async ({ page }) => {
   const details = [];
   page.on("request", request => { if (request.url().includes("/app/detail/")) details.push(request.url()); });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/");
   await expect(page.locator("[data-element]")).toHaveCount(taxonomy.primary_roles.length);
   await expect(page.locator("#elements-count")).toContainText(`${active.length} active systems`);
   await expect(page.locator("#elements .score-ring, #elements .compare-toggle")).toHaveCount(0);
   expect(details).toEqual([]);
+  const counts = await page.locator("[data-element]").evaluateAll(tiles => Object.fromEntries(tiles.map(tile => [
+    tile.dataset.element, Array.from(tile.querySelectorAll(".element-count"), label => label.textContent.trim()),
+  ])));
   for (const role of taxonomy.primary_roles) {
     const count = active.filter(record => record.primary_role === role.id && record.system_family === role.family).length;
-    await expect(page.locator(`[data-element="${role.id}"] .element-count`)).toHaveText(String(count));
+    expect(counts[role.id], role.id).toEqual([String(count)]);
   }
   const tile = page.locator('[data-element="coding_agent"]');
   await tile.focus();
@@ -76,15 +80,13 @@ for (const theme of ["light", "dark"]) {
     page.on("pageerror", error => errors.push(error.message));
     await page.emulateMedia({ colorScheme: theme });
     await page.goto("/");
+    await expect(page.locator("[data-element]")).toHaveCount(taxonomy.primary_roles.length);
     for (const width of [1440, 1000, 736, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(page.locator("#elements")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      for (const tile of await page.locator("[data-element]:visible").all()) {
-        const box = await tile.boundingBox();
-        expect(box.width).toBeGreaterThanOrEqual(44);
-        expect(box.height).toBeGreaterThanOrEqual(44);
-      }
+      await expectTouchTargets(page.locator("[data-element]:visible"), width);
     }
     expect(errors).toEqual([]);
   });

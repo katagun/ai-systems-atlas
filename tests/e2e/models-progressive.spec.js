@@ -1,16 +1,10 @@
 const { test, expect } = require("@playwright/test");
 const { openCollection, openView } = require("./helpers/landing");
+const { hold } = require("./helpers/requests");
 const { filterModels } = require("../../web/app-core.js");
 const { models } = require("../../web/app/models.json");
 const descriptions = require("../../web/app/views/model-descriptions.json");
 const ordered = filterModels(models, { sort: "score" });
-
-async function hold(page, pattern) {
-  let release;
-  const gate = new Promise(resolve => { release = resolve; });
-  await page.route(pattern, async route => { await gate; await route.continue(); });
-  return release;
-}
 
 function track(page) {
   const paths = [];
@@ -33,6 +27,7 @@ for (const width of [390, 1440]) {
       // Relative to the document, as moving keyboard focus can scroll
       // the card into view independently of the layout.
       const cardTop = card => card.evaluate(element => element.getBoundingClientRect().top + window.scrollY);
+      await page.evaluate(() => document.fonts.ready);
       const top = await cardTop(cards.first());
       const first = cards.first().getByRole("link");
       expect(new URL(await first.getAttribute("href"), page.url()).searchParams.get("record")).toBe("model:" + records[0].id);

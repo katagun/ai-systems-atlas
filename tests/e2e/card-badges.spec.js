@@ -71,24 +71,12 @@ test("a card with no trait badge still shows its type badge and keeps its footer
   await expect(card).toBeVisible();
   await expect(card.locator(".card-badge")).toHaveText(namePatterns(cardBadges("system", chroma)));
   await expect(card.locator(".card-badge")).toHaveAttribute("data-family", "type");
-  // Wait out web-font swap (font-display: swap) and the page's own
-  // smooth-scroll settling (html { scroll-behavior: smooth }), so the two
-  // boundingBox() reads below land after layout has fully settled instead of
-  // straddling a reflow or an in-flight scroll animation.
+  // Read both edges in the same frame, even while the page is scrolling.
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => new Promise(resolve => {
-    let last = window.scrollY;
-    const check = () => requestAnimationFrame(() => {
-      if (window.scrollY === last) return resolve();
-      last = window.scrollY;
-      check();
-    });
-    check();
-  }));
-  const cardBox = await card.boundingBox();
-  const footerBox = await card.locator(".card-footer").boundingBox();
+  const gap = await card.locator(".card-footer").evaluate(footer =>
+    footer.closest(".project-card").getBoundingClientRect().bottom - footer.getBoundingClientRect().bottom);
   // The card's bottom padding is 1.4rem; anything more means the footer floated up.
-  expect(cardBox.y + cardBox.height - (footerBox.y + footerBox.height)).toBeLessThanOrEqual(24);
+  expect(gap).toBeLessThanOrEqual(24);
 });
 
 test("badges explain themselves without adding tab stops", async ({ page }) => {
@@ -244,22 +232,12 @@ test("hovering an emblem explains it and Escape dismisses it", async ({ page }) 
   const emblem = page.locator('#project-grid .project-card:has([data-project="openclaw"]) .card-badge').first();
   const tooltip = page.locator("#badge-tooltip");
   await expect(tooltip).toBeHidden();
-  // The emblem sits below the fold, so Playwright's own hover scrolls it
-  // into view over the page's `scroll-behavior: smooth`; that animation
-  // races the hover's pointerover against this file's "scroll hides the
-  // tooltip" behavior. Scroll it into view and let the animation settle
-  // first, the same way the footer test below waits out smooth-scroll.
-  await emblem.scrollIntoViewIfNeeded();
+  // A scroll dismisses the tooltip. Position the emblem without starting a
+  // smooth scroll and let the browser dispatch the scroll event before hover.
+  await expect(emblem).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => new Promise(resolve => {
-    let last = window.scrollY;
-    const check = () => requestAnimationFrame(() => {
-      if (window.scrollY === last) return resolve();
-      last = window.scrollY;
-      check();
-    });
-    check();
-  }));
+  await emblem.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.evaluate(() => new Promise(requestAnimationFrame));
   // Where the pointer comes to rest: the hover aims at the emblem's centre
   // before the card lifts.
   const box = await emblem.boundingBox();
@@ -362,6 +340,8 @@ for (const width of [320, 1440]) {
     await page.addStyleTag({ content: "html { scroll-behavior: auto !important; } .project-card { transition: none !important; transform: none !important; }" });
     const card = page.locator('#project-grid .project-card:has([data-project="openclaw"])');
     const emblem = card.locator('[data-badge="mcp"]');
+    await expect(emblem).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     await emblem.scrollIntoViewIfNeeded();
     await emblem.hover();
     const tooltip = page.locator("#badge-tooltip");
@@ -392,20 +372,28 @@ test("evidence review attention is consistent in Systems, All, Packs and Finder"
     for (const record of payload.systems) record.license_review_status = "review_required";
     await route.fulfill({ response, json: payload });
   });
+  async function expectEvidenceBadges(cards) {
+    await expect(cards.first()).toBeVisible();
+    // All can paint a preview before the intercepted Systems rows arrive.
+    await expect(cards.first().locator(".review-badge")).toHaveText("Evidence review");
+    const rows = await cards.evaluateAll(items => items.map(card => ({
+      name: card.querySelector("h2, h3").textContent,
+      reviews: [...card.querySelectorAll(".review-badge")].map(badge => badge.textContent.trim()),
+      sources: [...card.querySelectorAll(".source-badge")].map(badge => badge.textContent.trim()),
+    })));
+    expect(rows.length).toBeGreaterThan(0);
+    for (const { name, reviews, sources } of rows) {
+      expect(reviews, name).toEqual(["Evidence review"]);
+      expect(sources, name).toEqual([expect.stringMatching(/\S/)]);
+    }
+    await expect(cards.locator('.card-badge[data-name="Evidence review"]')).toHaveCount(0);
+  }
   for (const [collection, grid] of [["systems", "#project-grid"], ["all", "#all-directory-grid"], ["packs", "#pack-grid"]]) {
     await page.goto(`/?collection=${collection}`);
-    const cards = page.locator(`${grid} .project-card:has([data-project])`);
-    await expect(cards.first()).toBeVisible();
-    for (const card of await cards.all()) {
-      await expect(card.locator(".review-badge")).toHaveText("Evidence review");
-      await expect(card.locator(".source-badge")).not.toHaveText("");
-      await expect(card.locator('.card-badge[data-name="Evidence review"]')).toHaveCount(0);
-    }
+    await expectEvidenceBadges(page.locator(`${grid} .project-card:has([data-project])`));
   }
   await page.goto("/?view=finder");
-  const results = await chooseFinderGoal(page, "personal_knowledge");
-  await expect(results.first()).toBeVisible();
-  for (const result of await results.all()) await expect(result.locator(".review-badge")).toHaveText("Evidence review");
+  await expectEvidenceBadges(await chooseFinderGoal(page, "personal_knowledge"));
 });
 
 test("model artifact terms use scoped names and imported licenses stay attributed", async ({ page }) => {

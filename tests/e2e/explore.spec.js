@@ -12,11 +12,10 @@ test("Concepts presents the dimensions and weights for each published score prof
     taxonomy.local_runtime_score_profile, taxonomy.model_score_profile];
   for (const profile of profiles) {
     const group = page.locator(".taxonomy-group").filter({ has: page.getByRole("heading", { name: profile.name, exact: true }) });
-    await expect(group.locator(".taxonomy-item")).toHaveCount(profile.dimensions.length);
-    for (const { definition, weight } of profile.dimensions) {
-      const item = group.locator(".taxonomy-item").filter({ hasText: definition });
-      await expect(item).toContainText(`${Math.round(weight * 100)}%`);
-    }
+    const items = group.locator(".taxonomy-item");
+    await expect(items).toHaveCount(profile.dimensions.length);
+    await expect(items.locator("p")).toHaveText(profile.dimensions.map(item => item.definition));
+    await expect(items.locator("strong")).toHaveText(profile.dimensions.map(item => new RegExp(`· ${Math.round(item.weight * 100)}%$`)));
   }
 });
 
@@ -122,16 +121,17 @@ test("trait co-occurrence rows sum to each family's active systems", async ({ pa
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/?view=explore");
   const active = projects.filter(project => project.status === "active");
-  const families = await page.locator("#system-deployment-content h4").evaluateAll(items => items.map(item => item.textContent));
-  expect(families.length).toBe(3);
-  const tables = page.locator("#system-deployment-content table[id^='cooccur-']");
-  expect(await tables.count()).toBeGreaterThan(0);
-  for (const table of await tables.all()) {
-    const id = await table.getAttribute("id");
+  const deployment = page.locator("#system-deployment-content");
+  await expect(deployment.locator("h4")).toHaveCount(3);
+  const tables = await deployment.locator("table[id^='cooccur-']").evaluateAll(items => items.map(table => ({
+    id: table.id,
+    counts: Array.from(table.querySelectorAll("tbody th small"), cell => Number(cell.textContent.split(" ")[0])),
+  })));
+  expect(tables.length).toBeGreaterThan(0);
+  for (const { id, counts } of tables) {
     const familyId = id.split("-").pop();
     const expected = active.filter(project => project.system_family === familyId);
-    const counts = await table.locator("tbody th small").evaluateAll(items => items.map(item => Number(item.textContent.split(" ")[0])));
-    expect(counts.reduce((a, b) => a + b, 0)).toBe(expected.length);
+    expect(counts.reduce((a, b) => a + b, 0), id).toBe(expected.length);
   }
   expect(errors).toEqual([]);
 });
@@ -165,9 +165,9 @@ test("co-occurrence drill-downs reach exact systems and dialogs with Back restor
   await expect(recordView(page, "system")).not.toBeVisible();
   await expect(page.locator("#explore")).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const cell of await page.locator("#system-deployment-content .deployment-table a:visible, #system-deployment-content .deployment-table button:visible").all()) {
-    expect(await cell.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
-  }
+  await page.evaluate(() => document.fonts.ready);
+  const tables = page.locator("#system-deployment-content .deployment-table");
+  await expectCellsToFit(tables.locator("a:visible, button:visible"), 390);
 });
 
 test("lab relationships attribute every reviewed release to exactly one lab", async ({ page }) => {
@@ -215,6 +215,16 @@ test("lab relationship drill-downs reach exact releases and dialogs with Back re
   }
 });
 
+// Measure every cell in one browser call per viewport as the catalog grows.
+async function expectCellsToFit(locator, width) {
+  const cells = await locator.evaluateAll(items => items.map(cell => ({
+    target: cell.getAttribute("href") || cell.getAttribute("aria-label") || cell.textContent.trim(),
+    overflow: cell.scrollWidth - cell.clientWidth,
+  })));
+  expect(cells.length).toBeGreaterThan(0);
+  expect(cells.filter(cell => cell.overflow > 0), `Overflowing cells at ${width}px`).toEqual([]);
+}
+
 for (const theme of ["light", "dark"]) {
   test(`Explore fits desktop and phones in ${theme} without additional payloads`, async ({ page, baseURL }) => {
     const external = [];
@@ -234,13 +244,7 @@ for (const theme of ["light", "dark"]) {
       expect(explore.x).toBe(main.x);
       expect(explore.width).toBe(main.width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      // Measure all links in one browser call per viewport as the catalog grows.
-      const cells = await page.locator(".access-matrix a").evaluateAll(links => links.map(link => ({
-        href: link.getAttribute("href"),
-        overflow: link.scrollWidth - link.clientWidth,
-      })));
-      expect(cells.length).toBeGreaterThan(0);
-      expect(cells.filter(cell => cell.overflow > 0), `Overflowing links at ${width}px`).toEqual([]);
+      await expectCellsToFit(page.locator(".access-matrix a"), width);
       if (width < 400) {
         const scroll = page.locator(".runtime-matrix-scroll");
         await scroll.focus();

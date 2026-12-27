@@ -1,13 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { collectionEntry, openView } = require("./helpers/landing");
+const { hold } = require("./helpers/requests");
 const first = require("../../web/app/views/all-start.json");
-
-async function hold(page, pattern) {
-  let release;
-  const gate = new Promise(resolve => { release = resolve; });
-  await page.route(pattern, async route => { await gate; await route.continue(); });
-  return release;
-}
 
 test("Search accepts edits on the first tap, before scripts, with a single handoff", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -44,10 +38,8 @@ for (const via of ["tile", "direct"]) {
     await expect(links.locator("h2")).toHaveText(first.map(row => row.name));
     await expect(page.locator("#front-door")).toBeHidden();
     await expect(page.locator("#all-start .score-ring")).toHaveCount(0);
-    for (const [i, row] of first.entries()) {
-      const url = new URL(await links.nth(i).getAttribute("href"), page.url());
-      expect(url.searchParams.get("record")).toBe(row.ref);
-    }
+    const refs = await links.evaluateAll(items => items.map(link => new URL(link.href).searchParams.get("record")));
+    expect(refs).toEqual(first.map(row => row.ref));
     await links.first().focus();
     release();
     await expect(page.locator("#all-directory-grid .card-open").first()).toBeFocused();

@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { allSearch, categoryEntry, collectionDot, collectionEntry, entryCount, familyEntry, openCollection, openView, pressedEntry, searchAll } = require("./helpers/landing");
 const { finderHandoff } = require("./helpers/finder");
+const { hold } = require("./helpers/requests");
 const counts = require("./helpers/catalog-counts");
 const { closeRecord, expectFilter, recordView, search, searchBox, setFilter, sortControl } = require("./helpers/results");
 
@@ -13,6 +14,7 @@ test("a bare URL opens the Elements front door with search and the role map abov
     await expect(page.locator(".collection-panel:not([hidden])")).toHaveCount(0);
     await expect(page).not.toHaveURL(/collection=/);
     const index = page.locator("#elements");
+    await page.evaluate(() => document.fonts.ready);
     const top = await index.evaluate(element => element.getBoundingClientRect().top + window.scrollY);
     expect(top, `${width}: the role map starts above the fold`).toBeLessThan(height);
     await expect(page.locator("[data-tile]")).toHaveCount(9);
@@ -26,12 +28,7 @@ test("a bare URL opens the Elements front door with search and the role map abov
 // "The elements of AI" rather than " elements of AI".
 test("the headline reads The elements of AI until its count arrives, and the kicker above it never holds a number", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  let release;
-  const held = new Promise(resolve => { release = resolve; });
-  await page.route(/\/home\.json/, async route => {
-    await held;
-    await route.continue();
-  });
+  const release = await hold(page, /\/home\.json/);
   await page.goto("/");
   const kicker = page.locator("#hero-kicker");
   await expect(page.locator("#directory-title")).toHaveText("The elements of AI");
@@ -135,12 +132,10 @@ test("typing on the front door searches everything and lands in results", async 
 // Before boot only the door's search is on screen, and a boot that is slow to
 // land must not lose what was typed into it.
 test("text typed on the front door before the page finishes loading still searches", async ({ page }) => {
-  await page.route(/\/home\.json/, async route => {
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    await route.continue();
-  });
+  const release = await hold(page, /\/home\.json/);
   await page.goto("/");
   await page.locator("#door-search").fill("Ollama");
+  release();
   await expect(page.locator("#all-directory-panel")).toBeVisible();
   await expect(allSearch(page)).toHaveValue("Ollama");
   await expect(page).toHaveURL(/q=Ollama/);
@@ -224,12 +219,7 @@ test("a category link opens its collection narrowed to that category alone", asy
 // it lands; the index must not be rebuilt under a reader's focus then.
 test("a focused tile keeps its focus while the name index lands", async ({ page }) => {
   // Hold the indexes until a tile has focus, so they land under it.
-  let release;
-  const held = new Promise(resolve => { release = resolve; });
-  await page.route("**/quick-search.json*", async route => {
-    await held;
-    await route.continue();
-  });
+  const release = await hold(page, "**/quick-search.json*");
   await page.goto("/");
   await expect(page.locator("#door-jobs button")).toHaveCount(5);
   await page.locator("#door-search").focus();
@@ -834,6 +824,8 @@ test("a list Compare label stays inside its button", async ({ page }) => {
     return range.getClientRects().length === 1;
   });
   const headers = page.locator("#project-grid thead th");
+  await expect(headers.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
   for (const [index, label] of [[4, "Local-first"], [6, "Score"]]) {
     await expect(headers.nth(index)).toHaveText(label);
     expect(await singleLine(headers.nth(index)), label).toBe(true);

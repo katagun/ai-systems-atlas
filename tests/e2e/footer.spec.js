@@ -2,13 +2,16 @@ const { test, expect } = require("@playwright/test");
 
 const box = (page, selector) => page.locator(selector).boundingBox();
 
-const spanBoxes = page =>
-  page.locator("footer > *").evaluateAll(elements =>
+async function spanBoxes(page) {
+  await expect(page.locator("#data-date")).toContainText("Data updated");
+  await page.evaluate(() => document.fonts.ready);
+  return page.locator("footer > *").evaluateAll(elements =>
     elements.map(element => {
       const rect = element.getBoundingClientRect();
       return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
     })
   );
+}
 
 const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
@@ -36,9 +39,9 @@ test("the footer is left-aligned to the content column on a phone", async ({ pag
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");
 
+  const boxes = await spanBoxes(page);
   const main = await box(page, "main");
   const footer = await box(page, "footer");
-  const boxes = await spanBoxes(page);
   expect(Math.round(footer.x)).toBe(Math.round(main.x));
   for (const item of boxes) expect(Math.round(item.left)).toBe(Math.round(main.x));
   const textAlign = await page.locator("footer").evaluate(element => getComputedStyle(element).textAlign);

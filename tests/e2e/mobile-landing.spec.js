@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { openCollection, openView, searchAll } = require("./helpers/landing");
+const { expectTouchTargets } = require("./helpers/layout");
 const { clearControl, searchBox } = require("./helpers/results");
 
 for (const theme of ["light", "dark"]) {
@@ -22,13 +23,10 @@ for (const theme of ["light", "dark"]) {
         await expect(page.locator(".element-group:visible")).toHaveCount(1);
         await expect(page.locator(`.element-group[data-element-family="${family}"]`)).toBeVisible();
       }
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      for (const button of await page.locator("#mobile-nav button, [data-element-family-tab]").all()) {
-        const box = await button.boundingBox();
-        expect(box.width).toBeGreaterThanOrEqual(44);
-        expect(box.height).toBeGreaterThanOrEqual(44);
-      }
-      await page.evaluate(() => window.scrollTo(0, 0));
+      await expectTouchTargets(page.locator("#mobile-nav button, [data-element-family-tab]"), width);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       expect(await page.locator(".collection-index-heading").evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(760);
     }
     await openCollection(page, "models");
@@ -93,10 +91,12 @@ test("mobile overlays and the page footer remain above the bottom navigation", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?collection=systems&family=agent_system&role=coding_agent");
   await page.locator('#project-grid [data-compare-id="aider"]').click();
+  await expect(page.locator("#comparison-tray")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
   const dock = await page.locator("#mobile-nav").boundingBox();
   const tray = await page.locator("#comparison-tray").boundingBox();
   expect(tray.y + tray.height).toBeLessThanOrEqual(dock.y);
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   expect(await page.locator("footer").evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(dock.y);
 });
 
