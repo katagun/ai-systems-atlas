@@ -50,7 +50,7 @@ test("a query of stop words alone leaves the strip on its browsing counts", asyn
   await search(page, "me");
   await expect(counts).toHaveText(browsing);
   await expect(page.locator("#scope-strip .scope-caption")).not.toContainText("match");
-  for (const entry of await page.locator("#scope-strip .scope-entry").all()) await expect(entry).not.toHaveAccessibleName(/match/);
+  await expect(page.locator("#scope-strip").getByRole("button", { name: /match/ })).toHaveCount(0);
 });
 
 // Everything holds every collection, so a term only Labs answers is listed by the
@@ -694,9 +694,11 @@ test("Show all N appears after eight values and focuses the first value it revea
 test("Agent packs' rail counts packs only, not the installed systems beside them", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=packs");
-  const more = page.locator('#filter-rail [data-filter-group="license"]').getByRole("button", { name: /^Show all \d+$/ });
+  const group = page.locator('#filter-rail [data-filter-group="license"]');
+  await expect(group).toBeVisible();
+  const more = group.getByRole("button", { name: /^Show all \d+$/ });
   if (await more.isVisible()) await more.click();
-  const options = page.locator('#filter-rail [data-filter-group="license"] .filter-option').filter({ has: page.locator('input:not([value=""])') });
+  const options = group.locator(".filter-option").filter({ has: page.locator('input:not([value=""])') });
   const shown = await options.evaluateAll(labels => labels.map(label => [label.querySelector("input").value, Number(label.querySelector(".filter-count").textContent)]));
   const expected = await page.evaluate(values => values.map(value => ({
     packs: state.packs.filter(pack => (pack.licenses || []).includes(value)).length,
@@ -728,7 +730,11 @@ test("a value that lists nothing shows 0 and cannot be chosen", async ({ page })
   await page.locator('#filter-rail [data-filter-group="type"] input').nth(1).check();
   const empty = page.locator("#filter-rail .filter-option").filter({ has: page.locator(".filter-count", { hasText: /^0$/ }) });
   await expect(empty.first()).toBeVisible();
-  for (const option of await empty.all()) await expect(option.locator("input")).toBeDisabled();
+  const invalid = await empty.evaluateAll(options => options.filter(option => {
+    const inputs = option.querySelectorAll("input");
+    return inputs.length !== 1 || !inputs[0].matches(":disabled");
+  }).map(option => option.textContent.trim()));
+  expect(invalid, "Each empty option has one disabled input").toEqual([]);
 });
 
 test("Escape closes the phone sheet and returns focus to the Filters button", async ({ page }) => {
@@ -851,6 +857,7 @@ test("on a phone Clear search stays one line beside the count in All and Models"
     await search(page, "memory");
     const clear = clearControl(page);
     await expect(clear).toHaveText("Clear search");
+    await page.evaluate(() => document.fonts.ready);
     const lines = await clear.evaluate(element => {
       const range = document.createRange();
       range.selectNodeContents(element);

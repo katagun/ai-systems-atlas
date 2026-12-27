@@ -1,3 +1,4 @@
+/* global loadedDetail, state */
 const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
@@ -29,15 +30,32 @@ test("every view and a detail dialog render without console or page errors", asy
   expect(errors).toEqual([]);
 });
 
+// Opening a dialog paints the summary first. Its longest text can arrive
+// with the detail payload or, for systems, the separate license evidence.
+async function loadedDialog(page, kind, id) {
+  const dialog = recordView(page, kind);
+  await expect(dialog, `${kind} ${id} opens`).toBeVisible();
+  await expect(dialog).toHaveAttribute("data-record-id", id);
+  await page.waitForFunction(({ kind, id }) =>
+    loadedDetail.has(`${kind}:${id}`) && (kind !== "system" || state.licenses.size > 0), { kind, id });
+  await page.evaluate(() => document.fonts.ready);
+  return dialog;
+}
+
 test("no view overflows the page horizontally at 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(collectionEntry(page, "all")).toBeVisible();
 
-  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const overflow = () => page.evaluate(async () => {
+    await document.fonts.ready;
+    return document.documentElement.scrollWidth - window.innerWidth;
+  });
   await openView(page, "taxonomy");
+  await expect(page.locator("#taxonomy")).toBeVisible();
   expect(await overflow(), "Concepts overflows horizontally").toBeLessThanOrEqual(0);
   await openView(page, "api");
+  await expect(page.locator("#api")).toBeVisible();
   expect(await overflow(), "Published data overflows horizontally").toBeLessThanOrEqual(0);
   for (const collection of ["systems", "inference", "runtimes", "models", "labs", "specifications"]) {
     await openView(page, "directory");
@@ -47,7 +65,8 @@ test("no view overflows the page horizontally at 390px", async ({ page }) => {
   await openView(page, "directory");
   await openCollection(page, "runtimes");
   await page.locator("#runtime-grid [data-local-runtime=\"ollama\"]").click();
-  const dialogOverflow = await recordView(page, "runtime").evaluate(dialog => dialog.scrollWidth - dialog.clientWidth);
+  const runtime = await loadedDialog(page, "runtime", "ollama");
+  const dialogOverflow = await runtime.evaluate(dialog => dialog.scrollWidth - dialog.clientWidth);
   expect(dialogOverflow).toBeLessThanOrEqual(0);
   await closeRecord(page, "runtime");
   await openView(page, "directory");
@@ -55,7 +74,8 @@ test("no view overflows the page horizontally at 390px", async ({ page }) => {
   // Narrow first: high-scoring new records sort above older ones.
   await search(page, "Qwen2.5-Coder-0.5B");
   await page.locator('#model-grid [data-model="model-alibaba-qwen2-5-coder-0-5b"]').click();
-  const modelDialogOverflow = await recordView(page, "model").evaluate(dialog => dialog.scrollWidth - dialog.clientWidth);
+  const model = await loadedDialog(page, "model", "model-alibaba-qwen2-5-coder-0-5b");
+  const modelDialogOverflow = await model.evaluate(dialog => dialog.scrollWidth - dialog.clientWidth);
   expect(modelDialogOverflow).toBeLessThanOrEqual(0);
 });
 
@@ -84,8 +104,7 @@ test("no record dialog overflows at 390px, and the worst one is the record with 
   for (const [scope, kind, records] of collections) {
     const worst = records.reduce((a, b) => (longestRun(b) > longestRun(a) ? b : a));
     await page.goto(`/?collection=${scope}&record=${kind}:${worst.id}`);
-    await expect(recordView(page, kind), `${kind} ${worst.id} opens`).toBeVisible();
-    const dialog = recordView(page, kind);
+    const dialog = await loadedDialog(page, kind, worst.id);
     expect(await dialog.evaluate(node => node.scrollWidth - node.clientWidth), `${kind} ${worst.id} scrolls sideways`).toBeLessThanOrEqual(0);
     // The other half: removing the sideways scroll must not buy it by breaking words.
     // The trust table's label column is the one that collapsed when the prose column
@@ -138,14 +157,15 @@ test("the blog index and its posts are reachable and self-contained", async ({ p
 });
 
 test("the primary navigation links to the blog", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/");
+  await expect(collectionEntry(page, "all")).toBeVisible();
   await page.locator(".docs-button").click();
   await page.locator(".site-header").getByRole("link", { name: "Blog" }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
 });
 
 test("the blog's Docs menu opens without application script and lands on its views", async ({ page }) => {
-  await page.goto("/blog/", { waitUntil: "networkidle" });
+  await page.goto("/blog/");
   const header = page.locator("header.site-header");
   await expect(header.getByRole("link", { name: "Concepts" })).toBeHidden();
   await header.locator("summary").click();
@@ -156,7 +176,7 @@ test("the blog's Docs menu opens without application script and lands on its vie
 });
 
 test("the blog carries the site header, and its view links land on the directory", async ({ page }) => {
-  await page.goto("/blog/", { waitUntil: "networkidle" });
+  await page.goto("/blog/");
   const header = page.locator("header.site-header");
   await expect(header).toBeVisible();
   await header.locator("summary").click();
@@ -169,7 +189,7 @@ test("the blog carries the site header, and its view links land on the directory
   await expect(page).toHaveURL(/\/\?view=finder$/);
   await expect(page.locator("#finder")).toBeVisible();
 
-  await page.goto("/blog/", { waitUntil: "networkidle" });
+  await page.goto("/blog/");
   await page.locator("header.site-header").getByRole("link", { name: "Catalog", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("#directory")).toBeVisible();
@@ -177,7 +197,7 @@ test("the blog carries the site header, and its view links land on the directory
 
 test("the blog's theme control cycles and its choice follows the reader to the directory", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/blog/", { waitUntil: "networkidle" });
+  await page.goto("/blog/");
   const toggle = page.locator("#theme-toggle");
   await expect(toggle).toHaveAttribute("aria-label", "Theme: system");
   await toggle.click();

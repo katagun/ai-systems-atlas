@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { allSearch, openView, searchAll } = require("./helpers/landing");
 const { chooseFinderGoal } = require("./helpers/finder");
+const { hold } = require("./helpers/requests");
 const { recordHeading, recordView, search, searchBox } = require("./helpers/results");
 
 // The card marks and the reviewed license evidence are the two largest files
@@ -160,15 +161,14 @@ test("a model comparison opens degraded, and bounded, when detail never arrives"
 // so these three hold the line the reader actually sees.
 
 test("pressing Compare says the details are loading rather than showing nothing", async ({ page }) => {
-  await page.route("**/app/detail/**", async route => {
-    await new Promise(resolve => setTimeout(resolve, 1200));
-    await route.continue();
-  });
+  const release = await hold(page, "**/app/detail/**");
   await page.goto("/?collection=systems&compare=system:kilo-code,cline");
 
   // The dialog cannot open until the detail lands, so the tray's live region
   // must be the thing that speaks in the meantime.
   await expect(page.locator("#comparison-status")).toContainText("Loading");
+  await expect(page.locator(".comparison-table")).toBeHidden();
+  release();
   await expect(page.locator(".comparison-table")).toBeVisible();
   await expect(page.locator("#comparison-status")).toHaveText("");
 });

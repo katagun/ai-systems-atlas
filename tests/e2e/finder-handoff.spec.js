@@ -69,6 +69,7 @@ test("every goal is listed at once with a count, and the tallest column clears t
   // and given the 16 px slack CI's Linux Chromium needs for font metrics.
   await expect(page.locator(".finder-goal")).toHaveCount(23);
   await expect(page.locator(".finder-group")).toHaveCount(5);
+  await page.evaluate(() => document.fonts.ready);
   const lowest = await page.locator(".finder-goal").evaluateAll(tiles =>
     Math.max(...tiles.map(tile => tile.getBoundingClientRect().bottom)));
   expect(lowest).toBeLessThanOrEqual(1000);
