@@ -1175,6 +1175,11 @@
       "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 KZ)."
     },
     {
+      "id": "lt",
+      "name": "Lithuania",
+      "definition": "Headquartered in Lithuania (ISO 3166-1 LT)."
+    },
+    {
       "id": "sg",
       "name": "Singapore",
       "definition": "Headquartered in Singapore (ISO 3166-1 SG)."
@@ -2530,6 +2535,56 @@
       "id": "LicenseRef-Baidu-Qianfan-CN-Terms",
       "name": "Baidu Qianfan China User Agreement and Special Terms",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Gradium-Terms",
+      "name": "Gradium Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-HeyGen-Terms",
+      "name": "HeyGen Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-HeyGen-Voice-Terms",
+      "name": "HeyGen Voice Supplemental Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-HeyGen-Master-Service-Agreement",
+      "name": "HeyGen Master Service Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Fish-Audio-Community-1.0",
+      "name": "Fish Audio Community License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Alibaba-Bailian-CN-Terms",
+      "name": "Alibaba Cloud Bailian Service Agreement (Mainland China)",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Fish-Audio-Community-1.1",
+      "name": "Fish Audio Community License 1.1",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mindai-Mint-Terms",
+      "name": "Mindai Model Gateway Terms and Acceptable Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "HPND",
+      "name": "Historical Permission Notice and Disclaimer",
+      "kind": "open_source"
+    },
+    {
+      "id": "libpng-2.0",
+      "name": "PNG Reference Library License version 2",
+      "kind": "open_source"
     }
   ],
   "source_models": [

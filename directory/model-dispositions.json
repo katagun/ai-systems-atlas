@@ -799,6 +799,24 @@
       "disposition": "excluded",
       "reason": "Z.ai describes FlashX as an inference speed option for the Flash model documented in model-zhipuai-glm-5-3-flash. The shared model guide distinguishes the further training of FlashX Legal. https://docs.z.ai/guides/vlm/glm-5.3-flash and https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "moonshotai/kimi-k3.1-pro-highspeed",
+      "disposition": "excluded",
+      "reason": "Moonshot identifies Highspeed as the faster inference option for model-moonshotai-kimi-k3-1-pro. Both entries point to the Kimi-K3.1-Pro weights. https://platform.kimi.ai/docs/models and https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "nvidia/nemotron-3.5-super-120b-a12b",
+      "disposition": "excluded",
+      "reason": "The text-only listing points to the weights covered by model-nvidia-nemotron-3-5-super-vl-120b-a12b. NVIDIA documents extracting the language weights from that VL checkpoint by omitting the vision components. https://docs.nvidia.com/nemo/megatron-bridge/latest/models/nemotron/nemotron3.5-super-vl-text-only.html and https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "heygen/heygen-voice-1-turbo",
+      "disposition": "excluded",
+      "reason": "HeyGen describes Turbo as the same Voice 1 model with a shorter generation step on dedicated hardware. The API route limits voice selection and price. See model-heygen-heygen-voice-1 and https://www.heygen.com/models/heygen-voice-1 Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
     }
   ]
 }

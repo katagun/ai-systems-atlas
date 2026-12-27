@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
+const { decodeSearchIndex } = require("../../web/app-core.js");
 const { allSearch, collectionEntry, openCollection, openView, pressedEntry } = require("./helpers/landing");
 const { chooseFinderGoal, finderHandoff } = require("./helpers/finder");
 const { clearFilters, expectFilter, filterControl, recordView, search, searchBox, setFilter, settled, sortControl } = require("./helpers/results");
@@ -27,7 +28,10 @@ const allIndexesLanded = page => page.waitForFunction(() =>
 
 // Published files, read the way the page reads them, so a routed copy can add
 // a word no record holds: a query for it then matches only what the test put it on.
-const readWeb = file => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "web", file), "utf8"));
+function readWeb(file) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "web", file), "utf8"));
+  return file.startsWith("app/search/") ? decodeSearchIndex(data) : data;
+}
 const indexRoute = name => new RegExp(`/app/search/${name}\\.json(\\?.*)?$`);
 const INDEX_WORD = "zyxwvutqj";
 const withIndexWord = (index, id) => ({ ...index, [id]: `${index[id]} ${INDEX_WORD}` });

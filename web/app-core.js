@@ -50,6 +50,7 @@
     jp: "🇯🇵",
     kr: "🇰🇷",
     kz: "🇰🇿",
+    lt: "🇱🇹",
     sg: "🇸🇬",
     tr: "🇹🇷",
     us: "🇺🇸",
@@ -807,6 +808,29 @@
       if (query.tokens.every((_, j) => queryWordHit([words[k + j]], query, j, false) > 0)) return true;
     }
     return false;
+  }
+
+  // Large indexes encode common words as uppercase runs in otherwise
+  // lowercase text. Expand once per fetch, before filters or phrase matching.
+  // Smaller indexes and older deployments serve the plain id-to-text map.
+  function decodeSearchIndex(payload) {
+    const isMap = value => value && typeof value === "object" && !Array.isArray(value);
+    if (!isMap(payload)) throw new Error("Invalid search index");
+    let index = payload;
+    if (isMap(payload.words) && isMap(payload.entries)) {
+      if (Object.values(payload.words).some(word => typeof word !== "string" || !/^[a-z]+$/.test(word))) {
+        throw new Error("Invalid search word");
+      }
+      const expand = code => {
+        if (!Object.hasOwn(payload.words, code)) throw new Error("Unknown search code");
+        return payload.words[code];
+      };
+      index = Object.fromEntries(Object.entries(payload.entries).map(([id, text]) =>
+        [id, text.replace(/[A-Z]+/g, expand)]));
+    }
+    if (Object.values(index).some(text => typeof text !== "string"
+        || (text.startsWith("\t") && !/^\t[a-z_ ]+\t/.test(text)))) throw new Error("Invalid search entry");
+    return index;
   }
 
   // What a record is matched and ordered by. `labelOf(kind, record)` names its
@@ -2560,6 +2584,7 @@
     scopeURLParams,
     scoreDimension,
     SEARCH_SYNONYMS,
+    decodeSearchIndex,
     searchFields,
     searchWords,
     shareRecordPath,
