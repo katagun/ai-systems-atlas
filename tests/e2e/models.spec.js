@@ -50,6 +50,7 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
   await expectModelPages(page, catalogCounts.reviewedModelsWithDistribution("developer_api"), all);
 
   await clearFilters(page, "models");
+  await search(page, "Qwen2.5-Coder-0.5B");
   await page.locator(`#model-grid [data-model="${QWEN}"]`).click();
   const dialog = recordView(page, "model");
   await expect(dialog.locator("h1")).toHaveText("Qwen2.5-Coder-0.5B");
@@ -118,10 +119,10 @@ test("the Directory's collections include Models and its complete source count",
 test("Models comparisons stay inside the model-access profile and restore from the URL", async ({ page }) => {
   await page.goto("/?collection=models");
 
-  // Past the default 24: high-scoring new records sort above older ones.
-  await page.locator('#model-pager select[aria-label="Results per page"]').selectOption("96");
-
+  // Either record can move off the first page as the catalog grows.
+  await search(page, "Qwen2.5-Coder-0.5B");
   await page.locator(`#model-grid [data-compare-id="${QWEN}"]`).click();
+  await search(page, "DeepSeek V4 Pro");
   await page.locator(`#model-grid [data-compare-id="${DEEPSEEK}"]`).click();
   await expect(page.locator("#comparison-tray-title")).toHaveText("2 items selected");
   await expect(page).toHaveURL(/compare=model(%3A|:)model-alibaba-qwen2-5-coder-0-5b/);
