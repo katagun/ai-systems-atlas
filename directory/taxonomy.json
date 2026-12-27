@@ -1767,6 +1767,11 @@
       "kind": "proprietary"
     },
     {
+      "id": "LicenseRef-Anthropic-Consumer-Terms",
+      "name": "Anthropic Consumer Terms of Service",
+      "kind": "proprietary"
+    },
+    {
       "id": "LicenseRef-Cohere-Labs-AUP",
       "name": "Cohere Labs Acceptable Use Policy",
       "kind": "restricted"
@@ -1974,6 +1979,36 @@
     {
       "id": "LicenseRef-OpenAI-Services-Agreement",
       "name": "OpenAI Services Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OpenAI-Financial-Services-Terms",
+      "name": "OpenAI Financial Services Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OpenAI-Terms-of-Use",
+      "name": "OpenAI Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OpenAI-Voyager-Preview-Terms",
+      "name": "OpenAI Voyager preview terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OpenAI-Daybreak-Addendum",
+      "name": "OpenAI Daybreak access addendum",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Google-Cloud-Terms",
+      "name": "Google Cloud Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Google-Fairwind-Terms",
+      "name": "Google Fairwind Program acceptable-use terms",
       "kind": "proprietary"
     },
     {
@@ -2249,6 +2284,11 @@
     {
       "id": "LicenseRef-Juice-Terms-of-Service",
       "name": "Juice Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-LangSmith-Terms",
+      "name": "LangChain Standard and Enterprise Terms of Service",
       "kind": "proprietary"
     },
     {

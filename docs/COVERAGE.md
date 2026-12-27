@@ -23,19 +23,19 @@ Every count below is generated, not transcribed. `uv run python scripts/validate
 <!-- catalog-counts: regenerate with `uv run python scripts/validate_directory.py --counts` -->
 
 ```text
-systems: 283
-  agent_system 197, assistant_system 19, memory_system 67
-  active-choice 267 (archived 13, superseded 3)
+systems: 285
+  agent_system 198, assistant_system 20, memory_system 67
+  active-choice 269 (archived 13, superseded 3)
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 538
-models_dev_source_records: 1117
-model_candidates: 605
+model_releases: 557
+models_dev_source_records: 1192
+model_candidates: 639
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 105 covering 538 releases
+labs: 106 covering 557 releases
 robots: 17
 ```
 
@@ -46,6 +46,10 @@ The block is the only place these counts are written down: a second copy is a se
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The 2026-12-27 review covers [Gemini Helium and the Live releases](https://aistudio.google.com/docs/changelog), [Claude Opus and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), and [OpenAI’s December releases](https://openai.com/products/release-notes/). Gemini Titanium, GPT-Ada and GPT-6.2 Cyber carry publisher-declared access terms because the full program agreements were unavailable. The owner spot-checked and accepted the classification of [raven-1](https://docs.langchain.com/langsmith/trajectory-model-llm-gateway) as a judgment model and the separate records for [Drex Max v2 and v2.5](https://console.nace.ai/docs/drex/reference/models).
+
+[Claude Duet](https://claude.com/product/claude-duet) manages ongoing work through its own task list and message thread. [ChatGPT for Financial Services](https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services) has workspace-wide data permissions and separate [partner terms](https://openai.com/policies/financial-services-terms/). Each has its own system record. [Gemini’s desktop controls](https://gemini.google/release-notes/), [Antigravity remote agents](https://antigravity.google/docs/remote-agents/), [Claude Code runners](https://code.claude.com/docs/en/self-hosted-environments) and [Codex 0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0) update existing systems.
 
 The 2026-12-04 catch-up batch reviewed GPT-6.2 Astra and Sol, Claude Fable 5.2 and Haiku 5.5, Gemini 4 Neon, Qwen4-Max, GLM-5.4, MiniMax M4, and FLUX 3.1 Image. These records cover available managed access. The MiniMax announcement describes a future weight release. Alibaba's retired Qwen4-Max preview points to the current release in the unpublished dispositions file. The batch records first-party sources and access scores under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
 

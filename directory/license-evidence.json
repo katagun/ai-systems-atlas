@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-04",
+  "verified_at": "2026-12-27",
   "policy": "Each project records scoped evidence for every declared license or commercial term; repository evidence pins the reviewed Git blob SHA.",
   "entries": [
     {
@@ -187,10 +187,94 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Google Antigravity desktop application, CLI, and editor extensions under the product's own additional terms, which carry no printed effective date and incorporate the Google Terms of Service; selecting a Claude model additionally binds the user to Anthropic's commercial terms, and access through Gemini Enterprise is governed by Google Cloud terms instead",
+          "scope": "Antigravity Additional Terms governing personal use and Marketplace access, including interaction retention, authorized integrations and responsibility for agent actions",
           "kind": "web_terms",
           "url": "https://antigravity.google/terms",
-          "verified_at": "2026-09-03"
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Google Terms of Service governing individual access and use",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Google Privacy Policy on handling, exporting and deleting account information",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Google’s prohibited uses of generative AI for services covered by the policy",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Commercial terms incorporated when an Anthropic model is selected as the main agent model",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Anthropic usage restrictions for Claude, including access through integrated products",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Anthropic eligibility rules for users and organizations by country and region",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Specific terms for applicable Anthropic services, including marketplace access and covered-model safety retention",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Anthropic processing of customer data under its commercial agreement",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/data-processing-addendum",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Google Cloud deployments where the administrator accepts the public Cloud agreement and no overriding offline agreement applies",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Service-specific terms incorporated for applicable Google Cloud services",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms/service-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Acceptable use of covered Google Cloud services",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Google’s processing of customer personal data under applicable Cloud agreements",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "verified_at": "2026-12-27"
         }
       ]
     },
@@ -391,24 +475,100 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Individual-use ChatGPT service and software",
+          "scope": "OpenAI Terms of Use for personal use of ChatGPT outside the EEA, Switzerland and the UK",
           "kind": "web_terms",
           "url": "https://openai.com/policies/terms-of-use/",
-          "verified_at": "2026-08-26"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Feature-specific terms incorporated into OpenAI services, including ChatGPT features",
+          "scope": "European Terms of Use for personal use of ChatGPT in the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/eu-terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Service Terms for ChatGPT workspaces, apps, actions and agent oversight. Section 8 limits conversational Voice Output to noncommercial use and bars standalone distribution.",
           "kind": "web_terms",
           "url": "https://openai.com/policies/service-terms/",
-          "verified_at": "2026-09-12"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Business and enterprise use of ChatGPT services",
+          "scope": "OpenAI Services Agreement for organizational use of ChatGPT in business and enterprise workspaces",
           "kind": "web_terms",
-          "url": "https://openai.com/policies/business-terms/",
-          "verified_at": "2026-08-26"
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Data Processing Addendum when OpenAI processes personal data on behalf of business customers using ChatGPT",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "OpenAI Usage Policies restricting uses of ChatGPT across plans",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Sharing and Publication Policy for publishing or demonstrating ChatGPT output within its scope",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "project_id": "chatgpt-financial-services",
+      "repo": null,
+      "items": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Business access and workspace administration under the OpenAI Services Agreement",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Service Terms section 13 on financial data, output and professional review",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Acceptable use across OpenAI services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Rules for sharing and publishing generated content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Processing personal data for business customers",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Financial-Services-Terms",
+          "scope": "Financial Services Terms and provider-specific rights, delays and redistribution limits on partner data",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/financial-services-terms/",
+          "verified_at": "2026-12-27"
         }
       ]
     },
@@ -447,11 +607,25 @@
       "repo": null,
       "items": [
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Claude Free, Pro, and Max consumer service and software",
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Individual Claude access, associated software and actions under Anthropic’s Consumer Terms.",
           "kind": "web_terms",
           "url": "https://www.anthropic.com/legal/consumer-terms",
-          "verified_at": "2026-08-26"
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Usage Policy covering Claude users and actions taken through connected tools.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Anthropic’s region restrictions for individual Claude accounts.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
         }
       ]
     },
@@ -490,7 +664,7 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Claude Code repository and operational distribution",
+          "scope": "Anthropic’s proprietary repository license reserves all rights and points to the Commercial Terms.",
           "kind": "git_blob",
           "path": "LICENSE.md",
           "url": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md",
@@ -498,18 +672,46 @@
           "immutable_url": "https://api.github.com/repos/anthropics/claude-code/git/blobs/645a5d67c6d1e16437bec850dad5bd3b6c81f77c"
         },
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Commercial use of the proprietary Claude Code distribution under the terms referenced by its repository license",
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Commercial Terms for Team, Enterprise and Claude API use of Claude Code.",
           "kind": "web_terms",
           "url": "https://www.anthropic.com/legal/commercial-terms",
-          "verified_at": "2026-12-04"
+          "verified_at": "2026-12-27"
         },
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Commercial use of the proprietary Claude Code distribution under the terms referenced by its repository license",
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Consumer Terms for individual Claude subscriptions and associated software.",
           "kind": "web_terms",
-          "url": "https://www.anthropic.com/legal/commercial-terms",
-          "verified_at": "2026-12-04"
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Claude Code plan-specific license mapping and conditions for offering the binary in other products.",
+          "kind": "web_terms",
+          "url": "https://code.claude.com/docs/en/legal-and-compliance",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Supplemental terms covering commercial beta services and marketplace access.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Usage Policy for Claude Code, including actions taken through tools and connected services.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Supported Regions Policy for Claude Code users.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
         }
       ]
     },
@@ -518,18 +720,80 @@
       "repo": null,
       "items": [
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Individual access to Claude services, associated software, delegated actions, and Cowork",
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Individual Claude Cowork access, associated software and actions under Anthropic’s Consumer Terms.",
           "kind": "web_terms",
           "url": "https://www.anthropic.com/legal/consumer-terms",
-          "verified_at": "2026-08-28"
+          "verified_at": "2026-12-27"
         },
         {
-          "license_id": "LicenseRef-Proprietary",
-          "scope": "Commercial Claude services and software where Cowork is provided under an organization plan",
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Usage Policy covering Claude Cowork users and actions taken through connected tools.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Anthropic’s region restrictions for individual Claude Cowork accounts.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Commercial Claude Cowork access under a Claude for Work agreement.",
           "kind": "web_terms",
           "url": "https://www.anthropic.com/legal/commercial-terms",
-          "verified_at": "2026-08-28"
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Additional Claude for Work requirements for administered Claude Cowork access.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "project_id": "claude-duet",
+      "repo": null,
+      "items": [
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Individual Claude Duet access, associated software and actions under Anthropic’s Consumer Terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Usage Policy covering Claude Duet users and actions taken through connected tools.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Anthropic’s region restrictions for individual Claude Duet accounts.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Commercial Claude Duet access under a Claude for Work agreement.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Additional Claude for Work requirements for administered Claude Duet access.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-27"
         }
       ]
     },
@@ -629,10 +893,10 @@
       "items": [
         {
           "license_id": "Apache-2.0",
-          "scope": "Apache-licensed Codex repository, including the CLI and app server",
+          "scope": "OpenAI’s Rust CLI and app-server source at rust-v0.180.0, including codex-rs/cli, codex-rs/exec and codex-rs/app-server. Excludes third-party code, branded clients and hosted services.",
           "kind": "git_blob",
           "path": "LICENSE",
-          "url": "https://github.com/openai/codex/blob/main/LICENSE",
+          "url": "https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/LICENSE",
           "blob_sha": "4606e72e042564097e8780d66c1d4dcb611869bd",
           "immutable_url": "https://api.github.com/repos/openai/codex/git/blobs/4606e72e042564097e8780d66c1d4dcb611869bd"
         }
@@ -1117,17 +1381,24 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Google Terms of Service governing individual use of Gemini Apps",
+          "scope": "Google Terms of Service governing individual access and use",
           "kind": "web_terms",
           "url": "https://policies.google.com/terms",
-          "verified_at": "2026-09-12"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Service-specific prohibited-use rules incorporated for Gemini Apps",
+          "scope": "Google Privacy Policy on handling, exporting and deleting account information",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Google’s prohibited uses of generative AI for services covered by the policy",
           "kind": "web_terms",
           "url": "https://policies.google.com/terms/generative-ai/use-policy",
-          "verified_at": "2026-09-12"
+          "verified_at": "2026-12-27"
         }
       ]
     },
@@ -2403,24 +2674,52 @@
       "items": [
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "OpenAI Terms of Use, the base agreement governing consumer use of ChatGPT and the dots it creates",
+          "scope": "OpenAI Terms of Use for personal use of dots outside the EEA, Switzerland and the UK",
           "kind": "web_terms",
           "url": "https://openai.com/policies/terms-of-use/",
-          "verified_at": "2026-09-30"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "OpenAI Service Terms section 4 (Codex and code generation), which governs the Codex documentation surface dots is documented under",
+          "scope": "European Terms of Use for personal use of dots in the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/eu-terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Service Terms section 14 makes users responsible for dot actions, appropriate oversight, authorized transactions and consent for communications. App and Codex terms apply when used.",
           "kind": "web_terms",
           "url": "https://openai.com/policies/service-terms/",
-          "verified_at": "2026-09-30"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Proprietary",
-          "scope": "Business and enterprise use of dots on Business Premium and Enterprise workspaces",
+          "scope": "OpenAI Services Agreement for organizational use of dots in business and enterprise workspaces",
           "kind": "web_terms",
-          "url": "https://openai.com/policies/business-terms/",
-          "verified_at": "2026-09-30"
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Data Processing Addendum when OpenAI processes personal data on behalf of business customers using dots",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "OpenAI Usage Policies restricting uses of dots across plans",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Proprietary",
+          "scope": "Sharing and Publication Policy for publishing or demonstrating dots output within its scope",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
         }
       ]
     },

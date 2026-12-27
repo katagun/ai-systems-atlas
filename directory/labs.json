@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-13",
+  "verified_at": "2026-12-27",
   "labs": [
     {
       "id": "lab-agibot",
@@ -442,10 +442,10 @@
       "id": "lab-anthropic",
       "name": "Anthropic",
       "url": "https://www.anthropic.com/",
-      "description": "The AI company that develops the Claude models and builds the Claude apps, Claude Code, and the Anthropic API on them.",
+      "description": "Anthropic develops Claude models and offers them through its API, Claude apps, Claude Code, Cowork and Duet. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "lab_type": "ai_company",
       "headquarters": "us",
-      "organization_note": "Anthropic PBC, a public benefit corporation based and headquartered in the United States, develops the models and runs the products; Anthropic Ireland, Limited contracts with customers in the European Economic Area, Switzerland, and the UK. Its board is elected by stockholders and by its Long-Term Benefit Trust. One name, Anthropic, covers the models, the API, and the specifications it stewards. Its careers page answers the remote-work question directly: \"Most staff are in the Bay Area and come to the office regularly\", with some staff living further away and coming in for one week a month, plus home-office stipends and relocation support. The work is in the country the record already names as its headquarters, so the review records nothing further.",
+      "organization_note": "Anthropic PBC is a US public benefit corporation. Its stockholders and Long-Term Benefit Trust elect its board. Anthropic Ireland, Limited contracts with commercial customers in the EEA, Switzerland and the UK. Anthropic lists pretraining research roles in London, post-training research in Zürich and inference engineering in Ontario. Its jobs page also lists engineering roles in Paris and Tokyo and economic research in Seoul, Tokyo and Bangalore.",
       "catalog_names": [
         "Anthropic"
       ],
@@ -453,7 +453,8 @@
         "claude",
         "claude-code",
         "claude-agent-sdk",
-        "claude-cowork"
+        "claude-cowork",
+        "claude-duet"
       ],
       "channels": [
         {
@@ -467,43 +468,75 @@
         {
           "kind": "github",
           "url": "https://github.com/anthropics"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://claude.com/changelog"
         }
       ],
       "safety_framework": {
         "title": "Responsible Scaling Policy (Version 3.4)",
         "url": "https://www.anthropic.com/responsible-scaling-policy",
-        "verified_at": "2026-09-25"
+        "verified_at": "2026-12-27"
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Privacy policy: Anthropic PBC at 548 Market St, San Francisco, a company based and headquartered in the United States",
+          "label": "Anthropic PBC’s registered address and US headquarters",
           "url": "https://www.anthropic.com/legal/privacy",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Commercial terms naming Anthropic, PBC and Anthropic Ireland, Limited",
+          "label": "Commercial contracting entities by region",
           "url": "https://www.anthropic.com/legal/commercial-terms",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Company page: the board is elected by stockholders and the Long-Term Benefit Trust",
+          "label": "Public benefit structure and board elections",
           "url": "https://www.anthropic.com/company",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Careers page: \"Most staff are in the Bay Area and come to the office regularly\", with some staff living further away and coming in for one week a month, plus home-office stipends and relocation support",
-          "url": "https://www.anthropic.com/careers",
-          "verified_at": "2026-10-03"
+          "label": "Research and engineering roles by location",
+          "url": "https://www.anthropic.com/careers/jobs",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude Duet’s background tasks and connected apps",
+          "url": "https://claude.com/product/claude-duet",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude Cowork’s delegation and execution modes",
+          "url": "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude project messaging permissions",
+          "url": "https://claude.com/changelog/projects-can-message-each-other",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude 3D Builds beta and export formats",
+          "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+          "verified_at": "2026-12-27"
         }
       ],
-      "verified_at": "2026-10-03",
+      "verified_at": "2026-12-27",
       "admission_basis": "reviewed_release",
       "display_order": 20,
-      "research_locations": []
+      "research_locations": [
+        "gb",
+        "ch",
+        "ca"
+      ]
     },
     {
       "id": "lab-apodex-ai",
@@ -1436,14 +1469,14 @@
       "id": "lab-google",
       "name": "Google",
       "url": "https://deepmind.google/",
-      "description": "The technology company whose Google DeepMind unit develops the Gemini and Gemma models that Google serves through the Gemini API, Gemini Enterprise Agent Platform, and the Gemini apps.",
+      "description": "Google DeepMind develops Google’s Gemini and Gemma model families, which developers can use through Google AI Studio. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "lab_type": "technology_company",
       "headquarters": "us",
       "research_locations": [
         "gb"
       ],
       "parent_organization": "Alphabet Inc.",
-      "organization_note": "Google DeepMind develops the models. Google LLC, of Mountain View and the largest of Alphabet Inc.'s companies, offers the Gemini API, the Gemini apps, and the developer tools, while Google Cloud operates the Gemini Enterprise Agent Platform, formerly Vertex AI. The catalog names the developer Google for most releases and Google DeepMind for one, and names the Gemini Enterprise Agent Platform operator Google Cloud, so all three names belong to this record. The unit that develops them is not where the entity is headquartered: DeepMind's own careers page lists ten locations, London first among them, with the Bay Area, New York City, Cambridge (US), Bangalore, Montreal, Paris, Tokyo, Toronto, and Zurich beside it, so the research that produces the catalog's releases is spread across those cities rather than sitting under the Mountain View address this record is named for. Its about page says DeepMind started in 2010 and names no city, so the record does not assert where it began and carries the United Kingdom as the site that distinguishes it from the headquarters.",
+      "organization_note": "Google LLC is part of Alphabet Inc. and lists its address in Mountain View, California. Google combined Google Brain and DeepMind to form Google DeepMind, its AI research team. Google provides the Gemini API, and Google Cloud offers Google and partner models through the Gemini platform. Google DeepMind lists teams in London, the Bay Area, Bangalore, Cambridge in the US, Montreal, New York City, Paris, Tokyo, Toronto and Zurich.",
       "catalog_names": [
         "Google",
         "Google DeepMind",
@@ -1462,15 +1495,23 @@
       "channels": [
         {
           "kind": "model_catalog",
-          "url": "https://ai.google.dev/gemini-api/docs/models"
+          "url": "https://aistudio.google.com/docs/models"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://deepmind.google/models/"
         },
         {
           "kind": "release_notes",
-          "url": "https://ai.google.dev/gemini-api/docs/changelog"
+          "url": "https://aistudio.google.com/docs/changelog"
         },
         {
           "kind": "news",
           "url": "https://deepmind.google/blog/"
+        },
+        {
+          "kind": "news",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/"
         },
         {
           "kind": "github",
@@ -1481,6 +1522,10 @@
           "url": "https://github.com/google"
         },
         {
+          "kind": "github",
+          "url": "https://github.com/google-antigravity"
+        },
+        {
           "kind": "hugging_face",
           "url": "https://huggingface.co/google"
         }
@@ -1488,35 +1533,47 @@
       "safety_framework": {
         "title": "Frontier Safety Framework",
         "url": "https://deepmind.google/frontier-safety/",
-        "verified_at": "2026-09-25"
+        "verified_at": "2026-12-27"
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Terms of service naming Google LLC at 1600 Amphitheatre Parkway, Mountain View",
+          "label": "Google’s terms identify Google LLC and its Mountain View address",
           "url": "https://policies.google.com/terms",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Alphabet investor release: Alphabet is a collection of companies, the largest of which is Google",
-          "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Date-of-First-Quarter-2026-Financial-Results-Conference-Call-2026-18KYkWPpu7/default.aspx",
-          "verified_at": "2026-09-25"
+          "label": "Google’s announcement of the Alphabet Inc. parent company",
+          "url": "https://blog.google/alphabet/google-alphabet/",
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Google Cloud documentation for the Gemini Enterprise Agent Platform, where the Vertex AI generative AI documentation now redirects",
-          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models",
-          "verified_at": "2026-09-25"
+          "label": "Google DeepMind’s account of the merger of Google Brain and DeepMind",
+          "url": "https://deepmind.google/about/",
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Google DeepMind careers page: its ten locations, London first, then the Bay Area, Bangalore, Cambridge (US), Montreal, New York City, Paris, Tokyo, Toronto, and Zurich, and its statement of an intentional location strategy",
+          "label": "Google DeepMind’s model families and where developers can use them",
+          "url": "https://deepmind.google/models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google Cloud’s Gemini platform and its catalog of Google and partner models",
+          "url": "https://docs.cloud.google.com/gemini/platform/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind’s research and engineering locations",
           "url": "https://deepmind.google/careers/",
-          "verified_at": "2026-10-03"
+          "verified_at": "2026-12-27"
         }
       ],
-      "verified_at": "2026-10-03",
+      "verified_at": "2026-12-27",
       "admission_basis": "reviewed_release",
       "display_order": 30
     },
@@ -2524,11 +2581,11 @@
       "id": "lab-openai",
       "name": "OpenAI",
       "url": "https://openai.com/",
-      "description": "The AI company that develops the GPT, o-series, and gpt-oss models and builds ChatGPT, Codex, and the OpenAI API on them.",
+      "description": "OpenAI develops GPT models and offers them through ChatGPT, Codex and its developer platform. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "lab_type": "ai_company",
       "headquarters": "us",
       "parent_organization": "OpenAI Foundation",
-      "organization_note": "OpenAI Group PBC, a public benefit corporation controlled by the nonprofit OpenAI Foundation, develops the models and runs the products; the October 2025 recapitalization set this structure. Its privacy policy names OpenAI OpCo, LLC, of San Francisco. One name, OpenAI, covers the models, the API, and the specifications it co-stewards.",
+      "organization_note": "The nonprofit OpenAI Foundation controls OpenAI Group PBC, the public benefit corporation that runs the commercial business. The privacy policy lists OpenAI OpCo, LLC in San Francisco. OpenAI publishes its models, applications and developer services under the same name.",
       "catalog_names": [
         "OpenAI"
       ],
@@ -2537,12 +2594,18 @@
         "codex",
         "openai-agents-sdk",
         "openai-agents-js",
-        "openai-dots"
+        "openai-dots",
+        "chatgpt-financial-services",
+        "openai-agents-api"
       ],
       "channels": [
         {
           "kind": "model_catalog",
           "url": "https://developers.openai.com/api/docs/models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://openai.com/products/release-notes/"
         },
         {
           "kind": "news",
@@ -2560,23 +2623,53 @@
       "safety_framework": {
         "title": "Preparedness Framework (Version 2)",
         "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
-        "verified_at": "2026-09-25"
+        "verified_at": "2026-12-27"
       },
       "evidence": [
         {
           "kind": "web",
           "label": "Privacy policy naming OpenAI OpCo, LLC at 1455 Third Street, San Francisco",
           "url": "https://openai.com/policies/row-privacy-policy/",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
           "label": "Structure page: the OpenAI Foundation controls OpenAI Group PBC",
           "url": "https://openai.com/our-structure/",
-          "verified_at": "2026-09-25"
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Product release notes for ChatGPT, dots and Codex",
+          "url": "https://openai.com/products/release-notes/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Separate Financial Services plan, administration and datasets",
+          "url": "https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "December update to ChatGPT for Financial Services",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "OpenAI Agents API",
+          "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Preparedness within OpenAI’s Frontier Governance Framework",
+          "url": "https://openai.com/index/openai-frontier-governance-framework/",
+          "verified_at": "2026-12-27"
         }
       ],
-      "verified_at": "2026-09-25",
+      "verified_at": "2026-12-27",
       "admission_basis": "reviewed_release",
       "display_order": 10
     },
@@ -6011,6 +6104,70 @@
       ],
       "verified_at": "2026-12-13",
       "display_order": 1150
+    },
+    {
+      "id": "lab-langchain",
+      "name": "LangChain",
+      "url": "https://www.langchain.com/about",
+      "description": "LangChain builds open-source frameworks for agents and develops raven-1 to evaluate their work in LangSmith. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "LangChain Inc. is headquartered in San Francisco. The company grew out of the LangChain open-source project and operates LangSmith.",
+      "catalog_names": [
+        "LangChain"
+      ],
+      "systems": [
+        "deepagents",
+        "langchain",
+        "langgraph",
+        "langmem",
+        "open-swe"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/langchain-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.langchain.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Origins, products and San Francisco headquarters",
+          "url": "https://www.langchain.com/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Company operating LangSmith",
+          "url": "https://www.langchain.com/standard-terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher of the raven-1 trajectory model",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "LangChain software repositories",
+          "url": "https://github.com/langchain-ai",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Product news and engineering announcements",
+          "url": "https://www.langchain.com/blog",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1160
     }
   ],
   "updated_at": "2026-12-13"

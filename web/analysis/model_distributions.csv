@@ -122,6 +122,9 @@ model-anthropic-claude-opus-5,developer_api
 model-anthropic-claude-opus-5,third_party_hosting
 model-anthropic-claude-opus-5-5,developer_api
 model-anthropic-claude-opus-5-5,third_party_hosting
+model-anthropic-claude-opus-5-6,developer_api
+model-anthropic-claude-opus-5-6,developer_application
+model-anthropic-claude-opus-5-6,third_party_hosting
 model-anthropic-claude-sonnet-4-5,developer_api
 model-anthropic-claude-sonnet-4-5,third_party_hosting
 model-anthropic-claude-sonnet-4-6,developer_api
@@ -130,6 +133,9 @@ model-anthropic-claude-sonnet-5,developer_api
 model-anthropic-claude-sonnet-5,third_party_hosting
 model-anthropic-claude-sonnet-5-5,developer_api
 model-anthropic-claude-sonnet-5-5,third_party_hosting
+model-anthropic-claude-sonnet-5-6,developer_api
+model-anthropic-claude-sonnet-5-6,developer_application
+model-anthropic-claude-sonnet-5-6,third_party_hosting
 model-apodex-apodex-1-1-mini,developer_api
 model-apodex-apodex-1-1-mini,downloadable_weights
 model-apodex-apodex-1-1-mini,third_party_hosting
@@ -286,9 +292,16 @@ model-google-gemini-4-hydrogen,developer_api
 model-google-gemini-4-live,developer_api
 model-google-gemini-4-live-translate,developer_api
 model-google-gemini-4-neon,developer_api
+model-google-gemini-decision-1,developer_api
+model-google-gemini-decision-2,developer_api
+model-google-gemini-helium,developer_api
+model-google-gemini-live-1,developer_api
+model-google-gemini-live-duplex-1,developer_api
 model-google-gemini-nano-banana-3,developer_api
 model-google-gemini-nano-banana-3,developer_application
+model-google-gemini-omni-1-2-flash,developer_api
 model-google-gemini-robotics-er-1-6-preview,developer_api
+model-google-gemini-titanium,developer_api
 model-google-gemini-transcribe-1,developer_api
 model-google-gemini-transcribe-1,developer_application
 model-google-gemini-transcribe-live-1,developer_api
@@ -305,8 +318,10 @@ model-google-gemma-4-31b-it,developer_api
 model-google-gemma-4-31b-it,downloadable_weights
 model-google-gemma-4-e2b-it,downloadable_weights
 model-google-gemma-4-e4b-it,downloadable_weights
+model-google-genie-4,developer_api
 model-google-lyria-3-clip-preview,developer_api
 model-google-lyria-3-pro-preview,developer_api
+model-google-lyria-4,developer_api
 model-google-magenta-realtime-3,downloadable_weights
 model-google-medgemma-2-26b-a4b-it,downloadable_weights
 model-google-medgemma-2-e4b-it,downloadable_weights
@@ -354,6 +369,8 @@ model-kuaishou-kling-v4-0,developer_application
 model-kuaishou-kling-v4-0-flash,developer_api
 model-kuaishou-kling-v4-0-flash,developer_application
 model-kwaipilot-kat-coder-v2-5-dev,downloadable_weights
+model-langchain-raven-1,developer_api
+model-langchain-raven-1,developer_application
 model-lightricks-ltx-2-5,downloadable_weights
 model-liquidai-d1-2b,downloadable_weights
 model-liquidai-d1-omni-2b,downloadable_weights
@@ -505,6 +522,7 @@ model-moonshotai-kimi-k3-1-pro,downloadable_weights
 model-motif-technologies-motif-3,downloadable_weights
 model-nace-ai-drex-max-v1-2,developer_api
 model-nace-ai-drex-max-v2,developer_api
+model-nace-ai-drex-max-v2-5,developer_api
 model-naiveai-naive-n0-5-flash,downloadable_weights
 model-nanbeige-nanbeige4-3-3b,downloadable_weights
 model-nousresearch-hermes-4-405b,downloadable_weights
@@ -593,8 +611,13 @@ model-openai-gpt-5-pro,developer_api
 model-openai-gpt-5-pro,third_party_hosting
 model-openai-gpt-6-1-sol,developer_api
 model-openai-gpt-6-1-sol,third_party_hosting
+model-openai-gpt-6-1-terra,developer_api
+model-openai-gpt-6-1-terra,third_party_hosting
 model-openai-gpt-6-2-astra,developer_api
 model-openai-gpt-6-2-astra,third_party_hosting
+model-openai-gpt-6-2-cyber,developer_api
+model-openai-gpt-6-2-cyber,developer_application
+model-openai-gpt-6-2-cyber,third_party_hosting
 model-openai-gpt-6-2-sol,developer_api
 model-openai-gpt-6-2-sol,third_party_hosting
 model-openai-gpt-6-3-astra,developer_api
@@ -605,6 +628,9 @@ model-openai-gpt-6-luna,developer_api
 model-openai-gpt-6-luna,third_party_hosting
 model-openai-gpt-6-sol,developer_api
 model-openai-gpt-6-sol,third_party_hosting
+model-openai-gpt-ada,developer_api
+model-openai-gpt-ada,developer_application
+model-openai-gpt-ada,third_party_hosting
 model-openai-gpt-audio,developer_api
 model-openai-gpt-audio,third_party_hosting
 model-openai-gpt-image-2,developer_api
@@ -616,6 +642,9 @@ model-openai-gpt-image-2-5-sunburst,third_party_hosting
 model-openai-gpt-image-2-6-flare,developer_api
 model-openai-gpt-image-2-6-sunburst,developer_api
 model-openai-gpt-live-1-1,developer_api
+model-openai-gpt-live-1-2,developer_api
+model-openai-gpt-live-1-2,developer_application
+model-openai-gpt-live-1-2-quip,developer_application
 model-openai-gpt-oss-120b,downloadable_weights
 model-openai-gpt-oss-20b,downloadable_weights
 model-openai-gpt-oss-safeguard-120b,downloadable_weights
@@ -628,6 +657,7 @@ model-openai-o3,developer_api
 model-openai-o3-mini,developer_api
 model-openai-o3-pro,developer_api
 model-openai-o4-mini,developer_api
+model-openai-sound,developer_application
 model-openbmb-minicpm5-15b-a2-5b,downloadable_weights
 model-openbmb-minicpm5-1b,downloadable_weights
 model-openbmb-minicpm5-2b,downloadable_weights

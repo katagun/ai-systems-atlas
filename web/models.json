@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-13",
+  "verified_at": "2026-12-27",
   "source": {
     "id": "models-dev",
     "name": "models.dev",
     "repo": "anomalyco/models.dev",
-    "commit": "7c19fb989181a3f7a75eb3bc9dc24829a3826098",
+    "commit": "52a1fc719525b3fc9a9355c622e6ff684f1cee5e",
     "url": "https://github.com/anomalyco/models.dev",
     "license": "MIT"
   },
@@ -506,7 +506,7 @@
     },
     {
       "id": "model-ai2-molmo3-4b",
-      "source_id": null,
+      "source_id": "allenai/molmo3-4b",
       "name": "Molmo 3 4B",
       "developer": "Ai2",
       "url": "https://huggingface.co/allenai/Molmo3-4B",
@@ -517,9 +517,9 @@
       ],
       "source_metadata": {
         "name": "Molmo 3 4B",
-        "description": "Ai2’s Molmo 3 4B checkpoint combines image and video understanding with 3D grounding and spatial reasoning.",
+        "description": "Open vision-language model from Ai2 for spatial understanding: pointing at, counting and locating objects in images",
         "family": "molmo",
-        "release_date": "2026-12-03",
+        "release_date": "2026-11-24",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
@@ -540,7 +540,7 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 16384,
           "input": null,
           "output": null
         },
@@ -549,7 +549,7 @@
         "links": [],
         "weights": [
           {
-            "label": "Publisher weights",
+            "label": "Hugging Face",
             "url": "https://huggingface.co/allenai/Molmo3-4B"
           }
         ]
@@ -634,6 +634,12 @@
           "label": "Pinned final-checkpoint card including usage terms",
           "url": "https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md",
           "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/allenai/molmo3-4b.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -645,7 +651,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-06",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-06"
     },
     {
@@ -2804,7 +2810,7 @@
     },
     {
       "id": "model-alibaba-qwen-audio-3-1-understanding",
-      "source_id": null,
+      "source_id": "alibaba/qwen-audio-3.1-understanding",
       "name": "Qwen-Audio-3.1-Understanding",
       "developer": "Alibaba",
       "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-understanding",
@@ -2814,8 +2820,8 @@
         "developer_api"
       ],
       "source_metadata": {
-        "name": "Qwen-Audio-3.1-Understanding",
-        "description": "Alibaba’s audio-language model answers questions about recordings and produces speaker-attributed transcripts from speech.",
+        "name": "Qwen Audio 3.1 Understanding",
+        "description": "Qwen Audio 3.1 Understanding transcribes speech by speaker and answers questions about speech, music and other sounds.",
         "family": "qwen-audio",
         "release_date": "2026-12-08",
         "last_updated": null,
@@ -2837,9 +2843,9 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 65536,
           "input": null,
-          "output": null
+          "output": 65536
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -2919,6 +2925,12 @@
           "label": "Model Studio governing agreements",
           "url": "https://www.alibabacloud.com/help/en/model-studio/related-agreements",
           "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/alibaba/qwen-audio-3.1-understanding.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -2930,7 +2942,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-13",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-13"
     },
     {
@@ -8508,7 +8520,7 @@
     },
     {
       "id": "model-anthropic-claude-mythos-5-1",
-      "source_id": null,
+      "source_id": "anthropic/claude-mythos-5-1",
       "name": "Claude Mythos 5.1",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/mythos-5-1/overview",
@@ -8520,23 +8532,24 @@
       ],
       "source_metadata": {
         "name": "Claude Mythos 5.1",
-        "description": null,
-        "family": null,
+        "description": "Restricted Claude model for advanced cybersecurity and biology research workflows",
+        "family": "claude-mythos",
         "release_date": "2026-09-01",
         "last_updated": null,
         "knowledge_cutoff": "2026-06",
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "pdf"
           ],
           "output": [
             "text"
           ]
         },
         "capabilities": {
-          "attachment": true,
-          "reasoning": true,
+          "attachment": null,
+          "reasoning": null,
           "tool_call": null,
           "structured_output": null,
           "temperature": null
@@ -8546,7 +8559,7 @@
           "input": null,
           "output": 128000
         },
-        "reported_open_weights": null,
+        "reported_open_weights": false,
         "reported_license": null,
         "links": [],
         "weights": []
@@ -8603,9 +8616,15 @@
           "label": "Official Claude Fable 5.1 and Mythos 5.1 release announcement",
           "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
           "verified_at": "2026-09-20"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/anthropic/claude-mythos-5-1.toml",
+          "verified_at": "2026-12-27"
         }
       ],
-      "metadata_verified_at": "2026-09-20",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-09-20",
       "flags": [
         {
@@ -8627,7 +8646,7 @@
     },
     {
       "id": "model-anthropic-claude-mythos-5-2",
-      "source_id": null,
+      "source_id": "anthropic/claude-mythos-5-2",
       "name": "Claude Mythos 5.2",
       "developer": "Anthropic",
       "url": "https://platform.claude.com/docs/en/models/mythos-5-2/overview",
@@ -8638,7 +8657,7 @@
       ],
       "source_metadata": {
         "name": "Claude Mythos 5.2",
-        "description": "Anthropic’s verification-gated Claude release shares its underlying model with Fable 5.2 and has a separate access and safeguards boundary.",
+        "description": "Restricted Claude model for advanced cybersecurity and biology research workflows",
         "family": "claude-mythos",
         "release_date": "2026-11-09",
         "last_updated": null,
@@ -8754,6 +8773,12 @@
           "label": "Claude Security enterprise product",
           "url": "https://claude.com/product/claude-security",
           "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/anthropic/claude-mythos-5-2.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -8773,7 +8798,7 @@
           "unpinnable": true
         }
       ],
-      "metadata_verified_at": "2026-12-05",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-05"
     },
     {
@@ -9533,6 +9558,212 @@
       ]
     },
     {
+      "id": "model-anthropic-claude-opus-5-6",
+      "source_id": "anthropic/claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "developer": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "description": "Claude Opus 5.6 takes text and images and returns text for extended coding tasks, including refactoring large codebases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Claude Opus 5.6",
+        "description": "Claude model for long-running agentic coding and knowledge work",
+        "family": "claude-opus",
+        "release_date": "2026-12-21",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-10",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Overview",
+            "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+            "type": "docs"
+          },
+          {
+            "label": "System card",
+            "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+            "type": "model_card"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Anthropic-Commercial-Terms",
+        "LicenseRef-Anthropic-Consumer-Terms",
+        "LicenseRef-AWS-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Anthropic’s Commercial Terms cover API keys. Its Consumer Terms cover individual Claude app use. Amazon Bedrock adds AWS Service Terms and a Bedrock version of Anthropic’s Commercial Terms. Anthropic’s usage and region restrictions apply across these routes.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic API keys and the Claude Platform under the Commercial Terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Individual Claude app access under the Consumer Terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic’s Usage Policy covers API, consumer app and cloud users, including downstream users.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "The Supported Regions Policy limits access across the API, apps and cloud platforms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Supplemental commercial terms for marketplace access and data handling for designated models.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic on Bedrock commercial terms for serverless models sold by Anthropic.",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS Service Terms sections 50.11 and 50.12 cover model extraction restrictions and third-party access on Amazon Bedrock.",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 21, 2026 release has its own fixed claude-opus-5-6 snapshot. This review covers the Claude API, individual Claude app access and serverless Amazon Bedrock. Opus 5.5 remains a separate release.",
+      "strengths": [
+        "Anthropic offers Opus 5.6 through the API and paid Claude plans. AWS separately documents Amazon Bedrock access.",
+        "Anthropic lists December 21, 2027 as the earliest retirement date for Claude Opus 5.6 on the Claude API."
+      ],
+      "tradeoffs": [
+        "Claude API requests require 30-day retention unless the organization qualifies for zero data retention.",
+        "The documented routes provide managed access only. Anthropic publishes no downloadable weights for this release, and Bedrock has its own retirement schedule."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 9,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.06
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/anthropic/claude-opus-5-6.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude Opus 5.6 specifications and API requirements",
+          "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s December 21 release, app access and CB-2 assessment",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s model versioning policy",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude API retirement schedule",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Amazon’s announcement of both models on Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s joint Opus and Sonnet 5.6 system card",
+          "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s Responsible Scaling Policy",
+          "url": "https://www.anthropic.com/responsible-scaling-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "CB-2",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "We have now determined that, without safeguards, Opus 5.6 meets this threshold.",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "content_sha256": "da14614f85d2b4e057d9755f8deb880c8fa9d693ff538b960934110d0c989936",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
       "id": "model-anthropic-claude-sonnet-4-5",
       "source_id": "anthropic/claude-sonnet-4-5",
       "name": "Claude Sonnet 4.5",
@@ -10060,6 +10291,201 @@
           "research_confidence": "medium"
         }
       ]
+    },
+    {
+      "id": "model-anthropic-claude-sonnet-5-6",
+      "source_id": "anthropic/claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "developer": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "description": "Claude Sonnet 5.6 takes text and images and returns text for tasks such as fixing bugs, analyzing data and using tools. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "Claude Sonnet 5.6",
+        "description": "Fast Claude model for well-scoped coding, agent, and enterprise workloads",
+        "family": "claude-sonnet",
+        "release_date": "2026-12-21",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-10",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1000000,
+          "input": null,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Anthropic-Commercial-Terms",
+        "LicenseRef-Anthropic-Consumer-Terms",
+        "LicenseRef-AWS-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Anthropic’s Commercial Terms cover API keys. Its Consumer Terms cover individual Claude app use. Amazon Bedrock adds AWS Service Terms and a Bedrock version of Anthropic’s Commercial Terms. Anthropic’s usage and region restrictions apply across these routes.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic API keys and the Claude Platform under the Commercial Terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Consumer-Terms",
+          "scope": "Individual Claude app access under the Consumer Terms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic’s Usage Policy covers API, consumer app and cloud users, including downstream users.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "The Supported Regions Policy limits access across the API, apps and cloud platforms.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Supplemental commercial terms for marketplace access and data handling for designated models.",
+          "kind": "web_terms",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Anthropic-Commercial-Terms",
+          "scope": "Anthropic on Bedrock commercial terms for serverless models sold by Anthropic.",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS Service Terms sections 50.11 and 50.12 cover model extraction restrictions and third-party access on Amazon Bedrock.",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 21, 2026 release has its own fixed claude-sonnet-5-6 snapshot. This review covers the Claude API, individual Claude app access and serverless Amazon Bedrock. Sonnet 5.5 remains a separate release.",
+      "strengths": [
+        "Anthropic offers Sonnet 5.6 through the API and made it the default for free Claude users at launch. AWS documents Amazon Bedrock access.",
+        "Anthropic lists December 21, 2027 as the earliest retirement date for Claude Sonnet 5.6 on the Claude API."
+      ],
+      "tradeoffs": [
+        "Sonnet 5.6 always uses adaptive thinking. API requests that disable thinking fail, so some Sonnet 5.5 clients need changes.",
+        "The documented routes provide managed access only. Anthropic publishes no downloadable weights for this release, and Bedrock has its own retirement schedule."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 9,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.06
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/anthropic/claude-sonnet-5-6.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude Sonnet 5.6 specifications and API requirements",
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s December 21 release, app access and CB-2 assessment",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s model versioning policy",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Claude API retirement schedule",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Amazon’s announcement of both models on Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s joint Opus and Sonnet 5.6 system card",
+          "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Anthropic’s Responsible Scaling Policy",
+          "url": "https://www.anthropic.com/responsible-scaling-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "tier_term": "CB-1",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "precautionary",
+          "scope": "weights",
+          "statement": "We treat Sonnet 5.6 as having CB-1 capabilities (relating to the synthesis of known weapons) but not CB-2 capabilities (Section 2.2).",
+          "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+          "unpinnable": true,
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-apodex-apodex-1-1-mini",
@@ -11106,7 +11532,7 @@
     },
     {
       "id": "model-baidu-unlimited-svg",
-      "source_id": null,
+      "source_id": "baidu/unlimited-svg",
       "name": "Unlimited-SVG",
       "developer": "Baidu",
       "url": "https://huggingface.co/baidu/Unlimited-SVG",
@@ -11116,16 +11542,15 @@
         "downloadable_weights"
       ],
       "source_metadata": {
-        "name": "Unlimited-SVG",
-        "description": "Baidu’s image-to-text model redraws raster images as editable SVG markup.",
+        "name": "Unlimited SVG",
+        "description": "Baidu's image-to-SVG model traces raster images into editable vector paths and returns SVG markup.",
         "family": "unlimited-svg",
         "release_date": "2026-12-01",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
-            "image",
-            "text"
+            "image"
           ],
           "output": [
             "text"
@@ -11139,16 +11564,16 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 32768,
           "input": null,
-          "output": null
+          "output": 32768
         },
         "reported_open_weights": true,
         "reported_license": "MIT",
         "links": [],
         "weights": [
           {
-            "label": "Publisher weights",
+            "label": "Hugging Face",
             "url": "https://huggingface.co/baidu/Unlimited-SVG"
           }
         ]
@@ -11229,6 +11654,12 @@
           "label": "Reference implementation and release date",
           "url": "https://github.com/baidu/Unlimited-SVG",
           "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/baidu/unlimited-svg.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -11240,7 +11671,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-13",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-13"
     },
     {
@@ -13770,7 +14201,7 @@
     },
     {
       "id": "model-cloudflare-clef-2",
-      "source_id": null,
+      "source_id": "cloudflare/clef-2",
       "name": "Clef 2",
       "developer": "Cloudflare",
       "url": "https://huggingface.co/Cloudflare/clef-2",
@@ -13782,7 +14213,7 @@
       ],
       "source_metadata": {
         "name": "Clef 2",
-        "description": "Cloudflare’s second-generation decision model uses a Qwen4 backbone to return probabilities for allowed answers across text, images and structured data.",
+        "description": "Cloudflare's second-generation open-weight decision model that returns probabilities for typed choice, score and yes/no questions about text or images",
         "family": "clef",
         "release_date": "2026-12-11",
         "last_updated": null,
@@ -13790,8 +14221,7 @@
         "modalities": {
           "input": [
             "text",
-            "image",
-            "video"
+            "image"
           ],
           "output": [
             "text"
@@ -13805,16 +14235,27 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 65536,
           "input": null,
-          "output": null
+          "output": 0
         },
         "reported_open_weights": true,
         "reported_license": "Apache-2.0",
-        "links": [],
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+            "type": "announcement"
+          },
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/Cloudflare/clef-2",
+            "type": "model_card"
+          }
+        ],
         "weights": [
           {
-            "label": "Publisher weights",
+            "label": "Hugging Face",
             "url": "https://huggingface.co/Cloudflare/clef-2"
           }
         ]
@@ -13909,6 +14350,12 @@
           "label": "Workers AI model inventory",
           "url": "https://developers.cloudflare.com/workers-ai/models/",
           "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/cloudflare/clef-2.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -13920,7 +14367,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-13",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-13"
     },
     {
@@ -18785,7 +19232,7 @@
     },
     {
       "id": "model-fish-audio-s3-pro",
-      "source_id": null,
+      "source_id": "fish-audio/s3-pro",
       "name": "Fish Audio S3 Pro",
       "developer": "Fish Audio",
       "url": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro",
@@ -18796,9 +19243,9 @@
         "developer_application"
       ],
       "source_metadata": {
-        "name": "Fish Audio S3 Pro",
-        "description": "S3 Pro is Fish Audio’s hosted text-to-speech model for expressive, multi-speaker speech generation.",
-        "family": "fish-audio-s3",
+        "name": "S3 Pro",
+        "description": "Multilingual text-to-speech model with bracket directions, scoped tags, and multi-speaker dialogue",
+        "family": "fish-s-pro",
         "release_date": "2026-12-02",
         "last_updated": null,
         "knowledge_cutoff": null,
@@ -18818,9 +19265,9 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 0,
           "input": null,
-          "output": null
+          "output": 0
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -18893,6 +19340,12 @@
           "label": "Official model catalog and serving tier distinction",
           "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
           "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/fish-audio/s3-pro.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -18904,12 +19357,12 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-06",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-06"
     },
     {
       "id": "model-fish-audio-transcribe-2-pro",
-      "source_id": null,
+      "source_id": "fish-audio/transcribe-2-pro",
       "name": "Fish Audio Transcribe 2 Pro",
       "developer": "Fish Audio",
       "url": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2",
@@ -18919,15 +19372,16 @@
         "developer_api"
       ],
       "source_metadata": {
-        "name": "Fish Audio Transcribe 2 Pro",
-        "description": "Fish Audio’s file-based speech recognition model transcribes recordings, including conversations with several speakers.",
-        "family": "fish-audio-transcribe",
+        "name": "Transcribe 2 Pro",
+        "description": "Speech-to-text model with speaker markers, event cues, written or spoken numbers, and key terms",
+        "family": "fish-transcribe-pro",
         "release_date": "2026-12-02",
         "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
-            "audio"
+            "audio",
+            "video"
           ],
           "output": [
             "text"
@@ -18941,9 +19395,9 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 0,
           "input": null,
-          "output": null
+          "output": 0
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -19016,6 +19470,12 @@
           "label": "Publisher’s model catalog",
           "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
           "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/fish-audio/transcribe-2-pro.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -19027,7 +19487,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-06",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-06"
     },
     {
@@ -21899,27 +22359,28 @@
     },
     {
       "id": "model-google-gemini-4-argon",
-      "source_id": null,
+      "source_id": "google/gemini-4-argon",
       "name": "Gemini 4 Argon",
       "developer": "Google",
-      "url": "https://deepmind.google/models/gemini/",
-      "description": "Google's frontier Gemini release announced September 30, 2026, for long-horizon software engineering, enterprise knowledge work, and autonomous vulnerability remediation, with an expanded 1M-token output limit, no downloadable weights, and access staged from a restricted defender program to paid API customers.",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+      "description": "Google released Gemini 4 Argon for coding and knowledge work. The Gemini API now routes existing projects to Gemini Carbon. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "multimodal_language_model",
       "distribution_modes": [
         "developer_api"
       ],
       "source_metadata": {
         "name": "Gemini 4 Argon",
-        "description": "Google's frontier model for real-world coding, enterprise knowledge work, and cyber defense",
-        "family": "gemini-4",
-        "release_date": "2026-09-30",
-        "last_updated": "2026-09-30",
-        "knowledge_cutoff": null,
+        "description": "Google's flagship reasoning model for complex software engineering, deep math and science, and long-horizon autonomous agents",
+        "family": "gemini",
+        "release_date": "2026-10-13",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-03",
         "modalities": {
           "input": [
             "text",
             "image",
             "video",
+            "audio",
             "pdf"
           ],
           "output": [
@@ -21927,26 +22388,20 @@
           ]
         },
         "capabilities": {
-          "attachment": true,
-          "reasoning": true,
+          "attachment": null,
+          "reasoning": null,
           "tool_call": null,
           "structured_output": null,
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 1048576,
           "input": null,
-          "output": 1000000
+          "output": 65536
         },
         "reported_open_weights": false,
         "reported_license": null,
-        "links": [
-          {
-            "label": "Official release announcement",
-            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-            "type": "announcement"
-          }
-        ],
+        "links": [],
         "weights": []
       },
       "licenses": [
@@ -21954,63 +22409,100 @@
       ],
       "source_model": "proprietary",
       "license_review_status": "verified",
-      "license_note": "Google serves Gemini 4 Argon as a managed model under the Gemini API Additional Terms of Service, which incorporate the Google APIs Terms of Service and a Prohibited Use Policy. Those terms prohibit developing competing models and reverse engineering, extracting, or replicating model components such as parameter weights, so nothing is licensed for self-operation. At this review date no model identifier or public API path is published, so the terms are recorded as the governing framework for the announced paid API release rather than as a documented per-model license.",
+      "license_note": "Google governed the paid API release through its Gemini API Additional Terms, Google APIs Terms and prohibited use policy. These terms grant no right to extract model weights.",
       "license_evidence": [
         {
           "license_id": "LicenseRef-Gemini-API-Terms",
-          "scope": "Access to Gemini 4 Argon through the Gemini API and Google AI Studio once released, including the incorporated Google APIs Terms of Service and Prohibited Use Policy; no weight license",
+          "scope": "Gemini API and AI Studio access, including regional restrictions and data use by billing tier",
           "kind": "web_terms",
           "url": "https://ai.google.dev/gemini-api/terms",
-          "verified_at": "2026-09-30"
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s underlying API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Mandatory restrictions on generative AI use",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
         }
       ],
-      "access_boundary": "This record represents the Gemini 4 Argon release announced September 30, 2026, Google's frontier model for coding, enterprise knowledge work, and defensive cybersecurity, distinguished by a 1M-token output limit raised from 64K. At this review date Google has published no model identifier, no API model page, and no deprecation date: access is restricted to invited Fairwind Program defenders and is stated to reach developers, enterprises, and consumers starting with paid API customers. The Gemini 3.8 Flash and earlier Gemini releases, the Fairwind Program itself, the Gemini consumer app, and the Gemini Enterprise Agent Platform are separate service, program, or model boundaries.",
+      "access_boundary": "Google announced Argon on September 30 and made gemini-4-argon generally available on October 13. Since December 15, existing projects calling that ID receive Gemini Carbon at Carbon rates. New projects cannot use the Argon ID. This record covers the original API release and excludes the separate Fairwind program.",
       "strengths": [
-        "First-party announcement and a DeepMind model page with a published benchmark table, safety posture, and eval methodology",
-        "Announced introductory pricing of $2 per million input and $10 per million output tokens, with $4 and $20 applying after the introductory period"
+        "The model card documents evaluations for long software tasks.",
+        "Google publishes the transition date, replacement model and billing change."
       ],
       "tradeoffs": [
-        "No downloadable weights, and no published model identifier or API documentation at review time, so nothing can be pinned",
-        "Access is staged: restricted to Fairwind Program defenders now, with no announced general-availability date"
+        "The original endpoint can no longer reproduce Argon results.",
+        "Google offered no downloadable weights for independent hosting."
       ],
       "score_profile": "model_access",
       "score": {
-        "license_clarity": 4,
+        "license_clarity": 5,
         "artifact_availability": 1,
         "deployment_portability": 2,
-        "serving_reach": 2,
-        "lifecycle_transparency": 4,
-        "documentation_provenance": 7,
-        "overall": 3.2
+        "serving_reach": 0,
+        "lifecycle_transparency": 9.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.15
       },
       "evidence": [
         {
           "kind": "web",
-          "label": "Official Gemini 4 Argon announcement (September 30, 2026)",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-4-argon.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Original Google announcement",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-          "verified_at": "2026-09-30"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Official DeepMind Gemini model page carrying the Gemini 4 Argon benchmark table, safety posture, and eval methodology",
-          "url": "https://deepmind.google/models/gemini/",
-          "verified_at": "2026-09-30"
+          "label": "Argon model card and risk assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Official Fairwind Program page describing restricted Gemini 4 Argon defender access",
-          "url": "https://deepmind.google/fairwind-program/",
-          "verified_at": "2026-09-30"
+          "label": "API availability and transition to Carbon",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Gemini API Additional Terms of Service",
-          "url": "https://ai.google.dev/gemini-api/terms",
-          "verified_at": "2026-09-30"
+          "label": "Argon endpoint and pricing after deprecation",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+          "verified_at": "2026-12-27"
         }
       ],
-      "metadata_verified_at": "2026-09-30",
-      "verified_at": "2026-09-30"
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27",
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high",
+          "tier_term": "CCL",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "precautionary",
+          "scope": "weights",
+          "statement": "We cannot rule out that Gemini 4 Argon reaches the cybersecurity CCL.",
+          "content_sha256": "00df19d34635a1a462e86222fe158392c326ddcb66b1147d8772ade4eab03085"
+        }
+      ]
     },
     {
       "id": "model-google-gemini-4-carbon",
@@ -22711,6 +23203,296 @@
       "verified_at": "2026-12-04"
     },
     {
+      "id": "model-google-gemini-decision-1",
+      "source_id": "google/gemini-decision-1",
+      "name": "Gemini Decision 1",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+      "description": "Gemini Decision 1 evaluates yes-or-no, multiple-choice and rubric questions over shared text, images, audio, video or PDF documents. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Decision 1",
+        "description": "Google's decision model that returns calibrated probabilities for typed yes/no, choice and score questions about text, images, audio, video and PDFs",
+        "family": "gemini-decision",
+        "release_date": "2026-11-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s API terms and incorporated use policy govern the Decisions API. The policy restricts unsupervised decisions that materially harm individual rights in high-risk settings.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini Decision 1 through the Gemini Developer API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google APIs Terms of Service incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s Generative AI Prohibited Use Policy for the reviewed developer services",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "Google launched gemini-decision-1 on November 11 with the Decisions API. Its v1beta endpoint still accepts this ID alongside the newer gemini-decision-2.",
+      "strengths": [
+        "One API call can score up to 1,000 independent questions on a shared input.",
+        "The response includes probabilities for individual choices and levels, so callers can inspect the distribution behind a score."
+      ],
+      "tradeoffs": [
+        "Yes-or-no probabilities stay between 0.01 and 0.99.",
+        "Confidence for a rubric score reflects the most probable level alone. It does not distinguish close alternatives from a split between extremes."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 4.81
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-decision-1.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Supported model IDs, calibration and migration",
+          "url": "https://aistudio.google.com/docs/decisions-api.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind’s Frontier Safety Framework",
+          "url": "https://deepmind.google/frontier-safety/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind model card index",
+          "url": "https://deepmind.google/models/model-cards/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://deepmind.google/models/model-cards/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-google-gemini-decision-2",
+      "source_id": "google/gemini-decision-2",
+      "name": "Gemini Decision 2",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+      "description": "Gemini Decision 2 assigns probabilities to choices and rubric scores for questions about a shared text, document, image, audio clip or video. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Decision 2",
+        "description": "Google's multimodal decision model that returns calibrated probabilities for up to 1,000 yes/no, choice and score questions over shared text, images, audio, video and PDFs",
+        "family": "gemini-decision",
+        "release_date": "2026-12-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s API terms and incorporated use policy govern the Decisions API. The policy restricts unsupervised decisions that materially harm individual rights in high-risk settings.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini Decision 2 through the Gemini Developer API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google APIs Terms of Service incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s Generative AI Prohibited Use Policy for the reviewed developer services",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 15 release uses gemini-decision-2 on the Gemini Developer API’s v1beta Decisions endpoint. Google continues to serve gemini-decision-1 separately.",
+      "strengths": [
+        "A request can evaluate up to 1,000 questions against the same input without generating text.",
+        "Yes-or-no probabilities span zero to one. Rubric confidence reflects how closely the ratings cluster."
+      ],
+      "tradeoffs": [
+        "Google recommends recalibrating decision thresholds when switching from Decision 1.",
+        "Changing the other questions in a request can slightly shift a result, even when the question and shared input stay the same."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 8.5,
+        "overall": 4.81
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-decision-2.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Supported model IDs, calibration and migration",
+          "url": "https://aistudio.google.com/docs/decisions-api.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind’s Frontier Safety Framework",
+          "url": "https://deepmind.google/frontier-safety/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google DeepMind model card index",
+          "url": "https://deepmind.google/models/model-cards/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://deepmind.google/models/model-cards/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
       "id": "model-google-deep-research-preview-04-2026",
       "source_id": "google/deep-research-preview-04-2026",
       "name": "Gemini Deep Research Preview",
@@ -22814,6 +23596,617 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-google-gemini-helium",
+      "source_id": "google/gemini-helium",
+      "name": "Gemini Helium",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium",
+      "description": "Google’s Gemini Helium reads documents, images, audio and video alongside text and can call tools while working through coding and other tasks. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Helium",
+        "description": "Google's fast, efficient Gemini model for high-volume workloads, parallel subagents and everyday coding, with five thinking levels and a 1M-token context window",
+        "family": "gemini",
+        "release_date": "2026-12-18",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-03",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s Gemini API Additional Terms, Google APIs Terms and Prohibited Use Policy govern AI Studio and Gemini API access. The developer terms prohibit extracting the model or using the service to develop competing models.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini Helium through the Gemini Developer API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google APIs Terms of Service incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s Generative AI Prohibited Use Policy for the reviewed developer services",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "Google released gemini-helium on December 18 as the successor to Gemini 4 Hydrogen. This review covers the stable developer model in AI Studio and the Gemini API. The Gemini app and Antigravity are separate products.",
+      "strengths": [
+        "The free and paid tiers support both the Interactions API and generateContent.",
+        "Developers can choose among five thinking levels and request structured output."
+      ],
+      "tradeoffs": [
+        "The 65,536-token output figure is the default. Longer replies share the 1,048,576-token window with the input.",
+        "Caching is implicit. Callers cannot explicitly cache a chosen prefix."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-helium.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-helium",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini Helium Safety & Security Report",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high",
+          "tier_term": "CCL",
+          "domains": [
+            "bio_chem",
+            "cyber"
+          ],
+          "determination": "precautionary",
+          "scope": "weights",
+          "statement": "We found that we could not rule out the Biological or Cybersecurity CCLs for Gemini Helium.",
+          "content_sha256": "34be695c325827d011a49e66509a9b550ef6c5ffe3b397c6287875f9984ca7ed"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-google-gemini-live-1",
+      "source_id": "google/gemini-live-1",
+      "name": "Gemini Live 1",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+      "description": "Gemini Live 1 handles spoken conversations about text, pictures and live video. It can keep talking while it reasons or calls tools. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Live 1",
+        "description": "Production real-time conversational audio and video model with configurable background reasoning",
+        "family": "gemini-live",
+        "release_date": "2026-12-16",
+        "last_updated": null,
+        "knowledge_cutoff": "2025-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s API terms and prohibited-use policy govern professional use. The service offers free and paid access. Google treats prompts and responses differently by tier and region.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini API and AI Studio access, including regional restrictions and data use by billing tier",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s underlying API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Mandatory restrictions on generative AI use",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "Google released gemini-live-1 on December 16 for both the Live Interactions API and the older BidiGenerateContent interface. Gemini 4 Live remains a separate option for existing integrations.",
+      "strengths": [
+        "Clients can use WebRTC or WebSocket with Live Interactions. Existing WebSocket clients can keep BidiGenerateContent.",
+        "The model supports more than 70 languages and lets developers choose how much reasoning to run in the background."
+      ],
+      "tradeoffs": [
+        "Live Interactions sessions require storage to be disabled.",
+        "Developers depend on Google’s service and its session quotas, even for clients that run on a phone."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-live-1.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API launch dates and availability",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and indirect frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Evaluation domains for Gemini 3.7 Flash",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Second baseline for the assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Gemini Live 1 is not likely to reach any T/CCLs.",
+          "content_sha256": "dc4d2948dfca5617657876c0df24a78c3c3210e897bf662df55e16771429c6bc"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-google-gemini-live-duplex-1",
+      "source_id": "google/gemini-live-duplex-1",
+      "name": "Gemini Live Duplex 1",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+      "description": "Gemini Live Duplex 1 can listen and speak at the same time while following a camera or a shared screen. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Live Duplex 1",
+        "description": "Full-duplex audio-visual model that listens, sees, thinks and speaks on one continuous timeline",
+        "family": "gemini-live-duplex",
+        "release_date": "2026-12-16",
+        "last_updated": null,
+        "knowledge_cutoff": "2025-01",
+        "modalities": {
+          "input": [
+            "text",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s API terms and prohibited-use policy govern professional use. The service offers free and paid access. Google treats prompts and responses differently by tier and region.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini API and AI Studio access, including regional restrictions and data use by billing tier",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s underlying API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Mandatory restrictions on generative AI use",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "Google introduced gemini-live-duplex-1 on December 16 through the v1beta Live Interactions API. The model streams audio and transcripts over WebRTC or WebSocket. It does not support BidiGenerateContent.",
+      "strengths": [
+        "The caller can interrupt or acknowledge a reply without waiting for a turn boundary.",
+        "The model can follow a live video feed at one frame per second while it responds."
+      ],
+      "tradeoffs": [
+        "Google advises against always-on use because a stream can capture bystanders.",
+        "The model is optimized for English. It cannot resume across sessions or accept a new text turn during a call."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.82
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-live-duplex-1.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API launch dates and availability",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and indirect frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Evaluation domains for Gemini 3.7 Flash",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Second baseline for the assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Gemini Live Duplex 1 is not likely to reach any T/CCLs.",
+          "content_sha256": "a437bfafab8dea7860c0ed54189c865031fb964c7bda693cb85ca9d30fcf8f3d"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-google-gemini-omni-1-2-flash",
+      "source_id": "google/gemini-omni-1.2-flash",
+      "name": "Gemini Omni 1.2 Flash",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-omni-1.2-flash",
+      "description": "Gemini Omni 1.2 Flash generates video with audio and lets developers revise or extend clips through conversation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Omni 1.2 Flash",
+        "description": "Video generation and editing model with native audio, up to 15-second clips, extension, frame interpolation, and reference-guided multimodal control",
+        "family": "gemini-omni-flash",
+        "release_date": "2026-11-05",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "video",
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 131072,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s Gemini API Additional Terms, Google APIs Terms and Generative AI Prohibited Use Policy govern this paid developer route. Google restricts extraction of the underlying model.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini Omni 1.2 Flash through the Gemini Developer API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google APIs Terms of Service incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s Generative AI Prohibited Use Policy for the reviewed developer services",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "Google released the stable gemini-omni-1.2-flash model on November 5. The developer API has routed calls from the deprecated 1.1 ID to this version since December 10.",
+      "strengths": [
+        "The Interactions API supports follow-up edits to a generated video.",
+        "Callers can supply reference images or specify the first and last frames of a clip."
+      ],
+      "tradeoffs": [
+        "The Gemini API offers this release on the paid tier only.",
+        "New clips run up to 15 seconds. Extensions add at most 10 seconds per turn and stop at 30 seconds in total."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9.5,
+        "overall": 5.07
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/gemini-omni-1.2-flash.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/gemini-omni-1.2-flash",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the Gemini 3.1 Pro baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the Gemini 3.7 Flash baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Gemini Omni 1.2 Flash is also unlikely to reach any T/CCLs.",
+          "content_sha256": "e802f0deb0a2bbb8da8c4395d390b7a5ac1291242ad770861974dbecc15d1a5a"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-google-gemini-robotics-er-1-6-preview",
@@ -22923,6 +24316,168 @@
       ],
       "metadata_verified_at": "2026-09-18",
       "verified_at": "2026-09-18"
+    },
+    {
+      "id": "model-google-gemini-titanium",
+      "source_id": null,
+      "name": "Gemini Titanium",
+      "developer": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "description": "Gemini Titanium is a specialist language model that Google makes available to approved security teams through Fairwind Beacon. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Gemini Titanium",
+        "description": "Gemini Titanium is a specialist language model that Google makes available to approved security teams through Fairwind Beacon.",
+        "family": "gemini",
+        "release_date": "2026-12-16",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": null,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Release announcement",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Google-Cloud-Terms",
+        "LicenseRef-Google-Fairwind-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "declared",
+      "license_note": "Google documents a managed deployment on Google Cloud. Fairwind also requires approved partners to accept program restrictions. The program terms are publisher-declared here because only the public requirements were available for review.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Google-Cloud-Terms",
+          "scope": "Public Google Cloud terms where no applicable offline agreement governs",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Google-Cloud-Terms",
+          "scope": "Cloud service-specific conditions",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms/service-terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Google-Cloud-Terms",
+          "scope": "Cloud acceptable use policy",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms/aup",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Google-Cloud-Terms",
+          "scope": "Processing customer personal data on Google Cloud",
+          "kind": "web_terms",
+          "url": "https://cloud.google.com/terms/data-processing-addendum",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Google-Fairwind-Terms",
+          "scope": "Program-specific controls on authentication, internal access and redistribution",
+          "kind": "web_terms",
+          "url": "https://deepmind.google/fairwind-program/",
+          "verified_at": "2026-12-27",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Google-Fairwind-Terms",
+          "scope": "Fairwind Beacon restrictions on downstream API access",
+          "kind": "web_terms",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+          "verified_at": "2026-12-27",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "Google announced Gemini Titanium on December 16. This review covers text requests and responses through the restricted Fairwind Beacon API. Google described CodeMender integration as forthcoming at launch.",
+      "strengths": [
+        "Google distinguishes Beacon eligibility from access to its other Gemini models.",
+        "The release has a dedicated safety report that describes the conditions for using the service."
+      ],
+      "tradeoffs": [
+        "Access depends on organizational vetting and individual user controls. Participants cannot resell access.",
+        "Google publishes participation requirements but does not provide the full partner agreement or a public versioned API identifier."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 3,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 2,
+        "lifecycle_transparency": 6,
+        "documentation_provenance": 8.5,
+        "overall": 3.43
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Gemini Titanium release and eligibility",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Fairwind Beacon participation requirements",
+          "url": "https://deepmind.google/fairwind-program/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Titanium safety report, Table 3.1, biological and cybersecurity determinations",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "CCL",
+          "domains": [
+            "bio_chem",
+            "cyber"
+          ],
+          "determination": "precautionary",
+          "scope": "weights",
+          "statement": "CCL cannot be ruled out (carried forward from Argon, Carbon and Neon)",
+          "content_sha256": "1d2fb6d3353ac22634487a77e294280d80e5205b767bfbaa4f56ed6fa064703f"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-google-gemini-transcribe-1",
@@ -24158,6 +25713,159 @@
       "verified_at": "2026-09-18"
     },
     {
+      "id": "model-google-genie-4",
+      "source_id": "google/genie-4",
+      "name": "Genie 4",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/genie-4",
+      "description": "Google’s Genie 4 generates a live video stream with synchronized audio as the user navigates a world seeded by text or an image. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "video_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Genie 4",
+        "description": "Real-time interactive world generation model that streams steerable 720p video with stereo audio from a text or image seed",
+        "family": "genie",
+        "release_date": "2026-11-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "video",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s Gemini API Additional Terms, Google APIs Terms and Generative AI Prohibited Use Policy govern this paid developer route. Google restricts extraction of the underlying model.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Genie 4 through the Gemini Developer API and Google AI Studio",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google APIs Terms of Service incorporated into the Gemini API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s Generative AI Prohibited Use Policy for the reviewed developer services",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The November 19 developer release uses genie-4 on the Interactions API. Movement commands steer the simulation. The model returns video and audio, and Project Genie is a separate application.",
+      "strengths": [
+        "Google documents WebRTC and WebSocket access for interactive sessions.",
+        "The API accepts keyboard controls and text changes while a scene is running."
+      ],
+      "tradeoffs": [
+        "The stream requires a paid tier and sessions last at most 120 seconds.",
+        "Google cautions that objects and visual details may drift as a session continues."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.01
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/genie-4.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/genie-4",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API release history",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/genie-4/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the Gemini 3.1 Pro baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Assessment domains for the Gemini 3.7 Flash baseline",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/genie-4/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Genie 4 is also unlikely to reach any T/CCLs.",
+          "content_sha256": "3c130b5a328aec2c1273ec1c25ece691b02984cadec639d497bf8b391865a348"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
       "id": "model-google-lyria-3-clip-preview",
       "source_id": "google/lyria-3-clip-preview",
       "name": "Lyria 3 Clip Preview",
@@ -24384,6 +26092,159 @@
       ],
       "metadata_verified_at": "2026-10-06",
       "verified_at": "2026-10-06"
+    },
+    {
+      "id": "model-google-lyria-4",
+      "source_id": "google/lyria-4",
+      "name": "Lyria 4",
+      "developer": "Google",
+      "url": "https://aistudio.google.com/docs/models/lyria-4.md",
+      "description": "Lyria 4 creates stereo songs from text and instrumental recordings. It can revise a passage or a single instrumental part across turns. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Lyria 4",
+        "description": "Music generation and editing model for full-length 48 kHz stereo songs from text prompts and instrumental audio references, with multi-turn and stem edits",
+        "family": "lyria",
+        "release_date": "2026-12-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1048576,
+          "input": null,
+          "output": 65536
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Gemini-API-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Google’s API terms and prohibited-use policy govern professional use. Lyria 4 requires paid access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Gemini API and AI Studio access, including regional restrictions and data use by billing tier",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemini-api/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Google’s underlying API agreement",
+          "kind": "web_terms",
+          "url": "https://developers.google.com/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Gemini-API-Terms",
+          "scope": "Mandatory restrictions on generative AI use",
+          "kind": "web_terms",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 15 release uses lyria-4 on the paid Gemini API. It supports Interactions and generateContent. Google retired the separate Live Music endpoint that day without forwarding its requests.",
+      "strengths": [
+        "The developer can edit one stem per call while keeping the rest of the track in context.",
+        "The API supports both compressed MP3 and uncompressed WAV output."
+      ],
+      "tradeoffs": [
+        "The API accepts instrumental uploads only, even though the model card discusses regional limits on vocals.",
+        "Each edit needs another paid request. This release does not offer continuous real-time streaming."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6.5,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.94
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/google/lyria-4.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Google AI Studio model reference",
+          "url": "https://aistudio.google.com/docs/models/lyria-4.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gemini API launch dates and availability",
+          "url": "https://aistudio.google.com/docs/changelog.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "DeepMind model card and indirect frontier assessment",
+          "url": "https://deepmind.google/models/model-cards/lyria-4/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Evaluation domains for Gemini 3.7 Flash",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-7-flash/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Second baseline for the assessment",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deepmind.google/models/model-cards/lyria-4/",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "T/CCLs",
+          "domains": [
+            "bio_chem",
+            "cyber",
+            "autonomy"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "we are confident that Lyria 4 is also unlikely to reach any T/CCLs.",
+          "content_sha256": "371b0172b1299616b6c4ee6f44c34142016ea78639a70f5daa4f7554c7ef8c41"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-google-magenta-realtime-3",
@@ -29683,7 +31544,7 @@
     },
     {
       "id": "model-kwaipilot-kat-coder-v2-5-dev",
-      "source_id": null,
+      "source_id": "kwaipilot/kat-coder-v2.5-dev",
       "name": "KAT-Coder-V2.5-Dev",
       "developer": "Kwaipilot",
       "url": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev",
@@ -29693,11 +31554,11 @@
         "downloadable_weights"
       ],
       "source_metadata": {
-        "name": "KAT-Coder-V2.5-Dev",
-        "description": "Open-weight agentic coding release derived from Qwen3.6-35B-A3B, serving 256K context through vLLM on 8 GPUs",
-        "family": "kat",
+        "name": "KAT-Coder V2.5 Dev",
+        "description": "Open-weight coding fine-tune of Qwen3.6 35B-A3B for agentic software engineering on local hardware",
+        "family": null,
         "release_date": "2026-07-23",
-        "last_updated": "2026-07-23",
+        "last_updated": null,
         "knowledge_cutoff": null,
         "modalities": {
           "input": [
@@ -29709,19 +31570,25 @@
         },
         "capabilities": {
           "attachment": null,
-          "reasoning": true,
-          "tool_call": true,
+          "reasoning": null,
+          "tool_call": null,
           "structured_output": null,
-          "temperature": true
+          "temperature": null
         },
         "limits": {
           "context": 262144,
           "input": null,
-          "output": null
+          "output": 65536
         },
         "reported_open_weights": true,
         "reported_license": "Apache-2.0",
-        "links": [],
+        "links": [
+          {
+            "label": "Model card",
+            "url": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev",
+            "type": "model_card"
+          }
+        ],
         "weights": [
           {
             "label": "Hugging Face",
@@ -29781,6 +31648,12 @@
           "label": "KAT-Coder-V2.5 Technical Report on arXiv",
           "url": "https://arxiv.org/abs/2607.05471",
           "verified_at": "2026-10-14"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/kwaipilot/kat-coder-v2.5-dev.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -29792,8 +31665,175 @@
           "research_confidence": "high"
         }
       ],
-      "metadata_verified_at": "2026-10-14",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-langchain-raven-1",
+      "source_id": "langchain/raven-1",
+      "name": "raven-1",
+      "developer": "LangChain",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-llm-gateway",
+      "description": "LangChain’s raven-1 answers typed questions about an agent’s run and cites the steps that support each judgment. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "raven-1",
+        "description": "LangChain trajectory model that answers typed questions about long agent trajectories with probabilities and evidence spans",
+        "family": "raven",
+        "release_date": "2026-12-16",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 5000000,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Announcement",
+            "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+            "type": "announcement"
+          },
+          {
+            "label": "Documentation",
+            "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-LangSmith-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "LangChain’s LangSmith agreements cover hosted access. The applicable agreement and data processing addendum depend on the subscription. LangChain can change or discontinue the beta.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-LangSmith-Terms",
+          "scope": "Self-service access to LangSmith, including beta services",
+          "kind": "web_terms",
+          "url": "https://www.langchain.com/standard-terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-LangSmith-Terms",
+          "scope": "Enterprise subscriptions and permitted internal use",
+          "kind": "web_terms",
+          "url": "https://www.langchain.com/terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-LangSmith-Terms",
+          "scope": "Data processing on self-service plans",
+          "kind": "web_terms",
+          "url": "https://www.langchain.com/dpa",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-LangSmith-Terms",
+          "scope": "Enterprise data processing",
+          "kind": "web_terms",
+          "url": "https://www.langchain.com/enterprise-data-processing-addendum",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-LangSmith-Terms",
+          "scope": "Administrative consent to US processing for raven-1",
+          "kind": "web_terms",
+          "url": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model-security",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "LangChain released raven-1 on December 16. Developers can send their own traces to the US LangSmith LLM Gateway or set up an evaluator for threads in LangSmith. This review covers both routes to the same model.",
+      "strengths": [
+        "A reviewer can check each answer against excerpts from the trace.",
+        "The gateway accepts runs collected outside LangSmith."
+      ],
+      "tradeoffs": [
+        "Direct calls require a Plus or higher plan, beta access and an organization administrator’s approval.",
+        "Inference runs in the US. An evaluator writes feedback to LangSmith even when the inference service discards the submitted content."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 6,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 9,
+        "overall": 4.56
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/langchain/raven-1.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gateway questions, evidence and access requirements",
+          "url": "https://docs.langchain.com/langsmith/trajectory-model-llm-gateway",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "LangSmith evaluator setup",
+          "url": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcement",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Model training and trace representation",
+          "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Processing location and retention",
+          "url": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model-security",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model-security",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-lightricks-ltx-2-5",
@@ -30382,7 +32422,7 @@
     },
     {
       "id": "model-liquidai-lfm3-1-7b",
-      "source_id": null,
+      "source_id": "liquid/lfm3-1.7b",
       "name": "LFM3-1.7B",
       "developer": "Liquid AI",
       "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
@@ -30394,8 +32434,8 @@
       ],
       "source_metadata": {
         "name": "LFM3-1.7B",
-        "description": "Liquid AI’s post-trained text model is designed for compact local assistants and agent applications.",
-        "family": "lfm3",
+        "description": "Small open Liquid reasoning model for local agents, tool calling and structured outputs",
+        "family": "lfm",
         "release_date": "2026-10-27",
         "last_updated": null,
         "knowledge_cutoff": null,
@@ -30417,14 +32457,14 @@
         "limits": {
           "context": 262144,
           "input": null,
-          "output": null
+          "output": 262144
         },
         "reported_open_weights": true,
         "reported_license": "LFM Open License v1.0",
         "links": [],
         "weights": [
           {
-            "label": "Publisher weights on Hugging Face",
+            "label": "Hugging Face",
             "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
           }
         ]
@@ -30519,6 +32559,12 @@
           "label": "Liquid’s API model ID, modalities, and hosted context limit",
           "url": "https://docs.liquid.ai/api/models",
           "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/liquid/lfm3-1.7b.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -30530,7 +32576,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-05",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-05"
     },
     {
@@ -31444,7 +33490,7 @@
     },
     {
       "id": "model-magicpath-juice-1",
-      "source_id": null,
+      "source_id": "magicpath/juice-1",
       "name": "Juice-1",
       "developer": "MagicPath",
       "url": "https://tryjuice.ai/manifesto",
@@ -31455,8 +33501,8 @@
         "developer_application"
       ],
       "source_metadata": {
-        "name": "Juice-1",
-        "description": "Hosted design language model that creates HTML from a brief and optional image references.",
+        "name": "Juice 1",
+        "description": "MagicPath design model that turns a page brief and optional reference images into one complete HTML page",
         "family": "juice",
         "release_date": "2026-12-04",
         "last_updated": null,
@@ -31478,9 +33524,9 @@
           "temperature": null
         },
         "limits": {
-          "context": null,
+          "context": 32000,
           "input": null,
-          "output": null
+          "output": 32000
         },
         "reported_open_weights": false,
         "reported_license": null,
@@ -31570,6 +33616,12 @@
           "label": "Juice’s own operator and service terms",
           "url": "https://tryjuice.ai/terms",
           "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/magicpath/juice-1.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -31581,7 +33633,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-05",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-05"
     },
     {
@@ -42329,7 +44381,7 @@
       "name": "Drex Max v1.2",
       "developer": "Nace.AI",
       "url": "https://console.nace.ai/docs/drex/reference/models",
-      "description": "Nace’s hosted decision model reads text and images and returns typed answers with confidence values. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "description": "Drex Max v1.2 evaluated text and images and returned typed answers with confidence values. Nace now serves those requests with v2. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "model_type": "judgment_model",
       "distribution_modes": [
         "developer_api"
@@ -42379,60 +44431,60 @@
           "scope": "Nace’s developer console and Drex hosted API access",
           "kind": "web_terms",
           "url": "https://www.nace.ai/policies/terms-of-service",
-          "verified_at": "2026-12-05"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
           "scope": "Nace’s Data Processing Addendum where it processes personal data on the customer’s behalf",
           "kind": "web_terms",
           "url": "https://console.nace.ai/dpa",
-          "verified_at": "2026-12-05"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
           "scope": "Nace’s Privacy Notice referenced by the hosted terms",
           "kind": "web_terms",
           "url": "https://console.nace.ai/privacy",
-          "verified_at": "2026-12-05"
+          "verified_at": "2026-12-27"
         }
       ],
-      "access_boundary": "The November 25 hosted release identified as drex-max-v1.2. The drex-latest alias follows the default version, and Drex Max Finance remains a distinct API model.",
+      "access_boundary": "Nace released drex-max-v1.2 on November 25 and retired it on December 19. Requests using that ID now run on drex-max-v2 and return the successor’s ID.",
       "strengths": [
-        "Nace lists the precise API ID and documents the typed decision outputs",
-        "The API reference names supported image input and a shared request budget"
+        "The launch post describes the original decision interface.",
+        "Nace records the retirement date and which release answers legacy requests."
       ],
       "tradeoffs": [
-        "The reviewed access route is Nace’s API",
-        "The developer’s 262,144-token limit applies to the complete request"
+        "The original version is no longer available from Nace.",
+        "Legacy calls run under the successor’s prices and request limits."
       ],
       "score_profile": "model_access",
       "score": {
         "license_clarity": 5,
         "artifact_availability": 1,
         "deployment_portability": 2,
-        "serving_reach": 7,
+        "serving_reach": 0,
         "lifecycle_transparency": 9,
         "documentation_provenance": 9,
-        "overall": 5.0
+        "overall": 4.02
       },
       "evidence": [
         {
           "kind": "web",
           "label": "Publisher model documentation",
           "url": "https://console.nace.ai/docs/drex/reference/models",
-          "verified_at": "2026-12-05"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
           "label": "Nace’s release and general availability announcement",
           "url": "https://www.nace.ai/blog/introducing-drex-max-v1-2",
-          "verified_at": "2026-12-05"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
           "label": "Nace’s model and decision documentation",
           "url": "https://console.nace.ai/docs/drex/guides/drex-max",
-          "verified_at": "2026-12-05"
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -42440,12 +44492,12 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://www.nace.ai/blog/introducing-drex-max-v1-2",
-          "verified_at": "2026-12-05",
+          "verified_at": "2026-12-27",
           "research_confidence": "medium"
         }
       ],
       "metadata_verified_at": "2026-12-05",
-      "verified_at": "2026-12-05"
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-nace-ai-drex-max-v2",
@@ -42509,24 +44561,24 @@
           "scope": "Nace’s developer console and Drex hosted API access",
           "kind": "web_terms",
           "url": "https://www.nace.ai/policies/terms-of-service",
-          "verified_at": "2026-12-13"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
           "scope": "Nace’s Data Processing Addendum where it processes personal data on the customer’s behalf",
           "kind": "web_terms",
           "url": "https://console.nace.ai/dpa",
-          "verified_at": "2026-12-13"
+          "verified_at": "2026-12-27"
         },
         {
           "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
           "scope": "Nace’s Privacy Notice referenced by the hosted terms",
           "kind": "web_terms",
           "url": "https://console.nace.ai/privacy",
-          "verified_at": "2026-12-13"
+          "verified_at": "2026-12-27"
         }
       ],
-      "access_boundary": "The December 11 release has the versioned ID drex-max-v2. Nace also lists v1.2 and points the moving drex-latest alias to v2.",
+      "access_boundary": "Nace released drex-max-v2 on December 11. It remains available by this versioned ID and serves retired IDs including drex-max-v1.2 and drex-max-finance. The drex-latest alias now selects v2.5.",
       "strengths": [
         "Nace lists release dates, exact IDs and retired versions.",
         "The guide describes how to request typed decisions over shared inputs."
@@ -42556,13 +44608,13 @@
           "kind": "web",
           "label": "Served models and alias history",
           "url": "https://console.nace.ai/docs/drex/reference/models",
-          "verified_at": "2026-12-13"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
           "label": "Drex Max decision interface",
           "url": "https://console.nace.ai/docs/drex/guides/drex-max",
-          "verified_at": "2026-12-13"
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -42570,12 +44622,142 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://console.nace.ai/docs/drex/reference/models",
-          "verified_at": "2026-12-13",
+          "verified_at": "2026-12-27",
           "research_confidence": "medium"
         }
       ],
       "metadata_verified_at": "2026-12-13",
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-nace-ai-drex-max-v2-5",
+      "source_id": "nace-ai/drex-max-v2.5",
+      "name": "Drex Max v2.5",
+      "developer": "Nace.AI",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "description": "Drex Max v2.5 estimates probabilities for typed answers to questions about shared text, structured data and images. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Drex Max v2.5",
+        "description": "31B multimodal System One decision model, built on Google's Gemma 4 31B, that returns typed, calibrated probabilities over text, JSON or images without generating text",
+        "family": "drex",
+        "release_date": "2026-12-24",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Documentation",
+            "url": "https://console.nace.ai/docs/drex/guides/drex-max",
+            "type": "docs"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-Nace-AI-Terms-of-Service"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "Nace’s terms govern console and API access. Its privacy notice and, where applicable, data processing addendum cover customer data.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s developer console and Drex hosted API access",
+          "kind": "web_terms",
+          "url": "https://www.nace.ai/policies/terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s Data Processing Addendum where it processes personal data on the customer’s behalf",
+          "kind": "web_terms",
+          "url": "https://console.nace.ai/dpa",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-Nace-AI-Terms-of-Service",
+          "scope": "Nace’s Privacy Notice referenced by the hosted terms",
+          "kind": "web_terms",
+          "url": "https://console.nace.ai/privacy",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "Nace released drex-max-v2.5 on December 24. The moving drex-latest alias now selects this release. Callers can still request v2 by its own ID.",
+      "strengths": [
+        "Each response identifies the model that handled the request.",
+        "Several decisions can refer to the same input without repeating it."
+      ],
+      "tradeoffs": [
+        "The model returns probabilities without a free-form explanation.",
+        "All questions, answer options, images and formatting share a 262,144-token request limit."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 7,
+        "lifecycle_transparency": 9,
+        "documentation_provenance": 9,
+        "overall": 5.0
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/nace-ai/drex-max-v2.5.toml",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Served models and alias history",
+          "url": "https://console.nace.ai/docs/drex/reference/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Drex Max decision interface",
+          "url": "https://console.nace.ai/docs/drex/guides/drex-max",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://console.nace.ai/docs/drex/reference/models",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-naiveai-naive-n0-5-flash",
@@ -50686,6 +52868,188 @@
       ]
     },
     {
+      "id": "model-openai-gpt-6-1-terra",
+      "source_id": "openai/gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "description": "OpenAI’s Terra release interprets images, works with application screens and generates text for writing and document workflows. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GPT-6.1 Terra",
+        "description": "Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
+        "family": "gpt-terra",
+        "release_date": "2026-10-26",
+        "last_updated": null,
+        "knowledge_cutoff": "2026-06-01",
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement",
+        "LicenseRef-AWS-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "OpenAI’s Services Agreement and incorporated policies cover the direct API. A separate OpenAI agreement for Bedrock restricts third-party coding integrations and resale. AWS terms govern the hosting service.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI business and developer access for GPT-6.1 Terra",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Additional service-specific conditions for the hosted release",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI usage restrictions for the reviewed services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Incorporated rules on sharing and publishing content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI Services Agreement for Amazon Bedrock, including integration restrictions",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Amazon Bedrock service conditions for third-party models",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Underlying AWS Customer Agreement for hosted infrastructure",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS acceptable use restrictions",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/aup/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The October 26, 2026 release of gpt-6.1-terra through the OpenAI API and Amazon Bedrock. OpenAI describes Skydive as a computer use feature powered by Terra and the Healthcare ID as a configuration of the model.",
+      "strengths": [
+        "OpenAI documents structured outputs, function calling and computer use support",
+        "Amazon documents its own hosting regions, model identifiers and lifecycle commitments"
+      ],
+      "tradeoffs": [
+        "OpenAI lists a versioned name without a dated API snapshot",
+        "Amazon Bedrock requires a cross-region inference profile on its runtime endpoint"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.03
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer documentation for GPT-6.1 Terra",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Original release and later Healthcare configuration",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "System card and December 14 Skydive addendum",
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-terra",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Amazon Bedrock model card and deployment requirements",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/openai/gpt-6.1-terra.toml",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-6-1-terra",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high",
+          "tier_term": "Critical",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Under our Preparedness Framework, we are treating GPT-6.1 Terra as Critical in cybersecurity and High for Biological and Chemical capability.",
+          "content_sha256": "93b9ec35df6f121c1f0bc946732b756d6c990fed7ac79fc9eb059efa74f66b0f"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
       "id": "model-openai-gpt-6-2-astra",
       "source_id": "openai/gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
@@ -50822,6 +53186,203 @@
       ],
       "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-openai-gpt-6-2-cyber",
+      "source_id": null,
+      "name": "GPT-6.2 Cyber",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber",
+      "description": "OpenAI’s specialized text reasoning model for authorized security research and patch verification is available to approved organizations. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GPT-6.2 Cyber",
+        "description": "OpenAI’s specialized text reasoning model for authorized security research and patch verification is available to approved organizations.",
+        "family": "gpt-6.2",
+        "release_date": "2026-12-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": true,
+          "tool_call": null,
+          "structured_output": true,
+          "temperature": null
+        },
+        "limits": {
+          "context": 1050000,
+          "input": 922000,
+          "output": 128000
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement",
+        "LicenseRef-OpenAI-Daybreak-Addendum",
+        "LicenseRef-AWS-Service-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "declared",
+      "license_note": "The OpenAI Services Agreement and Cyber Abuse Policy govern authorized access. OpenAI describes an additional legal addendum for the prerequisite Daybreak Blue approval. Its full text was unavailable, so that term is publisher-declared. The Bedrock route has its own OpenAI agreement and AWS terms.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI business and developer access for GPT-6.2 Cyber",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Additional service-specific conditions for the hosted release",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI usage restrictions for the reviewed services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Incorporated rules on sharing and publishing content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Daybreak Red authorization, model-specific approval and Cyber Abuse Policy",
+          "kind": "web_terms",
+          "url": "https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Daybreak-Addendum",
+          "scope": "Additional legal addendum for authorized cybersecurity work during the Blue approval required for Red",
+          "kind": "web_terms",
+          "url": "https://help.openai.com/en/articles/20001734-openai-daybreak-trusted-access-requirements",
+          "verified_at": "2026-12-27",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI Services Agreement for Amazon Bedrock, including integration restrictions",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Amazon Bedrock service conditions for third-party models",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Underlying AWS Customer Agreement for hosted infrastructure",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS acceptable use restrictions",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/aup/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 21, 2026 release of gpt-6.2-cyber. OpenAI describes separate post-training of GPT-6.2 Astra and requires model-specific approval for this release in addition to Daybreak Red.",
+      "strengths": [
+        "The system card distinguishes the specialized training and safeguards from those of the parent model",
+        "OpenAI documents access through its Responses API and Codex, and AWS identifies the same release in Bedrock"
+      ],
+      "tradeoffs": [
+        "Approval for GPT-6 Cyber does not establish eligibility for GPT-6.2 Cyber",
+        "AWS lists additional approval and abuse monitoring requirements for Bedrock access"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 3,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 4.5,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9.5,
+        "overall": 4.1
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer documentation for GPT-6.2 Cyber",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-cyber",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "December 21 API release",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Post-training, access and preparedness designations",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Daybreak eligibility for the API and Codex",
+          "url": "https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Amazon Bedrock model, approvals and retention rules",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-cyber.html",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high",
+          "tier_term": "Critical",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "We classify GPT-6.2 Cyber as Critical in Cybersecurity under our Preparedness Framework.",
+          "content_sha256": "74005335975b9a05f90e4daa3047d43265f9d6a86fbd843fed3172e58555626d"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-openai-gpt-6-2-sol",
@@ -51109,8 +53670,207 @@
       "verified_at": "2026-12-13"
     },
     {
-      "id": "model-openai-gpt-audio",
+      "id": "model-openai-gpt-ada",
       "source_id": null,
+      "name": "GPT-Ada",
+      "developer": "OpenAI",
+      "url": "https://openai.com/index/voyager/",
+      "description": "GPT-Ada is a reasoning model for extended engineering and research tasks. It accepts text, images and audio and returns text. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application",
+        "third_party_hosting"
+      ],
+      "source_metadata": {
+        "name": "GPT-Ada",
+        "description": "GPT-Ada is a reasoning model for extended engineering and research tasks. It accepts text, images and audio and returns text.",
+        "family": "gpt",
+        "release_date": "2026-12-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": null,
+        "reported_license": null,
+        "links": [
+          {
+            "label": "Release announcement",
+            "url": "https://openai.com/index/voyager/",
+            "type": "announcement"
+          }
+        ],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement",
+        "LicenseRef-AWS-Service-Terms",
+        "LicenseRef-OpenAI-Voyager-Preview-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "declared",
+      "license_note": "OpenAI publishes the general business and beta terms and a separate agreement for Bedrock. Its system card requires additional preview terms for GPT-Ada. That requirement is publisher-declared because the customer agreement is private.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Business and developer access, including section 12.3 on beta services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Service-specific conditions for previews, APIs and Codex",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Acceptable use across OpenAI services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Rules for sharing and publishing generated content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Processing personal data for business customers",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/data-processing-addendum/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI Services Agreement for Amazon Bedrock",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS account and infrastructure access",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "AWS acceptable use requirements",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/aup/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-AWS-Service-Terms",
+          "scope": "Bedrock third-party model access under section 50.12",
+          "kind": "web_terms",
+          "url": "https://aws.amazon.com/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Voyager-Preview-Terms",
+          "scope": "Additional GPT-Ada preview restrictions and geographic eligibility stated by OpenAI",
+          "kind": "web_terms",
+          "url": "https://deploymentsafety.openai.com/gpt-ada",
+          "verified_at": "2026-12-27",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "OpenAI introduced GPT-Ada on December 21 as the first model in its Voyager preview. Invitations specify which uses and products qualify. This review covers the announced Codex and API routes and the gated Amazon Bedrock release.",
+      "strengths": [
+        "OpenAI documents the input formats and distinguishes direct use from experiments its own researchers run for partners.",
+        "AWS confirms that approved customers can access the model through Bedrock."
+      ],
+      "tradeoffs": [
+        "An Enterprise workspace or an AWS account alone does not grant access. OpenAI selects participants and approves uses.",
+        "The preview has no public snapshot ID or general release date. The system card discloses additional restrictions without publishing their full text."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 3,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 4,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 9,
+        "overall": 3.84
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Voyager launch and product access",
+          "url": "https://openai.com/index/voyager/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Enterprise workspace and invitation requirements",
+          "url": "https://help.openai.com/en/articles/20001760-requesting-access-to-voyager-for-your-organization",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "GPT-Ada system card addendum and modalities",
+          "url": "https://deploymentsafety.openai.com/gpt-ada",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "AWS gated preview announcement",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-ada",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high",
+          "tier_term": "Critical",
+          "domains": [
+            "cyber"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "Based on the assessment below, we determined that GPT-Ada meets the Critical threshold for Cybersecurity capabilities, the High threshold for Biological and Chemical capabilities, and the High threshold for AI Self-Improvement capabilities.",
+          "content_sha256": "691ab88d68cc4d550bdee18ed932e10a2e0904aa9f6d322850fa1f245866fc57"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-openai-gpt-audio",
+      "source_id": "openai/gpt-audio",
       "name": "GPT-Audio",
       "developer": "OpenAI",
       "url": "https://developers.openai.com/api/docs/models/gpt-audio",
@@ -51122,8 +53882,8 @@
       ],
       "source_metadata": {
         "name": "GPT-Audio",
-        "description": "OpenAI's first generally available audio model; accepts audio inputs and outputs through the Chat Completions API",
-        "family": null,
+        "description": "Audio model for speech input and output with the Chat Completions API",
+        "family": "gpt-audio",
         "release_date": "2025-08-28",
         "last_updated": null,
         "knowledge_cutoff": "2023-10-01",
@@ -51140,8 +53900,8 @@
         "capabilities": {
           "attachment": null,
           "reasoning": null,
-          "tool_call": true,
-          "structured_output": false,
+          "tool_call": null,
+          "structured_output": null,
           "temperature": null
         },
         "limits": {
@@ -51149,7 +53909,7 @@
           "input": null,
           "output": 16384
         },
-        "reported_open_weights": null,
+        "reported_open_weights": false,
         "reported_license": null,
         "links": [],
         "weights": []
@@ -51212,9 +53972,15 @@
           "label": "Azure Foundry Models sold by Azure listing gpt-audio (2025-08-28)",
           "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure",
           "verified_at": "2026-10-06"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/openai/gpt-audio.toml",
+          "verified_at": "2026-12-27"
         }
       ],
-      "metadata_verified_at": "2026-10-06",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-04",
       "flags": [
         {
@@ -51507,6 +54273,332 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-openai-gpt-live-1-2",
+      "source_id": "openai/gpt-live-1.2",
+      "name": "GPT-Live 1.2",
+      "developer": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "description": "OpenAI’s conversational voice model listens and speaks simultaneously and can respond to a live camera feed or shared phone screen. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "developer_api",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "GPT-Live 1.2",
+        "description": "Full-duplex voice model that can also watch live video from the caller's camera or screen while it listens and speaks",
+        "family": "gpt-live",
+        "release_date": "2026-12-18",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 0,
+          "input": null,
+          "output": 0
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement",
+        "LicenseRef-OpenAI-Terms-of-Use"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The Services Agreement covers API and business access. Regional Terms of Use cover personal ChatGPT accounts. OpenAI limits ChatGPT Voice Output to noncommercial use and prohibits distributing it as a standalone audio file. That restriction specifically addresses ChatGPT voice conversations.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI business and developer access for GPT-Live 1.2",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Personal ChatGPT access outside the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Personal access for residents of the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/eu-terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Service-specific conditions including section 8 on ChatGPT Voice Output",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI usage restrictions for the reviewed services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Incorporated rules on sharing and publishing content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 18, 2026 release of gpt-live-1.2 in the Live API and ChatGPT Voice. OpenAI assesses the voice model independently of the backend that handles delegated requests. Quip is a separate audio-only release.",
+      "strengths": [
+        "The Live API supports adding or removing video during a call without starting a new session",
+        "OpenAI documents both managed delegation and the option to connect an application’s own backend"
+      ],
+      "tradeoffs": [
+        "The voice model delegates tool use to a separate backend",
+        "ChatGPT limits live video and screen sharing to eligible plans on iOS and Android"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 2,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8.5,
+        "documentation_provenance": 9.5,
+        "overall": 5.15
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer documentation for GPT-Live 1.2",
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Dated Live API release",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Video sessions and delegation options",
+          "url": "https://developers.openai.com/api/docs/guides/live",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "System card for the two voice models",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "December 18 launch and plan assignments",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "ChatGPT Voice availability by plan and platform",
+          "url": "https://help.openai.com/en/articles/8400625-voice-mode-faq",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/openai/gpt-live-1.2.toml",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2/biological-and-chemical-capabilities",
+          "verified_at": "2026-12-27",
+          "research_confidence": "high",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "determined",
+          "scope": "weights",
+          "statement": "We assess GPT-Live-1.2 as High for biological and chemical capabilities under our Preparedness Framework.",
+          "content_sha256": "55f463c1ff430a3de5a049106787570b6a7b537c75bbc236d4965d65d4cb11c2"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-openai-gpt-live-1-2-quip",
+      "source_id": null,
+      "name": "GPT-Live 1.2 Quip",
+      "developer": "OpenAI",
+      "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "description": "OpenAI’s audio-only voice model for ChatGPT Free and Go users can listen while it speaks. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "GPT-Live 1.2 Quip",
+        "description": "OpenAI’s audio-only voice model for ChatGPT Free and Go users can listen while it speaks.",
+        "family": "gpt-live",
+        "release_date": "2026-12-18",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Terms-of-Use"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "The regional Terms of Use and incorporated policies govern personal ChatGPT access. Section 8 of the Service Terms limits ChatGPT Voice Output to noncommercial use and prohibits distributing it as a standalone audio file.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Personal ChatGPT access outside the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Personal access for residents of the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/eu-terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Service-specific conditions including section 8 on ChatGPT Voice Output",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "OpenAI usage restrictions for the reviewed services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Incorporated rules on sharing and publishing content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 18, 2026 Quip release for ChatGPT voice conversations. The system card evaluates this smaller model separately from GPT-Live 1.2 and from the backend that handles delegated requests.",
+      "strengths": [
+        "OpenAI identifies Quip as the default voice model on both Free and Go",
+        "The Voice FAQ documents availability on web, desktop and mobile"
+      ],
+      "tradeoffs": [
+        "OpenAI offers no Quip API or independently selectable checkpoint",
+        "Quip lacks the live camera and screen inputs supported by GPT-Live 1.2"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 1,
+        "serving_reach": 5,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 9,
+        "overall": 4.22
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer documentation for GPT-Live 1.2 Quip",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "December 18 launch and plan assignments",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "ChatGPT Voice availability by plan and platform",
+          "url": "https://help.openai.com/en/articles/8400625-voice-mode-faq",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "statement_found",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium",
+          "tier_term": "High",
+          "domains": [
+            "bio_chem"
+          ],
+          "determination": "below_threshold",
+          "scope": "weights",
+          "statement": "We assess GPT-Live-1.2 Quip as below High for biological and chemical capabilities.",
+          "content_sha256": "2adaafac67535bb59d02ee74c0e81d73c226119a1d5efaa5f469edf42f184e33"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-openai-gpt-oss-120b",
@@ -52562,6 +55654,151 @@
           "research_confidence": "medium"
         }
       ]
+    },
+    {
+      "id": "model-openai-sound",
+      "source_id": null,
+      "name": "OpenAI Sound",
+      "developer": "OpenAI",
+      "url": "https://deploymentsafety.openai.com/sound",
+      "description": "OpenAI’s text-to-audio model generates timed sound effects, ambience, instrumental music and scripted speech for creative projects. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "model_type": "audio_generation_model",
+      "distribution_modes": [
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "OpenAI Sound",
+        "description": "OpenAI’s text-to-audio model generates timed sound effects, ambience, instrumental music and scripted speech for creative projects.",
+        "family": null,
+        "release_date": "2026-12-23",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": false,
+        "reported_license": null,
+        "links": [],
+        "weights": []
+      },
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement",
+        "LicenseRef-OpenAI-Terms-of-Use"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified",
+      "license_note": "OpenAI’s regional Terms of Use cover personal accounts, and the Services Agreement governs business workspaces. The Service Terms and usage and publication policies apply. The service provides hosted generation without a weight redistribution grant.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI business and developer access for OpenAI Sound",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/services-agreement/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Personal ChatGPT access outside the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Terms-of-Use",
+          "scope": "Personal access for residents of the EEA, Switzerland and the UK",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/eu-terms-of-use/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Additional service-specific conditions for the hosted release",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/service-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "OpenAI usage restrictions for the reviewed services",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/usage-policies/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "license_id": "LicenseRef-OpenAI-Services-Agreement",
+          "scope": "Incorporated rules on sharing and publishing content",
+          "kind": "web_terms",
+          "url": "https://openai.com/policies/sharing-publication-policy/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "access_boundary": "The December 23, 2026 model described in the Sound system card. OpenAI offers it through Work in ChatGPT and Codex. The release generates new audio from text and is separate from ChatGPT’s conversational voice models.",
+      "strengths": [
+        "Users can describe the timing and layering of sounds in a project",
+        "The system card identifies the training data sources and explains the limits of audio watermark detection"
+      ],
+      "tradeoffs": [
+        "Access requires a paid plan and higher reasoning in ChatGPT Work. OpenAI offers no API for this release",
+        "The model cannot edit uploaded recordings, use reference audio or clone a speaker’s voice"
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 5,
+        "artifact_availability": 1,
+        "deployment_portability": 1,
+        "serving_reach": 5,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 9,
+        "overall": 4.22
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer documentation for OpenAI Sound",
+          "url": "https://deploymentsafety.openai.com/sound",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "December 23 release in ChatGPT and Codex",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Access, supported outputs and input restrictions",
+          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://deploymentsafety.openai.com/sound",
+          "verified_at": "2026-12-27",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-27",
+      "verified_at": "2026-12-27"
     },
     {
       "id": "model-openbmb-minicpm5-15b-a2-5b",
@@ -59017,7 +62254,7 @@
     },
     {
       "id": "model-qvac-visionpsy2-850m",
-      "source_id": null,
+      "source_id": "tether/visionpsy2-850m",
       "name": "VisionPsy2-850M",
       "developer": "Tether AI Research",
       "url": "https://huggingface.co/qvac/VisionPsy2-850M",
@@ -59028,8 +62265,8 @@
       ],
       "source_metadata": {
         "name": "VisionPsy2-850M",
-        "description": "Tether AI Research’s 850M on-device vision-language model accepts images and text and replies in text.",
-        "family": "visionpsy2",
+        "description": "Compact on-device vision-language model built from Qwen3.5 0.8B for phones and edge devices",
+        "family": "visionpsy",
         "release_date": "2026-12-03",
         "last_updated": null,
         "knowledge_cutoff": null,
@@ -59050,17 +62287,32 @@
           "temperature": null
         },
         "limits": {
-          "context": 262144,
+          "context": 131072,
           "input": null,
-          "output": null
+          "output": 131072
         },
         "reported_open_weights": true,
         "reported_license": "Apache-2.0",
-        "links": [],
+        "links": [
+          {
+            "url": "https://tether.io/news/tethers-850m-vision-ai-model-outscored-larger-google-and-liquid-ai-models-in-tests/",
+            "type": "announcement"
+          },
+          {
+            "url": "https://qvac.tether.io/blog/on-device-vision-ai-visionpsy2",
+            "type": "blog"
+          }
+        ],
         "weights": [
           {
-            "label": "Publisher weights",
-            "url": "https://huggingface.co/qvac/VisionPsy2-850M"
+            "label": "Hugging Face",
+            "url": "https://huggingface.co/qvac/VisionPsy2-850M",
+            "format": "safetensors"
+          },
+          {
+            "label": "Hugging Face (GGUF)",
+            "url": "https://huggingface.co/qvac/VisionPsy2-850M-GGUF",
+            "format": "gguf"
           }
         ]
       },
@@ -59141,6 +62393,12 @@
           "label": "Full Apache 2.0 text",
           "url": "https://www.apache.org/licenses/LICENSE-2.0",
           "verified_at": "2026-12-05"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/tether/visionpsy2-850m.toml",
+          "verified_at": "2026-12-27"
         }
       ],
       "flags": [
@@ -59152,7 +62410,7 @@
           "research_confidence": "medium"
         }
       ],
-      "metadata_verified_at": "2026-12-05",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-05"
     },
     {
@@ -60190,7 +63448,7 @@
     },
     {
       "id": "model-upstage-solar-mini4",
-      "source_id": null,
+      "source_id": "upstage/solar-mini4",
       "name": "Solar Mini 4",
       "developer": "Upstage",
       "url": "https://console.upstage.ai/docs/models/solar-mini-4",
@@ -60201,10 +63459,10 @@
       ],
       "source_metadata": {
         "name": "Solar Mini 4",
-        "description": "Upstage's cost-efficient, compact model for agentic use cases where response speed and cost matter",
+        "description": "Upstage's compact, cost-efficient model for agentic use",
         "family": "solar-mini",
         "release_date": "2026-09-22",
-        "last_updated": "2026-09-22",
+        "last_updated": null,
         "knowledge_cutoff": "2026-02",
         "modalities": {
           "input": [
@@ -60216,9 +63474,9 @@
         },
         "capabilities": {
           "attachment": null,
-          "reasoning": true,
-          "tool_call": true,
-          "structured_output": true,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
           "temperature": null
         },
         "limits": {
@@ -60278,9 +63536,15 @@
           "label": "Upstage Console changelog entry for the Solar Mini 4 release on September 22, 2026",
           "url": "https://console.upstage.ai/docs/resources/changelog",
           "verified_at": "2026-09-28"
+        },
+        {
+          "kind": "web",
+          "label": "Pinned models.dev source metadata",
+          "url": "https://github.com/anomalyco/models.dev/blob/52a1fc719525b3fc9a9355c622e6ff684f1cee5e/models/upstage/solar-mini4.toml",
+          "verified_at": "2026-12-27"
         }
       ],
-      "metadata_verified_at": "2026-09-28",
+      "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-09-28"
     },
     {

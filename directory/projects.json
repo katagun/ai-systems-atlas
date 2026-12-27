@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-27",
   "policy": "Operationally relevant systems are reviewed across open-source, open-core, source-available, and proprietary source models; licensing is a visible classification, not an inclusion gate.",
   "projects": [
     {
@@ -2471,12 +2471,12 @@
       "agent_relation": "agent_runtime",
       "status": "active",
       "license_review_status": "verified",
-      "verified_at": "2026-12-04",
+      "verified_at": "2026-12-27",
       "id": "claude-code",
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
       "url": "https://github.com/anthropics/claude-code",
-      "description": "Proprietary coding agent with a local terminal and IDE workflow, the Claude Agent SDK, and optional Anthropic-hosted cloud sessions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "description": "Claude Code edits files and runs commands locally, on Anthropic’s cloud infrastructure or on an organization’s own runners. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "coding_agent",
       "provider_relationship": "provider_native",
       "model_backends": [
@@ -2495,18 +2495,22 @@
       ],
       "memory_lifecycle": [
         "versioned",
-        "consolidation"
+        "consolidation",
+        "self_editing"
       ],
-      "canonical_data": "local working tree, CLAUDE.md instructions, and resumable session transcripts",
+      "canonical_data": "working tree, editable instruction and memory files, local session logs and cloud session transcripts",
       "deployment": [
         "desktop",
+        "mobile",
         "ide_extension",
         "local_cli",
-        "managed_cloud"
+        "managed_cloud",
+        "self_hosted"
       ],
       "agent_interfaces": [
         "terminal",
         "ide",
+        "web_app",
         "api_sdk"
       ],
       "execution_boundaries": [
@@ -2520,19 +2524,20 @@
         "multi_agent",
         "persistent_state",
         "mcp",
-        "workflows"
+        "workflows",
+        "browser_control"
       ],
       "local_first": true,
       "human_editable": true,
       "provenance": "strong",
-      "stars": 158083,
-      "stars_verified_at": "2026-12-04",
+      "stars": 160585,
+      "stars_verified_at": "2026-12-27",
       "historical_stars": null,
-      "current_repo_note": "Anthropic publishes a proprietary license for the repository and points commercial use to its Commercial Terms of Service. Cloud sessions execute in an Anthropic-managed VM.",
-      "pushed_at": "2026-12-04T01:30:03Z",
-      "forks": 25173,
-      "open_issues": 15966,
-      "metadata_verified_at": "2026-12-04",
+      "current_repo_note": "Local execution is the default. Cloud sessions normally run in Anthropic virtual machines. Eligible Team and Enterprise organizations can enable self-hosted runners in beta. Anthropic still manages the queue and stores session transcripts. This review covers Claude Code and its execution options. The Claude Agent SDK has its own record.",
+      "pushed_at": "2026-12-27T01:34:58Z",
+      "forks": 24876,
+      "open_issues": 12636,
+      "metadata_verified_at": "2026-12-27",
       "github_detected_license": null,
       "score": {
         "task_reliability": 9.1,
@@ -2546,18 +2551,21 @@
         "overall": 8.67
       },
       "strengths": [
-        "Documented permission rules, hooks, subagents, MCP, and resumable local sessions",
-        "Managed deployment options include Anthropic, Amazon Bedrock, Google Cloud, and Microsoft Foundry endpoints for Claude",
-        "Terminal, IDE, GitHub, and SDK surfaces support interactive and programmatic workflows"
+        "Users can resume, rewind or fork local sessions and edit the instructions and notes that carry across sessions.",
+        "The terminal and IDE clients support browser tests, subagents, MCP tools and permission rules. Users can also start cloud sessions on the web or mobile.",
+        "The optional self-hosted Agent Proxy beta lets organizations with Claude Tag add credentials to approved requests outside the agent’s process."
       ],
       "weaknesses": [
-        "Anthropic's supported deployments are built around Claude models. Local tool execution still sends prompts to the configured model provider.",
-        "Local clients store transcripts in plaintext. Anthropic retention and model-improvement use vary by plan and data settings, and cloud and Remote Control sessions have separate data flows."
+        "Local sessions keep plaintext transcripts. Anthropic’s consumer retention period is 30 days without model improvement and five years with it.",
+        "Self-hosted runners still send prompts, replies and tool results to Anthropic. Request details sent by the proxy can include sensitive data.",
+        "Organizations must maintain their runners and network controls. The self-hosted beta excludes organizations with zero data retention enabled."
       ],
-      "why_it_matters": "A reference for administering a provider-native coding agent across a developer's machine and managed cloud sessions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "why_it_matters": "Teams can keep builds and repository checkouts on their own infrastructure while using Anthropic’s service to coordinate sessions. That distinction matters when reviewing which code and tool results can leave a network. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "high",
       "licenses": [
-        "LicenseRef-Proprietary"
+        "LicenseRef-Proprietary",
+        "LicenseRef-Anthropic-Commercial-Terms",
+        "LicenseRef-Anthropic-Consumer-Terms"
       ],
       "source_model": "proprietary"
     },
@@ -2568,7 +2576,7 @@
       "name": "Claude Cowork",
       "repo": null,
       "url": "https://claude.com/product/cowork",
-      "description": "Anthropic's delegated-work agent for completing multi-step knowledge work in an isolated cloud environment with files, connected tools, and persistent sessions.",
+      "description": "Claude Cowork coordinates subagents, browses sites and creates files for delegated tasks that can run on a schedule. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "general_work_agent",
       "secondary_roles": [],
       "agent_relation": "agent_runtime",
@@ -2586,13 +2594,14 @@
       "capture_modes": [
         "conversation",
         "file_import",
-        "connectors"
+        "connectors",
+        "scheduled"
       ],
       "memory_lifecycle": [
         "upsert_rewrite",
         "consolidation"
       ],
-      "canonical_data": "service-managed sessions, uploaded and connected files, execution state, and generated work artifacts",
+      "canonical_data": "Claude account tasks, project instructions, files and schedules for cloud sessions, with local history on the user’s computer for local sessions",
       "deployment": [
         "desktop",
         "mobile",
@@ -2602,9 +2611,105 @@
         "web_app"
       ],
       "execution_boundaries": [
-        "remote_cloud"
+        "remote_cloud",
+        "host"
       ],
       "agent_capabilities": [
+        "browser_control",
+        "research",
+        "multi_agent",
+        "persistent_state",
+        "mcp",
+        "workflows"
+      ],
+      "local_first": false,
+      "human_editable": true,
+      "provenance": "moderate",
+      "status": "active",
+      "stars": null,
+      "stars_verified_at": null,
+      "historical_stars": null,
+      "current_repo_note": "Since October 6, 2026, new Pro, Max and Ultra tasks run in the cloud. Team and Enterprise also support local sessions with code in a virtual machine on the user’s computer. Cloud sessions are enabled by default on Team and disabled by default on Enterprise. This review covers Claude account plans.",
+      "score": {
+        "task_reliability": 8.7,
+        "tool_use": 8.8,
+        "autonomy": 8.9,
+        "human_control": 8.5,
+        "observability_recovery": 7.7,
+        "data_sovereignty": 7.2,
+        "interoperability": 7,
+        "maturity": 8.2,
+        "overall": 8.23
+      },
+      "strengths": [
+        "Users can schedule work in the cloud and steer the same task from desktop, web or mobile.",
+        "Cowork can divide work among subagents and use a built-in browser or Chrome. Desktop plugins can connect local MCP servers.",
+        "A cloud task can use memory from chats. Users can disable memory for a task before starting it."
+      ],
+      "weaknesses": [
+        "A cloud session still needs the connected desktop app open to use local files, browsers or computer controls.",
+        "Automated approval checks can miss risky actions. Tools set to always allow can run without those checks.",
+        "Local sessions keep their history on the computer and do not share chat memory."
+      ],
+      "why_it_matters": "Cowork separates where a task runs from the files and apps it can reach. A cloud task can act on a linked computer, so both session settings and desktop permissions matter. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "research_confidence": "medium",
+      "verified_at": "2026-12-27",
+      "licenses": [
+        "LicenseRef-Anthropic-Consumer-Terms",
+        "LicenseRef-Anthropic-Commercial-Terms"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified"
+    },
+    {
+      "id": "claude-duet",
+      "system_family": "agent_system",
+      "score_profile": "agent",
+      "name": "Claude Duet",
+      "repo": null,
+      "url": "https://claude.com/product/claude-duet",
+      "description": "Claude Duet checks connected apps for work, prepares a morning brief and follows up on tasks through a persistent message thread. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "primary_role": "general_work_agent",
+      "secondary_roles": [],
+      "agent_relation": "agent_runtime",
+      "provider_relationship": "provider_native",
+      "model_backends": [
+        "anthropic"
+      ],
+      "architectures": [
+        "undisclosed_managed"
+      ],
+      "retrieval_modes": [
+        "agentic",
+        "recency_rules"
+      ],
+      "capture_modes": [
+        "conversation",
+        "file_import",
+        "connectors",
+        "scheduled",
+        "audio",
+        "screen"
+      ],
+      "memory_lifecycle": [
+        "upsert_rewrite",
+        "consolidation"
+      ],
+      "canonical_data": "Claude account memory, Duet channels, working notes, task history, schedules, browser state and generated files",
+      "deployment": [
+        "desktop",
+        "mobile",
+        "managed_cloud"
+      ],
+      "agent_interfaces": [
+        "web_app"
+      ],
+      "execution_boundaries": [
+        "remote_cloud",
+        "host"
+      ],
+      "agent_capabilities": [
+        "browser_control",
         "research",
         "persistent_state",
         "workflows"
@@ -2616,33 +2721,34 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": "Cowork now shares a Claude home with Chat, but Anthropic documents it as a distinct delegated-work mode with the agentic architecture of Claude Code and an isolated remote execution environment.",
+      "current_repo_note": "Duet runs on a cloud computer and has its own task list, channels and background routines. It shares account memory with Claude and can contact Cowork tasks. Organizations can disable Cowork independently. This review covers supported Pro, Max, Ultra and Team accounts.",
       "score": {
-        "task_reliability": 8.7,
-        "tool_use": 8.8,
-        "autonomy": 8.9,
-        "human_control": 8.5,
-        "observability_recovery": 7.7,
-        "data_sovereignty": 7.2,
-        "interoperability": 7.0,
-        "maturity": 8.2,
-        "overall": 8.23
+        "task_reliability": 7.5,
+        "tool_use": 8.5,
+        "autonomy": 9,
+        "human_control": 7.9,
+        "observability_recovery": 7.2,
+        "data_sovereignty": 5.6,
+        "interoperability": 7.1,
+        "maturity": 6.7,
+        "overall": 7.51
       },
       "strengths": [
-        "Purpose-built delegation flow for multi-step work rather than a sequence of chat prompts",
-        "Isolated cloud execution and explicit tool permissions create a clearer operational boundary",
-        "Persistent files and sessions support long-running knowledge-work projects across devices"
+        "The task list shows work awaiting a decision. Users can pause background activity or take control of the cloud browser.",
+        "Duet can draft replies from connected apps and repeat work on a schedule after the app closes.",
+        "Eligible users can select the model and effort level for chats and tasks they start."
       ],
       "weaknesses": [
-        "Proprietary provider-native service with no self-hosted execution path",
-        "Available tools, limits, and retention controls vary by plan and continue to evolve",
-        "Remote execution and connected data require careful review of permissions and generated actions"
+        "Scheduled work and briefs use Duet’s defaults and consume the plan’s weekly allowance.",
+        "On Mac, optional computer use grants access by app. Claude can see the screen and act without asking at each step.",
+        "Some working notes are hidden from memory settings. Deleting Duet data leaves account memory and saved logins in place."
       ],
-      "why_it_matters": "Establishes delegated general knowledge work as a product boundary distinct from both conversational Claude and developer-facing Claude Code.",
+      "why_it_matters": "Duet can start work after checking connected accounts on its own. Users need to decide which actions can run unattended and when to require approval. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "medium",
-      "verified_at": "2026-08-28",
+      "verified_at": "2026-12-27",
       "licenses": [
-        "LicenseRef-Proprietary"
+        "LicenseRef-Anthropic-Consumer-Terms",
+        "LicenseRef-Anthropic-Commercial-Terms"
       ],
       "source_model": "proprietary",
       "license_review_status": "verified"
@@ -2936,7 +3042,7 @@
       "name": "Codex",
       "repo": "openai/codex",
       "url": "https://github.com/openai/codex",
-      "description": "Open-source coding-agent engine and CLI with a local app server for client integrations and resumable coding sessions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "description": "Codex edits files, runs commands and reviews changes in a local checkout. Its app server lets editors and custom clients resume threads and handle approval requests. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "coding_agent",
       "secondary_roles": [],
       "agent_relation": "agent_runtime",
@@ -2979,37 +3085,38 @@
       "human_editable": true,
       "provenance": "strong",
       "status": "active",
-      "stars": 137313,
-      "stars_verified_at": "2026-12-04",
+      "stars": 140157,
+      "stars_verified_at": "2026-12-27",
       "historical_stars": null,
-      "current_repo_note": "Reviewed scope is the Apache-licensed repository, including the CLI and app server. OpenAI's branded desktop and editor clients use the engine. The hosted task service is a separate boundary.",
+      "current_repo_note": "This review covers the first-party Rust CLI and app server in Codex 0.180.0 under Apache 2.0. It excludes desktop and editor clients, hosted tasks, model access and third-party code.",
       "score": {
         "task_reliability": 8.8,
-        "tool_use": 9.0,
+        "tool_use": 9,
         "autonomy": 8.6,
         "human_control": 8.3,
         "observability_recovery": 8.2,
-        "data_sovereignty": 7.0,
+        "data_sovereignty": 7,
         "interoperability": 8.3,
         "maturity": 8.7,
         "overall": 8.43
       },
       "strengths": [
-        "Runs interactive and noninteractive coding workflows with local session persistence, workspace controls, and configurable approvals",
-        "The app server exposes thread history, approvals, and streamed agent events to clients",
-        "Supports MCP, project-level AGENTS.md instructions, and local model runtimes such as Ollama and LM Studio"
+        "For local codex exec prompts, users can choose who reviews approval requests and set the web search mode. New local prompts and reviews can skip saved memories with --no-read-memories.",
+        "The terminal and codex exec display progress on long-running MCP tasks. App-server clients can match each update to the original tool call.",
+        "Managed rules can require fresh human approval for matching commands in the interactive CLI, even when automatic review is enabled.",
+        "The CLI supports local model providers including Ollama and LM Studio alongside OpenAI’s hosted models."
       ],
       "weaknesses": [
-        "Personal ChatGPT accounts enable training data sharing by default. Business workspaces, API organizations, and local model deployments have different data controls.",
-        "Model and feature availability depend on the selected backend. Some OpenAI integrations require ChatGPT sign-in."
+        "Personal ChatGPT Free, Plus and Pro workspaces enable data sharing for model training by default. Users can opt out in ChatGPT. Business, Enterprise and Edu workspaces disable sharing by default.",
+        "App-server support for mandatory human checkpoints is experimental. If no compatible client is connected when approval is required, the server rejects the command."
       ],
-      "why_it_matters": "A reference for embedding a local coding-agent engine in terminals, editors, and custom clients. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "why_it_matters": "Teams can script reviews and build editor integrations around the same local agent while keeping selected commands subject to a human decision. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "high",
-      "verified_at": "2026-12-04",
-      "pushed_at": "2026-12-04T14:11:13Z",
-      "forks": 21748,
-      "open_issues": 29502,
-      "metadata_verified_at": "2026-12-04",
+      "verified_at": "2026-12-27",
+      "pushed_at": "2026-12-27T01:48:02Z",
+      "forks": 22194,
+      "open_issues": 31159,
+      "metadata_verified_at": "2026-12-27",
       "github_detected_license": "Apache-2.0",
       "licenses": [
         "Apache-2.0"
@@ -5030,7 +5137,7 @@
       "name": "dots",
       "repo": null,
       "url": "https://developers.openai.com/codex/dots",
-      "description": "OpenAI's always-on delegated agent, powered by GPT-6 Astra, that keeps work moving across a user's tools and projects from its own cloud computer and browser, with cross-channel memory, scheduled and event-triggered tasks, background agents, and connected computers and apps.",
+      "description": "OpenAI’s personal agent tracks ongoing responsibilities, follows up between conversations and delegates tasks to ChatGPT and Codex. Each dot has its own cloud computer, browser and notes. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "general_work_agent",
       "secondary_roles": [
         "stateful_agent_runtime"
@@ -5057,7 +5164,7 @@
         "upsert_rewrite",
         "consolidation"
       ],
-      "canonical_data": "service-managed dot identity, appearance, and handle, conversations across ChatGPT, calls, Slack, and Teams, saved notes separate from ChatGPT memory, connected-app and connected-computer context, schedules, and background research findings",
+      "canonical_data": "service-managed dot identity, conversations and email, private notes separate from ChatGPT memory, meeting notes and action items saved in ChatGPT Space, connected accounts, schedules and task activity",
       "deployment": [
         "desktop",
         "mobile",
@@ -5084,31 +5191,32 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": "This record covers the dots product documented under OpenAI's Codex developer documentation and created from the ChatGPT desktop app. It is distinct from the ChatGPT assistant record, the Codex coding agent, and the OpenAI Agents API; GPT-6 Astra is its documented model backend and remains a separate model record.",
+      "current_repo_note": "Users can create a dot in ChatGPT on desktop, mobile or a desktop browser. A dot can use several models for different steps, including GPT-6.1 Terra. This review covers the agent that manages the work across those steps.",
       "score": {
         "task_reliability": 7.4,
-        "tool_use": 8.6,
+        "tool_use": 8.8,
         "autonomy": 8.8,
         "human_control": 8.2,
         "observability_recovery": 6.8,
         "data_sovereignty": 4.6,
         "interoperability": 6.4,
-        "maturity": 4.8,
-        "overall": 7.13
+        "maturity": 5.3,
+        "overall": 7.2
       },
       "strengths": [
-        "A durable named agent rather than a session, reached from ChatGPT, voice calls, Slack, and Teams without creating a new dot or resetting its notes",
-        "Runs in the cloud with its own computer and browser, so assigned work continues when the user's devices are off",
-        "Assigned, scheduled, and event-triggered work is paired with an Activity surface, per-action approval review, and optional custom rules"
+        "The same dot can take calls and respond in ChatGPT or Slack. Its cloud computer runs scheduled checks and background tasks even when the user’s devices are off.",
+        "Eligible users can forward a thread to a dot’s own email address without connecting an inbox. On Plus, Pro and Business, it can contact others and track replies.",
+        "With everyone’s permission, a dot can transcribe meeting audio on a Mac, answer private questions and draft follow-ups. It saves notes and action items in ChatGPT Space.",
+        "Activity shows progress and requests for input. Automatic checks can let an action proceed, request approval or hand the step to the user."
       ],
       "weaknesses": [
-        "Gradual rollout gated by plan, region, and workspace settings, so availability differs across Pro, Business Premium, and Enterprise accounts",
-        "Operational implementation, model runtime, and all retained context are proprietary and service-managed",
-        "Stopping a task does not undo actions already taken, and cross-channel sharing requires explicit per-request permission"
+        "Meeting support is rolling out to eligible Business and Enterprise users on macOS. Enterprise admins must enable it, and Enterprise email has narrower recipient rules.",
+        "A dot can send previously approved content to approved recipients without asking again. Pausing the main task leaves delegated work and recurring schedules running, and cannot reverse completed actions.",
+        "OpenAI manages the runtime and stored notes. Local tasks also need the connected computer online with ChatGPT open."
       ],
-      "why_it_matters": "Documents the always-on personal agent as a shipping product boundary: one named agent with durable notes, its own cloud computer, background sub-agents, and scheduled work, reached identically from chat, voice, and workplace messaging.",
+      "why_it_matters": "A dot keeps track of a commitment after the conversation ends. For example, it can collect replies from venues, compare quotes and bring a decision back to the organizer. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "medium",
-      "verified_at": "2026-09-30",
+      "verified_at": "2026-12-27",
       "pushed_at": null,
       "forks": null,
       "open_issues": null,
@@ -6589,7 +6697,7 @@
       "name": "Google Antigravity",
       "repo": null,
       "url": "https://antigravity.google/",
-      "description": "Google's agent-first development platform: a desktop agent manager, editor, terminal-native CLI, and five editor extensions that run agents on the host against reviewable artifacts.",
+      "description": "Google Antigravity runs coding agents on a local computer or in Google’s cloud. Its desktop, web and mobile apps, editor integrations and CLI let users direct and review the work. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "coding_agent",
       "secondary_roles": [],
       "agent_relation": "agent_runtime",
@@ -6608,15 +6716,19 @@
       ],
       "capture_modes": [
         "coding_session",
-        "conversation"
+        "conversation",
+        "file_import",
+        "connectors",
+        "scheduled"
       ],
       "memory_lifecycle": [
         "human_curated",
         "versioned"
       ],
-      "canonical_data": "the working tree and Git worktrees, AGENTS.md and GEMINI.md context files, .agents configuration and MCP definitions, and agent-produced artifacts, alongside interaction records Google retains service-side",
+      "canonical_data": "Local folders and Git worktrees, AGENTS.md and GEMINI.md, permission rules, cloud projects with attached repositories and files, agent artifacts and service-side interaction records",
       "deployment": [
         "desktop",
+        "mobile",
         "local_cli",
         "ide_extension",
         "managed_cloud"
@@ -6627,7 +6739,8 @@
         "web_app"
       ],
       "execution_boundaries": [
-        "host"
+        "host",
+        "remote_cloud"
       ],
       "agent_capabilities": [
         "code_editing",
@@ -6643,32 +6756,32 @@
       "human_editable": true,
       "provenance": "strong",
       "status": "active",
-      "current_repo_note": "Google publishes google-antigravity/antigravity-cli as a README, changelog, and examples surface carrying no license and no operational source; the Python SDK is a separate Apache-2.0 repository queued as a candidate rather than folded into this record.",
+      "current_repo_note": "This review covers Google’s Antigravity product and its built-in Google and Anthropic model choices. Google Antigravity SDK has a separate catalog record. For Gemini for business or Google Cloud access, the administrator’s agreement governs the service. The Antigravity Marketplace retains its own terms.",
       "score": {
         "task_reliability": 7.8,
         "tool_use": 8.8,
-        "autonomy": 8.4,
-        "human_control": 6.8,
+        "autonomy": 8.7,
+        "human_control": 7.1,
         "observability_recovery": 7.4,
         "data_sovereignty": 3.8,
-        "interoperability": 7.6,
-        "maturity": 7.6,
-        "overall": 7.36
+        "interoperability": 7.9,
+        "maturity": 7.8,
+        "overall": 7.49
       },
       "strengths": [
-        "Artifacts make the reviewable unit a plan, diff, diagram, or browser recording that a person steers before files change, rather than a transcript read after the fact",
-        "One permission grammar over reads, writes, commands, URLs, and MCP calls covers the desktop app, the CLI, and five third-party editors from the same rules",
-        "Subagents can take an isolated Git worktree instead of the live workspace, and the browser subagent drives Chrome through a separate profile under a server-side denylist"
+        "Remote Agents can continue in an isolated Google cloud environment while your computer sleeps. Remote Control instead uses a paired computer’s local files, toolchains and permission settings.",
+        "On Android, iOS and iPadOS you can start sessions, follow progress and approve steps. Local sessions require the paired computer to stay online.",
+        "Orchestrator can pair a planning model with Gemini Helium to edit files, run tests and report back for review. You can inspect plans and changes as artifacts.",
+        "The desktop app defaults to Request Review and uses a terminal sandbox where available. Explicit deny rules override requests for approval and automatic permissions."
       ],
       "weaknesses": [
-        "The terminal sandbox is opt-in, still labelled Preview, and Google's own page states that none of the shipped presets turn it on; anything unsandboxed \"runs on your host with full privileges\"",
-        "The product terms carry no effective date, record every interaction by default, permit Google employees and contractors to review them, offer deletion only by emailing support, and make reaching the same account from any third-party client grounds for suspension",
-        "Google publishes enterprise controls it says do not work: admin browser URL allowlists are \"currently being integrated and are not yet honored\", and there is no security advisory or known-issues page for a tool that executes shell commands",
-        "The documentation contradicts itself on which models each tier gets, whether an organizational contract exists, and what the sandbox presets are called"
+        "Remote Agents default to Turbo, which lets actions proceed without routine approval. Cloud permissions are separate from local rules, and the desktop app and CLI keep their own rule sets.",
+        "Google records interactions for personal accounts and allows human review. Users can change data use preferences and delete Remote Agents data in settings. Some third-party models require telemetry and 30 days of provider retention.",
+        "Hosted agents require administrator approval on eligible work plans. GitHub repositories and Google Workspace plugins for remote projects are limited to personal accounts."
       ],
-      "why_it_matters": "Google's consolidation of its consumer developer-agent line into one host-executing platform, and the clearest production example of agent output reviewed as artifacts rather than as chat.",
+      "why_it_matters": "A developer can leave a build running in the cloud or use a phone to supervise a change that depends on an uncommitted checkout on a paired workstation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "high",
-      "verified_at": "2026-09-14",
+      "verified_at": "2026-12-27",
       "licenses": [
         "LicenseRef-Proprietary"
       ],
@@ -19001,7 +19114,7 @@
       "name": "ChatGPT",
       "repo": null,
       "url": "https://chatgpt.com/",
-      "description": "OpenAI's general-purpose assistant for conversation, files, research, connected applications, memory, projects, and tool-using work.",
+      "description": "OpenAI’s conversational workspace for research, files, projects and connected apps. ChatGPT can remember context across chats, share a live view in Voice and operate desktop apps through Skydive. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "general_ai_assistant",
       "secondary_roles": [],
       "agent_relation": "agent_enabled_ui",
@@ -19028,7 +19141,7 @@
         "upsert_rewrite",
         "consolidation"
       ],
-      "canonical_data": "service-managed conversations, saved memory, projects, connected-app context, tasks, and generated work artifacts",
+      "canonical_data": "service-managed chats, project files, saved memories and summaries, connected app context, scheduled tasks and generated files including audio",
       "deployment": [
         "desktop",
         "mobile",
@@ -19040,7 +19153,7 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": "This record covers the end-user ChatGPT product; Codex and OpenAI Agents SDK remain distinct operational systems.",
+      "current_repo_note": "This review covers the ChatGPT assistant, including Work. On eligible paid plans, Sound in Work generates and layers effects, ambience, instrumental music and speech on web and desktop with higher reasoning enabled. Dots and Codex have separate records for delegated work and coding.",
       "pushed_at": null,
       "forks": null,
       "open_issues": null,
@@ -19048,30 +19161,108 @@
       "github_detected_license": null,
       "score": {
         "task_reliability": 9.1,
-        "context_continuity": 8.8,
-        "tools_integrations": 9.3,
+        "context_continuity": 8.9,
+        "tools_integrations": 9.4,
         "human_control": 8.4,
         "data_governance": 7.6,
         "interoperability": 7.8,
         "usability_access": 9.2,
         "maturity": 9.6,
-        "overall": 8.73
+        "overall": 8.75
       },
       "strengths": [
-        "Broad, mature assistant experience spanning research, files, creation, connected applications, and tool-using work",
-        "Projects, saved memory, recurring tasks, and cross-device clients support continuity across sessions",
-        "Strong usability, documentation, and ecosystem adoption"
+        "People can correct a memory summary and inspect available sources from past chats, files and connected apps.",
+        "Live 1.2 supports spoken conversation. Plus and Pro users can show a camera view or share a screen while talking on iOS and Android.",
+        "Skydive lets users speak or type instructions, watch ChatGPT click and type across macOS or Windows apps, redirect it or stop it by pressing Escape twice."
       ],
       "weaknesses": [
-        "Operational implementation and model runtime are proprietary and provider-native",
-        "Capabilities, limits, retention controls, and available tools vary by plan and change frequently",
-        "Service-managed context and memory reduce data portability and local control"
+        "The memory summary can omit sources. Suppressing a detail does not delete the original chat or file.",
+        "Desktop control depends on plan and region. Skydive can act on a live account before a user intervenes.",
+        "OpenAI hosts the context and runtime. Personal users can opt out of training, while business workspaces exclude training by default."
       ],
-      "why_it_matters": "A reference general assistant whose product boundary now includes durable context, connected data, research, scheduled work, and consequential tool use—not only text chat.",
+      "why_it_matters": "The same assistant can use context from an earlier project, discuss what the user sees and then make changes on the user’s computer. The ability to see and interrupt those changes matters when a task crosses apps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "medium",
-      "verified_at": "2026-08-26",
+      "verified_at": "2026-12-27",
       "licenses": [
         "LicenseRef-Proprietary"
+      ],
+      "source_model": "proprietary",
+      "license_review_status": "verified"
+    },
+    {
+      "id": "chatgpt-financial-services",
+      "system_family": "assistant_system",
+      "score_profile": "assistant",
+      "name": "ChatGPT for Financial Services",
+      "repo": null,
+      "url": "https://help.openai.com/en/articles/20001517-chatgpt-for-financial-services",
+      "description": "OpenAI’s workspace for financial institutions brings company filings, market data and firm templates into a conversation where analysts can build models and pitchbooks. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "primary_role": "enterprise_work_assistant",
+      "secondary_roles": [],
+      "agent_relation": "agent_enabled_ui",
+      "status": "active",
+      "provider_relationship": "provider_native",
+      "model_backends": [
+        "openai"
+      ],
+      "architectures": [
+        "undisclosed_managed"
+      ],
+      "retrieval_modes": [
+        "structured_query",
+        "agentic"
+      ],
+      "capture_modes": [
+        "conversation",
+        "file_import",
+        "connectors"
+      ],
+      "memory_lifecycle": [
+        "human_curated"
+      ],
+      "canonical_data": "workspace conversations, uploaded files, firm templates, style guides and administrator-approved financial datasets",
+      "deployment": [
+        "managed_cloud"
+      ],
+      "local_first": false,
+      "human_editable": true,
+      "provenance": "strong",
+      "stars": null,
+      "stars_verified_at": null,
+      "historical_stars": null,
+      "current_repo_note": "The plan applies to an entire Enterprise workspace. Administrators choose which data sources each role can use. The December 22 update added company screening, GPT-6.3 Astra, Grata company profiles and LSEG I/B/E/S estimates.",
+      "pushed_at": null,
+      "forks": null,
+      "open_issues": null,
+      "metadata_verified_at": null,
+      "github_detected_license": null,
+      "score": {
+        "task_reliability": 8.1,
+        "context_continuity": 8,
+        "tools_integrations": 8.9,
+        "human_control": 8.6,
+        "data_governance": 9,
+        "interoperability": 7.9,
+        "usability_access": 6.4,
+        "maturity": 7.1,
+        "overall": 8.12
+      },
+      "strengths": [
+        "Citations point analysts to the tables and passages behind reported figures.",
+        "Teams can compare emailed term sheets and create editable spreadsheets and presentations in the firm’s format.",
+        "Administrators can restrict financial data access by role."
+      ],
+      "weaknesses": [
+        "The plan requires sales approval. A workspace cannot mix Financial Services and standard Enterprise seats.",
+        "Provider agreements restrict redistribution. Some feeds are delayed or capped, and other connections require a separate subscription.",
+        "Analysts still need to verify dates, assumptions and calculations before using the output."
+      ],
+      "why_it_matters": "An analyst can screen a group of companies, trace an estimate to its source and revise the resulting model inside a workspace governed by the firm’s data permissions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "research_confidence": "medium",
+      "verified_at": "2026-12-27",
+      "licenses": [
+        "LicenseRef-OpenAI-Services-Agreement",
+        "LicenseRef-OpenAI-Financial-Services-Terms"
       ],
       "source_model": "proprietary",
       "license_review_status": "verified"
@@ -19083,7 +19274,7 @@
       "name": "Claude",
       "repo": null,
       "url": "https://claude.ai/",
-      "description": "Anthropic's consumer assistant for conversation, projects, files, research, connected applications, artifacts, and cross-chat memory.",
+      "description": "Anthropic’s conversational assistant combines project files, editable memory and research across the web and connected apps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "general_ai_assistant",
       "secondary_roles": [],
       "agent_relation": "agent_enabled_ui",
@@ -19096,7 +19287,6 @@
         "undisclosed_managed"
       ],
       "retrieval_modes": [
-        "semantic_vector",
         "agentic",
         "recency_rules"
       ],
@@ -19107,9 +19297,10 @@
       ],
       "memory_lifecycle": [
         "upsert_rewrite",
-        "consolidation"
+        "consolidation",
+        "supersession"
       ],
-      "canonical_data": "service-managed conversations, editable memory entries, project knowledge, connected-app context, files, and artifacts",
+      "canonical_data": "Claude account chats, memory topics, project files and instructions, connected app context and artifacts",
       "deployment": [
         "desktop",
         "mobile",
@@ -19121,7 +19312,7 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": "This record covers the Claude Free, Pro, and Max end-user product; Claude for Work, Claude Code, and Claude Agent SDK have distinct operational and contractual boundaries.",
+      "current_repo_note": "This review covers the Free, Pro, Max and Ultra individual plans. Anthropic made Sonnet 5.6 the free default at launch and offered both Sonnet 5.6 and Opus 5.6 on paid plans. Claude Code, Cowork and Duet have separate workflows.",
       "pushed_at": null,
       "forks": null,
       "open_issues": null,
@@ -19139,20 +19330,20 @@
         "overall": 9.01
       },
       "strengths": [
-        "Projects, project knowledge, cross-chat search, and editable memory provide strong continuity with visible user controls",
-        "Research combines iterative web and connected-app retrieval with citations and explicit steering",
-        "Files, artifacts, connected applications, and memory import/export support broad knowledge-work workflows"
+        "Users can edit individual memory topics, pause memory or keep a project’s memory separate from the account.",
+        "Pro, Max and Ultra users can let projects message one another in beta. The first message needs permission, and the user can switch messaging off for each project.",
+        "The 3D Builds beta on paid individual plans lets users edit designs and export STL, 3MF or STEP files."
       ],
       "weaknesses": [
-        "The operational implementation and model runtime are proprietary and provider-native",
-        "Memory, research, integrations, and usage limits vary by plan and rollout stage",
-        "Service-managed context and project knowledge are not local-first despite export and deletion controls"
+        "With the new memory system, deleting a conversation leaves the memories it generated. Users must remove those separately.",
+        "Research started on mobile searches only the web. Research on desktop and web can use connected tools without a prompt for each action.",
+        "Anthropic may train on individual users’ content unless they opt out. Feedback and safety reviews have exceptions."
       ],
-      "why_it_matters": "A leading general assistant reference for explicit projects, inspectable memory controls, connected research, and portable user context within a polished conversational workspace.",
+      "why_it_matters": "Users can keep project memory separate and still permit individual projects to exchange messages when needed. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "medium",
-      "verified_at": "2026-08-26",
+      "verified_at": "2026-12-27",
       "licenses": [
-        "LicenseRef-Proprietary"
+        "LicenseRef-Anthropic-Consumer-Terms"
       ],
       "source_model": "proprietary",
       "license_review_status": "verified"
@@ -19240,7 +19431,7 @@
       "name": "Gemini Apps",
       "repo": null,
       "url": "https://gemini.google.com/",
-      "description": "Google's general assistant for conversation, files, Deep Research, connected applications, personalization, Gems, and scheduled or multi-step work.",
+      "description": "Gemini Apps is Google’s personal assistant for chat, research, file creation and tasks that can continue across connected apps while you talk or type. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "primary_role": "general_ai_assistant",
       "secondary_roles": [],
       "agent_relation": "agent_enabled_ui",
@@ -19261,13 +19452,15 @@
         "conversation",
         "file_import",
         "connectors",
-        "scheduled"
+        "scheduled",
+        "screen",
+        "audio"
       ],
       "memory_lifecycle": [
         "upsert_rewrite",
         "consolidation"
       ],
-      "canonical_data": "service-managed conversations, activity, personalization, Gems, notebooks, connected-app context, files, schedules, and generated artifacts",
+      "canonical_data": "Google-managed conversations, tasks, schedules, memory summaries, Gems, notebooks, connected app data, uploaded files and generated documents",
       "deployment": [
         "desktop",
         "mobile",
@@ -19279,36 +19472,36 @@
       "stars": null,
       "stars_verified_at": null,
       "historical_stars": null,
-      "current_repo_note": "This record covers Gemini Apps for individual users; Gemini in Workspace, Gemini Enterprise, Gemini CLI, Google ADK, and the Gemini API remain distinct products.",
+      "current_repo_note": "This review covers personal Gemini Apps on the web, desktop and mobile. Workspace, enterprise services, the Gemini API and Google’s developer tools have separate product boundaries.",
       "pushed_at": null,
       "forks": null,
       "open_issues": null,
       "metadata_verified_at": null,
       "github_detected_license": null,
       "score": {
-        "task_reliability": 9.0,
-        "context_continuity": 9.0,
-        "tools_integrations": 9.5,
-        "human_control": 8.7,
-        "data_governance": 8.1,
+        "task_reliability": 9,
+        "context_continuity": 9,
+        "tools_integrations": 9.6,
+        "human_control": 8.8,
+        "data_governance": 7.8,
         "interoperability": 8.4,
         "usability_access": 9.2,
         "maturity": 9.5,
-        "overall": 8.92
+        "overall": 8.9
       },
       "strengths": [
-        "Deep Research can combine web, file, Gmail, Drive, and NotebookLM sources with an editable research plan",
-        "Connected Apps, Gems, personalization, schedules, and multi-step mobile actions span a broad assistant surface",
-        "Activity, personalization, exports, and connected-app controls provide meaningful user management options"
+        "Agent mode can work on several tasks in one conversation, show progress and ask before acting on connected Gmail and Calendar data.",
+        "Gemini Live can take instructions by voice, camera or screen sharing. The activity monitor lets you follow tasks that continue after a call ends.",
+        "Computer use on Mac runs in a separate display. You choose the apps, watch the work and can stop it immediately. Gemini pauses for logins and payments."
       ],
       "weaknesses": [
-        "The operational implementation and model runtime are proprietary and Google-native",
-        "Capabilities and data treatment vary across personal, work, school, plan, region, and experimental surfaces",
-        "The breadth of overlapping Google AI products makes the individual Gemini Apps boundary easy to conflate with Workspace or enterprise offerings"
+        "Google’s December rollout of Agent mode covers adults with personal accounts in the US, Canada, Australia and South Korea. Calling businesses and checking out with Google Pay are US features.",
+        "Free computer use on Mac is rolling out in English to adults with personal accounts in the US, India, Japan and South Korea.",
+        "Deleting chat history leaves remote browser and code execution data in place. Google can retain reviewed chats separately from accounts for up to three years."
       ],
-      "why_it_matters": "A leading ecosystem assistant that joins web research, personal Google context, reusable Gems, multimodal creation, and scheduled or multi-step actions.",
+      "why_it_matters": "A single conversation can grow from a question about an email into a scheduled follow-up or a task you can watch and interrupt on your desktop. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "research_confidence": "medium",
-      "verified_at": "2026-08-26",
+      "verified_at": "2026-12-27",
       "licenses": [
         "LicenseRef-Proprietary"
       ],
