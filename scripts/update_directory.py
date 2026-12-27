@@ -526,12 +526,15 @@ def refresh_projects(
 ) -> tuple[int, list[str], list[dict[str, Any]]]:
     successes = 0
     failures: list[str] = []
-    reviews: list[dict[str, Any]] = []
+    reviews: dict[str, dict[str, Any]] = {}
 
     for project in projects:
+        project_id = project["id"]
+        review_was_open = project.get("license_review_status") == "review_required"
+        if review_was_open and project_id in previous_reviews:
+            reviews[project_id] = previous_reviews[project_id]
         if not project.get("repo"):
             continue
-        project_id = project["id"]
         try:
             metadata = getter(f"/repos/{project['repo']}", token)
         except urllib.error.HTTPError as exc:
@@ -544,23 +547,12 @@ def refresh_projects(
                 )
                 continue
             failures.append(f"{project['repo']}: HTTP {exc.code}")
-            if (
-                project.get("license_review_status") == "review_required"
-                and project_id in previous_reviews
-            ):
-                reviews.append(previous_reviews[project_id])
             continue
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             failures.append(f"{project['repo']}: {type(exc).__name__}: {exc}")
-            if (
-                project.get("license_review_status") == "review_required"
-                and project_id in previous_reviews
-            ):
-                reviews.append(previous_reviews[project_id])
             continue
 
         successes += 1
-        review_was_open = project.get("license_review_status") == "review_required"
         # Metadata may archive an active record, and never overwrites an
         # editorial status. GitHub reports archived=false for a project whose
         # maintainers wound it down without archiving the repository, and for a
@@ -588,36 +580,28 @@ def refresh_projects(
                 f"{', '.join(project.get('licenses', []))}."
             )
             project["current_repo_note"] = f"License review required: {reason}"
-            reviews.append(
-                {
-                    "project_id": project_id,
-                    "repo": project["repo"],
-                    "expected_licenses": project.get("licenses", []),
-                    "detected_license": detected_license,
-                    "reason": reason,
-                    "detected_at": refreshed_at,
-                    "status": "open",
-                }
-            )
-        elif review_was_open:
-            project["license_review_status"] = "review_required"
-            reviews.append(
-                previous_reviews.get(
-                    project_id,
-                    {
-                        "project_id": project_id,
-                        "repo": project["repo"],
-                        "expected_licenses": project.get("licenses", []),
-                        "detected_license": detected_license,
-                        "reason": "A previous license-evidence review still requires human resolution.",
-                        "detected_at": refreshed_at,
-                        "status": "open",
-                    },
-                )
-            )
+            reviews[project_id] = {
+                "project_id": project_id,
+                "repo": project["repo"],
+                "expected_licenses": project.get("licenses", []),
+                "detected_license": detected_license,
+                "reason": reason,
+                "detected_at": refreshed_at,
+                "status": "open",
+            }
+        elif review_was_open and project_id not in reviews:
+            reviews[project_id] = {
+                "project_id": project_id,
+                "repo": project["repo"],
+                "expected_licenses": project.get("licenses", []),
+                "detected_license": detected_license,
+                "reason": "A previous license-evidence review still requires human resolution.",
+                "detected_at": refreshed_at,
+                "status": "open",
+            }
         sleeper(0.05)
 
-    return successes, failures, reviews
+    return successes, failures, list(reviews.values())
 
 
 def refresh_repo_stars(

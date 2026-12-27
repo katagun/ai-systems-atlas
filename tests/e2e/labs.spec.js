@@ -3,6 +3,19 @@ const { viewTab } = require("./helpers/landing");
 const catalogCounts = require("./helpers/catalog-counts");
 const { clearFilters, expectFilter, recordHeading, recordView, search, setFilter, sortControl } = require("./helpers/results");
 
+const LAB_PAGE_SIZE = 96;
+
+async function checkLabPages(page, checkCards) {
+  const pager = page.locator("#lab-pager");
+  const names = catalogCounts.labNames();
+  const cards = page.locator("#lab-grid .lab-card");
+  for (let offset = 0; offset < names.length; offset += LAB_PAGE_SIZE) {
+    if (offset > 0) await pager.locator("[data-pager-next]").click();
+    await expect(cards.locator("h2")).toHaveText(names.slice(offset, offset + LAB_PAGE_SIZE));
+    await checkCards(cards);
+  }
+}
+
 test("Labs lists every lab by name and filters by type, headquarters, and release distribution", async ({ page }) => {
   await page.goto("/?collection=labs");
 
@@ -12,22 +25,22 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
     `${catalogCounts.labs} labs · developers of ${catalogCounts.labCoveredModels} of ${catalogCounts.reviewedModels} reviewed releases`,
   );
   await expect(page.locator("#lab-result-count")).toHaveText(`${catalogCounts.labs} labs · Unscored`);
-  // The labs outrun the default 24 per page; one page of 96 lists them all.
-  await page.locator('#lab-pager select[aria-label="Results per page"]').selectOption("96");
-  await expect(page.locator("#lab-grid .lab-card h2")).toHaveText(catalogCounts.labNames());
-  await expect(page.locator("#lab-grid .score-ring")).toHaveCount(0);
-  await expect(page.locator("#lab-grid .compare-toggle")).toHaveCount(0);
-
-  // Each card carries a circle per geography fact: the headquarters country,
-  // and any reviewed research location beside it. The circles repeat what the
-  // eyebrow and the dialog print in words, so they are hidden from assistive
-  // technology (ADR 052).
-  await expect(page.locator("#lab-grid .lab-card .card-flag")).toHaveCount(catalogCounts.labFlagsOnCards());
+  await page.locator("#lab-pager").getByLabel("Results per page").selectOption(String(LAB_PAGE_SIZE));
+  // Geographic circles repeat the headquarters and reviewed research locations in
+  // the card and dialog, so assistive technology skips the icons (ADR 052).
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-anthropic"]) .card-flag')).toHaveCount(1);
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-anthropic"]) .card-flag')).toHaveAttribute("aria-hidden", "true");
   // Higgsfield AI is a San Francisco entity whose engineering sits in Almaty.
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-higgsfield-ai"]) .card-flag')).toHaveCount(2);
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-hugging-face"]) .card-flag')).toHaveCount(0);
+
+  let flagCount = 0;
+  await checkLabPages(page, async cards => {
+    await expect(cards.locator(".score-ring")).toHaveCount(0);
+    await expect(cards.locator(".compare-toggle")).toHaveCount(0);
+    flagCount += await cards.locator(".card-flag").count();
+  });
+  expect(flagCount).toBe(catalogCounts.labFlagsOnCards());
 
   await setFilter(page, "labs", "type", "technology_company");
   await expect(page.locator("#lab-grid .lab-card h2")).toHaveText(
@@ -56,15 +69,7 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
 // (ADR 044, 048, 053) has no release, so its card used to show an empty grey pill.
 test("a lab card shows its distribution pill only when its lab has reviewed releases to describe", async ({ page }) => {
   await page.goto("/?collection=labs");
-  // One page of 96 lists every lab, as the first test does.
-  await page.locator('#lab-pager select[aria-label="Results per page"]').selectOption("96");
-  await expect(page.locator("#lab-grid .lab-card h2")).toHaveText(catalogCounts.labNames());
-
-  const emptyPills = await page.locator("#lab-grid .lab-card").evaluateAll(cards => cards
-    .filter(card => card.querySelector(".role-badge")?.textContent.trim() === "")
-    .map(card => card.querySelector("h2").textContent));
-  expect(emptyPills, "no card carries an empty pill").toEqual([]);
-
+  await page.locator("#lab-pager").getByLabel("Results per page").selectOption(String(LAB_PAGE_SIZE));
   // 1X Technologies is admitted on a reviewed robot and has no release to describe.
   const oneX = page.locator('#lab-grid .lab-card:has([data-lab="lab-one-x-technologies"])');
   await expect(oneX.locator("h2")).toHaveText("1X Technologies");
@@ -72,6 +77,13 @@ test("a lab card shows its distribution pill only when its lab has reviewed rele
   // Alibaba's reviewed releases still name their distribution.
   const alibaba = page.locator('#lab-grid .lab-card:has([data-lab="lab-alibaba"])');
   await expect(alibaba.locator(".role-badge")).toHaveText(/\S/);
+
+  await checkLabPages(page, async cards => {
+    const emptyPills = await cards.evaluateAll(elements => elements
+      .filter(card => card.querySelector(".role-badge")?.textContent.trim() === "")
+      .map(card => card.querySelector("h2").textContent));
+    expect(emptyPills, "no card carries an empty pill").toEqual([]);
+  });
 });
 
 // A lab is listed on any of four admission bases (taxonomy.json lab_admission_bases),

@@ -815,9 +815,19 @@
   function searchFields(kind, record, { index, labelOf, textFields } = {}) {
     const maker = record.repo || record.operator || record.maintainer || record.developer
       || record.steward || record.manufacturer || (record.stewards || []).join(" ");
-    const prose = (textFields || SEARCH_TEXT_FIELDS[kind] || ["name", "description"])
-      .flatMap(field => Array.isArray(record[field]) ? record[field] : [record[field]])
-      .filter(Boolean).join(" ");
+    // Restore the exact word sequence, including phrase matches across
+    // field boundaries. Plain strings (and absent indexes) still work.
+    let text = index?.[record.id];
+    if (text?.startsWith("\t")) {
+      const end = text.indexOf("\t", 1);
+      const prefix = text.slice(1, end).split(" ").map(key => record[key]).join(" ");
+      text = prefix.toLowerCase() + " " + text.slice(end + 1);
+    }
+    if (!text) {
+      text = (textFields || SEARCH_TEXT_FIELDS[kind] || ["name", "description"])
+        .flatMap(field => Array.isArray(record[field]) ? record[field] : [record[field]])
+        .filter(Boolean).join(" ");
+    }
     return {
       name: [record.name, record.short_name].filter(Boolean).join(" "),
       // Each whole name on its own, for the name leads: a short name such as
@@ -826,7 +836,7 @@
       label: labelOf ? labelOf(kind, record) : "",
       maker: maker || "",
       description: record.description || "",
-      text: (index && index[record.id]) || prose,
+      text,
     };
   }
 
@@ -1893,6 +1903,13 @@
       family: "platform",
       glyph: '<path d="M14 10.5h-.6c-1.1 0-1.7.6-1.7 1.7v1.9c0 .9-.6 1.6-1.5 1.9.9.3 1.5 1 1.5 1.9v1.9c0 1.1.6 1.7 1.7 1.7h.6M18 10.5h.6c1.1 0 1.7.6 1.7 1.7v1.9c0 .9.6 1.6 1.5 1.9-.9.3-1.5 1-1.5 1.9v1.9c0 1.1-.6 1.7-1.7 1.7h-.6"/>',
     },
+    "developer-application": {
+      name: "Developer application",
+      definition: "The developer offers this model through its own hosted application or tool.",
+      test: { field: "distribution_modes", anyOf: ["developer_application"] },
+      family: "platform",
+      glyph: '<rect x="10" y="10.5" width="12" height="11" rx="1.5"/><path d="M10 14h12M13 12.3h.1"/>',
+    },
     "third-party-hosting": {
       name: "Third-party hosting",
       definition: "At least one company other than the developer documents hosting this exact model as a service.",
@@ -1912,7 +1929,7 @@
     "system:assistant_system": ["assistant-system", "local-first", "self-hostable", "desktop-app", "mobile-app"],
     inference: ["direct-model-api", "cloud-model-platform", "managed-inference-host", "routing-aggregator", "dedicated-endpoints", "reserved-capacity", "batch"],
     runtime: ["desktop-runner", "server-engine", "embedded-library", "compatibility-gateway", "apple-metal", "amd-rocm", "distributed-serving", "npu"],
-    model: ["language-model", "multimodal-language-model", "image-generation-model", "video-generation-model", "audio-generation-model", "embedding-model", "rerank-model", "judgment-model", "downloadable-weights", "developer-api", "third-party-hosting"],
+    model: ["language-model", "multimodal-language-model", "image-generation-model", "video-generation-model", "audio-generation-model", "embedding-model", "rerank-model", "judgment-model", "downloadable-weights", "developer-api", "developer-application", "third-party-hosting"],
     "model-source": ["source-record"],
     spec: ["protocol", "metadata-schema", "instruction-convention", "capability-format", "package-format"],
     pack: ["skills-bundle", "plugin", "process-kit", "vault-bundle", "marketplace"],

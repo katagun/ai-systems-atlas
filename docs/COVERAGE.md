@@ -29,13 +29,13 @@ systems: 283
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 383
-models_dev_source_records: 1042
-model_candidates: 600
-system_candidates: 110
+model_releases: 554
+models_dev_source_records: 1117
+model_candidates: 605
+system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 75 covering 383 releases
+labs: 107 covering 554 releases
 robots: 17
 ```
 
@@ -44,6 +44,26 @@ The block is the only place these counts are written down: a second copy is a se
 ## Coverage signals (editorial)
 
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
+
+### Major model releases
+
+The 2026-12-04 catch-up batch reviewed GPT-6.2 Astra and Sol, Claude Fable 5.2 and Haiku 5.5, Gemini 4 Neon, Qwen4-Max, GLM-5.4, MiniMax M4, and FLUX 3.1 Image. These records cover available managed access. The MiniMax announcement describes a future weight release. Alibaba's retired Qwen4-Max preview points to the current release in the unpublished dispositions file. The batch records first-party sources and access scores under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
+
+The 2026-12-04 lab and release batch reviewed Amazon Ergo 1.0, Inkling 2 Small and Mini, and releases from Subquadratic, 169Pi, RadixArk, Recursive, Ricursive Intelligence, Paper Instruments, and the Institute of Foundation Models. K2 Horizon and Jais 3 each have one record per final language checkpoint. The two Inkling 2 records cite the applicable Model Acceptable Use Policy separately from the Apache 2.0 declarations. Jais 3 and Alpie Seed also carry publisher-declared license status for their downstream checkpoints. The recorded license scopes distinguish hosted and downloadable terms.
+
+The 2026-12-05 model batch reviewed Qwen4-35B-A3B, Step 5, Gemini 4 Live, Gemini 4 Live Translate, and MAI Transcribe 2.5. It pins the Qwen checkpoint's Apache 2.0 text and records the terms for the hosted routes. The Live Translate entry cites Google's endpoint-specific limits where they differ from the shared Gemini 4 Audio card or imported metadata.
+
+### Flagship coding systems
+
+The 2026-12-04 review updated Codex, Claude Code, and OpenCode. Codex's Apache license covers the CLI and app server. The Local-first badge now reflects the training data defaults for personal ChatGPT accounts. [Codex app server](https://learn.chatgpt.com/docs/app-server), [OpenAI data controls](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt).
+
+The Claude Code entry now includes its optional managed execution environment and distinguishes local transcripts from provider-side retention. [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web), [Anthropic data usage](https://code.claude.com/docs/en/data-usage).
+
+OpenCode's entry now covers its second-generation shared service and the browser built into its desktop client. [OpenCode service troubleshooting](https://opencode.ai/docs/troubleshooting/), [OpenCode desktop browser release](https://opencode.ai/changelog/v2.4.0).
+
+### Model license evidence
+
+The 2026-12-04 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) migration batch re-read the 23 model license citations that pointed to mutable Hugging Face branches. The batch pinned 22 license-file citations by publisher commit and file SHA-256. GLM-Image now cites its pinned model card for the publisher's weight-license declarations and scopes the GitHub Apache 2.0 evidence to source code. The owner spot-checked GLM-Image, Gemma-SEA-LION-v4-27B-IT, and Altar-1 under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md). The broader review of declaration-only records remains in the backlog.
 
 ### Local runtimes
 

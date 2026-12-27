@@ -6,6 +6,16 @@ const { clearFilters, recordView, search, setFilter } = require("./helpers/resul
 const QWEN = "model-alibaba-qwen2-5-coder-0-5b";
 const DEEPSEEK = "model-deepseek-deepseek-v4-pro";
 
+const MODEL_PAGE_SIZE = 96;
+
+async function expectModelPages(page, names, headings) {
+  expect(names.length).toBeGreaterThan(0);
+  for (let offset = 0; offset < names.length; offset += MODEL_PAGE_SIZE) {
+    if (offset > 0) await page.locator("#model-pager [data-pager-next]").click();
+    await expect(headings).toHaveText(names.slice(offset, offset + MODEL_PAGE_SIZE));
+  }
+}
+
 test("Models exposes every source record and keeps Atlas reviews distinct", async ({ page }) => {
   await page.goto("/?collection=models");
 
@@ -18,47 +28,26 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
     catalogCounts.topReviewedModelName(),
   );
 
-  // Filtered expectations name every match, so page past the default 24.
-  await page.locator('#model-pager select[aria-label="Results per page"]').selectOption("96");
+  await page.locator('#model-pager select[aria-label="Results per page"]').selectOption(String(MODEL_PAGE_SIZE));
+
+  // Source and modality filters can also match unreviewed imports after the reviewed rows.
+  const reviewed = page.locator("#model-grid .project-card:not(.imported-model-card) h2");
+  const all = page.locator("#model-grid .project-card h2");
 
   await setFilter(page, "models", "sourceModel", "source_available");
-  await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-    catalogCounts.reviewedModelsWithSourceModel("source_available"),
-  );
+  await expectModelPages(page, catalogCounts.reviewedModelsWithSourceModel("source_available"), reviewed);
+
+  await clearFilters(page, "models");
   await setFilter(page, "models", "license", "CC-BY-NC-4.0");
-  await expect(page.locator("#model-grid .project-card h2")).toHaveText(
-    catalogCounts.reviewedModelsWithLicense("CC-BY-NC-4.0"),
-  );
+  await expectModelPages(page, catalogCounts.reviewedModelsWithLicense("CC-BY-NC-4.0"), all);
 
   await clearFilters(page, "models");
   await setFilter(page, "models", "modality", "image");
-  // More than one page at 96: name page one, then page two.
-  const imageNames = catalogCounts.reviewedModelsWithModality("image");
-  await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-    imageNames.slice(0, 96),
-  );
-  await page.locator("#model-pager [data-pager-next]").click();
-  await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-    imageNames.slice(96, 192),
-  );
-  if (imageNames.length > 192) {
-    await page.locator("#model-pager [data-pager-next]").click();
-    await expect(page.locator("#model-grid .project-card:not(.imported-model-card) h2")).toHaveText(
-      imageNames.slice(192),
-    );
-  }
+  await expectModelPages(page, catalogCounts.reviewedModelsWithModality("image"), reviewed);
 
   await clearFilters(page, "models");
   await setFilter(page, "models", "distribution", "developer_api");
-  // More than one page at 96: name page one, then page two.
-  const apiNames = catalogCounts.reviewedModelsWithDistribution("developer_api");
-  await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(0, 96));
-  await page.locator("#model-pager [data-pager-next]").click();
-  await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(96, 192));
-  if (apiNames.length > 192) {
-    await page.locator("#model-pager [data-pager-next]").click();
-    await expect(page.locator("#model-grid .project-card h2")).toHaveText(apiNames.slice(192));
-  }
+  await expectModelPages(page, catalogCounts.reviewedModelsWithDistribution("developer_api"), all);
 
   await clearFilters(page, "models");
   await page.locator(`#model-grid [data-model="${QWEN}"]`).click();
@@ -69,6 +58,31 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
   await expect(dialog).toContainText("models.dev ID: alibaba/qwen2.5-coder-0.5b");
   await expect(dialog).toContainText("Reported capabilities");
   await expect(dialog).toContainText("imported discovery metadata, not an Atlas capability test");
+});
+
+test("reviewed model licensing distinguishes a declaration and a pinned license file", async ({ page }) => {
+  const xiaomi = "model-xiaomi-mimo-v2-6-flash";
+  const qwen = "model-alibaba-qwen3-embedding-8b";
+  const declared = "Publisher-declared license";
+
+  await page.goto("/?collection=models");
+  await search(page, "MiMo-V2.6-Flash");
+  const xiaomiButton = page.locator(`#model-grid [data-model="${xiaomi}"]`);
+  await expect(xiaomiButton.locator("xpath=ancestor::article")).toContainText(declared);
+  await xiaomiButton.click();
+  await expect(recordView(page, "model").getByText(declared, { exact: true })).toBeVisible();
+  await expect(recordView(page, "model").getByRole("link", { name: "publisher declaration ↗" })).toBeVisible();
+
+  await page.goto(`/records/models/${xiaomi}/`);
+  await expect(page.getByText(declared, { exact: true })).toBeVisible();
+
+  await page.goto("/?collection=models");
+  await search(page, "Qwen3-Embedding-8B");
+  await page.locator(`#model-grid [data-model="${qwen}"]`).click();
+  await expect(recordView(page, "model").getByRole("link", { name: "immutable blob ↗" })).toHaveAttribute(
+    "href",
+    "https://huggingface.co/Qwen/Qwen3-Embedding-8B/resolve/1d8ad4ca9b3dd8059ad90a75d4983776a23d44af/LICENSE",
+  );
 });
 
 test("an imported models.dev record is unscored and opens attributed source details", async ({ page }) => {

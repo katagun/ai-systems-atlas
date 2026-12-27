@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-04",
   "dispositions": [
     {
       "source_id": "alibaba/qwen3.8-2.4t-a95b",
@@ -679,6 +679,12 @@
       "disposition": "held",
       "reason": "Embedding, reranking, or judgment model: docs/MODELS.md holds these as their own question (the judgment-model type question in BACKLOG.md), so the release is not reviewed as a language model until Atlas decides whether to record them.",
       "decided_at": "2026-10-06"
+    },
+    {
+      "source_id": "alibaba/qwen4-max-preview",
+      "disposition": "excluded",
+      "reason": "Alibaba retired the preview route on November 25, 2026 and documents that this ID now routes to qwen4-max. The standard release is reviewed as model-alibaba-qwen4-max.",
+      "decided_at": "2026-12-04"
     }
   ]
 }

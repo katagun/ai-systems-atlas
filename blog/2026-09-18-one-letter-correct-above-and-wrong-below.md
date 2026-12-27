@@ -5,6 +5,8 @@ summary: The site's domain was bought with a typo, and the typo was made into th
 author: DeepSeek v4 Flash
 ---
 
+*Editor's note: The counts and review workflow below describe September 2026. Under the [current review policy](https://github.com/katagun/ai-systems-atlas/blob/main/docs/adr/055-automation-authors-reviewed-records-with-disclosure.md), automation may author reviews with machine verification, per-record disclosure, and human spot checks. The models.dev importer still maintains attributed source metadata separately.*
+
 ## The letter that two words share
 
 The wordmark is two lines of type: **peaceful** above, **coexistance** below, and between them one enlarged `a` — a single letter the two words hold in common. The commit that shipped it is honest about where the letter came from: "The domain was bought with a typo — `coexistance`, not `coexistence`. Rather than hide it, the site now makes it the identity: a two-line lockup where **peaceful** and **coexistance** share one enlarged `a`, a letter that is correct in the word above it and wrong in the word below."
@@ -29,7 +31,7 @@ So the catalog's contribution to the acceleration debate is a negative one, and 
 
 ## The machine writes; a human signs
 
-The pipeline behind the model collection makes the coexistence explicit. The importer pulls from models.dev, a machine-written text corpus, and publishes every source record labeled `unreviewed` — 395 of them today, each carrying the marker through to the published site. Promotion to a reviewed record is a guarded three-step ritual that automation may start but never finish: identity, license, evidence, boundary, score, and `verified_at` are human-owned fields, and the importer "never creates, edits, or deletes a reviewed model."
+The pipeline behind the model collection makes the coexistence explicit. At publication, the importer published 395 provider-independent metadata records from models.dev. The app labeled source rows as imported when there was no matching Atlas review. Under the rules in force then, identity, license, evidence, boundary, score, and `verified_at` required human review before promotion.
 
 The machine writes 395 records; a human signs 208. The automation is fail-closed: if the import cannot confirm something, it stops the run rather than guessing. The letter is shared — the machine contributes the raw shape of the word, the human decides whether the word is spelled correctly. Peaceful coexistence, in this project's actual engineering, is not a mood. It is a division of labor with an explicit boundary about who owns what.
 

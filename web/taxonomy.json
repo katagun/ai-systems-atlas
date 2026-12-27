@@ -329,6 +329,11 @@
       "definition": "The model developer offers the release through a separately governed managed API."
     },
     {
+      "id": "developer_application",
+      "name": "Developer application",
+      "definition": "The model developer offers the release through its own hosted application or tool."
+    },
+    {
       "id": "third_party_hosting",
       "name": "Third-party hosting",
       "definition": "One or more unrelated inference operators document a hosted path for the release."
@@ -1635,6 +1640,10 @@
       "name": "License evidence verified"
     },
     {
+      "id": "declared",
+      "name": "Publisher-declared license"
+    },
+    {
       "id": "review_required",
       "name": "License evidence needs review"
     }
@@ -1776,6 +1785,11 @@
       "id": "LicenseRef-FLUX-Dev-Non-Commercial-2.0",
       "name": "FLUX [dev] Non-Commercial License 2.0",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-BFL-FLUX-API-Terms",
+      "name": "Black Forest Labs FLUX API Service Terms",
+      "kind": "proprietary"
     },
     {
       "id": "LicenseRef-Falcon-LLM-License",
@@ -2116,6 +2130,271 @@
       "id": "LicenseRef-Reka-Terms-of-Use",
       "name": "Reka Terms of Use",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Amazon-Ergo-Open-Weights",
+      "name": "Amazon Ergo Open-Weights License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Thinking-Machines-Model-AUP",
+      "name": "Thinking Machines Lab Model Acceptable Use Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Thinking-Machines-Service-Terms",
+      "name": "Thinking Machines Lab Service Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Subquadratic-API-Terms",
+      "name": "Subquadratic API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ultramarine-1-Flash",
+      "name": "Ultramarine 1 Flash License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Paper-Instruments-Service-Terms",
+      "name": "Paper Instruments Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Paper-Instruments-Commercial-Terms",
+      "name": "Paper Instruments Commercial Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-StepFun-Platform-Terms",
+      "name": "StepFun Open Platform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Kimi-K3-1-Pro-License",
+      "name": "Kimi K3.1-Pro License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Kimi-OpenPlatform-Terms",
+      "name": "Kimi OpenPlatform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Muse-Spark-Open",
+      "name": "Muse Model License for Muse Spark Open",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Together-API-Terms",
+      "name": "Together AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-GitHub-Generative-AI-Services-Terms",
+      "name": "GitHub Generative AI Services Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Vercel-AI-Gateway-Terms",
+      "name": "Vercel AI Gateway Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Tencent-Hy-License-1.0",
+      "name": "Tencent Hy License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Tencent-TokenHub-Terms",
+      "name": "Tencent Cloud TokenHub Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ElevenLabs-Service-Terms",
+      "name": "ElevenLabs Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ElevenLabs-Music-Terms",
+      "name": "ElevenLabs Music Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Kling-AI-Service-Terms",
+      "name": "Kling AI Service and API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Google-HAI-DEF-Terms",
+      "name": "Google Health AI Developer Foundations Terms of Use",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Google-HAI-DEF-Prohibited-Use",
+      "name": "Google Health AI Developer Foundations Prohibited Use Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Liquid-AI-Hosted-Terms",
+      "name": "Liquid AI Hosted Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Baseten-Terms-and-Conditions",
+      "name": "Baseten Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Juice-Terms-of-Service",
+      "name": "Juice Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Nace-AI-Terms-of-Service",
+      "name": "Nace.AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-NVIDIA-API-Trial-Terms",
+      "name": "NVIDIA API Trial Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cognition-Platform-Terms",
+      "name": "Cognition Platform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Microsoft-Web-Terms",
+      "name": "Microsoft Web Services Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Sarvam-AI-Service-Terms",
+      "name": "Sarvam AI Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-DeepL-Pro-Voice-API-Terms",
+      "name": "DeepL Pro and Voice API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Volcano-Engine-Ark-Terms",
+      "name": "Volcano Engine Ark Platform and Model Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-SenseTime-TokenPlan-Terms",
+      "name": "SenseTime TokenPlan User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+      "name": "Ai2 Responsible Use Guidelines",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Sand-AI-Open-Platform-Terms",
+      "name": "Sand AI Open Platform User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Stability-AI-Community-License",
+      "name": "Stability AI Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Fish-Audio-Service-Terms",
+      "name": "Fish Audio Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+      "name": "Cloudflare Workers AI Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cohere-API-Terms",
+      "name": "Cohere API and SaaS Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ideogram-API-Terms",
+      "name": "Ideogram Developer API Agreement and Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ideogram-4-6-Non-Commercial",
+      "name": "Ideogram 4.6 Non-Commercial Model Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mistral-AI-Studio-Terms",
+      "name": "Mistral AI Commercial and Additional Product Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Magenta-RealTime-3-Usage",
+      "name": "Magenta RealTime 3 Usage Terms",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-InclusionAI-Model-Use",
+      "name": "InclusionAI Model Use Notice",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-LTX-2-x-Community",
+      "name": "LTX-2.x Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-ACE-Music-v1-Flash-Community",
+      "name": "ACE Music v1 Flash Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-KRAFTON-Raon-Terms",
+      "name": "KRAFTON Raon-1 mini Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-BFL-Website-FLUX-Terms",
+      "name": "Black Forest Labs Website and FLUX Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Hugging-Face-Terms",
+      "name": "Hugging Face Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ERNIE-5.5-Flash-Base",
+      "name": "ERNIE 5.5 Flash Base Model License Agreement v1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Baidu-Qianfan-Terms",
+      "name": "Baidu Qianfan Platform User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Vidu-S3-Community",
+      "name": "Vidu S3 Community Model License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Vidu-API-Terms",
+      "name": "Vidu Website and API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-MiniMax-H3-Community",
+      "name": "MiniMax H3 Community License Agreement",
+      "kind": "restricted"
     }
   ],
   "source_models": [

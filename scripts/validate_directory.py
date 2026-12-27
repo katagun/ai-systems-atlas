@@ -44,6 +44,8 @@ ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]*")
 REPO_PATTERN = re.compile(r"[^/\s]+/[^/\s]+")
 SHA_PATTERN = re.compile(r"[0-9a-f]{40}")
 CONTENT_SHA_PATTERN = re.compile(r"[0-9a-f]{64}")
+HUB_REPO_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*")
+HUB_PATH_PATTERN = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
 STORY_ID_PATTERN = re.compile(r"[0-9]+")
 # C0 and C1 control characters. urlsplit strips tabs and newlines before parsing, so a
 # URL carrying them can validate as a clean host and still inject a line into any log
@@ -1161,7 +1163,10 @@ def validate_project_classification(
         }[source_model]
         if not coherent:
             errors.append(f"{prefix}: source model and license kinds are inconsistent")
-    if project.get("license_review_status") not in enum_ids["license_review_statuses"]:
+    if (
+        project.get("license_review_status") not in enum_ids["license_review_statuses"]
+        or project.get("license_review_status") == "declared"
+    ):
         errors.append(f"{prefix}: unknown license review status")
 
     if family == "agent_system":
@@ -1381,8 +1386,40 @@ def validate_license_evidence(
     return projects_by_id
 
 
+def validate_hub_blob(item: dict[str, Any], prefix: str, errors: list[str]) -> None:
+    repo, revision, path = (item.get(key) for key in ("repo", "revision", "path"))
+    if not isinstance(repo, str) or not HUB_REPO_PATTERN.fullmatch(repo):
+        errors.append(f"{prefix}: hub_blob requires a Hugging Face repository ID")
+        return
+    if not isinstance(revision, str) or not SHA_PATTERN.fullmatch(revision):
+        errors.append(f"{prefix}: hub_blob requires a full commit SHA")
+        return
+    if (
+        not isinstance(path, str)
+        or not HUB_PATH_PATTERN.fullmatch(path)
+        or {".", ".."}.intersection(path.split("/"))
+    ):
+        errors.append(f"{prefix}: hub_blob requires a relative file path")
+        return
+    origin = f"https://huggingface.co/{repo}"
+    if item.get("url") != f"{origin}/blob/{revision}/{path}":
+        errors.append(f"{prefix}: hub_blob source URL must address the pinned file")
+    if item.get("immutable_url") != f"{origin}/resolve/{revision}/{path}":
+        errors.append(f"{prefix}: hub_blob immutable URL must address the pinned file")
+    digest = item.get("content_sha256")
+    if not isinstance(digest, str) or not CONTENT_SHA_PATTERN.fullmatch(digest):
+        errors.append(f"{prefix}: hub_blob requires a SHA-256 digest")
+    if not valid_date(item.get("verified_at")):
+        errors.append(f"{prefix}: hub_blob requires verified_at")
+
+
 def validate_scoped_license_evidence(
-    record: dict[str, Any], repo: Any, prefix: str, errors: list[str]
+    record: dict[str, Any],
+    repo: Any,
+    prefix: str,
+    errors: list[str],
+    *,
+    allow_declarations: bool = False,
 ) -> None:
     """Validate scoped license evidence. Specifications and runtimes prove licences alike."""
     license_items = record.get("license_evidence")
@@ -1402,6 +1439,15 @@ def validate_scoped_license_evidence(
         ):
             errors.append(f"{prefix}: license evidence requires a scope")
             continue
+        if "declaration_only" in item and (
+            not allow_declarations
+            or item["declaration_only"] is not True
+            or item.get("kind") != "web_terms"
+            or item.get("license_id") == "LicenseRef-Unclear"
+        ):
+            errors.append(
+                f"{prefix}: declaration_only requires model web_terms for a named license"
+            )
         if item.get("kind") == "git_blob":
             blob_sha = item.get("blob_sha")
             if not repo:
@@ -1423,6 +1469,8 @@ def validate_scoped_license_evidence(
                 f"https://github.com/{repo}/blob/"
             ):
                 errors.append(f"{prefix}: license source must be a GitHub blob URL")
+        elif item.get("kind") == "hub_blob":
+            validate_hub_blob(item, prefix, errors)
         elif item.get("kind") == "web_terms":
             if not isinstance(item.get("url"), str) or not item["url"].startswith(
                 "https://"
@@ -3355,7 +3403,33 @@ def validate_models(
             not in tax.enum_ids["license_review_statuses"]
         ):
             errors.append(f"{prefix}: unknown license review status")
-        validate_scoped_license_evidence(model, None, prefix, errors)
+        validate_scoped_license_evidence(
+            model, None, prefix, errors, allow_declarations=True
+        )
+        license_items = model.get("license_evidence")
+        if isinstance(license_items, list):
+            declarations = {
+                item.get("license_id")
+                for item in license_items
+                if isinstance(item, dict) and item.get("declaration_only") is True
+            }
+            other_evidence = {
+                item.get("license_id")
+                for item in license_items
+                if isinstance(item, dict) and item.get("declaration_only") is not True
+            }
+            declaration_only = declarations - other_evidence
+            if (
+                model.get("license_review_status") == "declared"
+                and not declaration_only
+            ):
+                errors.append(
+                    f"{prefix}: declared status requires declaration-only license evidence"
+                )
+            if model.get("license_review_status") == "verified" and declaration_only:
+                errors.append(
+                    f"{prefix}: a declaration alone cannot verify a material license"
+                )
 
         for field in ("strengths", "tradeoffs"):
             validate_string_list(model, field, None, prefix, errors)

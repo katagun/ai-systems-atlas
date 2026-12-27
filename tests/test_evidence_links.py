@@ -491,6 +491,44 @@ class EvidenceLinkTests(unittest.TestCase):
         self.assertNotEqual(baseline, entry["terms_sha256"])
         self.assertNotIn("terms_drift_detected_at", entry)
 
+    def test_hub_blob_requires_a_matching_raw_digest_even_with_a_fresh_cache(
+        self,
+    ) -> None:
+        license_bytes = b"License terms\r\n"
+        pin = check_evidence_links.LinkTarget(
+            url="https://example.com/LICENSE",
+            kinds=("hub_blob",),
+            references=("models:model:license:0:immutable",),
+            review_dates=(),
+            monitor_terms=False,
+            pinned_bytes_sha256=(hashlib.sha256(license_bytes).hexdigest(),),
+        )
+        now = datetime(2026, 9, 5, 13, tzinfo=UTC)
+        entries = {pin.url: {"checked_at": "2026-09-05T12:00:00Z"}}
+        cache = {"version": "1.0", "updated_at": None, "entries": entries}
+        fetch = mock.Mock(
+            side_effect=[response(b"License terms\n"), response(license_bytes)]
+        )
+
+        mismatch = check_evidence_links.check_targets(
+            [pin], cache, fetch, now=now, max_age=timedelta(hours=20)
+        )
+        self.assertEqual(1, mismatch.checked)
+        self.assertRegex(mismatch.errors[0], "hub_blob license SHA-256 mismatch")
+
+        matching = check_evidence_links.check_targets(
+            [pin], cache, fetch, now=now, max_age=timedelta(hours=20)
+        )
+        self.assertEqual(1, matching.checked)
+        self.assertEqual([], matching.errors)
+
+        cached = check_evidence_links.check_targets(
+            [pin], cache, fetch, now=now, max_age=timedelta(hours=20)
+        )
+        self.assertEqual(1, cached.cached)
+        self.assertEqual([], cached.errors)
+        self.assertEqual(2, fetch.call_count)
+
     def test_fresh_cache_avoids_a_request_but_preserves_drift_signal(self) -> None:
         cache = {
             "version": "1.0",
@@ -796,6 +834,14 @@ class EvidenceLinkTests(unittest.TestCase):
         self.assertEqual(
             "https://pypi.org/pypi/seekrai/0.34.3/json",
             check_evidence_links._fetch_url("https://pypi.org/project/seekrai/0.34.3/"),
+        )
+
+    def test_openai_model_evidence_uses_the_published_model_markdown(self) -> None:
+        self.assertEqual(
+            "https://developers.openai.com/api/docs/models/gpt-4.1.md",
+            check_evidence_links._fetch_url(
+                "https://developers.openai.com/api/docs/models/gpt-4.1"
+            ),
         )
 
     def test_browser_evidence_requires_the_expected_publisher_document(self) -> None:
@@ -1716,6 +1762,30 @@ def anchored_target(
 
 
 class TermsTextTests(unittest.TestCase):
+    def test_scoped_hub_card_keeps_the_license_and_gate_but_ignores_hub_counters(
+        self,
+    ) -> None:
+        url = "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+
+        def terms(*, count=5, license_name="llama3.2", gate="Use policy"):
+            html = f"""
+                <html><div data-target="ModelHeader"
+                  data-props='{{"model":{{"id":"meta-llama/Llama-3.2-1B-Instruct",
+                  "gated":"manual","cardData":{{"license":"{license_name}"}}}}}}'></div>
+                <aside>{count} downloads</aside>
+                <div data-target="RepoGatedModal">{gate}</div>
+                <div class="prose model-card-content">The publisher's model card</div></html>
+            """
+            content = check_evidence_links.terms_content(
+                html.encode(), "text/html", url
+            )
+            self.assertIsNotNone(content)
+            return content.sha256
+
+        self.assertEqual(terms(), terms(count=6))
+        self.assertNotEqual(terms(), terms(license_name="other"))
+        self.assertNotEqual(terms(), terms(gate="Updated use policy"))
+
     """Drift reports show what changed, and anchored URLs hash their section."""
 
     def run_check(

@@ -6,6 +6,20 @@ const { projects } = require("../../directory/projects.json");
 const taxonomy = require("../../directory/taxonomy.json");
 const { runtimes } = require("../../directory/local-runtimes.json");
 
+test("Concepts presents the dimensions and weights for each published score profile", async ({ page }) => {
+  await page.goto("/?view=taxonomy");
+  const profiles = [...taxonomy.score_profiles, taxonomy.inference_service_score_profile,
+    taxonomy.local_runtime_score_profile, taxonomy.model_score_profile];
+  for (const profile of profiles) {
+    const group = page.locator(".taxonomy-group").filter({ has: page.getByRole("heading", { name: profile.name, exact: true }) });
+    await expect(group.locator(".taxonomy-item")).toHaveCount(profile.dimensions.length);
+    for (const { definition, weight } of profile.dimensions) {
+      const item = group.locator(".taxonomy-item").filter({ hasText: definition });
+      await expect(item).toContainText(`${Math.round(weight * 100)}%`);
+    }
+  }
+});
+
 test("Explore counts reviewed releases and every matrix link matches its catalog slice", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -61,8 +75,7 @@ test("exact combinations sum to the reviewed population with one row per release
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/?view=explore");
-  const note = await page.locator("#explore-data-note").textContent();
-  const total = Number(note.match(/(\d+) reviewed releases/)[1]);
+  await expect(page.locator("#explore-data-note")).toContainText(`${models.length} reviewed releases`);
   const names = Object.fromEntries(taxonomy.model_distribution_modes.map(mode => [mode.name, mode.id]));
   const rows = await page.locator(".access-combos-section tbody tr").evaluateAll(items => items.map(item => ({
     label: item.querySelector("th").textContent,
@@ -81,7 +94,7 @@ test("exact combinations sum to the reviewed population with one row per release
     expect(count).toBe(expected.length);
     sum += count;
   }
-  expect(sum).toBe(total);
+  expect(sum).toBe(models.length);
   expect(errors).toEqual([]);
 });
 

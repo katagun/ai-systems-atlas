@@ -4032,6 +4032,57 @@ class ValidationPolicyTests(unittest.TestCase):
             [error for error in errors if error.startswith("model ")], errors
         )
 
+    def test_hub_blob_license_rejects_a_branch_url(self) -> None:
+        temporary, root = self.temporary_catalog()
+        self.addCleanup(temporary.cleanup)
+        path = root / "directory" / "models.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        model = next(
+            item
+            for item in document["models"]
+            if item["id"] == "model-alibaba-qwen3-embedding-8b"
+        )
+        evidence = model["license_evidence"][0]
+        evidence["immutable_url"] = evidence["immutable_url"].replace(
+            evidence["revision"], "main"
+        )
+        self.write_json(path, document)
+        self.write_json(root / "web" / "models.json", document)
+
+        errors = validate(root)
+
+        self.assertTrue(
+            any(
+                "hub_blob immutable URL must address the pinned file" in e
+                for e in errors
+            ),
+            errors,
+        )
+
+    def test_model_declaration_alone_cannot_verify_a_license(self) -> None:
+        temporary, root = self.temporary_catalog()
+        self.addCleanup(temporary.cleanup)
+        path = root / "directory" / "models.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        model = next(
+            item
+            for item in document["models"]
+            if item["id"] == "model-xiaomi-mimo-v2-6-flash"
+        )
+        model["license_review_status"] = "verified"
+        self.write_json(path, document)
+        self.write_json(root / "web" / "models.json", document)
+
+        errors = validate(root)
+
+        self.assertTrue(
+            any(
+                "a declaration alone cannot verify a material license" in e
+                for e in errors
+            ),
+            errors,
+        )
+
     def test_null_source_record_cannot_cite_models_dev_evidence(self) -> None:
         """ADR 038: a null-source record contains no models.dev data, so no surface
         may attribute it to models.dev, including a leftover evidence entry left
@@ -4144,7 +4195,8 @@ class ValidationPolicyTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         models_path = root / "directory" / "models.json"
         document = json.loads(models_path.read_text(encoding="utf-8"))
-        first, second = document["models"][0], document["models"][1]
+        first = next(model for model in document["models"] if model["source_id"])
+        second = next(model for model in document["models"] if model is not first)
         # first stays linked to its own row by source_id, but freezes its id so
         # the row's original id is free; a null-source copy then claims that id.
         claimed_row_id = first["id"]
@@ -4179,7 +4231,7 @@ class ValidationPolicyTests(unittest.TestCase):
         normal link-pending state (ADR 038), not a collision."""
 
         def mutate(models: list[dict]) -> None:
-            models[0]["source_id"] = None
+            next(model for model in models if model["source_id"])["source_id"] = None
 
         errors = self._with_null_source_models(mutate)
 

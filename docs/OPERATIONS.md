@@ -176,7 +176,9 @@ rate-limited, read-only checks of existing citations under
 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md). The checker
 uses separate rolling quotas for the Hub's pages, API, and file resolvers, covering
 redirects and retries. If the review is missing or has a null date, the checker reports
-skipped Hub targets and refuses redirects to the Hub.
+skipped Hub targets and refuses redirects to the Hub. For `hub_blob` evidence, the checker
+fetches the commit-pinned resolver URL and compares the SHA-256 of the returned file bytes
+with the recorded digest. A cached reachability check alone never satisfies the pin.
 
 ```bash
 GITHUB_TOKEN=... uv run python scripts/check_evidence_links.py
@@ -224,9 +226,14 @@ from the page, the whole page is hashed and the run warns `terms anchor not foun
 terms. The Llama 3.1 license and both Llama 4 acceptable-use URLs use the legal page's
 main content container. The publisher's product menu appears and disappears between
 responses while the full legal text remains stable.
-Evaluated 2026-09-23 with no entry added: `https://deepinfra.com/terms` carries only
-heading ids and its h1 section spans the footer `Latest Models` menu, and
-`https://cohere.com/terms-of-use` has no stable id around its terms (React-generated ids only).
+Reviewed OpenAI API model pages use the publisher's Markdown. The selected Hugging Face
+model pages hash the published model card, declared license metadata, and any visible
+gated terms. Hub downloads, likes, and adjacent leaderboard widgets are outside that
+scope. The listed GitHub packs monitor their first-party README, and Volcengine terms
+requests select the document's published Chinese text inside the documentation shell.
+The DeepInfra read selects the container holding the terms heading, which ends before
+the footer's model menu. `https://cohere.com/terms-of-use` has no stable id around its
+terms (checked 2026-09-23).
 An entry from before stored text gains its text silently when its hash is unchanged,
 and an anchored URL moves from its whole-page baseline to its section silently only when the
 page still hashes to that baseline; any other difference stays drift until reviewed. A page without a
@@ -369,7 +376,7 @@ holds a robot out of the collection. See [`ROBOTS.md`](ROBOTS.md) and
 
 ## App payloads
 
-`uv run python scripts/build_web_payload.py` writes seven boot payloads, seven search indexes, one shared imported-model source-detail payload, and one per-record detail file for every reviewed catalog record under `web/app/` — the projection `web/app.js` actually loads at boot, on search focus, and on record or comparison open; see [ADR 026](adr/026-app-payloads-are-a-projection-of-the-published-endpoints.md). `--check` rebuilds the tree in memory and fails when the committed files differ, and `verify.yml` runs it on every pull request. `scripts/update_directory.py` regenerates payloads right after `sync_web_data()`, since payloads project the files that call writes and cannot be built before it. The weekly refresh runs `scripts/regenerate.py` after the separate models.dev import and the icon-package updates. Its asset-version check verifies that the generated pages still carry the deploy-time placeholders. Dropping either synchronization/build ordering ships stale card metadata because the app payloads are committed rather than built during Pages deployment.
+`uv run python scripts/build_web_payload.py` writes collection projections, search indexes, shared imported-model details and reviewed record details under `web/app/`. [ADR 026](adr/026-app-payloads-are-a-projection-of-the-published-endpoints.md) defines their relationship to the published API. Run `uv run python scripts/regenerate.py` after changing catalog data. The payload builder calls `scripts/build_views.mjs` after the collection projections and logo map are ready. The view builder uses the browser’s own functions to generate the home, search, lab and Explore summaries. The weekly refresh runs the same sequence. Check generated files with `uv run python scripts/regenerate.py --check` before deployment.
 
 ## Share pages
 

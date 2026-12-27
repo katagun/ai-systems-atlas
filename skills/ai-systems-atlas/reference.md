@@ -4,41 +4,48 @@ Loaded on demand from [SKILL.md](SKILL.md) when a query needs a field the summar
 
 ## Envelopes
 
-- `projects.json`: `{generated_at, policy, projects: [...]}`
+- `projects.json`: `{generated_at, verified_at, policy, projects: [...]}`
 - `specifications.json`: `{version, verified_at, specifications: [...]}`
 - `inference-services.json`: `{version, verified_at, services: [...], generated_at}`
 - `local-runtimes.json`: `{version, verified_at, runtimes: [...]}`
 - `packs.json`: `{version, verified_at, packs: [...]}`
-- `labs.json`: `{version, verified_at, labs: [...]}`
+- `labs.json`: `{version, verified_at, updated_at, labs: [...]}`
 - `robots.json`: `{version, verified_at, robots: [...]}`
 - `models.json`: `{version, verified_at, source: {...}, models: [...]}`
 - `models-dev.json`: `{version, updated_at, source_record_count, source: {...}, models: [...]}`
 - `taxonomy.json`: `{version, principle, <enum and score-profile groups, listed below>}`
+- `license-evidence.json`: `{verified_at, generated_at, policy, entries: [...]}`
 - `exclusions.json`: `{generated_at, entries: [...]}`
 
 ## `projects.json` record fields
 
-`id, system_family, score_profile, name, repo, url, description, primary_role, secondary_roles, agent_relation, architectures, retrieval_modes, capture_modes, memory_lifecycle, canonical_data, deployment, agent_interfaces, execution_boundaries, agent_capabilities, local_first, human_editable, provenance, status, stars, stars_verified_at, historical_stars, current_repo_note, score, strengths, weaknesses, why_it_matters, research_confidence, verified_at, pushed_at, forks, open_issues, metadata_verified_at, github_detected_license, licenses, source_model, license_review_status`
+`id, system_family, score_profile, name, repo, url, description, primary_role, secondary_roles, agent_relation, provider_relationship, model_backends, architectures, retrieval_modes, capture_modes, memory_lifecycle, canonical_data, deployment, agent_interfaces, execution_boundaries, agent_capabilities, local_first, human_editable, provenance, status, superseded_by, stars, stars_verified_at, historical_stars, current_repo_note, score, strengths, weaknesses, why_it_matters, research_confidence, verified_at, pushed_at, forks, open_issues, metadata_verified_at, github_detected_license, licenses, source_model, license_review_status`
 
 `score` holds the profile's weighted dimensions plus `overall`. See [docs/DATA_MODEL.md](../../docs/DATA_MODEL.md) for full field semantics, source/license classification rules, and lifecycle transitions.
 
+## `license-evidence.json` and `exclusions.json` record fields
+
+Each license evidence entry carries `project_id`, `repo`, and `items`. Join `project_id` to `projects[].id`. Items carry `license_id`, `scope`, `kind`, and `url`. `git_blob` items add `path`, `blob_sha`, and `immutable_url`. `web_terms` items carry `verified_at`. See the [license evidence schema](../../docs/DATA_MODEL.md#license-evidence).
+
+Each exclusion entry carries `name`, `repo`, `reason`, `useful_lesson`, `excluded_at`, and `verified_at`, plus an optional `url`. `excluded_at` records the first decision. `verified_at` records its latest review.
+
 ## `specifications.json` record fields
 
-`id, name, short_name, specification_type, scope, status, current_version, stewards, repo, url, description, standardizes, does_not_standardize, licenses, license_note, related_specifications, evidence, license_evidence, verified_at`
+`id, name, short_name, specification_type, scope, status, current_version, stewards, repo, url, description, standardizes, does_not_standardize, licenses, license_note, related_specifications, evidence, license_evidence, verified_at, stars, stars_verified_at`
 
 Never scored. `specification_type` is one of `protocol`, `metadata_schema`, `instruction_convention`, `capability_format`, `package_format`. See [docs/SPECIFICATIONS.md](../../docs/SPECIFICATIONS.md).
 
 ## `packs.json` record fields
 
-`id, name, short_name, steward, repo, url, description, pack_type, hosts, packaging_formats, install_mechanism, installs, distribution_machinery, not_a_system, status, licenses, license_note, license_evidence, related_packs, related_systems, evidence, verified_at`
+`id, name, short_name, steward, repo, url, description, pack_type, hosts, packaging_formats, install_mechanism, installs, distribution_machinery, not_a_system, status, licenses, license_note, license_evidence, related_packs, related_systems, evidence, verified_at, stars, stars_verified_at`
 
-Never scored and never carrying stars. `pack_type` is one of `skills_bundle`, `plugin`, `process_kit`, `vault_bundle`, `marketplace`; `hosts` and `install_mechanism` use the `pack_hosts` and `pack_install_mechanisms` taxonomy groups; `packaging_formats` names `specifications.json` records. `installs` states what the pack places in the host, counted from its pinned tree; `not_a_system` states why it is not a scored record. A marketplace record never lists, counts, or reviews its entries. See [docs/PACKS.md](../../docs/PACKS.md).
+Packs are unscored. Repository stars are descriptive. `pack_type` comes from `pack_types`, and `hosts` and `install_mechanism` use the `pack_hosts` and `pack_install_mechanisms` groups. `packaging_formats` names `specifications.json` records. `installs` describes what the pack places in the host. Marketplace records describe the distribution mechanism. See [docs/PACKS.md](../../docs/PACKS.md).
 
 ## `labs.json` record fields
 
-`id, name, url, description, lab_type, headquarters, parent_organization, organization_note, catalog_names, systems, channels, safety_framework, evidence, verified_at`
+`id, name, url, description, lab_type, admission_basis, headquarters, research_locations, parent_organization, organization_note, display_order, catalog_names, systems, channels, safety_framework, evidence, verified_at`
 
-Never scored, ranked, or carrying a licence. `lab_type` and `headquarters` use the `lab_types` and `countries` taxonomy groups (`headquarters` is `none_listed` when the organization's own pages and filings give no single headquarters, base, or principal address); each of `channels` is `{kind, url}` with `kind` from `lab_channel_kinds`; `parent_organization` and `safety_framework` (`{title, url, verified_at}`) are present only when first-party evidence supports them. A lab's other records are joined, not copied: reviewed models whose `developer` is in `catalog_names`; services by `operator`, runtimes by `maintainer`, specifications by any of `stewards`, and packs by `steward`, each in `catalog_names`; models.dev rows in the namespaces (`source_id` before the `/`) of the lab's reviewed models; and systems listed by id in `systems`. See [docs/LABS.md](../../docs/LABS.md).
+Labs are unscored. `lab_type`, `admission_basis`, `headquarters`, and optional `research_locations` use the published taxonomy. Each channel is `{kind, url}`. `display_order` controls which organization marks are previewed on Elements. To join lab records, match `catalog_names` to model `developer`, service `operator`, runtime `maintainer`, specification `stewards`, pack `steward`, or robot `manufacturer`. `systems` can list IDs of reviewed systems and robots. For imported model discovery, match the namespace before `/` in `source_id` to a namespace from one of the lab's reviewed models. See [docs/LABS.md](../../docs/LABS.md).
 
 ## `robots.json` record fields
 
@@ -68,7 +75,9 @@ Never scored and never priced: a robot record carries no `score`, `score_profile
 
 `id, source_id, name, developer, url, description, model_type, distribution_modes, source_metadata, licenses, source_model, license_review_status, license_note, license_evidence, access_boundary, strengths, tradeoffs, score_profile, score, evidence, metadata_verified_at, verified_at, flags`
 
-`source_id` is `null` when Atlas reviewed the release before models.dev listed it; `source_metadata` is then authored by Atlas from developer documentation rather than imported. Otherwise `source_metadata` preserves provider-independent discovery facts imported from the pinned models.dev snapshot. The surrounding fields are human-reviewed Atlas conclusions. `score_profile` is always `model_access`; see [docs/MODELS.md](../../docs/MODELS.md). The profile never scores output quality, benchmarks, parameter count, current price, latency, or throughput.
+`source_id: null` marks `source_metadata` authored by Atlas from developer documentation. A non-null `source_id` identifies attributed discovery facts from the pinned models.dev snapshot. Use the reviewed record's `model_type`, `distribution_modes`, `source_model`, `licenses`, and evidence for Atlas conclusions. `score_profile` is always `model_access`. See [docs/MODELS.md](../../docs/MODELS.md).
+
+`license_review_status: declared` means at least one material license rests on a publisher declaration. Its `web_terms` evidence carries `declaration_only: true`. Models, local runtimes, and specifications can cite a pinned Hugging Face license file with inline `hub_blob` evidence. See the [evidence fields](../../docs/DATA_MODEL.md#model-record).
 
 `flags` is optional and never scored. Each entry records a developer's own risk-threshold statement about this release, never an Atlas rating: `{kind: "maker_risk_safeguards", status: "statement_found", tier_term, domains, determination, scope, statement, url, content_sha256 | unpinnable, verified_at, research_confidence}`, or `{kind, status: "no_statement_found", url, verified_at, research_confidence}` when the developer's system card, model page, and framework page name no threshold for it. `tier_term` and `statement` are the developer's own words; `domains`, `determination`, and `scope` come from the `flag_domains`, `flag_determinations`, and `flag_scopes` taxonomy groups. An absent field means the release has not been examined, and `no_statement_found` is not evidence of safety. See [docs/adr/042-reviewed-flags-record-a-makers-risk-statement.md](../../docs/adr/042-reviewed-flags-record-a-makers-risk-statement.md).
 
@@ -78,6 +87,8 @@ Each source row contains `id, source_id, source_metadata`. `source_metadata` con
 
 ## `taxonomy.json` top-level groups
 
-`version, principle, system_families, primary_roles, agent_relations, provider_relationships, model_backends, model_types, model_modalities, model_distribution_modes, flag_kinds, flag_statuses, flag_domains, flag_determinations, flag_scopes, inference_service_types, inference_delivery_modes, inference_model_sources, inference_api_styles, trust_property_statuses, local_runtime_types, runtime_accelerators, runtime_model_formats, runtime_serving_modes, runtime_deployment_surfaces, inference_service_score_profile, local_runtime_score_profile, model_score_profile, specification_types, specification_scopes, specification_statuses, pack_types, pack_hosts, pack_install_mechanisms, lab_types, lab_channel_kinds, countries, robot_form_factors, robot_ai_bases, robot_availability, robot_model_kinds, robot_terms_kinds, architectures, retrieval_modes, capture_modes, memory_lifecycle, agent_interfaces, execution_boundaries, agent_capabilities, deployment_modes, project_statuses, license_review_statuses, provenance_levels, research_confidence_levels, licenses, source_models, score_profiles`
+Fetch `taxonomy.json` before filtering. Its lists provide the current IDs and display names, and definitions where available. `score_profiles` defines the system-family rubrics. `inference_service_score_profile`, `local_runtime_score_profile`, and `model_score_profile` define the collection-specific rubrics. Each profile provides its dimensions and weights.
 
-Each group is a list of enum entries (or a scoring-profile object for the three `*_score_profile` keys). Fetch `taxonomy.json` before filtering by any enum field to confirm current valid values — enums are added and renamed over time, and this reference is not re-verified on every taxonomy change.
+## CSV exports
+
+Use `analysis/records.csv` as the identity table. Join `material_licenses`, `score_dimensions`, and `evidence` on `(collection, record_id)`. Join `model_distributions` by `record_id` within `collection = models`. The child tables represent individual values or evidence items. Count records in `records.csv`, using `record_kind = reviewed` to select Atlas reviews. See `analysis/data_dictionary.csv` for column definitions and `analysis/manifest.json` for file hashes and source provenance.

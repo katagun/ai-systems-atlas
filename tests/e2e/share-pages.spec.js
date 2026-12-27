@@ -1,6 +1,14 @@
 const { test, expect } = require("@playwright/test");
 const { recordHeading, recordView } = require("./helpers/results");
 
+test("an automation-authored system discloses its review in the share page and dialog", async ({ page }) => {
+  await page.goto("/records/systems/codex/");
+  await expect(page.locator("main .lead")).toContainText("Reviewed by automation under ADR 055 with human spot-checks");
+
+  await page.getByRole("link", { name: "Open in the directory" }).click();
+  await expect(page.locator("#record-dialog")).toContainText("Reviewed by automation under ADR 055 with human spot-checks");
+});
+
 test("a share page carries record metadata and opens the record in the Atlas", async ({ page }) => {
   await page.goto("/records/systems/kilo-code/");
 

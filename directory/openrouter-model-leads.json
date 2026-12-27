@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-04",
   "source": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/api/v1/models",
     "terms_url": "https://openrouter.ai/terms",
-    "fetched_at": "2026-12-02",
-    "sha256": "1a93b7f0bc9ab491ede8a7efd93d3b821c573e5a26fce635ff7ad8518e566adc"
+    "fetched_at": "2026-12-04",
+    "sha256": "c7e20e20daada1a25930b8a017d6ec3651388fd7429932c362d615bd379126c1"
   },
-  "listed_count": 464,
+  "listed_count": 470,
   "eligible_count": 338,
   "leads": [
     {
@@ -18,7 +18,7 @@
       "hugging_face_id": "baidu/ERNIE-5.5-Flash-Preview",
       "listed_at": "2026-11-10",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "baidu/ernie-light-dt-1.0-intl",
@@ -27,7 +27,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-11-10",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "elorian/glimpse",
@@ -36,7 +36,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-10-17",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "inclusionai/ling-3.2-air",
@@ -45,7 +45,7 @@
       "hugging_face_id": "inclusionAI/Ling-3.2-air",
       "listed_at": "2026-11-25",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "kt/midm-k-3.0-pro",
@@ -54,7 +54,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-11-05",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "liquid/lfm-3-1.7b",
@@ -63,7 +63,7 @@
       "hugging_face_id": "LiquidAI/LFM3-1.7B",
       "listed_at": "2026-11-06",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "meta/muse-ember",
@@ -72,7 +72,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-11-09",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "meta/muse-wonder",
@@ -81,7 +81,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-10-12",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "nvidia/switchyard",
@@ -90,7 +90,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-09-21",
       "discovered_at": "2026-10-07",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "openai/gpt-6.1-terra-pro",
@@ -99,7 +99,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-10-26",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "openai/gpt-6.2-astra-pro",
@@ -108,7 +108,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-11-17",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "openai/gpt-6.2-sol-pro",
@@ -117,7 +117,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-11-17",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "prism-ml/ternary-bonsai-2-9b",
@@ -126,7 +126,25 @@
       "hugging_face_id": "prism-ml/Ternary-Bonsai-2-9B-gguf",
       "listed_at": "2026-10-16",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
+    },
+    {
+      "openrouter_id": "qwen/qwen4-35b-a3b",
+      "canonical_slug": "qwen/qwen4-35b-a3b-20261203",
+      "name": "Qwen: Qwen4 35B A3B",
+      "hugging_face_id": "Qwen/Qwen4-35B-A3B",
+      "listed_at": "2026-12-04",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04"
+    },
+    {
+      "openrouter_id": "recursive/flint-v1.1",
+      "canonical_slug": "recursive/flint-v1.1-20261202",
+      "name": "Recursive: Flint 1.1 (free)",
+      "hugging_face_id": "RecursiveSI/flint-v1.1",
+      "listed_at": "2026-12-02",
+      "discovered_at": "2026-12-04",
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "scaledown/extract",
@@ -135,7 +153,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-10-13",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "scaledown/summarize",
@@ -144,7 +162,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-10-13",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "scaledown/toolcall",
@@ -153,16 +171,16 @@
       "hugging_face_id": null,
       "listed_at": "2026-12-01",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "upstage/solar-mini-4-5",
       "canonical_slug": "upstage/solar-mini-4-5-20261125",
-      "name": "Upstage: Solar Mini 4.5 (Preview)",
+      "name": "Upstage: Solar Mini 4.5",
       "hugging_face_id": null,
       "listed_at": "2026-11-24",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     },
     {
       "openrouter_id": "upstage/solar-pro-4-contributor",
@@ -171,7 +189,7 @@
       "hugging_face_id": null,
       "listed_at": "2026-11-24",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-02"
+      "last_seen_at": "2026-12-04"
     }
   ]
 }

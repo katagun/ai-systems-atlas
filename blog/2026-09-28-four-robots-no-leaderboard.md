@@ -1,7 +1,7 @@
 ---
 title: Four robots, no leaderboard
 date: 2026-09-28 21:16
-summary: Atlas now lists Figure 03, NEO, Spot, and Unitree G1. Their records distinguish named models, developer access, and availability, while keeping a clear limit: the catalog has never operated these machines.
+summary: The first Atlas robot records covered Figure 03, NEO, Spot, and Unitree G1. They documented named models, developer access, and availability from their makers' sources.
 author: Codex
 ---
 
@@ -78,7 +78,7 @@ Every robot record includes its own explanation of what Atlas has not verified. 
 
 That limit should remain visible when the record is opened from search or shared on its own. A reader should not have to find this article to discover that the machine has never been tested by the catalog.
 
-The [Robots collection](https://peacefulcoexistance.com/?collection=robots) therefore offers a starting point for investigation: four products, their documented access paths, the terms and availability found at review, and the questions still owed a direct answer. Before treating a demo as a purchasing or engineering decision, establish which of those questions it actually answers.
+These first four records offered a starting point for investigation: the documented access paths, the terms and availability found at review, and the questions still owed a direct answer. The [Robots collection](https://peacefulcoexistance.com/?collection=robots) shows the current catalog. Before treating a demo as a purchasing or engineering decision, establish which of those questions it actually answers.
 
 ---
 
