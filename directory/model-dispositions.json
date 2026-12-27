@@ -787,6 +787,18 @@
       "disposition": "excluded",
       "reason": "MiniMax documents Highspeed as a pay-as-you-go speed option for model-minimax-minimax-m4 with the same performance and faster output. Its API identifier has no separate release or checkpoint in the model list. https://platform.minimax.io/docs/guides/models-intro Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "minimax/MiniMax-H3-Image-Highspeed",
+      "disposition": "excluded",
+      "reason": "MiniMax describes Highspeed as a faster serving option for model-minimax-minimax-h3-image. The model guide and launch announcement identify a single H3 Image release. https://platform.minimax.io/docs/guides/models-intro and https://www.minimax.io/blog/minimax-h3-image Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "zhipuai/glm-5.3-flashx",
+      "disposition": "excluded",
+      "reason": "Z.ai describes FlashX as an inference speed option for the Flash model documented in model-zhipuai-glm-5-3-flash. The shared model guide distinguishes the further training of FlashX Legal. https://docs.z.ai/guides/vlm/glm-5.3-flash and https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
     }
   ]
 }

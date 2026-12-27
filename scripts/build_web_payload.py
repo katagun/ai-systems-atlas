@@ -420,15 +420,14 @@ def search_entry(collection: str, record: dict) -> str:
     """
     fields = SEARCH_FIELDS[collection]
     shared = []
-    if collection in {"systems", "inference", "runtimes", "models", "labs"}:
-        for field in fields:
-            if field not in BOOT_FIELDS[collection] or (
-                collection == "models" and field == "description"
-            ):
-                break
-            if not isinstance(record.get(field), (str, type(None))):
-                break
-            shared.append(field)
+    for field in fields:
+        if field not in BOOT_FIELDS[collection] or (
+            collection == "models" and field == "description"
+        ):
+            break
+        if not isinstance(record.get(field), (str, type(None))):
+            break
+        shared.append(field)
     suffix = " ".join(
         searchable_text(record.get(field)) for field in fields[len(shared) :]
     ).lower()
@@ -542,8 +541,13 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
             )
         payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
 
+        # Group similar prose for gzip. Only the ID-keyed index can change
+        # order here, since cards and details still need to line up.
+        index_records = records
+        if collection == "models":
+            index_records = sorted(records, key=lambda r: (r["review_status"], r["id"]))
         payloads[f"app/search/{collection}.json"] = dumps(
-            {record["id"]: search_entry(collection, record) for record in records}
+            {record["id"]: search_entry(collection, record) for record in index_records}
         )
 
         for record, entry in zip(records, entries, strict=True):

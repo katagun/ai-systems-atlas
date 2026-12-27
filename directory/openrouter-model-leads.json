@@ -6,20 +6,11 @@
     "url": "https://openrouter.ai/api/v1/models",
     "terms_url": "https://openrouter.ai/terms",
     "fetched_at": "2026-12-27",
-    "sha256": "5fa4a7dfcde2b8b61cb72fea9be5077b5e35d71b47f7748a3abb22d0a9bd9e0d"
+    "sha256": "1fff6ce79baaffcd2565de420839af9d1052a02bd08c6ffba06fa9d9bd06b8ce"
   },
   "listed_count": 496,
   "eligible_count": 335,
   "leads": [
-    {
-      "openrouter_id": "baidu/ernie-light-dt-1.0-intl",
-      "canonical_slug": "baidu/ernie-light-dt-1.0-intl-20261110",
-      "name": "Baidu: ERNIE-Light-DT-1.0",
-      "hugging_face_id": null,
-      "listed_at": "2026-11-10",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-27"
-    },
     {
       "openrouter_id": "elorian/glimpse",
       "canonical_slug": "elorian/glimpse-20261016",
@@ -57,15 +48,6 @@
       "last_seen_at": "2026-12-27"
     },
     {
-      "openrouter_id": "nex-agi/nex-ic",
-      "canonical_slug": "nex-agi/nex-ic-20261217",
-      "name": "Nex AGI: Nex-IC",
-      "hugging_face_id": "nex-agi/Nex-IC",
-      "listed_at": "2026-12-17",
-      "discovered_at": "2026-12-27",
-      "last_seen_at": "2026-12-27"
-    },
-    {
       "openrouter_id": "nvidia/switchyard",
       "canonical_slug": "nvidia/switchyard",
       "name": "NVIDIA: Switchyard",
@@ -81,42 +63,6 @@
       "hugging_face_id": "prism-ml/Ternary-Bonsai-2-9B-gguf",
       "listed_at": "2026-10-16",
       "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-27"
-    },
-    {
-      "openrouter_id": "scaledown/extract",
-      "canonical_slug": "scaledown/extract-20260928",
-      "name": "ScaleDown: Extract",
-      "hugging_face_id": null,
-      "listed_at": "2026-10-13",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-27"
-    },
-    {
-      "openrouter_id": "scaledown/summarize",
-      "canonical_slug": "scaledown/summarize-20260928",
-      "name": "ScaleDown: Summarize",
-      "hugging_face_id": null,
-      "listed_at": "2026-10-13",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-27"
-    },
-    {
-      "openrouter_id": "scaledown/toolcall",
-      "canonical_slug": "scaledown/toolcall-20261201",
-      "name": "ScaleDown: Toolcall (free)",
-      "hugging_face_id": null,
-      "listed_at": "2026-12-01",
-      "discovered_at": "2026-12-02",
-      "last_seen_at": "2026-12-27"
-    },
-    {
-      "openrouter_id": "scaledown/toolcall-fast",
-      "canonical_slug": "scaledown/toolcall-fast-20261215",
-      "name": "ScaleDown: Toolcall Fast",
-      "hugging_face_id": null,
-      "listed_at": "2026-12-15",
-      "discovered_at": "2026-12-27",
       "last_seen_at": "2026-12-27"
     },
     {

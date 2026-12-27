@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 614
+model_releases: 655
 models_dev_source_records: 1192
-model_candidates: 594
+model_candidates: 563
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 112 covering 614 releases
+labs: 119 covering 655 releases
 robots: 17
 ```
 
@@ -46,6 +46,12 @@ The block is the only place these counts are written down: a second copy is a se
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The third 2026-12-27 review added 41 releases from 22 developers and seven labs. It includes [Guardian 1 Decider](https://docs.perplexity.ai/docs/decisions/guardian.md), [Nex-IC and Nex-IC-Flash](https://www.sii.edu.cn/2026/1221/c114a1489/page.htm) and two [Baidu](https://cloud.baidu.com/doc/qianfan-api/s/zmxea96va) [Wizshot releases](https://cloud.baidu.com/doc/qianfan-api/s/gmx2xotv0). The [GLM-5.4 weights](https://huggingface.co/zai-org/GLM-5.4) and their [license](https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/LICENSE) are now part of the existing review.
+
+The owner confirmed that [Microsoft Decision 1.1](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision) belongs with judgment models because it returns probabilities for typed questions. The owner also confirmed that the downloadable [LongCat 2.5](https://longcat.chat/platform/docs/change-log) and its earlier hosted preview have separate release identities.
+
+[Morph Prism](https://docs.morphllm.com/models/prism) and [Reflex](https://docs.morphllm.com/models/reflex) still need publisher evidence for a dated release or a fixed version. [ScaleDown Toolcall](https://docs.scaledown.ai/api-reference/toolcall) returns only a function call, which falls outside the current model types.
 
 The second 2026-12-27 review covered releases beyond Google, Anthropic and OpenAI. The owner confirmed separate records for [Seedance 2.6 and Flash](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-and-2-6) and the source-available classification of [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/001e8a39c5a0559a4da5683056bcc5547f0a2a18/LICENSE.md). The [DeepSeek API](https://api-docs.deepseek.com/quick_start/pricing) now serves the December 1214 update and [Tencent’s API](https://www.tencentcloud.com/announce/detail/101657) serves Hy4.1 Flash. Earlier checkpoints remain downloadable.
 

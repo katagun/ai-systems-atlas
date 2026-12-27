@@ -140,6 +140,36 @@
       "disposition": "excluded",
       "reason": "OpenAI documents pro as a reasoning mode on supported GPT-6 models. Its model page lists gpt-6.2-sol and gives no separate Pro release identity. See model-openai-gpt-6-2-sol, https://developers.openai.com/api/docs/models/gpt-6.2-sol and https://developers.openai.com/api/docs/guides/reasoning Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "baidu/ernie-light-dt-1.0-intl",
+      "disposition": "excluded",
+      "reason": "Baidu lists ernie-light-dt-1.0 in both Qianfan catalogs. The international offering is covered by model-baidu-ernie-light-dt-1-0. https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en and https://cloud.baidu.com/doc/qianfan/s/rmh4stp0j Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "scaledown/extract",
+      "disposition": "excluded",
+      "reason": "ScaleDown documents extract as a moving alias. The pinned release is model-scaledown-extract-1. https://docs.scaledown.ai/api-reference/extract Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "scaledown/summarize",
+      "disposition": "excluded",
+      "reason": "ScaleDown documents summarize as a moving alias. The pinned release is model-scaledown-summarize-1. https://docs.scaledown.ai/api-reference/summarize Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "scaledown/toolcall",
+      "disposition": "excluded",
+      "reason": "ScaleDown limits Toolcall output to a structured function call. It produces no text and falls outside the current Atlas model types. https://docs.scaledown.ai/api-reference/toolcall Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "scaledown/toolcall-fast",
+      "disposition": "excluded",
+      "reason": "ScaleDown describes Toolcall Fast as the same function-calling model with a shorter input limit. The output is still a function call only, outside current Atlas model types. https://docs.scaledown.ai/api-reference/toolcall Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
     }
   ]
 }
