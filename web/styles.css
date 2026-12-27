@@ -531,7 +531,7 @@ h1 {
 .door-jobs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; }
 .door-jobs-label { margin: 0; color: var(--muted); font: 500 .68rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .door-jobs ul { display: contents; list-style: none; }
-.door-job { padding: .45rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-chip); background: var(--glass-weak); color: var(--text); font: 500 .85rem var(--font-body); cursor: pointer; }
+.door-job { padding: .45rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-chip); background: var(--glass-weak); color: var(--text); font: 600 .85rem var(--font-body); cursor: pointer; }
 .door-job:hover { border-color: var(--cyan); color: var(--cyan); }
 .stage-tabs { align-self: stretch; width: 100%; border-bottom: 1px solid var(--line); }
 .stage-tabs .tab { font-size: .95rem; }
@@ -729,6 +729,39 @@ h1 {
 .filter-sheet .filter-groups { flex: 1 1 auto; min-height: 0; margin: 0 -8px; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 8px; }
 #filter-sheet-done { flex: none; width: 100%; margin-top: .5rem; }
 #directory.view.is-results { padding-top: .75rem; }
+
+/* Reserve the strip and toolbar space while Models becomes interactive. */
+/* A direct visit should not briefly show the homepage or its footer. */
+.loading-route #main, #directory.starting-all { min-height: 100vh; }
+.loading-route #directory, .starting-all :is(#hero-kicker, #directory-title, #front-door),
+.starting-all #results-bar > :not(.results-search) { display: none; }
+#element-groups:empty { min-height: 25.5rem; }
+#main:has(#element-groups:empty) { min-height: 100vh; }
+#all-heading { display: none; }
+.starting-all #all-heading { display: block; margin: 0; padding-top: .5rem; min-height: 4.2rem; font-size: 1.35rem; }
+#all-start .project-card { min-height: 0; gap: .55rem; }
+#all-start h2 { margin: 0; }
+#all-start nav { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+#all-start a { text-decoration: none; color: var(--text); }
+#all-start a:hover { border-color: var(--cyan); }
+#all-start .family-label { text-transform: uppercase; }
+#all-progress, #search-progress { color: var(--muted); margin: .5rem 0; font-size: .88rem; }
+#all-start nav[hidden] { display: none; }
+#main:has(.starting-all) #load-status { display: none; }
+#model-start { min-height: 8.9rem; }
+/* The newest view carries an active reviewed-only filter chip. */
+#model-start[data-order="release"] { margin-bottom: 2.3rem; }
+#main:has(.starting-models) #load-status { display: none; }
+.starting-models .card-footer { margin-top: 5.5rem; }
+[data-model-description] button { position: relative; z-index: 2; }
+#model-start-title { margin: 0; padding: .6rem 0 1.75rem; font-size: 1.25rem; }
+#model-start .search-field { max-width: 46rem; }
+#directory.starting-models .filter-rail { color: var(--muted); font-size: .9rem; }
+#directory.starting-models .card-footer a { color: var(--cyan); font-weight: 600; }
+@media (max-width: 767px) {
+  #model-start { min-height: 12.5rem; }
+  #model-start-title { padding-block: 1.2rem 2rem; }
+}
 
 label span {
   display: block;
@@ -1260,6 +1293,21 @@ body.has-badge-legend footer { margin-bottom: var(--legend-h); }
 .definitions article { padding: 1.4rem; border-top: 2px solid var(--line-strong); background: transparent; }
 .definitions h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
 .definitions p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+#load-status {
+  position: fixed;
+  inset: auto 1rem calc(1rem + var(--mobile-nav-h, 0px)) auto;
+  z-index: 30;
+  max-width: min(28rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: .7rem 1rem;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-small);
+  font-size: .9rem;
+}
+
+#name-preview { color: var(--muted); font-size: .9rem; }
+
 .notice {
   margin: 1rem 0;
   padding: 1rem;
@@ -1791,7 +1839,7 @@ footer #data-date, footer .footer-meta {
   .atlas-app .elements { margin: 0; }
   .atlas-app .elements > .elements-heading { display: none; }
   .element-family-tabs { display: flex; margin-bottom: .6rem; border-bottom: 1px solid var(--line); }
-  .element-family-tabs button { flex: 1; min-height: 48px; padding: .5rem .25rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 500 .85rem var(--font-body); cursor: pointer; }
+  .element-family-tabs button { flex: 1; min-height: 48px; padding: .5rem .25rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 600 .85rem var(--font-body); cursor: pointer; }
   .element-family-tabs button[aria-pressed="true"] { border-bottom-color: var(--cyan); color: var(--cyan); }
   .atlas-app .element-groups { display: grid; grid-template-columns: 1fr; gap: .6rem; }
   .atlas-app .element-group:not(.mobile-family-active) { display: none; }
@@ -1812,7 +1860,7 @@ footer #data-date, footer .footer-meta {
   .atlas-app .tile-count small { font-size: .65rem; }
   .atlas-app .tile-wide { order: 1; }
   .mobile-nav { display: flex; position: fixed; inset: auto 0 0; z-index: 30; min-height: var(--mobile-nav-h); padding: .25rem max(.25rem, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(.25rem, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--panel); }
-  .mobile-nav button { display: flex; flex: 1; min-width: 0; min-height: 60px; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border: 0; background: none; color: var(--muted); font: 500 .7rem var(--font-body); cursor: pointer; }
+  .mobile-nav button { display: flex; flex: 1; min-width: 0; min-height: 60px; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border: 0; background: none; color: var(--muted); font: 600 .7rem var(--font-body); cursor: pointer; }
   .mobile-nav svg { width: 22px; height: 22px; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .mobile-nav button[aria-current="page"] { color: var(--cyan); }
   .atlas-app .badge-legend { bottom: var(--mobile-nav-h); }

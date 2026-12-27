@@ -70,7 +70,7 @@ Never regenerate a committed artifact with a stale install to make a freshness h
 Published catalog regeneration, in dependency order:
 
 ```bash
-uv run python scripts/regenerate.py          # all six generated trees
+uv run python scripts/regenerate.py          # all generated trees
 uv run python scripts/regenerate.py --check  # report every stale tree, write nothing
 ```
 
@@ -107,5 +107,5 @@ Measurements, on demand and never transcribed:
 
 ```bash
 uv run python scripts/measure_engineering.py          # line and function counts, complexity ratchet
-uv run python scripts/build_web_payload.py --counts   # blocking boot payload against its 60 KB budget
+uv run python scripts/build_web_payload.py --counts   # landing data against its 10 KB budget
 ```

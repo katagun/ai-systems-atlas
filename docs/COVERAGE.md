@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 557
+model_releases: 573
 models_dev_source_records: 1192
-model_candidates: 639
+model_candidates: 638
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 106 covering 557 releases
+labs: 108 covering 573 releases
 robots: 17
 ```
 

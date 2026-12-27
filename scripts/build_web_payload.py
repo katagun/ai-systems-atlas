@@ -17,6 +17,7 @@ from __future__ import annotations
 import gzip
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -410,6 +411,30 @@ def searchable_text(value) -> str:
     return str(value)
 
 
+def search_entry(collection: str, record: dict) -> str:
+    """Reuse the ordered scalar prefix already on each card.
+
+    A leading tab names card fields up to the next tab. The suffix is
+    ordinary indexed text. Keep model descriptions here too, since they
+    may still be downloading or unavailable when a query arrives.
+    """
+    fields = SEARCH_FIELDS[collection]
+    shared = []
+    if collection in {"systems", "inference", "runtimes", "models", "labs"}:
+        for field in fields:
+            if field not in BOOT_FIELDS[collection] or (
+                collection == "models" and field == "description"
+            ):
+                break
+            if not isinstance(record.get(field), (str, type(None))):
+                break
+            shared.append(field)
+    suffix = " ".join(
+        searchable_text(record.get(field)) for field in fields[len(shared) :]
+    ).lower()
+    return f"\t{' '.join(shared)}\t{suffix}" if shared else suffix
+
+
 RECENT_LIMIT = 3
 
 
@@ -518,13 +543,7 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
         payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
 
         payloads[f"app/search/{collection}.json"] = dumps(
-            {
-                record["id"]: " ".join(
-                    searchable_text(record.get(field))
-                    for field in SEARCH_FIELDS[collection]
-                ).lower()
-                for record in records
-            }
+            {record["id"]: search_entry(collection, record) for record in records}
         )
 
         for record, entry in zip(records, entries, strict=True):
@@ -543,23 +562,43 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                     detail.pop("license_review_status")
             payloads[f"app/detail/{kind}/{record['id']}.json"] = dumps(detail)
     payloads["app/model-source-details.json"] = dumps(model_source_details)
+    payloads.update(view_payloads(payloads))
+    # The view builder uses the browser's sort rules to decide which card
+    # descriptions are deferred. Keep a single copy of each in the app.
+    deferred = json.loads(payloads["app/views/model-descriptions.json"])
+    models = json.loads(payloads["app/models.json"])
+    for entry in models["models"]:
+        if entry["id"] in deferred:
+            del entry["description"]
+    payloads["app/models.json"] = dumps(models)
     return payloads
 
 
-# The nine payloads `bootstrap()` awaits as one Promise.all, in its own order.
-# Derived from COLLECTIONS so a new collection cannot be added to one without the
-# other, with the shared taxonomy payload appended. docs/WEB.md carries the same
-# list in prose; these two are the ones code reads, and the budget below is
-# measured against what the page actually blocks on.
-BOOT_PAYLOADS = (
-    *(f"app/{collection}.json" for collection, *_ in COLLECTIONS),
-    "taxonomy.json",
-)
+def view_payloads(payloads: dict[str, str]) -> dict[str, str]:
+    """Use the browser's own join, count, and sort rules at generation time."""
+    data = {key: json.loads(payloads[f"app/{key}.json"]) for key, *_ in COLLECTIONS}
+    inputs = {
+        key: json.loads((ROOT / "web" / f"{key}.json").read_text(encoding="utf-8"))
+        for key in ("logos", "taxonomy")
+    }
+    result = subprocess.run(
+        ["node", str(ROOT / "scripts/build_views.mjs")],
+        input=dumps({"data": data, **inputs}),
+        text=True,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        check=True,
+    )
+    return {
+        f"app/views/{name}.json": dumps(value)
+        for name, value in json.loads(result.stdout).items()
+    }
 
-# The blocking budget in docs/WEB.md. Measured at 101.6 KB gzipped on 2026-09-29
-# against this 60 KB, so it is currently over; the item in BACKLOG.md that owns
-# the reduction reads the measurement from here rather than restating it.
-BOOT_BUDGET_KB = 60
+
+# The homepage loads only its summary. Include the optional marks as well so
+# changes to the logo set cannot inflate the first visit unnoticed.
+BOOT_PAYLOADS = ("app/views/home.json", "app/views/home-marks.json")
+BOOT_BUDGET_KB = 10
 
 
 def boot_payload_counts(web: Path) -> list[tuple[str, int]]:
@@ -616,6 +655,10 @@ def main(argv: list[str]) -> int:
                 f"web/{path} is not produced by the catalog"
                 for path in sorted(committed - set(payloads))
             ]
+        counts = boot_payload_counts(web)
+        if sum(size for _, size in counts) > BOOT_BUDGET_KB * 1024:
+            print(render_boot_counts(counts), file=sys.stderr)
+            return 1
         if problems:
             print(
                 "\n".join(

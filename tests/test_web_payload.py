@@ -6,6 +6,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -36,7 +37,8 @@ class WebPayloadTests(unittest.TestCase):
         cls.payloads = build_payloads(cls.catalog)
 
     def test_every_published_field_lands_in_boot_or_detail(self) -> None:
-        """Detail is the complement of boot: no field is dropped, none is duplicated."""
+        """The initial and deferred card fields together complement detail."""
+        deferred = json.loads(self.payloads["app/views/model-descriptions.json"])
         for collection, name, key, kind in COLLECTIONS:
             boot = {
                 item["id"]: item
@@ -46,6 +48,10 @@ class WebPayloadTests(unittest.TestCase):
             }
             for record in self.catalog[name][key]:
                 entry = boot[record["id"]]
+                if collection == "models" and record["id"] in deferred:
+                    self.assertNotIn("description", entry)
+                    self.assertEqual(deferred[record["id"]], record["description"])
+                    entry["description"] = deferred[record["id"]]
                 detail = json.loads(
                     self.payloads[f"app/detail/{kind}/{record['id']}.json"]
                 )
@@ -415,27 +421,41 @@ class WebPayloadTests(unittest.TestCase):
             )
 
     def test_search_index_holds_lowercased_prose(self) -> None:
-        """Every indexed field of every collection reaches the index, lowercased."""
-        for collection, name, key, _ in COLLECTIONS:
+        """Round-trip every card through the real browser matcher, imports included."""
+        inputs = []
+        expected = {}
+        for collection, name, key, kind in COLLECTIONS:
+            records = (
+                model_records(self.catalog)
+                if collection == "models"
+                else self.catalog[name][key]
+            )
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
-            for record in self.catalog[name][key]:
-                text = index[record["id"]]
-                self.assertEqual(text, text.lower(), f"{collection}/{record['id']}")
-                for field in SEARCH_FIELDS[collection]:
-                    value = record.get(field)
-                    if value is None:
-                        continue
-                    items = value if isinstance(value, list) else [value]
-                    for item in items:
-                        # A robot's named_models entry is indexed by its name
-                        # alone (searchable_text), never as the whole dict.
-                        if isinstance(item, dict):
-                            item = item["name"]
-                        self.assertIn(
-                            str(item).lower(),
-                            text,
-                            f"{collection}/{record['id']}.{field}",
-                        )
+            rows = json.loads(self.payloads[f"app/{collection}.json"])[collection]
+            inputs.append([kind, rows, index])
+            for record in records:
+                expected[f"{kind}:{record['id']}"] = " ".join(
+                    build_web_payload.searchable_text(record.get(field))
+                    for field in SEARCH_FIELDS[collection]
+                ).lower()
+
+        script = """
+        const {searchFields} = require("./web/app-core.js");
+        const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+        const text = {};
+        for (const [kind, rows, index] of data) {
+          for (const row of rows) text[kind + ":" + row.id] = searchFields(kind, row, {index}).text;
+        }
+        process.stdout.write(JSON.stringify(text));
+        """
+        actual = json.loads(
+            subprocess.check_output(
+                ["node", "-e", script], input=json.dumps(inputs).encode(), cwd=ROOT
+            )
+        )
+        self.assertEqual(set(expected), set(actual))
+        for ref, text in expected.items():
+            self.assertEqual(text, actual[ref], ref)
 
     def test_payloads_never_carry_the_published_policy_string(self) -> None:
         self.assertNotIn("policy", json.loads(self.payloads["app/systems.json"]))
@@ -495,7 +515,7 @@ class WebPayloadTests(unittest.TestCase):
             self.assertIn("form_factor", entry)
 
     def test_an_empty_robots_collection_still_ships_its_boot_payload(self) -> None:
-        """app/robots.json sits in the blocking boot fetch; a missing file blanks the site."""
+        """The robots route still needs a valid empty projection when there are no records."""
         catalog = {
             **self.catalog,
             "robots.json": {"verified_at": "2026-09-20", "robots": []},
@@ -700,47 +720,41 @@ class WebPayloadCheckGateTests(unittest.TestCase):
         self.assertEqual(1, self._run_check({"app/systems.json": "fresh"}, orphan))
 
     def test_boot_payload_list_matches_what_the_page_awaits(self) -> None:
-        """The blocking-payload list is derived, so it cannot drift from COLLECTIONS.
-
-        `bootstrap()` awaits one payload per collection plus the shared taxonomy as
-        a single `Promise.all`, and the 60 KB budget in docs/WEB.md is measured
-        against exactly those. A hand-maintained list is the failure this closes:
-        a new collection would be generated and paid for at boot while the budget
-        silently stopped counting it.
-        """
+        """Match the landing script, including its optional preview marks."""
         from scripts.build_web_payload import BOOT_PAYLOADS
 
-        expected = [f"app/{collection}.json" for collection, *_ in COLLECTIONS]
-        self.assertEqual(expected, list(BOOT_PAYLOADS[:-1]))
-        self.assertEqual("taxonomy.json", BOOT_PAYLOADS[-1])
-        source = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
+        source = (ROOT / "web" / "home.js").read_text(encoding="utf-8")
         for path in BOOT_PAYLOADS:
-            self.assertIn(
-                f'loadJSON("{path}")',
-                source,
-                f"{path} is counted against the boot budget but bootstrap() never awaits it",
-            )
+            self.assertIn(f'loadJSON("{path}")', source)
+        self.assertEqual(
+            set(BOOT_PAYLOADS), {"app/views/home.json", "app/views/home-marks.json"}
+        )
+
+    def test_check_rejects_over_budget_homepage(self) -> None:
+        def oversized(web: Path) -> None:
+            (web / "app/views").mkdir(parents=True)
+            (web / "app/views/home.json").write_bytes(os.urandom(64 * 1024))
+
+        self.assertEqual(1, self._run_check({}, oversized))
 
     def test_counts_reports_every_boot_payload_and_its_budget(self) -> None:
         """`--counts` is the budget's measurement, so it must be complete and honest.
 
-        It prints per file and names the verdict against the budget in
-        docs/WEB.md. The report always exits 0: the budget is currently exceeded,
-        and a check that failed today would be skipped rather than obeyed. This
-        asserts the report says so plainly instead.
+        The report is informational. The freshness check enforces the limit.
         """
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp)
             for name, body in (
-                ("app/systems.json", b'{"systems": []}'),
-                ("taxonomy.json", b"{}"),
+                ("app/views/home.json", b'{"systems": []}'),
+                ("app/views/home-marks.json", b"{}"),
             ):
                 target = web / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(body)
             counts = build_web_payload.boot_payload_counts(web)
             self.assertEqual(
-                ["app/systems.json", "taxonomy.json"], [c[0] for c in counts]
+                ["app/views/home.json", "app/views/home-marks.json"],
+                [c[0] for c in counts],
             )
             self.assertEqual(
                 sorted(counts, key=lambda entry: entry[1], reverse=True), counts
@@ -756,7 +770,7 @@ class WebPayloadCheckGateTests(unittest.TestCase):
         """A payload over the budget must not be described as within it."""
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp)
-            target = web / "taxonomy.json"
+            target = web / "app/views/home-marks.json"
             target.parent.mkdir(parents=True, exist_ok=True)
             # 96 KB of incompressible noise, so the reading cannot be shrunk away
             # by gzip. A repeating byte pattern would compress to almost nothing

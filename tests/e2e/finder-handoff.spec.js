@@ -493,7 +493,6 @@ test("priority row: a front-door job button, clicked from a scrolled page, opens
   await expectPriorityRowInView(page, "front-door job");
 });
 
-/* global finderGoalEntries */
 test("priority row: the search banner's Open shortlist opens the Finder with it in view on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
@@ -502,7 +501,7 @@ test("priority row: the search banner's Open shortlist opens the Finder with it 
   // Phones hide the other families, so the first tile can be attached and hidden.
   await page.locator("[data-element]").first().waitFor({ state: "attached" });
   // Any Finder goal with records to shortlist, asked for by its own label.
-  const goal = await page.evaluate(() => finderGoalEntries().find(entry => entry.eligible).label);
+  const goal = await page.locator("#door-jobs button").first().textContent();
   await searchAll(page, goal);
   const hint = page.locator('[data-job-hint="all"]');
   await expect(hint).toContainText("Looks like a job:");

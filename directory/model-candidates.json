@@ -4586,57 +4586,6 @@
       ]
     },
     {
-      "id": "model-baidu-ernie-5-5-flash-preview",
-      "source_id": "baidu/ernie-5.5-flash-preview",
-      "source_metadata": {
-        "name": "ERNIE 5.5 Flash Preview",
-        "description": "Baidu's open ERNIE 5.5 Flash checkpoint uses 14B active parameters for coding, reasoning and tool use.",
-        "family": "ernie",
-        "release_date": "2026-11-11",
-        "last_updated": null,
-        "knowledge_cutoff": null,
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "capabilities": {
-          "attachment": null,
-          "reasoning": null,
-          "tool_call": null,
-          "structured_output": null,
-          "temperature": null
-        },
-        "limits": {
-          "context": 1048576,
-          "input": null,
-          "output": 1048576
-        },
-        "reported_open_weights": true,
-        "reported_license": "Apache-2.0",
-        "links": [],
-        "weights": [
-          {
-            "label": "Hugging Face",
-            "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
-          }
-        ]
-      },
-      "status": "provisional",
-      "discovered_at": "2026-12-27",
-      "last_seen_at": "2026-12-27",
-      "review_required": [
-        "official_identity",
-        "model_boundary",
-        "license_evidence",
-        "source_model",
-        "model_access_score"
-      ]
-    },
-    {
       "id": "model-baidu-ernie-light-dt-1-0",
       "source_id": "baidu/ernie-light-dt-1.0",
       "source_metadata": {
