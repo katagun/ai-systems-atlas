@@ -258,6 +258,9 @@ test("the dialog says when the developer publishes no statement, and when nobody
   await expect(none).toContainText("Research confidence: Medium");
 
   await page.goto(`/?record=model:${UNEXAMINED.id}`);
+  // The summary already says "Not yet examined". The official link arrives
+  // with the detail response, so check the verdict after the dialog repaints.
+  await expect(recordView(page, "model").getByRole("link", { name: /Open official model page/ })).toBeVisible();
   await expect(riskSection(page, "not_examined")).toHaveText("Risk statementsNot yet examined.");
 });
 
