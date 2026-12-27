@@ -6637,6 +6637,481 @@
         "gb",
         "sg"
       ]
+    },
+    {
+      "id": "lab-literal-labs",
+      "name": "Literal Labs",
+      "url": "https://www.literal-labs.ai/",
+      "description": "Literal Labs develops compact models for local hardware, including Whittle 9B and logic-based networks trained with ModelMill. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "organization_note": "Literal Labs Ltd operates the website and licenses Whittle 9B. It spun out of Newcastle University in 2023 and lists its registered office in Newcastle upon Tyne, England. The company publishes model files on Hugging Face and the corresponding inference tools on GitHub.",
+      "catalog_names": [
+        "Literal Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.literal-labs.ai/about/news/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/literal-labs"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/literal-labs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company history, Newcastle University origin and ModelMill",
+          "url": "https://www.literal-labs.ai/about/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Website operator, company registration and registered office",
+          "url": "https://www.literal-labs.ai/about/terms-conditions.html",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Literal Labs Ltd as the Whittle model licensor",
+          "url": "https://www.literal-labs.ai/about/non-production-licence.html",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Company news and Whittle 9B launch",
+          "url": "https://www.literal-labs.ai/about/news/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official organization and Whittle engine, web app and llama.cpp fork",
+          "url": "https://github.com/literal-labs",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Literal Labs model repositories and publisher links",
+          "url": "https://huggingface.co/literal-labs",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Whittle model documentation linking releases and runtimes",
+          "url": "https://www.literal-labs.ai/docs/whittle/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1230
+    },
+    {
+      "id": "lab-butler-compute",
+      "name": "Butler Compute",
+      "url": "https://butlercompute.com/",
+      "description": "Butler Compute develops decision models and builds the software that serves both its own models and those of other developers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Butler Compute, Inc. runs the Butler API and trains Cicero. Its terms identify a Delaware corporation. Its privacy policy locates its servers in the United States, but neither page gives a headquarters or principal address.",
+      "catalog_names": [
+        "Butler Compute"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://butlercompute.com/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://butlercompute.com/research/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/butler-compute"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Independent AI lab and inference platform",
+          "url": "https://butlercompute.com/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and API operator",
+          "url": "https://butlercompute.com/terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Hosting locations and contact information",
+          "url": "https://butlercompute.com/privacy/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Cicero training and model release",
+          "url": "https://butlercompute.com/research/cicero/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "API model catalog",
+          "url": "https://butlercompute.com/models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Research and releases",
+          "url": "https://butlercompute.com/research/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official Cicero checkpoints",
+          "url": "https://huggingface.co/butler-compute",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1240
+    },
+    {
+      "id": "lab-ovhai-llm",
+      "name": "OVHai LLM",
+      "url": "https://llm.ovhai.com/",
+      "description": "OVHai LLM develops the Olala family of language models and adapts models for document processing, translation and financial research. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "OVH LLM SAS trades as OVHai LLM and has its registered office in Roubaix, France. OVH acquired the company in April 2026. The subsidiary trains the models and OVHcloud offers hosted access through AI Endpoints.",
+      "catalog_names": [
+        "OVHai LLM"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://llm.ovhai.com/news/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/OVHaiLLM"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model development and acquisition by OVH",
+          "url": "https://llm.ovhai.com/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Legal identity and registered office",
+          "url": "https://llm.ovhai.com/legal-terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Parent announcement of the Olala release",
+          "url": "https://corporate.ovhcloud.com/en-ie/newsroom/news/ovh-olala-mini/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Olala on OVHcloud AI Endpoints",
+          "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/olala-v1-0-mini-7a1b/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Updates and releases",
+          "url": "https://llm.ovhai.com/news/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official weight repositories",
+          "url": "https://huggingface.co/OVHaiLLM",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1250,
+      "parent_organization": "OVH"
+    },
+    {
+      "id": "lab-levanto",
+      "name": "Levanto",
+      "url": "https://www.levanto.ai/",
+      "description": "Levanto develops Sage for software that needs to classify inputs, extract fields or decide when to ask a person for review. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Levanto Labs, Inc. operates the Sage inference API and dashboard. Its privacy policy identifies the United States as its place of establishment and gives an address in Newark, Delaware. The platform also hosts generative models through a separate API.",
+      "catalog_names": [
+        "Levanto"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.levanto.ai/model"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Levanto and Sage",
+          "url": "https://www.levanto.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Current Sage model and decision interfaces",
+          "url": "https://www.levanto.ai/model",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Sage ownership and API operator",
+          "url": "https://www.levanto.ai/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Controller address and country of establishment",
+          "url": "https://www.levanto.ai/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Runtime and generative API documentation",
+          "url": "https://docs.levanto.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Sage release identifier",
+          "url": "https://docs.levanto.ai/openai-decisions",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1260
+    },
+    {
+      "id": "lab-gnani-ai",
+      "name": "Gnani AI",
+      "url": "https://www.gnani.ai/",
+      "description": "Gnani AI develops language and speech models for multilingual conversations and voice agents. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Gnani Innovations Pvt. Ltd. publishes the Evon language models under the Gnani AI name. The company is based in Bengaluru, India. Its model teams also develop Prisma for transcription and Timbre for speech synthesis.",
+      "catalog_names": [
+        "Gnani AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.gnani.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.gnani.ai/newsroom"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.gnani.ai/api/LLM/changelog"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/gnani"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Speech and language products",
+          "url": "https://www.gnani.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Company history and in-house model development",
+          "url": "https://www.gnani.ai/about-us",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Gnani Innovations legal identity",
+          "url": "https://www.gnani.ai/legal/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Bengaluru location and Evon research team",
+          "url": "https://www.gnani.ai/press-releases/gnani-ai-launches-evon-3-5-indic-language-model",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Language and speech model catalog",
+          "url": "https://www.gnani.ai/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Newsroom and release announcements",
+          "url": "https://www.gnani.ai/newsroom",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Language API changelog",
+          "url": "https://docs.gnani.ai/api/LLM/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official model repositories",
+          "url": "https://huggingface.co/gnani",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Evon v3.4 release and training",
+          "url": "https://huggingface.co/gnani/gnani-evon-v3.4",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1270
+    },
+    {
+      "id": "lab-scaledown",
+      "name": "ScaleDown",
+      "url": "https://www.scaledown.ai/",
+      "description": "ScaleDown develops models that classify documents, extract structured data and summarize text through a hosted API. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "ScaleDown"
+      ],
+      "systems": [],
+      "organization_note": "The API terms identify ScaleDown, Inc. as the service provider and name Carbon ScaleDown, Inc. for legal notices at a single address in Ramona, California. The research team and model catalog use the ScaleDown name.",
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.scaledown.ai/introduction"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab and models",
+          "url": "https://www.scaledown.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Company and research team",
+          "url": "https://www.scaledown.ai/about/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog and API access",
+          "url": "https://docs.scaledown.ai/introduction",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Contracting name and section 19.7 notice address",
+          "url": "https://www.scaledown.ai/terms/",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1280
+    },
+    {
+      "id": "lab-morph",
+      "name": "Morph",
+      "url": "https://www.morphllm.com/",
+      "description": "Morph develops and hosts specialized models for code editing, search and context compression. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "AutoInfra, Inc. operates the Morph service and lists San Francisco, California as its notice address. Morph says it trains, evaluates and deploys its models in-house. Its model catalog also lists models from other developers.",
+      "catalog_names": [
+        "Morph"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.morphllm.com/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.morphllm.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "In-house training, evaluation and deployment",
+          "url": "https://www.morphllm.com/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "AutoInfra, Inc. as service operator and US notice address",
+          "url": "https://www.morphllm.com/privacy/tos",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy policy and San Francisco contact",
+          "url": "https://www.morphllm.com/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "V3 Fast and Large release announcement",
+          "url": "https://www.morphllm.com/blog/morph-gets-faster.md",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog and Fast Apply selectors",
+          "url": "https://www.morphllm.com/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Morph research and release posts",
+          "url": "https://www.morphllm.com/blog",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1290
     }
   ],
   "updated_at": "2026-12-27"

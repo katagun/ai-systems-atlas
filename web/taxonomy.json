@@ -2480,6 +2480,56 @@
       "id": "LicenseRef-Muse-Glimmer-Usage-Policy",
       "name": "Muse Glimmer Usage Policy",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-LingSante-Responsible-Use",
+      "name": "LingSante Clinical Use Restrictions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Levanto-Terms",
+      "name": "Levanto Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ScaleDown-Terms",
+      "name": "ScaleDown Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Perplexity-API-Terms",
+      "name": "Perplexity API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-MiniMax-H3-Image-Community",
+      "name": "MiniMax-H3-Image Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Literal-Labs-Non-Production-1.0",
+      "name": "Literal Labs Non-Production Licence 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Literal-Labs-AUP",
+      "name": "Literal Labs Acceptable Use of AI Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-ZAI-AutoClaw-Terms",
+      "name": "AutoClaw Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-GLM-5.4",
+      "name": "GLM-5.4 License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Baidu-Qianfan-CN-Terms",
+      "name": "Baidu Qianfan China User Agreement and Special Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
