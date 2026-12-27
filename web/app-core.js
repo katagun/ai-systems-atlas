@@ -809,9 +809,28 @@
     return false;
   }
 
-  // What a record is matched and ordered by. `labelOf(kind, record)` names its
-  // role or type (the caller holds the taxonomy); `text` is the record's search
-  // index entry, or its own prose until the index arrives.
+  const humanLabel = value => String(value || "")
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, letter => letter.toUpperCase())
+    .replace(/\bApi\b/g, "API")
+    .replace(/\bAi\b/g, "AI");
+
+  // A record's role or type in words, which search weighs above its prose.
+  function searchLabel(kind, record, taxonomy) {
+    const taxonomyName = (group, id) => taxonomy[group].find(item => item.id === id)?.name || humanLabel(id);
+    if (kind === "system") return `${taxonomyName("primary_roles", record.primary_role)} ${taxonomyName("system_families", record.system_family)} ${taxonomyName("source_models", record.source_model)}`;
+    if (kind === "inference") return taxonomyName("inference_service_types", record.service_type);
+    if (kind === "runtime") return taxonomyName("local_runtime_types", record.runtime_type);
+    if (kind === "model") return record.model_type ? taxonomyName("model_types", record.model_type) : "";
+    if (kind === "pack") return taxonomyName("pack_types", record.pack_type);
+    if (kind === "lab") return taxonomyName("lab_types", record.lab_type);
+    if (kind === "spec") return taxonomyName("specification_types", record.specification_type);
+    if (kind === "robot") return taxonomyName("robot_form_factors", record.form_factor);
+    return "";
+  }
+
+  // The index supplies the full text once it arrives. Until then the
+  // same matcher uses the fields available on the card.
   function searchFields(kind, record, { index, labelOf, textFields } = {}) {
     const maker = record.repo || record.operator || record.maintainer || record.developer
       || record.steward || record.manufacturer || (record.stewards || []).join(" ");
@@ -2561,6 +2580,8 @@
     scoreDimension,
     SEARCH_SYNONYMS,
     searchFields,
+    searchLabel,
+    humanLabel,
     searchWords,
     shareRecordPath,
     sourceNamespace,

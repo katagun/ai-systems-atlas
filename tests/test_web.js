@@ -1447,7 +1447,7 @@ test("this checkout's packages are the pinned ones, which is what makes a passin
   }
 });
 
-const { DETAIL_VERSION_KEY, PLACEHOLDER, pageFiles, readDetailTree, readPageAsset, stampAssetVersions, violations } =
+const { DETAIL_VERSION_KEY, PLACEHOLDER, pageFiles, publishedStyles, readDetailTree, readPageAsset, stampAssetVersions, violations } =
   require("../scripts/build_asset_version.mjs");
 
 // ADR 050: committed pages carry PLACEHOLDER, and the deploy job substitutes content
@@ -1494,11 +1494,15 @@ test("the deploy stamper resolves every page's references, so one file changed o
 
 test("the landing transfer stays below 200 KiB, including Latin fonts and marks", () => {
   const { gzipSync } = require("node:zlib");
-  const html = stampedPage();
+  const { searchShell } = require("../scripts/build_search_pages.mjs");
+  const html = searchShell(stampedPage(), "123456abcdef");
   const files = [...stampsOf(html).keys(), "app/views/home.json", "app/views/home-marks.json"];
   const compressed = bytes => gzipSync(bytes, { level: 9 }).length;
   let bytes = compressed(html);
-  for (const file of files) bytes += compressed(fs.readFileSync(path.join(webRoot, file)));
+  for (const file of files) {
+    const contents = fs.readFileSync(path.join(webRoot, file));
+    bytes += compressed(file === "styles.css" ? publishedStyles(contents.toString()) : contents);
+  }
   // Count even the medium face used on results pages to allow for font
   // selection differences between engines. Never gzip a woff2 file again.
   for (const file of fs.readdirSync(path.join(webRoot, "fonts"))) {
@@ -3717,4 +3721,51 @@ test("compact indexes preserve phrases at the boundary between card and editoria
   const original = searchFields("system", row, { index: { example: "atlas open source licensed software" } });
   assert.deepEqual(compact, original);
   assert.ok(holdsPhrase(compact.text, parseSearchQuery("source licensed")));
+});
+
+test("deployed styles keep notices, inline separators and all declarations", () => {
+  const notices = "/*! Keep */\n/* License: MIT */\n/* @preserve */\n.a/**/.b { color: red; }";
+  assert.equal(publishedStyles(" /* note\n * next */\n" + notices), "\n" + notices);
+  const source = fs.readFileSync(path.join(webRoot, "styles.css"), "utf8");
+  const rules = css => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
+  assert.equal(rules(publishedStyles(source)), rules(source));
+});
+
+test("static searches cover names and topics with the app's order, even for imported models", () => {
+  const { searchCatalog, searchPages, searchBucket, topics } = require("../scripts/build_search_pages.mjs");
+  const catalog = searchCatalog(webRoot);
+  const imported = readWebJSON("app/models.json").models.find(model => model.review_status !== "reviewed");
+  const names = [...topics, "Ollama", "ollama", imported.name, "the"];
+  const buckets = searchPages({ ...catalog, names });
+  for (const term of names) {
+    const key = term.toLowerCase();
+    const page = buckets[searchBucket(key)][key];
+    const matches = catalog.matches(term);
+    if (term === "the" || !matches.length) {
+      assert.equal(page, undefined);
+      continue;
+    }
+    assert.equal(page.count, matches.length);
+    for (const [i, { kind, record }] of matches.slice(0, 24).entries()) {
+      assert.equal(page.rows[i][1], kind === "spec" ? record.short_name : record.name);
+    }
+    assert.deepEqual(page.rows.map(row => row[0]), matches.slice(0, 24).map(({ kind, record }) => kind + ":" + record.id));
+    assert.match(page.path, /^[a-z0-9-]+$/);
+  }
+  assert.ok(catalog.matches(imported.name).some(({ record }) => record.id === imported.id));
+});
+
+test("static search HTML escapes catalog text and URL parameters and keeps paths distinct", () => {
+  const { namedPage, searchPages, searchShell } = require("../scripts/build_search_pages.mjs");
+  const hostile = 'hello "</script><img src=x> & $&';
+  const record = { name: hostile, id: "one", developer: hostile };
+  const buckets = searchPages({ names: [hostile, "A+B", "A B"], matches: () => [{ kind: "model", record }] });
+  const pages = buckets.flatMap(bucket => Object.values(bucket));
+  assert.equal(new Set(pages.map(row => row.path)).size, 3);
+  const html = namedPage(searchShell(stampedPage(), "123456abcdef", true), pages.find(row => row.term === hostile));
+  assert.ok(!html.includes("<img src=x>"));
+  assert.ok(html.includes("hello &quot;&lt;/script&gt;"));
+  assert.ok(html.includes(encodeURIComponent(hostile)));
+  assert.ok(html.includes('data-first-entry="model:one"'));
+  assert.ok(!html.includes("?v=BUILD"));
 });

@@ -51,11 +51,7 @@ const detailList = values => `<ul>${(values || []).map(item => `<li>${escapeHTML
 // a score a record can actually hold, and a dash would be a lie about it.
 const detailScore = value => value == null ? "—" : escapeHTML(value);
 const compactNumber = value => value == null ? "—" : Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(value);
-const label = value => String(value || "")
-  .replaceAll("_", " ")
-  .replace(/\b\w/g, letter => letter.toUpperCase())
-  .replace(/\bApi\b/g, "API")
-  .replace(/\bAi\b/g, "AI");
+const label = AppCore.humanLabel;
 const projectLocation = project => project.repo || new URL(project.url).hostname.replace(/^www\./, "");
 const isReviewedModel = model => model.review_status === "reviewed";
 
@@ -310,12 +306,7 @@ home.open = async function bootstrap(action, active) {
       input.focus({ preventScroll: true });
       input.setSelectionRange(start, end);
     }
-    const record = AppCore.parseRecordReference(ref);
-    if (record) {
-      const { kind, id } = record;
-      const key = { system: "project", spec: "specification", runtime: "local-runtime", inference: "inference-service" }[kind] || kind;
-      $(`#all-directory-grid [data-${key}="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
-    }
+    focusDirectoryEntry(ref);
   }
   if (activeScope() === "models") {
     const input = $("#results-search");
@@ -426,18 +417,7 @@ const licenseName = id => taxonomyName("licenses", id);
 const scoreProfileName = id => taxonomyName("score_profiles", id);
 const traitNames = (group, values = []) => values.map(id => taxonomyName(group, id)).join(" · ");
 
-// A record's role or type in words, which search weighs above its prose.
-function searchLabel(kind, record) {
-  if (kind === "system") return `${roleName(record.primary_role)} ${familyName(record.system_family)} ${sourceModelName(record.source_model)}`;
-  if (kind === "inference") return taxonomyName("inference_service_types", record.service_type);
-  if (kind === "runtime") return taxonomyName("local_runtime_types", record.runtime_type);
-  if (kind === "model") return record.model_type ? taxonomyName("model_types", record.model_type) : "";
-  if (kind === "pack") return taxonomyName("pack_types", record.pack_type);
-  if (kind === "lab") return taxonomyName("lab_types", record.lab_type);
-  if (kind === "spec") return taxonomyName("specification_types", record.specification_type);
-  if (kind === "robot") return taxonomyName("robot_form_factors", record.form_factor);
-  return "";
-}
+const searchLabel = (kind, record) => AppCore.searchLabel(kind, record, state.taxonomy);
 
 // Static dispatch on purpose. The comparison kind comes from the compare URL
 // parameter, so any dynamic lookup keyed on it can resolve an unintended target;
@@ -1329,10 +1309,32 @@ function renderFamilyRow() {
   return `<div class="family-row" role="group" aria-label="System families">${entry("", 'All<span class="family-rest"> families</span>')}${families.join("")}</div>`;
 }
 
+let permalinkTerm;
+let permalinkTimer;
+function syncSearchPermalink() {
+  const search = window.atlasSearch;
+  if (!search) return;
+  const link = $("#search-permalink");
+  const term = state.directoryCollection === "all" && isSearching() && state.page.all === 1 ? currentQuery() : "";
+  if (permalinkTerm === term) return;
+  permalinkTerm = term;
+  clearTimeout(permalinkTimer);
+  link.hidden = true;
+  if (!term) return;
+  // Wait for a pause before checking whether this query has a permalink.
+  permalinkTimer = setTimeout(async () => {
+    const page = await (term === search.term ? search.initial : search(term));
+    if (term !== permalinkTerm || !page || !/^[a-z0-9-]+$/.test(page.path)) return;
+    link.href = "search/" + page.path + "/";
+    link.hidden = false;
+  }, 350);
+}
+
 // Fills the strip's counts, caption, and dots in place. While a query is
 // present each entry counts its matches in its default view and says so;
 // otherwise what that view lists (Phase 3 spec, section 2).
 function syncScopeStrip() {
+  syncSearchPermalink();
   const strip = $("#scope-strip");
   if (strip.hidden || !strip.firstElementChild) return;
   const payloads = collectionPayloads();
@@ -1344,6 +1346,10 @@ function syncScopeStrip() {
   if (progress.textContent !== message) progress.textContent = message;
   const matched = searching ? currentMatches() : null;
   const counts = searching ? AppCore.collectionMatchCounts(matched, payloads) : null;
+  if (counts && $("#all-directory-grid")?.dataset.term === currentQuery()) {
+    counts.all = Number($("#all-start").dataset.count);
+    if (state.directoryCollection === "all") setSearchCount("all", counts.all);
+  }
   const matchWord = count => (count === 1 ? " match" : " matches");
   for (const button of strip.querySelectorAll(".scope-entry")) {
     const id = button.dataset.openCollection;
@@ -2302,6 +2308,36 @@ function systemListRow(project, context) {
   return `<tr>${listName("data-project", project, badgeRow(AppCore.cardBadges("system", project)))}${tableCell(roleName(project.primary_role), "role")}${tableCell(deploy)}${tableCell(licenses, "token")}${tableCell(local, "fit")}${tableCell(state.systemReviewDates[project.id] || "Not recorded", "fit")}${tableCell(showScore ? String(project.score.overall) : "", "fit")}${tableCell(stars, "fit")}${context.comparable ? listCompare("system", project, showScore) : ""}</tr>`;
 }
 
+function focusDirectoryEntry(ref) {
+  const record = AppCore.parseRecordReference(ref);
+  if (!record) return;
+  const { kind, id } = record;
+  const key = { system: "project", spec: "specification", runtime: "local-runtime", inference: "inference-service" }[kind] || kind;
+  $(`#all-directory-grid [data-first-entry="${CSS.escape(ref)}"], #all-directory-grid [data-${key}="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+}
+
+// Keep the complete ranked links usable during the partial paints. A new
+// query, a layout change, a failed collection or the final result takes over.
+function keepSearchLinks(grid) {
+  const start = $("#all-start");
+  const term = currentQuery();
+  const saved = grid.dataset.term || start.dataset.term;
+  if (!saved) return false;
+  delete start.dataset.term;
+  if (saved !== term || wantsList() || partial || state.page.all > 1 || (!widening && !catalogIndexesPending())) {
+    delete grid.dataset.term;
+    return false;
+  }
+  if (!grid.dataset.term) {
+    grid.dataset.term = term;
+    grid.replaceChildren(...$("#all-start nav").children);
+  }
+  const count = Number(start.dataset.count);
+  setSearchCount("all", count);
+  $("#all-directory-result-count").textContent = count + (count === 1 ? " entry" : " entries") + " · Scores hidden across collections";
+  return true;
+}
+
 function renderAllDirectoryEntries() {
   // Each collection has its own index. It is absent until the download finishes,
   // and the filter falls back to the boot record for whichever is still missing.
@@ -2324,6 +2360,12 @@ function renderAllDirectoryEntries() {
   const paged = AppCore.paginate(entries, { page: state.page.all, pageSize: state.pageSize });
   state.page.all = paged.page;
   const grid = $("#all-directory-grid");
+  if (keepSearchLinks(grid)) {
+    if (activeScope() === "all") writeScopeURL();
+    syncFilterRail();
+    return;
+  }
+  const focused = grid.contains(document.activeElement) && document.activeElement.dataset.firstEntry;
   const entryCard = ({ kind, record }) => {
     if (kind === "model") return isReviewedModel(record) ? reviewedModelCard(record, { mixed: true }) : importedModelCard(record, { mixed: true });
     if (kind === "pack") return packCard(record, { mixed: true });
@@ -2370,6 +2412,7 @@ function renderAllDirectoryEntries() {
   bindLabCardRecords($("#all-directory-grid"));
   hideDetachedBadgeTooltip();
   renderPager("all", paged);
+  if (focused) focusDirectoryEntry(focused);
   if (activeScope() === "all") writeScopeURL();
   syncFilterRail();
 }

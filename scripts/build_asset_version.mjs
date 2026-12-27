@@ -22,6 +22,7 @@
 // token. The coverage the old check gave up — that each stamp really is its
 // file's hash — now lives in tests/test_web.js, which calls this module and
 // checks the stamped output rather than a committed file.
+import { buildSearchPages, checkSearchPages } from "./build_search_pages.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, sep } from "node:path";
@@ -147,6 +148,13 @@ export function violations(pagePath, html, isExpected = (value) => value === PLA
 const isPlaceholder = (value) => value === PLACEHOLDER;
 const isHash = (value) => /^[0-9a-f]{12}$/.test(value);
 
+// Remove only whole comment lines from the site's own stylesheet before
+// hashing it. Keep inline separators, notices and vendored CSS intact.
+export function publishedStyles(source) {
+  return source.replace(/^[ \t]*\/\*(?![!*])(?:[^*]|\*(?!\/))*\*\/[ \t]*$/gm,
+    comment => /copyright|licen[cs]e|@preserve/i.test(comment) ? comment : "");
+}
+
 function main() {
   const pages = pageFiles();
   // The two checks are opposite halves of one invariant. `--check` is the pre-commit
@@ -169,9 +177,12 @@ function main() {
       for (const problem of problems) console.error(`  ${problem}`);
       process.exit(1);
     }
+    checkSearchPages(webRoot);
     console.log(`every reference in ${pages.length} published pages resolved to a content hash`);
     return;
   }
+  const styles = join(webRoot, "styles.css");
+  writeFileSync(styles, publishedStyles(readFileSync(styles, "utf8")));
   let stamped = 0;
   for (const page of pages) {
     const committed = readFileSync(page, "utf8");
@@ -181,6 +192,7 @@ function main() {
       stamped += 1;
     }
   }
+  if (readFileSync(pages[0], "utf8").includes("<!-- search pages -->")) buildSearchPages(webRoot);
   console.log(stamped ? `stamped ${stamped} of ${pages.length} pages for deploy` : "pages already stamped");
 }
 

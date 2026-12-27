@@ -21,6 +21,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 PUBLICATION_INPUTS = (
     "web/",
     "scripts/build_asset_version.mjs",
+    "scripts/build_search_pages.mjs",
     "scripts/check_deploy_changes.py",
     ".github/workflows/deploy-pages.yml",
 )

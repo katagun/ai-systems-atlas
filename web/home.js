@@ -159,24 +159,49 @@ window.AtlasHome = (() => {
     $('[data-mobile-nav="home"]').removeAttribute("aria-current");
     $('[data-mobile-nav="search"]').setAttribute("aria-current", "page");
     $("#results-bar").hidden = $("#all-start").hidden = false;
-    input.value = term;
-    window.scrollTo({ top: 0 });
+    if (!$("#all-start").dataset.term) input.value = term;
+    if (!$("#all-start").dataset.term) window.scrollTo({ top: 0 });
     if (focus) input.focus({ preventScroll: true });
     showEarlyMatches();
   };
+  function earlyLink(ref, name, detail, label, term = "") {
+    const query = term ? "&amp;q=" + encodeURIComponent(term) : "";
+    return `<a class="project-card" href="?collection=all${query}&amp;record=${encodeURIComponent(ref)}" data-first-entry="${escapeHTML(ref)}">
+      <span class="family-label">${escapeHTML(label)}</span><h2>${escapeHTML(name)}</h2><p>${escapeHTML(detail)}</p></a>`;
+  }
   function showEarlyMatches() {
     if (!api.startingAll()) return;
     const input = $("#results-search");
     const progress = $("#all-progress");
     const links = $("#all-start nav");
+    const start = $("#all-start");
+    if (start.dataset.term) {
+      if (start.dataset.term === input.value) return;
+      delete start.dataset.term;
+      links.replaceChildren();
+    }
     links.hidden = Boolean(input.value.trim());
     progress.textContent = links.hidden ? "Searching the catalog…" : "Loading the full A–Z list…";
-    if (links.hidden) return preview(input, progress);
+    if (links.hidden) {
+      const term = input.value;
+      const search = window.atlasSearch;
+      if (search?.term !== term) return preview(input, progress);
+      return search.initial.then(page => {
+        if (!api.startingAll() || input.value !== term) return;
+        if (!page?.rows?.length) return preview(input, progress);
+        start.dataset.term = term;
+        start.dataset.count = page.count;
+        links.hidden = false;
+        links.setAttribute("aria-label", "Search results");
+        progress.textContent = page.count + (page.count === 1 ? " entry" : " entries") + " · Loading filters…";
+        links.innerHTML = page.rows.map(([ref, name, maker]) =>
+          earlyLink(ref, name, maker, ref.split(":")[0], term)).join("");
+      });
+    }
     firstEntries ??= loadJSON("app/views/all-start.json");
     firstEntries.then(rows => {
       if (!api.startingAll() || links.hidden || links.childElementCount) return;
-      links.innerHTML = rows.map(row => `<a class="project-card" href="?collection=all&amp;record=${encodeURIComponent(row.ref)}" data-first-entry="${escapeHTML(row.ref)}">
-        <span class="family-label">${escapeHTML(row.label)}</span><h2>${escapeHTML(row.name)}</h2><p>${escapeHTML(row.description)}</p></a>`).join("");
+      links.innerHTML = rows.map(row => earlyLink(row.ref, row.name, row.description, row.label)).join("");
     }).catch(() => { firstEntries = null; });
   }
   $("#results-search").addEventListener("input", showEarlyMatches);
@@ -187,6 +212,8 @@ window.AtlasHome = (() => {
     $('[data-mobile-nav="home"]').setAttribute("aria-current", "page");
     $("#all-start").hidden = true;
     if (cancel) {
+      delete $("#all-start").dataset.term;
+      $("#all-start nav").replaceChildren();
       $("#results-bar").hidden = true;
       $("#results-search").value = "";
     }
