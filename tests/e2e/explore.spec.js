@@ -224,21 +224,28 @@ for (const theme of ["light", "dark"]) {
       if (request.url().includes("/app/detail/")) details.push(request.url());
     });
     await page.emulateMedia({ colorScheme: theme });
-    await page.goto("/?view=explore", { waitUntil: "networkidle" });
+    await page.goto("/?view=explore");
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(page.locator(".access-matrix")).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready);
       const main = await page.locator("main").boundingBox();
       const explore = await page.locator("#explore").boundingBox();
       expect(explore.x).toBe(main.x);
       expect(explore.width).toBe(main.width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      for (const cell of await page.locator(".access-matrix a").all()) {
-        expect(await cell.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
-      }
+      // Measure all links in one browser call per viewport as the catalog grows.
+      const cells = await page.locator(".access-matrix a").evaluateAll(links => links.map(link => ({
+        href: link.getAttribute("href"),
+        overflow: link.scrollWidth - link.clientWidth,
+      })));
+      expect(cells.length).toBeGreaterThan(0);
+      expect(cells.filter(cell => cell.overflow > 0), `Overflowing links at ${width}px`).toEqual([]);
       if (width < 400) {
         const scroll = page.locator(".runtime-matrix-scroll");
         await scroll.focus();
+        // The same scroll region survives both phone widths.
+        await scroll.evaluate(element => { element.scrollLeft = 0; });
         await page.keyboard.press("ArrowRight");
         await expect.poll(() => scroll.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
       }
@@ -253,7 +260,7 @@ for (const theme of ["light", "dark"]) {
     await expect(page.locator(".explore-method")).toContainText("not market share");
     expect(external).toEqual([]);
     expect(details).toEqual([]);
-});
+  });
 }
 
 test("runtime matrix cells match reviewed traits in every feature group", async ({ page }) => {
