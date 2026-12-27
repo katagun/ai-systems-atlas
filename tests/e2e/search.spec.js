@@ -715,7 +715,10 @@ test("an empty result spans the grid, at a readable measure", async ({ page }) =
     await page.setViewportSize({ width, height });
     await searchAll(page, "Zyxwvut Frobnicator");
     const empty = page.locator("#all-directory-grid .empty-search");
-    await expect(empty).toBeVisible();
+    // The exclusions response replaces the first empty panel. Only the
+    // final panel offers this unmatched query for review.
+    await expect(empty.getByRole("link", { name: "Suggest it for review" })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     const { box, grid, column } = await empty.evaluate(element => ({
       box: element.getBoundingClientRect().width,
       grid: element.parentElement.getBoundingClientRect().width,

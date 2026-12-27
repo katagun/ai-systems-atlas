@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { openCollection, openView, searchAll } = require("./helpers/landing");
 const { expectTouchTargets } = require("./helpers/layout");
+const { hold } = require("./helpers/requests");
 const { clearControl, searchBox } = require("./helpers/results");
 
 for (const theme of ["light", "dark"]) {
@@ -102,21 +103,32 @@ test("mobile overlays and the page footer remain above the bottom navigation", a
 
 test("the dock steps aside for a keyboard-sized viewport change while searching", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  // Keep the first tap and resize in the editable preview until we have
+  // checked the dock, then hand the focused field to the full catalog.
+  const release = await hold(page, "**/app-core.js*");
   await page.goto("/");
   await searchAll(page, "Ollama");
+  const dock = page.locator("#mobile-nav");
+  const search = searchBox(page, "all");
+  await expect(search).toBeFocused();
+  await expect(dock).toBeVisible();
   // Chromium desktop cannot summon an OS keyboard; exercise the browser
   // viewport signal that the app listens for, including restoration.
   await page.evaluate(() => {
     Object.defineProperty(window.visualViewport, "height", { configurable: true, value: 450 });
     window.visualViewport.dispatchEvent(new Event("resize"));
   });
-  await expect(page.locator("#mobile-nav")).toBeHidden();
-  await expect(searchBox(page, "all")).toBeFocused();
+  await expect(dock).toBeHidden();
+  await expect(search).toBeFocused();
+  release();
+  await expect(page.locator("#all-directory-panel")).toBeVisible();
+  await expect(dock).toBeHidden();
+  await expect(search).toBeFocused();
   await page.evaluate(() => {
     delete window.visualViewport.height;
     window.visualViewport.dispatchEvent(new Event("resize"));
   });
-  await expect(page.locator("#mobile-nav")).toBeVisible();
+  await expect(dock).toBeVisible();
 });
 
 // #478's phone behaviour, on Task 3's controls (ruling R-T3-13): the

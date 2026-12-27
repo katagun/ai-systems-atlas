@@ -155,14 +155,28 @@ test("a state dot survives the strip's repaints while it still applies", async (
 });
 
 test("typing repaints once the reader pauses", async ({ page }) => {
+  const start = Date.now();
+  await page.clock.install({ time: start });
   await page.goto("/?collection=systems");
   await expect(page.locator("#project-grid .project-card").first()).toBeVisible();
+  // Let startup run normally, then control the gaps between real key events.
+  // A busy worker can otherwise turn a 20 ms gap into a genuine pause.
+  await page.clock.pauseAt(start + 60_000);
   await page.evaluate(() => {
     window.urlWrites = 0;
     const replace = history.replaceState.bind(history);
     history.replaceState = (...args) => { window.urlWrites += 1; return replace(...args); };
   });
-  await searchBox(page).pressSequentially("memory", { delay: 20 });
+  const input = searchBox(page);
+  for (const key of "memory") {
+    await page.clock.runFor(20);
+    await input.press(key);
+  }
+  // The 150 ms pause is measured from the last keystroke.
+  await page.clock.runFor(149);
+  await expect(page.locator("#systems-directory-panel")).toHaveAttribute("aria-busy", "true");
+  expect(await page.evaluate(() => window.urlWrites)).toBe(0);
+  await page.clock.runFor(1);
   await settled(page);
   await expect(page).toHaveURL(/q=memory/);
   expect(await page.evaluate(() => window.urlWrites)).toBeLessThanOrEqual(2);

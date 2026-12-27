@@ -4884,16 +4884,6 @@ function initMobileNavigation() {
     activateView(button.dataset.mobileView);
     document.getElementById($(".view.is-active").getAttribute("aria-labelledby"))?.focus({ preventScroll: true });
   });
-  // Mobile browsers resize their visual viewport for the keyboard. Hide the
-  // dock only while editing and zoom is unchanged, so it cannot float over keys.
-  const viewport = window.visualViewport;
-  const syncKeyboard = () => {
-    const editing = document.activeElement?.matches("input, textarea, select");
-    document.body.classList.toggle("mobile-keyboard", Boolean(editing && viewport && viewport.scale === 1 && window.innerHeight - viewport.height > 120));
-  };
-  viewport?.addEventListener("resize", syncKeyboard);
-  document.addEventListener("focusin", syncKeyboard);
-  document.addEventListener("focusout", () => requestAnimationFrame(syncKeyboard));
 }
 
 function bindEvents() {

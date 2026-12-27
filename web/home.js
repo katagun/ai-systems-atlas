@@ -87,6 +87,20 @@ window.AtlasHome = (() => {
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
   }
 
+  // Search can open the keyboard before the catalog loads. Keep these
+  // listeners across the handoff, even if the focused input never changes.
+  function bindMobileKeyboard() {
+    const viewport = window.visualViewport;
+    const syncKeyboard = () => {
+      const editing = document.activeElement?.matches("input, textarea, select");
+      document.body.classList.toggle("mobile-keyboard", Boolean(editing && viewport && viewport.scale === 1 && window.innerHeight - viewport.height > 120));
+    };
+    viewport?.addEventListener("resize", syncKeyboard);
+    document.addEventListener("focusin", syncKeyboard);
+    document.addEventListener("focusout", () => requestAnimationFrame(syncKeyboard));
+    syncKeyboard();
+  }
+
   // Docs groups the explanatory views so the primary row stays on the catalog
   // loop. It is a plain menu: toggle on click, close on Escape, outside click,
   // or selection, with focus returned to the button on Escape.
@@ -442,6 +456,7 @@ window.AtlasHome = (() => {
     else if (inTools && mobile.matches) $('[data-mobile-nav="more"]').focus();
   }
   bindTheme();
+  bindMobileKeyboard();
   initDocsMenu();
   syncLayout();
   listen(mobile, "change", syncLayout);
