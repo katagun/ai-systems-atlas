@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { pressedEntry, viewTab } = require("./helpers/landing");
+const { hold } = require("./helpers/requests");
 const { closeRecord, expectFilter, recordHeading, recordView, search } = require("./helpers/results");
 
 test("opening a record writes a shareable URL, survives reload, and closes on back", async ({ page }) => {
@@ -20,6 +21,45 @@ test("opening a record writes a shareable URL, survives reload, and closes on ba
   await expect(recordView(page, "system")).toBeHidden();
   await expect(page).not.toHaveURL(/record=/);
   await expect(page).toHaveURL(/collection=systems/);
+});
+
+test("the record name and actions stay visible while reading evidence on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const release = await hold(page, "**/app/detail/system/claude-code.json*");
+  await page.goto("/?record=system:claude-code");
+  const view = recordView(page, "system");
+  await expect(view).toHaveAccessibleName("Claude Code");
+  const evidence = view.locator(".license-evidence");
+  await evidence.locator("summary").click();
+  const source = evidence.getByRole("link").first();
+  await source.focus();
+  release();
+  await expect(view).toContainText("Product boundary");
+  await expect(source).toBeFocused();
+  await view.locator(".dialog-body").evaluate(body => { body.scrollTop = body.scrollHeight; });
+  await expect(recordHeading(page, "system")).toBeInViewport();
+  await expect(view.getByRole("button", { name: "Copy link" })).toBeInViewport();
+  await expect(view.getByRole("button", { name: "Close", exact: true })).toBeInViewport();
+});
+
+test("a phone comparison names each value and wraps a second pair below the first", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/?collection=systems&family=agent_system&compare=system:aider,claude-code,cline,kilo-code");
+  const view = page.getByRole("dialog", { name: "Compare 4 choices" });
+  const row = view.getByRole("row").filter({ hasText: "Overall score" });
+  await expect(row).toBeVisible();
+  const values = await row.getByRole("cell").evaluateAll(cells => cells.map(cell => ({
+    label: getComputedStyle(cell, "::before").content,
+    top: cell.getBoundingClientRect().top,
+  })));
+  expect(values).toHaveLength(4);
+  for (const [index, name] of ["Aider", "Claude Code", "Cline", "Kilo Code"].entries()) {
+    expect(values[index].label).toContain(name);
+  }
+  expect(values[0].top).toBe(values[1].top);
+  expect(values[2].top).toBeGreaterThan(values[0].top);
+  expect(values[2].top).toBe(values[3].top);
+  expect(await view.locator(".dialog-body").evaluate(body => body.scrollWidth - body.clientWidth)).toBe(0);
 });
 
 test("closing a record dialog removes the record parameter", async ({ page }) => {

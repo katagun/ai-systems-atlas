@@ -41,6 +41,7 @@
     </div>
     <nav class="tabs" aria-label="Primary navigation">
       <button class="tab is-active" data-tab="directory" aria-current="page">Catalog</button>
+      <button type="button" class="tab" data-browse-roles>By role</button>
       <button class="tab" data-tab="finder">Find your fit</button>
       <div class="docs-menu">
         <button class="tab docs-button" type="button" aria-expanded="false" aria-controls="docs-menu-list">Docs</button>
@@ -79,35 +80,50 @@
   <main id="main">
     <div id="load-status" class="notice" role="status" hidden></div>
     <section id="directory" class="view is-active" aria-labelledby="directory-title">
-      <p class="eyebrow door-kicker" id="hero-kicker">Systems, models, services, runtimes, packs, robots, labs, and specifications</p>
-      <h1 id="directory-title" class="door-title" tabindex="-1"><bdi id="directory-count">The</bdi> elements of <span>AI</span></h1>
+      <p class="visually-hidden" id="hero-kicker">Systems, models, services, runtimes, packs, robots, labs, and specifications</p>
+      <h1 id="directory-title" class="door-title" tabindex="-1">Find AI tools. <span>Know their terms.</span></h1>
       <div id="front-door" class="front-door">
-        <div class="front-door-copy">
-          <p class="hero-copy">Find your AI tools. Know their terms.<span class="desktop-explore-link"> <a href="?view=explore">Explore the data</a>.</span></p>
+        <div class="door-terrain" aria-hidden="true"></div>
+        <div class="door-actions">
+          <div class="door-search" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.4 15.4 6 6"/></svg>
+            <label><span class="visually-hidden">Search <span id="directory-count">the Atlas</span></span><input id="door-search" type="search" placeholder="Search the Atlas" aria-describedby="hero-kicker" autocomplete="off"></label>
+            <button type="button" id="door-submit" aria-label="Search everything"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <p id="name-preview" role="status" hidden></p>
+          <div class="door-links">
+            <button type="button" data-open-tab="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6Z"/></svg> Find by task →</button>
+            <button type="button" id="stage-elements-tab" aria-controls="stage-elements">Systems by role ↓</button>
+          </div>
         </div>
-        <label class="search-field door-search"><span>Search</span><input id="door-search" type="search" placeholder="Search everything in the Atlas" autocomplete="off"></label>
-        <p id="name-preview" role="status" hidden></p>
+        <nav id="collection-index" class="collection-index" aria-label="Collections">
+          <div class="collection-index-heading">
+            <h2>Browse collections</h2>
+            <div class="door-links">
+              <button type="button" id="door-categories" aria-controls="collection-tiles" aria-expanded="false">Show categories</button>
+              <div id="door-all"></div>
+            </div>
+          </div>
+          <div id="collection-tiles"></div>
+        </nav>
+        <nav class="stage-tabs door-links" aria-label="Catalog shortcuts">
+          <button type="button" data-open-stage="model">Latest reviewed models →</button>
+          <button type="button" data-open-stage="system">Recently reviewed systems →</button>
+          <button type="button" data-open-stage="lab">Labs →</button>
+          <button type="button" data-open-stage="robot">Robots →</button>
+          <a href="?view=explore">Explore the data →</a>
+        </nav>
+        <div id="stage-elements" data-stage-panel="elements">
+          <section id="elements" class="elements" aria-labelledby="elements-title">
+            <div class="elements-heading"><p id="elements-count"></p><h2 id="elements-title" tabindex="-1">Systems <em>by role</em></h2></div>
+            <nav id="element-family-tabs" class="element-family-tabs" aria-label="System families"></nav>
+            <div id="element-groups" class="element-groups"></div>
+          </section>
+        </div>
         <nav class="door-jobs" aria-label="Start from a job">
-          <p class="door-jobs-label">Start from a job</p>
+          <h2>Find by task</h2>
           <ul id="door-jobs" role="list"></ul>
         </nav>
-        <div class="tabs stage-tabs" role="tablist" aria-label="Catalog stage">
-          <button type="button" class="tab is-active" role="tab" id="stage-elements-tab" aria-selected="true" aria-controls="stage-elements">Elements</button>
-          <button type="button" class="tab" data-open-stage="model">Models</button>
-          <button type="button" class="tab" data-open-stage="system">Systems</button>
-          <button type="button" class="tab" data-open-stage="lab">Labs</button>
-          <button type="button" class="tab" data-open-stage="robot">Robots</button>
-        </div>
-        <div id="stage-elements" data-stage-panel="elements" role="tabpanel">
-        <section id="elements" class="elements" aria-labelledby="elements-title">
-          <div class="elements-heading"><h2 id="elements-title">Find a system by its role</h2><p id="elements-count"></p></div>
-          <nav id="element-family-tabs" class="element-family-tabs" aria-label="Elements families"></nav>
-          <div id="element-groups" class="element-groups"></div>
-          <p class="element-note">Active systems grouped by role. Organization marks preview the labs that build them; symbols and positions imply no rank or periodic law.</p>
-        </section>
-        </div>
-        <div class="elements-heading collection-index-heading"><h2>Browse every collection</h2><p>Models, services, runtimes, and other record types keep their own boundaries.</p></div>
-        <nav id="collection-index" class="collection-index" aria-label="Collections"></nav>
       </div>
       <section id="model-start" aria-labelledby="model-start-title" hidden>
         <h2 id="model-start-title"></h2>
@@ -116,7 +132,7 @@
       <nav id="scope-strip" class="scope-strip" aria-label="Directory collections" hidden></nav>
       <h2 id="all-heading">Everything</h2>
       <div id="results-bar" class="results-bar" hidden>
-        <label class="search-field results-search"><span class="visually-hidden">Search</span><input id="results-search" type="search" placeholder="Search systems, models, services, runtimes, packs, robots, labs, and specifications" autocomplete="off"><span class="search-count" aria-hidden="true"></span></label>
+        <label class="search-field results-search"><span class="visually-hidden">Search</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><input id="results-search" type="search" placeholder="Search systems, models, services, runtimes, packs, robots, labs, and specifications" autocomplete="off"><span class="search-count" aria-hidden="true"></span></label>
         <button id="filters-button" class="ghost-button filters-button" type="button" aria-haspopup="dialog" aria-controls="filter-sheet">Filters <span class="filters-count"></span></button>
         <div class="results-sort">
           <label id="sort-label" hidden><span class="visually-hidden">Sort</span><select id="sort-filter"></select></label>
@@ -208,16 +224,18 @@
               <label><span>License</span><select id="specification-license-filter"><option value="">All licenses</option></select></label>
               <label><span>Lab</span><select id="specification-lab-filter"><option value="">All labs</option></select></label>
             </div>
-            <div class="result-row"><p id="all-directory-result-count" class="result-count" aria-live="polite" tabindex="-1"></p><span id="search-progress" role="status" hidden></span></div>
-            <p class="scope-note" data-scope-note="all">The whole directory in one list: A–Z, or best match first while you search. Scores stay hidden here, since a score only compares like with like. Choose a collection for its own filters, and its scores where it has them. <button data-open-tab="taxonomy">How comparisons work →</button></p>
-            <p class="scope-note" data-scope-note="systems" hidden><span data-family-score="needed">Choose one family to compare editorial scores. </span><span data-family-score="ready" hidden>Scores compare systems in this family. </span>All-family browsing is unscored. <button data-open-tab="taxonomy">How comparisons work →</button></p>
-            <p class="scope-note" data-scope-note="inference" hidden>Scores compare stable service operations across types. Filter for workload fit before treating overall as a shortlist. <button data-open-tab="taxonomy">How scoring works →</button></p>
-            <p class="scope-note" data-scope-note="runtimes" hidden>Scores compare documented execution capability on hardware you operate. They exclude throughput, latency, and benchmark rank, so filter for hardware and format fit first. <button data-open-tab="taxonomy">How scoring works →</button></p>
-            <p class="scope-note" data-scope-note="packs" hidden>Browse agent packs and systems that install into a host. Pack records describe what they install and where. A host-installed system owns durable state or uses its own code to enforce or perform work. This view hides scores. <button data-open-tab="taxonomy">How packs are classified →</button></p>
-            <p class="scope-note" data-scope-note="robots" hidden>Robots are listed for what their makers document: the models they name or the way they let you run your own, the hardware, how to get one, and the terms. The Atlas does not test robots, so nothing here is scored or compared. <button data-open-tab="taxonomy">How robots are classified →</button></p>
-            <p class="scope-note" data-scope-note="models" hidden><span id="models-kicker" class="scope-note-facts">models.dev source catalog and Atlas reviews</span> Artifact licensing describes reviewed release artifacts and mandatory terms, not training code or training data openness. Imported source records have no Atlas score. Reviewed scores compare access and deployability only; they exclude output quality, benchmarks, parameter count, current price, latency, and throughput. <button data-open-tab="taxonomy">How scoring works →</button></p>
-            <p class="scope-note" data-scope-note="labs" hidden><span id="labs-kicker" class="scope-note-facts">The organizations behind the models</span> A lab is listed once the Atlas has reviewed a model release, a system, or a robot it made, or once it says on its own pages that it is building frontier models. Releases keeps a lab with at least one reviewed release distributed that way; each release keeps its own licence and score in Models. <button data-open-tab="taxonomy">How labs are classified →</button></p>
-            <p class="scope-note" data-scope-note="specifications" hidden><span id="specifications-kicker" class="scope-note-facts">Interoperability artifacts</span> Unscored protocols, schemas, conventions, and formats, classified by what they standardize.</p>
+            <div class="result-row"><p id="all-directory-result-count" class="result-count" aria-live="polite" tabindex="-1"></p><span id="search-progress" role="status" hidden></span><button id="scope-info" type="button" class="link-button" aria-expanded="false" aria-controls="scope-notes">About</button></div>
+            <div id="scope-notes">
+              <p class="scope-note" data-scope-note="all">The whole directory in one list: A–Z, or best match first while you search. Scores stay hidden here, since a score only compares like with like. Choose a collection for its own filters, and its scores where it has them. <button data-open-tab="taxonomy">How comparisons work →</button></p>
+              <p class="scope-note" data-scope-note="systems" hidden><span data-family-score="needed">Choose one family to compare editorial scores. </span><span data-family-score="ready" hidden>Scores compare systems in this family. </span>All-family browsing is unscored. <button data-open-tab="taxonomy">How comparisons work →</button></p>
+              <p class="scope-note" data-scope-note="inference" hidden>Scores compare stable service operations across types. Filter for workload fit before treating overall as a shortlist. <button data-open-tab="taxonomy">How scoring works →</button></p>
+              <p class="scope-note" data-scope-note="runtimes" hidden>Scores compare documented execution capability on hardware you operate. They exclude throughput, latency, and benchmark rank, so filter for hardware and format fit first. <button data-open-tab="taxonomy">How scoring works →</button></p>
+              <p class="scope-note" data-scope-note="packs" hidden>Browse agent packs and systems that install into a host. Pack records describe what they install and where. A host-installed system owns durable state or uses its own code to enforce or perform work. This view hides scores. <button data-open-tab="taxonomy">How packs are classified →</button></p>
+              <p class="scope-note" data-scope-note="robots" hidden>Robots are listed for what their makers document: the models they name or the way they let you run your own, the hardware, how to get one, and the terms. The Atlas does not test robots, so nothing here is scored or compared. <button data-open-tab="taxonomy">How robots are classified →</button></p>
+              <p class="scope-note" data-scope-note="models" hidden><span id="models-kicker" class="scope-note-facts">models.dev source catalog and Atlas reviews</span> Artifact licensing describes reviewed release artifacts and mandatory terms, not training code or training data openness. Imported source records have no Atlas score. Reviewed scores compare access and deployability only; they exclude output quality, benchmarks, parameter count, current price, latency, and throughput. <button data-open-tab="taxonomy">How scoring works →</button></p>
+              <p class="scope-note" data-scope-note="labs" hidden><span id="labs-kicker" class="scope-note-facts">The organizations behind the models</span> A lab is listed once the Atlas has reviewed a model release, a system, or a robot it made, or once it says on its own pages that it is building frontier models. Releases keeps a lab with at least one reviewed release distributed that way; each release keeps its own licence and score in Models. <button data-open-tab="taxonomy">How labs are classified →</button></p>
+              <p class="scope-note" data-scope-note="specifications" hidden><span id="specifications-kicker" class="scope-note-facts">Interoperability artifacts</span> Unscored protocols, schemas, conventions, and formats, classified by what they standardize.</p>
+            </div>
             <div class="job-hint" id="job-hint" data-job-hint="all" hidden></div>
             <section id="all-directory-grid" class="project-grid" aria-label="Reviewed systems, model releases, inference services, local runtimes, agent packs, robots, labs, and specifications"></section>
             <nav id="all-directory-pager" class="pager" aria-label="All-directory pagination"></nav>
@@ -298,7 +316,7 @@
 
     <section id="finder" class="view" aria-labelledby="finder-title">
       <div class="section-heading finder-heading">
-        <p class="eyebrow">Counted, ranked, reviewed</p>
+        <p class="eyebrow">Finder</p>
         <h1 id="finder-title" tabindex="-1">Find your fit</h1>
         <p id="finder-status">Every job carries a count. Choose one to see its three strongest reviewed matches.</p>
       </div>
@@ -426,14 +444,20 @@
     </section>
   </main>
 
-  <dialog id="record-dialog">
-    <button class="dialog-close" aria-label="Close">×</button>
-    <div id="record-dialog-content"></div>
+  <dialog id="record-dialog" aria-labelledby="record-title">
+    <div id="record-dialog-content" class="dialog-frame">
+      <div class="dialog-bar">
+        <h1 id="record-title"></h1>
+        <button type="button" class="ghost-button record-link" data-copy-record-link aria-description="Shares a preview page for this record">Copy link</button>
+        <button type="button" class="dialog-close" aria-label="Close" autofocus>×</button>
+        <span class="dialog-status record-link-status" data-record-link-status aria-live="polite"></span>
+      </div>
+      <div class="dialog-body"></div>
+    </div>
   </dialog>
 
   <aside id="comparison-tray" class="comparison-tray" aria-label="Comparison selection" hidden>
     <div class="comparison-tray-copy">
-      <p class="eyebrow">Scoped comparison</p>
       <strong id="comparison-tray-title"></strong>
       <span id="comparison-tray-items"></span>
       <small id="comparison-status" aria-live="polite"></small>
@@ -454,9 +478,16 @@
   </aside>
   <button id="badge-legend-chip" class="badge-legend-chip" type="button" aria-controls="badge-legend" aria-expanded="false" hidden>Key</button>
 
-  <dialog id="comparison-dialog" class="comparison-dialog">
-    <button class="dialog-close" aria-label="Close comparison">×</button>
-    <div id="comparison-dialog-content"></div>
+  <dialog id="comparison-dialog" class="comparison-dialog" aria-labelledby="comparison-title">
+    <div id="comparison-dialog-content" class="dialog-frame">
+      <div class="dialog-bar">
+        <h1 id="comparison-title"></h1>
+        <button type="button" id="comparison-copy-link" class="ghost-button" aria-label="Copy comparison link" aria-description="The current URL restores this exact comparison.">Copy link</button>
+        <button type="button" class="dialog-close" aria-label="Close comparison" autofocus>×</button>
+        <span id="comparison-copy-status" class="dialog-status comparison-copy-status" aria-live="polite"></span>
+      </div>
+      <div class="dialog-body"></div>
+    </div>
   </dialog>
 
   <dialog id="filter-sheet" class="filter-sheet" aria-labelledby="filter-sheet-title">
@@ -467,7 +498,7 @@
   </dialog>
 
   <footer><div class="footer-actions"><nav class="footer-nav" aria-label="Site map"><a href="./">Catalog</a><a href="?view=finder">Finder</a><a href="?view=explore">Explore</a><a href="?view=taxonomy">Concepts</a><a href="?view=api">Published data</a><a href="blog/">Blog</a></nav><a class="suggest-link" href="https://github.com/katagun/ai-systems-atlas/issues/new?template=system-suggestion.yml" target="_blank" rel="noreferrer">Suggest a system</a></div><span>Systems score within families. Reviewed models, inference services, and local runtimes each use a separate score; source imports and specifications are unscored.</span><span>Product marks identify their owners' products and imply no affiliation or endorsement.</span><span>Atlas-authored data is <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>; models.dev source metadata is MIT-attributed; site software is Apache-2.0.</span><span id="data-date"></span></footer>
-  <script type="application/json" id="data-versions">{"app-core.js":"BUILD","app.js":"BUILD","app/views/home.json":"BUILD","app/views/home-marks.json":"BUILD","app/views/lab-map.json":"BUILD","app/views/quick-search.json":"BUILD","app/views/lab-links.json":"BUILD","app/views/explore.json":"BUILD","projects.json":"BUILD","taxonomy.json":"BUILD","license-evidence.json":"BUILD","specifications.json":"BUILD","inference-services.json":"BUILD","local-runtimes.json":"BUILD","models.json":"BUILD","models-dev.json":"BUILD","logos.json":"BUILD","exclusions.json":"BUILD","app/systems.json":"BUILD","app/inference.json":"BUILD","app/runtimes.json":"BUILD","app/specifications.json":"BUILD","app/models.json":"BUILD","app/packs.json":"BUILD","app/labs.json":"BUILD","app/robots.json":"BUILD","app/model-source-details.json":"BUILD","app/views/all-start.json":"BUILD","app/views/model-start.json":"BUILD","app/views/model-descriptions.json":"BUILD","app/views/model-marks.json":"BUILD","app/search/systems.json":"BUILD","app/search/inference.json":"BUILD","app/search/runtimes.json":"BUILD","app/search/specifications.json":"BUILD","app/search/models.json":"BUILD","app/search/packs.json":"BUILD","app/search/labs.json":"BUILD","app/search/robots.json":"BUILD","app/detail":"BUILD"}</script>
+  <script type="application/json" id="data-versions">{"app-core.js":"BUILD","app.js":"BUILD","catalog.css":"BUILD","app/views/home.json":"BUILD","app/views/home-marks.json":"BUILD","app/views/lab-map.json":"BUILD","app/views/quick-search.json":"BUILD","app/views/lab-links.json":"BUILD","app/views/explore.json":"BUILD","projects.json":"BUILD","taxonomy.json":"BUILD","license-evidence.json":"BUILD","specifications.json":"BUILD","inference-services.json":"BUILD","local-runtimes.json":"BUILD","models.json":"BUILD","models-dev.json":"BUILD","logos.json":"BUILD","exclusions.json":"BUILD","app/systems.json":"BUILD","app/inference.json":"BUILD","app/runtimes.json":"BUILD","app/specifications.json":"BUILD","app/models.json":"BUILD","app/packs.json":"BUILD","app/labs.json":"BUILD","app/robots.json":"BUILD","app/model-source-details.json":"BUILD","app/views/all-start.json":"BUILD","app/views/model-start.json":"BUILD","app/views/model-descriptions.json":"BUILD","app/views/model-marks.json":"BUILD","app/search/systems.json":"BUILD","app/search/inference.json":"BUILD","app/search/runtimes.json":"BUILD","app/search/specifications.json":"BUILD","app/search/models.json":"BUILD","app/search/packs.json":"BUILD","app/search/labs.json":"BUILD","app/search/robots.json":"BUILD","app/detail":"BUILD"}</script>
   <script src="home.js?v=BUILD" defer></script>
 </body>
 </html>

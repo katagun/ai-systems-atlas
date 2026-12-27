@@ -15,6 +15,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator("[data-tile]")).toHaveCount(9);
     expect(paths.filter(path => path.endsWith(".json")).sort()).toEqual(["/app/views/home-marks.json", "/app/views/home.json"]);
     expect(paths.filter(path => path.endsWith(".js"))).toEqual(["/home.js"]);
+    expect(paths).not.toContain("/catalog.css");
     expect(await page.locator("*").count()).toBeLessThan(1500);
     await expect(page.locator("#finder-content *, #system-deployment-content *, #model-access-content *")).toHaveCount(0);
   });
@@ -34,6 +35,7 @@ for (const [path, target, allowed] of [
     const paths = requests(page);
     await page.goto("/" + path);
     await expect(page.locator(target).first()).toBeVisible();
+    expect(paths.filter(p => p === "/catalog.css")).toHaveLength(1);
     expect(paths.filter(p => /^\/app\/[^/]+\.json$/.test(p)).sort()).toEqual(allowed.map(k => `/app/${k}.json`).sort());
   });
 }
@@ -100,7 +102,7 @@ test("early typing previews names and hands the last query to full search", asyn
   await expect(page.locator("#name-preview")).toBeHidden();
 });
 
-for (const file of ["home.json", "app-core.js", "app.js", "taxonomy.json"]) {
+for (const file of ["home.json", "catalog.css", "app-core.js", "app.js", "taxonomy.json"]) {
   test(`the page can retry ${file} without reloading`, async ({ page }) => {
     // Firefox can request the script again after a preload fails. Keep
     // the resource offline until the reader actually sees the retry action.

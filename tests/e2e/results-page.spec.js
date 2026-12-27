@@ -269,13 +269,51 @@ test("each collection's score rule sits in its scope note under its result count
   await expect(page.locator(".collection-panel .section-heading, .collection-panel .filter-guidance")).toHaveCount(0);
 });
 
-test("on a phone the unpressed family entries hide their counts but keep them in their names", async ({ page }) => {
+test("on a phone the family switcher labels every family with its count and tracks the active family", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/?collection=systems");
+  await page.locator(".family-caption").click();
   const memory = familyEntry(page, "memory_system");
-  await expect(memory.locator("strong")).toHaveCSS("position", "absolute");
+  await expect(memory.locator("strong")).toBeVisible();
   await expect(memory).toHaveAccessibleName(/Memory\s*\d+/);
+  await memory.click();
+  await expect(page.locator(".family-caption")).toHaveAccessibleName(/^Memory \d+/);
+  await expect(page).toHaveURL(/family=memory_system/);
   await expect(pressedEntry(page)).toHaveAccessibleName(/^Systems\s*\d+/);
+});
+
+test("list views keep selection and scoped scores on screen, with keyboard removal from the tray", async ({ page }) => {
+  await page.goto("/?collection=systems&family=agent_system&role=coding_agent&sort=name&layout=list");
+  const grid = page.locator("#project-grid.is-list");
+  const first = grid.locator("tbody tr").first();
+  const compare = first.locator(".compare-toggle");
+  await expect(compare).toBeVisible();
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(compare).toBeInViewport({ ratio: 1 });
+    await expect(first.locator(".score-cell")).toBeInViewport({ ratio: 1 });
+    await expect(first.locator(".link-button")).toBeInViewport({ ratio: 1 });
+    expect(await grid.evaluate(el => el.scrollWidth - el.clientWidth), `${width}: no horizontal scroll`).toBe(0);
+    if (width >= 768) await expect(first.locator("td:visible")).toHaveCount(8);
+  }
+  await page.locator("#scope-info").click();
+  await expect(page.locator('[data-scope-note="systems"]')).toBeVisible();
+  await page.locator("#scope-info").click();
+  await compare.click();
+  await grid.locator(".compare-toggle").nth(1).click();
+  await expect(page.locator("#comparison-open")).toBeEnabled();
+  const tray = page.locator("#comparison-tray");
+  const bottom = await tray.evaluate(el => el.getBoundingClientRect().bottom);
+  expect(bottom).toBeLessThanOrEqual((await page.locator("#mobile-nav").boundingBox()).y);
+  const chip = tray.locator("[data-unselect]").first();
+  await chip.press("Enter");
+  await expect(chip).toBeFocused();
+  await expect(compare).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#comparison-open")).toBeDisabled();
+  await chip.press("Enter");
+  await expect(tray).toBeHidden();
+  await expect(page.locator("#result-count")).toBeFocused();
+  await expect(page).not.toHaveURL(/compare=/);
 });
 
 test("the rail lists Systems' filters with Role first, and a count equals what choosing it lists", async ({ page }) => {
@@ -800,12 +838,12 @@ function expectWholeRings(rings, where) {
   }
 }
 
-test("a focused control's whole ring shows in the rail, which still lines up with the bar", async ({ page }) => {
+test("a focused control's whole ring shows in the rail, which lines up with Collections", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=systems");
   await expect(page.locator("#filter-rail .filter-group").first()).toBeVisible();
-  const [bar, value] = await page.evaluate(() => ["#results-search", "#filter-rail .filter-option input"].map(selector => document.querySelector(selector).getBoundingClientRect().left));
-  expect(value, "the rail's values start where the search box does").toBeCloseTo(bar, 0);
+  const [nav, rail] = await page.evaluate(() => [".scope-row", "#filter-rail"].map(selector => document.querySelector(selector).getBoundingClientRect().left));
+  expect(rail, "the rail starts where Collections does").toBeCloseTo(nav, 0);
   await searchBox(page).focus();
   const rings = await walkRings(page, "#filter-rail");
   expect(rings[0].name, "the walk starts at the skip button").toBe("Skip to results");

@@ -1372,7 +1372,7 @@ test("theme preference cycles system, light, dark and recovers from unknown valu
 // blocks must define the same tokens with the same values so the OS
 // preference and an explicit choice can never drift apart.
 function stylesheetBlocks() {
-  const css = fs.readFileSync(path.join(__dirname, "..", "web", "styles.css"), "utf8");
+  const css = ["styles.css", "catalog.css"].map(name => fs.readFileSync(path.join(__dirname, "..", "web", name), "utf8")).join("\n");
   const tokens = text => Object.fromEntries([...text.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(match => [match[1], match[2].trim()]));
   const light = tokens(css.match(/^:root \{([\s\S]*?)^\}/m)[1]);
   const osDark = tokens(css.match(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\) \{([\s\S]*?)\}\s*\}/)[1]);
@@ -2248,16 +2248,12 @@ test("the All intro promises scores only where a collection has them", () => {
   assert.match(indexHTML(), /Choose a collection for its own filters, and its scores where it has them\./);
 });
 
-// The count in the headline arrives with the boot payloads (renderStats), so the
-// markup the page ships must read as a sentence without it. The line above the
-// headline names the kinds and carries no number, so the count is shown once. The
-// headline's markup is compared whole, not stripped of its tags: the element
-// renderStats fills holds "The" until the count arrives.
-test("the front door's headline reads without its count and the kicker above it holds no number", () => {
+test("the front door works before its record count arrives and names every search scope", () => {
   const html = indexHTML();
   const heading = html.match(/<h1 id="directory-title"[^>]*>([\s\S]*?)<\/h1>/);
   assert.ok(heading, "index.html has the Directory heading");
-  assert.equal(heading[1], '<bdi id="directory-count">The</bdi> elements of <span>AI</span>');
+  assert.equal(heading[1], 'Find AI tools. <span>Know their terms.</span>');
+  assert.match(html, /id="door-search"[^>]+placeholder="Search the Atlas"[^>]+aria-describedby="hero-kicker"/);
   const kicker = html.match(/<p[^>]*id="hero-kicker"[^>]*>([\s\S]*?)<\/p>/);
   assert.ok(kicker, "index.html has the hero kicker");
   assert.doesNotMatch(kicker[1], /\d/);
