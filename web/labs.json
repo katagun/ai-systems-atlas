@@ -7112,6 +7112,551 @@
       "verified_at": "2026-12-27",
       "admission_basis": "reviewed_release",
       "display_order": 1290
+    },
+    {
+      "id": "lab-particle-ai",
+      "name": "Particle AI",
+      "url": "https://particle.ai/",
+      "description": "Particle AI operates an inference platform and trains coding models for developers building agents. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Unmetered Machines, Inc. operates the service under the Particle AI name. The San Francisco team adapts DeepSeek checkpoints and serves its own Particle-1 alongside third-party models.",
+      "catalog_names": [
+        "Particle AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.particle.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://particle.ai/blog/all"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "San Francisco team and inference work",
+          "url": "https://particle.ai/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator",
+          "url": "https://particle.ai/legal/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted model catalog",
+          "url": "https://docs.particle.ai/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://particle.ai/blog/all",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1300
+    },
+    {
+      "id": "lab-turion-ai",
+      "name": "Turion AI",
+      "url": "https://turion.ai/",
+      "description": "Turion AI builds decision and extraction models and offers a workspace where teams can train models on their own examples. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "lt",
+      "organization_note": "The team is based in Kaunas, Lithuania. Ten More UAB provides the Turion platform, where the team trains and serves Turion Jev and Turion Extract.",
+      "catalog_names": [
+        "Turion AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://turion.ai/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://turion.ai/blog/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/turion-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/turion-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Team and location",
+          "url": "https://turion.ai/about/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Company providing Turion",
+          "url": "https://turion.ai/legal/tos/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Turion models and hosted access",
+          "url": "https://turion.ai/models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Turion blog",
+          "url": "https://turion.ai/blog/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Turion AI code",
+          "url": "https://github.com/turion-ai",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Turion AI checkpoints",
+          "url": "https://huggingface.co/turion-ai",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1310
+    },
+    {
+      "id": "lab-elorian",
+      "name": "Elorian",
+      "url": "https://elorian.ai/",
+      "description": "Elorian develops models that answer questions about images and video by examining visual details over several reasoning steps. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Elorian AI, Inc. lists its address in Palo Alto, California. The team publishes its visual reasoning research under the Elorian name and operates the API and chat service for Glimpse.",
+      "catalog_names": [
+        "Elorian"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://elorian.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://elorian.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Elorian AI, Inc. and its Palo Alto address",
+          "url": "https://platform.elorian.ai/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Glimpse on the Elorian platform",
+          "url": "https://elorian.ai/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Research and release announcements",
+          "url": "https://elorian.ai/blog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Glimpse development and access",
+          "url": "https://elorian.ai/blog/introducing-glimpse",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1320
+    },
+    {
+      "id": "lab-respan",
+      "name": "Respan",
+      "url": "https://www.respan.ai/",
+      "description": "Respan trains models for decisions and video analysis and runs a gateway that serves those models alongside other developers’ releases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Keywords AI Inc. does business as Respan. The team started with a routing API at the University of Illinois, began training the Span series and now has its headquarters in the San Francisco Bay Area.",
+      "catalog_names": [
+        "Respan"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.respan.ai/models/pricing"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.respan.ai/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/respanai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/respanai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company origins, headquarters and model development",
+          "url": "https://www.respan.ai/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Respan service operator",
+          "url": "https://www.respan.ai/legal/terms-of-use",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Span model catalog",
+          "url": "https://www.respan.ai/models/pricing",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://www.respan.ai/blog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Respan code",
+          "url": "https://github.com/respanai",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Respan weights",
+          "url": "https://huggingface.co/respanai",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1330
+    },
+    {
+      "id": "lab-gradium",
+      "name": "Gradium",
+      "url": "https://gradium.ai/",
+      "description": "Gradium builds speech recognition and synthesis models for real-time applications, including models that run on local devices. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Gradium develops the models and operates the Studio application and API. Its service agreement identifies Gradium as a French company with a registered office in Paris.",
+      "catalog_names": [
+        "Gradium"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://gradium.ai/blog"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.gradium.ai/guides/release-notes"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/gradium-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/gradium"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Voice research and model development",
+          "url": "https://gradium.ai/about/who-we-are",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Operating company and registered office",
+          "url": "https://gradium.ai/terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Products and deployment options",
+          "url": "https://gradium.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Research and launch announcements",
+          "url": "https://gradium.ai/blog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Voice model and API releases",
+          "url": "https://docs.gradium.ai/guides/release-notes",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official SDK and model repositories",
+          "url": "https://github.com/gradium-ai",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Full-Duplex TTS development",
+          "url": "https://gradium.ai/blog/full-duplex-tts-dec-2026",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official Phonon model repositories",
+          "url": "https://huggingface.co/gradium",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "December on-device releases",
+          "url": "https://gradium.ai/blog/phonon-gets-smaller-dec-2026",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1340
+    },
+    {
+      "id": "lab-heygen",
+      "name": "HeyGen",
+      "url": "https://www.heygen.com/",
+      "description": "HeyGen develops avatar, speech and video models for creating and translating recorded presentations and other videos. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "HeyGen Technology Inc. identifies Los Angeles as its contact address. Its research group develops Avatar 6 and its voice model in house. The platform also serves other publishers’ models, which HeyGen lists separately.",
+      "catalog_names": [
+        "HeyGen"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.heygen.com/models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://www.heygen.com/docs/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.heygen.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company focus and offices",
+          "url": "https://www.heygen.com/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Operating entity, US establishment and contact address",
+          "url": "https://www.heygen.com/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "HeyGen and third-party models",
+          "url": "https://www.heygen.com/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Developer release notes",
+          "url": "https://www.heygen.com/docs/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Announcements and product releases",
+          "url": "https://www.heygen.com/blog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "In-house voice model",
+          "url": "https://www.heygen.com/docs/models/heygen-voice",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Avatar 6 research report",
+          "url": "https://www.heygen.com/research/avatar-6-model",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1350
+    },
+    {
+      "id": "lab-pipecat-labs",
+      "name": "Pipecat Labs",
+      "url": "https://www.pipecat.ai/labs",
+      "description": "Pipecat Labs trains language models for phone agents and publishes evaluations of how those agents handle conversations and tool calls. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The team behind Daily’s Pipecat framework publishes PhoneLLM under the pipecat-ai account. The Pipecat site names Daily, Inc. as maintainer and says the team is joining Deepgram. The lab lists no separate headquarters.",
+      "catalog_names": [
+        "Pipecat Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.pipecat.ai/labs"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/pipecat-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/pipecat-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research team and model releases",
+          "url": "https://www.pipecat.ai/labs",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Pipecat maintenance and the move to Deepgram",
+          "url": "https://www.pipecat.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "PhoneLLM model development",
+          "url": "https://www.pipecat.ai/labs/phonellm-alpha-2",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official model repositories",
+          "url": "https://huggingface.co/pipecat-ai",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Pipecat software and examples",
+          "url": "https://github.com/pipecat-ai",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1360,
+      "parent_organization": "Daily"
+    },
+    {
+      "id": "lab-mind-lab",
+      "name": "Mind Lab",
+      "url": "https://www.mindlab.im/",
+      "description": "Mind Lab develops the Macaron model family and operates Mint Recursive, a platform for training and serving AI models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "sg",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "Mind Lab"
+      ],
+      "systems": [],
+      "organization_note": "Mind Lab publishes Macaron and identifies Mint Recursive as its training and inference platform. The service terms name MINDAI PTE. LTD. and give its registered office in Singapore. Alibaba Cloud lists the same company as the vendor of the MinT models.",
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://mint-doc.macaron.im/model-api/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.mindlab.im/updates"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization and training platform",
+          "url": "https://www.mindlab.im/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Macaron development and release",
+          "url": "https://www.mindlab.im/updates/introducing-macaron-v1-1-and-mint-recursive",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Updates from Mind Lab",
+          "url": "https://www.mindlab.im/updates",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted model catalog",
+          "url": "https://mint-doc.macaron.im/model-api/models/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Service provider and registered office",
+          "url": "https://mint-doc.macaron.im/concepts/legal/terms/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy policy and Singapore address",
+          "url": "https://mint-doc.macaron.im/concepts/legal/privacy/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Seller of the Macaron models",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260808192826147/20260808192826147.html",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "display_order": 1370,
+      "verified_at": "2026-12-27"
     }
   ],
   "updated_at": "2026-12-27"

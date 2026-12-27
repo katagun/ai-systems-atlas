@@ -16,10 +16,13 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
+from string import ascii_uppercase
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -434,6 +437,38 @@ def search_entry(collection: str, record: dict) -> str:
     return f"\t{' '.join(shared)}\t{suffix}" if shared else suffix
 
 
+def search_index(collection: str, records: list[dict]) -> dict:
+    """Share common words beyond gzip's 32 KiB sliding window.
+
+    Entries are lowercase, so uppercase runs can stand for whole words
+    without escaping. Keep every separator and leave record IDs untouched.
+    The smaller indexes save little or nothing after shipping a dictionary.
+    """
+    entries = {row["id"]: search_entry(collection, row) for row in records}
+    if collection not in {"models", "systems"}:
+        return entries
+
+    pattern = re.compile("[a-z]{3,}")
+    counts = Counter(
+        word for text in entries.values() for word in pattern.findall(text)
+    )
+    letters = ascii_uppercase
+    codes = [*letters, *(a + b for a in letters for b in letters)]
+    words = {
+        codes[i]: word
+        for i, (word, count) in enumerate(counts.most_common(len(codes)))
+        if count >= 4
+    }
+    encode = {word: code for code, word in words.items()}
+    return {
+        "words": words,
+        "entries": {
+            key: pattern.sub(lambda m: encode.get(m[0], m[0]), text)
+            for key, text in entries.items()
+        },
+    }
+
+
 RECENT_LIMIT = 3
 
 
@@ -547,7 +582,7 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
         if collection == "models":
             index_records = sorted(records, key=lambda r: (r["review_status"], r["id"]))
         payloads[f"app/search/{collection}.json"] = dumps(
-            {record["id"]: search_entry(collection, record) for record in index_records}
+            search_index(collection, index_records)
         )
 
         for record, entry in zip(records, entries, strict=True):

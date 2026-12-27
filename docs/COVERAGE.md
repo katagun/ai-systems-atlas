@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 655
+model_releases: 708
 models_dev_source_records: 1192
-model_candidates: 563
+model_candidates: 531
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 119 covering 655 releases
+labs: 127 covering 708 releases
 robots: 17
 ```
 
@@ -46,6 +46,12 @@ The block is the only place these counts are written down: a second copy is a se
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The fourth 2026-12-27 review added 53 releases and eight labs. The December releases include [HappyShrimp 2.0](https://help.aliyun.com/zh/model-studio/happyshrimp-guide), [Span-03](https://www.respan.ai/models/span-03) and [Gradium’s on-device speech models](https://docs.gradium.ai/guides/on-device-overview). The Phonon records carry the declared license and disclose the sign-in requirement. The download conditions behind that gate remain unverified.
+
+The owner confirmed separate records for [Macaron V1.1 Venti Max and Ultra](https://www.alibabacloud.com/help/en/model-studio/macaron-mindlab). [Alibaba Cloud](https://www.alibabacloud.com/help/en/model-studio/newly-released-models) added both IDs on December 25. Their published input formats, context limits and prices match. The owner also confirmed that [Solar Pro 4 Contributor](https://console.upstage.ai/docs/models/history) is a pricing and data-sharing option on Solar Pro 4.
+
+[HeyGen Voice Turbo](https://www.heygen.com/models/heygen-voice-1) is a faster route to Voice 1. [KT’s Mi:dm K 3.0 Pro](https://ax.kt.com/ax/solution/midm-k-3-0-pro) remains a lead pending review of its [service agreement](https://tokenfactory.kt.com/terms/service).
 
 The third 2026-12-27 review added 41 releases from 22 developers and seven labs. It includes [Guardian 1 Decider](https://docs.perplexity.ai/docs/decisions/guardian.md), [Nex-IC and Nex-IC-Flash](https://www.sii.edu.cn/2026/1221/c114a1489/page.htm) and two [Baidu](https://cloud.baidu.com/doc/qianfan-api/s/zmxea96va) [Wizshot releases](https://cloud.baidu.com/doc/qianfan-api/s/gmx2xotv0). The [GLM-5.4 weights](https://huggingface.co/zai-org/GLM-5.4) and their [license](https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/LICENSE) are now part of the existing review.
 

@@ -170,6 +170,36 @@
       "disposition": "excluded",
       "reason": "ScaleDown describes Toolcall Fast as the same function-calling model with a shorter input limit. The output is still a function call only, outside current Atlas model types. https://docs.scaledown.ai/api-reference/toolcall Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "elorian/glimpse",
+      "disposition": "excluded",
+      "reason": "Elorian lists glimpse as the current snapshot and alias of the October 16 release reviewed in model-elorian-labs-glimpse-1-0. https://platform.elorian.ai/docs/models-and-snapshots and https://elorian.ai/blog/introducing-glimpse Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "meta/muse-ember",
+      "disposition": "excluded",
+      "reason": "Meta lists versioned Muse Ember IDs 1.0 and 1.1. The unversioned name has no separate release identity. See model-meta-muse-ember-1-0 and model-meta-muse-ember-1-1. https://dev.meta.ai/docs/muse-ember Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "meta/muse-wonder",
+      "disposition": "excluded",
+      "reason": "Meta identifies the standard Muse Wonder release as muse-wonder-1.0, covered by model-meta-muse-wonder-1-0. The family name alone does not identify a separate release. https://dev.meta.ai/docs/muse-wonder Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "nvidia/switchyard",
+      "disposition": "excluded",
+      "reason": "NVIDIA describes NeMo Switchyard as a routing library that directs requests to other models. The library has no independent model release to review under this name. https://blogs.nvidia.com/blog/nemotron-lightning-switchyard-rtx-dgx/ and https://docs.nvidia.com/nemo/switchyard/dev/home Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "openrouter_id": "upstage/solar-pro-4-contributor",
+      "disposition": "excluded",
+      "reason": "Upstage says contributor mode serves solar-pro-4-260806, covered by model-upstage-solar-pro4. Opting into training on requests and responses changes the price and data terms while using the same model. https://console.upstage.ai/docs/models/history Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
     }
   ]
 }

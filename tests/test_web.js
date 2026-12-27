@@ -4,6 +4,7 @@ const { relative, sep } = require("node:path");
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
+const { decodeSearchIndex } = require("../web/app-core.js");
 const { MAX_CARD_BADGES, modelLicenseCategories, BADGE_FAMILIES, CARD_BADGES, CARD_BADGE_SETS, COLLECTIONS, FILTER_GROUPS, FINDER_DETAIL_KINDS, FINDER_DIRECTIONS, FINDER_DIRECTION_NAMES, FINDER_GOALS, FINDER_PRIORITIES, FLAG_FAMILY, INACTIVE_STATUSES, REVIEWED_FLAGS, SCOPE_URL_KEYS, SCOPE_URL_PARAMS, SEARCH_SYNONYMS, UNLISTED_MODEL_LABEL, badgeEmblem, badgeLegend, buildLabIndex, buildLabMembership, cardBadgeGlossary, cardBadges, cardFlags, collectionCategories, collectionCount, collectionEmblem, collectionHidden, collectionMatchCounts, collectionState, cycleThemePreference, datasetAttribute, directoryDefaults, directoryStageFromURL, editDistance, elementLabs, familyEmblem, familyMatchCounts, filterAndSortProjects, filterDirectoryEntries, filterGroupCounts, filterInferenceServices, filterLabs, filterLocalRuntimes, filterModels, filterPacks, filterRobots, filterScoredCollection, filterSpecifications, finderDirectionTotal, finderGoalEntries, finderGoalRecords, flagEmblemText, holdsPhrase, joinedLabs, labDeveloperSummary, labDistributionModes, labRelations, labsForRecord, markMonogramName, markRecordId, matchFinderGoal, matchesFamilyAndRoles, matchesFilterGroups, matchesProject, mergePackScopeEntries, modelAccessCombinations, modelAccessSummary, modelCardDeveloperLabel, modelMetadataAttribution, modelSourceLabel, modelsKickerText, moreFromLabSystems, normalizeSearchText, packShapedSystems, paginate, parseRecordReference, parseSearchQuery, parseViewAlias, parseViewId, predecessorSystems, priorityBoost, queryMatches, readScopeURLParams, recommendationReasons, recordMatch, relatedSystems, releaseDate, releasesNewestFirst, riskStatementView, scopeFromURL, scopeURLParams, scoreDimension, searchFields, searchWords, shareRecordPath, sourceNamespace, stemQueryWord, successorSystem, suggestNames, systemDeploymentSummary, systemElements, systemTraitCooccurrence, tokenHit, updateComparisonSelection } = require("../web/app-core.js");
 
 const projects = [
@@ -991,7 +992,7 @@ test("the systems scope writes the retrieval mode to the URL", () => {
 });
 
 test("the published systems index carries retrieval modes as searchable words", () => {
-  const index = readWebJSON("app/search/systems.json");
+  const index = decodeSearchIndex(readWebJSON("app/search/systems.json"));
   assert.match(index.llamaindex, /semantic_vector/);
   // The index holds the raw trait id; the tokenizer is what turns an
   // underscore into the space a reader's two-word query carries.
@@ -2483,7 +2484,7 @@ test("real-catalog probes: known names first and loose queries answered", () => 
     robot: nameOf("robot_form_factors", record.form_factor),
   })[kind] || "";
   const boot = name => readWebJSON(`app/${name}.json`);
-  const index = name => readWebJSON(`app/search/${name}.json`);
+  const index = name => decodeSearchIndex(readWebJSON(`app/search/${name}.json`));
   const indexes = {
     searchIndex: index("systems"), serviceSearchIndex: index("inference"), runtimeSearchIndex: index("runtimes"),
     modelSearchIndex: index("models"), packSearchIndex: index("packs"), robotSearchIndex: index("robots"),
@@ -3705,6 +3706,31 @@ test("Everything preview matches mixed browsing and stays within its compressed 
   const total = fs.readdirSync(path.join(webRoot, "app/search"))
     .reduce((sum, name) => sum + size("app/search/" + name), 0);
   assert.ok(total < 300 * 1024, "Combined editorial indexes exceed 300 KiB");
+});
+
+test("word tables preserve IDs, separators and phrases while model descriptions are unavailable", () => {
+  const row = { id: "words", name: "Atlas" };
+  const index = decodeSearchIndex({
+    words: { A: "name", B: "source", AA: "open" },
+    entries: { words: "\tA\tAA-B  2.0, 東京", entries: "B2" },
+  });
+  assert.deepEqual(index, { words: "\tname\topen-source  2.0, 東京", entries: "source2" });
+  for (const description of [undefined, "Open-source"]) {
+    const fields = searchFields("model", { ...row, description }, { index });
+    assert.equal(fields.text, "atlas open-source  2.0, 東京");
+    assert.ok(holdsPhrase(fields.text, parseSearchQuery("atlas open source")));
+  }
+  assert.deepEqual(decodeSearchIndex(index), index);
+});
+
+test("bad search payloads fail before an index can replace the card fallback", () => {
+  const legacy = { words: "plain TEXT", entries: "\tid\tprose" };
+  assert.deepEqual(decodeSearchIndex(legacy), legacy);
+  for (const payload of [null, [], { x: 1 }, { x: "\tbad prefix" },
+    { words: { A: "word", B: "INVALID" }, entries: { x: "A" } },
+    { words: {}, entries: { x: "Z" } }, { words: { A: 1 }, entries: { x: "A" } }]) {
+    assert.throws(() => decodeSearchIndex(payload));
+  }
 });
 
 test("compact indexes preserve phrases at the boundary between card and editorial text", () => {

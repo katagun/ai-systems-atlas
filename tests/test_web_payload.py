@@ -256,6 +256,8 @@ class WebPayloadTests(unittest.TestCase):
     def test_search_index_covers_every_record(self) -> None:
         for collection, name, key, _ in COLLECTIONS:
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
+            if isinstance(index.get("entries"), dict):
+                index = index["entries"]
             records = (
                 model_records(self.catalog)
                 if collection == "models"
@@ -440,10 +442,11 @@ class WebPayloadTests(unittest.TestCase):
                 ).lower()
 
         script = """
-        const {searchFields} = require("./web/app-core.js");
+        const {decodeSearchIndex, searchFields} = require("./web/app-core.js");
         const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
         const text = {};
-        for (const [kind, rows, index] of data) {
+        for (const [kind, rows, payload] of data) {
+          const index = decodeSearchIndex(payload);
           for (const row of rows) text[kind + ":" + row.id] = searchFields(kind, row, {index}).text;
         }
         process.stdout.write(JSON.stringify(text));

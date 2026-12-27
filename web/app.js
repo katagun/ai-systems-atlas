@@ -4046,12 +4046,8 @@ function loadSearchIndex(collection) {
     searchIndexRequests[collection] = Promise.all([
       loadJSON(`app/search/${collection}.json`),
       collection === "models" ? loadModelDescriptions() : null,
-    ]).then(([index]) => {
-      if (!index || typeof index !== "object" || Array.isArray(index)
-          || Object.values(index).some(text => typeof text !== "string" || (text.startsWith("\t") && !/^\t[a-z_ ]+\t/.test(text)))) {
-        throw new Error(`app/search/${collection}.json is not an index`);
-      }
-      searchIndexes[collection] = index;
+    ]).then(([payload]) => {
+      searchIndexes[collection] = AppCore.decodeSearchIndex(payload);
       searchIndexFailed.delete(collection);
     }).catch(() => { delete searchIndexRequests[collection]; searchIndexFailed.add(collection); });
   }
