@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 573
+model_releases: 614
 models_dev_source_records: 1192
-model_candidates: 638
+model_candidates: 594
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 108 covering 573 releases
+labs: 112 covering 614 releases
 robots: 17
 ```
 
@@ -46,6 +46,10 @@ The block is the only place these counts are written down: a second copy is a se
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The second 2026-12-27 review covered releases beyond Google, Anthropic and OpenAI. The owner confirmed separate records for [Seedance 2.6 and Flash](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-and-2-6) and the source-available classification of [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/001e8a39c5a0559a4da5683056bcc5547f0a2a18/LICENSE.md). The [DeepSeek API](https://api-docs.deepseek.com/quick_start/pricing) now serves the December 1214 update and [Tencent’s API](https://www.tencentcloud.com/announce/detail/101657) serves Hy4.1 Flash. Earlier checkpoints remain downloadable.
+
+[Affine-I-9B](https://affine.io/affine-i-9b.html) remains queued. The publisher describes a decentralized training network, and its [organization profile](https://huggingface.co/affine-sn120) identifies it as a community. Its status as a company or public research institution remains unverified. [Sourceful’s catalog](https://www.riverflow.ai/models) lists Riverflow 2.6 Pro. The 2.7 Pro candidate still needs a first-party release page.
 
 The 2026-12-27 review covers [Gemini Helium and the Live releases](https://aistudio.google.com/docs/changelog), [Claude Opus and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), and [OpenAI’s December releases](https://openai.com/products/release-notes/). Gemini Titanium, GPT-Ada and GPT-6.2 Cyber carry publisher-declared access terms because the full program agreements were unavailable. The owner spot-checked and accepted the classification of [raven-1](https://docs.langchain.com/langsmith/trajectory-model-llm-gateway) as a judgment model and the separate records for [Drex Max v2 and v2.5](https://console.nace.ai/docs/drex/reference/models).
 
