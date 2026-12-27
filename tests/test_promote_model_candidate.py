@@ -406,6 +406,23 @@ class PromoteModelCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(PromotionError, "already published"):
             build_gap_draft(self.root, taken)
 
+    def test_gap_review_reserves_both_ids_after_a_link_disappears(self) -> None:
+        twin = self.install_null_source_twin(model_id="model-acme-guessed-name")
+        source_id = self.candidate["source_id"]
+        apply_link(self.root, twin["id"], source_id, "2026-09-20")
+        write_json(self.root / "directory" / "models-dev.json", {"models": []})
+
+        for name in ("acme/guessed-name", source_id):
+            with (
+                self.subTest(name=name),
+                self.assertRaisesRegex(PromotionError, "already published"),
+            ):
+                build_gap_draft(self.root, name)
+        draft = self.gap_record()
+        draft["id"] = self.candidate["id"]
+        with self.assertRaisesRegex(PromotionError, "already published"):
+            preflight_promotion(self.root, draft)
+
     def test_complete_gap_review_passes_and_apply_leaves_the_queue_alone(self) -> None:
         queue_path = self.root / "directory" / "model-candidates.json"
         before = queue_path.read_bytes()
