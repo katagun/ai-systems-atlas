@@ -72,7 +72,8 @@ test("every scope's URL keys match its controls, and every control exists", asyn
   // them is never written, or always rejected on restore. `browseSort` is the
   // one key no control holds: it carries the sort from before a query, so it
   // belongs to exactly the scopes with a Sort.
-  await page.goto("/");
+  await page.goto("/?collection=systems");
+  await page.locator("#systems-directory-panel").waitFor();
   const problems = await page.evaluate(() => {
     // Both are page globals. SCOPE_CONTROLS is a top-level const in a classic
     // script, so the page reaches it by name, though window does not hold it.

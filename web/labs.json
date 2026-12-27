@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-05",
+  "verified_at": "2026-12-13",
   "labs": [
     {
       "id": "lab-agibot",
@@ -5250,7 +5250,920 @@
       ],
       "verified_at": "2026-12-05",
       "display_order": 1040
+    },
+    {
+      "id": "lab-sand-ai",
+      "name": "Sand AI",
+      "url": "https://sandai.cn/",
+      "description": "AI company that develops audiovisual generation models and publishes the MAGI family through hosted and downloadable releases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "sg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Sand AI develops the MAGI family under the Sand.ai name. The company’s global privacy policy identifies its headquarters in Singapore. Shanghai SandAI Technology Co., Ltd. operates the mainland Open Platform under the published mainland user agreement.",
+      "catalog_names": [
+        "Sand AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://platform.sandai.cn/docs/model-pricing/"
+        },
+        {
+          "kind": "news",
+          "url": "https://sandai.cn/research/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/SandAI-org"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/sand-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher profile and model-development identity",
+          "url": "https://sandai.cn/about-us/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Sand AI’s published Singapore headquarters",
+          "url": "https://sand.ai/privacy-policy/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Mainland Open Platform agreement identifying its operator",
+          "url": "https://sandai.cn/terms-of-service/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Mainland API model catalog",
+          "url": "https://platform.sandai.cn/docs/model-pricing/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher research and release index",
+          "url": "https://sandai.cn/research/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher code organization",
+          "url": "https://github.com/SandAI-org",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher weights organization",
+          "url": "https://huggingface.co/sand-ai",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "verified_at": "2026-12-06",
+      "display_order": 1050
+    },
+    {
+      "id": "lab-fish-audio",
+      "name": "Fish Audio",
+      "url": "https://fish.audio/",
+      "description": "AI company that develops speech synthesis and speech recognition models and serves them through its voice platform. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Hanabi AI Inc., a Delaware corporation doing business as Fish Audio, identifies itself as the service operator. Fish Audio’s own press release gives Palo Alto, California as its headquarters. Fish Audio publishes developer documentation and model research under the same name.",
+      "catalog_names": [
+        "Fish Audio"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.fish.audio/developer-guide/getting-started/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://fish.audio/blog/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/fishaudio"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/fishaudio"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Fish Audio’s company announcement and Palo Alto headquarters",
+          "url": "https://www.prnewswire.com/news-releases/fish-audio-raises-52m-in-seed-funding-after-turning-passion-project-into-one-of-voice-ais-fastest-growing-companies-302836233.html",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Terms identifying Hanabi AI Inc.",
+          "url": "https://fish.audio/terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Developer agreement identifying the API operator",
+          "url": "https://fish.audio/enterprise-terms/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Official API model catalog",
+          "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s S3 Pro release",
+          "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s Transcribe 2 release",
+          "url": "https://fish.audio/blog/fish-audio-transcribe-2/",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Release notes for the platform",
+          "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher’s model organization",
+          "url": "https://huggingface.co/fishaudio",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher code organization",
+          "url": "https://github.com/fishaudio",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "verified_at": "2026-12-06",
+      "display_order": 1060
+    },
+    {
+      "id": "lab-soket-ai",
+      "name": "Soket AI",
+      "url": "https://soket.ai/",
+      "description": "AI research and product company that develops multilingual language models through Project EKA. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Soket AI’s company profile gives its headquarters as Bengaluru, India and uses the Soket AI Labs name. Soket publishes EKA-1 as the first model in Project EKA through its soketlabs organization.",
+      "catalog_names": [
+        "Soket AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://soket.ai/project-eka"
+        },
+        {
+          "kind": "news",
+          "url": "https://soket.ai/news"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/soketlabs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/soketlabs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and Bengaluru headquarters",
+          "url": "https://soket.ai/about",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Project EKA model program",
+          "url": "https://soket.ai/project-eka",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "EKA-1 weights announcement",
+          "url": "https://soket.ai/news/eka-1-launch-and-seed-round",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher news site",
+          "url": "https://soket.ai/news",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher weights organization",
+          "url": "https://huggingface.co/soketlabs",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher code organization",
+          "url": "https://github.com/soketlabs",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "verified_at": "2026-12-06",
+      "display_order": 1070
+    },
+    {
+      "id": "lab-cloudflare",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com/",
+      "description": "Cloudflare develops Clef decision models and operates the Workers AI inference service and AI Gateway. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Cloudflare lists San Francisco as its headquarters. Its Cloudflare account publishes Clef weights, while Workers AI serves those models alongside releases from other developers.",
+      "catalog_names": [
+        "Cloudflare"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://developers.cloudflare.com/workers-ai/models/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Cloudflare"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company history and headquarters",
+          "url": "https://www.cloudflare.com/our-story/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Clef development and release",
+          "url": "https://blog.cloudflare.com/clef-decision-models/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Cloudflare weights",
+          "url": "https://huggingface.co/Cloudflare",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI inventory",
+          "url": "https://developers.cloudflare.com/workers-ai/models/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Workers AI and AI Gateway service terms",
+          "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1080
+    },
+    {
+      "id": "lab-ideogram",
+      "name": "Ideogram",
+      "url": "https://ideogram.ai/",
+      "description": "Ideogram develops image generation and editing models for its creative tools, developer API and downloadable releases. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ca",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Ideogram identifies Toronto as its headquarters and San Francisco as a second office. Its API agreement names Ideogram AI, Inc. and its 4.6 weights agreement names Ideogram, Inc.",
+      "catalog_names": [
+        "Ideogram"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://ideogram.ai/features/about/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ideogram-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ideogram-oss"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Headquarters, offices and model history",
+          "url": "https://ideogram.ai/features/about/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Developer agreement",
+          "url": "https://ideogram.ai/legal/api-tos/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights agreement",
+          "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Dev model and code",
+          "url": "https://ideogram.ai/models/4.6-dev/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights organization",
+          "url": "https://huggingface.co/ideogram-ai",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/ideogram-oss",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1090
+    },
+    {
+      "id": "lab-nanbeige",
+      "name": "Nanbeige LLM Lab",
+      "url": "https://huggingface.co/Nanbeige",
+      "description": "The language model research team at BOSS Zhipin develops Nanbeige checkpoints and publishes training and inference software. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Nanbeige identifies itself as a research team at BOSS Zhipin. The team’s model and code profiles give no separate headquarters for the lab.",
+      "catalog_names": [
+        "Nanbeige LLM Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Nanbeige"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Nanbeige"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research team, parent and model collections",
+          "url": "https://huggingface.co/Nanbeige",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Lab code organization",
+          "url": "https://github.com/Nanbeige",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "3B checkpoint and training method",
+          "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1100,
+      "parent_organization": "BOSS Zhipin"
+    },
+    {
+      "id": "lab-lightricks",
+      "name": "Lightricks",
+      "url": "https://www.lightricks.com/about",
+      "description": "Lightricks develops the LTX family of video models and builds creative tools for photo and video editing. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "il",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Lightricks publishes LTX weights and training software under its company name. Its privacy policy identifies Israel as the location of its headquarters.",
+      "catalog_names": [
+        "Lightricks"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Lightricks"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Lightricks"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.ltx.io/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://www.lightricks.com/about",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/Lightricks",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/Lightricks",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and legal entity",
+          "url": "https://static.lightricks.com/legal/privacy-policy.html",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted video model release notes",
+          "url": "https://docs.ltx.io/changelog",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1110
+    },
+    {
+      "id": "lab-zyphra",
+      "name": "Zyphra",
+      "url": "https://www.zyphra.com/",
+      "description": "Zyphra develops language and audio models and publishes research on training and serving them across hardware platforms. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Zyphra describes itself as based in San Francisco. The company publishes ZAYA, Zamba and Zonos through the same model organization.",
+      "catalog_names": [
+        "Zyphra"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Zyphra"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Zyphra"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://www.zyphra.com/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/Zyphra",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/Zyphra",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Company location and mission",
+          "url": "https://www.zyphra.com/careers",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "ZAYA diffusion research",
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1120
+    },
+    {
+      "id": "lab-lumine-research",
+      "name": "Lumine Research",
+      "url": "https://www.lumine2-ai.org/",
+      "description": "Lumine Research studies how vision-language models use screen images and prior observations to play games. It releases checkpoints, inference software and gameplay data. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The team identifies as a university group on its model profile. Its project and publication profiles give no separate headquarters for Lumine Research.",
+      "catalog_names": [
+        "Lumine Research"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/LumineResearch"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/LumineResearch"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://www.lumine2-ai.org/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/LumineResearch",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/LumineResearch",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Companion English checkpoint",
+          "url": "https://huggingface.co/LumineResearch/Lumine2-EN",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Research code and model scope",
+          "url": "https://github.com/LumineResearch/Lumine2",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1130
+    },
+    {
+      "id": "lab-ace-music",
+      "name": "ACE-Music",
+      "url": "https://acemusic.ai/acemusic-v1-flash/",
+      "description": "The ACE-Music team develops song generation models and releases local inference software for the Flash edition. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The model and code repositories use ACE-Music. TimeDomain, Inc. licenses the Flash release and operates ACE Music. Its terms list a registered office in Delaware.",
+      "catalog_names": [
+        "ACE-Music"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ACE-Music"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ACE-Music"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://acemusic.ai/acemusic-v1-flash/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/ACE-Music",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/ACE-Music",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and registered office",
+          "url": "https://acemusic.ai/terms/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Flash model licensor",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1140
+    },
+    {
+      "id": "lab-krafton",
+      "name": "KRAFTON",
+      "url": "https://krafton.ai/en/",
+      "description": "KRAFTON’s AI team develops the Raon language models and researches how AI agents interact with game environments. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The game company publishes weights as KRAFTON and research code as KRAFTON AI. Its AI site lists a Seoul address, and KRAFTON operates the Raon service.",
+      "catalog_names": [
+        "KRAFTON"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/KRAFTON"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/krafton-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://krafton-ai.github.io/blog/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://raon.krafton.ai/en/docs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://krafton.ai/en/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/KRAFTON",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/krafton-ai",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Reviewed checkpoint",
+          "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Raon family and release history",
+          "url": "https://raon.krafton.ai/en",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "KRAFTON service operator",
+          "url": "https://raon.krafton.ai/en/terms",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "AI research blog",
+          "url": "https://krafton-ai.github.io/blog/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted catalog",
+          "url": "https://raon.krafton.ai/en/docs",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1150
+    },
+    {
+      "id": "lab-shanghai-innovation-institute",
+      "name": "Shanghai Innovation Institute",
+      "url": "https://www.sii.edu.cn/xygk/list.htm",
+      "description": "Shanghai Innovation Institute conducts AI research and trains researchers with partner universities. Its Nex team publishes language model checkpoints and documents how it trained them. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The institute identifies its Shanghai campus and university partnerships. Its Nex team distributes model weights under the nex-agi account and publishes training details through sii-nex.",
+      "catalog_names": [
+        "Shanghai Innovation Institute"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/sii-nex"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/nex-agi"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://nex.sii.edu.cn/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Institute profile and address",
+          "url": "https://www.sii.edu.cn/xygk/list.htm",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Nex research and releases",
+          "url": "https://nex.sii.edu.cn/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/sii-nex",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights organization",
+          "url": "https://huggingface.co/nex-agi",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Nex N3 release",
+          "url": "https://github.com/sii-nex/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Base checkpoint",
+          "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1160
+    },
+    {
+      "id": "lab-shengshu",
+      "name": "ShengShu Technology",
+      "url": "https://www.genspi.com/en/about/",
+      "description": "ShengShu Technology develops models for generating and editing video. Its Vidu S3 releases support live character animation and video editing through downloadable weights and streaming services. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Beijing Shengshu Technology Co., Ltd. licenses the S3 weights published through GensPI. ShengShu AI HK Limited operates the Vidu API. The company lists multiple offices without identifying a single headquarters.",
+      "catalog_names": [
+        "ShengShu Technology"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/shengshu-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/GensPI"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.genspi.com/en/news/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://www.genspi.com/en/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and locations",
+          "url": "https://www.genspi.com/en/about/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Model and product catalog",
+          "url": "https://www.genspi.com/en/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Company news",
+          "url": "https://www.genspi.com/en/news/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/shengshu-ai",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Weights organization",
+          "url": "https://huggingface.co/GensPI",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "Vidu S3 release",
+          "url": "https://www.genspi.com/en/vidu-s3/",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "S3 weight licensor",
+          "url": "https://huggingface.co/GensPI/Vidu-S3/blob/5d05d01b66e3b75620781a2152bafa1824c0dd00/LICENSE",
+          "verified_at": "2026-12-13"
+        },
+        {
+          "kind": "web",
+          "label": "API operator",
+          "url": "https://platform.vidu.com/docs/terms-and-policies/terms-of-use",
+          "verified_at": "2026-12-13"
+        }
+      ],
+      "verified_at": "2026-12-13",
+      "display_order": 1170
     }
   ],
-  "updated_at": "2026-12-05"
+  "updated_at": "2026-12-13"
 }

@@ -41,6 +41,7 @@ const familyCount = (page, family) => countOf(familyEntry(page, family));
 
 async function openCollection(page, id) {
   await collectionEntry(page, id).click();
+  await page.locator(`#${id}-directory-panel`).waitFor();
 }
 
 async function openFamily(page, family) {
@@ -76,6 +77,7 @@ function allSearch(page) {
 async function searchAll(page, text) {
   if (!await allSearch(page).count()) await page.locator('[data-mobile-nav="search"]').click();
   await allSearch(page).fill(text);
+  await page.locator("#results-search").waitFor();
   await require("./results").settled(page);
 }
 

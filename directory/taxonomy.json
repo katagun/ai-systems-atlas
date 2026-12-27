@@ -2290,6 +2290,111 @@
       "id": "LicenseRef-SenseTime-TokenPlan-Terms",
       "name": "SenseTime TokenPlan User Agreement",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ai2-Responsible-Use-Guidelines",
+      "name": "Ai2 Responsible Use Guidelines",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Sand-AI-Open-Platform-Terms",
+      "name": "Sand AI Open Platform User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Stability-AI-Community-License",
+      "name": "Stability AI Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Fish-Audio-Service-Terms",
+      "name": "Fish Audio Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cloudflare-Workers-AI-Terms",
+      "name": "Cloudflare Workers AI Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Cohere-API-Terms",
+      "name": "Cohere API and SaaS Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ideogram-API-Terms",
+      "name": "Ideogram Developer API Agreement and Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Ideogram-4-6-Non-Commercial",
+      "name": "Ideogram 4.6 Non-Commercial Model Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mistral-AI-Studio-Terms",
+      "name": "Mistral AI Commercial and Additional Product Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Magenta-RealTime-3-Usage",
+      "name": "Magenta RealTime 3 Usage Terms",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-InclusionAI-Model-Use",
+      "name": "InclusionAI Model Use Notice",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-LTX-2-x-Community",
+      "name": "LTX-2.x Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-ACE-Music-v1-Flash-Community",
+      "name": "ACE Music v1 Flash Community License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-KRAFTON-Raon-Terms",
+      "name": "KRAFTON Raon-1 mini Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-BFL-Website-FLUX-Terms",
+      "name": "Black Forest Labs Website and FLUX Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Hugging-Face-Terms",
+      "name": "Hugging Face Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ERNIE-5.5-Flash-Base",
+      "name": "ERNIE 5.5 Flash Base Model License Agreement v1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Baidu-Qianfan-Terms",
+      "name": "Baidu Qianfan Platform User Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Vidu-S3-Community",
+      "name": "Vidu S3 Community Model License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Vidu-API-Terms",
+      "name": "Vidu Website and API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-MiniMax-H3-Community",
+      "name": "MiniMax H3 Community License Agreement",
+      "kind": "restricted"
     }
   ],
   "source_models": [

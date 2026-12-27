@@ -1476,7 +1476,7 @@ test("no committed page carries a content hash, which is what makes hash-only me
 
 test("the deploy stamper resolves every page's references, so one file changed on one branch moves only that file's stamp", () => {
   const app = stampsOf(stampedPage("index.html"));
-  assert.deepEqual([...app.keys()].sort(), ["app-core.js", "app.js", "fonts.css", "styles.css"]);
+  assert.deepEqual([...app.keys()].sort(), ["fonts.css", "home.js", "styles.css"]);
   for (const [file, version] of app) {
     const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(webRoot, file))).digest("hex").slice(0, 12);
     assert.equal(version, digest, `${file} would be published as ?v=${version} but hashes to ${digest}`);
@@ -1492,8 +1492,50 @@ test("the deploy stamper resolves every page's references, so one file changed o
   }
 });
 
+test("the landing transfer stays below 200 KiB, including Latin fonts and marks", () => {
+  const { gzipSync } = require("node:zlib");
+  const html = stampedPage();
+  const files = [...stampsOf(html).keys(), "app/views/home.json", "app/views/home-marks.json"];
+  const compressed = bytes => gzipSync(bytes, { level: 9 }).length;
+  let bytes = compressed(html);
+  for (const file of files) bytes += compressed(fs.readFileSync(path.join(webRoot, file)));
+  // Count even the medium face used on results pages to allow for font
+  // selection differences between engines. Never gzip a woff2 file again.
+  for (const file of fs.readdirSync(path.join(webRoot, "fonts"))) {
+    if (file.includes("-latin-") && !file.includes("-latin-ext-") && file.endsWith(".woff2")) {
+      bytes += fs.statSync(path.join(webRoot, "fonts", file)).size;
+    }
+  }
+  assert.ok(bytes < 200 * 1024, `Landing transfer with fonts is ${bytes} bytes`);
+});
+
+test("every generated view has a deployment hash and lab links agree with live joins", () => {
+  const versions = dataVersionsOf(stampedPage());
+  for (const name of fs.readdirSync(path.join(webRoot, "app/views"))) {
+    assert.match(versions["app/views/" + name], /^[0-9a-f]{12}$/);
+  }
+  const catalog = {};
+  const fields = { systems: "projects", inference: "services", runtimes: "runtimes" };
+  for (const { id } of COLLECTIONS) {
+    if (id !== "all") catalog[fields[id] || id] = readWebJSON(`app/${id}.json`)[id];
+  }
+  const links = readWebJSON("app/views/lab-links.json");
+  for (const lab of catalog.labs) {
+    const row = links[lab.id];
+    for (const [kind, records] of Object.entries(labRelations(lab, catalog))) {
+      if (kind === "sourceRows") assert.equal(row.sourceCount, records.length);
+      else if (kind === "namespaces") assert.deepEqual(row.namespaces, records);
+      else assert.deepEqual(row[kind].map(r => r.id), records.map(r => r.id), lab.id + " " + kind);
+    }
+  }
+  const names = readWebJSON("app/views/quick-search.json");
+  assert.equal(names.length, collectionCount("all", catalog).count);
+  assert.ok(names.every(row => row.length === 2 && row.every(value => typeof value === "string")));
+});
+
 test("every catalog file app.js fetches is stamped at deploy so the data can be cached", () => {
-  const fetched = [...fs.readFileSync(path.join(webRoot, "app.js"), "utf8")
+  const source = ["app.js", "home.js"].map(f => fs.readFileSync(path.join(webRoot, f), "utf8")).join("\n");
+  const fetched = [...source
     .matchAll(/loadJSON\("([\w./-]+)"\)/g)].map(match => match[1]);
   const committed = dataVersionsOf(indexHTML());
   for (const file of fetched) {
@@ -3624,4 +3666,55 @@ test("Systems' family and Finder role set narrow outside the rail's groups, in o
     projects.filter(project => matchesFamilyAndRoles(project, filters)).map(project => project.name).sort(),
     "the results list exactly what the predicate keeps",
   );
+});
+
+test("Models first cards and artwork match both full catalog orderings within transfer budgets", () => {
+  const { gzipSync } = require("node:zlib");
+  for (const [file, limit] of [["views/model-start", 5], ["models", 55], ["views/model-marks", 30]]) {
+    const bytes = fs.readFileSync(path.join(webRoot, "app", file + ".json"));
+    assert.ok(gzipSync(bytes, { level: 9 }).length <= limit * 1024, file + " exceeds " + limit + " KiB");
+  }
+  const start = readWebJSON("app/views/model-start.json");
+  const { models, reviewed_count } = readWebJSON("app/models.json");
+  assert.equal(start.total, models.length);
+  assert.equal(start.reviewed, reviewed_count);
+  for (const options of [{ sort: "score" }, { sort: "release", reviewed: "1" }]) {
+    const page = filterModels(models, options).slice(0, 24);
+    assert.ok(page.every(row => row.description));
+    assert.deepEqual(start[options.sort].map(row => [row.id, row.name, row.score, row.description]),
+      page.slice(0, 6).map(row => [row.id, row.name, row.score.overall, row.description]));
+  }
+  const full = readWebJSON("logos.json");
+  const subset = readWebJSON("app/views/model-marks.json");
+  const labs = buildLabIndex(readWebJSON("app/views/lab-map.json"), models);
+  for (const row of models) {
+    const mark = markRecordId("model", row, labs, full.records);
+    const key = full.records[mark];
+    assert.equal(subset.records[mark], key, row.id);
+    if (key) assert.deepEqual(subset.icons[key], full.icons[key], row.id);
+  }
+});
+
+test("Everything preview matches mixed browsing and stays within its compressed budget", () => {
+  const { gzipSync } = require("node:zlib");
+  const size = name => gzipSync(fs.readFileSync(path.join(webRoot, name)), { level: 9 }).length;
+  const rows = name => readWebJSON("app/" + name + ".json")[name];
+  const first = filterDirectoryEntries(rows("systems"), rows("inference"), rows("runtimes"), rows("models"),
+    {}, rows("packs"), rows("robots"), rows("labs"), rows("specifications")).slice(0, 6);
+  const preview = readWebJSON("app/views/all-start.json");
+  assert.deepEqual(preview.map(row => [row.ref, row.name]),
+    first.map(({ kind, record }) => [kind + ":" + record.id, record.name]));
+  assert.ok(preview.every(row => !("score" in row) && parseRecordReference(row.ref)));
+  assert.ok(size("app/views/all-start.json") < 3 * 1024);
+  const total = fs.readdirSync(path.join(webRoot, "app/search"))
+    .reduce((sum, name) => sum + size("app/search/" + name), 0);
+  assert.ok(total < 300 * 1024, "Combined editorial indexes exceed 300 KiB");
+});
+
+test("compact indexes preserve phrases at the boundary between card and editorial text", () => {
+  const row = { id: "example", name: "Atlas", description: "Open source" };
+  const compact = searchFields("system", row, { index: { example: "\tname description\tlicensed software" } });
+  const original = searchFields("system", row, { index: { example: "atlas open source licensed software" } });
+  assert.deepEqual(compact, original);
+  assert.ok(holdsPhrase(compact.text, parseSearchQuery("source licensed")));
 });
