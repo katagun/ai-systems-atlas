@@ -473,22 +473,24 @@ test("notable provider assistants are searchable and license-labeled", async ({ 
   await openCollection(page, "systems");
   await setFilter(page, "systems", "family", "assistant_system");
 
-  for (const name of [
-    "Claude",
-    "DeepSeek",
-    "Gemini Apps",
-    "Grok",
-    "Microsoft 365 Copilot",
-    "Microsoft Copilot",
-    "Perplexity",
-    "Z.ai",
+  for (const [name, ...licenses] of [
+    ["ChatGPT for Financial Services", "LicenseRef-OpenAI-Services-Agreement", "LicenseRef-OpenAI-Financial-Services-Terms"],
+    ["Claude", "LicenseRef-Anthropic-Consumer-Terms"],
+    ["DeepSeek", "LicenseRef-Proprietary"],
+    ["Gemini Apps", "LicenseRef-Proprietary"],
+    ["Grok", "LicenseRef-Proprietary"],
+    ["Microsoft 365 Copilot", "LicenseRef-Proprietary"],
+    ["Microsoft Copilot", "LicenseRef-Proprietary"],
+    ["Perplexity", "LicenseRef-Proprietary"],
+    ["Z.ai", "LicenseRef-Proprietary"],
   ]) {
     await search(page, name);
     const exactCard = page
       .locator("#project-grid .project-card")
       .filter({ has: page.getByRole("heading", { name, exact: true }) });
     await expect(exactCard).toHaveCount(1);
-    await expect(exactCard.locator(".license-badge")).toContainText("LicenseRef-Proprietary");
+    await expect(exactCard.locator(".source-badge")).toHaveText("Proprietary");
+    await expect(exactCard.locator(".license-badge")).toHaveText(licenses);
   }
 });
 

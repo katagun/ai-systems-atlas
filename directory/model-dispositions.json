@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-27",
   "dispositions": [
     {
       "source_id": "alibaba/qwen3.8-2.4t-a95b",
@@ -685,6 +685,78 @@
       "disposition": "excluded",
       "reason": "Alibaba retired the preview route on November 25, 2026 and documents that this ID now routes to qwen4-max. The standard release is reviewed as model-alibaba-qwen4-max.",
       "decided_at": "2026-12-04"
+    },
+    {
+      "source_id": "google/gemini-omni-1.1-flash",
+      "disposition": "excluded",
+      "reason": "Google has routed requests for this deprecated ID to model-google-gemini-omni-1-2-flash since December 10. https://aistudio.google.com/docs/changelog.md Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "nace-ai/drex-max",
+      "disposition": "excluded",
+      "reason": "Nace retired drex-max on November 8. The ID now routes to model-nace-ai-drex-max-v2 under the successor’s limits and pricing. https://console.nace.ai/docs/drex/reference/models Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "nace-ai/drex-max-finance",
+      "disposition": "excluded",
+      "reason": "Nace retired drex-max-finance on December 5. The ID now routes to model-nace-ai-drex-max-v2 under the successor’s limits and pricing. https://console.nace.ai/docs/drex/reference/models Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "nace-ai/drex-v1.5",
+      "disposition": "excluded",
+      "reason": "Nace retired drex-v1.5 on November 8. The ID now routes to model-nace-ai-drex-max-v2 under the successor’s limits and pricing. https://console.nace.ai/docs/drex/reference/models Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "nace-ai/drex-v2.0",
+      "disposition": "excluded",
+      "reason": "Nace retired drex-v2.0 on November 24. The ID now routes to model-nace-ai-drex-max-v2 under the successor’s limits and pricing. https://console.nace.ai/docs/drex/reference/models Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6-astra-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-astra. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6-luna-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-luna. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6.1-sol-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-1-sol. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6.1-terra-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-1-terra. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6.2-astra-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-2-astra. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6.2-sol-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-2-sol. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "openai/gpt-6.3-astra-healthcare",
+      "disposition": "excluded",
+      "reason": "OpenAI identifies this as a Responses API configuration of model-openai-gpt-6-3-astra. It adds clinical instructions and access to a dedicated search index. The distinct request ID and eligibility rules do not establish a separately trained release. https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api and https://developers.openai.com/api/docs/changelog. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-27"
     }
   ]
 }

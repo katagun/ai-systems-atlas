@@ -217,6 +217,20 @@ def _refuse_listed(directory: Path, expected_source_id: str, model_id: str) -> N
         raise PromotionError(f"{expected_source_id} is dispositioned as {disposition}")
 
 
+def _gap_id_is_published(models: list[Any], model_id: str) -> bool:
+    # Linking preserves the original Atlas ID even when models.dev uses another
+    # publisher name. Both IDs still identify that release if the source disappears.
+    for model in models:
+        if not isinstance(model, dict):
+            continue
+        if model.get("id") == model_id:
+            return True
+        source_id = model.get("source_id")
+        if isinstance(source_id, str) and stable_model_id(source_id) == model_id:
+            return True
+    return False
+
+
 def build_gap_draft(root: Path, expected_source_id: str) -> dict[str, Any]:
     """Scaffold a review for a release models.dev does not list yet."""
     if not re.fullmatch(
@@ -227,7 +241,7 @@ def build_gap_draft(root: Path, expected_source_id: str) -> dict[str, Any]:
     model_id = stable_model_id(expected_source_id)
     _refuse_listed(directory, expected_source_id, model_id)
     models = load_json(directory / "models.json").get("models") or []
-    if any(isinstance(m, dict) and m.get("id") == model_id for m in models):
+    if _gap_id_is_published(models, model_id):
         raise PromotionError(f"model id is already published: {model_id}")
     return build_draft(
         {"id": model_id, "source_id": None, "source_metadata": EMPTY_SOURCE_METADATA},
@@ -447,7 +461,7 @@ def _preflight_gap(
     models = (
         models_data.get("models") if isinstance(models_data.get("models"), list) else []
     )
-    if any(isinstance(m, dict) and m.get("id") == model_id for m in models):
+    if _gap_id_is_published(models, model_id):
         errors.append(f"model id is already published: {model_id}")
     if record.get("license_review_status") not in {"verified", "declared"}:
         errors.append(

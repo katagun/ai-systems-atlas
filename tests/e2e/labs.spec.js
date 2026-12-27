@@ -28,8 +28,8 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
   await page.locator("#lab-pager").getByLabel("Results per page").selectOption(String(LAB_PAGE_SIZE));
   // Geographic circles repeat the headquarters and reviewed research locations in
   // the card and dialog, so assistive technology skips the icons (ADR 052).
-  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-anthropic"]) .card-flag')).toHaveCount(1);
-  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-anthropic"]) .card-flag')).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-langchain"]) .card-flag')).toHaveCount(1);
+  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-anthropic"]) .card-flag')).toHaveCount(4);
   // Higgsfield AI is a San Francisco entity whose engineering sits in Almaty.
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-higgsfield-ai"]) .card-flag')).toHaveCount(2);
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-hugging-face"]) .card-flag')).toHaveCount(0);
@@ -38,6 +38,7 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
   await checkLabPages(page, async cards => {
     await expect(cards.locator(".score-ring")).toHaveCount(0);
     await expect(cards.locator(".compare-toggle")).toHaveCount(0);
+    await expect(cards.locator('.card-flag:not([aria-hidden="true"])')).toHaveCount(0);
     flagCount += await cards.locator(".card-flag").count();
   });
   expect(flagCount).toBe(catalogCounts.labFlagsOnCards());
