@@ -5,12 +5,12 @@
   "source": {
     "repo": "anomalyco/models.dev",
     "ref": "dev",
-    "commit": "52a1fc719525b3fc9a9355c622e6ff684f1cee5e",
+    "commit": "f67334e0d3bb393e23d43d45b808296418c65771",
     "url": "https://github.com/anomalyco/models.dev",
-    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/52a1fc719525b3fc9a9355c622e6ff684f1cee5e",
+    "immutable_url": "https://codeload.github.com/anomalyco/models.dev/tar.gz/f67334e0d3bb393e23d43d45b808296418c65771",
     "path": "models/**/*.toml",
     "license": "MIT",
-    "sha256": "a088aeee820ccdd5e8f1df68002a5f1b5d0cbcdbdc85a01644d003ada112d58d"
+    "sha256": "517de2ce656d8253d6302e7de0dcdc9d2f6e96c17514e38d48f9794b99f8335c"
   },
   "models": [
     {

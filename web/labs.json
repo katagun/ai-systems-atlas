@@ -4218,12 +4218,18 @@
       "id": "lab-prime-intellect",
       "name": "Prime Intellect",
       "url": "https://www.primeintellect.ai/",
-      "description": "AI company building the open superintelligence stack for training, inference, and compute, and developer of the self-improving Prime Agent harness. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "description": "Prime Intellect develops the INTELLECT language models and Prime Agent and operates services for training and running models. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "lab_type": "ai_company",
       "headquarters": "us",
-      "admission_basis": "reviewed_system",
-      "catalog_names": [],
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "Prime Intellect"
+      ],
       "channels": [
+        {
+          "kind": "release_notes",
+          "url": "https://www.primeintellect.ai/changelog"
+        },
         {
           "kind": "news",
           "url": "https://www.primeintellect.ai/blog"
@@ -4231,33 +4237,67 @@
         {
           "kind": "github",
           "url": "https://github.com/PrimeIntellect-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/PrimeIntellect"
         }
       ],
-      "organization_note": "The Terms of Service name Prime Intellect Inc. and give a Delaware registered office at 1111B S Governors Ave STE 7703, Dover, DE 19904, so the record takes the United States as the headquarters country; no parent organization is named on the pages read. It is recorded on the reviewed system prime-agent, whose repository sits in the PrimeIntellect-ai organization and whose homepage names Prime Agent as its own contribution. Its homepage also names INTELLECT-3, a 100B+ MoE trained on its RL stack, which this catalog has not reviewed, so that line is noted here and not admitted as a model record. Its site names no frontier-safety or scaling framework, so the field is omitted.",
+      "organization_note": "Prime Intellect, Inc. publishes INTELLECT-4 through the PrimeIntellect account and develops Prime Agent under PrimeIntellect-ai. Its privacy policy lists a single contact address in Dover, Delaware.",
       "systems": [
         "prime-agent"
       ],
       "evidence": [
         {
           "kind": "web",
-          "label": "Homepage: the open superintelligence stack and Prime Agent as its own contribution",
+          "label": "Prime Intellect products and Prime Agent",
           "url": "https://www.primeintellect.ai/",
-          "verified_at": "2026-10-17"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Terms of Service: Prime Intellect Inc., Delaware registered office",
+          "label": "Platform terms and legal entity",
           "url": "https://www.primeintellect.ai/terms-of-service",
-          "verified_at": "2026-10-17"
+          "verified_at": "2026-12-27"
         },
         {
           "kind": "web",
-          "label": "Blog index, the news channel",
+          "label": "Dover mailing address for privacy notices",
+          "url": "https://www.primeintellect.ai/privacy-policy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "INTELLECT-4 development and release",
+          "url": "https://www.primeintellect.ai/blog/intellect-4",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "News and research",
           "url": "https://www.primeintellect.ai/blog",
-          "verified_at": "2026-10-17"
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Product and model changelog",
+          "url": "https://www.primeintellect.ai/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Published model weights",
+          "url": "https://huggingface.co/PrimeIntellect",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Prime Agent and training software",
+          "url": "https://github.com/PrimeIntellect-ai",
+          "verified_at": "2026-12-27"
         }
       ],
-      "verified_at": "2026-10-17",
+      "verified_at": "2026-12-27",
       "display_order": 290
     },
     {
@@ -6320,7 +6360,284 @@
       ],
       "verified_at": "2026-12-27",
       "display_order": 1180
+    },
+    {
+      "id": "lab-inworld-ai",
+      "name": "Inworld AI",
+      "url": "https://inworld.ai/",
+      "description": "Inworld AI trains speech recognition and synthesis models for live conversations and serves them alongside language models from other developers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "Inworld AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.inworld.ai/tts/tts-models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.inworld.ai/release-notes/stt"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.inworld.ai/release-notes/tts"
+        },
+        {
+          "kind": "news",
+          "url": "https://inworld.ai/blog"
+        }
+      ],
+      "organization_note": "Theai, Inc. operates as Inworld AI and identifies the United States as its headquarters. Its own speech research produces the Realtime STT and TTS lines. Inworld Inference also hosts other labs’ models.",
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Inworld AI products and inference platform",
+          "url": "https://inworld.ai/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Speech models trained by Inworld and hosted language models",
+          "url": "https://inworld.ai/resources/what-is-inworld-ai",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Theai, Inc. and Inworld AI trade name",
+          "url": "https://inworld.ai/terms",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "United States headquarters in the international transfers section",
+          "url": "https://inworld.ai/privacy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Speech recognition releases",
+          "url": "https://docs.inworld.ai/release-notes/stt",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Speech synthesis releases",
+          "url": "https://docs.inworld.ai/release-notes/tts",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Realtime TTS model catalog",
+          "url": "https://docs.inworld.ai/tts/tts-models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Research and company announcements",
+          "url": "https://inworld.ai/blog",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1190
+    },
+    {
+      "id": "lab-sourceful",
+      "name": "Sourceful",
+      "url": "https://www.sourceful.com/",
+      "description": "Sourceful develops Riverflow image models for product photography and marketing, alongside AI tools for packaging design. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "organization_note": "Sourceful Ltd is based in Manchester, England. It runs its packaging design service under the Sourceful name and offers image generation and editing through Riverflow, where customers can also use other developers’ models.",
+      "catalog_names": [
+        "Sourceful"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.riverflow.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.riverflow.ai/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Riverflow’s development by Sourceful and its Manchester base",
+          "url": "https://www.riverflow.ai/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Riverflow agreement identifying Sourceful Ltd and its registered company number",
+          "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Sourceful’s packaging and marketing products and Riverflow model line",
+          "url": "https://www.riverflow.ai/ai-info",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1200
+    },
+    {
+      "id": "lab-tbc",
+      "name": "The Biological Computing Co.",
+      "url": "https://www.tbc.co/",
+      "description": "The Biological Computing Co. develops video generation models and researches computing architectures inspired by neuroscience. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "us",
+      "organization_note": "Biological Black Box, Inc. trades as The Biological Computing Co. and publishes its video models under the TBC name. Its privacy policy gives a San Francisco address. TBC also lists Baltimore, Maryland.",
+      "catalog_names": [
+        "The Biological Computing Co."
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.tbc.co/news"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.tbc.co/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Service agreement naming Biological Black Box, Inc. and its trading name",
+          "url": "https://www.tbc.co/terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "TBC’s San Francisco contact address",
+          "url": "https://www.tbc.co/privacy-policy",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "TBC’s research activities and US locations",
+          "url": "https://www.tbc.co/about",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "TBC’s mischief 2 video model",
+          "url": "https://www.tbc.co/product/mischief-2",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "admission_basis": "reviewed_release",
+      "display_order": 1210,
+      "research_locations": []
+    },
+    {
+      "id": "lab-assemblyai",
+      "name": "AssemblyAI",
+      "url": "https://www.assemblyai.com/",
+      "description": "AssemblyAI develops models that transcribe recorded and live speech and synthesize voices for conversational applications. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "AssemblyAI Inc. develops the Universal and AssemblyAI speech models and operates the APIs under the same name. Its terms give a notice address in New York, and its careers page lists offices in New York and San Francisco, applied AI roles in London and deployment engineering in Singapore.",
+      "catalog_names": [
+        "AssemblyAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.assemblyai.com/docs/getting-started/models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://www.assemblyai.com/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.assemblyai.com/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/AssemblyAI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Voice models and services",
+          "url": "https://www.assemblyai.com/",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator and notice address in section 9.9",
+          "url": "https://www.assemblyai.com/legal/terms-of-service",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Research team, offices and engineering locations",
+          "url": "https://www.assemblyai.com/careers",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Current speech model catalog",
+          "url": "https://www.assemblyai.com/docs/getting-started/models",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model releases and migrations",
+          "url": "https://www.assemblyai.com/changelog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Research and announcements",
+          "url": "https://www.assemblyai.com/blog",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Official SDK and example repositories",
+          "url": "https://github.com/AssemblyAI",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "AssemblyAI transcription model development",
+          "url": "https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7",
+          "verified_at": "2026-12-27"
+        },
+        {
+          "kind": "web",
+          "label": "Speech synthesis release",
+          "url": "https://www.assemblyai.com/blog/introducing-assemblyai-tts-1-1",
+          "verified_at": "2026-12-27"
+        }
+      ],
+      "verified_at": "2026-12-27",
+      "display_order": 1220,
+      "research_locations": [
+        "gb",
+        "sg"
+      ]
     }
   ],
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-27"
 }

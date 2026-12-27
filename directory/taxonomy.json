@@ -2435,6 +2435,51 @@
       "id": "LicenseRef-MiniMax-H3-Community",
       "name": "MiniMax H3 Community License Agreement",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mistral-5-Ecosystem-Open-Weight",
+      "name": "Mistral 5 Ecosystem Open-Weight License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Kimi-Consumer-Terms",
+      "name": "Kimi Personal Service Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-TBC-Terms",
+      "name": "TBC Terms of Service and Acceptable Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Riverflow-Terms",
+      "name": "Sourceful Riverflow Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-fal-Terms",
+      "name": "fal Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-AssemblyAI-Service-Terms",
+      "name": "AssemblyAI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-AssemblyAI-Playground-Terms",
+      "name": "AssemblyAI Playground Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Inworld-AI-Terms",
+      "name": "Inworld AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Muse-Glimmer-Usage-Policy",
+      "name": "Muse Glimmer Usage Policy",
+      "kind": "restricted"
     }
   ],
   "source_models": [
