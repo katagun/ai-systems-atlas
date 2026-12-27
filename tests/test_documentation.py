@@ -569,7 +569,7 @@ class DocumentationTests(unittest.TestCase):
         )
 
     def test_every_corner_in_the_stylesheet_comes_from_a_radius_token(self) -> None:
-        """`web/styles.css` must take every corner radius from a token.
+        """Both the shell and the lazy catalog must take every corner radius from a token.
 
         The radius scale once encoded size rather than role, so a 112px tile and a
         dialog picked different steps and two adjacent grids rendered visibly
@@ -578,7 +578,10 @@ class DocumentationTests(unittest.TestCase):
         four tokens or it is a finding. A literal `50%` is the same class of
         problem, since the circle value then has a second home.
         """
-        css = (ROOT / "web" / "styles.css").read_text(encoding="utf-8")
+        css = "\n".join(
+            (ROOT / "web" / name).read_text(encoding="utf-8")
+            for name in ("styles.css", "catalog.css")
+        )
         tokens = {"var(--radius)", "var(--radius-control)", "var(--radius-chip)"}
         literals: list[str] = []
         for number, line in enumerate(css.splitlines(), start=1):
@@ -603,7 +606,10 @@ class DocumentationTests(unittest.TestCase):
         dialog blocks, and grid tiles, several of which rendered beside each other
         with different corners.
         """
-        css = (ROOT / "web" / "styles.css").read_text(encoding="utf-8")
+        css = "\n".join(
+            (ROOT / "web" / name).read_text(encoding="utf-8")
+            for name in ("styles.css", "catalog.css")
+        )
         containers = (
             ".element-tile",
             ".finder-goal",
@@ -617,17 +623,15 @@ class DocumentationTests(unittest.TestCase):
         )
         wrong: list[str] = []
         for selector in containers:
-            # The selector may head a list, as `.element-tile` and `.finder-goal`
-            # do: the Finder's goal tile IS the door's element tile, so one
-            # declaration serves both and a second copy could drift. What the
-            # rule has to state is that the named component takes --radius,
-            # wherever else it shares the line.
+            # The selector can head a list when several containers share a rule.
             rule = re.search(
                 rf"(?m)^{re.escape(selector)}(?:\s*,[^{{}}]*)?\s*\{{(.*?)\}}",
                 css,
                 re.DOTALL,
             )
-            self.assertIsNotNone(rule, f"{selector} no longer exists in styles.css")
+            self.assertIsNotNone(
+                rule, f"{selector} no longer exists in either stylesheet"
+            )
             radius = re.search(r"border-radius:\s*([^;]+);", rule.group(1))
             self.assertIsNotNone(radius, f"{selector} sets no border-radius")
             if radius.group(1).strip() != "var(--radius)":

@@ -126,6 +126,22 @@ test("choosing a job presses its tile and writes the URL", async ({ page }) => {
   await expect(page.locator('[data-finder-priority="balanced"]')).toHaveAttribute("aria-checked", "true");
 });
 
+test("keyboard choice enters the ranking group and keeps focus through a rerank", async ({ page }) => {
+  await page.goto("/?view=finder");
+  await page.locator('[data-finder-goal="coding"]').press("Enter");
+  const checked = page.locator('.finder-priority[aria-checked="true"]');
+  await expect(checked).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".finder-result")).toHaveCount(3);
+  await expect(checked).toBeFocused();
+  await expect(checked).not.toHaveAttribute("data-finder-priority", "balanced");
+  await expect(page.locator('.finder-priority[tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press("ArrowLeft");
+  await expect(checked).toHaveAttribute("data-finder-priority", "balanced");
+  await expect(checked).toBeFocused();
+  await expect(page).toHaveURL(/prefer=balanced/);
+});
+
 test("choosing a priority reranks the shortlist and writes the URL", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?view=finder");

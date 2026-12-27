@@ -139,7 +139,7 @@ window.AtlasHome = (() => {
   const mobile = window.matchMedia("(max-width: 767px)");
   const startup = new AbortController();
   const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: startup.signal });
-  const api = { loadJSON, closeDocsMenu, family: "agent_system" };
+  const api = { loadJSON, closeDocsMenu, syncFamily, family: "agent_system" };
   let names;
   function warmSearch() {
     names ??= loadJSON("app/views/quick-search.json").then(rows => {
@@ -205,25 +205,27 @@ window.AtlasHome = (() => {
       $("#results-search").value = "";
     }
   };
-  const scripts = new Map();
-  const scriptAttempts = new Map();
-  function loadScript(file) {
-    if (!scripts.has(file)) {
-      scripts.set(file, new Promise((resolve, reject) => {
-        const tag = document.createElement("script");
-        tag.async = false;
+  const assets = new Map();
+  const attempts = new Map();
+  function loadAsset(file) {
+    if (!assets.has(file)) {
+      assets.set(file, new Promise((resolve, reject) => {
+        const css = file.endsWith(".css");
+        const tag = document.createElement(css ? "link" : "script");
+        if (css) tag.rel = "stylesheet";
+        else tag.async = false;
         // WebKit can reuse a failed preload for the same URL. Keep the
         // deploy hash but give each explicit retry a fresh request.
-        const attempt = scriptAttempts.get(file) || 0;
-        scriptAttempts.set(file, attempt + 1);
+        const attempt = attempts.get(file) || 0;
+        attempts.set(file, attempt + 1);
         const url = stampedURL(file);
-        tag.src = attempt ? url + (url.includes("?") ? "&" : "?") + "retry=" + attempt : url;
+        tag[css ? "href" : "src"] = attempt ? url + (url.includes("?") ? "&" : "?") + "retry=" + attempt : url;
         tag.onload = resolve;
-        tag.onerror = () => { scripts.delete(file); tag.remove(); reject(new Error(file)); };
+        tag.onerror = () => { assets.delete(file); tag.remove(); reject(new Error(file)); };
         document.head.append(tag);
       }));
     }
-    return scripts.get(file);
+    return assets.get(file);
   }
   function catalog() {
     // app.js reads AppCore during evaluation. Only run it after a successful
@@ -236,7 +238,10 @@ window.AtlasHome = (() => {
       link.href = stampedURL("app.js");
       document.head.append(link);
     }
-    return loadScript("app-core.js").then(() => loadScript("app.js"));
+    return Promise.all([
+      loadAsset("catalog.css"),
+      loadAsset("app-core.js").then(() => loadAsset("app.js")),
+    ]);
   }
   // Only exact, unfiltered entry points have a known first page. A
   // comparison, saved page, query or other facet must restore as-is.
@@ -327,7 +332,7 @@ window.AtlasHome = (() => {
       if (order) {
         pendingPreview = serial;
         firstModels ??= loadJSON("app/views/model-start.json");
-        firstModels.then(data => {
+        Promise.all([firstModels, loadAsset("catalog.css")]).then(([data]) => {
           if (serial === intent && serial === pendingPreview && !startup.signal.aborted) showFirstModels(data, order);
         }).catch(() => { firstModels = null; });
       }
@@ -357,38 +362,121 @@ window.AtlasHome = (() => {
     }
   }
 
-  function syncFamily() {
+  function syncFamily(family = api.family) {
+    api.family = family;
     $$("[data-element-family-tab]").forEach(el => el.setAttribute("aria-pressed", String(el.dataset.elementFamilyTab === api.family)));
     $$("[data-element-family]").forEach(el => el.classList.toggle("mobile-family-active", el.dataset.elementFamily === api.family));
   }
+
+  // Decorative terrain, independent of counts or rankings. Draw it once,
+  // only on the landing page. CSS supplies the colours in either theme.
+  function drawTerrain() {
+    const terrain = $(".door-terrain");
+    if (terrain.childElementCount) return;
+    const peaks = [
+      [-.44, .04, .33, .21, .58, "cyan"],
+      [.13, -.27, .32, .32, 1.14, "coral"],
+      [.58, .32, .25, .23, .55, "violet"],
+    ];
+    function point(x, z) {
+      let height = .075 * Math.cos(7 * x + 4 * z) * Math.sin(5 * z - x);
+      for (const [cx, cz, w, d, h] of peaks) {
+        height += h * Math.exp(-(((x - cx) / w) ** 2 + ((z - cz) / d) ** 2));
+      }
+      return `${(257 + x * 201 + z * 67).toFixed(1)},${(201 + z * 60 - x * 32 - height * 128).toFixed(1)}`;
+    }
+    // Paint from back to front, hiding the mesh behind each ridge.
+    let previous;
+    const rows = Array.from({ length: 41 }, (_, i) => {
+      const row = Array.from({ length: 101 }, (_, j) => point(j / 50 - 1, i / 20 - 1));
+      const line = "M" + row.join("L");
+      const depth = previous ? row.map((p, j) => j % 2 ? "" : `M${p}L${previous[j]}`).join("") : "";
+      previous = row;
+      return `<path class="terrain-fill" d="${line}V340H-50Z"/><path class="terrain-line" d="${line}${depth}"/>`;
+    });
+    const pins = peaks.map(([x, z, , , , ink], index) => {
+      const y = [-46, -24, -48][index];
+      return `<g transform="translate(${point(x, z)})" color="var(--${ink})" fill="currentColor">
+        <path d="M0 0V${y}" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <circle r="4" stroke="var(--panel)" stroke-width="2"/>
+        <circle cy="${y}" r="11" opacity=".16"/><circle cy="${y}" r="6" stroke="var(--panel)" stroke-width="2"/>
+      </g>`;
+    });
+    terrain.innerHTML = `<svg viewBox="0 0 490 315">${rows.join("")}${pins.join("")}</svg>`;
+  }
+
+  // Line illustrations give the role tiles distinct silhouettes. The name,
+  // symbol and count still come from the catalog.
+  const roleGraphics = (() => {
+    // Each motif repeats a shape. Combine strokes into a single path where
+    // possible to keep the initial DOM small.
+    const repeat = draw => Array.from({ length: 9 }, (_, i) => draw(i, i * 2.8)).join("");
+    const path = draw => `<path d="${repeat(draw)}"/>`;
+    return [
+      repeat((i, u) => `<rect x="20" y="15" width="40" height="50" rx="6" transform="rotate(${u - 12} 40 72)"/>`),
+      path((i, u) => `M${12 + u} 13L${u} 40l12 27M${68 - u} 13l12 27-12 27`),
+      repeat(i => `<circle cx="40" cy="40" r="${32 - i * 2.4}"/>`),
+      repeat(i => `<ellipse cx="40" cy="40" rx="34" ry="15" transform="rotate(${20 * i} 40 40)"/>`),
+      path((i, u) => `M8 ${66 - u}Q36 ${52 - u} 42 ${47 - u * .8}T72 ${35 - u}`),
+      path((i, u) => `M9 ${25 + u}l31-16 31 16-31 16Z`),
+      repeat(i => `<rect x="16" y="16" width="48" height="48" rx="4" transform="rotate(${10 * i} 40 40)"/>`),
+      repeat(i => `<circle cx="40" cy="23" r="16" transform="rotate(${40 * i} 40 40)"/>`),
+      path((i, u) => `M${8 + u} ${28 + u * .6}v23l35-18V${10 + u * .6}Z`),
+    ].map(motif => `<svg class="element-graphic" viewBox="0 0 80 80" aria-hidden="true">${motif}</svg>`);
+  })();
+
+  function roleTile(role, index) {
+    const marks = role.owners.length ? `<span class="element-marks" data-element-marks="${escapeHTML(role.id)}" aria-hidden="true"></span>` : "";
+    return `<button type="button" class="element-tile" data-element="${escapeHTML(role.id)}"${role.count ? "" : " disabled"} aria-label="${escapeHTML(role.name)}, ${role.count} active systems. Show these systems">
+      <span class="element-name">${escapeHTML(role.name)}</span>${roleGraphics[index % roleGraphics.length]}
+      <span class="element-symbol" aria-hidden="true">${escapeHTML(role.symbol)}</span><span class="element-count">${role.count}</span>${marks}
+    </button>`;
+  }
+
+  const tileHints = {
+    inference: "APIs, cloud hosts and routers",
+    runtimes: "Run on your own hardware",
+    robots: "Hardware and AI software",
+    labs: "Developers and publishers",
+    specifications: "Protocols and conventions",
+  };
+
   function render(data) {
     const elementGroups = data.groups;
-    const MOBILE_ELEMENT_FAMILIES = ["agent_system", "memory_system", "assistant_system"];
+    const families = ["agent_system", "memory_system", "assistant_system"];
     $("#data-date").textContent = "Data updated " + data.date;
-    $("#directory-count").textContent = data.tiles.find(item => item.id === "all").count.toLocaleString("en-US");
+    const total = data.tiles.find(item => item.id === "all").count;
+    const records = total.toLocaleString("en-US") + " records";
+    $("#directory-count").textContent = records;
+    $("#door-search").placeholder = "Search " + records;
+    $("#door-all").innerHTML = `<div data-tile="all"><button type="button" class="tile-open" data-open-collection="all">View all<span class="tile-count visually-hidden"><strong>${total}</strong> records</span> →</button></div>`;
     $("#door-jobs").innerHTML = data.jobs.map(goal => {
       return `<li><button type="button" class="door-job" data-door-direction="${escapeHTML(goal.direction)}" data-door-goal="${escapeHTML(goal.id)}">${escapeHTML(goal.label)}</button></li>`;
     }).join("");
-    const elementMarks = role => role.owners.length ? `<span class="element-marks" data-element-marks="${escapeHTML(role.id)}" aria-hidden="true"></span>` : "";
-    $("#elements-count").textContent = `${elementGroups.reduce((sum, group) => sum + group.count, 0)} active systems · ${elementGroups.reduce((sum, group) => sum + group.roles.length, 0)} operational roles`;
-    const tabGroups = MOBILE_ELEMENT_FAMILIES
+    const roles = elementGroups.reduce((sum, group) => sum + group.roles.length, 0);
+    $("#elements-count").textContent = `${elementGroups.reduce((sum, group) => sum + group.count, 0)} active systems · ${roles} roles`;
+    const tabGroups = families
       .map(id => elementGroups.find(group => group.id === id))
       .filter(Boolean)
-      .concat(elementGroups.filter(group => !MOBILE_ELEMENT_FAMILIES.includes(group.id)));
-    $("#element-family-tabs").innerHTML = tabGroups.map(group => `<button type="button" data-element-family-tab="${escapeHTML(group.id)}" aria-pressed="false" aria-controls="element-group-${escapeHTML(group.id)}">${escapeHTML(group.short)}</button>`).join("");
+      .concat(elementGroups.filter(group => !families.includes(group.id)));
+    $("#element-family-tabs").innerHTML = tabGroups.map(group => `<button type="button" data-element-family-tab="${escapeHTML(group.id)}" aria-pressed="false" aria-controls="element-group-${escapeHTML(group.id)}">${escapeHTML(group.short)} <small>${group.count}</small></button>`).join("");
     $("#element-groups").innerHTML = elementGroups.map(group => `<section class="element-group" id="element-group-${escapeHTML(group.id)}" data-element-family="${escapeHTML(group.id)}" aria-labelledby="element-family-${escapeHTML(group.id)}">
-      <div class="element-family-heading"><h3 id="element-family-${escapeHTML(group.id)}">${escapeHTML(group.name)}</h3><span>${group.count} active</span></div>
-      <div class="element-tiles">${group.roles.map(role => `<button type="button" class="element-tile" data-element="${escapeHTML(role.id)}" aria-pressed="false"${role.count ? "" : " disabled"} aria-label="${escapeHTML(role.name)}, ${role.count} active systems. Show these systems"><span class="element-count">${role.count}</span><span class="element-symbol" aria-hidden="true">${escapeHTML(role.symbol)}</span><span class="element-name">${escapeHTML(role.name)}</span>${elementMarks(role)}</button>`).join("")}</div></section>`).join("");
+      <h3 class="visually-hidden" id="element-family-${escapeHTML(group.id)}">${escapeHTML(group.name)}</h3>
+      <div class="element-tiles">${group.roles.map(roleTile).join("")}</div>
+      <p class="element-note">Marks identify the labs behind each role.
+        <button type="button" data-open-collection="systems" data-facet-key="family" data-facet-value="${escapeHTML(group.id)}">All ${group.count} ${escapeHTML(group.name.toLowerCase())} →</button>
+      </p></section>`).join("");
 
     syncFamily();
-    $("#collection-index").innerHTML = data.tiles.map(entry => {
-      const { count, note, categories } = entry;
+    $("#collection-tiles").innerHTML = data.tiles.filter(entry => entry.id !== "all").map(entry => {
+      const { count, categories } = entry;
+      const note = entry.id === "systems" ? `Active systems in ${roles} roles` : entry.note || tileHints[entry.id];
       const recent = entry.recent.map(row => `<span class="card-mark card-monogram" data-mark="${escapeHTML(row.id)}" aria-hidden="true">${escapeHTML(row.glyph)}</span>`).join("");
       const marks = recent ? `<span class="tile-marks" aria-hidden="true">${recent}</span>` : "";
       const categoryList = categories.length
         ? `<ul class="tile-categories" role="list">${categories.map(category => `<li><button type="button" class="tile-category" data-open-collection="${escapeHTML(entry.id)}" data-facet-key="${escapeHTML(category.key)}" data-facet-value="${escapeHTML(category.value)}">${escapeHTML(category.label)} <strong>${category.count}</strong></button></li>`).join("")}</ul>`
         : "";
-      return `<article class="tile${entry.id === "all" ? " tile-wide" : ""}" data-tile="${escapeHTML(entry.id)}">
+      return `<article class="tile" data-tile="${escapeHTML(entry.id)}">
         <button type="button" class="tile-open" data-open-collection="${escapeHTML(entry.id)}">${entry.emblem}<span class="tile-name">${escapeHTML(entry.name)}</span><span class="tile-count"><strong>${count}</strong>${note ? `<small>${escapeHTML(note)}</small>` : ""}</span></button>
         ${categoryList}${marks}
       </article>`;
@@ -427,6 +515,7 @@ window.AtlasHome = (() => {
   }
   let marks;
   api.marks = () => {
+    drawTerrain();
     marks ??= loadJSON("app/views/home-marks.json").then(paintHomeMarks).catch(() => { marks = null; });
   };
   api.detach = () => {
@@ -447,8 +536,6 @@ window.AtlasHome = (() => {
     const focused = document.activeElement;
     const inTools = tools.contains(focused);
     const inMenu = more.contains(focused);
-    const family = focused?.closest("[data-element-family]")?.dataset.elementFamily;
-    if (family) { api.family = family; syncFamily(); }
     if (more.open) more.close();
     (mobile.matches ? $("#mobile-tools") : $(".site-header")).append(tools);
     if (inTools && !mobile.matches) focused.focus();
@@ -456,6 +543,21 @@ window.AtlasHome = (() => {
     else if (inTools && mobile.matches) $('[data-mobile-nav="more"]').focus();
   }
   bindTheme();
+  // These landing-only controls work before and after catalog handoff.
+  $("#element-family-tabs").addEventListener("click", event => {
+    const button = event.target.closest("[data-element-family-tab]");
+    if (button) syncFamily(button.dataset.elementFamilyTab);
+  });
+  $("#stage-elements-tab").addEventListener("click", () => {
+    $("#elements-title").focus({ preventScroll: true });
+    $("#elements").scrollIntoView({ behavior: "instant" });
+  });
+  $("#door-categories").addEventListener("click", event => {
+    const button = event.currentTarget;
+    const show = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(show));
+    button.textContent = show ? "Hide categories" : "Show categories";
+  });
   bindMobileKeyboard();
   initDocsMenu();
   syncLayout();
@@ -465,13 +567,12 @@ window.AtlasHome = (() => {
     const button = event.target.closest("button");
     if (!button) return;
     const d = button.dataset;
-    if (d.elementFamilyTab) { api.family = d.elementFamilyTab; syncFamily(); return; }
     if (d.mobileNav === "search" && api.startingAll()) { $("#results-search").focus(); return; }
     if (d.mobileNav === "more") { $("#mobile-more").showModal(); return; }
     if (button.id === "mobile-more-close") { $("#mobile-more").close(); return; }
     if (d.mobileView) $("#mobile-more").close();
     if (d.openView) closeDocsMenu();
-    if (d.mobileNav === "home" || d.tab === "directory") {
+    if (d.mobileNav === "home" || d.tab === "directory" || button.hasAttribute("data-browse-roles")) {
       if (api.startingAll() && location.search) {
         try { history.pushState(null, "", location.pathname); } catch {}
         api.marks();
@@ -481,7 +582,8 @@ window.AtlasHome = (() => {
       toggleFirstModels(false);
       $("#name-preview").hidden = true;
       $("#load-status").hidden = true;
-      window.scrollTo({ top: 0 });
+      if (button.hasAttribute("data-browse-roles")) $("#stage-elements-tab").click();
+      else window.scrollTo({ top: 0 });
       return;
     }
     if (d.tab || d.openTab || d.openView || d.mobileNav || d.mobileView || d.openStage || d.element || d.openCollection || d.doorGoal) start({ ...d });
@@ -496,6 +598,7 @@ window.AtlasHome = (() => {
     else $("#door-search").focus();
   });
   listen($("#door-search"), "focus", warmSearch);
+  listen($("#door-submit"), "click", () => start($("#door-search").value ? { query: true } : { mobileNav: "search" }));
   listen(document, "pointerdown", event => {
     if (event.target.closest("[data-element], [data-open-stage], [data-open-collection], [data-door-goal], [data-open-view], [data-tab=finder]")) catalog().catch(() => {});
   });

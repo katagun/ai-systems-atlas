@@ -137,6 +137,13 @@ test("a comparison shows six unscored trust rows and marks unreviewed records as
   await expect(row.locator("td").nth(1)).toHaveText("not examined");
   await expect(table.locator("tr").filter({ hasText: "trust record, unscored" })).toHaveCount(6);
   await expect(table).not.toContainText("undefined");
+  const note = row.getByRole("button", { name: "Undocumented" });
+  await note.click();
+  await expect(note).toHaveAttribute("aria-expanded", "true");
+  await expect(row.locator("td").first()).toContainText(TRUST.properties.cache_isolation.note);
+  await note.press("Enter");
+  await expect(note).toHaveAttribute("aria-expanded", "false");
+  await expect(row.locator("td").first()).toHaveText("Undocumented");
   expect(errors).toEqual([]);
 });
 

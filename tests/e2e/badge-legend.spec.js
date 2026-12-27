@@ -148,6 +148,9 @@ test("the open legend never covers the site footer, and phones start collapsed",
   await small.goto("/?collection=inference");
   await expect(small.locator("#badge-legend")).toBeHidden();
   await expect(small.locator("#badge-legend-chip")).toBeVisible();
+  const key = await small.locator("#badge-legend-chip").boundingBox();
+  const header = await small.locator(".site-header").boundingBox();
+  expect(key.y + key.height).toBeLessThanOrEqual(header.y + header.height);
 
   // Systems is the widest scope; at phone width its strip scrolls as one row.
   await small.goto("/?collection=systems");

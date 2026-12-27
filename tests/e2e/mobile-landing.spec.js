@@ -10,14 +10,14 @@ for (const theme of ["light", "dark"]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const familyTabs = page.locator("[data-element-family-tab]");
-    await expect(familyTabs).toHaveText(["Agents", "Memory", "Assistants"]);
+    await expect(familyTabs).toHaveText([/^Agents \d+$/, /^Memory \d+$/, /^Assistants \d+$/]);
     await expect(familyTabs.first()).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator('.element-group[data-element-family="agent_system"]')).toBeVisible();
     for (const width of [320, 390, 767]) {
       await page.setViewportSize({ width, height: 844 });
       await expect(page.locator("#mobile-nav")).toBeInViewport();
-      await expect(page.locator(".door-search")).toBeHidden();
-      await expect(page.locator(".door-jobs")).toBeHidden();
+      await expect(page.locator(".door-search")).toBeVisible();
+      await expect(page.locator(".door-jobs")).toBeVisible();
       await expect(page.locator(".site-header .tabs")).toBeHidden();
       for (const family of ["agent_system", "assistant_system", "memory_system"]) {
         await page.locator(`[data-element-family-tab="${family}"]`).click();
@@ -37,7 +37,9 @@ for (const theme of ["light", "dark"]) {
     for (const width of [768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(page.locator("#mobile-nav")).toBeHidden();
-      await expect(page.locator(".element-group:visible")).toHaveCount(3);
+      await expect(page.locator(".element-group:visible")).toHaveCount(1);
+      await expect(page.locator('.element-group[data-element-family="memory_system"]')).toBeVisible();
+      await expect(familyTabs).toHaveCount(3);
       await expect(page.locator(".door-search")).toBeVisible();
       await expect(page.locator(".site-header #theme-toggle")).toBeVisible();
     }
@@ -107,6 +109,7 @@ test("the dock steps aside for a keyboard-sized viewport change while searching"
   // checked the dock, then hand the focused field to the full catalog.
   const release = await hold(page, "**/app-core.js*");
   await page.goto("/");
+  await page.locator('[data-mobile-nav="search"]').click();
   await searchAll(page, "Ollama");
   const dock = page.locator("#mobile-nav");
   const search = searchBox(page, "all");

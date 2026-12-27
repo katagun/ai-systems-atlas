@@ -5,7 +5,7 @@
 // whichever is on screen.
 
 function collectionEntry(page, id) {
-  return page.locator(`#collection-index [data-tile="${id}"] .tile-open:visible, #scope-strip [data-open-collection="${id}"]:visible`);
+  return page.locator(`#collection-index [data-tile="${id}"] .tile-open:visible, #scope-strip [data-open-collection="${id}"]:visible, .scope-caption[aria-expanded="false"][data-active-collection="${id}"]:visible`);
 }
 
 function familyEntry(page, family) {
@@ -23,13 +23,13 @@ function collectionDot(page, id) {
 }
 
 function pressedEntry(page) {
-  return page.locator('#scope-strip .scope-row [aria-pressed="true"]');
+  return page.locator('#scope-strip .scope-row [aria-pressed="true"]:visible, .scope-caption[aria-expanded="false"]:visible');
 }
 
 // The family row has its own pressed control while Systems stays pressed
 // above it.
 function pressedFamily(page) {
-  return page.locator('#scope-strip .family-row [aria-pressed="true"]');
+  return page.locator('#scope-strip .family-row [aria-pressed="true"]:visible, .family-caption[aria-expanded="false"]:visible');
 }
 
 async function countOf(locator) {
@@ -37,14 +37,28 @@ async function countOf(locator) {
 }
 
 const entryCount = (page, id) => countOf(collectionEntry(page, id));
-const familyCount = (page, family) => countOf(familyEntry(page, family));
+async function revealFamilies(page) {
+  const categories = page.locator('#door-categories[aria-expanded="false"]:visible');
+  const picker = page.locator('.family-caption[aria-expanded="false"]:visible');
+  if (await categories.count()) await categories.click();
+  if (await picker.count()) await picker.click();
+}
+
+async function familyCount(page, family) {
+  await revealFamilies(page);
+  return countOf(familyEntry(page, family));
+}
 
 async function openCollection(page, id) {
+  const picker = page.locator('.scope-caption[aria-expanded="false"]:visible');
+  await collectionEntry(page, id).or(picker).first().waitFor();
+  if (await picker.isVisible()) await picker.click();
   await collectionEntry(page, id).click();
   await page.locator(`#${id}-directory-panel`).waitFor();
 }
 
 async function openFamily(page, family) {
+  await revealFamilies(page);
   await familyEntry(page, family).click();
 }
 

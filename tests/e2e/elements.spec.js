@@ -22,6 +22,8 @@ test("a role opens its systems as a name-sorted list and loads no detail until a
     expect(counts[role.id], role.id).toEqual([String(count)]);
   }
   const tile = page.locator('[data-element="coding_agent"]');
+  await page.locator("#stage-elements-tab").click();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await tile.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#systems-directory-panel")).toBeVisible();
@@ -34,6 +36,8 @@ test("a role opens its systems as a name-sorted list and loads no detail until a
   await expectFilter(page, "systems", "role", "coding_agent");
   await expect(sortControl(page, "systems")).toHaveValue("name");
   await expect(page.locator("#project-grid tbody .link-button").first()).toHaveText(coding[0].name);
+  await expect(page.locator("#project-grid tbody tr").first()).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("#result-count")).toBeFocused();
   expect(details).toEqual([]);
   await page.locator("#project-grid tbody .link-button").first().click();
