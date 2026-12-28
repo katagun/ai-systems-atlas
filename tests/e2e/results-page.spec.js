@@ -377,6 +377,18 @@ test("desktop list keeps the column headings below the single toolbar and restor
   const heading = grid.locator("thead th").first();
   await expect(heading).toBeInViewport({ ratio: 1 });
   expect((await heading.boundingBox()).y).toBeCloseTo(toolbar.y + toolbar.height, 0);
+
+  // The space before Search must also block clicks on rows scrolling underneath.
+  const exposed = await page.evaluate(() => {
+    const scope = document.querySelector("#scope-strip").getBoundingClientRect();
+    const search = document.querySelector("#results-search").getBoundingClientRect();
+    const y = search.top + search.height / 2;
+    for (let x = Math.floor(scope.right); x < search.left; x++) {
+      if (!document.elementFromPoint(x, y)?.closest("#scope-strip, #results-bar")) return x;
+    }
+    return null;
+  });
+  expect(exposed, "the toolbar covers the entire space before Search").toBeNull();
 });
 
 test("the rail lists Systems' filters with Role first, and a count equals what choosing it lists", async ({ page }) => {
