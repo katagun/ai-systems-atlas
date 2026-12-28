@@ -33,7 +33,7 @@ function pressedFamily(page) {
 }
 
 async function countOf(locator) {
-  return Number((await locator.locator("strong").first().textContent()).trim());
+  return Number((await locator.locator("strong").first().textContent()).replaceAll(",", "").trim());
 }
 
 const entryCount = (page, id) => countOf(collectionEntry(page, id));

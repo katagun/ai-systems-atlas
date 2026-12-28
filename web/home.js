@@ -427,10 +427,37 @@ window.AtlasHome = (() => {
 
   function roleTile(role, index) {
     const marks = role.owners.length ? `<span class="element-marks" data-element-marks="${escapeHTML(role.id)}" aria-hidden="true"></span>` : "";
-    return `<button type="button" class="element-tile" data-element="${escapeHTML(role.id)}"${role.count ? "" : " disabled"} aria-label="${escapeHTML(role.name)}, ${role.count} active systems. Show these systems">
+    const unit = role.count === 1 ? "system" : "systems";
+    return `<button type="button" class="element-tile" data-element="${escapeHTML(role.id)}"${role.count ? "" : " disabled"} aria-label="${escapeHTML(role.name)}, ${role.count} active ${unit}. Show these systems">
       <span class="element-name">${escapeHTML(role.name)}</span>${roleGraphics[index % roleGraphics.length]}
-      <span class="element-symbol" aria-hidden="true">${escapeHTML(role.symbol)}</span><span class="element-count">${role.count}</span>${marks}
+      <span class="element-symbol visually-hidden" aria-hidden="true">${escapeHTML(role.symbol)}</span>
+      <span class="element-facts"><span><span class="element-count">${role.count}</span> ${unit}</span>${marks}</span>
     </button>`;
+  }
+
+  // By role is a section of the landing page. Track it under the sticky
+  // header through scrolling and history restoration without another URL.
+  function bindRoleNavigation() {
+    const roles = $("[data-browse-roles]");
+    const catalog = $('[data-tab="directory"]');
+    const update = ([entry]) => {
+      if (!$("#directory").classList.contains("is-active")) return;
+      const current = entry.isIntersecting ? roles : catalog;
+      for (const tab of [catalog, roles]) {
+        tab.classList.toggle("is-active", tab === current);
+        if (tab === current) tab.setAttribute("aria-current", tab === roles ? "location" : "page");
+        else tab.removeAttribute("aria-current");
+      }
+    };
+    let observer;
+    const observe = () => {
+      observer?.disconnect();
+      const bottom = Math.max(0, innerHeight - Math.max(140, innerHeight / 3));
+      observer = new IntersectionObserver(update, { rootMargin: `-68px 0px -${bottom}px` });
+      observer.observe($("#elements"));
+    };
+    observe();
+    window.addEventListener("resize", observe);
   }
 
   const tileHints = {
@@ -448,8 +475,13 @@ window.AtlasHome = (() => {
     const total = data.tiles.find(item => item.id === "all").count;
     const records = total.toLocaleString("en-US") + " records";
     $("#directory-count").textContent = records;
-    $("#door-search").placeholder = "Search " + records;
-    $("#door-all").innerHTML = `<div data-tile="all"><button type="button" class="tile-open" data-open-collection="all">View all<span class="tile-count visually-hidden"><strong>${total}</strong> records</span> →</button></div>`;
+    const wideSearch = matchMedia("(min-width: 1024px)");
+    const searchHint = () => {
+      $("#door-search").placeholder = "Search " + records + (wideSearch.matches ? " by tool, model or lab" : "");
+    };
+    searchHint();
+    wideSearch.addEventListener("change", searchHint);
+    $("#door-all").innerHTML = `<div data-tile="all"><button type="button" class="tile-open" data-open-collection="all">View all<span class="tile-count visually-hidden"><strong>${total.toLocaleString("en-US")}</strong> records</span> →</button></div>`;
     $("#door-jobs").innerHTML = data.jobs.map(goal => {
       return `<li><button type="button" class="door-job" data-door-direction="${escapeHTML(goal.direction)}" data-door-goal="${escapeHTML(goal.id)}">${escapeHTML(goal.label)}</button></li>`;
     }).join("");
@@ -473,11 +505,13 @@ window.AtlasHome = (() => {
       const note = entry.id === "systems" ? `Active systems in ${roles} roles` : entry.note || tileHints[entry.id];
       const recent = entry.recent.map(row => `<span class="card-mark card-monogram" data-mark="${escapeHTML(row.id)}" aria-hidden="true">${escapeHTML(row.glyph)}</span>`).join("");
       const marks = recent ? `<span class="tile-marks" aria-hidden="true">${recent}</span>` : "";
-      const categoryList = categories.length
-        ? `<ul class="tile-categories" role="list">${categories.map(category => `<li><button type="button" class="tile-category" data-open-collection="${escapeHTML(entry.id)}" data-facet-key="${escapeHTML(category.key)}" data-facet-value="${escapeHTML(category.value)}">${escapeHTML(category.label)} <strong>${category.count}</strong></button></li>`).join("")}</ul>`
-        : "";
+      const links = categories.map(category => `<li><button type="button" class="tile-category" data-open-collection="${escapeHTML(entry.id)}" data-facet-key="${escapeHTML(category.key)}" data-facet-value="${escapeHTML(category.value)}">${escapeHTML(category.label)} <strong>${category.count}</strong></button></li>`);
+      // These shortcuts explicitly restore Cards, even after a visit in List.
+      const cards = { labs: "lab", robots: "robot" }[entry.id];
+      if (cards) links.push(`<li><button type="button" class="tile-category" data-open-stage="${cards}">All ${escapeHTML(entry.name)} as cards →</button></li>`);
+      const categoryList = links.length ? `<ul class="tile-categories" role="list">${links.join("")}</ul>` : "";
       return `<article class="tile" data-tile="${escapeHTML(entry.id)}">
-        <button type="button" class="tile-open" data-open-collection="${escapeHTML(entry.id)}">${entry.emblem}<span class="tile-name">${escapeHTML(entry.name)}</span><span class="tile-count"><strong>${count}</strong>${note ? `<small>${escapeHTML(note)}</small>` : ""}</span></button>
+        <button type="button" class="tile-open" data-open-collection="${escapeHTML(entry.id)}">${entry.emblem}<span class="tile-name">${escapeHTML(entry.name)}</span><span class="tile-count"><strong>${count.toLocaleString("en-US")}</strong>${note ? `<small>${escapeHTML(note)}</small>` : ""}</span></button>
         ${categoryList}${marks}
       </article>`;
     }).join("");
@@ -490,7 +524,7 @@ window.AtlasHome = (() => {
       const remaining = limit => labs.length > limit ? `+${labs.length - limit}` : "";
       strip.title = `Organizations in this role: ${labs.map(lab => lab.name).join(", ")}`;
       const icons = labs.slice(0, 3).map(lab => `<span class="card-mark" data-mark="${escapeHTML(lab.id)}" aria-hidden="true"></span>`);
-      strip.innerHTML = `${icons.join("")}<span class="element-more-desktop">${remaining(3)}</span><span class="element-more-mobile">${remaining(2)}</span>`;
+      strip.innerHTML = `<span class="element-labs">Labs</span>${icons.join("")}<span class="element-more-desktop">${remaining(3)}</span><span class="element-more-mobile">${remaining(2)}</span>`;
     }
     for (const el of $$("#front-door [data-mark]")) {
       const body = marks[el.dataset.mark];
@@ -543,6 +577,7 @@ window.AtlasHome = (() => {
     else if (inTools && mobile.matches) $('[data-mobile-nav="more"]').focus();
   }
   bindTheme();
+  bindRoleNavigation();
   // These landing-only controls work before and after catalog handoff.
   $("#element-family-tabs").addEventListener("click", event => {
     const button = event.target.closest("[data-element-family-tab]");
@@ -556,7 +591,6 @@ window.AtlasHome = (() => {
     const button = event.currentTarget;
     const show = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(show));
-    button.textContent = show ? "Hide categories" : "Show categories";
   });
   bindMobileKeyboard();
   initDocsMenu();

@@ -11,7 +11,8 @@ test("a bare URL opens the catalog with search, collection index and the role sh
     await page.goto("/");
     await expect(page.locator("#front-door")).toBeVisible();
     await expect(page.locator("#directory-title")).toHaveText("Find AI tools. Know their terms.");
-    await expect(page.locator("#door-search")).toHaveAttribute("placeholder", `Search ${counts.allDirectoryEntries.toLocaleString("en-US")} records`);
+    const hint = width >= 1024 ? " by tool, model or lab" : "";
+    await expect(page.locator("#door-search")).toHaveAttribute("placeholder", `Search ${counts.allDirectoryEntries.toLocaleString("en-US")} records${hint}`);
     await expect(page.locator(".collection-panel:not([hidden])")).toHaveCount(0);
     await expect(page).not.toHaveURL(/collection=/);
     const index = page.locator("#collection-index");
@@ -34,12 +35,19 @@ test("By role reaches the same browser from the landing page and from results", 
   await byRole.click();
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
+  await expect(byRole).toHaveAttribute("aria-current", "location");
+  await expect(page.locator(".tabs [aria-current]")).toHaveCount(1);
   await page.locator('[data-element="coding_agent"]').click();
   await expect(page).toHaveURL(/role=coding_agent/);
+  await expect(page.locator('[data-tab="directory"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".tabs [aria-current]")).toHaveCount(1);
   await byRole.click();
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
   await expect(page).toHaveURL("/");
+  await expect(byRole).toHaveAttribute("aria-current", "location");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator('[data-tab="directory"]')).toHaveAttribute("aria-current", "page");
   await page.goBack();
   await expectFilter(page, "systems", "role", "coding_agent");
 });
@@ -88,7 +96,7 @@ test("every tile counts what its collection lists, with the Models and packs spl
     specifications: counts.specifications,
   };
   for (const [id, count] of Object.entries(expected)) {
-    await expect(page.locator(`[data-tile="${id}"] .tile-count strong`), id).toHaveText(String(count));
+    await expect(page.locator(`[data-tile="${id}"] .tile-count strong`), id).toHaveText(count.toLocaleString("en-US"));
   }
   await expect(page.locator('[data-tile="models"] .tile-count small')).toHaveText(`${counts.reviewedModels} reviewed · ${counts.models - counts.reviewedModels} imported`);
   await expect(page.locator('[data-tile="packs"] .tile-count small')).toHaveText(`${counts.packs} packs · ${counts.hostPackSystems} host-installed`);
@@ -358,7 +366,8 @@ test("up to tablet width a labelled switcher opens the full collection list and 
     const strip = page.locator("#scope-strip");
     const row = strip.locator(".scope-row");
     const picker = strip.locator(".scope-caption");
-    await expect(picker).toHaveText(/^Local runtimes · \d+$/);
+    await expect(picker).toHaveText("Local runtimes");
+    await expect(picker).toHaveAccessibleName(/^Local runtimes \d+, switch collection$/);
     await expect(row).toBeHidden();
     await picker.click();
     await expect(pressedEntry(page)).toBeFocused();
@@ -830,14 +839,16 @@ test("Models, Systems, Labs, and Robots open as cards, newest first where a date
   await expect(page.locator("#elements")).toBeVisible();
   await expect(page.locator("#front-door")).toBeVisible();
 
-  await page.getByRole("button", { name: "Labs →", exact: true }).click();
+  await page.locator('#door-categories[aria-expanded="false"]').click();
+  await page.getByRole("button", { name: "All Labs as cards →", exact: true }).click();
   await expect(page.locator("#lab-grid .project-card").first()).toBeVisible();
   await expect(page.locator("#lab-grid.is-list")).toHaveCount(0);
   await expect(page).toHaveURL(/collection=labs/);
   await expect(page).not.toHaveURL(/layout=list/);
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Robots →", exact: true }).click();
+  await page.locator("#door-categories").click();
+  await page.getByRole("button", { name: "All Robots as cards →", exact: true }).click();
   await expect(page.locator("#robot-grid .project-card").first()).toBeVisible();
   await expect(page.locator("#robot-grid.is-list")).toHaveCount(0);
   await expect(page).toHaveURL(/collection=robots/);
@@ -845,6 +856,8 @@ test("Models, Systems, Labs, and Robots open as cards, newest first where a date
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?collection=models&layout=list&sort=release&reviewed=1");
+  await expect(page.locator(".options-caption")).toHaveText("Release · List");
+  await page.locator(".options-caption").click();
   await expect(page.locator(".layout-toggle")).toBeVisible();
   await expect(page.locator("#model-grid.is-list .link-button").first()).toBeVisible();
   await page.locator('[data-set-layout="cards"]').click();
@@ -868,23 +881,20 @@ test("a list Compare label stays inside its button", async ({ page }) => {
     expect(await singleLine(headers.nth(index)), label).toBe(true);
   }
   const first = page.locator("#project-grid tbody tr").first();
-  expect(await singleLine(first.locator("td").nth(0)), "role").toBe(true);
+  await expect(first.locator(".role-cell")).toBeHidden();
+  await expect(page.locator(".scope-heading")).toHaveText("Research agent");
   expect(await singleLine(first.locator("td").nth(4)), "review date").toBe(true);
   expect(await singleLine(page.locator("#project-grid tbody tr").filter({ hasText: "Kosmos" }).locator("td").nth(6)), "stars").toBe(true);
   expect(await singleLine(page.locator("#project-grid tbody tr").filter({ hasText: "Open Deep Research" }).locator(".link-button")), "name").toBe(true);
   await expect(page.locator('[data-scope-note="systems"] [data-family-score="ready"]')).toBeVisible();
   await expect(page.locator('[data-scope-note="systems"] [data-family-score="needed"]')).toBeHidden();
   await page.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));
-  // Task 3's chips row pins under the bar, and the count's row under the
-  // chips (ruling R-T3-13), so both stay in view after the scroll.
-  const [barBottom, chipsTop, chipsBottom, rowTop] = await page.evaluate(() => [
-    document.querySelector("#results-bar").getBoundingClientRect().bottom,
-    document.querySelector("#filter-chips").getBoundingClientRect().top,
-    document.querySelector("#filter-chips").getBoundingClientRect().bottom,
-    document.querySelector(".result-row").getBoundingClientRect().top,
-  ]);
-  expect(Math.abs(chipsTop - barBottom), `chips row ${chipsTop}, bar bottom ${barBottom}`).toBeLessThan(1);
-  expect(Math.abs(rowTop - chipsBottom), `count row ${rowTop}, chips bottom ${chipsBottom}`).toBeLessThan(1);
+  // In List, column headings replace the constraints as the rows scroll.
+  const bar = await page.locator("#results-bar").boundingBox();
+  const columns = await page.locator("#project-grid thead").boundingBox();
+  expect(Math.abs(columns.y - bar.y - bar.height)).toBeLessThan(1);
+  expect(columns.y + columns.height).toBeLessThan(200);
+  await expect(page.locator(".scope-heading")).toBeInViewport();
   await expect(page.locator("#result-count")).toContainText("12 projects");
   await expect(page.locator("#filter-chips")).toContainText("Role: Research agent");
   const button = page.locator("#project-grid .compare-toggle").first();

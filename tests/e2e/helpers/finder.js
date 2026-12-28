@@ -10,9 +10,15 @@ const { expect } = require("@playwright/test");
 const chooseFinderGoal = async (page, goal, priority = "balanced") => {
   await page.locator(`[data-finder-goal="${goal}"]`).click();
   await expect(page.locator(".finder-result")).toHaveCount(3);
-  if (priority !== "balanced") await page.locator(`[data-finder-priority="${priority}"]`).click();
+  if (priority !== "balanced") await rankFinderBy(page, priority);
   return page.locator(".finder-result");
 };
+
+async function rankFinderBy(page, priority) {
+  const picker = page.locator("#finder-rank");
+  if (await picker.isVisible()) await picker.selectOption(priority);
+  else await page.locator(`[data-finder-priority="${priority}"]`).click();
+}
 
 // Chooses a job and hands off to the results the goal maps to, which is how a
 // spec that asserts on the Directory's Finder chip gets there.
@@ -22,4 +28,4 @@ const finderHandoff = async (page, goal, priority = "balanced") => {
   await expect(page.locator("#finder-roles-chip")).toBeVisible();
 };
 
-module.exports = { chooseFinderGoal, finderHandoff };
+module.exports = { chooseFinderGoal, finderHandoff, rankFinderBy };

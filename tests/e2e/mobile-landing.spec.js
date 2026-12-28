@@ -27,6 +27,11 @@ for (const theme of ["light", "dark"]) {
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expectTouchTargets(page.locator("#mobile-nav button, [data-element-family-tab]"), width);
+      const tiles = page.locator("#collection-tiles .tile-open");
+      await expectTouchTargets(tiles, width);
+      expect(await tiles.evaluateAll(buttons => buttons.every(button =>
+        button.clientWidth >= button.closest("#collection-tiles").clientWidth - 2 && button.scrollWidth <= button.clientWidth,
+      ))).toBe(true);
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       expect(await page.locator(".collection-index-heading").evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(760);
     }
@@ -136,7 +141,7 @@ test("the dock steps aside for a keyboard-sized viewport change while searching"
 
 // #478's phone behaviour, on Task 3's controls (ruling R-T3-13): the
 // filters stay in the closed sheet, the Filters button counts what is set,
-// each constraint is a chip, and the Sort stays visible in the bar, so the
+// each constraint is a chip, and the bar names the current sort, so the
 // first card is above the dock and nothing hides why the list is narrowed.
 test("a phone keeps filters closed, shows them as chips, and searches the collection on screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -146,8 +151,13 @@ test("a phone keeps filters closed, shows them as chips, and searches the collec
   await expect(page.locator("#filter-sheet")).not.toHaveAttribute("open", "");
   await expect(page.locator("#model-type-filter")).toBeHidden();
   await expect(page.locator("#filter-chips")).toContainText("Review: Atlas reviewed");
+  const options = page.locator(".options-caption");
+  await expect(options).toHaveText("Release · Cards");
+  await options.click();
   await expect(page.locator("#sort-filter")).toBeVisible();
   await expect(page.locator("#sort-filter")).toHaveValue("release");
+  await page.keyboard.press("Escape");
+  await expect(options).toBeFocused();
   await expect(clearControl(page)).toHaveText("Clear filters");
   const dock = await page.locator("#mobile-nav").boundingBox();
   const card = await page.locator("#model-grid .project-card").first().boundingBox();

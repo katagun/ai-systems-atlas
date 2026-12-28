@@ -161,7 +161,7 @@ test("clicking a Finder result's body opens that result's record", async ({ page
   const id = await result.locator(".card-open").getAttribute("data-finder-project");
   // Click the description, not the button. Each result must hold its own
   // details target; one that escaped would open another record or none.
-  const description = result.locator("h3 + p");
+  const description = result.locator(".finder-description");
   await description.evaluate(element => element.scrollIntoView({ block: "center", behavior: "instant" }));
   const box = await description.boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);

@@ -42,6 +42,72 @@ test("the record name and actions stay visible while reading evidence on a phone
   await expect(view.getByRole("button", { name: "Close", exact: true })).toBeInViewport();
 });
 
+test("the section menu tracks late headings and moves focus without adding history", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const release = await hold(page, "**/app/detail/system/claude-code.json*");
+  await page.goto("/?record=system:claude-code");
+  const view = recordView(page, "system");
+  const trigger = view.locator("#record-sections summary");
+  const nav = view.getByRole("navigation", { name: "Jump to a record section" });
+  await trigger.press("Enter");
+  const url = page.url();
+  const historyLength = await page.evaluate(() => history.length);
+  const target = nav.getByRole("button", { name: "Weaknesses" });
+  await target.focus();
+  release();
+  await expect(nav.getByRole("button", { name: "Product boundary" })).toBeVisible();
+  await expect(target).toBeFocused();
+  await target.press("Enter");
+  const heading = view.getByRole("heading", { name: "Weaknesses" });
+  await expect(nav).toBeHidden();
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+  await expect(trigger).toBeInViewport();
+  await trigger.press("Enter");
+  await expect(nav).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(page.url()).toBe(url);
+  expect(await page.evaluate(() => history.length)).toBe(historyLength);
+  await page.keyboard.press("Escape");
+  await expect(view).toBeHidden();
+});
+
+for (const width of [320, 1280]) {
+  test(`a two-way comparison pins both names and filters matching factors at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto("/?collection=systems&family=agent_system&compare=system:aider,claude-code");
+    const view = page.getByRole("dialog", { name: "Compare 2 choices" });
+    const table = view.getByRole("table");
+    const shared = table.getByRole("rowheader", { name: "Primary role" });
+    await expect(shared).toBeVisible();
+    const url = page.url();
+    const all = view.getByRole("radio", { name: "All factors" });
+    const diff = view.getByRole("radio", { name: "Differences only" });
+    await all.press("ArrowRight");
+    await expect(diff).toBeChecked();
+    await expect(shared).toBeHidden();
+    const score = table.getByRole("row").filter({ hasText: "Task Reliability" });
+    await expect(score).toBeVisible();
+    for (const cell of await score.getByRole("cell").all()) {
+      const value = parseFloat(await cell.innerText());
+      expect(await cell.locator('span[aria-hidden="true"]').evaluate(bar => parseFloat(bar.style.getPropertyValue("--score")))).toBeCloseTo(value * 10);
+    }
+    await all.check();
+    await expect(shared).toBeVisible();
+    const overflow = await view.locator(".dialog-body").evaluate(body => {
+      body.scrollTop = body.scrollHeight;
+      return body.scrollWidth - body.clientWidth;
+    });
+    expect(overflow).toBe(0);
+    for (const name of ["Aider", "Claude Code"]) {
+      await expect(table.getByRole("columnheader", { name })).toBeInViewport();
+    }
+    expect(page.url()).toBe(url);
+  });
+}
+
 test("a phone comparison names each value and wraps a second pair below the first", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/?collection=systems&family=agent_system&compare=system:aider,claude-code,cline,kilo-code");

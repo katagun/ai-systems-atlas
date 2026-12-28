@@ -41,7 +41,7 @@
     </div>
     <nav class="tabs" aria-label="Primary navigation">
       <button class="tab is-active" data-tab="directory" aria-current="page">Catalog</button>
-      <button type="button" class="tab" data-browse-roles>By role</button>
+      <button type="button" class="tab" data-browse-roles aria-controls="stage-elements">By role</button>
       <button class="tab" data-tab="finder">Find your fit</button>
       <div class="docs-menu">
         <button class="tab docs-button" type="button" aria-expanded="false" aria-controls="docs-menu-list">Docs</button>
@@ -98,9 +98,9 @@
         </div>
         <nav id="collection-index" class="collection-index" aria-label="Collections">
           <div class="collection-index-heading">
-            <h2>Browse collections</h2>
+            <h2>Collections</h2>
             <div class="door-links">
-              <button type="button" id="door-categories" aria-controls="collection-tiles" aria-expanded="false">Show categories</button>
+              <button type="button" id="door-categories" aria-controls="collection-tiles" aria-expanded="false">Categories</button>
               <div id="door-all"></div>
             </div>
           </div>
@@ -109,8 +109,6 @@
         <nav class="stage-tabs door-links" aria-label="Catalog shortcuts">
           <button type="button" data-open-stage="model">Latest reviewed models →</button>
           <button type="button" data-open-stage="system">Recently reviewed systems →</button>
-          <button type="button" data-open-stage="lab">Labs →</button>
-          <button type="button" data-open-stage="robot">Robots →</button>
           <a href="?view=explore">Explore the data →</a>
         </nav>
         <div id="stage-elements" data-stage-panel="elements">
@@ -133,14 +131,17 @@
       <h2 id="all-heading">Everything</h2>
       <div id="results-bar" class="results-bar" hidden>
         <label class="search-field results-search"><span class="visually-hidden">Search</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><input id="results-search" type="search" placeholder="Search systems, models, services, runtimes, packs, robots, labs, and specifications" autocomplete="off"><span class="search-count" aria-hidden="true"></span></label>
-        <button id="filters-button" class="ghost-button filters-button" type="button" aria-haspopup="dialog" aria-controls="filter-sheet">Filters <span class="filters-count"></span></button>
-        <div class="results-sort">
-          <label id="sort-label" hidden><span class="visually-hidden">Sort</span><select id="sort-filter"></select></label>
-        </div>
-        <div class="layout-toggle" role="group" aria-label="Layout">
-          <button type="button" data-set-layout="cards" aria-pressed="true">Cards</button>
-          <button type="button" data-set-layout="list" aria-pressed="false">List</button>
-          <select id="layout-filter" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="cards" selected>Cards</option><option value="list">List</option></select>
+        <button id="filters-button" class="ghost-button filters-button" type="button" aria-haspopup="dialog" aria-controls="filter-sheet"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h5m4 0h9M1 15h10m4 0h4"></path><circle cx="8" cy="5" r="2.2"></circle><circle cx="13" cy="15" r="2.2"></circle></svg> Filters <span class="filters-count"></span></button>
+        <div id="results-options">
+          <div class="results-sort">
+            <label id="sort-label" hidden><span class="visually-hidden">Sort</span><select id="sort-filter"></select></label>
+          </div>
+          <div class="layout-toggle" role="group" aria-label="Layout">
+            <button type="button" data-set-layout="cards" aria-pressed="true">Cards</button>
+            <button type="button" data-set-layout="list" aria-pressed="false">List</button>
+            <select id="layout-filter" class="visually-hidden" tabindex="-1" aria-hidden="true"><option value="cards" selected>Cards</option><option value="list">List</option></select>
+          </div>
+          <button type="button" id="options-done" class="link-button">Done</button>
         </div>
       </div>
 
@@ -155,12 +156,6 @@
           <div class="filter-groups"></div>
         </aside>
         <div class="results-main">
-          <div id="filter-chips" class="filter-chips" hidden>
-            <span class="filter-chip-list"></span>
-            <button id="finder-roles-chip" class="filter-chip" type="button" hidden></button>
-            <button id="clear-filters" class="link-button" type="button">Clear filters</button>
-          </div>
-
           <div id="all-directory-panel" class="collection-panel" hidden>
             <div data-filters="systems" class="filter-state" hidden>
               <label><span>Family</span><select id="family-filter"><option value="">All families</option></select></label>
@@ -224,7 +219,14 @@
               <label><span>License</span><select id="specification-license-filter"><option value="">All licenses</option></select></label>
               <label><span>Lab</span><select id="specification-lab-filter"><option value="">All labs</option></select></label>
             </div>
-            <div class="result-row"><p id="all-directory-result-count" class="result-count" aria-live="polite" tabindex="-1"></p><span id="search-progress" role="status" hidden></span><button id="scope-info" type="button" class="link-button" aria-expanded="false" aria-controls="scope-notes">About</button></div>
+            <div class="result-summary">
+              <div id="filter-chips" class="filter-chips" hidden>
+                <span class="filter-chip-list"></span>
+                <button id="finder-roles-chip" class="filter-chip" type="button" hidden></button>
+                <button id="clear-filters" class="link-button" type="button">Clear filters</button>
+              </div>
+              <div class="result-row"><p id="all-directory-result-count" class="result-count" aria-live="polite" tabindex="-1"></p><span id="search-progress" role="status" hidden></span><button id="scope-info" type="button" class="link-button" aria-expanded="false" aria-controls="scope-notes">About</button></div>
+            </div>
             <div id="scope-notes">
               <p class="scope-note" data-scope-note="all">The whole directory in one list: A–Z, or best match first while you search. Scores stay hidden here, since a score only compares like with like. Choose a collection for its own filters, and its scores where it has them. <button data-open-tab="taxonomy">How comparisons work →</button></p>
               <p class="scope-note" data-scope-note="systems" hidden><span data-family-score="needed">Choose one family to compare editorial scores. </span><span data-family-score="ready" hidden>Scores compare systems in this family. </span>All-family browsing is unscored. <button data-open-tab="taxonomy">How comparisons work →</button></p>
@@ -448,6 +450,10 @@
     <div id="record-dialog-content" class="dialog-frame">
       <div class="dialog-bar">
         <h1 id="record-title"></h1>
+        <details id="record-sections">
+          <summary>Sections</summary>
+          <nav aria-label="Jump to a record section"></nav>
+        </details>
         <button type="button" class="ghost-button record-link" data-copy-record-link aria-description="Shares a preview page for this record">Copy link</button>
         <button type="button" class="dialog-close" aria-label="Close" autofocus>×</button>
         <span class="dialog-status record-link-status" data-record-link-status aria-live="polite"></span>
@@ -464,7 +470,7 @@
     </div>
     <div class="comparison-tray-actions">
       <button id="comparison-clear" class="ghost-button">Clear</button>
-      <button id="comparison-open" class="primary-button" disabled>Compare selected</button>
+      <button id="comparison-open" class="primary-button" disabled>Compare<span> selected</span></button>
     </div>
   </aside>
 
@@ -491,7 +497,10 @@
   </dialog>
 
   <dialog id="filter-sheet" class="filter-sheet" aria-labelledby="filter-sheet-title">
-    <h2 id="filter-sheet-title">Filters</h2>
+    <div class="sheet-heading">
+      <h2 id="filter-sheet-title">Filters <span class="filters-count"></span></h2>
+      <button type="button" id="sheet-clear" class="link-button">Clear all</button>
+    </div>
     <div class="filter-groups"></div>
     <p id="filter-sheet-status" class="visually-hidden" role="status" aria-live="polite"></p>
     <button id="filter-sheet-done" class="primary-button" type="button">Show results</button>

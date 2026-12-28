@@ -295,7 +295,10 @@ test("list views keep selection and scoped scores on screen, with keyboard remov
     await expect(first.locator(".score-cell")).toBeInViewport({ ratio: 1 });
     await expect(first.locator(".link-button")).toBeInViewport({ ratio: 1 });
     expect(await grid.evaluate(el => el.scrollWidth - el.clientWidth), `${width}: no horizontal scroll`).toBe(0);
-    if (width >= 768) await expect(first.locator("td:visible")).toHaveCount(8);
+    if (width >= 768) {
+      await expect(first.locator("td:visible")).toHaveCount(7);
+      await expect(first.locator(".role-cell")).toBeHidden();
+    }
   }
   await page.locator("#scope-info").click();
   await expect(page.locator('[data-scope-note="systems"]')).toBeVisible();
@@ -315,6 +318,65 @@ test("list views keep selection and scoped scores on screen, with keyboard remov
   await expect(tray).toBeHidden();
   await expect(page.locator("#result-count")).toBeFocused();
   await expect(page).not.toHaveURL(/compare=/);
+});
+
+test("clearing phone facets preserves search and layout, then another collection gets its own filters", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/?collection=systems&family=agent_system&role=coding_agent&layout=list&q=code");
+  await page.locator("#filters-button").click();
+  const sheet = page.locator("#filter-sheet");
+  await expect(sheet.locator("details[open]")).toHaveCount(0);
+  await expect(sheet.locator("summary").first()).toContainText("Coding agent");
+  await expect(sheet.locator("summary").last()).toBeInViewport({ ratio: 1 });
+  await page.locator("#sheet-clear").click();
+  await expect(page.locator("#sheet-clear")).toBeDisabled();
+  await expect(sheet.locator("summary").first()).not.toContainText("Coding agent");
+  await page.locator("#filter-sheet-done").click();
+  await expect(page).toHaveURL(url => url.searchParams.get("family") === "agent_system"
+    && !url.searchParams.has("role") && url.searchParams.get("layout") === "list" && url.searchParams.get("q") === "code");
+  await openCollection(page, "models");
+  await expect(page).toHaveURL(/collection=models/);
+  await page.locator("#filters-button").click();
+  await expect(sheet.locator('[data-filter-group="role"]')).toHaveCount(0);
+  await expect(sheet.locator('[data-filter-group="type"]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("one selection on a short phone leaves four coding rows and an undo in reach", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?collection=systems&family=agent_system&role=coding_agent&layout=list");
+  const rows = page.locator("#project-grid tbody tr");
+  await rows.first().locator(".compare-toggle").click();
+  const tray = page.locator("#comparison-tray");
+  await expect(tray).toContainText("Pick one more");
+  await expect(page.locator("#comparison-open")).toBeHidden();
+  await page.evaluate(() => document.fonts.ready);
+  const fourth = await rows.nth(3).boundingBox();
+  expect(fourth.y + fourth.height).toBeLessThanOrEqual((await tray.boundingBox()).y);
+  await tray.locator("[data-unselect]").click();
+  await expect(tray).toBeHidden();
+});
+
+test("desktop list keeps the column headings below the single toolbar and restores Role after clearing it", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/?collection=systems&family=agent_system&role=coding_agent&layout=list");
+  const grid = page.locator("#project-grid");
+  await expect(grid.locator(".role-cell").first()).toBeHidden();
+  await page.locator('[data-chip-key="role"]').click();
+  await expect(grid.locator(".role-cell").first()).toBeVisible();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo({ top: 700, behavior: "instant" });
+  });
+  const toolbar = await page.locator("#results-bar").boundingBox();
+  const title = await page.locator(".scope-heading").boundingBox();
+  expect(title.y).toBeGreaterThanOrEqual(toolbar.y);
+  expect(title.y + title.height).toBeLessThanOrEqual(toolbar.y + toolbar.height);
+  const heading = grid.locator("thead th").first();
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  expect((await heading.boundingBox()).y).toBeCloseTo(toolbar.y + toolbar.height, 0);
 });
 
 test("the rail lists Systems' filters with Role first, and a count equals what choosing it lists", async ({ page }) => {
@@ -382,6 +444,7 @@ test("on a phone the filters open as a sheet whose button counts the results", a
   await page.locator("#filters-button").click();
   const sheet = page.locator("#filter-sheet");
   await expect(sheet).toBeVisible();
+  await sheet.locator("summary").filter({ hasText: "Type" }).first().click();
   await sheet.locator('[data-filter-group="type"] input').nth(1).check();
   await settled(page);
   const shown = Number((await page.locator("#inference-result-count").textContent()).match(/^\d+/)[0]);
@@ -587,6 +650,7 @@ test("on a phone the sheet keeps Show N results in view while the reader chooses
   const done = page.locator("#filter-sheet-done");
   await expect(done).toBeInViewport({ ratio: 1 });
   const before = await done.textContent();
+  await page.locator("#filter-sheet summary").first().click();
   await page.locator('#filter-sheet [data-filter-group="role"] input').nth(1).check();
   await expect(done).not.toHaveText(before);
   await expect(done).toBeInViewport({ ratio: 1 });
@@ -601,6 +665,7 @@ test("the phone sheet tells a screen reader the new count as the reader chooses"
   await page.locator("#filters-button").click();
   const status = page.locator("#filter-sheet").getByRole("status");
   await expect(status).toHaveAttribute("aria-live", "polite");
+  await page.locator("#filter-sheet summary").first().click();
   await page.locator('#filter-sheet [data-filter-group="type"] input').nth(1).check();
   await settled(page);
   const shown = Number((await page.locator("#inference-result-count").textContent()).match(/^\d+/)[0]);
@@ -649,6 +714,37 @@ test("in Systems a chosen family keeps the result row's Clear reading Clear filt
   await clearFilters(page);
   await expectFilter(page, "systems", "family", "");
   await expect(searchBox(page)).toHaveValue("");
+});
+
+test("narrow List moves the query count out of the input and keeps the same live total", async ({ page }) => {
+  await page.setViewportSize({ width: 1001, height: 768 });
+  await page.goto("/?collection=models&layout=list");
+  await search(page, "perplexity");
+  const field = searchBox(page);
+  await expect(field).toHaveAttribute("placeholder", "Search models");
+  await expect(field).toHaveValue("perplexity");
+  await expect(page.locator(".results-search .search-count")).toBeHidden();
+  const total = page.locator("#model-result-count .result-total");
+  await expect(total).toHaveText(/^\d+ models?$/);
+  expect((await total.boundingBox()).width).toBeGreaterThan(1);
+  const text = await total.textContent();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.locator(".results-search .search-count")).toBeVisible();
+  await expect(total).toHaveText(text);
+  expect((await total.boundingBox()).width).toBe(1);
+});
+
+test("Tab from a pinned list toolbar keeps the rail visible above the footer", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto("/?collection=systems&family=agent_system&role=coding_agent&layout=list&q=claude");
+  await expect(page.locator("#project-grid tr").first()).toBeVisible();
+  await page.locator('[data-set-layout="list"]').focus();
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.keyboard.press("Tab");
+  const skip = page.locator("#skip-to-results");
+  await expect(skip).toBeFocused();
+  const collections = await page.locator(".scope-row").boundingBox();
+  expect((await skip.boundingBox()).y).toBeGreaterThan(collections.y + collections.height);
 });
 
 // The rail sits before the results, one tab stop per group, so its first
@@ -861,6 +957,9 @@ test("a focused control's whole ring shows in the phone sheet, on a short phone 
     await page.locator("#filters-button").focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#filter-sheet")).toBeVisible();
+    await expect(page.locator("#filter-sheet summary").first()).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
     const [title, value] = await page.evaluate(() => ["#filter-sheet-title", "#filter-sheet .filter-option input"].map(selector => document.querySelector(selector).getBoundingClientRect().left));
     expect(value, `${height}px: the sheet's values start where its title does`).toBeCloseTo(title, 0);
     // The groups can hold focus themselves, as any scroller can, so their
@@ -889,6 +988,7 @@ test("in the phone sheet Show all says nothing, and a choice says the new count"
   await page.locator("#filters-button").click();
   const sheet = page.locator("#filter-sheet");
   const status = sheet.getByRole("status");
+  await sheet.locator("summary").first().click();
   const role = sheet.locator('[data-filter-group="role"]');
   const values = role.locator("input");
   const shown = await values.count();
@@ -937,11 +1037,8 @@ test("Models' Lab group offers only labs that join a model", async ({ page }) =>
   await expect(group.locator(".filter-option").filter({ hasText: /^Unitree Robotics/ })).toHaveCount(0);
 });
 
-// Opened from the keyboard, the sheet puts focus on the first group's chosen
-// value, the one a reader changes first, as it did before its groups became
-// a scroller. Otherwise the dialog focuses the container they scroll in,
-// which a screen reader cannot name (ruling R-T3-10).
-test("opened from the keyboard, the phone sheet focuses the first group's chosen value", async ({ page }) => {
+// The keyboard path starts at the first disclosure, then the checked radio.
+test("the phone sheet leads from the group index to the chosen value", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?collection=systems");
   await page.locator("#filters-button").focus();
@@ -950,6 +1047,9 @@ test("opened from the keyboard, the phone sheet focuses the first group's chosen
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".filter-groups"), "not the container the groups scroll in").not.toBeFocused();
   const first = sheet.locator("[data-filter-group]").first();
+  await expect(sheet.locator("summary").first()).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
   const chosen = first.locator("input:checked");
   await expect(chosen).toBeFocused();
   const value = (await first.locator(".filter-option:has(input:checked) > span").first().textContent()).trim();
