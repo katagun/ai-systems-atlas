@@ -170,19 +170,26 @@ test("co-occurrence drill-downs reach exact systems and dialogs with Back restor
   await expectCellsToFit(tables.locator("a:visible, button:visible"), 390);
 });
 
-test("lab relationships attribute every reviewed release to exactly one lab", async ({ page }) => {
+test("lab relationships count covered releases and disclose unmatched developers", async ({ page }) => {
   const labs = require("../../directory/labs.json").labs;
+  const names = new Set(labs.flatMap(lab => lab.catalog_names));
+  const missing = models.filter(model => !names.has(model.developer));
+  const covered = models.length - missing.length;
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/?view=explore");
   await expect(page.locator("#lab-relationships")).toBeVisible();
-  await expect(page.locator("#lab-relationships-data-note")).toContainText(`${models.length} reviewed releases across ${labs.length} labs.`);
+  await expect(page.locator("#lab-relationships-data-note")).toHaveText(`${labs.length} labs cover ${covered} of ${models.length} reviewed releases.`);
+  const unmatched = [...new Set(missing.map(model => model.developer))].sort();
+  if (unmatched.length) {
+    await expect(page.locator("#lab-relationships-content")).toContainText(`Developer names matching no lab: ${unmatched.join(", ")}.`);
+  }
   const rows = await page.locator("#lab-relationships-content tbody tr").evaluateAll(items => items.map(item => ({
     name: item.querySelector("th").textContent,
     count: Number(item.querySelector("strong").textContent),
   })));
   expect(rows.length).toBe(labs.length);
-  expect(rows.reduce((total, row) => total + row.count, 0)).toBe(models.length);
+  expect(rows.reduce((total, row) => total + row.count, 0)).toBe(covered);
   for (const row of rows) {
     const lab = labs.find(entry => entry.name === row.name);
     const expected = models.filter(model => (lab.catalog_names || []).includes(model.developer)).length;

@@ -2965,7 +2965,7 @@ function renderLabRelationships() {
     return;
   }
   const summary = datasets.get("explore").developers;
-  $("#lab-relationships-data-note").textContent = `${summary.total} reviewed releases across ${summary.rows.length} labs.`;
+  $("#lab-relationships-data-note").textContent = `${summary.rows.length} labs cover ${summary.covered} of ${summary.total} reviewed releases.`;
   const rows = summary.rows.map(row => {
     const contents = `<strong>${row.count}</strong>`;
     const cell = row.count

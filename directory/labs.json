@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "verified_at": "2026-12-27",
+  "verified_at": "2026-12-28",
   "labs": [
     {
       "id": "lab-agibot",
@@ -7657,7 +7657,878 @@
       ],
       "display_order": 1370,
       "verified_at": "2026-12-27"
+    },
+    {
+      "id": "lab-fermion-research",
+      "name": "Fermion Research",
+      "url": "https://www.fermionresearch.com/",
+      "description": "Fermion Research develops compressed speech and reasoning models for devices and servers. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Fermion Research, Inc. publishes the Neutrino and Phonon models and develops their inference software. It advertises remote research positions and gives no single headquarters in its company or privacy pages.",
+      "catalog_names": [
+        "Fermion Research"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.fermionresearch.com/models/"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://www.fermionresearch.com/changelog/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/FermionResearch"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and deployment focus",
+          "url": "https://www.fermionresearch.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy policy and contact",
+          "url": "https://www.fermionresearch.com/privacy/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Remote research team",
+          "url": "https://www.fermionresearch.com/careers/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Neutrino development",
+          "url": "https://www.fermionresearch.com/models/neutrino-2/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model catalog",
+          "url": "https://www.fermionresearch.com/models/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release history",
+          "url": "https://www.fermionresearch.com/changelog/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Official weight repositories",
+          "url": "https://huggingface.co/FermionResearch",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company named in the model grant",
+          "url": "https://huggingface.co/FermionResearch/Neutrino-2/blob/1c3d929300a9c4629a469b33ca6c247f81939990/LICENSE.md",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1380,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-krea",
+      "name": "Krea",
+      "url": "https://www.krea.ai/",
+      "description": "Krea trains image generation and editing models and publishes checkpoints for local inference and style training. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "KREA.AI, INC. operates the Krea application and API. It lists a San Francisco notice address and describes its early development work in the city. Krea publishes model weights under krea and inference code under krea-ai.",
+      "catalog_names": [
+        "Krea"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.krea.ai/docs/user-guide/features/model-overview"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://www.krea.ai/docs/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.krea.ai/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/krea-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/krea"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Legal name and San Francisco notice address",
+          "url": "https://www.krea.ai/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Team history and San Francisco location",
+          "url": "https://www.krea.ai/blog/new-krea",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://www.krea.ai/docs/user-guide/features/model-overview",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Product and API changelog",
+          "url": "https://www.krea.ai/docs/changelog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release and research posts",
+          "url": "https://www.krea.ai/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/krea-ai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/krea",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model release and inference code",
+          "url": "https://www.krea.ai/krea-2-open-source",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1390
+    },
+    {
+      "id": "lab-lighton",
+      "name": "LightOn",
+      "url": "https://www.lighton.ai/",
+      "description": "LightOn develops models for reading documents and searching an organization’s own records. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "LightOn SA gives its legal address in Paris, France. It publishes document recognition weights under lightonai and builds software for searching company documents with those models.",
+      "catalog_names": [
+        "LightOn"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/lightonai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/lightonai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and document search products",
+          "url": "https://www.lighton.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and Paris address",
+          "url": "https://www.lighton.ai/legal-notice",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model development in France",
+          "url": "https://www.lighton.ai/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "LightOnOCR development and capabilities",
+          "url": "https://www.lighton.ai/research/lightonocr-3",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Published checkpoints",
+          "url": "https://huggingface.co/lightonai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Official client and research software",
+          "url": "https://github.com/lightonai",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1400
+    },
+    {
+      "id": "lab-llm-jp",
+      "name": "LLM-jp",
+      "url": "https://llmc.nii.ac.jp/en/llm-jp/",
+      "description": "LLM-jp brings researchers and developers together to build and evaluate language models for Japanese. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "LLM-jp names both the project and the research community organized by the Research and Development Center for Large Language Models at Japan’s National Institute of Informatics.",
+      "catalog_names": [
+        "LLM-jp"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/llm-jp"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://llmc.nii.ac.jp/en/llm-jp/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research community and current releases",
+          "url": "https://llmc.nii.ac.jp/en/llm-jp/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Organizing research center",
+          "url": "https://llmc.nii.ac.jp/en/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Institute address in Tokyo",
+          "url": "https://www.nii.ac.jp/en/about/access/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Official checkpoint catalog",
+          "url": "https://huggingface.co/llm-jp",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "LLM-jp 4.2 training and release",
+          "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1410,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-maincode",
+      "name": "Maincode",
+      "url": "https://maincode.com/",
+      "description": "Maincode trains language and vision models and runs them on its own computing infrastructure in Australia. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "au",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Maincode identifies itself as an Australian AI lab in Melbourne. Its team develops Matilda and runs training and inference on the MC-2 cluster it owns.",
+      "catalog_names": [
+        "Maincode"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Maincode"
+        },
+        {
+          "kind": "news",
+          "url": "https://maincode.com/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab location and computing infrastructure",
+          "url": "https://maincode.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Matilda Quokka development",
+          "url": "https://maincode.com/research/matilda-quokka",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research releases",
+          "url": "https://maincode.com/research",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Official model repository",
+          "url": "https://huggingface.co/Maincode",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1420,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-meragpt",
+      "name": "meraGPT",
+      "url": "https://meragpt.com/",
+      "description": "meraGPT trains small models for classification, document extraction, rewriting and search query generation. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "organization_note": "Okyasoft Pte Ltd trades as meraGPT and operates the API and playground. It identifies Singapore as its place of registration and gives no separate headquarters address. The team trains and serves its own models.",
+      "catalog_names": [
+        "meraGPT"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://meragpt.com/docs/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://meragpt.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Okyasoft registration, service operator and model rights",
+          "url": "https://meragpt.com/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "In-house model operation",
+          "url": "https://meragpt.com/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Models and their dedicated endpoints",
+          "url": "https://meragpt.com/docs/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://meragpt.com/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Developer and product line",
+          "url": "https://meragpt.com/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1430
+    },
+    {
+      "id": "lab-perceptron",
+      "name": "Perceptron",
+      "url": "https://www.perceptron.inc/",
+      "description": "Perceptron develops models that interpret pictures, video, audio and sensor data for applications in the physical world. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Perceptron AI Inc. provides the hosted Mk series. Its official code organization identifies the United States, and its research and engineering openings list Bellevue, Washington. The same team publishes the Isaac family.",
+      "catalog_names": [
+        "Perceptron"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.perceptron.inc/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.perceptron.inc/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/perceptron-ai-inc"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research team, Bellevue roles and model families",
+          "url": "https://www.perceptron.inc/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Service provider and licensing",
+          "url": "https://www.perceptron.inc/terms-of-use",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Developer resources and official code organization",
+          "url": "https://www.perceptron.inc/developers",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Organization location and Isaac repositories",
+          "url": "https://github.com/perceptron-ai-inc",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://docs.perceptron.inc/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research and release announcements",
+          "url": "https://www.perceptron.inc/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Physical intelligence products",
+          "url": "https://www.perceptron.inc/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1440
+    },
+    {
+      "id": "lab-recraft",
+      "name": "Recraft",
+      "url": "https://www.recraft.ai/",
+      "description": "Recraft trains image models for designers who work with raster graphics, editable vector art and reusable visual styles. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Recraft was founded in the United States and identifies London as its headquarters. Recraft Inc. provides the Studio application and the developer API.",
+      "catalog_names": [
+        "Recraft"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.recraft.ai/docs/api-reference/models/overview"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.recraft.ai/blog"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://feedback.recraft.ai/announcements"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company history and London headquarters",
+          "url": "https://www.recraft.ai/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Recraft Inc. and Studio terms",
+          "url": "https://www.recraft.ai/legal/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Recraft Inc. as the API provider",
+          "url": "https://www.recraft.ai/legal/developer-terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Image models and version history",
+          "url": "https://www.recraft.ai/docs/api-reference/models/overview",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research and product blog",
+          "url": "https://www.recraft.ai/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://feedback.recraft.ai/announcements",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1450
+    },
+    {
+      "id": "lab-semantic-router-labs",
+      "name": "Semantic Router Labs",
+      "url": "https://semantic-router.org/",
+      "description": "Semantic Router Labs develops decision models that score requests and help applications select models, tools and actions. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Semantic Router Labs is the open research team that grew out of the vLLM Semantic Router community. It publishes models under vllm-sr. The router software remains a vLLM project. The lab lists collaborators without naming one headquarters.",
+      "catalog_names": [
+        "Semantic Router Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/vllm-sr"
+        },
+        {
+          "kind": "news",
+          "url": "https://semantic-router.org/research/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab mission and decision models",
+          "url": "https://semantic-router.org/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Community origins and governance",
+          "url": "https://semantic-router.org/join/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://semantic-router.org/research/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Official vllm-sr model releases",
+          "url": "https://huggingface.co/vllm-sr",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "MOBIUS model documentation",
+          "url": "https://vllm-sr.ai/docs/model-runtime/supported-models/mobius/overview/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1460,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-substrate-ai",
+      "name": "Substrate AI",
+      "url": "https://substrate.ai/en/",
+      "description": "Substrate AI develops the Orion decision models and operates Serenity Edge inference infrastructure in Spain. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "es",
+      "organization_note": "Substrate AI has its registered office in Talavera de la Reina, Spain. It contracts directly for Serenity Edge. The group company Subgen AI Spain, S.L. operates Serenity Star accounts.",
+      "catalog_names": [
+        "Substrate AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.serenityedge.ai/docs/models/"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.serenityedge.ai/release-notes/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Orion family and Serenity products",
+          "url": "https://substrate.ai/en/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Registered company and office in Spain",
+          "url": "https://substrate.ai/en/legal-notice/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Serenity Edge provider and account operator",
+          "url": "https://docs.serenityedge.ai/terms/terms-of-service/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted model catalog",
+          "url": "https://docs.serenityedge.ai/docs/models/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release notes",
+          "url": "https://docs.serenityedge.ai/release-notes/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Compass decision model launch",
+          "url": "https://docs.serenityedge.ai/release-notes/2026-10-13/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Compass and Compass Flash model roles",
+          "url": "https://serenityedge.ai/en/models/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1470
+    },
+    {
+      "id": "lab-telegram",
+      "name": "Telegram",
+      "url": "https://telegram.org/",
+      "description": "Telegram develops speech recognition models for transcribing recordings and live speech on personal devices. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Telegram Messenger Inc. identifies Telegram Group Inc. as its parent and Telegram FZ-LLC as a group company in Dubai. The FAQ places the development team in Dubai. It does not give a single corporate headquarters.",
+      "catalog_names": [
+        "Telegram"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/TelegramMessenger"
+        },
+        {
+          "kind": "news",
+          "url": "https://telegram.org/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Messaging service and applications",
+          "url": "https://telegram.org/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Developer location",
+          "url": "https://telegram.org/faq",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate identities and parent company",
+          "url": "https://telegram.org/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Verified Telegram Messenger publisher account",
+          "url": "https://huggingface.co/TelegramMessenger",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "TinyASR release and integration",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Product announcements",
+          "url": "https://telegram.org/blog",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1480,
+      "verified_at": "2026-12-28",
+      "parent_organization": "Telegram Group Inc.",
+      "research_locations": [
+        "ae"
+      ]
+    },
+    {
+      "id": "lab-third-intelligence",
+      "name": "Third Intelligence",
+      "url": "https://third-intelligence.com/en/",
+      "description": "Third Intelligence develops Japanese language models and speech recognition systems. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Third Intelligence, Inc. describes itself as a spinout from the Matsuo Laboratory. Its privacy policy lists its address in Chiyoda, Tokyo. The company publishes the edama and Haas models under the same account.",
+      "catalog_names": [
+        "Third Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/third-intelligence"
+        },
+        {
+          "kind": "news",
+          "url": "https://third-intelligence.com/ja/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Founding team and research focus",
+          "url": "https://third-intelligence.com/en/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate notice address",
+          "url": "https://third-intelligence.com/ja/privacy-policy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements in Japanese",
+          "url": "https://third-intelligence.com/ja/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Verified company account and checkpoints",
+          "url": "https://huggingface.co/third-intelligence",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1490,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-voyage-ai",
+      "name": "Voyage AI",
+      "url": "https://www.voyageai.com/",
+      "description": "Voyage AI develops embedding models and rerankers for finding relevant text, code, images and video. Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "organization_note": "MongoDB acquired Voyage AI in February 2025. Voyage AI Innovations, Inc. operates the original API. MongoDB also offers the models through Atlas. The acquisition notice gives the parent’s headquarters in New York and does not identify a separate headquarters for Voyage AI.",
+      "catalog_names": [
+        "Voyage AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://www.mongodb.com/docs/voyageai/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://blog.voyageai.com/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/voyage-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Voyage AI product line",
+          "url": "https://www.voyageai.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model development and relationship to MongoDB",
+          "url": "https://docs.voyageai.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Acquisition and parent headquarters",
+          "url": "https://www.mongodb.com/company/newsroom/press-releases/mongodb-announces-acquisition-of-voyage-ai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Voyage API contracting entity",
+          "url": "https://www.voyageai.com/tos",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Current model catalog",
+          "url": "https://www.mongodb.com/docs/voyageai/models/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model and research announcements",
+          "url": "https://blog.voyageai.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Links to the official Python client",
+          "url": "https://docs.voyageai.com/docs/embeddings",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Python and TypeScript projects",
+          "url": "https://github.com/voyage-ai",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1500,
+      "parent_organization": "MongoDB, Inc."
     }
   ],
-  "updated_at": "2026-12-27"
+  "updated_at": "2026-12-28"
 }

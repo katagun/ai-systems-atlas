@@ -287,7 +287,7 @@ test("trait co-occurrence agrees with the canonical active catalog", () => {
   }
 });
 
-test("lab developer summary attributes every reviewed release to exactly one lab", () => {
+test("lab developer summary counts matched releases and identifies unmatched developers", () => {
   const labs = [
     { id: "a", name: "A Lab", catalog_names: ["A"] },
     { id: "b", name: "B Lab", catalog_names: ["B", "Bee"] },
@@ -302,6 +302,7 @@ test("lab developer summary attributes every reviewed release to exactly one lab
   ];
   const summary = labDeveloperSummary(labs, models);
   assert.equal(summary.total, 4);
+  assert.equal(summary.covered, 3);
   assert.deepEqual(summary.rows.map(row => [row.name, row.count]), [["A Lab", 2], ["B Lab", 1], ["Empty Lab", 0]]);
   assert.deepEqual(summary.rows[0].namespaces, ["a"]);
   assert.deepEqual(summary.labless.map(row => row.id), ["empty"]);
@@ -314,8 +315,10 @@ test("lab developer summary flags developer strings claimed by several labs", ()
     { id: "a", name: "A Lab", catalog_names: ["Same"] },
     { id: "b", name: "B Lab", catalog_names: ["Same"] },
   ];
-  const summary = labDeveloperSummary(labs, []);
-  assert.equal(summary.total, 0);
+  const summary = labDeveloperSummary(labs, [{ id: "m1", developer: "Same", review_status: "reviewed" }]);
+  assert.equal(summary.total, 1);
+  assert.equal(summary.covered, 1);
+  assert.deepEqual(summary.rows.map(row => row.count), [1, 1]);
   assert.deepEqual(summary.shared, ["Same"]);
   assert.equal(summary.rows.length, 2);
 });
@@ -327,8 +330,11 @@ test("lab developer summary agrees with the canonical catalog", () => {
   const summary = labDeveloperSummary(canonicalLabs, bootModels);
   assert.equal(summary.total, canonicalModels.length);
   assert.equal(summary.rows.length, canonicalLabs.length);
-  assert.equal(summary.rows.reduce((total, row) => total + row.count, 0), canonicalModels.length);
   const names = new Map(canonicalLabs.flatMap(lab => (lab.catalog_names || []).map(name => [name, lab.id])));
+  const covered = canonicalModels.filter(model => names.has(model.developer)).length;
+  assert.equal(summary.covered, covered);
+  assert.equal(readWebJSON("app/views/home.json").covered, covered);
+  assert.equal(summary.rows.reduce((total, row) => total + row.count, 0), covered);
   for (const row of summary.rows) {
     const lab = canonicalLabs.find(entry => entry.id === row.id);
     const expected = canonicalModels.filter(model => (lab.catalog_names || []).includes(model.developer));

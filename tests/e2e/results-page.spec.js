@@ -4,6 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
+const { decodeSearchIndex } = require("../../web/app-core.js");
 const { collectionEntry, familyEntry, openCollection, openFamily, pressedEntry, searchAll } = require("./helpers/landing");
 const { chooseFinderGoal, finderHandoff } = require("./helpers/finder");
 const { clearControl, clearFilters, closeRecord, expectFilter, filterControl, recordView, search, searchBox, setFilter, settled, sortControl } = require("./helpers/results");
@@ -13,7 +14,7 @@ const { clearControl, clearFilters, closeRecord, expectFilter, filterControl, re
 const INDEX_WORD = "zyxwvutsrq";
 const readIndex = name => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "web", "app", "search", `${name}.json`), "utf8"));
 async function onlyInIndex(page, name) {
-  const index = readIndex(name);
+  const index = decodeSearchIndex(readIndex(name));
   const [first] = Object.keys(index);
   await page.route(`**/app/search/${name}.json*`, route => route.fulfill({ json: { ...index, [first]: `${index[first]} ${INDEX_WORD}` } }));
 }

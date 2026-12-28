@@ -36,6 +36,7 @@
   // (ADR 052) names the same vocabulary, so one map serves both fields.
   const COUNTRY_FLAGS = {
     ae: "🇦🇪",
+    au: "🇦🇺",
     be: "🇧🇪",
     br: "🇧🇷",
     ca: "🇨🇦",
@@ -570,9 +571,8 @@
 
   // Labs as developers: each lab with the reviewed releases naming it,
   // A–Z, never by size (ADR 041). Developer strings matching no lab and
-  // strings matching several labs stay visible as unknown coverage, even
-  // when both are empty today; the joins themselves come from labRelations,
-  // the one statement of the lab rules.
+  // strings matching several labs stay visible. Count each matched release
+  // once for coverage, even when its developer appears in multiple rows.
   function labDeveloperSummary(labs = [], models = []) {
     const reviewed = models.filter(model => model.review_status === "reviewed");
     const namesOf = new Map();
@@ -597,6 +597,7 @@
       });
     return {
       total: reviewed.length,
+      covered: reviewed.filter(model => namesOf.has(model.developer)).length,
       rows,
       labless: rows.filter(row => !row.count),
       unmatched,

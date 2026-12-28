@@ -1125,6 +1125,11 @@
   ],
   "countries": [
     {
+      "id": "au",
+      "name": "Australia",
+      "definition": "Headquartered in Australia (ISO 3166-1 AU)."
+    },
+    {
       "id": "be",
       "name": "Belgium",
       "definition": "Headquartered in Belgium (ISO 3166-1 BE)."
@@ -2585,6 +2590,51 @@
       "id": "libpng-2.0",
       "name": "PNG Reference Library License version 2",
       "kind": "open_source"
+    },
+    {
+      "id": "LicenseRef-Fermion-Community-1.1",
+      "name": "Fermion Community License 1.1",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Sakana-LongTail-TTS-1.0",
+      "name": "Sakana AI LongTail-TTS Non-Commercial License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Recraft-Terms",
+      "name": "Recraft Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Recraft-Developer-Terms",
+      "name": "Recraft Developer Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Krea-Terms",
+      "name": "Krea Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Krea-Business-Terms",
+      "name": "Krea Business Plan Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Krea-2-Community",
+      "name": "Krea 2 Community License Agreement and Acceptable Use Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-ModelBest-Platform-Terms",
+      "name": "ModelBest Open Platform User Service Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Alibaba-PuHuiTi-3",
+      "name": "Alibaba PuHuiTi 3.0 Legal Notice",
+      "kind": "restricted"
     }
   ],
   "source_models": [
