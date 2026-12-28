@@ -11,7 +11,9 @@ from scripts.validate_directory import (
     CATALOG_DOCUMENTS,
     MODELS_DEV_REPO,
     PUBLISHED_DATA,
+    index_lab_joins,
     validate,
+    validate_lab_joins,
     weighted_overall,
 )
 
@@ -1427,6 +1429,33 @@ class ValidationPolicyTests(unittest.TestCase):
             ),
             errors,
         )
+
+    def test_lab_aliases_check_each_shared_namespace_once(self) -> None:
+        joins = index_lab_joins(
+            {
+                "models": [
+                    {"id": "a", "source_id": "first/a", "developer": "Lab"},
+                    {"id": "b", "source_id": "first/b", "developer": "Alias"},
+                    {"id": "c", "source_id": "first/c", "developer": "Other"},
+                    {"id": "d", "source_id": "second/d", "developer": "Alias"},
+                    {"id": "e", "source_id": "second/e", "developer": "Other"},
+                    {"id": "f", "source_id": None, "developer": "Lab"},
+                    {"id": "g", "source_id": "third/g", "developer": "Other"},
+                ],
+                "projects": [
+                    {"id": "listed", "repo": "Owner/a"},
+                    {"id": "missing", "repo": "OWNER/b"},
+                ],
+            }
+        )
+        errors: list[str] = []
+        validate_lab_joins(
+            "lab", {"Lab", "Alias"}, {"listed"}, {"owner"}, joins, errors
+        )
+        self.assertEqual(3, len(errors), errors)
+        self.assertTrue(any("namespace first is split: c " in e for e in errors))
+        self.assertTrue(any("namespace second is split: e " in e for e in errors))
+        self.assertTrue(any("system missing is published" in e for e in errors))
 
     def test_two_labs_cannot_claim_the_same_name_system_or_organization(
         self,

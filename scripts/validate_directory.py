@@ -20,7 +20,7 @@ try:
         https_url_host,
         validate_discovery_sources,
     )
-    from .lab_relations import lab_relations, organization_names, source_namespace
+    from .lab_relations import organization_names, source_namespace
 except ImportError:  # Direct script execution places scripts/ on sys.path.
     import catalog
     import import_openrouter as openrouter
@@ -29,7 +29,7 @@ except ImportError:  # Direct script execution places scripts/ on sys.path.
         https_url_host,
         validate_discovery_sources,
     )
-    from lab_relations import lab_relations, organization_names, source_namespace
+    from lab_relations import organization_names, source_namespace
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "directory"
@@ -2150,37 +2150,58 @@ def validate_lab_safety_framework(
         )
 
 
-def validate_lab_joins(
-    lab: dict[str, Any],
-    prefix: str,
-    names: set[str],
-    github_orgs: set[str],
-    catalog: dict[str, list[Any]],
-    errors: list[str],
-) -> None:
-    """A lab's joins must be whole: no split namespace, no unlisted system of its own."""
-    namespaces = set(lab_relations(lab, catalog)["namespaces"])
+class LabJoinIndex(NamedTuple):
+    namespaces: dict[str, set[str]]
+    models: dict[str, list[dict[str, Any]]]
+    projects: dict[str, list[dict[str, Any]]]
+
+
+def index_lab_joins(catalog: dict[str, list[Any]]) -> LabJoinIndex:
+    """Index the two ownership checks once per catalog, before visiting labs."""
+    joins = LabJoinIndex({}, {}, {})
     for model in catalog["models"]:
         if not isinstance(model, dict):
             continue
         namespace = source_namespace(model.get("source_id"))
-        if namespace in namespaces and model.get("developer") not in names:
-            errors.append(
-                f"{prefix}: models.dev namespace {namespace} is split: "
-                f"{model.get('id')} names developer {model.get('developer')!r}, "
-                "which the lab does not name"
-            )
-    listed = {item for item in lab.get("systems") or [] if isinstance(item, str)}
+        if namespace is None:
+            continue
+        joins.models.setdefault(namespace, []).append(model)
+        developer = model.get("developer")
+        if isinstance(developer, str):
+            joins.namespaces.setdefault(developer, set()).add(namespace)
     for project in catalog["projects"]:
         repo = project.get("repo") if isinstance(project, dict) else None
-        if not isinstance(repo, str) or "/" not in repo:
-            continue
-        owner = repo.split("/", 1)[0].lower()
-        if owner in github_orgs and project.get("id") not in listed:
-            errors.append(
-                f"{prefix}: system {project.get('id')} is published from the lab's "
-                f"GitHub organization {owner} but is not listed in systems"
-            )
+        if isinstance(repo, str) and "/" in repo:
+            owner = repo.split("/", 1)[0].lower()
+            joins.projects.setdefault(owner, []).append(project)
+    return joins
+
+
+def validate_lab_joins(
+    prefix: str,
+    names: set[str],
+    systems: set[str],
+    github_orgs: set[str],
+    joins: LabJoinIndex,
+    errors: list[str],
+) -> None:
+    """A lab's joins must be whole: no split namespace, no unlisted system of its own."""
+    namespaces = {ns for name in names for ns in joins.namespaces.get(name, ())}
+    for namespace in sorted(namespaces):
+        for model in joins.models[namespace]:
+            if model.get("developer") not in names:
+                errors.append(
+                    f"{prefix}: models.dev namespace {namespace} is split: "
+                    f"{model.get('id')} names developer {model.get('developer')!r}, "
+                    "which the lab does not name"
+                )
+    for owner in sorted(github_orgs):
+        for project in joins.projects.get(owner, ()):
+            if project.get("id") not in systems:
+                errors.append(
+                    f"{prefix}: system {project.get('id')} is published from the lab's "
+                    f"GitHub organization {owner} but is not listed in systems"
+                )
 
 
 def validate_labs(
@@ -2202,6 +2223,7 @@ def validate_labs(
         labs_data, "labs.json", "1.0", "labs", errors
     )
     names_by_field = organization_names(catalog)
+    joins = index_lab_joins(catalog)
     owners: dict[tuple[str, str], Any] = {}
     for lab in labs_value:
         if not isinstance(lab, dict):
@@ -2273,7 +2295,7 @@ def validate_labs(
                     errors.append(
                         f"{prefix}: {kind} {value!r} already belongs to {owner}"
                     )
-        validate_lab_joins(lab, prefix, names, github_orgs, catalog, errors)
+        validate_lab_joins(prefix, names, systems, github_orgs, joins, errors)
     return labs_value
 
 
