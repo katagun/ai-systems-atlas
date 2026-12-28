@@ -14,7 +14,7 @@
     "@lobehub/icons-static-svg": "1.107.0",
     "@playwright/test": "1.65.1",
     "eslint": "10.17.0",
-    "globals": "17.13.0",
+    "globals": "17.15.1",
     "htmlhint": "1.9.2",
     "markdownlint-cli2": "0.24.2",
     "simple-icons": "16.39.0",
