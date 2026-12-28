@@ -94,6 +94,8 @@ This does not attest the openness of training code, training data, or the comple
 
 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) lets reviewers record a named license that the publisher declares for the artifacts. Use the **Publisher-declared license** status where a material license rests solely on a tag or statement. When a Hugging Face repository serves the license text, use scoped `hub_blob` evidence with the full commit and file SHA-256. The existing license-clarity rubric scores declarations below pinned license text.
 
+Check coverage for each component. If a speech encoder and a language model share a license ID, a license file for the language model alone cannot verify the encoder. Keep the release `declared` while any material component relies solely on a publisher declaration. Validation compares license IDs. The second review must also check the scope of each grant.
+
 ## Review workflow
 
 For one record in `directory/model-candidates.json`, or for a release models.dev does not list (see [Releases models.dev does not list](#releases-modelsdev-does-not-list)):

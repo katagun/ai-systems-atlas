@@ -42,6 +42,7 @@
     ca: "🇨🇦",
     ch: "🇨🇭",
     cn: "🇨🇳",
+    cy: "🇨🇾",
     de: "🇩🇪",
     es: "🇪🇸",
     fr: "🇫🇷",
@@ -52,6 +53,7 @@
     kr: "🇰🇷",
     kz: "🇰🇿",
     lt: "🇱🇹",
+    ro: "🇷🇴",
     sg: "🇸🇬",
     tr: "🇹🇷",
     us: "🇺🇸",
@@ -818,13 +820,24 @@
     const isMap = value => value && typeof value === "object" && !Array.isArray(value);
     if (!isMap(payload)) throw new Error("Invalid search index");
     let index = payload;
-    if (isMap(payload.words) && isMap(payload.entries)) {
-      if (Object.values(payload.words).some(word => typeof word !== "string" || !/^[a-z]+$/.test(word))) {
+    if (isMap(payload.entries) && (typeof payload.words === "string" || isMap(payload.words))) {
+      // New tables imply codes by position. Keep reading older explicit maps.
+      const words = typeof payload.words === "string"
+        ? (payload.words ? payload.words.split(" ") : [])
+        : payload.words;
+      if (Object.values(words).some(word => typeof word !== "string" || !/^[a-z]+$/.test(word))) {
         throw new Error("Invalid search word");
       }
       const expand = code => {
-        if (!Object.hasOwn(payload.words, code)) throw new Error("Unknown search code");
-        return payload.words[code];
+        let key = code;
+        if (Array.isArray(words)) {
+          // Bijective base 26, like spreadsheet columns. A = 1, AA = 27.
+          let position = 0;
+          for (const letter of code) position = position * 26 + letter.charCodeAt(0) - 64;
+          key = position - 1;
+        }
+        if (!Object.hasOwn(words, key)) throw new Error("Unknown search code");
+        return words[key];
       };
       index = Object.fromEntries(Object.entries(payload.entries).map(([id, text]) =>
         [id, text.replace(/[A-Z]+/g, expand)]));

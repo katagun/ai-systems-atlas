@@ -1,0 +1,352 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-aleph-alpha-bienenelfe-1-1",
+      "sha256": "0439ddbe7f7b05da69fd653ef57d75f18de6728b30c4ad767f027107b7d8686a",
+      "challenge": "Could the sparse attention update be a serving optimization for the existing model?",
+      "outcome": "The technical announcement describes renewed training from an earlier checkpoint, and the distinct release has its own weights. I checked the Apache text against the weight scope and responsible use section again. The guidance imposes no extra license conditions."
+    },
+    {
+      "record": "models:model-aleph-alpha-bienenelfe-mini",
+      "sha256": "c65cce5e4e0f6bc5139c28b5f899ad32049b8845633924f9d342697604b53901",
+      "challenge": "Could a different precision or intermediate training step account for the Mini release?",
+      "outcome": "The stage table and release card identify the final reinforcement learning checkpoint. GGUF repackages it, so it remains part of the same release. I checked the Apache text against the weight scope and responsible use section again. The guidance imposes no extra license conditions."
+    },
+    {
+      "record": "models:model-aleph-alpha-bienenelfe-mini-base",
+      "sha256": "29c9334c030abd68cfdf6dd1c1dc6f2ad3fb217a41710f24cc940563baf6b927",
+      "challenge": "Is Base merely an export of the final instruction model?",
+      "outcome": "The Base card explicitly describes the checkpoint after context extension and before chat training. Its own repository distributes those weights. I checked the Apache text against the weight scope and responsible use section again. The guidance imposes no extra license conditions."
+    },
+    {
+      "record": "models:model-aleph-alpha-bienenelfe-mini-sft",
+      "sha256": "1e207e29a3cba817b5fdd75ebef39d3ac1ded5b1fb18e78269cfe9983d9c4926",
+      "challenge": "Does the supervised release have weights distinct from both Base and the final policy?",
+      "outcome": "The SFT card names Base as the starting point and the family table separates the supervised and reinforcement learning checkpoints. I checked the Apache text against the weight scope and responsible use section again. The guidance imposes no extra license conditions."
+    },
+    {
+      "record": "models:model-aleph-alpha-kolibri-1",
+      "sha256": "9f2acfea045f991b96ed0a28b4d897b33ef29029ed88be645ada7ba7cae99583",
+      "challenge": "Could the renamed Bienenelfe 1 and the queued Kolibri 1 require separate records?",
+      "outcome": "Both publisher identifiers resolve to the same revision with matching card and license hashes. The reviewed name preserves the alias and the imported metadata preserves the original name. I checked the Apache text against the weight scope and responsible use section again. The guidance imposes no extra license conditions."
+    },
+    {
+      "record": "models:model-amazon-nova-2-5-sonic",
+      "sha256": "3073a46da378e6b1329994563ae61ad248bc0c660a2f79609f6dc22a3cc0370b",
+      "challenge": "Is 2.5 a replacement behind the older Sonic identifier? Does the CBRN discussion supply a risk tier?",
+      "outcome": "The October launch and Bedrock table specify a distinct 2.5 ID. The service card compares information access with public sources but assigns no release threshold. The current AWS terms include Amazon foundation models in section 50."
+    },
+    {
+      "record": "models:model-amazon-nova-2-multimodal-embeddings",
+      "sha256": "42b43797b1a248d2097e9564624879de64a8322add0ad1b15dad95d19dafeb13",
+      "challenge": "Does the numbered source ID point to a second embedding model, and is audio actually supported?",
+      "outcome": "The Bedrock table pairs the unnumbered title with the numbered v1:0 ID and an October 28 launch. The AI service card explicitly includes audio in semantic search. It reports no named threshold for this release."
+    },
+    {
+      "record": "models:model-amazon-nova-2-sonic",
+      "sha256": "28c26eda4625e7773f402bb4e44e32999dfe022a526603cb6e7e052acb905e08",
+      "challenge": "A later 2.5 release might have displaced the original 2 Sonic model.",
+      "outcome": "Bedrock documents the earlier v1:0 identifier separately and still lists regional access. The launch establishes December 2, 2025. The service card describes red teaming without assigning a named risk threshold."
+    },
+    {
+      "record": "models:model-assemblyai-assemblyai-stt-3-7",
+      "sha256": "c18c9339a92eed370e32c2487eca2efbc3828d8e787a5cc7f37e34fa7a3beb82",
+      "challenge": "Is the file endpoint simply an upload wrapper for the streaming models?",
+      "outcome": "The launch and selection guide assign a dedicated ID to whole-file transcription. The API reads the recording before decoding and offers separate streaming IDs."
+    },
+    {
+      "record": "models:model-assemblyai-assemblyai-stt-3-7-realtime",
+      "sha256": "72c9f508c0bd6e9ab7d30f15a456aaabf9dc6cd611c98bdb3e23a98103d92ba4",
+      "challenge": "Could a captioning client switch the same recognizer into agent mode?",
+      "outcome": "The guide assigns a distinct ID to captioning and excludes the manual turn and noise controls offered by Realtime-Agent."
+    },
+    {
+      "record": "models:model-assemblyai-assemblyai-stt-3-7-realtime-agent",
+      "sha256": "21db1afea7cdeb12adfd7329187127e88398e5fdec92209c78d1ad98b4a78c1a",
+      "challenge": "Does the Agent label denote a complete voice application or a distinct speech release?",
+      "outcome": "The streaming guide identifies a selectable recognition model with turn controls and Voice Focus. Its output is transcription, so the review excludes response generation."
+    },
+    {
+      "record": "models:model-assemblyai-universal-3-5-pro",
+      "sha256": "6114326254ef1392bbccdca1973ba44fb045385dd41bbf158226d56ea4c116f5",
+      "challenge": "Does retirement on Sync make the entire ID an automatic redirect?",
+      "outcome": "The product table separates retired Sync routing from still-served asynchronous and streaming calls. Both remaining paths are deprecated and have distinct tentative retirement dates."
+    },
+    {
+      "record": "models:model-assemblyai-universal-3-6-pro",
+      "sha256": "67adbc1d062deb4544ff63d76165081c1f51dd61b5d354c074d1beee5491c4e0",
+      "challenge": "Did the launch of STT 3.7 retire this earlier streaming model?",
+      "outcome": "The lifecycle table still lists Universal-3.6 Pro as generally available for both streaming and Sync. The two interfaces share the same model ID."
+    },
+    {
+      "record": "models:model-assemblyai-universal-3-pro",
+      "sha256": "cf073c40077f9ec3e575f841bda99c3739097baabf9ad993d5270bdb6071b8dc",
+      "challenge": "Could this earlier ID be an alias for Universal-3.5 Pro or already reroute to STT 3.7?",
+      "outcome": "The launch establishes the promptable release and the status table lists its own asynchronous ID as deprecated, still served until retirement."
+    },
+    {
+      "record": "models:model-deepgram-flux-general-en-v1-5",
+      "sha256": "69acb4ad1576d6bdc5427b3f84737fbc122097d6710e145dd44e01d23376a6fc",
+      "challenge": "Could the existing English alias already identify this release, including regional and local deployments?",
+      "outcome": "The version table still routes flux-general-en to 1.0. The December 17 launch gives the new English cross-turn model an explicit 1.5 ID available on the global API. Local support is prospective."
+    },
+    {
+      "record": "models:model-deepgram-flux-general-multi-v1-5",
+      "sha256": "f425eaa3335e7e465890f0118a1bde899b48679d7fd2a5ef3f06b7377e83e763",
+      "challenge": "Is 55-language recognition an in-place expansion of the existing ten-language alias?",
+      "outcome": "The model table and migration instructions retain version 1.0 and reserve word-level language tags and expanded coverage for explicitly selected 1.5. Only the global API is confirmed for this version."
+    },
+    {
+      "record": "models:model-deepreinforce-ornith-1-5-122b",
+      "sha256": "b476bc2b373d475cab39735c9db3c906ad787c5a9a5c417009bf3c2eb7a02bf2",
+      "challenge": "Does the text serving example mean Ornith lacks image support? Does it establish a hosted route or an MIT grant?",
+      "outcome": "The processor, vision configuration and visual patch embedding weights confirm image input. Corrected the type to multimodal. The client connects locally and the repository publishes an MIT declaration without license text."
+    },
+    {
+      "record": "models:model-fireworks-ember-1",
+      "sha256": "f6e80bce1ea71d801852ddec18bdd2da65603754a65f43a331989fcb448f5394",
+      "challenge": "The two-week research preview could have ended. Ember-1 could also be a serving preset for Kimi K3.",
+      "outcome": "Rechecked the September training account against the live card. It identifies a trained model with its own ready endpoint and playground. Scored service-only access under Fireworks terms, with a lifecycle deduction for the preview. The launch, card and security page give no release-specific risk tier."
+    },
+    {
+      "record": "models:model-fish-audio-s2-1-pro",
+      "sha256": "dabe91255606ba73295c3cb2a83e19e6c04b92d59917ae27a8c6d02c25bb4902",
+      "challenge": "Does the common S2 family heading mean the two Pro IDs select identical speech generation?",
+      "outcome": "The guide separately enumerates s2.1-pro and s2-pro and identifies the former as an updated model. The lifecycle page lists both as available."
+    },
+    {
+      "record": "models:model-fish-audio-transcribe-1",
+      "sha256": "fced729e55f4e6282d89b244140b456c76f5803d99d45854428ead9743e36a6c",
+      "challenge": "Is this a fallback routing rule rather than an identifiable model still serving requests?",
+      "outcome": "The migration guide names the short-recording model and explains both its current fallback role and the future switch to Transcribe 2 Pro. The review excludes that future route."
+    },
+    {
+      "record": "models:model-fish-audio-transcribe-1-pro",
+      "sha256": "00dd85c368e9b8e13d1be91615f90fc8cf20a624a93533561479ec2df0c7897f",
+      "challenge": "Does the December retirement of transcribe-1 also remove the Pro release?",
+      "outcome": "The legacy and deprecation guides list Pro separately among available models and reserve speaker and event markers for its explicit ID. The retirement notice names the base release."
+    },
+    {
+      "record": "models:model-microsoft-mai-image-2-6",
+      "sha256": "a58506b85dabd962e89b70ce4e265fa8a15afadb8eb13511d891c11104880a81",
+      "challenge": "The image model page now redirects to 2.7 and the Foundry version predates the release. Is 2.6 still selectable?",
+      "outcome": "The deployment table still lists 2.6 separately from 2.7 and Flash. The card gives August 14 as the release date, while Foundry uses July 31 for the model version."
+    },
+    {
+      "record": "models:model-microsoft-mai-image-2-6-flash",
+      "sha256": "bc6e86d995de04a2634dfadb69e135ba67cf1014c72c81517ab2150d46e2dabd",
+      "challenge": "Flash and the regular release share a version date. Could they be the same deployment?",
+      "outcome": "The joint card dates Flash to September 4 and identifies a separate optimized model. Foundry lists both names at the same July build date and supports separate deployments."
+    },
+    {
+      "record": "models:model-microsoft-mai-transcribe-2",
+      "sha256": "e726f6d3e963ad969dbd17827cc260f72c8b4fb947d29302b818884b7f5cee64",
+      "challenge": "The public model page redirects to 2.5. Has the September version been retired?",
+      "outcome": "Foundry still publishes version 2026-09-03 and the current guide explicitly selects MAI-Transcribe-2. The 60 languages and 200-keyword limit belong to this model. The model card confirms the deployment date."
+    },
+    {
+      "record": "models:model-microsoft-mai-transcribe-2-streaming",
+      "sha256": "fa8d9c345b6e081c945990a2d7d87d84d654a1ac89a06f62caf1d1b0617872c3",
+      "challenge": "Could this be a streaming option on the September file transcription release?",
+      "outcome": "Microsoft announces a new model on October 1. The separate Streaming identifier, session interfaces and revisable results distinguish it from the file model. The preview terms cover both documented streaming routes."
+    },
+    {
+      "record": "models:model-microsoft-mai-voice-2-1",
+      "sha256": "ba57ca589a10179e7e13cade2d77dcaf845f650944774b3a0ed21de5dc033933",
+      "challenge": "The earlier MAI Voice 2 card describes 15 languages. Does it cover the October model?",
+      "outcome": "The June card covers the predecessor. The October launch and separate Azure entries give 2.1 a 23-language inventory and long-form use. Voice cloning remains conditional and the preview terms apply."
+    },
+    {
+      "record": "models:model-microsoft-mai-voice-2-1-flash",
+      "sha256": "12ef559f461015df81e0a86b463d47824b7dc417d5ebecb079d5a7794f2b073c",
+      "challenge": "Is Flash just a speed setting on the regular speech endpoint?",
+      "outcome": "The October 1 announcement calls Flash a separate launch. Azure lists its own model ID, 23 languages and a gated cloning feature. The preview lowers lifecycle credit."
+    },
+    {
+      "record": "models:model-minico-minico-m1-1",
+      "sha256": "c5ac7c4400a0575221e3a34bcd57987682b1b5c99b3e4792b3e138fb40732c42",
+      "challenge": "The unchanged parameter count and multiple file formats could indicate another conversion of M1 1105.",
+      "outcome": "The publisher describes further training and replaces five effort levels with a binary switch. December 25 is the M1.1 upload. The conversions stay together and all three licenses retain the LFM commercial limit."
+    },
+    {
+      "record": "models:model-minico-minico-m2-1-1-7b",
+      "sha256": "62bded19fcea1f2c124afbf47b9bbc2222b67f591b289accfc0bb37bafe56aa0",
+      "challenge": "Could M2.1 be an effort-prompt change or a repackaging of M2, and does the root license apply to all files?",
+      "outcome": "The December 27 commit documents two additional adapters merged into the model. The ONNX package identifies itself as a quantization. Apache headers apply to the Python implementation while the model retains LFM revenue restrictions."
+    },
+    {
+      "record": "models:model-minico-minico-m2-1-7b",
+      "sha256": "9c7be49273ddb36e00bc0370120f21454d56adfd9f514ef0cfcff7e4afd68b6a",
+      "challenge": "Could the M2 gain come solely from a chat template on LFM3, and do Flash or Kestrel Alpha represent additional releases?",
+      "outcome": "The December 13 release notice identifies a trained adapter merged into the weights. Flash is explicitly quantized M2 and the project identifies Kestrel Alpha as a serving name. The bundled Apache code does not remove the LFM commercial restriction."
+    },
+    {
+      "record": "models:model-minimax-minimax-h3",
+      "sha256": "a82f1fde33ba2da3dc795b79db1849a8acc16332521c96463e60414398c90f9b",
+      "challenge": "Does the root community grant cover all code and pretrained components? Is a hosted 480p request the same route?",
+      "outcome": "The pinned card names a Qwen3 VL 32B encoder without specifying a variant. Both upstream variants declare Apache 2.0. Bundled modules retain Apache and MIT terms. Kept declared status and excluded the RunningHub 480p route from the API scope."
+    },
+    {
+      "record": "models:model-minimax-minimax-h3-lite",
+      "sha256": "a5c0249e45323ea40fa9656b8e9b4356a18693eb947f1362c130ce149d822147",
+      "challenge": "The inventory date matches the flagship launch. Is Lite just another provider route to the same model?",
+      "outcome": "The November 26 article names Lite separately. The developer API lists its identifier and two resolutions, distinguishing it from partner-hosted routes and the 2K flagship. Used the dated family announcement and credited only hosted access."
+    },
+    {
+      "record": "models:model-minimax-minimax-m3-1-flash",
+      "sha256": "40452d9895b20ea37f098694d9552c09a543202028d8fbddd894eef260a7a784",
+      "challenge": "Could Flash be only a faster API for M3 with the same license?",
+      "outcome": "The October 19 launch and checkpoint describe a revised architecture. The grant names M3.1 Flash and its commercial notice, while the image, video and multimodal processors retain Apache headers. Added all three scopes and the API terms."
+    },
+    {
+      "record": "models:model-pixilabai-blink-v0-3-26b-a4b",
+      "sha256": "4595cf64f9106c7cb15a8026edd343cc02a4f7ea359568592717ad5e7b4e81ad",
+      "challenge": "Do the two precisions represent different decisions, and does the base model impose another license?",
+      "outcome": "Both cards document the same decision interface in different numerical formats. I checked the exact Gemma base and its Apache terms. Both Blink cards declare Apache 2.0 without standalone texts, so the status remains declared."
+    },
+    {
+      "record": "models:model-pixilabai-blink-v0-4-26b-a4b",
+      "sha256": "d8f3f61ad647e982d8a6e3bed5bd0c3e5ea89406a0cc249f72881f4b9042b98f",
+      "challenge": "Is v0.4 another precision of v0.3, and does the shared demo still serve the earlier checkpoint?",
+      "outcome": "Compared the October 8 settings and weight history to v0.3. PixiLab pairs the new BF16 checkpoint with its own NVFP4 conversion. The demo identifies v0.5, so v0.4 gets download credit only. Rechecked Apache declarations, Gemma terms and visual tensors. No risk tier appeared in the cards or publisher policies."
+    },
+    {
+      "record": "models:model-pixilabai-blink-v0-5-26b-a4b",
+      "sha256": "d40d37841f70ab7f2ffe31ea197da681d5d785dc1aa914f814e958974ae72ec3",
+      "challenge": "Could the apparent upgrade from v0.4 be a prompt change, or could the confidence threshold be a safety classification?",
+      "outcome": "Both dated v0.5 builds identify a new reference checkpoint. The card treats repeated reading as a prompt option and the threshold as a trigger for extra reasoning. Confirmed the current demo, declared Apache terms and Gemma base. Neither card nor publisher pages assign a risk tier."
+    },
+    {
+      "record": "models:model-pulse-ai-caspian-ocr-mini",
+      "sha256": "72ccf1734557b7d30e10ddba198f888e9841a6caa122e19500bfe7967501b141",
+      "challenge": "The SDK is Apache licensed and has a newer version number. Does 1.0.3 identify new weights or change the grant?",
+      "outcome": "The December 18 package and technical report identify model 1.0.0 with the same 17 files across SDK updates. LICENSE and NOTICE reserve the graphs and ancillary data to Pulse v1.2. Only the separately scoped tools use Apache terms."
+    },
+    {
+      "record": "models:model-semfence-pingo-en-edge",
+      "sha256": "c6dcc2d43c7646f8a356de20be8be1d4791169b2a471599134391597ab137219",
+      "challenge": "Could the initial permissive licenses still cover the latest code and weights, or could the English edition simply repackage the Portuguese model?",
+      "outcome": "The December 27 English reader has 203,014 parameters and its own pronunciation tables. The 1.0.2 grant restricts weights and code while retaining separate CC BY, Apache and BSD dictionary terms. Earlier grants stay with earlier copies."
+    },
+    {
+      "record": "models:model-semfence-pingo-ptbr-edge",
+      "sha256": "1079580b86b24f8041e5845e5f9760bf9e02fed11ed796e7efe441865f0966c8",
+      "challenge": "Does the November repository date describe this checkpoint, and does the training dictionary impose attribution on the shipped reader?",
+      "outcome": "The December 27 history identifies a new 199,318-parameter reader in version 2. The dictionary was used only during training. Version 2.0.1 restricts both weights and code, unlike the earlier Apache code grant."
+    },
+    {
+      "record": "models:model-surogate-rune-26b-a4b",
+      "sha256": "63f3c8b103661dae3799ab4e322d9ba8c32da0c55fa918e0acd0480b05203cce",
+      "challenge": "The GGUF suffix suggests a repackaging. The Gemma base and a service policy could also change the weight license.",
+      "outcome": "The publisher keeps v1 GGUF files in history and now distributes v3 BF16 under an automatic account sharing gate. The pinned header lists no extra conditions. Documented the Gemma grant, kept declared status and removed API credit because the service has no verified v3 identifier."
+    },
+    {
+      "record": "models:model-surogate-surogate3-7-35b-a3b",
+      "sha256": "2c0c0515b831d77cf3876a3d6273ad215d615f9e71cc596a864dfe609be22db8",
+      "challenge": "The Flash endpoint and a later compressed deployment could represent the same files, and the base model could carry additional restrictions.",
+      "outcome": "Rechecked the October history, original card, December measurements and both repository licenses. The downloadable model has separate post-training and Apache terms throughout. Counted local serving once, left Flash uncredited and found no release risk tier in the card, company policy or deployment study."
+    },
+    {
+      "record": "models:model-swiss-ai-apertus-v1-5-70b",
+      "sha256": "6577f133b650486bf3ba40e8fbd9cdc185393b7c3e5174f1f4d4782c8d9d4581",
+      "challenge": "Does the Apache file cover all access and redistribution conditions for the final 70B checkpoint?",
+      "outcome": "I matched the 70B release to the direct preference optimization stage and rechecked its repository gate against the policy and privacy documents. Assent and downstream obligations are mandatory, while output filtering is advisory. The combined terms warrant mixed source."
+    },
+    {
+      "record": "models:model-swiss-ai-apertus-v1-5-8b",
+      "sha256": "40f04abe84de0a0c7aa8104ab78595a47f09f865fe98ed8979f617a6483bce89",
+      "challenge": "Does the Apache file cover all access and redistribution conditions for the final 8B checkpoint?",
+      "outcome": "I matched the 8B release to the charter alignment stage and rechecked its repository gate against the policy and privacy documents. Assent and downstream obligations are mandatory, while output filtering is advisory. The combined terms warrant mixed source. The October 15 notes put the 8B weights on July 24. Preserved the imported date and clarified the difference."
+    },
+    {
+      "record": "models:model-valendra-sherryomni-1-0",
+      "sha256": "917342ecbc96880abec7d841748b14e632071ce6be51a63975014c81ffe38a75",
+      "challenge": "Does the MIT file cover all weights, and are the two lower precision downloads separate releases?",
+      "outcome": "The grant covers only Valendra additions. The Qwen4 file and two upstream speech declarations retain Apache 2.0, requiring declared status. The BF16 upload dates to December 24 and the publisher groups both conversions with 1.0."
+    },
+    {
+      "record": "labs:lab-aleph-alpha",
+      "sha256": "e0b6def567ae52e40841113084253464bc975444c64fd25074e20bce04b46308",
+      "challenge": "Has the announced combination closed, and does it change who trained the models?",
+      "outcome": "The December completion announcement supersedes the conditional agreement. The publisher’s imprint and Mini card still distinguish the Heidelberg provider and the credited developer, so the entry retains their release history."
+    },
+    {
+      "record": "labs:lab-deepgram",
+      "sha256": "092bb4352fc519c81acd74064672a2810fccf9c2cfed26a6f43c8dd5ffdef81a",
+      "challenge": "Does Deepgram merely serve other makers’ models, and does the Singapore announcement establish a new global headquarters?",
+      "outcome": "The Flux release identifies two new Deepgram recognizers. Its terms give Deepgram, Inc. a US notice address and the company limits the Singapore announcement to Asia Pacific."
+    },
+    {
+      "record": "labs:lab-fireworks-ai",
+      "sha256": "130db7a304481b8571c63fe023ee0d112ab036d7b5702776c8efb8cad5f94f0e",
+      "challenge": "Fireworks already appears as an inference operator and might only host another developer’s models.",
+      "outcome": "The release describes training by Fireworks Research and the catalog names Fireworks as Ember-1 provider. The service and release share one name. Rechecked the corporate terms for its California address and opened both publication channels."
+    },
+    {
+      "record": "labs:lab-invergent",
+      "sha256": "55a359f4be1ee9bd02045a528892df150b0fd6ca101ad5adace81a704685e50e",
+      "challenge": "Surogate could be an independent developer. An EU-hosted endpoint would not establish where the company is based.",
+      "outcome": "Rechecked the Rune authorship, company links to both publishing organizations and terms naming Invergent S.A. in Romania. The company develops models and a platform for running them. The release developer matches this organization and no additional catalog names or systems surfaced."
+    },
+    {
+      "record": "labs:lab-pixilab",
+      "sha256": "b8f302a29308b4eb6296fd91e91c867274737c9a4a458d4b8d5e6a9b80934b4f",
+      "challenge": "Could the dual credit indicate two different developers or an independent uploader?",
+      "outcome": "Nemini identifies its maker, the publishing profile links to the company and the corporate site lists Nemini as a product. The Nicosia address belongs to LABPIXI LTD."
+    },
+    {
+      "record": "labs:lab-pulse",
+      "sha256": "3a3f93c2183dc206401d9e915630db0ec2299ee3e91616541197a80e3c222e0b",
+      "challenge": "Pulse Labs and the pulse-ai account could be different organizations from the hosted document product.",
+      "outcome": "The publisher account links runpulse.com and identifies Pulse Software Corp. Its Caspian report documents its own recognizers. The privacy notice directly states the company is US based."
+    },
+    {
+      "record": "labs:lab-semfence",
+      "sha256": "db87931f953c2987524ecc2f495530bf962041e864dea90765ccbfb85039b301",
+      "challenge": "Is SemFence only a reseller, and can a Brazilian address be inferred from the marketplace language and currency?",
+      "outcome": "The two cards document original training and link the implementation to SemFence’s GitHub organization. GPU rentals establish a broader business. The draft terms contain placeholders for the company and address, so no country is attributed."
+    },
+    {
+      "record": "labs:lab-valendra",
+      "sha256": "19fc66b02c0e9f2bc301138f3f856573d63d7097e54e441c4a8dbd76202f82ea",
+      "challenge": "The release credits two individual authors and uses upstream components. Is Valendra merely a mirror?",
+      "outcome": "The company account publishes the weights, and Valendra Tech SL explicitly licenses its modifications. Its engineering site confirms the Jerez base and broader work in software and cloud services."
+    },
+    {
+      "record": "model-dispositions:inception/mercury-2",
+      "sha256": "3c31baa2f55bb09a0fd973c31cf7e6a7e5daaf048ac7836da9f94a93cb488012",
+      "challenge": "The Mercury 2 listing still gives developers a distinct version to request alongside 2.5.",
+      "outcome": "Reopened the model table and closure timeline. The chat completions route for Mercury 2 uses the affected Mercury API. Inception says requests stop after December 28 and documents no continuing route for this model."
+    },
+    {
+      "record": "model-dispositions:inception/mercury-2.5",
+      "sha256": "0c94f27628b67c480dc6add7e84a005647e031aa4c4bd18163db2f5c5d8a9291",
+      "challenge": "Mercury 2.5 remains independently listed alongside Mercury 3 and might have retained its own endpoint.",
+      "outcome": "Reopened the model table and closure timeline. The chat completions route for Mercury 2.5 uses the affected Mercury API. Inception says requests stop after December 28 and documents no continuing route for this model."
+    },
+    {
+      "record": "model-dispositions:inception/mercury-3",
+      "sha256": "7d8cd755c9e918e7f427c79ce8e4862b28a44a82a4080faac8e3b0292aa97da8",
+      "challenge": "The Mercury 3 launch and current pricing establish real access through the December 28 closure date.",
+      "outcome": "Reopened the model table and closure timeline. The chat completions route for Mercury 3 uses the affected Mercury API. Inception says requests stop after December 28 and documents no continuing route for this model."
+    },
+    {
+      "record": "model-dispositions:inception/mercury-decide",
+      "sha256": "808e6dbc4a7aa4760204924caf63fb06bf1e46aaec6637e4667a0eb5c23bcbfa",
+      "challenge": "The separate decisions endpoint could keep serving judgment requests after chat closes.",
+      "outcome": "Reopened the model table and closure timeline. The typed decisions route for Mercury Decide uses the affected Mercury API. Inception says requests stop after December 28 and documents no continuing route for this model."
+    },
+    {
+      "record": "model-dispositions:inception/mercury-edit-2",
+      "sha256": "d311a4c8d04d4b58a3dfc76043d96ab1d4ec34d1324cf0ef826376b516bea9c2",
+      "challenge": "The dedicated edit and FIM routes could survive a closure limited to chat requests.",
+      "outcome": "Reopened the model table and closure timeline. The edit and fill-in-the-middle completions route for Mercury Edit 2 uses the affected Mercury API. Inception says requests stop after December 28 and documents no continuing route for this model."
+    },
+    {
+      "record": "model-dispositions:respan/span-01",
+      "sha256": "9e47643bae94e3d1b3df03bf288f61b594e06996eae3dfea122faaf07a243c4e",
+      "challenge": "The launch documents a model for behavior classification and the original Span-01 URL still loads.",
+      "outcome": "The original announcement explicitly says Span-02 replaced Span-01. The former product URL now describes the successor, already reviewed as model-respan-span-02. Hold pending evidence that the original remains callable."
+    }
+  ]
+}

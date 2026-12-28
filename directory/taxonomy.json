@@ -1150,6 +1150,11 @@
       "definition": "Headquartered in the People's Republic of China (ISO 3166-1 CN)."
     },
     {
+      "id": "cy",
+      "name": "Cyprus",
+      "definition": "Headquartered in Cyprus (ISO 3166-1 CY)."
+    },
+    {
       "id": "fr",
       "name": "France",
       "definition": "Headquartered in France (ISO 3166-1 FR)."
@@ -1183,6 +1188,11 @@
       "id": "lt",
       "name": "Lithuania",
       "definition": "Headquartered in Lithuania (ISO 3166-1 LT)."
+    },
+    {
+      "id": "ro",
+      "name": "Romania",
+      "definition": "Headquartered in Romania (ISO 3166-1 RO)."
     },
     {
       "id": "sg",
@@ -2635,6 +2645,31 @@
       "id": "LicenseRef-Alibaba-PuHuiTi-3",
       "name": "Alibaba PuHuiTi 3.0 Legal Notice",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Pulse-Open-Weights-1.2",
+      "name": "Pulse Open-Weights Model License v1.2",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-MiniMax-M3.1-Flash-Community",
+      "name": "MiniMax M3.1 Flash Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Apertus-1.5-AUP",
+      "name": "Apertus 1.5 Acceptable Use Policy and Access Terms",
+      "kind": "restricted"
+    },
+    {
+      "id": "PolyForm-Noncommercial-1.0.0",
+      "name": "PolyForm Noncommercial License 1.0.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Deepgram-Service-Terms",
+      "name": "Deepgram Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

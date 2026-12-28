@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
+from itertools import product
 from pathlib import Path
 from string import ascii_uppercase
 
@@ -452,16 +453,17 @@ def search_index(collection: str, records: list[dict]) -> dict:
     counts = Counter(
         word for text in entries.values() for word in pattern.findall(text)
     )
-    letters = ascii_uppercase
-    codes = [*letters, *(a + b for a in letters for b in letters)]
-    words = {
-        codes[i]: word
-        for i, (word, count) in enumerate(counts.most_common(len(codes)))
-        if count >= 10
-    }
-    encode = {word: code for code, word in words.items()}
+    # Table position gives the code (A ... Z, AA ... ZZ, AAA ... ZZZ).
+    # Stop at three letters so rare words cannot grow the table indefinitely.
+    codes = (
+        "".join(chars)
+        for width in (1, 2, 3)
+        for chars in product(ascii_uppercase, repeat=width)
+    )
+    words = (word for word, count in counts.most_common() if count >= 4)
+    encode = dict(zip(words, codes, strict=False))
     return {
-        "words": words,
+        "words": " ".join(encode),
         "entries": {
             key: pattern.sub(lambda m: encode.get(m[0], m[0]), text)
             for key, text in entries.items()
