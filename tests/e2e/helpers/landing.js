@@ -19,7 +19,7 @@ function categoryEntry(page, id, value) {
 
 // The state dot on a collection's tile or strip entry, whichever is on screen.
 function collectionDot(page, id) {
-  return page.locator(`#collection-index [data-tile="${id}"]:visible .state-dot, #scope-strip [data-open-collection="${id}"]:visible .state-dot`);
+  return page.locator(`#collection-index [data-tile="${id}"]:visible .state-dot, #scope-strip [data-open-collection="${id}"]:visible .state-dot, .scope-caption[aria-expanded="false"][data-active-collection="${id}"]:visible .state-dot`);
 }
 
 function pressedEntry(page) {
@@ -36,7 +36,17 @@ async function countOf(locator) {
   return Number((await locator.locator("strong").first().textContent()).replaceAll(",", "").trim());
 }
 
-const entryCount = (page, id) => countOf(collectionEntry(page, id));
+async function entryCount(page, id) {
+  const picker = page.locator('.scope-caption[aria-expanded="false"]:visible');
+  const entry = collectionEntry(page, id);
+  await entry.or(picker).first().waitFor();
+  if (!await picker.isVisible()) return countOf(entry);
+  await picker.click();
+  const count = await countOf(entry);
+  await page.keyboard.press("Escape");
+  return count;
+}
+
 async function revealFamilies(page) {
   const categories = page.locator('#door-categories[aria-expanded="false"]:visible');
   const picker = page.locator('.family-caption[aria-expanded="false"]:visible');
@@ -49,11 +59,15 @@ async function familyCount(page, family) {
   return countOf(familyEntry(page, family));
 }
 
-async function openCollection(page, id) {
+async function chooseCollection(page, id) {
   const picker = page.locator('.scope-caption[aria-expanded="false"]:visible');
   await collectionEntry(page, id).or(picker).first().waitFor();
   if (await picker.isVisible()) await picker.click();
   await collectionEntry(page, id).click();
+}
+
+async function openCollection(page, id) {
+  await chooseCollection(page, id);
   await page.locator(`#${id}-directory-panel`).waitFor();
 }
 
@@ -95,4 +109,4 @@ async function searchAll(page, text) {
   await require("./results").settled(page);
 }
 
-module.exports = { allSearch, categoryEntry, collectionDot, collectionEntry, entryCount, familyCount, familyEntry, openCollection, openFamily, openView, pressedEntry, pressedFamily, searchAll, viewTab };
+module.exports = { allSearch, categoryEntry, chooseCollection, collectionDot, collectionEntry, entryCount, familyCount, familyEntry, openCollection, openFamily, openView, pressedEntry, pressedFamily, searchAll, viewTab };

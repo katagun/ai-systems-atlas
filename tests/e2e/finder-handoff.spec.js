@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { rankFinderBy } = require("./helpers/finder");
+const { chooseFinderGoal: shortlist, rankFinderBy, revealFinderGoal } = require("./helpers/finder");
 const { collectionDot, openCollection, openView, searchAll } = require("./helpers/landing");
 const { closeRecord, recordView } = require("./helpers/results");
 const { FINDER_GOALS, finderGoalRecords } = require("../../web/app-core.js");
@@ -34,9 +34,8 @@ const settle = (page, selector) => page.locator(selector).evaluate(async element
 });
 
 // The priority row follows the task heading below all the goal tiles.
-// On a phone the shortlist starts more than 2,500 px down the
-// page, so a choice that left the page where it was looked like nothing had
-// happened. "In view" is its top below the sticky header and above the bottom of
+// Expanded directions can push the shortlist well down the page. "In view"
+// is its top below the sticky header and above the bottom of
 // the viewport, or above the phone's fixed bottom bar where there is one; the
 // exact 12 px the page aims for is not asserted, because a shortlist still
 // reading its scores can leave a desktop page too short to scroll that far.
@@ -50,15 +49,29 @@ async function expectPriorityRowInView(page, label) {
   expect(top, `${label}: the row starts above the bottom of the screen`).toBeLessThan(bottom);
 }
 
-// Walks to a coding-agent shortlist under balanced fit with a plain click on the
-// job's tile. Choosing a job repaints only what sits below the tiles, so the
-// page scrolls the priority row into view for the reader (the "priority row"
-// tests at the end of this file assert that), and a spec needs no scroll of its
-// own to reach the shortlist.
-const shortlist = async (page, goal = "coding") => {
-  await page.locator(`[data-finder-goal="${goal}"]`).click();
-  await expect(page.locator(".finder-result")).toHaveCount(3);
-};
+test("all phone directions fit above navigation and open without changing the Finder link", async ({ page }) => {
+  for (const width of [375, 320]) {
+    await page.setViewportSize({ width, height: 667 });
+    await page.goto("/?view=finder");
+    const toggles = page.locator(".finder-disclosure");
+    await expect(toggles).toHaveCount(Object.keys(FINDER_GOALS).length);
+    await page.evaluate(() => document.fonts.ready);
+    const last = await toggles.last().boundingBox();
+    expect(last.y + last.height).toBeLessThanOrEqual((await page.locator("#mobile-nav").boundingBox()).y);
+    await expect(page.locator(".finder-goal:visible")).toHaveCount(0);
+    for (const [direction, goals] of Object.entries(FINDER_GOALS)) {
+      const group = page.locator(`[data-finder-direction="${direction}"]`);
+      const button = group.locator(".finder-disclosure");
+      await expect(button).toContainText(`${goals.length} tasks`);
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+      await expect(group.locator(".finder-goal:visible")).toHaveCount(goals.length);
+      await button.press("Space");
+      await expect(group.locator(".finder-goals")).toBeHidden();
+    }
+    await expect(page).toHaveURL(/\?view=finder$/);
+  }
+});
 
 test("every goal is listed at once with a count, and the tallest column clears the fold", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -171,7 +184,8 @@ test("the task leads a single ranking row and the shortlist opens with room for 
 test("mobile ranking supports keyboard focus, history and widening to desktop", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?view=finder");
-  await page.locator('[data-finder-goal="coding"]').press("Enter");
+  const tile = await revealFinderGoal(page, "coding");
+  await tile.press("Enter");
   const picker = page.getByRole("combobox", { name: "Rank by" });
   await expect(page.locator(".finder-result")).toHaveCount(3);
   await expect(picker).toBeFocused();
@@ -180,11 +194,13 @@ test("mobile ranking supports keyboard focus, history and widening to desktop", 
   await expect(page).toHaveURL(/prefer=developer/);
   await page.goBack();
   await expect(picker).toHaveValue("balanced");
+  await expect(tile).toBeVisible();
   await page.goForward();
   await expect(picker).toHaveValue("developer");
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(page.getByRole("radio", { name: "Composable developer framework" })).toBeChecked();
   await expect(picker).toBeHidden();
+  await expect(page.locator(".finder-goal:visible")).toHaveCount(23);
 });
 
 test("choosing a priority reranks the shortlist and writes the URL", async ({ page }) => {
@@ -377,6 +393,8 @@ test("the Finder chip stays clear of the result count, and its × glyph never wr
 // The role set still has no URL key of its own, so a Back that leaves Systems'
 // URL state as it was must not widen the list the Finder chose (ruling R18).
 test("Back after closing a record keeps the Finder's role set", async ({ page }) => {
+  // The Systems dot must remain visible even while Inference services is active.
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?view=finder");
   await shortlist(page);
   await page.locator("[data-finder-directory]").click();
@@ -470,7 +488,8 @@ test("priority row: the shortlist replacing its placeholder does not scroll the 
     await route.continue();
   });
   await page.goto("/?view=finder");
-  await page.locator('[data-finder-goal="coding"]').click();
+  const tile = await revealFinderGoal(page, "coding");
+  await tile.click();
   await expect(page.getByRole("heading", { name: "Reading the reviewed scores…" })).toBeVisible();
   await expectPriorityRowInView(page, "while the scores load");
   const before = await page.evaluate(() => window.scrollY);
@@ -489,6 +508,8 @@ test("priority row: choosing a job from the last tile on a phone does not throw 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/?view=finder");
   const last = page.locator(".finder-goal").last();
+  await last.waitFor({ state: "attached" });
+  for (const button of await page.locator(".finder-disclosure").all()) await button.click();
   await last.scrollIntoViewIfNeeded();
   const start = await page.evaluate(() => window.scrollY);
   expect(start, "the last tile sits far down the page").toBeGreaterThan(1000);
@@ -529,7 +550,7 @@ test("priority row: a row that would land behind the phone's bottom bar is scrol
   await page.evaluate(top => window.scrollTo({ top, behavior: "instant" }), offset - 780);
   const barTop = await page.locator("#mobile-nav").evaluate(bar => bar.getBoundingClientRect().top);
   expect(barTop, "the parked row is behind the bar").toBeLessThan(780 - 26);
-  await page.locator(".finder-goal").nth(-3).click();
+  await page.locator(".finder-goal:visible").nth(-3).click();
   await expect(page.locator(".finder-result").first()).toBeVisible();
   await expectPriorityRowInView(page, "from behind the bottom bar");
 });
@@ -581,7 +602,8 @@ test("priority row: with reduced motion the row is in place the moment a job is 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?view=finder");
-  await page.locator('[data-finder-goal="coding"]').click();
+  const tile = await revealFinderGoal(page, "coding");
+  await tile.click();
   // The row is looked up when measuring: the shortlist repaints as its scores
   // land, and a handle taken before that would point at a detached copy.
   const { top, headerBottom } = await page.evaluate(() => ({

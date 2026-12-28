@@ -777,6 +777,10 @@ function renderResultCount(selector, total, suffix, progress = "") {
   const result = document.createElement("span");
   result.className = "result-total";
   result.textContent = total;
+  if (!suffix) {
+    $(selector).replaceChildren(progress, result);
+    return;
+  }
   const separator = document.createElement("span");
   separator.className = "count-divider";
   separator.textContent = " · ";
@@ -890,25 +894,62 @@ function renderComparisonControls() {
   });
   const tray = $("#comparison-tray");
   if (!tray) return;
+  const items = $("#comparison-tray-items");
+  const buttons = items.querySelectorAll("button");
+  // Capture focus before hiding an empty tray. Going from two picks to one
+  // also changes the phone layout, so paint that state before restoring focus.
+  const focused = [...buttons].indexOf(document.activeElement);
   tray.hidden = records.length === 0 || !COMPARISON_VIEWS.includes($(".view.is-active")?.id);
   // The strip's dots follow the comparison, updated in place.
   if (state.directoryStage === "results") syncScopeStrip();
   syncBadgeLegend();
   $("#comparison-tray-title").textContent = records.length === 1 ? "1 item selected" : `${records.length} items selected`;
-  const items = $("#comparison-tray-items");
-  const buttons = items.querySelectorAll("button");
+  $("#comparison-open").disabled = records.length < 2;
+  const selection = $("#comparison-selection");
+  selection.textContent = `${records.length} selected`;
+  if (tray.hidden || records.length < 2) selection.setAttribute("aria-expanded", "false");
   if (records.length !== buttons.length || records.some((item, i) => buttons[i].dataset.unselect !== item.id)) {
-    const focused = [...buttons].indexOf(document.activeElement);
     items.innerHTML = records.map(item => `<button type="button" data-unselect="${escapeHTML(item.id)}" aria-label="Unselect ${escapeHTML(item.name)}"><span>${escapeHTML(item.name)}</span><span aria-hidden="true">×</span></button>`).join("");
     if (focused >= 0) {
       const next = items.children[focused] || items.lastElementChild || $(".result-count");
-      next.focus({ preventScroll: true });
+      next.focus();
     }
   }
-  $("#comparison-open").disabled = records.length < 2;
   $("#comparison-status").textContent = state.comparison.limitReached
     ? "Four is the maximum. Remove an item before adding another."
     : records.length === 1 ? "Pick one more to compare" : "";
+}
+
+// The disclosure is a phone-only view of the existing selection. A single
+// pick stays directly removable beside the prompt for a second one.
+function initComparisonTray() {
+  const tray = $("#comparison-tray");
+  const toggle = $("#comparison-selection");
+  const collapse = () => toggle.setAttribute("aria-expanded", "false");
+  const dismissOutside = event => {
+    if (toggle.getAttribute("aria-expanded") === "true" && !tray.contains(event.target)) collapse();
+  };
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  tray.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      collapse();
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
+  mobileLayout.addEventListener("change", collapse);
+  $("#comparison-open").addEventListener("click", openComparison);
+  $("#comparison-clear").addEventListener("click", () => {
+    clearComparison();
+    $(".result-count")?.focus();
+  });
+  $("#comparison-tray-items").addEventListener("click", event => {
+    const button = event.target.closest("[data-unselect]");
+    if (button) toggleComparison(state.comparison.kind, button.dataset.unselect);
+  });
 }
 
 function toggleComparison(kind, id) {
@@ -1173,6 +1214,7 @@ function renderCollectionIndex() {
 
 const mobileLayout = window.matchMedia("(max-width: 767px)");
 const compactResults = window.matchMedia("(max-width: 1000px)");
+const shortDesktop = window.matchMedia("(min-width: 1001px) and (max-height: 800px)");
 
 function rememberCollectionControls(scope) {
   layoutValue[scope] = $("#layout-filter").value || layoutValue[scope] || "cards";
@@ -1397,6 +1439,10 @@ function initScopePickers() {
     if (!strip.hidden) syncResultsHint(state.directoryCollection);
   });
   mobileLayout.addEventListener("change", close);
+  shortDesktop.addEventListener("change", () => {
+    close();
+    syncScopeStrip();
+  });
 }
 
 // The picker changes only the presentation of the existing controls. Their
@@ -1453,8 +1499,10 @@ function syncScopeStrip() {
       const name = AppCore.COLLECTIONS.find(entry => entry.id === id).name;
       const caption = strip.querySelector(".scope-caption");
       caption.dataset.activeCollection = id;
-      caption.textContent = name;
-      caption.setAttribute("aria-label", `${name} ${count}${searching ? matchWord(count) : ""}, switch collection`);
+      caption.textContent = shortDesktop.matches ? "Collections" : name;
+      if (shortDesktop.matches && dot) caption.insertAdjacentHTML("beforeend", dot);
+      const action = shortDesktop.matches ? "switch collections" : "switch collection";
+      caption.setAttribute("aria-label", `${name} ${count}${searching ? matchWord(count) : ""}, ${action}`);
     }
   }
   syncActiveMatchCount();
@@ -1518,21 +1566,28 @@ function railGroups(scope) {
   });
 }
 
-function filterGroupsMarkup(scope, prefix, groups = railGroups(scope)) {
-  const values = readScopeControls(scope);
+function filterOptionsMarkup(scope, prefix, key) {
+  const select = $(SCOPE_CONTROLS[scope][key]);
+  const chosen = select.value;
+  const options = [...select.options].filter(option => option.value !== "");
+  const expanded = expandedGroups.has(`${scope}:${key}`);
+  const shown = expanded ? options : options.filter((option, index) => index < FILTER_SHOWN || option.value === chosen);
+  const radio = (value, text) => `<label class="filter-option"><input type="radio" name="${prefix}-${escapeHTML(key)}" value="${escapeHTML(value)}"${value === chosen ? " checked" : ""}> <span>${escapeHTML(text)}</span>${value ? '<span class="filter-count"></span>' : ""}</label>`;
+  const more = !expanded && options.length > shown.length ? `<button type="button" class="link-button filter-more" data-filter-more="${escapeHTML(key)}">Show all ${options.length}</button>` : "";
+  return `${radio("", "Any")}${shown.map(option => radio(option.value, option.textContent)).join("")}${more}`;
+}
+
+function filterGroupsMarkup(scope, prefix, groups) {
   const note = scope === "packs" ? '<p class="filter-note">Counts are packs; installed systems follow the search only.</p>' : "";
-  return note + groups.map(group => {
-    const select = $(SCOPE_CONTROLS[scope][group.key]);
-    const chosen = values[group.key] ?? "";
-    const options = [...select.options].filter(option => option.value !== "");
-    const expanded = expandedGroups.has(`${scope}:${group.key}`);
-    const shown = expanded ? options : options.filter((option, index) => index < FILTER_SHOWN || option.value === chosen);
-    const radio = (value, text) => `<label class="filter-option"><input type="radio" name="${prefix}-${escapeHTML(group.key)}" value="${escapeHTML(value)}"${value === chosen ? " checked" : ""}> <span>${escapeHTML(text)}</span>${value ? '<span class="filter-count"></span>' : ""}</label>`;
-    const more = !expanded && options.length > shown.length ? `<button type="button" class="link-button filter-more" data-filter-more="${escapeHTML(group.key)}">Show all ${options.length}</button>` : "";
-    const fieldset = `<fieldset class="filter-group" data-filter-group="${escapeHTML(group.key)}"><legend${prefix === "sheet" ? ' class="visually-hidden"' : ""}>${escapeHTML(group.name)}</legend>${radio("", "Any")}${shown.map(option => radio(option.value, option.textContent)).join("")}${more}</fieldset>`;
-    return prefix === "sheet"
-      ? `<details><summary>${escapeHTML(group.name)}<span class="sheet-value"></span></summary>${fieldset}</details>`
-      : fieldset;
+  return note + groups.map(({ key, name }, index) => {
+    const open = prefix === "rail" && index === 0;
+    return `<details${open ? " open" : ""}>
+      <summary>${escapeHTML(name)}<span class="sheet-value"></span></summary>
+      <fieldset class="filter-group" data-filter-group="${escapeHTML(key)}">
+        <legend class="visually-hidden">${escapeHTML(name)}</legend>
+        ${filterOptionsMarkup(scope, prefix, key)}
+      </fieldset>
+    </details>`;
   }).join("");
 }
 
@@ -1547,14 +1602,11 @@ function renderFilterRail() {
   $("#filters-button").hidden = !hasGroups;
   $("#results-frame").classList.toggle("has-rail", hasGroups);
   $("#filter-rail .filter-groups").innerHTML = hasGroups ? filterGroupsMarkup(scope, "rail", groups) : "";
-  const sheet = $("#filter-sheet .filter-groups");
   if ($("#filter-sheet").open) {
-    const openKeys = new Set([...sheet.querySelectorAll("details[open] fieldset")].map(group => group.dataset.filterGroup));
-    sheet.innerHTML = filterGroupsMarkup(scope, "sheet", groups);
-    for (const group of sheet.querySelectorAll("fieldset")) group.parentElement.open = openKeys.has(group.dataset.filterGroup);
+    $("#filter-sheet .filter-groups").innerHTML = filterGroupsMarkup(scope, "sheet", groups);
   } else {
     // A closed sheet can still contain controls for the previous collection.
-    sheet.replaceChildren();
+    $("#filter-sheet .filter-groups").replaceChildren();
   }
   syncFilterRail();
 }
@@ -1581,13 +1633,11 @@ function syncFilterRail() {
     for (const fieldset of container.querySelectorAll("[data-filter-group]")) {
       const key = fieldset.dataset.filterGroup;
       const chosen = values[key] ?? "";
-      const label = fieldset.closest("details")?.querySelector(".sheet-value");
-      if (label) {
-        const selection = $(SCOPE_CONTROLS[scope][key]).selectedOptions[0];
-        const defaultValue = AppCore.SCOPE_URL_PARAMS[scope][key] ?? "";
-        const finder = key === "role" && scope === "systems" && state.directoryRolesLabel;
-        label.textContent = chosen === defaultValue ? finder || "" : chosen ? selection?.textContent || chosen : "Any";
-      }
+      const label = fieldset.closest("details").querySelector(".sheet-value");
+      const selection = $(SCOPE_CONTROLS[scope][key]).selectedOptions[0];
+      const defaultValue = AppCore.SCOPE_URL_PARAMS[scope][key] ?? "";
+      const finder = key === "role" && scope === "systems" && state.directoryRolesLabel;
+      label.textContent = chosen === defaultValue ? finder || "" : chosen ? selection?.textContent || chosen : "Any";
       for (const input of fieldset.querySelectorAll("input[type=radio]")) {
         const count = input.value ? counts[key]?.get(input.value) || 0 : null;
         const label = input.closest(".filter-option");
@@ -1612,7 +1662,11 @@ function renderFilterChips(scope, values) {
     const chosen = values[group.key] ?? "";
     if (chosen === (AppCore.SCOPE_URL_PARAMS[scope][group.key] ?? "")) return [];
     const option = [...$(SCOPE_CONTROLS[scope][group.key]).options].find(item => item.value === chosen);
-    const text = chosen === "" ? "Any" : option?.textContent || chosen;
+    let text = chosen === "" ? "Any" : option?.textContent || chosen;
+    if (mobileLayout.matches && group.key === "license" && chosen) {
+      // The full identifier and title remain together in the filter sheet.
+      text = chosen.startsWith("LicenseRef-") ? licenseName(chosen) : chosen;
+    }
     return [`<button type="button" class="filter-chip" data-chip-key="${escapeHTML(group.key)}"><span class="chip-label">${escapeHTML(group.name)}: </span>${escapeHTML(text)}<span aria-hidden="true"> ×</span><span class="visually-hidden">, remove</span></button>`];
   });
   const markup = chips.join("");
@@ -1623,8 +1677,12 @@ function renderFilterChips(scope, values) {
   // The Finder's role set narrows Systems alone, so its chip shows only there.
   const finder = scope === "systems" && Boolean(state.directoryRolesLabel);
   $("#finder-roles-chip").hidden = !finder;
-  const chipped = chips.length > 0 || finder;
+  const active = chips.length + (finder ? 1 : 0);
+  const chipped = active > 0;
   $("#filter-chips").hidden = !chipped;
+  const more = $("#more-filters");
+  more.hidden = active < 2;
+  if (!more.hidden) more.textContent = `+${active - 1} ${active === 2 ? "filter" : "filters"}`;
   // Clear shows while anything is set, a chip or a query that searches. It
   // follows the chips, or with none it ends the collection's result row, so
   // a query alone adds no row. It reads "Clear search" while the query is
@@ -1634,8 +1692,8 @@ function renderFilterChips(scope, values) {
   const place = chipped ? $("#filter-chips") : $(".collection-panel .result-row");
   if (clear.parentElement !== place) place.append(clear);
   clear.hidden = !chipped && !isSearching();
-  clear.textContent = chipped || (scope === "systems" && $("#family-filter").value) ? "Clear filters" : "Clear search";
-  const active = chips.length + (finder ? 1 : 0);
+  const hasFilters = chipped || (scope === "systems" && $("#family-filter").value);
+  clear.textContent = mobileLayout.matches && active > 1 ? "Clear all" : hasFilters ? "Clear filters" : "Clear search";
   for (const label of $$(".filters-count")) label.textContent = active ? String(active) : "";
   $("#sheet-clear").disabled = !active;
 }
@@ -1650,13 +1708,26 @@ function chooseFilter(key, value) {
 
 // Start at the group index. Opening a group puts its checked radio next in
 // the tab order without moving focus to an unnamed scrolling container.
-function openFilterSheet() {
-  $("#filter-sheet .filter-groups").innerHTML = filterGroupsMarkup(state.directoryCollection, "sheet");
+function openFilterSheet(event) {
+  const scope = state.directoryCollection;
+  const opener = event.currentTarget;
+  const sheet = $("#filter-sheet");
+  sheet.querySelector(".filter-groups").innerHTML = filterGroupsMarkup(scope, "sheet", railGroups(scope));
   syncFilterRail();
+  // The extra-chips shortcut is for editing active choices. Put them first
+  // in reading and keyboard order, without moving them as the user edits.
+  if (opener.id === "more-filters") {
+    const groups = sheet.querySelector(".filter-groups");
+    groups.append(...groups.querySelectorAll("details:has(.sheet-value:empty)"));
+  }
   syncFilterSheetButton({ announce: false });
-  $("#filter-sheet").showModal();
-  $("#filter-sheet .filter-groups").scrollTop = 0;
-  $("#filter-sheet summary")?.focus({ preventScroll: true });
+  sheet.showModal();
+  sheet.querySelector(".filter-groups").scrollTop = 0;
+  sheet.querySelector("summary")?.focus({ preventScroll: true });
+  sheet.addEventListener("close", () => {
+    const fallback = compactResults.matches ? $("#filters-button") : $("#skip-to-results");
+    (opener.getClientRects().length ? opener : fallback).focus();
+  }, { once: true });
 }
 
 // Clear only the facets shown here. Keep the collection, family, sort,
@@ -1703,7 +1774,8 @@ function syncStickyClearance() {
   document.documentElement.style.setProperty("--toolbar-height", `${toolbar}px`);
   // Tab and fragment navigation also clear the table heading (List) or
   // the active constraints (Cards) while the listing itself starts higher.
-  const pinned = stickyRowHeight($(".result-summary")) + stickyRowHeight($(".results-table thead"));
+  const pinned = stickyRowHeight($(".result-summary")) + stickyRowHeight($(".results-table thead"))
+    + stickyRowHeight($(".explore-sections"));
   document.documentElement.style.setProperty("--sticky-clearance", `${toolbar + pinned}px`);
 }
 
@@ -2225,7 +2297,7 @@ function labCard(lab, { mixed = false } = {}) {
 function labLinksMarkup(kind, record) {
   const labs = AppCore.labsForRecord(kind, record, state.labIndex);
   if (!labs.length) return "";
-  return `<p><strong>Lab:</strong> ${labs.map(lab => `<button type="button" class="link-button" data-open-lab="${escapeHTML(lab.id)}">${escapeHTML(lab.name)}</button>`).join(" · ")}</p>`;
+  return `<p><strong>Lab:</strong> <span>${labs.map(lab => `<button type="button" class="link-button" data-open-lab="${escapeHTML(lab.id)}">${escapeHTML(lab.name)}</button>`).join(" · ")}</span></p>`;
 }
 
 function robotCard(robot, { mixed = false } = {}) {
@@ -2248,6 +2320,15 @@ function modelSourceMeta(model) {
   return `<div class="card-source-meta" title="${escapeHTML(attribution.cardTitle)}"><span class="visually-hidden">${escapeHTML(attribution.cardPrefix)}</span>${parts.map(part => `<span>${escapeHTML(part)}</span>`).join("")}</div>`;
 }
 
+function modelCardHeader(model, type, showScore = false) {
+  return home.modelHeader({
+    name: model.name, type, score: showScore ? model.score.overall : null,
+    developer: isReviewedModel(model) ? model.developer : AppCore.modelCardDeveloperLabel(model, state.labIndex),
+    mark: cardMarkWithGeography("model", model),
+    date: AppCore.releaseDate(model),
+  });
+}
+
 function importedModelCard(model, { mixed = false } = {}) {
   const metadata = model.source_metadata;
   const reportedLicense = metadata.reported_license || "Not reported";
@@ -2255,7 +2336,7 @@ function importedModelCard(model, { mixed = false } = {}) {
     ? "Open weights not reported"
     : metadata.reported_open_weights ? "Open weights reported" : "Closed weights reported";
   return `<article class="project-card model-card imported-model-card${mixed ? " mixed-directory-card" : ""}">
-    <div class="card-top"><div class="card-identity">${cardMarkWithGeography("model", model)}<div><p class="family-label">models.dev source record</p><h2>${escapeHTML(model.name)}</h2><div class="repo">${escapeHTML(AppCore.modelCardDeveloperLabel(model, state.labIndex))}</div></div></div></div>
+    ${modelCardHeader(model, "models.dev source record")}
     <span class="role-badge">Imported metadata · Not Atlas reviewed</span>
     <div class="license-row"><span class="source-badge">models.dev</span><span class="review-badge">Reported license · ${escapeHTML(reportedLicense)}</span></div>
     <p>${escapeHTML(model.description || "Imported provider-independent model metadata from models.dev.")}</p>
@@ -2341,7 +2422,7 @@ function loadModelDescriptions() {
   }).catch(() => { descriptionRequest = null; }).then(() => {
     for (const node of $$("[data-model-description]")) {
       const text = modelDescriptions?.[node.dataset.modelDescription];
-      node.textContent = text || "Description unavailable.";
+      node.innerHTML = modelDescriptionMarkup(text || "Description unavailable.", Boolean(node.closest("#model-grid")));
       if (!modelDescriptions) {
         const retry = document.createElement("button");
         retry.type = "button";
@@ -2357,26 +2438,43 @@ function loadModelDescriptions() {
   return descriptionRequest;
 }
 
-function modelDescription(model) {
-  if (model.description) return `<p>${escapeHTML(model.description)}</p>`;
+// Keep the original attribution available to assistive technology and in
+// the full record. Separate it from the excerpt so it never ends mid-notice.
+function modelDescriptionMarkup(text, preview) {
+  if (!preview) return escapeHTML(text);
+  const notice = text.match(/ Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.$/);
+  const excerpt = notice ? text.slice(0, notice.index) : text;
+  const review = notice ? `<span class="model-review" data-policy="${escapeHTML(notice[1])}"><span class="visually-hidden">${escapeHTML(notice[0])}</span></span>` : "";
+  return `<span class="model-excerpt">${escapeHTML(excerpt)}</span>${review}`;
+}
+
+function modelDescription(model, preview = false) {
+  if (model.description) {
+    const copy = modelDescriptionMarkup(model.description, preview);
+    return `<p>${copy}</p>`;
+  }
   if (modelDescriptions) return "<p>Description unavailable.</p>";
   loadModelDescriptions();
   return `<p data-model-description="${escapeHTML(model.id)}">Loading description…</p>`;
 }
 
 function reviewedModelCard(model, { mixed = false } = {}) {
-  const score = mixed ? "" : `<div class="score-ring" aria-label="Model-access score ${escapeHTML(model.score.overall)} out of 10">${escapeHTML(model.score.overall)}</div>`;
   const label = mixed ? `Model release · ${taxonomyName("model_types", model.model_type)}` : taxonomyName("model_types", model.model_type);
-  const footer = mixed ? "Dedicated model-access score" : escapeHTML(AppCore.modelSourceLabel(model));
+  const licenses = model.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("");
+  const count = model.licenses.length;
+  const terms = mixed || !count ? licenses : `<details class="model-licenses"><summary>${count} ${count === 1 ? "license" : "licenses"}<span class="visually-hidden"> for ${escapeHTML(model.name)}</span></summary><div>${licenses}</div></details>`;
+  const badges = badgeRow(AppCore.cardBadges("model", model), AppCore.cardFlags("model", model), model);
+  const footer = mixed ? "<span>Dedicated model-access score</span>"
+    : `<div class="model-credit">${badges}<span>${escapeHTML(AppCore.modelSourceLabel(model))}</span></div>`;
   const compare = mixed ? "" : `<button class="compare-toggle" data-compare-kind="model" data-compare-id="${escapeHTML(model.id)}" aria-label="Add ${escapeHTML(model.name)} to comparison" aria-pressed="false">Compare</button>`;
   const actions = compare ? `<div class="card-actions">${compare}${detailsButton("data-model", model.id, model.name)}</div>` : detailsButton("data-model", model.id, model.name);
   return `<article class="project-card model-card${mixed ? " mixed-directory-card" : ""}">
-        <div class="card-top"><div class="card-identity">${cardMarkWithGeography("model", model)}<div><p class="family-label">${escapeHTML(label)}</p><h2>${escapeHTML(model.name)}</h2><div class="repo">${escapeHTML(model.developer)}</div></div></div>${score}</div>
-        <div class="license-row"><span class="source-badge">${escapeHTML(modelLicenseName(model.source_model))}</span>${model.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("")}${declaredLicenseBadge(model)}</div>
-        ${modelDescription(model)}
+        ${modelCardHeader(model, label, !mixed)}
+        <div class="license-row"><span class="source-badge">${escapeHTML(modelLicenseName(model.source_model))}</span>${declaredLicenseBadge(model)}${terms}</div>
+        ${modelDescription(model, !mixed)}
         ${modelSourceMeta(model)}
-        ${badgeRow(AppCore.cardBadges("model", model), AppCore.cardFlags("model", model), model)}
-        <div class="card-footer"><span>${footer}</span>${actions}</div>
+        ${mixed ? badges : ""}
+        <div class="card-footer">${footer}${actions}</div>
       </article>`;
 }
 
@@ -2696,7 +2794,7 @@ const COLLECTIONS = {
     open: id => openModel(id),
     context() {
       $("#models-kicker").textContent = AppCore.modelsKickerText(state.modelSourceCount, state.reviewedModelCount, state.modelUnlistedCount);
-      return { suffix: `${state.reviewedModelCount} Atlas reviewed; source imports are unscored`, comparable: true };
+      return { comparable: true };
     },
     records: term => AppCore.filterModels(state.models, {
       term,
@@ -2786,6 +2884,70 @@ const renderInferenceServices = () => renderCollection("inference");
 const renderLocalRuntimes = () => renderCollection("runtimes");
 const renderModels = () => renderCollection("models");
 const renderLabs = () => renderCollection("labs");
+
+// Mount the deferred reports once, before resolving topic links and shared fragments.
+function initExplore() {
+  const reports = $("#explore-reports");
+  reports.replaceWith(reports.content);
+  initExploreTopics();
+  populateRuntimeMatrixFilters();
+  renderModelAccess();
+  renderSystemDeployment(datasets.get("explore").dates);
+  renderLabRelationships();
+  $("#lab-release-order").addEventListener("change", renderLabRelationships);
+  Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector }) => $(selector).addEventListener("change", updateRuntimeMatrix));
+  $("#matrix-reset").addEventListener("click", () => {
+    Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector, fallback }) => { $(selector).value = fallback; });
+    updateRuntimeMatrix();
+  });
+}
+
+// The same fragment links serve as a desktop section bar and a phone picker.
+// Scrolling changes the highlighted topic without rewriting the reader's URL.
+function initExploreTopics() {
+  const view = $("#explore");
+  const nav = $(".explore-sections");
+  const picker = $("button", nav);
+  const topics = $$("a", nav).map(link => ({ link, title: $(link.hash) }));
+  function highlight() {
+    if (!view.classList.contains("is-active")) return;
+    const edge = nav.getBoundingClientRect().bottom + 24;
+    const current = topics.findLast(topic => topic.title.getBoundingClientRect().top <= edge) || topics[0];
+    if (current.link.hasAttribute("aria-current")) return;
+    nav.querySelector("[aria-current]").removeAttribute("aria-current");
+    current.link.setAttribute("aria-current", "location");
+    $("span", picker).textContent = current.link.textContent;
+  }
+  const close = () => picker.setAttribute("aria-expanded", "false");
+  picker.addEventListener("click", () => picker.setAttribute("aria-expanded", String(picker.getAttribute("aria-expanded") !== "true")));
+  nav.addEventListener("keydown", event => {
+    if (event.key === "Escape" && picker.getAttribute("aria-expanded") === "true") {
+      close();
+      picker.focus();
+    }
+  });
+  $("#explore-topics").addEventListener("click", close);
+  const dismiss = event => { if (!nav.contains(event.target)) close(); };
+  document.addEventListener("pointerdown", dismiss);
+  document.addEventListener("focusin", dismiss);
+  mobileLayout.addEventListener("change", close);
+  window.addEventListener("scroll", highlight, { passive: true });
+  new ResizeObserver(highlight).observe(view);
+}
+
+// The deferred view is still hidden when the browser first tries the fragment.
+// Wait for the long tables to settle and ignore stale navigation requests.
+function restoreExploreFragment() {
+  const hash = location.hash;
+  const target = document.getElementById(hash.slice(1));
+  if (!target || !$("#explore").contains(target)) return false;
+  document.fonts.ready.then(() => {
+    if (location.hash === hash && $("#explore").classList.contains("is-active")) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+  return true;
+}
 
 const RUNTIME_MATRIX_CONTROLS = {
   runtimeAccelerator: { selector: "#matrix-accelerator", fallback: "" },
@@ -2978,13 +3140,14 @@ function renderModelAccess() {
   const summary = datasets.get("explore").access;
   const date = datasets.get("explore").verified ? ` · Catalog review date ${datasets.get("explore").verified}` : "";
   $("#explore-data-note").textContent = `${summary.total} reviewed releases · ${summary.excluded} imported records excluded${date}`;
+  $(".explore-method .explore-compact").textContent = $("#explore-data-note").textContent;
   if (!summary.total) {
     $("#model-access-content").innerHTML = '<p class="notice">No reviewed model releases are available for this view.</p>';
     return;
   }
   const bars = summary.modes.map(mode => {
     const share = accessPercent(mode.count, summary.total);
-    const contents = `<span class="access-route-label">${escapeHTML(mode.name)}</span><span class="access-route-value"><strong>${mode.count}</strong> / ${summary.total} <span>(${share}%)</span></span><span class="access-route-track" aria-hidden="true"><span style="--access-share: ${share}%"></span></span>`;
+    const contents = `<span class="access-route-label">${escapeHTML(mode.name)}</span><span class="access-route-value"><strong>${mode.count}</strong><span class="route-total"> / ${summary.total}</span> <span>(${share}%)</span></span><span class="access-route-track" aria-hidden="true"><span style="--access-share: ${share}%"></span></span>`;
     const name = `${mode.name}: ${mode.count} of ${summary.total} reviewed releases (${share}%). Browse models`;
     return `<li>${mode.count ? `<a href="${escapeHTML(modelAccessURL(mode.id))}" aria-label="${escapeHTML(name)}">${contents}</a>` : `<div>${contents}</div>`}</li>`;
   }).join("");
@@ -3002,6 +3165,7 @@ function renderModelAccess() {
   $("#model-access-content").innerHTML = `
     <section class="access-routes" aria-labelledby="access-routes-title">
       <div class="explore-section-heading"><h2 id="access-routes-title">Access routes</h2><p>A release can offer more than one route. Select a bar to browse its models.</p></div>
+      <p class="explore-compact"><strong>${summary.total} reviewed releases.</strong> Some offer several routes. Select a bar to see those models.</p>
       <ul class="access-route-list">${bars}</ul>
       <div class="access-scale" aria-hidden="true"><span>0%</span><span>100% of reviewed releases</span></div>
     </section>
@@ -3023,6 +3187,7 @@ function renderModelAccess() {
     </section>
     ${summary.missingDistribution ? `<p class="notice">${summary.missingDistribution} reviewed releases have no recorded distribution mode; they remain in the denominators.</p>` : ""}`;
   const content = $("#model-access-content");
+  $(".access-routes", content).after($(".explore-method"));
   content.querySelectorAll("[data-combo-members]").forEach(toggle => toggle.addEventListener("click", () => {
     const list = toggle.nextElementSibling;
     const open = toggle.getAttribute("aria-expanded") === "true";
@@ -3034,21 +3199,31 @@ function renderModelAccess() {
   content.querySelectorAll('[data-model]').forEach(button => button.addEventListener("click", () => openModel(button.dataset.model)));
 }
 
-// Labs as developers: every lab A–Z with its reviewed releases, plus the
+// Labs as developers: every lab with its reviewed releases, plus the
 // developer strings matching no lab or several kept visible as unknown
 // coverage. Counts link to the lab's Models list; labs with no releases
 // disclose in place and open record dialogs.
 function renderLabRelationships() {
-  if (!datasets.get("explore").developers.rows.length) {
+  const summary = datasets.get("explore").developers;
+  if (!summary.rows.length) {
+    $(".lab-sort").hidden = true;
     $("#lab-relationships-content").innerHTML = '<p class="notice">No labs are available for this view.</p>';
     return;
   }
-  const summary = datasets.get("explore").developers;
   $("#lab-relationships-data-note").textContent = `${summary.rows.length} labs cover ${summary.covered} of ${summary.total} reviewed releases.`;
-  const rows = summary.rows.map(row => {
-    const contents = `<strong>${row.count}</strong>`;
+  // Keep the shared A–Z projection intact, including tie order for counts.
+  const order = $("#lab-release-order").value;
+  const byCount = order === "most" || order === "fewest";
+  const descending = order === "most" || order === "reverse";
+  const sort = `aria-sort="${descending ? "descending" : "ascending"}"`;
+  const ordered = [...summary.rows];
+  if (byCount) ordered.sort((a, b) => descending ? b.count - a.count : a.count - b.count);
+  else if (descending) ordered.reverse();
+  const maximum = Math.max(...ordered.map(row => row.count));
+  const rows = ordered.map(row => {
+    const contents = `<strong>${row.count}</strong><span class="access-route-track" aria-hidden="true"><span style="--access-share: ${accessPercent(row.count, maximum)}%"></span></span>`;
     const cell = row.count
-      ? `<td><a class="access-cell" href="?collection=models&lab=${escapeHTML(row.id)}&sort=name" aria-label="${escapeHTML(row.name)}: ${row.count} reviewed releases. Browse models">${contents}</a></td>`
+      ? `<td><a class="access-cell" href="?collection=models&lab=${escapeHTML(row.id)}&sort=name" aria-label="${escapeHTML(row.name)}: ${row.count} reviewed releases. Browse models including imports">${contents}</a></td>`
       : `<td><span class="access-cell">${contents}</span></td>`;
     const namespaces = row.namespaces.length ? escapeHTML(row.namespaces.join(", ")) : "None recorded";
     return `<tr><th scope="row">${escapeHTML(row.name)}</th>${cell}<td>${namespaces}</td></tr>`;
@@ -3066,9 +3241,9 @@ function renderLabRelationships() {
     ? "<p>Every reviewed developer name matches exactly one lab.</p>"
     : "";
   $("#lab-relationships-content").innerHTML = `
-    <table class="access-matrix">
-      <caption>Reviewed releases by exact match to the developing lab's catalog names.</caption>
-      <thead><tr><th scope="col">Lab</th><th scope="col">Reviewed releases</th><th scope="col">Models.dev namespaces</th></tr></thead>
+    <table class="access-matrix lab-releases">
+      <caption class="visually-hidden">Reviewed releases by exact match to the developing lab's catalog names.</caption>
+      <thead><tr><th scope="col" ${byCount ? "" : sort}>Lab</th><th scope="col" ${byCount ? sort : ""}>Reviewed releases</th><th scope="col">Models.dev namespaces</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>${labless}${unmatched}${shared}${completeCoverage}`;
 }
@@ -3221,6 +3396,7 @@ function finderGoalEntry(goalId, direction = "") {
 function chooseFinderGoal(goalId, direction = "") {
   const entry = finderGoalEntry(goalId, direction);
   if (!entry) return false;
+  expandedFinderDirections.add(entry.direction);
   state.finder = {
     direction: entry.direction,
     goal: entry.id,
@@ -3288,13 +3464,47 @@ function finderGoalTile(entry) {
   return `<button type="button" class="finder-goal" data-finder-goal="${escapeHTML(entry.id)}" data-finder-dir="${escapeHTML(entry.direction)}" aria-pressed="${selected}"${entry.eligible ? "" : " disabled"} aria-label="${escapeHTML(entry.label)}, ${entry.eligible} active ${entry.eligible === 1 ? "record" : "records"}"><span class="element-count">${entry.eligible}</span><span class="element-name">${escapeHTML(entry.label)}</span></button>`;
 }
 
+// Disclosure is local presentation state. Keep open groups through the
+// repaint when scores arrive or a priority changes, without adding URL keys.
+const expandedFinderDirections = new Set();
+const FINDER_EXAMPLES = {
+  memory_system: "Notes, document search, agent memory",
+  agent_system: "Coding, research, browser automation",
+  assistant_system: "Workspaces, teams, multiple models",
+  inference_service: "Developer APIs, hosting, routing",
+  local_runtime: "Run a model on your own hardware",
+};
+
+function toggleFinderDirection(button) {
+  const group = button.closest(".finder-group");
+  const direction = group.dataset.finderDirection;
+  const expand = !expandedFinderDirections.has(direction);
+  if (expand) expandedFinderDirections.add(direction);
+  else expandedFinderDirections.delete(direction);
+  button.setAttribute("aria-expanded", String(expand));
+  // The last direction opens right above the phone navigation. Expose its
+  // tasks immediately, leaving groups that already fit where they are.
+  if (expand) group.scrollIntoView({ block: "nearest", behavior: "instant" });
+}
+
 function renderFinderGroups() {
   return `<div class="finder-groups">${AppCore.FINDER_DIRECTIONS.map(direction => {
     const total = AppCore.finderDirectionTotal(direction.id, finderCollections());
     const goals = AppCore.FINDER_GOALS[direction.id].map(goal => finderGoalEntry(goal.id)).filter(Boolean);
-    return `<section class="finder-group" data-finder-direction="${escapeHTML(direction.id)}" aria-labelledby="finder-group-${escapeHTML(direction.id)}">
-      <div class="element-family-heading"><h3 id="finder-group-${escapeHTML(direction.id)}">${escapeHTML(finderDirectionName(direction.id))}</h3><span>${total} active</span></div>
-      <div class="finder-goals">${goals.map(finderGoalTile).join("")}</div>
+    const id = escapeHTML(direction.id);
+    const name = escapeHTML(finderDirectionName(direction.id));
+    return `<section class="finder-group" data-finder-direction="${id}" aria-labelledby="finder-group-${id}">
+      <div class="element-family-heading">
+        <h3 id="finder-group-${id}">
+          <span>${name}</span>
+          <button type="button" class="finder-disclosure" aria-expanded="${expandedFinderDirections.has(direction.id)}" aria-controls="finder-goals-${id}">
+            ${name}<span>${goals.length} ${goals.length === 1 ? "task" : "tasks"}</span>
+            <small>${escapeHTML(FINDER_EXAMPLES[direction.id] || direction.label)}</small>
+          </button>
+        </h3>
+        <span>${total} active</span>
+      </div>
+      <div class="finder-goals" id="finder-goals-${id}">${goals.map(finderGoalTile).join("")}</div>
     </section>`;
   }).join("")}</div>`;
 }
@@ -3338,9 +3548,12 @@ function renderFinderStatus() {
   const directions = AppCore.FINDER_DIRECTIONS.length;
   const jobs = AppCore.FINDER_DIRECTIONS.reduce((sum, direction) => sum + AppCore.FINDER_GOALS[direction.id].length, 0);
   const records = AppCore.FINDER_DIRECTIONS.reduce((sum, direction) => sum + AppCore.finderDirectionTotal(direction.id, collections), 0);
+  const intro = mobileLayout.matches
+    ? `Choose a task to see up to three top matches across ${records} active records.`
+    : `${jobs} jobs in ${directions} directions, across ${records} active records. Choose one to see its three strongest reviewed matches.`;
   $("#finder-status").textContent = entry
     ? `${entry.label}: ${entry.eligible} active ${entry.eligible === 1 ? "record" : "records"} match, ranked for “${label}”.`
-    : `${jobs} jobs in ${directions} directions, across ${records} active records. Choose one to see its three strongest reviewed matches.`;
+    : intro;
 }
 
 // The three answers, on the Finder's own keys. A goal the tables no longer
@@ -3355,6 +3568,7 @@ function restoreFinderFromURL(params, { reveal = false } = {}) {
     // mobile bar open the view without writing, so returning to it keeps the
     // shortlist the reader had.
     if (params.get("view") !== "finder") return;
+    expandedFinderDirections.clear();
     state.finder = { direction: "", goal: "", priority: "balanced" };
     renderFinder();
     return;
@@ -3366,10 +3580,12 @@ function restoreFinderFromURL(params, { reveal = false } = {}) {
     current.searchParams.delete("job");
     current.searchParams.delete("prefer");
     writeURL(current);
+    expandedFinderDirections.clear();
     state.finder = { direction: "", goal: "", priority: "balanced" };
     renderFinder();
     return;
   }
+  expandedFinderDirections.add(entry.direction);
   state.finder = { direction: entry.direction, goal: entry.id, priority: finderPriorityFor(entry.direction, params.get("prefer") || "") };
   renderFinder();
   if (reveal) revealFinderPriorities({ fromTop: true });
@@ -3883,19 +4099,33 @@ function systemDialogMarkup(project) {
     ? `<section class="detail-block"><h3>More from ${escapeHTML(moreFromLab.lab.name)}</h3><p>${moreFromLab.systems.map(item => `<button type="button" class="ghost-button" data-open-project="${escapeHTML(item.id)}">${escapeHTML(item.name)}</button>`).join(" ")} <button type="button" class="link-button" data-open-lab="${escapeHTML(moreFromLab.lab.id)}">All from ${escapeHTML(moreFromLab.lab.name)} →</button></p></section>`
     : "";
   const boundaryNote = project.current_repo_note
-    ? `<section class="detail-block"><h3>Product boundary</h3><p>${detailText(project.current_repo_note)}</p></section>`
+    ? `<section class="detail-block system-boundary"><h3>Product boundary</h3><p>${detailText(project.current_repo_note)}</p></section>`
     : "";
-  const identity = `<section class="detail-block"><h3>System identity</h3><p><strong>AI relationship:</strong> ${escapeHTML(relationName(project.agent_relation))}</p><p><strong>Canonical data:</strong> ${detailText(project.canonical_data)}</p><p><strong>Source model:</strong> ${escapeHTML(sourceModelName(project.source_model))}</p><p><strong>Deployment:</strong> ${escapeHTML(project.deployment.map(item => taxonomyName("deployment_modes", item)).join(", "))}</p><p><strong>Local-first:</strong> ${project.local_first ? "Yes" : "No"}</p>${labLinksMarkup("system", project)}<p><a href="${escapeHTML(project.url)}" target="_blank" rel="noreferrer">${project.repo ? "Open repository" : "Open official product"} ↗</a></p></section>`;
+  const identity = `<section class="detail-block system-identity">
+      <div class="system-heading"><h3>System identity</h3><a href="${escapeHTML(project.url)}" target="_blank" rel="noreferrer">${project.repo ? "Open repository" : "Open official product"} ↗</a></div>
+      <p><strong>AI relationship:</strong> ${escapeHTML(relationName(project.agent_relation))}</p>
+      <p><strong>Canonical data:</strong> ${detailText(project.canonical_data)}</p>
+      <p><strong>Source model:</strong> ${escapeHTML(sourceModelName(project.source_model))}</p>
+      <p><strong>Deployment:</strong> ${escapeHTML(project.deployment.map(item => taxonomyName("deployment_modes", item)).join(", "))}</p>
+      <p><strong>Local-first:</strong> ${project.local_first ? "Yes" : "No"}</p>
+      ${labLinksMarkup("system", project)}
+    </section>`;
+  const scoreRows = dimensions.map(([name, value]) => `<tr><td>${escapeHTML(label(name))}</td><td><span aria-hidden="true" style="--score: ${value * 10}%"></span>${escapeHTML(value)}</td></tr>`).join("");
   return `<p class="eyebrow">${escapeHTML(familyName(project.system_family))} · ${escapeHTML(roleName(project.primary_role))} · ${escapeHTML(scoreProfileName(project.score_profile))} ${escapeHTML(project.score.overall)}</p><p>${detailText(project.why_it_matters)}</p>
-    <div class="detail-grid">
+    <div class="detail-grid system-detail">
       ${statusNotice}
       ${predecessorNotice}
-      ${boundaryNote || identity}
+      ${boundaryNote}
+      ${identity}
       <section class="detail-block detail-terms"><h3>Licenses and terms</h3><p>${licenses.map(escapeHTML).join(" · ")}</p>${licenseLinks}${project.license_review_status === "review_required" ? '<p class="notice">The license evidence may be out of date. Review is pending.</p>' : ""}</section>
-      ${boundaryNote ? identity : ""}
-      <section class="detail-block"><h3>${escapeHTML(scoreProfileName(project.score_profile))}</h3><table class="score-table">${dimensions.map(([name, value]) => `<tr><td>${escapeHTML(label(name))}</td><td>${escapeHTML(value)}</td></tr>`).join("")}<tr><td><strong>Overall</strong></td><td>${escapeHTML(project.score.overall)}</td></tr></table></section>
-      <section class="detail-block"><h3>Strengths</h3>${detailList(project.strengths)}</section>
-      <section class="detail-block"><h3>Weaknesses</h3>${detailList(project.weaknesses)}</section>
+      <section class="detail-block">
+        <div class="system-heading"><h3>${escapeHTML(scoreProfileName(project.score_profile))}</h3><span>Out of 10</span></div>
+        <table class="score-table">${scoreRows}<tr><td><strong>Overall</strong></td><td>${escapeHTML(project.score.overall)}</td></tr></table>
+      </section>
+      <div>
+        <section class="detail-block"><h3>Strengths</h3>${detailList(project.strengths)}</section>
+        <section class="detail-block"><h3>Weaknesses</h3>${detailList(project.weaknesses)}</section>
+      </div>
       <section class="detail-block"><h3>Architecture</h3><p>${project.architectures.map(architectureName).map(escapeHTML).join(" · ")}</p><h3>Retrieval</h3><p>${detailText((project.retrieval_modes || []).map(label).join(" · "))}</p></section>
       ${providerDetail}
       ${familyDetail}
@@ -4558,7 +4788,7 @@ function licenseEvidence(items = [], render) {
 
 function specificationEvidenceLink(item) {
   if (item.kind === "git_blob" || item.kind === "hub_blob") {
-    return `<p><strong>${escapeHTML(item.label || item.license_id)}:</strong> ${item.scope ? `${escapeHTML(item.scope)} · ` : ""}<a href="${escapeHTML(item.immutable_url)}" target="_blank" rel="noreferrer">immutable evidence ↗</a> · <a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">source path ↗</a></p>`;
+    return `<p><strong>${escapeHTML(item.label || item.license_id)}:</strong> ${escapeHTML(item.scope || "")}<span class="evidence-links">${item.scope ? "<span> · </span>" : ""}<a href="${escapeHTML(item.immutable_url)}" target="_blank" rel="noreferrer">immutable evidence ↗</a> · <a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">source path ↗</a></span></p>`;
   }
   return `<p><strong>${escapeHTML(item.label || item.license_id)}:</strong> ${item.scope ? `${escapeHTML(item.scope)} · ` : ""}<a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">reviewed source ↗</a></p>`;
 }
@@ -4714,7 +4944,19 @@ function restoreFromURL({ boot = false } = {}) {
     // already, so showRecordDialog writes nothing and nothing pushes.
     const reference = AppCore.parseRecordReference(params.get("record"));
     if (!reference || !openRecord(reference.kind, reference.id)) {
+      const backToTopic = view === "explore" && url.hash && $("#record-dialog").open;
       closeRecordDialogs();
+      // On Back, the browser follows a shared fragment after popstate, even
+      // when the dialog has already returned focus to a row far below it.
+      if (backToTopic && $("#explore").contains(document.activeElement)) {
+        const control = document.activeElement;
+        const top = window.scrollY;
+        requestAnimationFrame(() => {
+          if (location.hash !== url.hash || !$("#explore").classList.contains("is-active")) return;
+          window.scrollTo({ top, behavior: "instant" });
+          control.focus({ preventScroll: true });
+        });
+      }
       // A record the page cannot show leaves the URL, as any value a control
       // cannot take does.
       const current = new URL(window.location.href);
@@ -4970,16 +5212,12 @@ function activateView(id, { focusTarget } = {}) {
   if (!renderedViews.has(id)) {
     if (id === "taxonomy") renderTaxonomy();
     if (id === "finder") { loadMarks(); renderFinder(); }
-    if (id === "explore") {
-      populateRuntimeMatrixFilters();
-      renderModelAccess();
-      renderSystemDeployment(datasets.get("explore").dates);
-      renderLabRelationships();
-    }
+    if (id === "explore") initExplore();
     renderedViews.add(id);
   }
   // Read before anything repaints: a repaint can detach the focused element.
   const leaving = document.activeElement?.closest?.(".view");
+  const withinExplore = id === "explore" && $("#explore").classList.contains("is-active");
   const alias = AppCore.parseViewAlias ? AppCore.parseViewAlias(id) : null;
   if (alias) {
     setDirectoryCollection(alias, { updateURL: false });
@@ -5027,6 +5265,8 @@ function activateView(id, { focusTarget } = {}) {
   syncBadgeLegend();
   writeViewURL(id);
   writeScopeURL();
+  // Restoring a dialog within Explore leaves the underlying table in place.
+  if (id === "explore" && !state.urlReady && (withinExplore || restoreExploreFragment())) return;
   window.scrollTo({ top: 0 });
 }
 
@@ -5099,6 +5339,7 @@ function initMobileNavigation() {
   mobileLayout.addEventListener("change", () => {
     syncLayout();
     syncLayoutButtons();
+    if (renderedViews.has("finder")) renderFinderStatus();
     if (state.directoryStage === "results") RESULT_VIEWS[state.directoryCollection]?.render();
   });
   $("#mobile-nav").addEventListener("click", event => {
@@ -5137,18 +5378,17 @@ function bindEvents() {
     }
     if (event.target.closest("[data-tab], [data-browse-roles], [data-mobile-nav], [data-open-view], [data-open-tab], [data-open-collection], [data-open-stage], [data-element], [data-door-goal], .brand-link, .card-open")) cancelPendingRoute();
   }, true);
-  Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector }) => $(selector).addEventListener("change", updateRuntimeMatrix));
-  $("#matrix-reset").addEventListener("click", () => {
-    Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector, fallback }) => { $(selector).value = fallback; });
-    updateRuntimeMatrix();
-  });
   syncStickyClearance();
   window.addEventListener("resize", syncStickyClearance);
   // The summary and toolbar can wrap. The grid changes when a table
   // replaces the cards, or when its headings resize.
   const stickyRows = new ResizeObserver(() => syncStickyClearance());
-  ["#scope-strip", "#results-bar", ".result-summary", ".collection-panel .project-grid"].forEach(selector => stickyRows.observe($(selector)));
+  ["#scope-strip", "#results-bar", ".result-summary", ".collection-panel .project-grid", ".explore-sections"].forEach(selector => stickyRows.observe($(selector)));
   initScopePickers();
+  $("#model-method-toggle").addEventListener("click", event => {
+    const button = event.currentTarget;
+    button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") === "false"));
+  });
   $("#scope-info").addEventListener("click", event => {
     const button = event.currentTarget;
     const expand = button.getAttribute("aria-expanded") === "false";
@@ -5309,10 +5549,19 @@ function bindEvents() {
     container.addEventListener("click", event => {
       const more = event.target.closest("[data-filter-more]");
       if (!more) return;
-      const group = `#${container.id} [data-filter-group="${more.dataset.filterMore}"] input`;
+      const key = more.dataset.filterMore;
+      const group = `#${container.id} [data-filter-group="${key}"] input`;
       const shown = new Set($$(group).map(input => input.value));
-      expandedGroups.add(`${state.directoryCollection}:${more.dataset.filterMore}`);
-      renderFilterRail();
+      expandedGroups.add(`${state.directoryCollection}:${key}`);
+      // Update only these options, keeping the sheet's active groups first
+      // and preserving open groups and scroll positions in both views.
+      for (const prefix of ["rail", "sheet"]) {
+        const fieldset = $(`#filter-${prefix} [data-filter-group="${key}"]`);
+        if (!fieldset) continue;
+        fieldset.replaceChildren(fieldset.querySelector("legend"));
+        fieldset.insertAdjacentHTML("beforeend", filterOptionsMarkup(state.directoryCollection, prefix, key));
+      }
+      syncFilterRail();
       // Focus goes to the first value the group did not show before, so a
       // keyboard reader need not arrow past the eight already read, or to
       // the checked one if every new value lists nothing.
@@ -5332,19 +5581,31 @@ function bindEvents() {
     resetCollection(state.directoryCollection);
     $(RESULT_VIEWS[state.directoryCollection].count).focus();
   });
+  // An expanded group can start at the very bottom of the rail. Bring its
+  // options into view without scrolling the results or hiding the summary.
+  $("#filter-rail").addEventListener("toggle", event => {
+    if (!event.target.open || !event.target.contains(document.activeElement)) return;
+    const rail = event.currentTarget.getBoundingClientRect();
+    const group = event.target.getBoundingClientRect();
+    const offset = Math.min(group.top - rail.top - 8, group.bottom - rail.bottom + 8);
+    if (offset > 0) event.currentTarget.scrollTop += offset;
+  }, true);
   // At the footer the rail stops sticking before the collection menu.
   // Bring it back below that menu if Tab would land behind it.
   $("#filter-rail").addEventListener("focusin", event => {
-    const overlap = $(".scope-row").getBoundingClientRect().bottom - event.currentTarget.getBoundingClientRect().top;
+    const nav = $(".scope-caption").getClientRects().length ? $(".scope-caption") : $(".scope-row");
+    // Moving the whole rail on pointer focus would shift a visible radio
+    // between pointerdown and pointerup as the last page gets shorter.
+    const overlap = nav.getBoundingClientRect().bottom + 6 - event.target.getBoundingClientRect().top;
     if (overlap > 0) window.scrollBy({ top: -Math.ceil(overlap), behavior: "instant" });
   });
   // The rail sits before the results, a tab stop per group, so its first
   // stop skips to the result count, which every collection lets take focus.
   $("#skip-to-results").addEventListener("click", () => $(RESULT_VIEWS[state.directoryCollection].count).focus());
   $("#filters-button").addEventListener("click", openFilterSheet);
+  $("#more-filters").addEventListener("click", openFilterSheet);
   $("#sheet-clear").addEventListener("click", clearSheetFilters);
   $("#filter-sheet-done").addEventListener("click", () => $("#filter-sheet").close());
-  $("#filter-sheet").addEventListener("close", () => $("#filters-button").focus());
   $("#finder-roles-chip").addEventListener("click", () => {
     state.directoryRoles = null;
     state.directoryRolesLabel = null;
@@ -5367,6 +5628,8 @@ function bindEvents() {
     buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length].click();
   });
   $("#finder-content").addEventListener("click", event => {
+    const disclosure = event.target.closest(".finder-disclosure");
+    if (disclosure) return toggleFinderDirection(disclosure);
     const goalButton = event.target.closest("[data-finder-goal]");
     if (goalButton) {
       if (chooseFinderGoal(goalButton.dataset.finderGoal, goalButton.dataset.finderDir)) {
@@ -5455,12 +5718,7 @@ function bindEvents() {
     }
     if (event.target.closest("[data-empty-finder]")) activateView("finder");
   });
-  $("#comparison-open").addEventListener("click", openComparison);
-  $("#comparison-clear").addEventListener("click", () => clearComparison());
-  $("#comparison-tray-items").addEventListener("click", event => {
-    const button = event.target.closest("[data-unselect]");
-    if (button) toggleComparison(state.comparison.kind, button.dataset.unselect);
-  });
+  initComparisonTray();
   $("#comparison-dialog .dialog-close").addEventListener("click", () => $("#comparison-dialog").close());
   $("#comparison-dialog").addEventListener("click", event => {
     if (event.target === $("#comparison-dialog")) $("#comparison-dialog").close();
