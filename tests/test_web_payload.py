@@ -256,8 +256,8 @@ class WebPayloadTests(unittest.TestCase):
     def test_search_index_covers_every_record(self) -> None:
         for collection, name, key, _ in COLLECTIONS:
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
-            if isinstance(index.get("entries"), dict):
-                index = index["entries"]
+            if isinstance(index.get("runs"), dict):
+                index = index["runs"]
             records = (
                 model_records(self.catalog)
                 if collection == "models"

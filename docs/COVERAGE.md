@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 833
+model_releases: 893
 models_dev_source_records: 1192
-model_candidates: 441
+model_candidates: 419
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 147 covering 826 releases
+labs: 159 covering 884 releases
 robots: 17
 ```
 
@@ -46,6 +46,8 @@ The block is the only place these counts are written down: a second copy is a se
 The notes below record editorial decisions. New reviews follow [ADR 058](adr/058-autonomous-catalog-review.md). Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The third December 28 review added 60 releases from 24 developers, including 34 December releases. The newest include [DT-OCR](https://huggingface.co/inclusionAI/DT-OCR-1.0), [Kestrel 1.6](https://huggingface.co/Emergent-Knowledge/kestrel-1.6) and [ByteAI-OCR-Pro](https://huggingface.co/byte-ai-sa/byteai-ocr-pro). [Linkup](https://www.linkup.so/blog/introducing-racine-by-linkup) released separate base encoders, contrastive checkpoints and supervised retrievers. Of the 60 releases, 44 precede models.dev coverage. The review also excluded four aliases or family names and held Riverflow 2.7 Pro and Morph Prism pending evidence of fixed releases.
 
 The second review on December 28, 2026 added 43 models from 16 developers and seven labs. The 12 releases from December include [Minico M2.1](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B), [Pingo English edge](https://huggingface.co/semfence/pingo-en-edge), [SherryOmni 1.0](https://huggingface.co/valendra/sherryomni-1.0) and [Caspian OCR Mini](https://engineering.runpulse.com/caspian-ocr-mini). The existing Kolibri 1 record now links to models.dev and carries the [Bienenelfe 1](https://huggingface.co/Aleph-Alpha/Bienenelfe-1) name. Both names resolve to the same checkpoint.
 
@@ -114,7 +116,7 @@ The Agent packs collection under [ADR 032](adr/032-agent-packs-are-unscored-reco
 
 ### Labs
 
-The [catalog counts](#catalog-counts-generated) show how many releases link to a reviewed lab. The second December 28 batch added Deepgram, Fireworks AI, Invergent, PixiLab, Pulse, SemFence and Valendra. Affine and Phocinae still need evidence of organization type. [Mincofficial](https://mincoffical.codes/) describes the work of an individual developer. The [Minico models](https://minico.mincoffical.codes/) qualify for review independently.
+The [catalog counts](#catalog-counts-generated) show how many releases link to a reviewed lab. The third December 28 batch added 12 labs, including ByteAI in Saudi Arabia and TU Darmstadt’s UKP Lab in Germany. Kev 4B has an individual publisher. Kandinsky Lab still needs organizational evidence. The second December 28 batch added Deepgram, Fireworks AI, Invergent, PixiLab, Pulse, SemFence and Valendra. Affine and Phocinae still need evidence of organization type. [Mincofficial](https://mincoffical.codes/) describes the work of an individual developer. The [Minico models](https://minico.mincoffical.codes/) qualify for review independently.
 
 [ADR 041](adr/041-labs-are-unscored-records-of-who-develops-the-catalogs-models.md) admits a lab through a reviewed model release. Other paths include a published [frontier announcement](adr/044-a-lab-may-be-recorded-on-its-own-published-statement-of-frontier-intent.md) such as Safe Superintelligence’s, a [reviewed system](adr/048-a-research-group-may-be-admitted-on-a-system-it-developed.md) such as Stanford NLP’s DSPy, or a [reviewed robot](adr/053-a-robots-maker-joins-labs-on-the-robot-it-makes.md) such as one made by Boston Dynamics. Validation checks the evidence for the selected path.
 

@@ -92,12 +92,15 @@ repos:
       # The ignore list holds product names and house spellings (Slite, Asure,
       # the peacefulcoexistance wordmark fragment nce, and coexistance itself
       # in prose about the brand); real typos get fixed.
+      # Riminder SAS publishes HrFlow.ai's PeopleBERT.
       # assertin covers unittest's assertIn API used across the test suite.
       - id: codespell
         language: system
         name: codespell typo scan
         entry: uvx codespell@2.3.0
-        args: [-L, "slite,asure,grup,unparseable,nce,coexistance,newyorker,commitable,ake,assertin,assertIn,nams,soket"]
+        args:
+          - -L
+          - slite,asure,grup,unparseable,nce,coexistance,newyorker,commitable,ake,assertin,assertIn,nams,soket,riminder
         types: [text]
         exclude: |
           (?x)^(

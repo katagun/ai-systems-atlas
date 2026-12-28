@@ -5,15 +5,16 @@ const { clearFilters, expectFilter, recordHeading, recordView, search, setFilter
 
 const LAB_PAGE_SIZE = 96;
 
-async function checkLabPages(page, checkCards) {
-  const pager = page.locator("#lab-pager");
-  const names = catalogCounts.labNames();
+async function checkLabPages(page, names, checkCards) {
+  const next = page.locator("#lab-pager [data-pager-next]");
   const cards = page.locator("#lab-grid .lab-card");
+  if (!names.length) await expect(cards).toHaveCount(0);
   for (let offset = 0; offset < names.length; offset += LAB_PAGE_SIZE) {
-    if (offset > 0) await pager.locator("[data-pager-next]").click();
+    if (offset > 0) await next.click();
     await expect(cards.locator("h2")).toHaveText(names.slice(offset, offset + LAB_PAGE_SIZE));
-    await checkCards(cards);
+    if (checkCards) await checkCards(cards);
   }
+  await expect(next).toBeDisabled();
 }
 
 test("Labs lists every lab by name and filters by type, headquarters, and release distribution", async ({ page }) => {
@@ -35,7 +36,7 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
   await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-hugging-face"]) .card-flag')).toHaveCount(0);
 
   let flagCount = 0;
-  await checkLabPages(page, async cards => {
+  await checkLabPages(page, catalogCounts.labNames(), async cards => {
     await expect(cards.locator(".score-ring")).toHaveCount(0);
     await expect(cards.locator(".compare-toggle")).toHaveCount(0);
     await expect(cards.locator('.card-flag:not([aria-hidden="true"])')).toHaveCount(0);
@@ -44,17 +45,13 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
   expect(flagCount).toBe(catalogCounts.labFlagsOnCards());
 
   await setFilter(page, "labs", "type", "technology_company");
-  await expect(page.locator("#lab-grid .lab-card h2")).toHaveText(
-    catalogCounts.labNames(lab => lab.lab_type === "technology_company"),
-  );
+  await checkLabPages(page, catalogCounts.labNames(lab => lab.lab_type === "technology_company"));
   await clearFilters(page, "labs");
   await setFilter(page, "labs", "headquarters", "cn");
-  await expect(page.locator("#lab-grid .lab-card h2")).toHaveText(catalogCounts.labNames(lab => lab.headquarters === "cn"));
+  await checkLabPages(page, catalogCounts.labNames(lab => lab.headquarters === "cn"));
   await clearFilters(page, "labs");
   await setFilter(page, "labs", "distribution", "downloadable_weights");
-  await expect(page.locator("#lab-grid .lab-card h2")).toHaveText(
-    catalogCounts.labsWithReleaseDistribution("downloadable_weights"),
-  );
+  await checkLabPages(page, catalogCounts.labsWithReleaseDistribution("downloadable_weights"));
 
   // The organization note is detail-only; the search index still reaches it.
   // A search orders by match rather than by name (ADR 040), so both sides are
@@ -79,7 +76,7 @@ test("a lab card shows its distribution pill only when its lab has reviewed rele
   const alibaba = page.locator('#lab-grid .lab-card:has([data-lab="lab-alibaba"])');
   await expect(alibaba.locator(".role-badge")).toHaveText(/\S/);
 
-  await checkLabPages(page, async cards => {
+  await checkLabPages(page, catalogCounts.labNames(), async cards => {
     const emptyPills = await cards.evaluateAll(elements => elements
       .filter(card => card.querySelector(".role-badge")?.textContent.trim() === "")
       .map(card => card.querySelector("h2").textContent));
