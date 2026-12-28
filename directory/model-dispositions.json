@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "dispositions": [
     {
       "source_id": "alibaba/qwen3.8-2.4t-a95b",
@@ -817,6 +817,18 @@
       "disposition": "excluded",
       "reason": "HeyGen describes Turbo as the same Voice 1 model with a shorter generation step on dedicated hardware. The API route limits voice selection and price. See model-heygen-heygen-voice-1 and https://www.heygen.com/models/heygen-voice-1 Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "decided_at": "2026-12-27"
+    },
+    {
+      "source_id": "unbiased/pareto-26.10",
+      "disposition": "held",
+      "reason": "Circuit & Chisel announced the shutdown of Pareto and Unbiased Chat. The release page is unavailable. Revisit if an authoritative distribution appears. https://unbiased.ai/sunsetting/ Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "substrate-ai/orion-pro",
+      "disposition": "excluded",
+      "reason": "Substrate AI describes Orion Pro as a maintained set of serving and sampling defaults. It identifies fine-tuned Orion models as future work. https://docs.serenityedge.ai/docs/models/#orion and https://docs.serenityedge.ai/terms/terms-of-service/ Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+      "decided_at": "2026-12-28"
     }
   ]
 }

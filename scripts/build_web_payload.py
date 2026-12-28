@@ -445,10 +445,10 @@ def search_index(collection: str, records: list[dict]) -> dict:
     The smaller indexes save little or nothing after shipping a dictionary.
     """
     entries = {row["id"]: search_entry(collection, row) for row in records}
-    if collection not in {"models", "systems"}:
+    if collection not in {"models", "systems", "inference", "labs"}:
         return entries
 
-    pattern = re.compile("[a-z]{3,}")
+    pattern = re.compile("[a-z]{2,}")
     counts = Counter(
         word for text in entries.values() for word in pattern.findall(text)
     )
@@ -457,7 +457,7 @@ def search_index(collection: str, records: list[dict]) -> dict:
     words = {
         codes[i]: word
         for i, (word, count) in enumerate(counts.most_common(len(codes)))
-        if count >= 4
+        if count >= 10
     }
     encode = {word: code for code, word in words.items()}
     return {

@@ -16,7 +16,10 @@ const index = core.buildLabIndex(labs, models);
 const marks = {};
 function mark(id) {
   const icon = logos.icons[logos.records[id]];
-  if (icon) marks[id] = icon.body;
+  if (!icon) return;
+  // Only the small homepage previews need fewer digits. Keep the decimal
+  // points because SVG paths can separate two coordinates as ".245.112".
+  marks[id] = icon.body.replace(/\bd="[^"]+"/g, path => path.replace(/(\.\d{2})\d+/g, "$1"));
 }
 const marked = new Set(Object.keys(logos.records).filter(id => logos.records[id]));
 const groups = core.systemElements(projects, taxonomy).map(({ id, name, count, roles }) => ({
@@ -56,9 +59,10 @@ const firstEntries = core.filterDirectoryEntries(projects, catalog.services, cat
     label: ({ spec: "Specification", inference: "Inference service", pack: "Agent pack", runtime: "Local runtime" })[kind] || kind,
     description: record.description || record.developer || "",
   }));
+const developers = core.labDeveloperSummary(labs, models);
 const home = {
   reviewed: data.models.reviewed_count,
-  covered: models.filter(m => m.review_status === "reviewed" && index.byName.has(m.developer)).length,
+  covered: developers.covered,
   date: Object.values(data).flatMap(d => [d.generated_at, d.verified_at, d.source_updated_at]).filter(Boolean).sort().at(-1),
   jobs: core.FINDER_DIRECTIONS.map(({ id: direction }) => {
     const { id, label } = core.FINDER_GOALS[direction][0];
@@ -73,7 +77,7 @@ const explore = {
   traits: core.systemTraitCooccurrence(projects, taxonomy),
   access: core.modelAccessSummary(models, core.modelLicenseCategories(taxonomy.source_models), taxonomy.model_distribution_modes),
   combinations: core.modelAccessCombinations(models, taxonomy.model_distribution_modes),
-  developers: core.labDeveloperSummary(labs, models),
+  developers,
 };
 for (const family of explore.traits.families) {
   for (const row of [...family.localDeployment, ...family.providerLocal, ...family.providerDeployment]) {

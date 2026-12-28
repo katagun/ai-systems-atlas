@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 708
+model_releases: 790
 models_dev_source_records: 1192
-model_candidates: 531
+model_candidates: 471
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 127 covering 708 releases
+labs: 140 covering 786 releases
 robots: 17
 ```
 
@@ -46,6 +46,10 @@ The block is the only place these counts are written down: a second copy is a se
 Everything from here down is human-owned and is not generated. Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The 2026-12-28 review added 82 releases across 26 developers and 13 new labs. Of those releases, 19 appeared in December, including [LLM-jp 4.2 8B Thinking](https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/), [Agent-Venus](https://github.com/inclusionAI/Agent-Venus) and [Neutrino-2](https://www.fermionresearch.com/models/neutrino-2/). Both GGUF downloads of [SenseNova Decision 4B](https://huggingface.co/sensenova/SenseNova-Decision-4B) are quantizations of the same release. The Agent-Venus 35B weights carry Apache 2.0 terms, and the [Inclusion AI usage notice](https://huggingface.co/inclusionAI) makes the full record mixed-source. The 125B release carries [Qwen terms](https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/9a2d2b8b7ced6bb795341d32ec644393eb913ff1/LICENSE) with additional commercial conditions.
+
+Of the additions, 52 came from the pinned queue and 30 have Atlas-authored metadata. Six candidates matched earlier reviews and now link to them. [Pareto](https://unbiased.ai/sunsetting/) is on hold following the shutdown announcement. [Orion Pro](https://docs.serenityedge.ai/docs/models/#orion) is a serving configuration. Four releases from Affine and Phocinae remain without lab records pending evidence of organization type.
 
 The fourth 2026-12-27 review added 53 releases and eight labs. The December releases include [HappyShrimp 2.0](https://help.aliyun.com/zh/model-studio/happyshrimp-guide), [Span-03](https://www.respan.ai/models/span-03) and [Gradium’s on-device speech models](https://docs.gradium.ai/guides/on-device-overview). The Phonon records carry the declared license and disclose the sign-in requirement. The download conditions behind that gate remain unverified.
 

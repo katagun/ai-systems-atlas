@@ -99,6 +99,24 @@ GEMINI_API_TERMS_PAGE = "https://ai.google.dev/gemini-api/terms"
 GEMINI_API_TERMS_MARKDOWN = "https://aistudio.google.com/docs/terms.md"
 # Pages whose public legal or technical text is rendered client-side.
 RENDERED_TERMS = {
+    # The PuHuiTi notice is rendered inside a page with a live view count.
+    "https://www.yuque.com/yiguang-wkqc2/puhuiti/nus9wiinq4aeiegy": (
+        "article#content",
+        "阿里巴巴字体的知识产权",
+    ),
+    "https://platform.modelbest.ai/console/legal/terms": (
+        "main article",
+        "User Service Agreement",
+    ),
+    "https://platform.modelbest.ai/console/legal/privacy": (
+        "main article",
+        "Privacy Policy",
+    ),
+    # Read the recording notice separately from the cookie dialog.
+    "https://platform.modelbest.ai/playground/duplex": (
+        '[role=dialog]:has-text("being recorded")',
+        "You consent to being recorded",
+    ),
     "https://deepinfra.com/terms": (
         "div:has(> #user-content-deepinfra-terms-of-service)",
         "DeepInfra Terms of Service",
