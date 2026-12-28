@@ -92,11 +92,19 @@ test("a reviewed service renders six statuses and its finding, none as a score",
 });
 
 test("a reviewed service with no findings never reads as clean", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await serveTrust(page, "openrouter", { ...TRUST, findings: [] });
   await page.goto("/?record=inference:openrouter");
-  const block = recordView(page, "inference").locator('[data-trust="reviewed"]');
+  const view = recordView(page, "inference");
+  const block = view.locator('[data-trust="reviewed"]');
   await expect(block).toContainText("Reviewed on 2026-09-18; no admissible third-party finding recorded.");
   await expect(block).toContainText("Absence of a finding is not evidence of safety.");
+  await view.locator("#record-sections summary").click();
+  await view.getByRole("button", { name: "Trust record · unscored" }).click();
+  await expect(block.getByRole("heading", { name: "Trust record · unscored" })).toBeInViewport();
+  // Visually hidden status labels must stay in the scrollable body. A
+  // separate scroll on the outer dialog would carry its controls away.
+  expect(await view.evaluate(dialog => dialog.scrollHeight - dialog.clientHeight)).toBe(0);
 });
 
 test("a closed finding shows its resolution beside the claim", async ({ page }) => {
@@ -159,4 +167,21 @@ test("a comparison record whose detail failed to load never reads as not examine
   await expect(row.locator("td").nth(1)).toHaveText("—");
   await expect(row.locator("td").nth(1)).not.toHaveText("not examined");
   expect(errors).toEqual([]);
+});
+
+test("different trust notes with matching status labels survive the differences filter", async ({ page }) => {
+  await serveTrust(page, "openrouter", TRUST);
+  const note = "Distinct documentation about the service's cache.";
+  await serveTrust(page, "openai-api", {
+    ...TRUST,
+    properties: { ...TRUST.properties, cache_isolation: property("undocumented", note) },
+  });
+  await page.goto("/?collection=inference&compare=inference:openrouter,openai-api");
+  const view = page.locator("#comparison-dialog");
+  await view.getByRole("radio", { name: "Differences only" }).check();
+  const rows = view.getByRole("row").filter({ hasText: "trust record, unscored" });
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("Cache isolation");
+  await rows.getByRole("button", { name: "Undocumented" }).last().click();
+  await expect(rows).toContainText(note);
 });

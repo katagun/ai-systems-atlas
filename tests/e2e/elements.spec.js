@@ -112,9 +112,15 @@ test("Elements previews organization marks, never monograms, and keeps mobile co
   await page.goto("/");
   const tile = page.locator('[data-element="coding_agent"]');
   await expect(tile.locator("[data-mark]")).toHaveCount(0);
+  await expect(tile.locator(".element-facts")).toContainText(`${coding.length} systems`);
+  await expect(tile.locator(".element-symbol")).toHaveText("Ca");
+  await page.evaluate(() => document.fonts.ready);
+  const height = (await tile.boundingBox()).height;
   await expect(page.locator(".element-tile .card-monogram")).toHaveCount(0);
   release();
   await expect(tile.locator("[data-mark]")).toHaveCount(3);
+  await expect(tile.locator(".element-labs")).toHaveText("Labs");
+  expect((await tile.boundingBox()).height).toBe(height);
   for (const id of codingLabs.slice(0, 3)) await expect(tile.locator(`[data-mark="${id}"] svg`)).toHaveCount(1);
   await expect(tile.locator(".element-marks")).toHaveAttribute("title", /Organizations in this role: OpenAI, Anthropic, Google/);
   await expect(page.locator('[data-element="human_pkm"] .element-marks')).toHaveCount(0);

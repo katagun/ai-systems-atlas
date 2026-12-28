@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { rankFinderBy } = require("./helpers/finder");
 const { collectionDot, openCollection, openView, searchAll } = require("./helpers/landing");
 const { closeRecord, recordView } = require("./helpers/results");
 const { FINDER_GOALS, finderGoalRecords } = require("../../web/app-core.js");
@@ -32,8 +33,8 @@ const settle = (page, selector) => page.locator(selector).evaluate(async element
   };
 });
 
-// The priority row is the first thing a chosen job adds, and it sits below all
-// the goal tiles: on a phone the shortlist starts more than 2,500 px down the
+// The priority row follows the task heading below all the goal tiles.
+// On a phone the shortlist starts more than 2,500 px down the
 // page, so a choice that left the page where it was looked like nothing had
 // happened. "In view" is its top below the sticky header and above the bottom of
 // the viewport, or above the phone's fixed bottom bar where there is one; the
@@ -140,6 +141,50 @@ test("keyboard choice enters the ranking group and keeps focus through a rerank"
   await expect(checked).toHaveAttribute("data-finder-priority", "balanced");
   await expect(checked).toBeFocused();
   await expect(page).toHaveURL(/prefer=balanced/);
+});
+
+test("the task leads a single ranking row and the shortlist opens with room for recommendations", async ({ page }) => {
+  for (const [width, height] of [[1280, 800], [390, 844], [320, 667]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/?view=finder&job=coding");
+    await expect(page.locator(".finder-result")).toHaveCount(3);
+    await page.evaluate(() => document.fonts.ready);
+    const heading = await settle(page, ".finder-result-heading");
+    const row = await page.locator(".finder-priorities").boundingBox();
+    const first = await page.locator(".finder-result").first().boundingBox();
+    expect(heading.top).toBeGreaterThanOrEqual(heading.headerBottom - 1);
+    expect(heading.bottom).toBeLessThanOrEqual(row.y);
+    expect(row.height).toBeLessThanOrEqual(60);
+    expect(first.y).toBeLessThan(height / 2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if (width > 767) {
+      await expect(page.getByRole("radio")).toHaveCount(5);
+      const tops = await page.locator(".finder-tradeoff").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+      expect(new Set(tops).size).toBe(1);
+    } else {
+      await expect(page.getByRole("combobox", { name: "Rank by" })).toBeVisible();
+      await expect(page.locator(".finder-radios")).toBeHidden();
+    }
+  }
+});
+
+test("mobile ranking supports keyboard focus, history and widening to desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?view=finder");
+  await page.locator('[data-finder-goal="coding"]').press("Enter");
+  const picker = page.getByRole("combobox", { name: "Rank by" });
+  await expect(page.locator(".finder-result")).toHaveCount(3);
+  await expect(picker).toBeFocused();
+  await picker.selectOption("developer");
+  await expect(picker).toBeFocused();
+  await expect(page).toHaveURL(/prefer=developer/);
+  await page.goBack();
+  await expect(picker).toHaveValue("balanced");
+  await page.goForward();
+  await expect(picker).toHaveValue("developer");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.getByRole("radio", { name: "Composable developer framework" })).toBeChecked();
+  await expect(picker).toBeHidden();
 });
 
 test("choosing a priority reranks the shortlist and writes the URL", async ({ page }) => {
@@ -297,7 +342,7 @@ test("Browse matches opens its matches on their first page", async ({ page }) =>
   await expect(page).not.toHaveURL(/page=/);
 });
 
-test("the Finder chip sits in the chips row above the result count, and its × glyph never wraps alone", async ({ page }) => {
+test("the Finder chip stays clear of the result count, and its × glyph never wraps alone", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?view=finder");
   await shortlist(page);
@@ -307,10 +352,10 @@ test("the Finder chip sits in the chips row above the result count, and its × g
     const chip = page.locator("#finder-roles-chip");
     const chipBox = await chip.boundingBox();
     const countBox = await page.locator("#result-count").boundingBox();
-    // Every active constraint is a chip in the row above the results
-    // (Phase 3 task 3), so the chip ends before the count begins.
+    // The count follows the chip in the compact toolbar and may wrap below it.
     await expect(page.locator("#filter-chips #finder-roles-chip")).toBeVisible();
-    expect(chipBox.y + chipBox.height).toBeLessThanOrEqual(countBox.y);
+    await expect(page.locator("#result-count")).toBeVisible();
+    expect(chipBox.x + chipBox.width <= countBox.x || chipBox.y + chipBox.height <= countBox.y).toBe(true);
     // A Range over the label text node reports one client rect per wrapped
     // line; the × marker sharing the last line's bottom edge means it wrapped
     // together with the label rather than landing alone on its own line.
@@ -395,9 +440,10 @@ test("priority row: choosing a job brings it into view, and choosing a priority 
     const place = () => page.evaluate(() => ({ scrollY: window.scrollY, rowTop: document.querySelector(".finder-priorities").getBoundingClientRect().top }));
     const before = await place();
     expect(before.scrollY, `${width} px: the page did scroll to the row`).toBeGreaterThan(0);
-    await page.locator('[data-finder-priority="developer"]').click();
+    await rankFinderBy(page, "developer");
     await expect(page).toHaveURL(/prefer=developer/);
     await expect(page.locator('[data-finder-priority="developer"]')).toHaveAttribute("aria-checked", "true");
+    if (width < 768) await expect(page.locator("#finder-rank")).toHaveValue("developer");
     const after = await place();
     expect(await page.evaluate(() => window.scrollRequests), `${width} px: a priority asks for no scroll`).toBe(0);
     expect(Math.abs(after.rowTop - before.rowTop), `${width} px: the row stays where it was`).toBeLessThanOrEqual(1);

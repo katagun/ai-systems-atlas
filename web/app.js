@@ -606,6 +606,7 @@ function ensureSortOptions(scope) {
 
 function syncLayoutButtons() {
   const layout = $("#layout-filter").value === "list" ? "list" : "cards";
+  $("#directory").classList.toggle("is-list-view", layout === "list");
   $$("[data-set-layout]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.setLayout === layout)));
 }
 
@@ -760,7 +761,7 @@ function syncResultsHint(scope) {
   const input = $("#results-search");
   const full = RESULT_VIEWS[scope].placeholder;
   const collection = AppCore.COLLECTIONS.find(entry => entry.id === scope);
-  input.placeholder = compactResults.matches ? `Search ${collection.short.toLowerCase()}` : full;
+  input.placeholder = compactResults.matches || wantsList() ? `Search ${collection.short.toLowerCase()}` : full;
   input.setAttribute("aria-description", full);
 }
 
@@ -770,8 +771,31 @@ function syncResultsBar(scope) {
   syncLayoutButtons();
 }
 
+// A single live announcement, even when the desktop field contains the
+// number and only the scope note needs to appear below it.
+function renderResultCount(selector, total, suffix, progress = "") {
+  const result = document.createElement("span");
+  result.className = "result-total";
+  result.textContent = total;
+  const separator = document.createElement("span");
+  separator.className = "count-divider";
+  separator.textContent = " · ";
+  const note = document.createElement("span");
+  note.className = "score-note";
+  note.textContent = suffix;
+  $(selector).replaceChildren(progress, result, separator, note);
+}
+
+// The sidebar counts matches before facets. Only suppress the active
+// number when it would repeat the total after filtering.
+function syncActiveMatchCount() {
+  const count = $(".scope-entry.is-active .scope-count");
+  if (count) count.toggleAttribute("data-repeats-total", isSearching() && Number(count.textContent) === state.resultCounts[state.directoryCollection]);
+}
+
 // "12 results" beside a search box while it holds a query.
 function setSearchCount(scope, count) {
+  syncActiveMatchCount();
   const selector = SCOPE_CONTROLS[scope]?.q;
   const input = selector && $(selector);
   const badge = input && input.parentElement.querySelector(".search-count");
@@ -884,7 +908,7 @@ function renderComparisonControls() {
   $("#comparison-open").disabled = records.length < 2;
   $("#comparison-status").textContent = state.comparison.limitReached
     ? "Four is the maximum. Remove an item before adding another."
-    : records.length === 1 ? "Choose at least one more item from this score profile." : "";
+    : records.length === 1 ? "Pick one more to compare" : "";
 }
 
 function toggleComparison(kind, id) {
@@ -1323,7 +1347,8 @@ function renderScopeStrip() {
   const familyRow = state.directoryCollection === "systems" ? renderFamilyRow() : "";
   strip.innerHTML = `<button type="button" class="scope-caption" data-scope-picker aria-expanded="false" aria-controls="collection-options"></button>
     <div class="scope-row" id="collection-options"><h2>Collections</h2>${entries}</div>
-    <div class="scope-context"><h2 class="scope-heading">${escapeHTML(scopeHeading())}</h2>${familyRow}</div>`;
+    <div class="scope-context"><h2 class="scope-heading">${escapeHTML(scopeHeading())}</h2>${familyRow}</div>
+    <button type="button" class="options-caption" data-scope-picker aria-expanded="false" aria-controls="results-options"></button>`;
   syncScopeStrip();
   if (focusKey) focusScopeControl(strip.querySelector(focusKey));
   syncStickyClearance();
@@ -1337,7 +1362,13 @@ function focusScopeControl(button) {
 
 function initScopePickers() {
   const strip = $("#scope-strip");
+  const options = $("#results-options");
   const close = () => strip.querySelector('[data-scope-picker][aria-expanded="true"]')?.setAttribute("aria-expanded", "false");
+  const dismiss = () => {
+    close();
+    strip.querySelector(".options-caption")?.focus({ preventScroll: true });
+  };
+  $("#options-done").addEventListener("click", dismiss);
   strip.addEventListener("click", event => {
     const picker = event.target.closest("[data-scope-picker]");
     if (!picker) return;
@@ -1345,18 +1376,20 @@ function initScopePickers() {
     close();
     if (expand) {
       picker.setAttribute("aria-expanded", "true");
-      const options = document.getElementById(picker.getAttribute("aria-controls"));
-      options.querySelector('[aria-pressed="true"]').focus();
+      const panel = document.getElementById(picker.getAttribute("aria-controls"));
+      panel.querySelector('label:not([hidden]) select, [aria-pressed="true"]').focus({ preventScroll: panel === options });
     }
   });
-  strip.addEventListener("keydown", event => {
+  document.addEventListener("keydown", event => {
     const open = strip.querySelector('[data-scope-picker][aria-expanded="true"]');
     if (open && event.key === "Escape") {
       close();
       open.focus();
     }
   });
-  const dismissOutside = event => { if (!strip.contains(event.target)) close(); };
+  const dismissOutside = event => {
+    if (!strip.contains(event.target) && !(options.contains(event.target) && mobileLayout.matches)) close();
+  };
   document.addEventListener("pointerdown", dismissOutside);
   document.addEventListener("focusin", dismissOutside);
   compactResults.addEventListener("change", () => {
@@ -1364,6 +1397,18 @@ function initScopePickers() {
     if (!strip.hidden) syncResultsHint(state.directoryCollection);
   });
   mobileLayout.addEventListener("change", close);
+}
+
+// The picker changes only the presentation of the existing controls. Their
+// values remain authoritative through searches, history and width changes.
+function syncOptionsCaption() {
+  const button = $(".options-caption");
+  if (!button) return;
+  const sort = $("#sort-label").hidden ? null : $("#sort-filter").selectedOptions[0];
+  const layout = wantsList() ? "List" : "Cards";
+  const order = { name: "Name", score: "Score", match: "Match", reviewed: "Review", release: "Release", stars: "Stars" };
+  button.textContent = sort ? `${order[sort.value] || sort.textContent} · ${layout}` : layout;
+  button.setAttribute("aria-label", sort ? `Sort by ${sort.textContent}, ${layout} layout` : `Change layout, ${layout}`);
 }
 
 function renderFamilyRow() {
@@ -1380,6 +1425,7 @@ function renderFamilyRow() {
 function syncScopeStrip() {
   const strip = $("#scope-strip");
   if (strip.hidden || !strip.firstElementChild) return;
+  syncOptionsCaption();
   const payloads = collectionPayloads();
   const searching = isSearching();
   const progress = $("#search-progress");
@@ -1407,10 +1453,11 @@ function syncScopeStrip() {
       const name = AppCore.COLLECTIONS.find(entry => entry.id === id).name;
       const caption = strip.querySelector(".scope-caption");
       caption.dataset.activeCollection = id;
-      caption.textContent = `${name} · ${count}`;
+      caption.textContent = name;
       caption.setAttribute("aria-label", `${name} ${count}${searching ? matchWord(count) : ""}, switch collection`);
     }
   }
+  syncActiveMatchCount();
   const families = AppCore.familyMatchCounts(matched, payloads);
   strip.querySelectorAll(".family-entry").forEach(button => {
     const family = button.dataset.familyEntry;
@@ -1419,7 +1466,7 @@ function syncScopeStrip() {
     if (button.classList.contains("is-active")) {
       const caption = strip.querySelector(".family-caption");
       const name = AppCore.FAMILY_SHORT_NAMES[family] || "All families";
-      caption.textContent = `${name} · ${count}`;
+      caption.textContent = name;
       caption.setAttribute("aria-label", `${name} ${count}, switch system family`);
     }
   });
@@ -1482,7 +1529,10 @@ function filterGroupsMarkup(scope, prefix, groups = railGroups(scope)) {
     const shown = expanded ? options : options.filter((option, index) => index < FILTER_SHOWN || option.value === chosen);
     const radio = (value, text) => `<label class="filter-option"><input type="radio" name="${prefix}-${escapeHTML(group.key)}" value="${escapeHTML(value)}"${value === chosen ? " checked" : ""}> <span>${escapeHTML(text)}</span>${value ? '<span class="filter-count"></span>' : ""}</label>`;
     const more = !expanded && options.length > shown.length ? `<button type="button" class="link-button filter-more" data-filter-more="${escapeHTML(group.key)}">Show all ${options.length}</button>` : "";
-    return `<fieldset class="filter-group" data-filter-group="${escapeHTML(group.key)}"><legend>${escapeHTML(group.name)}</legend>${radio("", "Any")}${shown.map(option => radio(option.value, option.textContent)).join("")}${more}</fieldset>`;
+    const fieldset = `<fieldset class="filter-group" data-filter-group="${escapeHTML(group.key)}"><legend${prefix === "sheet" ? ' class="visually-hidden"' : ""}>${escapeHTML(group.name)}</legend>${radio("", "Any")}${shown.map(option => radio(option.value, option.textContent)).join("")}${more}</fieldset>`;
+    return prefix === "sheet"
+      ? `<details><summary>${escapeHTML(group.name)}<span class="sheet-value"></span></summary>${fieldset}</details>`
+      : fieldset;
   }).join("");
 }
 
@@ -1497,7 +1547,15 @@ function renderFilterRail() {
   $("#filters-button").hidden = !hasGroups;
   $("#results-frame").classList.toggle("has-rail", hasGroups);
   $("#filter-rail .filter-groups").innerHTML = hasGroups ? filterGroupsMarkup(scope, "rail", groups) : "";
-  if ($("#filter-sheet").open) $("#filter-sheet .filter-groups").innerHTML = filterGroupsMarkup(scope, "sheet", groups);
+  const sheet = $("#filter-sheet .filter-groups");
+  if ($("#filter-sheet").open) {
+    const openKeys = new Set([...sheet.querySelectorAll("details[open] fieldset")].map(group => group.dataset.filterGroup));
+    sheet.innerHTML = filterGroupsMarkup(scope, "sheet", groups);
+    for (const group of sheet.querySelectorAll("fieldset")) group.parentElement.open = openKeys.has(group.dataset.filterGroup);
+  } else {
+    // A closed sheet can still contain controls for the previous collection.
+    sheet.replaceChildren();
+  }
   syncFilterRail();
 }
 
@@ -1511,6 +1569,7 @@ function syncFilterRail() {
   const heading = $(".scope-heading");
   const title = scopeHeading();
   if (heading && heading.textContent !== title) heading.textContent = title;
+  syncOptionsCaption();
   const groups = AppCore.FILTER_GROUPS[scope];
   const ctx = { labs: state.labMembership };
   const counts = AppCore.filterGroupCounts(railRecords(scope), values, groups, ctx);
@@ -1522,6 +1581,13 @@ function syncFilterRail() {
     for (const fieldset of container.querySelectorAll("[data-filter-group]")) {
       const key = fieldset.dataset.filterGroup;
       const chosen = values[key] ?? "";
+      const label = fieldset.closest("details")?.querySelector(".sheet-value");
+      if (label) {
+        const selection = $(SCOPE_CONTROLS[scope][key]).selectedOptions[0];
+        const defaultValue = AppCore.SCOPE_URL_PARAMS[scope][key] ?? "";
+        const finder = key === "role" && scope === "systems" && state.directoryRolesLabel;
+        label.textContent = chosen === defaultValue ? finder || "" : chosen ? selection?.textContent || chosen : "Any";
+      }
       for (const input of fieldset.querySelectorAll("input[type=radio]")) {
         const count = input.value ? counts[key]?.get(input.value) || 0 : null;
         const label = input.closest(".filter-option");
@@ -1547,7 +1613,7 @@ function renderFilterChips(scope, values) {
     if (chosen === (AppCore.SCOPE_URL_PARAMS[scope][group.key] ?? "")) return [];
     const option = [...$(SCOPE_CONTROLS[scope][group.key]).options].find(item => item.value === chosen);
     const text = chosen === "" ? "Any" : option?.textContent || chosen;
-    return [`<button type="button" class="filter-chip" data-chip-key="${escapeHTML(group.key)}">${escapeHTML(group.name)}: ${escapeHTML(text)}<span aria-hidden="true"> ×</span><span class="visually-hidden">, remove</span></button>`];
+    return [`<button type="button" class="filter-chip" data-chip-key="${escapeHTML(group.key)}"><span class="chip-label">${escapeHTML(group.name)}: </span>${escapeHTML(text)}<span aria-hidden="true"> ×</span><span class="visually-hidden">, remove</span></button>`];
   });
   const markup = chips.join("");
   if (markup !== chipMarkup) {
@@ -1570,7 +1636,8 @@ function renderFilterChips(scope, values) {
   clear.hidden = !chipped && !isSearching();
   clear.textContent = chipped || (scope === "systems" && $("#family-filter").value) ? "Clear filters" : "Clear search";
   const active = chips.length + (finder ? 1 : 0);
-  $("#filters-button .filters-count").textContent = active ? String(active) : "";
+  for (const label of $$(".filters-count")) label.textContent = active ? String(active) : "";
+  $("#sheet-clear").disabled = !active;
 }
 
 // Choosing in the rail or the sheet writes the hidden select and lets its
@@ -1581,17 +1648,31 @@ function chooseFilter(key, value) {
   control.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
-// The groups scroll, so the dialog would focus the container they scroll in,
-// which a screen reader cannot name. Focus goes instead to the first group's
-// chosen value, the one a reader changes first, or else its first value that
-// can be chosen (ruling R-T3-10).
+// Start at the group index. Opening a group puts its checked radio next in
+// the tab order without moving focus to an unnamed scrolling container.
 function openFilterSheet() {
   $("#filter-sheet .filter-groups").innerHTML = filterGroupsMarkup(state.directoryCollection, "sheet");
   syncFilterRail();
   syncFilterSheetButton({ announce: false });
   $("#filter-sheet").showModal();
-  const first = $("#filter-sheet [data-filter-group]");
-  (first?.querySelector("input:checked") || first?.querySelector("input:not(:disabled)"))?.focus();
+  $("#filter-sheet .filter-groups").scrollTop = 0;
+  $("#filter-sheet summary")?.focus({ preventScroll: true });
+}
+
+// Clear only the facets shown here. Keep the collection, family, sort,
+// query and layout, which have their own controls outside the sheet.
+function clearSheetFilters() {
+  const scope = state.directoryCollection;
+  for (const { key } of AppCore.FILTER_GROUPS[scope]) {
+    $(SCOPE_CONTROLS[scope][key]).value = AppCore.SCOPE_URL_PARAMS[scope][key] ?? "";
+  }
+  if (scope === "systems") {
+    state.directoryRoles = null;
+    state.directoryRolesLabel = null;
+  }
+  state.page[scope] = 1;
+  RESULT_VIEWS[scope].render();
+  $("#filter-sheet summary")?.focus();
 }
 
 // "Show N results", and the sheet's own status, which says the new count:
@@ -1615,18 +1696,15 @@ function syncStickyClearance() {
   const header = $(".site-header");
   if (!header) return;
   document.documentElement.style.setProperty("--header-height", `${header.getBoundingClientRect().height}px`);
-  const strip = $("#scope-strip");
-  document.documentElement.style.setProperty("--strip-height", `${strip && !strip.hidden ? strip.getBoundingClientRect().height : 0}px`);
+  document.documentElement.style.setProperty("--strip-height", `${stripHeight()}px`);
   const bar = $("#results-bar");
   document.documentElement.style.setProperty("--results-bar-height", `${bar && !bar.hidden ? bar.getBoundingClientRect().height : 0}px`);
-  // The chips row sticks under the bar, and the result row under the chips
-  // (#479, ruling R-T3-13), so a focused card or list row has to clear both
-  // too. Neither is part of stickyHeight: they are the top of the results,
-  // and counting them would scroll the results down by their own height.
-  const stuck = element => element && !element.hidden && element.getClientRects().length && getComputedStyle(element).position === "sticky" ? element.getBoundingClientRect().height : 0;
-  const chipsHeight = stuck($("#filter-chips"));
-  document.documentElement.style.setProperty("--chips-height", `${chipsHeight}px`);
-  document.documentElement.style.setProperty("--sticky-clearance", `${stickyHeight() + chipsHeight + stuck($(".collection-panel:not([hidden]) .result-row"))}px`);
+  const toolbar = stickyHeight();
+  document.documentElement.style.setProperty("--toolbar-height", `${toolbar}px`);
+  // Tab and fragment navigation also clear the table heading (List) or
+  // the active constraints (Cards) while the listing itself starts higher.
+  const pinned = stickyRowHeight($(".result-summary")) + stickyRowHeight($(".results-table thead"));
+  document.documentElement.style.setProperty("--sticky-clearance", `${toolbar + pinned}px`);
 }
 
 // The bottom's counterpart, which the rail ends above: how far up the
@@ -2376,7 +2454,8 @@ function renderAllDirectoryEntries() {
     labelOf: searchLabel,
   }, state.packs, state.robots, state.labs, state.specifications);
   state.resultCounts.all = entries.length;
-  $("#all-directory-result-count").textContent = `${widening ? "Loading more · " : partial ? "Partial results · " : ""}${entries.length} ${entries.length === 1 ? "entry" : "entries"} · Scores hidden across collections`;
+  const progress = widening ? "Loading more · " : partial ? "Partial results · " : "";
+  renderResultCount("#all-directory-result-count", `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`, "Scores hidden across collections", progress);
   setSearchCount("all", entries.length);
   renderJobHint("all", currentQuery());
   const paged = AppCore.paginate(entries, { page: state.page.all, pageSize: state.pageSize });
@@ -2478,8 +2557,8 @@ const COLLECTIONS = {
       const finderContext = state.directoryRoles ? " · Finder match" : "";
       const selectedProfile = state.taxonomy.score_profiles.find(profile => profile.family === family);
       const suffix = family
-        ? ` · ${scoreProfileName(selectedProfile?.id)}${finderContext}`
-        : " · Scores hidden across families";
+        ? `${scoreProfileName(selectedProfile?.id)}${finderContext}`
+        : "Scores hidden across families";
       for (const node of $$("[data-family-score]")) node.hidden = (node.dataset.familyScore === "ready") !== Boolean(family);
       const chip = $("#finder-roles-chip");
       chip.hidden = !state.directoryRolesLabel;
@@ -2505,7 +2584,7 @@ const COLLECTIONS = {
     open: id => openSpecification(id),
     context() {
       $("#specifications-kicker").textContent = `${state.specifications.length} reviewed specifications`;
-      return { suffix: " · Unscored", comparable: false };
+      return { suffix: "Unscored", comparable: false };
     },
     records: term => AppCore.filterSpecifications(state.specifications, {
       term,
@@ -2533,7 +2612,7 @@ const COLLECTIONS = {
     context() {
       const covered = home.summary.covered;
       $("#labs-kicker").textContent = `${state.labs.length} labs · developers of ${covered} of ${home.summary.reviewed} reviewed releases`;
-      return { suffix: " · Unscored", comparable: false };
+      return { suffix: "Unscored", comparable: false };
     },
     records: term => AppCore.filterLabs(state.labs, {
       term,
@@ -2560,7 +2639,7 @@ const COLLECTIONS = {
     empty: "No inference services match these filters.",
     open: id => openInferenceService(id),
     context: () => ({
-      suffix: ` · ${state.taxonomy.inference_service_score_profile.name}`,
+      suffix: `${state.taxonomy.inference_service_score_profile.name}`,
       comparable: true,
     }),
     records: term => AppCore.filterInferenceServices(state.inferenceServices, {
@@ -2588,7 +2667,7 @@ const COLLECTIONS = {
     empty: "No local runtimes match these filters.",
     open: id => openLocalRuntime(id),
     context: () => ({
-      suffix: ` · ${state.taxonomy.local_runtime_score_profile.name}`,
+      suffix: `${state.taxonomy.local_runtime_score_profile.name}`,
       comparable: true,
     }),
     records: term => AppCore.filterLocalRuntimes(state.localRuntimes, {
@@ -2617,7 +2696,7 @@ const COLLECTIONS = {
     open: id => openModel(id),
     context() {
       $("#models-kicker").textContent = AppCore.modelsKickerText(state.modelSourceCount, state.reviewedModelCount, state.modelUnlistedCount);
-      return { suffix: ` · ${state.reviewedModelCount} Atlas reviewed; source imports are unscored`, comparable: true };
+      return { suffix: `${state.reviewedModelCount} Atlas reviewed; source imports are unscored`, comparable: true };
     },
     records: term => AppCore.filterModels(state.models, {
       term,
@@ -2648,7 +2727,7 @@ const COLLECTIONS = {
     noun: ["robot", "robots"],
     empty: "No robots match these filters.",
     open: id => openRobot(id),
-    context: () => ({ suffix: " · Unscored", comparable: false }),
+    context: () => ({ suffix: "Unscored", comparable: false }),
     records: term => AppCore.filterRobots(state.robots, {
       term,
       searchIndex: searchIndexes.robots,
@@ -2670,7 +2749,7 @@ function renderCollection(name) {
   const records = collection.records(currentQuery());
   state.resultCounts[name] = records.length;
   const noun = collection.noun[records.length === 1 ? 0 : 1];
-  $(collection.resultCount).textContent = `${records.length} ${noun}${context.suffix}`;
+  renderResultCount(collection.resultCount, `${records.length} ${noun}`, context.suffix);
   setSearchCount(name, records.length);
   renderJobHint(name, currentQuery());
   const paged = AppCore.paginate(records, { page: state.page[collection.pageKey], pageSize: state.pageSize });
@@ -3083,13 +3162,19 @@ function bindComparisonButtons(root) {
 }
 
 const finderDetailAwaited = new Set();
+const FINDER_SHORTLIST_SIZE = 3;
 
-// How much sticks to the top of the viewport: the header, and in results
-// the strip and the results bar. Each counts only while it is sticky; a
-// hidden one measures no height.
+function stickyRowHeight(element) {
+  return element && getComputedStyle(element).position === "sticky" ? element.getBoundingClientRect().height : 0;
+}
+
+// On wide lists the collection strip and toolbar share a single grid row.
+function stripHeight() {
+  return !compactResults.matches && $("#directory").classList.contains("is-list-view") ? 0 : stickyRowHeight($("#scope-strip"));
+}
+
 function stickyHeight() {
-  const sticky = element => element && !element.hidden && getComputedStyle(element).position === "sticky" ? element.getBoundingClientRect().height : 0;
-  return sticky($(".site-header")) + sticky($("#scope-strip")) + sticky($("#results-bar"));
+  return stickyRowHeight($(".site-header")) + stripHeight() + stickyRowHeight($("#results-bar"));
 }
 
 // The sticky height plus the reading margin a scroll correction leaves beneath
@@ -3173,12 +3258,11 @@ function writeFinderURL({ push = false } = {}) {
 function revealFinderPriorities({ fromTop = false } = {}) {
   const row = $(".finder-priorities");
   if (!row || !$("#finder").classList.contains("is-active")) return;
-  const offset = row.getBoundingClientRect().top + window.scrollY;
+  const offset = $(".finder-result-heading").getBoundingClientRect().top + window.scrollY;
   const top = offset - (fromTop ? 0 : window.scrollY);
   const bar = $("#mobile-nav");
   const screenBottom = bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().top : window.innerHeight;
-  const heading = $(".finder-result-heading");
-  const end = (heading || row).getBoundingClientRect().bottom + (fromTop ? window.scrollY : 0);
+  const end = row.getBoundingClientRect().bottom + (fromTop ? window.scrollY : 0);
   if (top >= stickyHeight() && end <= screenBottom) return;
   window.scrollTo({ top: offset - headerClearance(), behavior: "instant" });
 }
@@ -3219,12 +3303,29 @@ function renderFinderGroups() {
 // eligibility filter (docs/TAXONOMY.md "Guided finder"), so it reads as a row
 // of toggles beside the shortlist rather than a question that gates it.
 function renderFinderPriorities() {
-  const { direction, goal, priority } = state.finder;
-  if (!goal) return "";
-  return `<div class="finder-priorities" role="radiogroup" aria-label="What matters most">
-    <span class="finder-priorities-label">Rank by</span>
-    ${AppCore.FINDER_PRIORITIES[direction].map(item => `<button type="button" class="door-job finder-priority" role="radio" tabindex="${priority === item.id ? 0 : -1}" aria-checked="${priority === item.id}" data-finder-priority="${escapeHTML(item.id)}" title="${escapeHTML(item.description)}">${escapeHTML(item.label)}</button>`).join("")}
+  const { direction, priority } = state.finder;
+  const options = AppCore.FINDER_PRIORITIES[direction];
+  return `<div class="finder-priorities">
+    <span class="finder-priorities-label" id="finder-rank-label">Rank by</span>
+    <div class="finder-radios" role="radiogroup" aria-labelledby="finder-rank-label">
+      ${options.map(item => `<button type="button" class="finder-priority" role="radio" tabindex="${priority === item.id ? 0 : -1}" aria-checked="${priority === item.id}" data-finder-priority="${escapeHTML(item.id)}" title="${escapeHTML(item.description)}">${escapeHTML(item.label)}</button>`).join("")}
+    </div>
+    <select id="finder-rank" aria-labelledby="finder-rank-label">
+      ${options.map(item => `<option value="${escapeHTML(item.id)}"${priority === item.id ? " selected" : ""} title="${escapeHTML(item.description)}">${escapeHTML(item.label)}</option>`).join("")}
+    </select>
   </div>`;
+}
+
+function focusFinderPriority() {
+  const picker = $("#finder-rank");
+  const active = picker?.getClientRects().length ? picker : $('.finder-priority[aria-checked="true"]');
+  active?.focus({ preventScroll: true });
+}
+
+function chooseFinderPriority(priority) {
+  state.finder.priority = priority;
+  renderFinder();
+  writeFinderURL({ push: true });
 }
 
 function renderFinderStatus() {
@@ -3275,13 +3376,23 @@ function restoreFinderFromURL(params, { reveal = false } = {}) {
 }
 
 function renderFinder() {
-  const restorePriority = document.activeElement?.matches("[data-finder-priority]");
-  $("#finder-content").innerHTML = renderFinderGroups() + (state.finder.goal ? renderFinderPriorities() + renderFinderShortlist() : "");
+  const restorePriority = document.activeElement?.matches("[data-finder-priority], #finder-rank");
+  $("#finder-content").innerHTML = renderFinderGroups() + (state.finder.goal ? renderFinderShortlist() : "");
   renderFinderStatus();
-  if (restorePriority) $('.finder-priority[aria-checked="true"]')?.focus({ preventScroll: true });
+  if (restorePriority) focusFinderPriority();
 }
 
 function renderFinderShortlist() {
+  const { direction, goal, priority } = state.finder;
+  const entry = finderGoalEntry(goal, direction);
+  const ranking = AppCore.FINDER_PRIORITIES[direction].find(item => item.id === priority);
+  const count = Math.min(entry.eligible, FINDER_SHORTLIST_SIZE);
+  const heading = `<div class="finder-result-heading">
+    <p class="eyebrow">Finder / Your shortlist</p>
+    <h2>${escapeHTML(entry.label)}</h2>
+    <p>${count} of ${entry.eligible} active ${entry.eligible === 1 ? "record" : "records"}<span class="visually-hidden">, ranked for “${escapeHTML(ranking.label)}”.</span></p>
+    <button class="ghost-button" data-finder-directory>Browse matches →</button>
+  </div>${renderFinderPriorities()}`;
   // Ranking needs each candidate's full score, which boot does not carry, so
   // the fetches start as soon as the goal is chosen and the shortlist waits
   // for them rather than ranking on an overall alone.
@@ -3291,9 +3402,9 @@ function renderFinderShortlist() {
     pending.then(() => {
       if (state.finder.goal === chosen) renderFinder();
     });
-    return `<div class="finder-result-heading"><div><p class="eyebrow">Your shortlist</p><h2>Reading the reviewed scores…</h2><p>Ranking these matches needs the full score for each candidate.</p></div></div>`;
+    return `${heading}<div class="finder-loading" role="status"><h3>Reading the reviewed scores…</h3><p>Ranking these matches needs the full score for each candidate.</p></div>`;
   }
-  return renderFinderResults();
+  return `${heading}${renderFinderResults()}<p class="finder-disclaimer">${escapeHTML(entry.description)} Check each match against your own workload.</p>`;
 }
 
 function renderJobHint(scope, term) {
@@ -3503,39 +3614,50 @@ function recommendedFinderRecords() {
       return { project, match, reasons: AppCore.recommendationReasons(project, priority, taxonomyName) };
     })
     .sort((a, b) => b.match - a.match || b.project.score.overall - a.project.score.overall || a.project.name.localeCompare(b.project.name))
-    .slice(0, 3);
+    .slice(0, FINDER_SHORTLIST_SIZE);
+}
+
+function finderTerms(record, kind) {
+  if (kind === "inference") return `<span class="source-badge">${escapeHTML(record.operator)}</span><span class="license-badge">${escapeHTML(record.terms.label)}</span>`;
+  const badge = kind === "runtime" ? record.maintainer : sourceModelName(record.source_model);
+  const terms = record.licenses.map(license => `<span class="license-badge" title="${escapeHTML(licenseName(license))}">${escapeHTML(license)}</span>`);
+  const labels = terms.length > 1
+    ? `<details class="finder-terms"><summary class="license-badge">${terms.length} terms</summary>${terms.join("")}</details>`
+    : terms.join("");
+  return `<span class="source-badge">${escapeHTML(badge)}</span>${labels}${kind === "system" ? evidenceReviewLabel(record) : ""}`;
+}
+
+function finderResult({ project, reasons }, index, shared) {
+  const kind = AppCore.FINDER_DETAIL_KINDS[state.finder.direction] || "system";
+  const attribute = kind === "system" ? "data-finder-project" : `data-finder-${kind}`;
+  const profile = kind === "system" ? project.score_profile : project.score_profile.replace("_", "-");
+  // The first reason always names the role, runtime type or service type.
+  const distinct = reasons.slice(1).filter(reason => !shared.includes(reason));
+  return `<article class="finder-result ${escapeHTML(project.system_family || state.finder.direction)}">
+    <div class="finder-result-top">${cardMark(project)}
+      <div><p class="family-label">${escapeHTML(reasons[0])}</p><h3>${escapeHTML(project.name)}</h3></div>
+      <span class="finder-rank">0${index + 1}</span>
+    </div>
+    <div class="license-row">${finderTerms(project, kind)}</div>
+    <div>
+      <p class="finder-description">${escapeHTML(project.description)}</p>
+      ${distinct.length ? `<div class="finder-why"><strong>Why it matches</strong>${distinct.map(reason => `<span>${escapeHTML(reason)}</span>`).join("")}</div>` : ""}
+    </div>
+    <p class="finder-tradeoff"><strong>Watch for:</strong> ${detailText(kind === "system" ? project.weaknesses?.[0] : project.tradeoffs?.[0])}</p>
+    ${badgeRow(AppCore.cardBadges(kind, project))}
+    <div class="finder-result-footer"><span>${footerFacts(`${escapeHTML(project.score.overall)} / 10 ${escapeHTML(profile)} score`, starCount(project))}</span>${detailsButton(attribute, project.id, project.name)}</div>
+  </article>`;
 }
 
 function renderFinderResults() {
-  const { direction, goal, priority } = state.finder;
-  const goalConfig = AppCore.FINDER_GOALS[direction].find(item => item.id === goal);
-  const priorityConfig = AppCore.FINDER_PRIORITIES[direction].find(item => item.id === priority);
   const results = recommendedFinderRecords();
-  const eligible = finderGoalEntry(goal, direction)?.eligible ?? 0;
-  const isInference = direction === "inference_service";
-  const isRuntime = direction === "local_runtime";
-  const classificationLabel = record => isInference ? taxonomyName("inference_service_types", record.service_type)
-    : isRuntime ? taxonomyName("local_runtime_types", record.runtime_type)
-    : roleName(record.primary_role);
-  const identityRow = record => {
-    if (isInference) return `<span class="source-badge">${escapeHTML(record.operator)}</span><span class="license-badge">${escapeHTML(record.terms.label)}</span>`;
-    const badge = isRuntime ? record.maintainer : sourceModelName(record.source_model);
-    return `<span class="source-badge">${escapeHTML(badge)}</span>${record.licenses.map(license => `<span class="license-badge" title="${escapeHTML(licenseName(license))}">${escapeHTML(license)}</span>`).join("")}${isRuntime ? "" : evidenceReviewLabel(record)}`;
-  };
-  const detailAttribute = isInference ? "data-finder-inference" : isRuntime ? "data-finder-runtime" : "data-finder-project";
-  const profileLabel = isInference ? "inference-service" : isRuntime ? "local-runtime" : "";
-  return `<div class="finder-result-heading"><div><p class="eyebrow">Your shortlist</p><h2>${escapeHTML(goalConfig.label)}</h2><p>${results.length} of ${eligible} active ${eligible === 1 ? "record" : "records"}, ranked for “${escapeHTML(priorityConfig.label)}”. ${escapeHTML(goalConfig.description)}</p></div><button class="primary-button" data-finder-directory>Browse matches →</button></div>
-    <div class="finder-results">${results.map(({ project, reasons }, index) => `<article class="finder-result ${escapeHTML(project.system_family || direction)}">
-      <div class="finder-result-top">${cardMark(project)}<div class="finder-rank">0${index + 1}</div></div>
-      <div><p class="family-label">${escapeHTML(classificationLabel(project))}</p><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p>
-        <div class="license-row">${identityRow(project)}</div>
-      </div>
-      <div class="finder-why"><strong>Why it surfaced</strong><div class="tags">${reasons.map(reason => `<span>${escapeHTML(reason)}</span>`).join("")}</div></div>
-      <p class="finder-tradeoff"><strong>Watch for:</strong> ${detailText(isInference || isRuntime ? project.tradeoffs?.[0] : project.weaknesses?.[0])}</p>
-      ${badgeRow(AppCore.cardBadges(isInference ? "inference" : isRuntime ? "runtime" : "system", project))}
-      <div class="finder-result-footer"><span>${footerFacts(`${escapeHTML(project.score.overall)} / 10 ${escapeHTML(profileLabel || project.score_profile)} score`, starCount(project))}</span>${detailsButton(detailAttribute, project.id, project.name)}</div>
-    </article>`).join("")}</div>
-    <p class="finder-disclaimer">A curated starting point—not a benchmark of your workload.</p>`;
+  // Different orders can describe the same traits. Only summarize what is
+  // present on every card, and never present a missing score as a match.
+  const shared = results.length > 1
+    ? results[0].reasons.slice(1).filter(reason => !reason.includes("—/10") && results.every(item => item.reasons.includes(reason)))
+    : [];
+  const common = shared.length ? `<div class="finder-why finder-shared"><strong>Shared by all</strong>${shared.map(reason => `<span>${escapeHTML(reason)}</span>`).join("")}</div>` : "";
+  return `${common}<div class="finder-results">${results.map((result, index) => finderResult(result, index, shared)).join("")}</div>`;
 }
 
 // Each branch lands on the first page of its matches: a page kept from
@@ -4322,9 +4444,60 @@ const RECORD_DIALOGS = {
   },
 };
 
+// Derive the menu from the visible headings. Lazy details can insert sections
+// between paints, so keep the reader's place by heading rather than position.
+function recordSections(body) {
+  const menu = $("#record-sections");
+  const nav = $("nav", menu);
+  const headings = $$(".detail-block h3", body);
+  const active = document.activeElement;
+  const buttons = headings.map(heading => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    button.addEventListener("click", () => {
+      menu.open = false;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "start" });
+    });
+    return button;
+  });
+  const focused = nav.contains(active) && buttons.find(button => button.textContent === active.textContent);
+  nav.replaceChildren(...buttons);
+  if (focused) focused.focus();
+}
+
+function bindRecordSections() {
+  const menu = $("#record-sections");
+  const dialog = $("#record-dialog");
+  const dismiss = event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  };
+  dialog.addEventListener("focusin", dismiss);
+  dialog.addEventListener("click", dismiss);
+  dialog.addEventListener("cancel", event => {
+    if (!menu.open) return;
+    event.preventDefault();
+    menu.open = false;
+    $("summary", menu).focus();
+  });
+}
+
 function paintRecordDialog(dialog, record) {
   // Keep the dialog controls and their keyboard focus when detail arrives.
-  $(dialog.content).querySelector(".dialog-body").innerHTML = dialog.markup(record);
+  const body = $(".dialog-body", $(dialog.content));
+  const active = document.activeElement;
+  body.innerHTML = dialog.markup(record);
+  recordSections(body);
+  if (active.matches(".detail-block h3")) {
+    const heading = $$(".detail-block h3", body).find(item => item.textContent === active.textContent);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "nearest" });
+    }
+  }
   dialog.afterRender?.();
 }
 
@@ -4337,6 +4510,7 @@ function openRecordDialog(kind, id) {
   content.querySelector("h1").textContent = record.name;
   content.querySelector("[data-copy-record-link]").hidden = Boolean(record.review_status && !isReviewedModel(record));
   content.querySelector("[data-record-link-status]").textContent = "";
+  $("#record-sections").open = false;
   paintRecordDialog(dialog, record);
   showRecordDialog(dialog.dialog, kind, id);
   content.querySelector(".dialog-body").scrollTop = 0;
@@ -4576,10 +4750,9 @@ async function copyRecordLink(button) {
   }
 }
 
-// A score cell reads "8 / 10", or nothing at all when that dimension has not
-// arrived: returning null hands the cell to comparisonTable's own "—" fallback,
-// which a template literal would have stringified into "undefined / 10".
-const scoreCell = value => value == null ? null : `${value} / 10`;
+// Only numeric scores get a scale. Unknown dimensions use the same dash as
+// other missing details, never a zero-length score.
+const scoreCell = value => Number.isFinite(value) ? { score: value } : null;
 // The same for a list a detail file carries: absent and empty both become "—",
 // so a degraded table reads consistently rather than mixing blanks and dashes.
 const listCell = values => (values || []).join(" • ") || null;
@@ -4595,21 +4768,43 @@ function trustComparisonCell(service, name) {
 }
 
 // Preserve the hover note and let touch and keyboard users read it in place.
-// Narrow screens repeat the column name immediately above each value.
+// Narrow screens repeat the column name when more than two records wrap.
 function comparisonCell(value, record) {
   const attrs = `role="cell" data-choice="${escapeHTML(record.name)}"`;
+  if (value?.score != null) {
+    return `<td ${attrs} class="comparison-score">${escapeHTML(value.score)}<small> / 10</small><span aria-hidden="true" style="--score: ${value.score * 10}%"></span></td>`;
+  }
   if (value && typeof value === "object") {
     return `<td ${attrs} title="${escapeHTML(value.title)}"><button type="button" class="trust-note" aria-expanded="false">${escapeHTML(value.text)}</button><span></span></td>`;
   }
   return `<td ${attrs}>${escapeHTML(value ?? "—")}</td>`;
 }
 
+function comparisonDimensions(profile, records) {
+  return profile.dimensions.map(({ id, weight }) => [
+    label(id), records.map(item => scoreCell(item.score[id])), weight,
+  ]);
+}
+
+function comparisonRow([name, values, weight], records) {
+  // Trust notes include their dated evidence. Equal statuses with different
+  // notes must still let the reader examine each operator's documentation.
+  const same = new Set(values.map(value => JSON.stringify(value))).size === 1;
+  const percentage = weight == null ? "" : ` <small><span>· </span>${Math.round(weight * 100)}%</small>`;
+  const cells = values.map((value, index) => comparisonCell(value, records[index])).join("");
+  return `<tr role="row"${same ? ' class="same-factor"' : ""}><th scope="row" role="rowheader">${escapeHTML(name)}${percentage}</th>${cells}</tr>`;
+}
+
 function comparisonTable(records, rows) {
   // Explicit roles retain table semantics when phone rows use a CSS grid.
-  return `<div class="comparison-table-wrap"><table class="comparison-table" role="table" aria-labelledby="comparison-title">
+  return `<div class="comparison-mode" role="radiogroup" aria-label="Comparison rows">
+      <label><input type="radio" name="comparison-mode" checked>All factors</label>
+      <label><input type="radio" name="comparison-mode" id="differences-only">Differences only</label>
+    </div>
+    <div class="comparison-table-wrap"><table class="comparison-table${records.length > 2 ? " comparison-many" : ""}" role="table" aria-labelledby="comparison-title">
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Decision factor</th>${records.map(record => `<th scope="col" role="columnheader"><strong>${cardMark(record, state.comparison.kind)}${escapeHTML(record.name)}</strong></th>`).join("")}</tr></thead>
-    <tbody role="rowgroup">${rows.map(([name, values]) => `<tr role="row"><th scope="row" role="rowheader">${escapeHTML(name)}</th>${values.map((value, index) => comparisonCell(value, records[index])).join("")}</tr>`).join("")}</tbody>
-  </table></div>`;
+    <tbody role="rowgroup">${rows.map(row => comparisonRow(row, records)).join("")}</tbody>
+  </table><p class="comparison-empty" role="status">No differences in these factors.</p></div>`;
 }
 
 // Every row below a comparison's overall score reads a detail field, and a
@@ -4664,10 +4859,7 @@ function openComparison() {
       ["Source model", records.map(item => sourceModelName(item.source_model))],
       ["Local-first", records.map(item => item.local_first ? "Yes" : "No")],
       ["Primary role", records.map(item => roleName(item.primary_role))],
-      ...profile.dimensions.map(dimension => [
-        `${label(dimension.id)} · ${Math.round(dimension.weight * 100)}%`,
-        records.map(item => scoreCell(item.score[dimension.id])),
-      ]),
+      ...comparisonDimensions(profile, records),
       ["Licenses / terms", records.map(item => item.licenses.map(value => `${value} — ${licenseName(value)}`).join(" · "))],
       ["Deployment", records.map(item => item.deployment.map(value => taxonomyName("deployment_modes", value)).join(" · "))],
       ["Architecture", records.map(item => item.architectures.map(architectureName).join(" · "))],
@@ -4683,10 +4875,7 @@ function openComparison() {
       ["Overall score", records.map(item => scoreCell(item.score.overall))],
       ["Developer", records.map(item => item.developer)],
       ["Model type", records.map(item => taxonomyName("model_types", item.model_type))],
-      ...profile.dimensions.map(dimension => [
-        `${label(dimension.id)} · ${Math.round(dimension.weight * 100)}%`,
-        records.map(item => scoreCell(item.score[dimension.id])),
-      ]),
+      ...comparisonDimensions(profile, records),
       ["Distribution", records.map(item => traitNames("model_distribution_modes", item.distribution_modes) || null)],
       ["Input modalities", records.map(item => traitNames("model_modalities", item.source_metadata?.modalities?.input) || null)],
       ["Output modalities", records.map(item => traitNames("model_modalities", item.source_metadata?.modalities?.output) || null)],
@@ -4711,10 +4900,7 @@ function openComparison() {
       ["Overall score", records.map(item => scoreCell(item.score.overall))],
       ["Maintainer", records.map(item => item.maintainer)],
       ["Runtime type", records.map(item => taxonomyName("local_runtime_types", item.runtime_type))],
-      ...profile.dimensions.map(dimension => [
-        `${label(dimension.id)} · ${Math.round(dimension.weight * 100)}%`,
-        records.map(item => scoreCell(item.score[dimension.id])),
-      ]),
+      ...comparisonDimensions(profile, records),
       ["Accelerators", records.map(item => item.accelerators.map(value => taxonomyName("runtime_accelerators", value)).join(" · "))],
       ["Model formats", records.map(item => item.model_formats.map(value => taxonomyName("runtime_model_formats", value)).join(" · "))],
       ["Serving", records.map(item => item.serving_modes.map(value => taxonomyName("runtime_serving_modes", value)).join(" · "))],
@@ -4736,10 +4922,7 @@ function openComparison() {
       ["Overall score", records.map(item => scoreCell(item.score.overall))],
       ["Operator", records.map(item => item.operator)],
       ["Service type", records.map(item => taxonomyName("inference_service_types", item.service_type))],
-      ...profile.dimensions.map(dimension => [
-        `${label(dimension.id)} · ${Math.round(dimension.weight * 100)}%`,
-        records.map(item => scoreCell(item.score[dimension.id])),
-      ]),
+      ...comparisonDimensions(profile, records),
       ["Delivery", records.map(item => item.delivery_modes.map(value => taxonomyName("inference_delivery_modes", value)).join(" · "))],
       ["Model sources", records.map(item => item.model_sources.map(value => taxonomyName("inference_model_sources", value)).join(" · "))],
       ["API styles", records.map(item => item.api_styles.map(value => taxonomyName("inference_api_styles", value)).join(" · "))],
@@ -4811,7 +4994,7 @@ function activateView(id, { focusTarget } = {}) {
   if (COMPARISON_VIEWS.includes(id) && state.comparison.ids.length && !comparisonFitsView) {
     clearComparison();
   }
-  $$(".tab[data-tab]").forEach(item => {
+  $$(".tab[data-tab], [data-browse-roles]").forEach(item => {
     const active = item.dataset.tab === id;
     item.classList.toggle("is-active", active);
     if (active) item.setAttribute("aria-current", "page");
@@ -4961,17 +5144,15 @@ function bindEvents() {
   });
   syncStickyClearance();
   window.addEventListener("resize", syncStickyClearance);
-  // Each overlay changes size as it opens, closes, or wraps its text.
-  // The chips row and the result row stick under the bar, and each changes
-  // height as chips come and go, so the sticky offsets follow them.
+  // The summary and toolbar can wrap. The grid changes when a table
+  // replaces the cards, or when its headings resize.
   const stickyRows = new ResizeObserver(() => syncStickyClearance());
-  ["#scope-strip", "#results-bar", "#filter-chips", ".collection-panel .result-row"].forEach(selector => stickyRows.observe($(selector)));
+  ["#scope-strip", "#results-bar", ".result-summary", ".collection-panel .project-grid"].forEach(selector => stickyRows.observe($(selector)));
   initScopePickers();
   $("#scope-info").addEventListener("click", event => {
     const button = event.currentTarget;
     const expand = button.getAttribute("aria-expanded") === "false";
     button.setAttribute("aria-expanded", String(expand));
-    // The count stays pinned while scrolling, but the note is in the flow.
     if (expand) $("#scope-notes").scrollIntoView({ block: "nearest" });
   });
   const bottomOverlays = new ResizeObserver(syncBottomClearance);
@@ -5113,6 +5294,7 @@ function bindEvents() {
   $("#layout-filter").addEventListener("input", () => {
     layoutValue[state.directoryCollection] = $("#layout-filter").value;
     syncLayoutButtons();
+    syncResultsHint(state.directoryCollection);
     RESULT_VIEWS[state.directoryCollection].render();
   });
   $$("[data-set-layout]").forEach(button => button.addEventListener("click", () => {
@@ -5150,10 +5332,17 @@ function bindEvents() {
     resetCollection(state.directoryCollection);
     $(RESULT_VIEWS[state.directoryCollection].count).focus();
   });
+  // At the footer the rail stops sticking before the collection menu.
+  // Bring it back below that menu if Tab would land behind it.
+  $("#filter-rail").addEventListener("focusin", event => {
+    const overlap = $(".scope-row").getBoundingClientRect().bottom - event.currentTarget.getBoundingClientRect().top;
+    if (overlap > 0) window.scrollBy({ top: -Math.ceil(overlap), behavior: "instant" });
+  });
   // The rail sits before the results, a tab stop per group, so its first
   // stop skips to the result count, which every collection lets take focus.
   $("#skip-to-results").addEventListener("click", () => $(RESULT_VIEWS[state.directoryCollection].count).focus());
   $("#filters-button").addEventListener("click", openFilterSheet);
+  $("#sheet-clear").addEventListener("click", clearSheetFilters);
   $("#filter-sheet-done").addEventListener("click", () => $("#filter-sheet").close());
   $("#filter-sheet").addEventListener("close", () => $("#filters-button").focus());
   $("#finder-roles-chip").addEventListener("click", () => {
@@ -5165,6 +5354,9 @@ function bindEvents() {
     // The chip removes itself, so keyboard and screen-reader focus would
     // otherwise fall off the page; land it on the count the chip affected.
     $("#result-count").focus();
+  });
+  $("#finder-content").addEventListener("change", event => {
+    if (event.target.id === "finder-rank") chooseFinderPriority(event.target.value);
   });
   $("#finder-content").addEventListener("keydown", event => {
     if (!event.target.matches("[data-finder-priority]")) return;
@@ -5180,15 +5372,13 @@ function bindEvents() {
       if (chooseFinderGoal(goalButton.dataset.finderGoal, goalButton.dataset.finderDir)) {
         writeFinderURL({ push: true });
         revealFinderPriorities();
-        if (!event.detail) $('.finder-priority[aria-checked="true"]').focus({ preventScroll: true });
+        if (!event.detail) focusFinderPriority();
       }
       return;
     }
     const priorityButton = event.target.closest("[data-finder-priority]");
     if (priorityButton) {
-      state.finder.priority = priorityButton.dataset.finderPriority;
-      renderFinder();
-      writeFinderURL({ push: true });
+      chooseFinderPriority(priorityButton.dataset.finderPriority);
       return;
     }
     const projectButton = event.target.closest("[data-finder-project]");
@@ -5208,6 +5398,7 @@ function bindEvents() {
     }
     if (event.target.closest("[data-finder-directory]")) applyFinderToDirectory();
   });
+  bindRecordSections();
   $("#record-dialog .dialog-close").addEventListener("click", () => $("#record-dialog").close());
   $("#record-dialog").addEventListener("click", event => { if (event.target === $("#record-dialog")) $("#record-dialog").close(); });
   RECORD_DIALOG_SELECTORS.forEach(selector => $(selector).addEventListener("close", clearRecordURL));

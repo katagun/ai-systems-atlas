@@ -71,6 +71,7 @@ async function setFilter(page, scope, key, value) {
   if (!onRail) await page.locator("#filters-button").click();
   const container = onRail ? rail : page.locator("#filter-sheet");
   const group = container.locator(`[data-filter-group="${key}"]`);
+  if (!onRail) await group.locator("..").locator("summary").click();
   const more = group.locator("[data-filter-more]");
   if (await more.isVisible()) await more.click();
   await group.locator(`input[type="radio"][value="${value}"]`).check();
