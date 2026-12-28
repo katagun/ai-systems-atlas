@@ -45,15 +45,19 @@
     cy: "🇨🇾",
     de: "🇩🇪",
     dk: "🇩🇰",
+    ee: "🇪🇪",
     es: "🇪🇸",
     fr: "🇫🇷",
     gb: "🇬🇧",
     il: "🇮🇱",
     in: "🇮🇳",
+    it: "🇮🇹",
     jp: "🇯🇵",
     kr: "🇰🇷",
     kz: "🇰🇿",
     lt: "🇱🇹",
+    my: "🇲🇾",
+    pl: "🇵🇱",
     ro: "🇷🇴",
     sa: "🇸🇦",
     sg: "🇸🇬",
@@ -844,7 +848,7 @@
         return words[key];
       };
       index = Object.fromEntries(Object.entries(entries).map(([id, text]) => {
-        // Adjacent capitalized codes stand for words separated by one space.
+        // A code can follow another code or the last letter of a literal.
         // Restore the boundary before expanding so literal words stay intact.
         if (packed) {
           const spaced = text.replace(/([a-zA-Z])(?=[A-Z])/g, "$1 ");

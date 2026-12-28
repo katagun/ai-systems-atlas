@@ -285,6 +285,15 @@ class WebPayloadTests(unittest.TestCase):
         linked = [item["source_id"] for item in payload["models"] if item["source_id"]]
         self.assertEqual(len(linked), len(set(linked)))
 
+    def test_compressed_model_rows_preserve_ties_in_name_order(self) -> None:
+        def display_order(rows: list[dict]) -> list[str]:
+            return [row["id"] for row in sorted(rows, key=lambda row: row["name"])]
+
+        boot = json.loads(self.payloads["app/models.json"])["models"]
+        self.assertEqual(
+            display_order(model_records(self.catalog)), display_order(boot)
+        )
+
     def _catalog_with(self, reviewed: list[dict], rows: list[dict]) -> dict:
         return {
             "models.json": {"models": reviewed},
