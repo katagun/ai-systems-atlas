@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gather pinned, verifiable evidence for queued candidates.
 
-This script makes no editorial judgment. It fetches and records; a human, or a
-routine acting under docs/adr/024, decides what the evidence means.
+This script fetches and records sources. The triage routine interprets them
+under ADR 024. Catalog decisions require separate review.
 """
 
 from __future__ import annotations
@@ -449,7 +449,7 @@ def recheck_candidates(
     """Re-fetch this run's cited documents and confirm they still hash to what was recorded.
 
     Scoped to blocks this run introduced or changed. A block already on the reference
-    describes a document as a human accepted it; re-verifying it would turn ordinary
+    describes a document as it stood at review. Re-verifying it would turn ordinary
     upstream drift — a README edited afterwards — into a guard failure no run can clear.
     """
     problems: list[str] = []

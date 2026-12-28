@@ -245,7 +245,7 @@ class RecheckTests(unittest.TestCase):
         }
 
     def test_a_block_identical_to_the_baseline_is_not_refetched(self) -> None:
-        """An accepted block describes a document as it stood when a human accepted it."""
+        """An accepted block describes a document as it stood at review."""
         queue = self.triaged(harness.content_hash("MIT"))
         baseline = json.loads(json.dumps(queue))
 
@@ -2053,7 +2053,7 @@ class GuardFiresWithAPinnedBaseTests(unittest.TestCase):
                 base_read=self.fake_base_read(base_sha),
             )
         self.assertEqual(1, code)
-        self.assertIn("only a human resolves", stderr.getvalue())
+        self.assertIn("without a separate catalog review", stderr.getvalue())
 
     def test_an_overwritten_triage_block_is_rejected(self) -> None:
         base_sha = "4" * 40
@@ -2069,7 +2069,7 @@ class GuardFiresWithAPinnedBaseTests(unittest.TestCase):
                 base_read=self.fake_base_read(base_sha),
             )
         self.assertEqual(1, code)
-        self.assertIn("human review's field", stderr.getvalue())
+        self.assertIn("outside the scope of triage", stderr.getvalue())
 
 
 class RealGitMovingMainTests(unittest.TestCase):

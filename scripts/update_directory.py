@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Refresh live GitHub metadata and maintain human-review queues.
+"""Refresh live GitHub metadata and maintain editorial review queues.
 
-The updater may change live metadata and safety status. It never changes human
+The updater may change live metadata and safety status. It never changes
 editorial analysis, scores, license evidence, or editorial verification dates.
 Discovered projects remain provisional in ``directory/candidates.json``.
 """
@@ -595,7 +595,7 @@ def refresh_projects(
                 "repo": project["repo"],
                 "expected_licenses": project.get("licenses", []),
                 "detected_license": detected_license,
-                "reason": "A previous license-evidence review still requires human resolution.",
+                "reason": "An earlier license incident still requires a separate evidence review.",
                 "detected_at": refreshed_at,
                 "status": "open",
             }
@@ -764,7 +764,7 @@ def known_urls_from(
 ) -> set[str]:
     """Return every URL discovery should treat as already decided.
 
-    An exclusion is a durable human rejection. Without its URL the weekly refresh
+    An exclusion is a durable editorial decision. Without its URL the weekly refresh
     re-adds the same non-GitHub page forever; 10 of the 70 entries have no repo at
     all, so `repo` alone cannot carry the rejection. A pack is a decided record
     too, and so is a robot.

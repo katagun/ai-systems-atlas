@@ -1,6 +1,6 @@
 # AGENTS.md — AI Systems Atlas
 
-Atlas combines a human-reviewed catalog, automated discovery metadata, and a static web app.
+Atlas combines an autonomously reviewed catalog, automated discovery metadata, and a static web app.
 `directory/` owns catalog data; `scripts/` validates and generates; `web/` serves the site.
 
 ## Working rules
@@ -12,9 +12,9 @@ Atlas combines a human-reviewed catalog, automated discovery metadata, and a sta
 5. Base license classifications on authoritative, scoped license/terms evidence covering every material license; README claims and GitHub SPDX detection are insufficient.
 6. Assign exactly one compatible `system_family` and `primary_role` only to system records in `projects.json`; traits are not roles.
 7. Keep scores within their taxonomy-defined profiles: system families, inference services, local runtimes, and reviewed models. Specifications, agent packs, labs, and robots are unscored; mixed discovery hides scores and comparisons.
-8. Editorial fields are automation-authored under [ADR 055](docs/adr/055-automation-authors-reviewed-records-with-disclosure.md): automation may write classifications, prose, scores, evidence, confidence, trust records, reviewed flags, and `verified_at` in every collection, with full machine verification, explicit disclosure in each authored record, and human spot checks.
+8. Own the entire catalog review under [ADR 058](docs/adr/058-autonomous-catalog-review.md). Do not ask the owner to spot-check, approve, or double-check editorial decisions. Reopen the primary sources and independently try to reject **every** proposed decision, including changes to existing reviews. Correct and recheck defects. Hold unsupported items with the reason and continue the rest. Include the ADR 058 disclosure and a per-decision review report. Preserve historical authorship on untouched records.
 9. Require the collection's complete review workflow before promotion; candidate triage and attention signals are proposals, not accepted conclusions.
-10. Preserve license-drift incidents until human resolution; stale evidence must not hide a record or rewrite its reviewed classification.
+10. Preserve license-drift incidents until a separate evidence-backed review resolves them under ADR 058. Stale evidence must not hide a record or rewrite its reviewed classification.
 11. Keep models.dev data commit-pinned and attributed; its source snapshot is unreviewed metadata, with Atlas conclusions held in separate reviewed records. A reviewed model may exist before models.dev lists it (`source_id: null`, ADR 038); its metadata is then Atlas-authored, never attributed to models.dev. OpenRouter listings are unpublished leads, never source metadata or evidence, fetched only after a recorded terms review (ADR 039).
 12. Publish catalog JSON only from `PUBLISHED_DATA` in `scripts/sync_web_data.py`; queues, dispositions, and discovery configuration remain unpublished.
 13. Edit canonical inputs and generators, not generated data copies, app payloads, share pages, blog output, fonts, or logos. Generator locations and asset-version dependencies are in `docs/WEB.md` and `docs/BLOG.md`.
@@ -23,6 +23,12 @@ Atlas combines a human-reviewed catalog, automated discovery metadata, and a sta
 16. For published-data or web changes, also exercise the browser verification matrix in `docs/WEB.md`: collection filters, score scopes, comparisons, URL/history restoration, Finder, taxonomy, and every record dialog.
 17. Report only checks actually run, including failures or checks that could not run.
 18. Measure code instead of transcribing it. A line count, function count, or file size written into prose is stale within days, and on 2026-09-29 three different figures for `web/app.js` were in circulation in one afternoon. Run `uv run python scripts/measure_engineering.py` or `build_web_payload.py --counts` and quote the result; when a document must carry a measurement, date it. `tests/test_documentation.py` asserts the claims that do not churn — that a cited symbol still exists and that a ratchet is not undercut — so prefer those to restating a number.
+
+### Autonomous ingestion
+
+For catalog work, carry the batch through verification, PR creation and squash merge after all checks pass on the exact head, unless the user limits the task. Respect branch rules. Fix failures and rerun checks without asking for routine feedback. Report what shipped and what remains held. Scheduled discovery and triage retain their own write limits.
+
+For new or changed editorial decisions, before opening the PR run `uv run python scripts/check_catalog_review.py --base origin/main --init <batch>`. Complete each challenge and outcome in the unpublished report, then run `uv run python scripts/check_catalog_review.py --base origin/main`. See [ADR 058](docs/adr/058-autonomous-catalog-review.md) for the disclosure, evidence and recheck procedure.
 
 ## Topic map
 

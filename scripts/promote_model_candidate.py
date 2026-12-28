@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guarded human-review workflow for promoting or linking a models.dev candidate.
+"""Check a model review before promoting or linking a models.dev candidate.
 
 The command scaffolds review work but never invents editorial conclusions. Its
 apply path writes only after the complete proposed model collection and the
@@ -605,7 +605,7 @@ def preflight_promotion(
 
 
 def metadata_diff(authored: Any, upstream: Any, path: str = "") -> list[str]:
-    """Leaf-level differences between hand-authored and models.dev metadata."""
+    """Leaf-level differences between Atlas and models.dev metadata."""
     if isinstance(authored, dict) and isinstance(upstream, dict):
         lines: list[str] = []
         for key in sorted(set(authored) | set(upstream)):
@@ -646,7 +646,7 @@ def preflight_link(
     if matches[0].get("source_id") is not None:
         raise PromotionError(
             f"{model_id} is already linked to {matches[0]['source_id']}; "
-            "set source_id to null by hand first if upstream changed"
+            "review the existing link before clearing source_id if upstream changed"
         )
     disposition = _dispositioned(directory).get(source_id)
     if disposition:
@@ -793,7 +793,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    init = commands.add_parser("init", help="write an incomplete human-review draft")
+    init = commands.add_parser("init", help="write an incomplete review draft")
     init.add_argument("candidate", help="models.dev source_id or Atlas candidate id")
     init.add_argument(
         "--output", type=Path, required=True, help="new JSON review-draft path"
@@ -867,7 +867,7 @@ def main(argv: list[str] | None = None) -> int:
                 diff = apply_link(
                     root, args.model_id, args.source_id, args.metadata_verified_at
                 )
-            print("hand-authored -> models.dev metadata:")
+            print("Atlas -> models.dev metadata:")
             for line in diff or ["(no differences)"]:
                 print(f"  {line}")
             if args.dry_run:

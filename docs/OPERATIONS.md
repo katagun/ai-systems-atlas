@@ -17,6 +17,14 @@ These commands verify the tree. Use `uv run python scripts/regenerate.py` to upd
 
 `ruff` is pinned in the `dev` dependency group and installed by `uv sync`. Its rule set is configured in `pyproject.toml`; `eslint.config.mjs` covers the browser bundle, the build scripts, and the test suites. Both run in `verify.yml`. Ruff enforces the `requires-python` floor, which matters because CI only ever runs one Python version.
 
+For catalog edits, run the [two-pass editorial review](RUNBOOKS.md#autonomous-editorial-review)
+under [ADR 058](adr/058-autonomous-catalog-review.md). Verify the committed report
+against the pull request base with `uv run python scripts/check_catalog_review.py --base origin/main`.
+In the required static job, `scripts/run_content_checks.py` verifies report coverage
+against the pull request base SHA, including on data-only PRs. Automation must also check the
+actual evidence for each decision and hold unsupported changes without asking
+the owner for confirmation.
+
 ## Pre-commit
 
 Install once per checkout with `pre-commit install`; the config's `default_install_hook_types` installs both the commit and the push hook. `.pre-commit-config.yaml` keeps the complete local checks. Every hook runs on `git commit` except the unit suite under coverage and browser end-to-end tests, which carry `stages: [pre-push]` and run on `git push`, and only when a pushed commit touches what they test. The Python suite's `files` pattern selects the same change classes `scripts/ci_changes.py` selects in CI, so a docs-only push skips it in both places; the browser suite runs for the web tree, the catalog it renders, its own specs, and the server and runner configuration. `tests/test_precommit_config.py` holds both patterns to that contract. pre-commit scopes a push by diffing against the refs it knows for the named remote, so push through `origin` (its push URL is already HTTPS); a push to a bare URL gives pre-commit no refs to compare, and every hook runs on the whole tree. The sub-two-second checks (catalog validation, Node behavior tests, the content contracts, freshness) stay on every commit and push. Browser tests run locally only: GitHub CI never installs Chromium or runs Playwright. Bypass one check with `SKIP=<hook-id>`; prefer that to `--no-verify`, which removes every local check, including checks GitHub does not run.
@@ -112,10 +120,10 @@ uv run python scripts/report_review_age.py --older-than 90 --collection systems
 uv run python scripts/report_review_age.py --json --as-of 2026-09-14
 ```
 
-The report reads `directory/` and prints one row per reviewed record, oldest editorial date first. It changes no date, fetches nothing, and always exits 0: it is a prompt for human re-review, never a gate.
+The report reads `directory/` and prints one row per reviewed record, oldest editorial date first. It changes no date, fetches nothing, and always exits 0: it is a guide to prioritizing editorial review.
 
 - **reviewed** is the age of the record's own `verified_at`.
-- **oldest evidence** is the oldest human review date attached to the record — any nested `verified_at` in its evidence, license evidence, terms, trust record, or reviewed flags, plus a system's dated items in `license-evidence.json` — and names where that date sits. `none` means the record has no dated evidence; pinned blob evidence carries no review date.
+- **oldest evidence** is the oldest evidence review date attached to the record — any nested `verified_at` in its evidence, license evidence, terms, trust record, or reviewed flags, plus a system's dated items in `license-evidence.json` — and names where that date sits. `none` means the record has no dated evidence; pinned blob evidence carries no review date.
 - **metadata** is the newest automated timestamp, `metadata_verified_at` or `stars_verified_at`, or `none` for records without GitHub metadata. It says how fresh the live numbers are, not how fresh the review is.
 
 `pushed_at` is left out because it measures upstream activity, not Atlas review. `--older-than DAYS` keeps records whose review or oldest evidence is more than `DAYS` old; `--collection` accepts `systems`, `inference`, `runtimes`, `models`, `specifications`, `packs`, or `labs` and may repeat. A lab's oldest evidence includes the date its safety framework was read.
@@ -170,7 +178,7 @@ It needs no token and makes no request until `terms_reviewed_at` is recorded in 
 The weekly workflow checks the authoritative record URL, every reviewed evidence URL,
 every immutable evidence URL, and every license or governing-terms URL across systems,
 specifications, inference services, local runtimes, reviewed models, agent packs, labs, and robots,
-including each lab's channel pages and the safety framework it publishes. The maintainer's
+including each lab's channel pages and the safety framework it publishes. The recorded
 [Hugging Face terms review](../directory/hugging-face-evidence-terms.json) authorizes
 rate-limited, read-only checks of existing citations under
 [ADR 057](adr/057-the-atlas-is-the-reviewed-layer-over-the-inventories.md). The checker
@@ -239,13 +247,13 @@ and an anchored URL moves from its whole-page baseline to its section silently o
 page still hashes to that baseline; any other difference stays drift until reviewed. A page without a
 baseline gets one on its first successful observation only when every review date for that
 URL is on or after the cache's previous run: the evidence was added or re-reviewed since the
-checker last ran, so first sight follows a human review. Otherwise the check fails with
+checker last ran, so first sight follows an editorial review. Otherwise the check fails with
 `terms baseline missing`, and keeps failing even while the entry is served from the cache;
 a new or lost cache therefore reports every page. After reviewing such pages, rerun with
 `--establish-baselines --max-age-hours 0`, which records them and lists each as a warning.
 Evidence reviewed on a branch that stays unmerged past a check fails once this way. A later content change
 fails the weekly verification and appears in the refresh log and run status; it never edits the record, its evidence, its source model, its
-licenses, or its human-owned dates. `404` and `410` responses fail as broken reviewed
+licenses, or its editorial dates. `404` and `410` responses fail as broken reviewed
 links. Other transport failures are warnings unless fewer than 80% of the current targets
 were checked or served from a recent cache.
 
@@ -276,7 +284,7 @@ cites as unpinnable and another pins. A `no_statement_found` entry's checked pag
 hashed like terms, so a statement appearing there raises a review; it must therefore be
 a page that pins, such as the system card or model page, and a page `--pin` reports as
 unpinnable is not a valid checked page for that status. Drift never rewrites or
-removes a flag; it fails the weekly verification and appears in the refresh log for human review, as license drift does under AGENTS.md rule 10. To pin a
+removes a flag; it fails the weekly verification and appears in the refresh log for editorial review, as license drift does under AGENTS.md rule 10. To pin a
 page while reviewing, run
 `uv run python scripts/check_evidence_links.py --pin URL`: it fetches the page twice
 with this normalisation, uses no cache, and prints either the `content_sha256` to record
@@ -289,7 +297,7 @@ link; every item in `terms_evidence` is hashed as `web_terms` like any other ter
 in `evidence`, the items whose role is `named_model` or `model_interface` are hashed too. A
 drifted named-model or model-interface page is resolved exactly as terms drift is: read the
 stored diff, open the vendor's page, correct whatever the record now states wrongly, and
-advance the affected human-owned `verified_at` so the next run accepts the new hash. Drift
+advance the affected evidence date in `verified_at` so the next run accepts the new hash. Drift
 never hides a robot and never rewrites its record. Evidence with the roles `product_page`,
 `technical_documentation`, or `supporting` is link-checked only.
 
@@ -300,20 +308,17 @@ per URL rather than per citation: if any record cites a URL as unpinnable, that 
 out of monitoring even where another citation of the same URL would have turned monitoring
 on. Reviewing a page before citing it is `scripts/check_page_stability.py`, below.
 
-`directory/robots.json` is in the refresh's staged path list, so a hand-written robot record
-travels with a weekly refresh, but no step of the refresh ever writes one: automation does
-not create, edit, or remove a robot record (ADR 037).
+The weekly refresh can stage `directory/robots.json`. Its scripts leave the robot
+records unchanged. Edits follow the [robot evidence workflow](ROBOTS.md#evidence-workflow).
 
-To resolve terms drift, start from the stored diff (`--show-drift`), inspect the authoritative
-page, update every affected conclusion
-and scoped evidence item as needed, and advance every affected human-owned `verified_at`.
-On the next scheduled check, a review date newer than the cached baseline accepts the new
-hash; use `--max-age-hours 0` to verify that acceptance immediately. If the terms did not
-change materially, advancing the evidence date still records that a human reviewed the
-new page before the automation accepts it. Repair or replace a
-broken URL in the same review. Do not delete the cache merely to make a drift signal pass;
-a lost cache reports every baseline as missing instead of accepting the pages as they now
-are, and only a person reviewing those pages can restore it.
+Resolve terms drift through the [two-pass review](RUNBOOKS.md#autonomous-editorial-review).
+Inspect the stored diff (`--show-drift`) and the authoritative page. Recheck every
+affected conclusion and scoped evidence item. Repair or replace broken URLs. Keep
+drift open where evidence remains inconclusive. Once confirmed, advance every
+affected `verified_at`, including for a change reviewed as immaterial. The checker
+requires newer review dates for every reference before accepting a changed hash.
+Use `--max-age-hours 0` to verify the new baseline immediately. Preserve the cache.
+A lost cache reports every baseline as missing and requires review before rebuilding.
 
 Checkouts from before the shared cache each kept a `.evidence-link-cache.json` at their
 root. Merge them into the shared cache once; the import fetches nothing and never changes
@@ -326,9 +331,9 @@ uv run python scripts/check_evidence_links.py \
 ```
 
 For each URL the import keeps an entry found in only one cache, prefers the entry accepted
-after a strictly newer human review of every reference, and otherwise keeps the most
+after a strictly newer editorial review of every reference, and otherwise keeps the most
 recently checked entry. When two baselines agree it keeps any open drift; when they disagree
-without a newer review it opens terms drift, so a person decides which page is right.
+without a newer review it opens terms drift for a fresh review of the page.
 
 ## Reading a cited page directly
 
@@ -421,12 +426,12 @@ The site URL follows the repository owner and name. After a transfer or rename, 
 
 ## Repository safeguards
 
-`.github/workflows/verify.yml` is the required CI check; its `verify` gate job is the one required context, so the jobs behind it can be reorganized without touching protection. The workflow has no path filter: it always reports a result, and unnecessary work is skipped inside the workflow. Classic `main` protection requires pull requests, a passing `verify` result, conversation resolution, and linear history; it blocks force-pushes and deletion. It does not require the branch to be up to date with `main`. A pull request whose base moved is still merged as a squash onto current `main`, and the push-triggered `verify` run checks that merged revision before deployment; if two green branches conflict semantically, revert or fix forward on `main`. A complementary default-branch security ruleset makes high-or-higher CodeQL findings merge-blocking. Zero required approvals is intentional while the project has one maintainer; require an independent approval when a second maintainer is available.
+`.github/workflows/verify.yml` is the required CI check; its `verify` gate job is the one required context, so the jobs behind it can be reorganized without touching protection. The workflow has no path filter: it always reports a result, and unnecessary work is skipped inside the workflow. Classic `main` protection requires pull requests, a passing `verify` result, conversation resolution, and linear history; it blocks force-pushes and deletion. It does not require the branch to be up to date with `main`. A pull request whose base moved is still merged as a squash onto current `main`, and the push-triggered `verify` run checks that merged revision before deployment; if two green branches conflict semantically, revert or fix forward on `main`. A complementary default-branch security ruleset makes high-or-higher CodeQL findings merge-blocking. Catalog reviews use the ADR 058 second pass with zero required owner approvals.
 
-`.github/CODEOWNERS` assigns every path to the maintainer. Ownership is advisory while required approvals are zero; enable **Require review from Code Owners** on `main` once a second maintainer exists.
+`.github/CODEOWNERS` assigns every path to the maintainer. Ownership is advisory. The catalog review workflow runs without a Code Owner sign-off.
 
 All actions are pinned to immutable commit SHAs, and repository settings enforce those pins while allowing only GitHub-owned actions plus `astral-sh/setup-uv`. The required verification job includes dependency review for pull requests. `.github/dependabot.yml` opens weekly pull requests for Actions, npm, pre-commit, and uv updates. The pre-commit and uv entries cover the seven tool versions pinned outside `package.json`, one pull request per tool on staggered schedules, so each still arrives as its own reviewable change under the policy above rather than as one sweep. Workflow tokens use least privilege, deployments are serialized, and verification jobs cancel superseded runs.
 
 Secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting, and CodeQL default setup are enabled. Secret validity checks and non-provider patterns remain disabled; enable them if the repository settings expose those controls later. See [`SECURITY.md`](../SECURITY.md) for reporting; do not put suspected vulnerabilities in public issues.
 
-Use squash merges and linear history; merge commits and rebase merges are disabled. Automatic merge and the update-branch button are enabled. Keep zero required approvals only while the repository has one maintainer.
+Use squash merges and linear history; merge commits and rebase merges are disabled. Automatic merge and the update-branch button are enabled. Keep the review evidence and CI requirements in force for autonomous merges.

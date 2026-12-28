@@ -2,6 +2,8 @@
 
 Use this reference when editing JSON or code that consumes it. Taxonomy rationale belongs in `TAXONOMY.md`; review judgment belongs in `CURATION.md`.
 
+The [autonomous editorial review](RUNBOOKS.md#autonomous-editorial-review) applies across collections. For each new or revised decision, commit the corresponding second-pass evidence in `reviews/catalog/<batch>.json` as described in the [runbook](RUNBOOKS.md#record-and-verify-the-second-pass). These reports stay outside the published catalog.
+
 ## Canonical and published data
 
 `directory/` is canonical. `PUBLISHED_DATA` in `scripts/catalog.py` defines which files are synchronized to `web/`.
@@ -34,7 +36,7 @@ Run `uv run python scripts/regenerate.py` after changing published data. The com
 
 ## Editorial fields
 
-Working rule 8 and [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md) allow automation to author reviewed editorial fields after full machine verification, with per-record disclosure and human spot checks. Importers, metadata refresh, and drift checks have their own narrower responsibilities. The table identifies collection-specific fields checked against the validator schemas by `tests/test_documentation.py`.
+Working rule 8 and [ADR 058](adr/058-autonomous-catalog-review.md) require automation to author editorial fields from the evidence, double-check every decision and disclose its work on each reviewed record. Importers, metadata refresh, and drift checks have their own narrower responsibilities. The table identifies collection-specific fields checked against the validator schemas by `tests/test_documentation.py`.
 
 | Collection | Editorial fields |
 |---|---|
@@ -64,12 +66,12 @@ Fields are grouped by responsibility:
   - `human_editable`: "You can open and change what it keeps, such as notes, memories, or instructions, directly in files or in the app, not only by chatting." True only when a person can change the stored content itself — notes, documents, memories, messages, instructions, or agent and workflow definitions the system stores — without writing code, through files, an editor, or an in-product screen that edits those entries. Configuration alone (keys, model choice, preferences), delete-only or regenerate-only controls, editing only through an API or SDK, and source code an integrator writes for a library to run do not count.
 - **Licensing:** non-empty `licenses`, one `source_model`, and `license_review_status`.
 - **Lifecycle:** `status`.
-- **Editorial review:** score dimensions, `strengths`, `weaknesses`, `why_it_matters`, `research_confidence`, and `verified_at`. These editorial fields are automation-authored with disclosure under [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md) (working rule 8).
+- **Editorial review:** score dimensions, `strengths`, `weaknesses`, `why_it_matters`, `research_confidence`, and `verified_at`. Automation authors and double-checks these fields under [ADR 058](adr/058-autonomous-catalog-review.md) (working rule 8).
 - **Live metadata:** stars, forks, open issues, push time, detected license, and their metadata timestamps. These may be null for systems without a public GitHub repository.
 
 All enum values and score dimensions come from `taxonomy.json`. Validation rejects unknown values and incompatible family, role, secondary-role, or score-profile combinations. Every family has exactly one score profile. Agent-operation fields are required only for agent systems; assistants use the shared architecture, retrieval, capture, lifecycle, deployment, provider, and evidence fields.
 
-Automation and candidate discovery never infer `robot_control`; a reviewer sets it from the record's own evidence.
+Metadata refresh and candidate discovery leave `robot_control` untouched. Set it only during editorial review from the record's own evidence.
 
 ### Source and license traits
 
@@ -77,7 +79,7 @@ Automation and candidate discovery never infer `robot_control`; a reviewer sets 
 
 The taxonomy assigns each license a kind. Validation keeps the two fields coherent: open-source models use only open-source terms; mixed-open-source models use at least two open code/content terms; mixed-source and open-core models combine reusable open-source code with restricted or proprietary terms; and source-available, proprietary, or unclear models include their corresponding term kind. Use `open_core` only when the reusable open code is the operational core. Use `mixed_source` when an open wrapper or component depends on a closed operational core or runtime.
 
-`license_review_status` is `verified` when evidence supports the reviewed classification and `review_required` when automation or a reviewer detected possible drift. Review-required systems remain visible.
+`license_review_status` is `verified` when evidence supports the reviewed classification and `review_required` when the refresh or editorial review detected possible drift. Review-required systems remain visible.
 
 ### Lifecycle
 
@@ -85,7 +87,7 @@ The taxonomy assigns each license a kind. Validation keeps the two fields cohere
 
 ### Optional provider traits
 
-`provider_relationship` and `model_backends` are an atomic optional pair. Omit both until official support has been reviewed. When present, both must use taxonomy values; `provider_native` requires exactly one backend. Automation and candidate discovery never infer these editorial traits.
+`provider_relationship` and `model_backends` are an atomic optional pair. Omit both until official support has been reviewed. When present, both must use taxonomy values; `provider_native` requires exactly one backend. Metadata refresh and candidate discovery never infer these editorial traits.
 
 ## Timestamp semantics
 
@@ -122,12 +124,12 @@ The evidence set may include multiple licenses for one repository. Blob identity
 
 Candidate records contain discovery facts and proposed classification only. They intentionally have no editorial score, evidence, confidence assessment, or editorial verification date. Manually added candidates may omit `repo` when the product has no canonical GitHub repository.
 
-A candidate may optionally carry a `triage` block: gathered evidence and a routing proposal, never an editorial conclusion. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md). Its fields are `verdict` (`out_of_scope`, `held`, or `review_ready`), `rule`, `finding`, non-empty `evidence`, `proposed_at`, and `proposer`; `held_by` is optional and present if and only if `verdict` is `held`. Validation rejects a `finding` that names a `system_family` or `primary_role` taxonomy id. Each evidence entry carries `label`, `url`, `kind` (`git_blob` or `web`), `content_sha256`, and `fetched_at`; `git_blob` evidence additionally carries `blob_sha` and a matching `immutable_url`. `proposed_system_family` and `proposed_primary_role` may be null only when the candidate's `triage.held_by` is set — a record can wait for a collection that does not exist yet, but only while a human-named decision holds it.
+A candidate may optionally carry a `triage` block: gathered evidence and a routing proposal, never an editorial conclusion. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md). Its fields are `verdict` (`out_of_scope`, `held`, or `review_ready`), `rule`, `finding`, non-empty `evidence`, `proposed_at`, and `proposer`; `held_by` is optional and present if and only if `verdict` is `held`. Validation rejects a `finding` that names a `system_family` or `primary_role` taxonomy id. Each evidence entry carries `label`, `url`, `kind` (`git_blob` or `web`), `content_sha256`, and `fetched_at`; `git_blob` evidence additionally carries `blob_sha` and a matching `immutable_url`. `proposed_system_family` and `proposed_primary_role` may be null only when the candidate's `triage.held_by` is set — a record can wait for a future collection while this field identifies the blocking decision.
 
 The unattended candidate-triage routine is narrower than the stored schema: it emits and
 rechecks only one GitHub LICENSE and one README `git_blob` evidence item per candidate.
-`web` remains available for human-authored triage of non-GitHub records and is rechecked
-only through the bounded, public-HTTPS manual path.
+For non-GitHub records, editors may cite `web` evidence outside that routine.
+Use the bounded, public-HTTPS recheck for these citations.
 
 Model candidate records contain a stable Atlas `id`, models.dev `source_id`, attributed `source_metadata`, provisional status, discovery and last-seen dates, and the complete review checklist. Their envelope records the pinned repository commit, immutable archive URL, source path, MIT license, archive SHA-256, total source count, and eligible count. They contain no Atlas model type, distribution conclusion, license classification, evidence, boundary prose, score, or `verified_at`; those fields are completed during the editorial review. Reviewed model `source_id` values must be absent from this queue. Every candidate must match the same source row in `models-dev.json`, but the source snapshot is not itself workflow state.
 
@@ -135,9 +137,9 @@ Model dispositions are the durable record of which source IDs to keep out of the
 
 OpenRouter model leads are regenerated wholesale by `scripts/import_openrouter.py` ([ADR 039](adr/039-openrouter-is-an-unpublished-cross-check-for-models-dev-gaps.md)). The envelope is `{"version": "1.0", "updated_at": <ISO date>, "source": {...}, "listed_count": n, "eligible_count": n, "leads": [...]}`, and `source` carries `name` (`OpenRouter`), the endpoint `url`, `terms_url`, `fetched_at`, and the response `sha256`. Before the first import, and after a terms review is withdrawn, `fetched_at`, `sha256`, and both counts are `null` and `leads` is empty. Each lead carries only `openrouter_id` (a route without its variant suffix), `canonical_slug`, `name`, nullable `hugging_face_id`, `listed_at`, `discovered_at`, and `last_seen_at`, which must equal the recorded fetch date. Leads are sorted, unique, and no more numerous than `eligible_count`. A lead has no Atlas classification, evidence, or score, and it never becomes `source_metadata`.
 
-`openrouter-model-dispositions.json` is human-owned: `{"version": "1.0", "updated_at": <ISO date>, "terms_reviewed_at": <ISO date or null>, "dispositions": [...]}`. `terms_reviewed_at` is the date a maintainer last read OpenRouter's terms and found this use permitted. Validation rejects a fetched leads file while it is `null`, and the importer makes no request. Each disposition carries `openrouter_id`, `disposition` (`held` or `excluded`), a non-empty `reason`, and `decided_at`, and dispositioned routes must not remain leads. The listing itself is not stored, so validation cannot detect a stale disposition; the importer prints a `prunable OpenRouter disposition` line instead.
+`openrouter-model-dispositions.json` records editorial decisions in `{"version": "1.0", "updated_at": <ISO date>, "terms_reviewed_at": <ISO date or null>, "dispositions": [...]}`. `terms_reviewed_at` records the most recent review of OpenRouter's terms that established permission for this use. Validation rejects a fetched leads file while it is `null`, and the importer makes no request. Each disposition carries `openrouter_id`, `disposition` (`held` or `excluded`), a non-empty `reason`, and `decided_at`, and dispositioned routes must not remain leads. The listing itself is not stored, so validation cannot detect a stale disposition; the importer prints a `prunable OpenRouter disposition` line instead.
 
-License-review records correspond one-to-one with projects whose `license_review_status` is `review_required`. Automation may add or preserve an incident, but only a human review may resolve it. Project lifecycle status does not change merely because license evidence became stale.
+License-review records correspond one-to-one with projects whose `license_review_status` is `review_required`. The refresh can add or preserve an incident. Only a completed [editorial review](RUNBOOKS.md#resolve-a-license-review) can resolve it. Project lifecycle status does not change merely because license evidence became stale.
 
 See `RUNBOOKS.md` for promotion and resolution procedures.
 
@@ -164,13 +166,12 @@ evidence entry carries `label`, `url`, `kind` (always `web`), `content_sha256`, 
 `fetched_at`, and every entry must cite the signal's own pinned page: validation rejects
 an evidence `url` or `content_sha256` that differs from the signal's, because the routine
 is handed exactly one page and a citation to any other is one nobody fetched. `proposer`
-is `hn-signals` for a block the routine wrote or `human` for one a reviewer edited in
-place — a human's disposition is never recorded as an unattended proposal. A signal whose `page_status` is not `readable` may carry only the
-`unreadable` verdict — validation rejects any other verdict on a page nobody could read —
-and validation rejects a `finding` or `rule` that names a `system_family` or `primary_role`
-taxonomy id, because proposing a classification stays the human's alone. An `assessment` is
-itself a proposal, never an accepted conclusion: promotion into `directory/candidates.json`
-follows the same human review workflow as any other discovery.
+is `hn-signals` for a block the routine wrote. Reserve `human` for an actual human
+edit. Automation reviewing these proposals records durable decisions separately.
+A signal whose `page_status` is not `readable` may carry only the `unreadable`
+verdict. Validation rejects a `finding`, `rule` or evidence `label` naming a
+`system_family` or `primary_role` taxonomy id. The assessment is a proposal.
+Promotion follows the [signal review workflow](RUNBOOKS.md#review-a-signal-batch).
 
 ## Discovery source registry
 

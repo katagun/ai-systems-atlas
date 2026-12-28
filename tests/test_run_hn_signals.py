@@ -63,7 +63,8 @@ class FieldGuardTests(unittest.TestCase):
         )
         problems = run_hn_signals.unexpected_field_changes(document(), after)
         self.assertTrue(
-            any("only a human resolves" in problem for problem in problems), problems
+            any("without a separate catalog review" in problem for problem in problems),
+            problems,
         )
 
     def test_overwriting_an_existing_assessment_is_rejected(self) -> None:

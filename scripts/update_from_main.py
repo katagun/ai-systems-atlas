@@ -24,8 +24,8 @@ What this script will not do is commit or push. Those stay explicit, so the rege
 output lands in a commit you can read and one push carries both the merge and the files
 it invalidated.
 
-Exit codes: 0 clean, 1 the tree was dirty or something went wrong, 2 the merge needs a
-human to resolve, 3 main was unreachable.
+Exit codes: 0 clean, 1 the tree was dirty or something went wrong, 2 the merge has
+unresolved conflicts, 3 main was unreachable.
 """
 
 from __future__ import annotations
@@ -125,9 +125,8 @@ def main() -> int:
                 for name in stuck:
                     print(f"  {name}")
                 print(
-                    "\nResolve each one by hand -- do not take either side wholesale, or you will drop"
-                    "\nwork that only exists on one of them. If a conflicted file is generated, resolve it"
-                    "\nby taking the incoming version and re-running the generator, rather than by hand."
+                    "\nResolve each conflict while preserving independent changes on both sides."
+                    "\nFor generated files, take the incoming version and re-run the generator."
                     "\nThen `git add` the files, `git commit` to finish the merge, run"
                     "\n`uv run python scripts/regenerate.py`, and push once."
                 )

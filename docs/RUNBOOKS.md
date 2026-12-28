@@ -5,6 +5,73 @@ verification, refresh, evidence-link, and repository rules live in
 [`OPERATIONS.md`](OPERATIONS.md); this document is the "how", and where the two touch the
 policy document governs.
 
+## Autonomous editorial review
+
+Apply [ADR 058](adr/058-autonomous-catalog-review.md) to every new or revised
+editorial decision in every collection, including removals, exclusions,
+dispositions and drift resolutions. Finish the review without requesting an owner sample,
+confirmation, or feedback.
+
+1. Establish the record boundary and decision from the collection's required sources.
+   Read primary evidence directly. Retain all scope, two-fetch, pin, terms, and
+   licensing requirements. Treat discovery results and earlier conclusions as leads.
+2. Reopen the evidence and try to reject **each** decision. Independently derive
+   the identity, eligibility, classification, terms and dates. Check related records
+   for duplicates or mistaken joins. Recompute any score against its profile.
+   Check claims, flags and quoted statements against their actual scope.
+3. Compare that result with the draft. Correct discrepancies and repeat the affected
+   review. If evidence still falls short, leave the item queued or held, explain the
+   gap and what would resolve it, and continue with the others. Preserve existing
+   reviewed records and unresolved incidents.
+4. Use this disclosure in the `description` of every new or re-reviewed record
+   and in the `reason` of exclusions and dispositions.
+
+   > Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.
+
+   Preserve earlier attribution on unchanged records. Link the review report
+   in the pull request and summarize the results, corrections and holds.
+5. Regenerate published data with `uv run python scripts/regenerate.py`. Run the
+   [local checks](OPERATIONS.md#pre-commit) and the [browser checks](WEB.md)
+   for published changes. Fix failures and rerun the affected checks. Merge only
+   after CI passes on the reviewed commit.
+
+These steps govern editorial review. Scheduled triage, signal assessment, metadata
+refresh and drift detection keep their narrower write permissions.
+
+### Record and verify the second pass
+
+With the catalog changes in place, choose a new batch name. This example uses
+`december-releases`.
+
+```bash
+uv run python scripts/check_catalog_review.py --base origin/main --init december-releases
+```
+
+This seeds `reviews/catalog/december-releases.json` from the changed records.
+Check the IDs against the diff. For each entry, write a `challenge` giving the
+strongest specific reason to reject the decision and an `outcome` naming the
+evidence that resolves it and explaining what you confirmed or changed.
+For example, a model could share a checkpoint with a cheaper endpoint. Check
+the developer's version history and any mapping between the two IDs before
+deciding whether a distinct release exists. A passing validator cannot answer
+that question.
+
+Verify the completed report against the same base. Commit it with the catalog
+changes and keep it out of the published data.
+
+```bash
+uv run python scripts/check_catalog_review.py --base origin/main
+```
+
+The pull request check compares the report with the catalog diff, including
+exclusions, dispositions, changes to reviewed license evidence and license
+incident resolutions. Each digest covers the record before and after the change.
+If the draft changes, rerun `--init` with the same batch name, repeat the affected
+reviews and complete the cleared entries. Keep merged reports unchanged.
+Routine proposals, new alerts and scheduled live metadata refreshes require no
+report. Linking a reviewed model to a new source row changes its evidence and
+requires review.
+
 ## Review a candidate
 
 For one record in `directory/candidates.json`:
@@ -16,7 +83,7 @@ For one record in `directory/candidates.json`:
 5. Remove the candidate only in the same change that records its disposition.
 6. Synchronize, validate, test, and exercise the UI.
 
-Never copy proposed classification into the catalog without human confirmation. Never reuse a provisional candidate as an editorial score.
+Derive the classification and score from the evidence, then [double-check the decision](#autonomous-editorial-review) before promotion.
 
 Provider traits are reviewed during the same workflow. Leave both fields absent when support evidence has not been checked; do not infer provider agnosticism from a plugin interface or community adapter.
 
@@ -33,7 +100,7 @@ or `origin`. To review a run:
 2. Treat every proposal as evidence, never a conclusion. Check the sources a `triage`
    block cites — the pinned `evidence` items and the quoted `finding` — not the `verdict`
    it reached. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md).
-3. Re-verify the pinned evidence by hand with
+3. Re-verify the pinned evidence with
    `uv run python scripts/build_candidate_evidence.py --recheck`. It re-fetches each
    citation and fails, naming it, when the URL it cites or the hash it recorded no longer
    matches the document. Run it from a checkout that actually holds the blocks — the run's
@@ -42,7 +109,7 @@ or `origin`. To review a run:
    `origin/main` — the ones this run introduced or changed — and reports how many
    citations it examined, so a run that verified nothing cannot read as a run that
    verified everything. A block already on `origin/main` describes a document as it
-   stood when a human accepted it, and re-verifying those would turn ordinary upstream
+   stood when the proposal was filed, and re-verifying those would turn ordinary upstream
    drift into a failure no run can clear. Scoping is deliberately not based on
    `proposed_at`: that field is written by the agent being checked, so a back-dated
    block could have skipped verification entirely. To check an older citation, open its
@@ -81,7 +148,7 @@ or `origin`. To review a run:
 The unattended `finish` path validates the queue before any re-fetch and invokes the
 rechecker with `--unattended`. That mode accepts only GitHub LICENSE and README blobs
 whose request paths are derived from the unchanged candidate repository; it rejects
-generic `web` evidence before network I/O. Direct human rechecks retain support for
+generic `web` evidence before network I/O. Direct rechecks outside the routine support
 existing non-GitHub evidence, but require public DNS-backed HTTPS on port 443, keep every
 redirect on the original host, reject non-public or multicast resolved addresses, pin the
 TLS connection to a validated numeric address while retaining hostname verification, and
@@ -103,17 +170,16 @@ Then, per candidate:
   already there, so an edited block stays exactly as you left it. A deleted one does not:
   the candidate is untriaged again, and the next `prepare` carries the old block back from
   `triage/pending`, because the queue on that branch still has it and the harness cannot
-  tell a block a human deleted from one that was never merged. Keeping the block, with
+  tell a deleted block from one that was never merged. Keeping the block, with
   your correction in it, is what makes a rejection durable. If the proposal is worthless
   rather than wrong, resolve the candidate instead: exclude it, or promote it.
 
 `finish` refuses to commit a run that wrote anything but the two changes the routine is
 allowed to make: adding a `triage` block to a candidate that had none, and nulling
 `proposed_system_family` and `proposed_primary_role` on a candidate whose new block names
-the decision holding it. Every other field of `directory/candidates.json` — a
-classification, a confidence, a status — and the membership of the queue itself is human
-review's, and a run that touches one aborts naming the candidate and the field. Reviewing
-a batch therefore means judging verdicts and evidence, not auditing the diff for overreach.
+the decision holding it. Changes to any other candidate field or queue membership belong in the
+separate editorial review. An out-of-scope change aborts the run and names the
+candidate and field.
 
 `prepare` resolves `origin/main` to a commit SHA when it builds the worktree and records
 it in `.candidate-evidence/base-ref.json` under the primary checkout (`ROOT`), not the
@@ -170,7 +236,7 @@ up the next time the app launches, so a run is not guaranteed at the exact sched
    `assessment` block cites — the pinned `evidence` items and the quoted `finding` — not
    the `verdict` it reached. See
    [ADR 028](adr/028-attention-sources-are-pointers-not-claims.md).
-3. Re-verify a signal's digest by hand with
+3. Re-verify a signal's digest with
    `uv run python scripts/verify_signal_pages.py --recheck`. It re-fetches only the
    signals whose `assessment` this run introduced or changed — found by diffing the
    queue against a baseline, `origin/main` by default — and fails, naming it, when a
@@ -186,7 +252,7 @@ up the next time the app launches, so a run is not guaranteed at the exact sched
    are written by the agent being checked, so either could let a back-dated or
    relabelled assessment exempt itself from verification. Pass `--base-ref` to compare
    against something other than `origin/main` — `finish` always passes the exact SHA
-   `prepare` recorded (see "Running the loop locally" below), so a manual recheck
+   `prepare` recorded (see "Running the loop locally" below), so a direct recheck
    against a checkout built with `--from-ref` should do the same. Validation is what
    stops a fabricated citation from pointing anywhere but the signal's own page: an
    assessment may cite only its own signal's pinned page, and an `evidence` entry whose
@@ -210,20 +276,11 @@ Then, per signal:
   a new candidate the next time an official feed reports it.
 - **Accepting `unreadable`:** no page text was ever read, so there is nothing to promote or
   exclude. Confirm `page_status` really is not `readable` and leave the signal as is.
-- **Disagreeing with a verdict:** *edit* the signal's `assessment` block in
-  `directory/hn-signals.json` to record your disposition — do not delete it.
-  `signal_field_changes` in `scripts/run_hn_signals.py` permits a run to add an
-  `assessment` only where a signal had none; it rejects any run that changes one that
-  already exists. Delete the block and the field goes back to missing, and the next
-  routine run reads that as a signal nobody has looked at yet: it proposes a fresh
-  `assessment` from scratch, silently discarding your disagreement. Change the `verdict`,
-  `finding`, `rule`, or `evidence` in place instead, and set `proposer` to `"human"` —
-  this is the one queue whose purpose is holding the line between an unattended proposal
-  and a human decision, and a disposition left as `"hn-signals"` is indistinguishable from
-  one nobody reviewed. Keep `proposed_at` a valid date and the block otherwise
-  schema-valid, including its `evidence`, which may cite only the signal's own pinned page
-  — a later run then finds a signal that already carries an assessment and leaves it
-  alone.
+- **Disagreeing with a verdict:** leave the original proposal and its provenance
+  intact. Record the independent decision and its evidence in the appropriate
+  durable record after full review. Never attribute an automated decision to
+  `proposer: "human"`. Deleting a block causes the next run to reassess the signal
+  and loses the record of what the routine proposed.
 
 `finish` refuses to commit a run that changed anything but the one thing the routine is
 allowed to do: adding an `assessment` to a signal that had none. Every provenance field the
@@ -253,8 +310,7 @@ still fails the run. A signal whose assessment was dropped is left with none.
 
 The queue itself is transient, and a reviewer has to act accordingly. `sweep_hackernews.py`
 rebuilds `directory/hn-signals.json` from one day's window and carries nothing forward, so
-every assessment in it — an unattended proposal, or a block you edited in place and marked
-`proposer: "human"` — is gone at the next sweep, on `main` as well as on the branch. Only
+every assessment in it disappears at the next sweep, on `main` and on the branch. Only
 the durable records outlive it: a candidate, a project, or an exclusion carrying the page's
 `url`, each of which the next sweep then suppresses before it fetches anything. So a day's
 proposals are worth reviewing before the following morning's sweep, and a disposition you
@@ -276,32 +332,32 @@ a run is not guaranteed at the exact scheduled time.
 
 ## Review an inference service
 
-Follow `INFERENCE_SERVICES.md` and treat the named service—not its company or models—as the review unit. Review product documentation, data controls, and governing terms together. Keep endpoint-, model-, region-, feature-, and contract-specific exceptions in prose. Synchronize and verify the complete catalog, then exercise inference-service search, filters, and details in the browser.
+Follow `INFERENCE_SERVICES.md` and review each named service separately. Review product documentation, data controls, and governing terms together. Keep endpoint-, model-, region-, feature-, and contract-specific exceptions in prose. Synchronize and verify the complete catalog, then exercise inference-service search, filters, and details in the browser.
 
 Do not copy prices, rate limits, model leaderboards, or exhaustive model inventories into the editorial record. A model offered by several services remains one model behind several operational and contractual boundaries; it does not merge those service records.
 
 ## Review a model candidate
 
-Follow [`MODELS.md`](MODELS.md) and treat one provider-independent release—not a lab, model family, hosted endpoint, or repackaging—as the review unit. Verify the official identity, boundary, every governing distribution term, source model, distribution modes, evidence, and `model_access` score. Treat every models.dev field as attributed discovery metadata until first-party evidence supports the Atlas conclusion. Remove the candidate only in the same change that publishes or otherwise disposes of it, then synchronize, regenerate share pages, verify, and exercise Models search, filters, comparison, URL restoration, and details.
+Follow [`MODELS.md`](MODELS.md) and review one provider-independent release at a time. Verify the official identity, boundary, every governing distribution term, source model, distribution modes, evidence, and `model_access` score. Treat every models.dev field as attributed discovery metadata until first-party evidence supports the Atlas conclusion. Remove the candidate only in the same change that publishes or otherwise disposes of it, then synchronize, regenerate share pages, verify, and exercise Models search, filters, comparison, URL restoration, and details.
 
-For publication, scaffold a review draft with `scripts/promote_model_candidate.py init`, fill its deliberately blank human-owned fields, run `check`, and only then run `apply`. The command validates the complete proposed model collection and remaining queue before it writes. It preserves the imported metadata and queue snapshot, requires exact pinned-source and authoritative-model evidence, and refuses incomplete licensing, scoring, dates, taxonomy, or identity. The exact command sequence and guard contract are in [`MODELS.md`](MODELS.md). When models.dev does not list the release yet, `init-gap` is the second entry path: it scaffolds a `source_id: null` draft, which the same `check` and `apply` commands validate before anything is written; `MODELS.md` documents when to use it and how to `link` the record once models.dev lists the release.
+For publication, scaffold a review draft with `scripts/promote_model_candidate.py init`, complete the editorial fields from primary evidence and double-check them, run `check`, and only then run `apply`. The command validates the complete proposed model collection and remaining queue before it writes. It preserves the imported metadata and queue snapshot, requires exact pinned-source and authoritative-model evidence, and refuses incomplete licensing, scoring, dates, taxonomy, or identity. The exact command sequence and guard contract are in [`MODELS.md`](MODELS.md). When models.dev does not list the release yet, `init-gap` is the second entry path: it scaffolds a `source_id: null` draft, which the same `check` and `apply` commands validate before anything is written; `MODELS.md` documents when to use it and how to `link` the record once models.dev lists the release.
 
 Never copy models.dev benchmarks or prices. Never convert its `license` or `open_weights` field directly into a reviewed Atlas license or source-model classification. An OpenRouter lead is only a pointer: cite the developer's own documentation, never the listing, for identity, licensing, or hosting.
 
 ## Review a lab
 
-Follow [`LABS.md`](LABS.md) and treat one organization, under every name the catalog already uses for it, as the review unit. Confirm the inclusion gate from `models.json` before anything else: a lab is recorded only once a release it developed has been reviewed. Read the organization's own terms, privacy policy, or filings for its entity and headquarters, then each channel page and any framework it publishes. Never record funding, valuation, headcount, benchmarks, or news, and never give an organization a licence or a score. Validation refuses a name, system, or GitHub organization claimed by two labs, a models.dev namespace split between developer strings the lab does not all name, and a system in the lab's own GitHub organization that its `systems` list leaves out. Synchronize, regenerate the payloads and share pages, validate, and exercise the Labs view and a record dialog's Lab link.
+Follow [`LABS.md`](LABS.md) and review one organization under all its catalog names. Check all four admission bases in priority order. Read the organization's own terms, privacy policy, or filings for its entity and headquarters, then each channel page and any framework it publishes. Never record funding, valuation, headcount, benchmarks, or news, and never give an organization a licence or a score. Validation refuses a name, system, or GitHub organization claimed by two labs, a models.dev namespace split between developer strings the lab does not all name, and a system in the lab's own GitHub organization that its `systems` list leaves out. Synchronize, regenerate the payloads and share pages, validate, and exercise the Labs view and a record dialog's Lab link.
 
-No automation creates, edits, or dates a lab record. When a new reviewed release names a developer no lab covers, the release stands on its own and the lab waits for its own review; when a reviewed release adds a new developer string for a covered organization, validation flags the split namespace until the lab names it.
+Automation reviews, authors and dates labs under [ADR 058](adr/058-autonomous-catalog-review.md). Recheck the organization independently of the release. When the evidence does not establish a lab's identity or type, keep the verified release and defer the lab. When a new developer string names an existing organization, verify the relationship and update its catalog names to avoid a split namespace.
 
 ## Resolve a license review
 
-Inspect the authoritative license or terms sources again; GitHub's detected SPDX value is only the trigger.
+Use [autonomous editorial review](#autonomous-editorial-review) to inspect the authoritative license or terms sources again. Compare the scoped evidence with the previous review and with the incident. GitHub's detected SPDX value only triggers this work.
 
 - Update `licenses` and `source_model` when the reviewed scope changed.
-- Replace or extend scoped evidence, set `license_review_status` to `verified`, and remove the incident.
+- Once the second pass confirms every material license, update the scoped evidence, set `license_review_status` to `verified`, and resolve the incident.
 - If scope remains unclear, keep the project visible with its last reviewed classification, retain `review_required`, and explain the uncertainty in the incident and project weaknesses.
-- Move a project to exclusions only when the operational family/role boundary—not its license—fails review.
+- A change in licensing alone never justifies exclusion. Move a project to exclusions only when it fails the operational family or role boundary.
 
 Resolution must update all related records atomically. Validation rejects mismatches between project review status and the license-review queue.
 
@@ -316,7 +372,7 @@ machine instead: it refreshes system/runtime metadata, the complete public model
 snapshot, and both candidate queues; cross-checks the models against OpenRouter's public model
 list into unpublished leads (ADR 039); regenerates every published tree after the model import and icon updates; checks reviewed
 links and mutable terms; verifies
-the result; and, only when asked, opens or updates a pull request. It never commits directly to
+the result and opens or updates a pull request when invoked with `--publish`. It never commits directly to
 the default branch, and it runs no judgment of its own — it is a deterministic wrapper around
 the same scripts described above, which is what makes it safe to schedule unattended.
 
@@ -349,7 +405,7 @@ and opens or updates its pull request with `gh`, as a **draft** titled `(verific
 carrying the per-check results when any check failed. Because the pull request is opened with
 the maintainer's own `gh` credentials rather than a workflow token, `verify` actually runs on
 it. Without `--publish`, the runner stops after the local commit and prints the exact command
-to publish; review the commit yourself before deciding to push it. Either way the runner exits
+to publish. Check the commit before using that command. Either way the runner exits
 non-zero when a check or the OpenRouter cross-check failed, even after a successful publish,
 so a scheduler notices.
 
@@ -452,11 +508,9 @@ Run a sweep by hand at any time:
 uv run python scripts/sweep_hackernews.py
 ```
 
-Before fetching any story's page, the sweep drops one whose outbound URL a human has
-already decided on — it appears with a `url` in `directory/exclusions.json` (a
-rejection), `directory/projects.json` (already a reviewed record), or
-`directory/candidates.json` (already queued for review) — so an already-decided page is
-never re-fetched and never re-costs a triage pass. The comparison uses
+Before fetching any page, the sweep drops stories whose outbound URL already
+appears in `directory/exclusions.json`, `directory/projects.json` or
+`directory/candidates.json`. This avoids rechecking pages already reviewed or queued. The comparison uses
 `canonical_url_key` from `scripts/discovery_sources.py`, the same key
 `update_directory.py` uses for this: it is a conservative key, not a full normaliser, so
 it folds a trailing slash, a default port, and `utm_`/tracking query parameters, but it
@@ -479,7 +533,7 @@ that against the signal's recorded `content_sha256` before truncating anything, 
 detection sees the whole page regardless of the cap. A truncated page gets a trailing
 marker naming its `url` so the model knows the rest was cut, not that the page ended.
 
-To run it daily without being asked, schedule `scripts/run_hn_sweep.py` with launchd from
+For daily runs, schedule `scripts/run_hn_sweep.py` with launchd from
 a dedicated worktree on the branch the routine reads:
 
 ```bash
@@ -557,7 +611,7 @@ commit, and after each asserts a clean tree and that the next sweep still runs.
 `run_hn_signals.py prepare` is where that silence ends. It warns on stderr when the queue
 it was handed was swept more than two days ago, naming the sweep date and
 `/tmp/atlas-hn-sweep.log`, and then prepares the queue anyway: old unassessed signals are
-still work, and a warning a person reads beats a log nobody does. A queue with no
+still work. Inspect the sweep log and resolve the cause of the stale queue. A queue with no
 readable `updated_at` draws no warning, because a guess that fires wrongly stops being
 read.
 
@@ -639,7 +693,7 @@ ref under that fetch would pass while the baseline was arbitrarily stale.
 
 Iterate locally as long as you like — re-run `prepare --from-ref` after every sweep or
 edit, since it always resolves the ref fresh — and push only once there is something on
-the queue worth a human review pass. Nothing about the default `origin/main` path changes:
+the queue worth a full editorial review. Nothing about the default `origin/main` path changes:
 omitting `--from-ref` behaves exactly as before.
 
 ### Guard threat model
@@ -690,14 +744,12 @@ outright when `refs/replace` is non-empty, which closes the cheapest route to th
 bypass — it does not close the class either. A model with shell access can act on the
 repository through channels no file-comparison guard reads.
 
-The actual containment is that nothing either routine writes is ever accepted
-automatically: `finish` commits only to an isolated local branch (`hn-signals/pending` or
-`triage/pending`) that is never pushed, and a human reviews every proposal — reading
-cited evidence, not trusting a verdict — before anything reaches `directory/*.json` on
-`main`. [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md) already
-reserves that review step for candidate triage; the same reservation is what actually
-stands between an unattended run and the published catalog for both routines, guards or
-no guards.
+Both routines commit proposals only to isolated local branches
+(`hn-signals/pending` and `triage/pending`). Never publish those branches directly.
+Start the [editorial review](#autonomous-editorial-review) from a trusted checkout,
+inspect the diff and read the original sources independently. The proposal and
+its verdict cannot establish a catalog fact. [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md)
+and [ADR 058](adr/058-autonomous-catalog-review.md) apply even when the guards pass.
 
 One route the guards still do not close, documented rather than fixed: `finish` falls
 back to comparing against `origin/main` whenever no base record is found — including when
@@ -708,8 +760,7 @@ forged tree instead of the real one.
 The `refs/replace` refusal and `GIT_NO_REPLACE_OBJECTS=1` do not touch this path — it
 never goes through `git replace` — and closing it would mean either hard-erroring on a
 missing record (a real behavior change to the always-worked default path) or trusting a
-second location no more defensible than the first. Left open, same as the human-review
-containment above already assumes it must be.
+second location no more defensible than the first. This limitation makes an independent check against a trusted baseline essential.
 
 The points floor (`--points-floor`, default 25) is the sweep's only tuning knob: the
 minimum score a story needs to be swept at all. Its right value is not settled; watch what
@@ -727,5 +778,5 @@ Not every page can be read. A first live run failed to fetch 11 of 60 pages: sev
 returned HTTP 403 to the fetcher, including `openai.com`; three resolved to more than the
 eight addresses `_validated_web_endpoint` permits; one redirected across hosts. Those
 signals are recorded `page_status: "failed"` and carry no digest, so the routine may only
-give them the `unreadable` verdict and a human opens the link directly. A vendor that
+give them the `unreadable` verdict. A separate editorial review may seek readable first-party evidence. A vendor that
 blocks the fetcher is not a defect to route around by weakening the fetch guards.

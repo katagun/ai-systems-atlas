@@ -11,7 +11,7 @@ each routine binds them to its own queue, worktree, prompt, and base-ref record 
 
 What is deliberately *not* here: `unexpected_field_changes` and its per-record helpers.
 Those encode what each queue's records mean — which field a routine may add, and which
-belongs to human review — and merging them would let one routine's permission leak into
+requires separate review — and merging them would let one routine's permission leak into
 the other's queue.
 """
 

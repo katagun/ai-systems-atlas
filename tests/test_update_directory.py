@@ -76,7 +76,7 @@ class UpdateDirectoryTests(unittest.TestCase):
         self.assertEqual("2026-08-25", project["stars_verified_at"])
 
     def test_the_refresh_never_touches_inference_service_records(self) -> None:
-        """Trust records are human-owned; the refresh has no reason to open the collection at all."""
+        """Trust records belong to editorial review and stay outside the refresh."""
         source = (ROOT / "scripts" / "update_directory.py").read_text(encoding="utf-8")
         self.assertNotIn("inference-services", source)
         self.assertNotIn("inference_services", source)
@@ -177,7 +177,7 @@ class UpdateDirectoryTests(unittest.TestCase):
                 self.assertEqual(status, project["status"])
                 self.assertEqual("review_required", project["license_review_status"])
 
-    def test_existing_license_review_requires_human_resolution(self) -> None:
+    def test_existing_license_review_survives_metadata_refresh(self) -> None:
         project = project_fixture()
         project["license_review_status"] = "review_required"
         previous = {

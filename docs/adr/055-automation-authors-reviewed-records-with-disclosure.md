@@ -2,9 +2,11 @@
 
 **Status:** Accepted 2026-10-12, owner-directed. Replaces the human-only authorship of editorial fields (AGENTS.md rule 8) and the automation bar in [ADR 024](024-candidate-triage-proposals-are-unaccepted-evidence.md).
 
+**Superseded for new reviews by [ADR 058](058-autonomous-catalog-review.md).** Existing disclosures describe the process in effect when the reviews were written.
+
 ## Context
 
-Every classification, prose passage, score, evidence pin, and review flag required a human hand. With hundreds of candidates queued and a scale goal of 1,001 cataloged systems, the owner is the bottleneck: full human review of every field slows everything down. The owner directs that automation takes over authorship, keeps verification rigorous on the machine side, checks a sample themselves, and discloses the arrangement to readers.
+Every classification, prose passage, score, evidence pin and review flag once required a human hand. With hundreds of candidates queued, the owner directed automation to take over authorship, keep machine verification rigorous and disclose the arrangement while the owner checked a sample. [ADR 057](057-the-atlas-is-the-reviewed-layer-over-the-inventories.md) later withdrew the catalog size target.
 
 ## Decision
 

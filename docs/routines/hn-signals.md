@@ -32,7 +32,9 @@ signals that matter most. That order is a reading order and nothing more: assess
 pending signal exactly as you would have, never mention a rank in a `finding`, and never
 let a late position stand in for reading the page.
 
-Finally:
+Before finishing, re-read the supplied text with the file tools. Check each quote,
+digest and verdict against the bundle and signal. Leave unsupported claims out and
+use `unreadable` for a page you cannot assess. When ready, run
 
     uv run python scripts/run_hn_signals.py finish
 
@@ -53,7 +55,8 @@ WHAT THIS IS. An evidence-reading and sorting pass, not a review and not discove
 writes `directory/candidates.json`. ADR 028 records that an attention source is a
 pointer, never a claim: points, comment counts, submission time, and submitter are
 provenance you may read but never cite as evidence, and a signal's `assessment` is a
-proposal for a human, never an accepted classification. See
+proposal for a separate editorial review under ADR 058.
+Do not request owner feedback. See
 `docs/adr/028-attention-sources-are-pointers-not-claims.md`.
 
 NEVER FETCH ANYTHING YOURSELF. You have no need to: `prepare` already fetched, hashed,
@@ -95,11 +98,10 @@ read.
 
 THE THREE VERDICTS.
 
-- `worth_review` — the page describes an operational system the Atlas does not yet
-  cover, and a human should look at it. Here `finding` is the dossier: what the page
-  says the product does, quoted; anything about scope or licensing worth flagging; and
-  the one boundary question the record turns on.
-- `out_of_scope` — the page is not a system worth a human review pass. This covers a
+- `worth_review` — the page describes an operational system missing from the Atlas.
+  In `finding`, quote what the page says the product does, flag any scope or
+  licensing issues, and identify the decisive boundary question.
+- `out_of_scope` — the page falls outside the system review criteria. This covers a
   hiring post, a fundraising note, a research paper with no shipped artifact, and a
   rehash of something already in the catalog — including a page announcing a new
   feature, version, or write-up of a vendor's product the Atlas already carries a record
@@ -112,8 +114,7 @@ THE THREE VERDICTS.
   through tools, or run a broad conversational workspace. Naming the family boundary the
   page falls outside is fine — "this is a database product, not a memory, agent, or
   assistant system" reads as prose, not a classification — as long as no `system_family`
-  or `primary_role` id appears; writing the identifier itself is the human's call, not
-  this routine's. Quote the page in `finding` to show why.
+  or `primary_role` id appears. Leave classification to the editorial review. Quote the page in `finding` to show why.
 - `unreadable` — the page could not be fetched, or it fetched fine but its content is too
   thin to assess (a JS-walled shell carrying one sentence of boilerplate, say). The
   second case is deliberate, not a loophole: validation enforces only the one direction
@@ -124,16 +125,14 @@ THE THREE VERDICTS.
 
 WHAT A FINDING MAY NOT SAY. It may not name a `system_family` or `primary_role` id, and
 neither may `rule` or an evidence `label`. Validation rejects an assessment containing
-one, in kebab-case as readily as with underscores, because proposing a classification is
-the human's call. Quoting page prose that resembles a role or family is fine; writing the
-identifier is not.
+one, in kebab-case as readily as with underscores. You may quote page prose that
+resembles a role or family.
 
 WHAT YOU MAY NEVER CHANGE. Every field on a signal that the sweep wrote — `story_id`,
 `story_url`, `title`, `url`, `points`, `num_comments`, `submitted_at`, `page_status`,
 `content_sha256`, `fetched_at`, `status`, `discovered_at` — is provenance, not yours to
 touch. Adding an `assessment` to a signal that lacks one is the only change this routine
-may make; overwriting an existing `assessment` is an edit to a proposal a human may
-already have read, and `finish` rejects it exactly like every other unexpected change.
+may make. Preserve prior proposals. `finish` rejects edits to existing blocks.
 
 WHEN A GUARD FAILS. Report what failed and stop. Do not retry, do not work around it, and
 do not edit any file to make a check pass. A failed run costs a day; a wrong record in the

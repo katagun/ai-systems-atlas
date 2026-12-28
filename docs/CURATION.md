@@ -99,17 +99,13 @@ The three system-family profiles are not comparable. Dedicated inference-service
 
 ## Editorial review and automated refresh
 
-Automation may author classifications, traits, editorial prose, scores, confidence, license evidence, and `verified_at` after the full review and verification required by [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md). Each automation-authored record discloses its authorship, and the owner spot-checks a sample. The automated GitHub refresh updates live metadata and field-specific timestamps such as `stars_verified_at`.
+Under [ADR 058](adr/058-autonomous-catalog-review.md), automation authors and double-checks classifications, traits, prose, scores, confidence, evidence and review dates. Follow the [two-pass review](RUNBOOKS.md#autonomous-editorial-review) for each decision. Record its outcome in the pull request and disclose authorship in each record.
 
-A GitHub-detected license mismatch is a review trigger, not a new license conclusion. Automation marks `license_review_status` as `review_required` and opens a durable incident without hiding the project or changing its reviewed licenses or source model. A human resolves the evidence and classification.
+The GitHub refresh updates live metadata and timestamps such as `stars_verified_at`. A detected license mismatch opens a durable `review_required` incident. Keep the project visible with its reviewed licenses and source model until the [license review](RUNBOOKS.md#resolve-a-license-review) establishes the evidence and classification.
 
-The evidence-link checker likewise treats a changed mutable terms page as a review trigger,
-not as a new license or product-terms conclusion. Its operational cache may record HTTP
-validators and normalized content hashes, but it never changes evidence, editorial fields,
-or `verified_at`. A human reviews the changed page and advances every affected evidence
-date; only newer dates for all records sharing the URL authorize a new cached baseline.
+The evidence-link checker records HTTP validators and normalized content hashes. When a terms page changes, review the page and every affected reference before advancing evidence dates. Only newer dates for all records sharing the URL authorize a new cached baseline. Leave unresolved drift open.
 
-A candidate's `triage` block carries proposals until the complete collection review is accepted. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md) and its amendment in [ADR 055](adr/055-automation-authors-reviewed-records-with-disclosure.md).
+A candidate's `triage` block carries proposals until the full editorial review succeeds. See [ADR 024](adr/024-candidate-triage-proposals-are-unaccepted-evidence.md).
 
 ## Review workflow
 
@@ -118,10 +114,9 @@ A candidate's `triage` block carries proposals until the complete collection rev
 3. Choose family, then primary role, then orthogonal traits.
 4. Score only against the matching family profile.
 5. Record strengths, weaknesses, why the project matters, confidence, and verification date.
-6. Remove or resolve any corresponding candidate or license-review record.
-7. Run `uv run python scripts/sync_web_data.py`, `uv run python scripts/build_web_payload.py`,
-   `uv run python scripts/build_share_pages.py`, and `node scripts/build_asset_version.mjs`.
-8. Run validation and tests with `uv`, then exercise the static UI.
+6. Recheck every conclusion against the source material, including any exclusion or incident resolution. Apply the reviewed decision and matching queue changes together.
+7. Run `uv run python scripts/regenerate.py` and commit its output.
+8. Run the [local checks](OPERATIONS.md#pre-commit) and [browser verification](WEB.md).
 
 Automated system discovery writes durable candidates with proposed family and role. Automated model ingestion writes provider-independent metadata to the public `models-dev.json` snapshot and to the separate review queue. Source rows and candidates carry discovery metadata and proposals. Promotion requires the complete editorial and license review.
 

@@ -1525,7 +1525,7 @@ def validate_trust_record(
     collection_verified_at: object,
     errors: list[str],
 ) -> None:
-    """Validate an unscored, human-owned trust record: documentation statuses plus pinned third-party findings.
+    """Validate an unscored trust record with documentation statuses and pinned third-party findings.
 
     The block never enters a score. Its statuses say whether the operator publishes a
     statement, never what the service does; the note carries every exception in prose.
@@ -3775,7 +3775,7 @@ def validate_model_dispositions(
 def validate_openrouter_dispositions(
     data: dict[str, Any], errors: list[str]
 ) -> tuple[set[str], bool]:
-    """Validate the human-owned OpenRouter decisions: the terms review and each disposition.
+    """Validate the OpenRouter terms review and each disposition.
 
     Returns the dispositioned routes and whether a terms review is recorded (ADR 039).
     """
@@ -4427,9 +4427,9 @@ def validate_exclusions(
 ) -> None:
     """A repository is curated, a candidate, or excluded - never two of those.
 
-    Every exclusion carries two human-owned dates: ``excluded_at``, when the
-    decision was first recorded, and ``verified_at``, when a reviewer last
-    re-checked the reason against current sources. Automation never sets either.
+    Every exclusion carries two editorial dates. ``excluded_at`` records when the
+    decision was first made and ``verified_at`` when a reviewer last checked the
+    reason against current sources. Metadata refreshes leave both dates alone.
     """
     for item in exclusions_data.get("entries", []):
         prefix = (
