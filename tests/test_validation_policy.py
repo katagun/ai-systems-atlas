@@ -4059,6 +4059,31 @@ class ValidationPolicyTests(unittest.TestCase):
             errors,
         )
 
+    def test_declared_and_verified_components_can_share_a_license(self) -> None:
+        temporary, root = self.temporary_catalog()
+        self.addCleanup(temporary.cleanup)
+        path = root / "directory" / "models.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        model = next(
+            item
+            for item in document["models"]
+            if item["id"] == "model-xiaomi-mimo-v2-6-flash"
+        )
+        # The bundled code's MIT text does not establish the weight license.
+        model["license_evidence"].append(
+            {
+                "license_id": "MIT",
+                "kind": "web_terms",
+                "scope": "Bundled inference code",
+                "url": "https://example.org/code/LICENSE",
+                "verified_at": model["verified_at"],
+            }
+        )
+        self.write_json(path, document)
+        self.write_json(root / "web" / "models.json", document)
+
+        self.assertEqual([], validate(root))
+
     def test_model_declaration_alone_cannot_verify_a_license(self) -> None:
         temporary, root = self.temporary_catalog()
         self.addCleanup(temporary.cleanup)

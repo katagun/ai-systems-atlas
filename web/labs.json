@@ -191,11 +191,11 @@
     {
       "id": "lab-aleph-alpha",
       "name": "Aleph Alpha",
-      "url": "https://aleph-alpha.com/",
-      "description": "The Heidelberg company that trains Kolibri, its sovereign German-English open-weight language model for public administration and regulated industry.",
+      "url": "https://aleph-alpha.com/en/",
+      "description": "The Heidelberg team behind Bienenelfe trains English and German language models for document work and research. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
       "lab_type": "ai_company",
       "headquarters": "de",
-      "organization_note": "Two entities carry the organization's name, and the Kolibri model card separates them: it names \"Model Provider Aleph Alpha GmbH\" and \"Model Developer Aleph Alpha Research GmbH\", so the model record names the research company as developer and this record's catalog_names carries that string. Aleph Alpha GmbH is the entity on the imprint, entered in the commercial register at Mannheim as HRB 732804, represented by Ilhan Scheer, with the registered office at Speyerer Straße 14, 69115 Heidelberg and further offices in Berlin, Bayreuth, and München; it publishes the Kolibri weights under its own name. The organization develops and serves the Kolibri line itself, its models-overview page listing Kolibri as the only current model, and it offers enterprise deployment and specialization through sales contact rather than a documented self-serve API, so no inference-service, runtime, specification, or pack record names it and the tags row counts none of them. It publishes no frontier-safety, responsible-scaling, preparedness, or risk-management framework on its own pages: the site navigation carries Models, Offering, Blog, and Newsroom only, and the newsroom files announcements under Company, Partnership, and Product. What it does publish is per-release documentation — a model card with Responsible Use and Risks and limitations sections, a public training-data summary, a 189-page technical report, and a General-Purpose AI Code of Practice point of contact for rightsholders — so safety_framework is omitted rather than filled with a model card. Its position is unsettled by its own announcement: on 16 September 2026 Aleph Alpha and Cohere signed a definitive business combination agreement under which the unified company will \"operate globally as Cohere\", be \"dual-headquartered in Berlin and in Toronto\", keep Aleph Alpha's Heidelberg office as a research center, and appoint Ilhan Scheer as Cohere's Chief Operating Officer and Samuel Weinbach as its Chief Research Officer. The announcement states the transaction \"remains subject to final regulatory approvals\" and is \"expected to close later this year\", so no parent_organization is recorded while the deal is unclosed; both headquarters named for the combined company are a Cohere question, tracked separately, and the separate legal entities here are Heidelberg's.",
+      "organization_note": "The model cards credit Aleph Alpha Research GmbH as developer and Aleph Alpha GmbH as provider. The imprint gives the provider’s address in Heidelberg. On 23 December 2026 Aleph Alpha confirmed that its combination with Cohere had closed following regulatory approval. The developer credit follows the released checkpoints. The announcement does not specify a legal parent for the research company. Its public documentation and news cover responsible use at the model level. I found no separate organization-wide framework for frontier risk.",
       "catalog_names": [
         "Aleph Alpha Research GmbH"
       ],
@@ -203,7 +203,7 @@
       "channels": [
         {
           "kind": "model_catalog",
-          "url": "https://aleph-alpha.com/en/models-overview/"
+          "url": "https://aleph-alpha.com/en/model-documentation/"
         },
         {
           "kind": "news",
@@ -221,48 +221,54 @@
       "evidence": [
         {
           "kind": "web",
-          "label": "Kolibri-1 model card: Model Provider Aleph Alpha GmbH and Model Developer Aleph Alpha Research GmbH, release date 3 October 2026, and the Apache 2.0 licence scope over the repository's weights and configuration files",
-          "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
-          "verified_at": "2026-10-03"
+          "label": "Organization and research areas",
+          "url": "https://aleph-alpha.com/en/",
+          "verified_at": "2026-12-28"
         },
         {
           "kind": "web",
-          "label": "Imprint: Aleph Alpha GmbH, Speyerer Straße 14, 69115 Heidelberg, represented by Ilhan Scheer, entered in the commercial register at Mannheim as HRB 732804",
-          "url": "https://aleph-alpha.com/en/imprint/",
-          "verified_at": "2026-10-03"
+          "label": "Dated release documentation for the Bienenelfe series",
+          "url": "https://aleph-alpha.com/en/model-documentation/",
+          "verified_at": "2026-12-28"
         },
         {
           "kind": "web",
-          "label": "Models overview: specialized sovereign LLMs built for the public sector, defence, and industry, with Kolibri as the only model listed and enterprise deployment offered on Aleph Alpha infrastructure",
-          "url": "https://aleph-alpha.com/en/models-overview/",
-          "verified_at": "2026-10-03"
-        },
-        {
-          "kind": "web",
-          "label": "News announcement of 16 September 2026: a definitive business combination agreement with Cohere, the unified company operating globally as Cohere, dual-headquartered in Berlin and Toronto with Heidelberg kept as a research center, subject to regulatory approvals and expected to close later in 2026",
-          "url": "https://aleph-alpha.com/en/news/cohere-agreement-transatlantic-sovereign-ai/",
-          "verified_at": "2026-10-03"
-        },
-        {
-          "kind": "web",
-          "label": "Newsroom index: company announcements filed under Company, Partnership, and Product, with no frontier-safety, responsible-scaling, or preparedness framework published",
+          "label": "Newsroom and corporate updates",
           "url": "https://aleph-alpha.com/en/news/",
-          "verified_at": "2026-10-03"
+          "verified_at": "2026-12-28"
         },
         {
           "kind": "web",
-          "label": "Official GitHub organization linked from the site footer, publishing the aleph-alpha-inference serving package and the training frameworks",
+          "label": "Official code organization",
           "url": "https://github.com/Aleph-Alpha",
-          "verified_at": "2026-10-03"
+          "verified_at": "2026-12-28"
         },
         {
           "kind": "web",
-          "label": "Aleph-Alpha Hugging Face organization publishing the Kolibri weights",
+          "label": "Published weights and model cards",
           "url": "https://huggingface.co/Aleph-Alpha",
-          "verified_at": "2026-10-03"
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Completion announcement dated 23 December 2026",
+          "url": "https://aleph-alpha.com/en/blog/cohere-and-aleph-alpha-complete-business-combination/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Registered provider and Heidelberg address",
+          "url": "https://aleph-alpha.com/en/imprint/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Mini model provider and developer credits",
+          "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+          "verified_at": "2026-12-28"
         }
       ],
-      "verified_at": "2026-10-03",
+      "verified_at": "2026-12-28",
       "admission_basis": "reviewed_release",
       "display_order": 280
     },
@@ -8528,6 +8534,456 @@
       "admission_basis": "reviewed_release",
       "display_order": 1500,
       "parent_organization": "MongoDB, Inc."
+    },
+    {
+      "id": "lab-deepgram",
+      "name": "Deepgram",
+      "url": "https://deepgram.com/",
+      "description": "Deepgram builds speech recognition and synthesis models and offers tools for developers building voice agents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Deepgram, Inc. gives a San Francisco address for legal notices. The company describes Singapore as the planned headquarters for its Asia Pacific operations.",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "Deepgram"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://developers.deepgram.com/docs/models-languages-overview"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://developers.deepgram.com/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://deepgram.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Voice products and developer platform",
+          "url": "https://deepgram.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company and model development",
+          "url": "https://deepgram.com/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Contracting entity and notice address",
+          "url": "https://deepgram.com/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Regional headquarters announcement",
+          "url": "https://deepgram.com/careers",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Available models",
+          "url": "https://developers.deepgram.com/docs/models-languages-overview",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "API releases",
+          "url": "https://developers.deepgram.com/changelog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Product news and research",
+          "url": "https://deepgram.com/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Flux version 1.5 authorship",
+          "url": "https://developers.deepgram.com/changelog/2026/12/17",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1510
+    },
+    {
+      "id": "lab-fireworks-ai",
+      "name": "Fireworks AI",
+      "url": "https://fireworks.ai/about",
+      "description": "Fireworks AI develops specialized models and provides infrastructure for training and running them. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Fireworks Research trained Ember-1. Fireworks.ai, Inc. operates the platform that also serves models by other developers. Its terms give a notice address in San Mateo, California.",
+      "catalog_names": [
+        "Fireworks AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://fireworks.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://fireworks.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and platform",
+          "url": "https://fireworks.ai/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Ember-1 development by Fireworks Research",
+          "url": "https://fireworks.ai/blog/ember-1",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Operating entity and notice address",
+          "url": "https://fireworks.ai/terms-of-service",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://fireworks.ai/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research and product releases",
+          "url": "https://fireworks.ai/blog",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1520
+    },
+    {
+      "id": "lab-invergent",
+      "name": "Invergent",
+      "url": "https://invergent.ai/",
+      "description": "Invergent develops decision models and tool-using language models for organizations that run AI on their own infrastructure. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ro",
+      "organization_note": "Invergent S.A. is based in Romania. It publishes weights under Surogate and develops the training and serving engine under invergent-ai. Its products include the Surogate platform and DenseMAX appliances.",
+      "catalog_names": [
+        "Invergent"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://invergent.ai/blog/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/surogate"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/invergent-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Invergent products and publication links",
+          "url": "https://invergent.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company and applied AI work",
+          "url": "https://invergent.ai/company/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Entity, location and licensing boundaries",
+          "url": "https://invergent.ai/terms/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Invergent release posts",
+          "url": "https://invergent.ai/blog/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Surogate model organization",
+          "url": "https://huggingface.co/surogate",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Invergent engineering organization",
+          "url": "https://github.com/invergent-ai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Rune authorship and engine links",
+          "url": "https://huggingface.co/surogate/rune-26b-a4b-GGUF",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1530
+    },
+    {
+      "id": "lab-pixilab",
+      "name": "PixiLab",
+      "url": "https://pixilab.ai/",
+      "catalog_names": [
+        "PixiLab"
+      ],
+      "lab_type": "technology_company",
+      "headquarters": "cy",
+      "description": "The Cyprus software company behind Nemini publishes Blink, a model that assigns probabilities to a list of choices. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "organization_note": "The company site identifies LABPIXI LTD in Nicosia and lists Nemini alongside its storage, photography and other software. The Blink release credits both sites, and Nemini identifies PixiLab as its maker. The publisher profile links back to the company and lists the checkpoints. I found no organization-wide risk framework on the company, product or model pages.",
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/PixilabAI"
+        }
+      ],
+      "systems": [],
+      "verified_at": "2026-12-28",
+      "admission_basis": "reviewed_release",
+      "display_order": 1540,
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company products and Nicosia contact details",
+          "url": "https://pixilab.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Nemini product and company credit",
+          "url": "https://nemini.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publishing profile and company link",
+          "url": "https://huggingface.co/PixilabAI",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Blink authorship and downloadable weights",
+          "url": "https://huggingface.co/PixilabAI/Blink-v0.3-26B-A4B-FP8",
+          "verified_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "lab-pulse",
+      "name": "Pulse",
+      "url": "https://www.runpulse.com/",
+      "description": "Pulse develops document processing models that read text and handwriting, locate words and extract structured information. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Pulse Software, Corp. identifies its US base in its privacy notice. The company publishes Caspian through the pulse-ai organization and credits Pulse Labs on its technical report.",
+      "catalog_names": [
+        "Pulse"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/pulse-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Pulse-Software-Corp"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.runpulse.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Document processing products",
+          "url": "https://www.runpulse.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company identity and US base",
+          "url": "https://www.runpulse.com/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/pulse-ai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization",
+          "url": "https://github.com/Pulse-Software-Corp",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Caspian research and release",
+          "url": "https://engineering.runpulse.com/caspian-ocr-mini",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release news",
+          "url": "https://www.runpulse.com/blog",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1550,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-semfence",
+      "name": "SemFence",
+      "url": "https://semfence.com/",
+      "description": "SemFence develops compact speech synthesizers and operates a marketplace for GPU rentals and AI services. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "none_listed",
+      "organization_note": "SemFence publishes both Pingo language editions under its own name. Its draft rental terms leave the legal name and business address blank, and the model pages give no headquarters.",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "SemFence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/semfence"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/SemFence"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "GPU marketplace and API offerings",
+          "url": "https://semfence.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Draft terms and incomplete entity fields",
+          "url": "https://semfence.com/termos-aluguel-gpu",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publishing organization",
+          "url": "https://huggingface.co/semfence",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "English reader and training account",
+          "url": "https://huggingface.co/semfence/pingo-en-edge",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Brazilian Portuguese reader and training account",
+          "url": "https://huggingface.co/semfence/pingo-ptbr-edge",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software publishing organization",
+          "url": "https://github.com/SemFence",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Pingo implementations linked from the model cards",
+          "url": "https://github.com/SemFence/pingo-ptbr-edge",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1560
+    },
+    {
+      "id": "lab-valendra",
+      "name": "Valendra",
+      "url": "https://valendra.tech/",
+      "description": "Valendra builds software and cloud infrastructure in Jerez de la Frontera. Its SherryOmni models support multilingual voice conversations. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "es",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Valendra Tech SL describes itself as a technology engineering company in Jerez de la Frontera, Spain. Its team publishes speech models and adapts inference software for them.",
+      "catalog_names": [
+        "Valendra"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/valendra"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/valendra-tech"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Business and location",
+          "url": "https://valendra.tech/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher and variants",
+          "url": "https://huggingface.co/valendra",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software publisher",
+          "url": "https://github.com/valendra-tech",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "SherryOmni release and authors",
+          "url": "https://huggingface.co/valendra/sherryomni-1.0",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1570,
+      "verified_at": "2026-12-28"
     }
   ],
   "updated_at": "2026-12-28"

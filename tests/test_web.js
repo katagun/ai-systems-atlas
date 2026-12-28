@@ -3738,10 +3738,21 @@ test("word tables preserve IDs, separators and phrases while model descriptions 
   assert.deepEqual(decodeSearchIndex(index), index);
 });
 
+test("compact search codes cross both word table boundaries", () => {
+  const words = Array(703).fill("other");
+  for (const [position, word] of [[0, "first"], [25, "last"], [26, "next"], [701, "end"], [702, "third"]]) {
+    words[position] = word;
+  }
+  const entries = { A: "A Z-AA  ZZ.AAA, 東京" };
+  assert.deepEqual(decodeSearchIndex({ words: words.join(" "), entries }), { A: "first last-next  end.third, 東京" });
+  assert.deepEqual(decodeSearchIndex({ words: "", entries: { A: "plain" } }), { A: "plain" });
+});
+
 test("bad search payloads fail before an index can replace the card fallback", () => {
   const legacy = { words: "plain TEXT", entries: "\tid\tprose" };
   assert.deepEqual(decodeSearchIndex(legacy), legacy);
   for (const payload of [null, [], { x: 1 }, { x: "\tbad prefix" },
+    { words: "one  two", entries: { x: "A" } }, { words: "one", entries: { x: "B" } },
     { words: { A: "word", B: "INVALID" }, entries: { x: "A" } },
     { words: {}, entries: { x: "Z" } }, { words: { A: 1 }, entries: { x: "A" } }]) {
     assert.throws(() => decodeSearchIndex(payload));

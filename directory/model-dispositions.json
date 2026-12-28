@@ -829,6 +829,42 @@
       "disposition": "excluded",
       "reason": "Substrate AI describes Orion Pro as a maintained set of serving and sampling defaults. It identifies fine-tuned Orion models as future work. https://docs.serenityedge.ai/docs/models/#orion and https://docs.serenityedge.ai/terms/terms-of-service/ Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
       "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "inception/mercury-2",
+      "disposition": "held",
+      "reason": "Inception lists Mercury 2 for chat completions. Its Mercury API and dashboard close after December 28, 2026. Hold pending a documented route that will continue serving this release. https://docs.inceptionlabs.ai/support/wind-down https://docs.inceptionlabs.ai/get-started/models Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "inception/mercury-2.5",
+      "disposition": "held",
+      "reason": "Inception lists Mercury 2.5 for chat completions. Its Mercury API and dashboard close after December 28, 2026. Hold pending a documented route that will continue serving this release. https://docs.inceptionlabs.ai/support/wind-down https://docs.inceptionlabs.ai/get-started/models Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "inception/mercury-3",
+      "disposition": "held",
+      "reason": "Inception lists Mercury 3 for chat completions. Its Mercury API and dashboard close after December 28, 2026. Hold pending a documented route that will continue serving this release. https://docs.inceptionlabs.ai/support/wind-down https://docs.inceptionlabs.ai/get-started/models Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "inception/mercury-decide",
+      "disposition": "held",
+      "reason": "Inception lists Mercury Decide for typed decisions. Its Mercury API and dashboard close after December 28, 2026. Hold pending a documented route that will continue serving this release. https://docs.inceptionlabs.ai/support/wind-down https://docs.inceptionlabs.ai/get-started/models Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "inception/mercury-edit-2",
+      "disposition": "held",
+      "reason": "Inception lists Mercury Edit 2 for edit and fill-in-the-middle completions. Its Mercury API and dashboard close after December 28, 2026. Hold pending a documented route that will continue serving this release. https://docs.inceptionlabs.ai/support/wind-down https://docs.inceptionlabs.ai/get-started/models Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "respan/span-01",
+      "disposition": "held",
+      "reason": "Respan says Span-02 replaced Span-01. Atlas covers the successor as model-respan-span-02. Hold until Respan documents a current way to request the original release. https://www.respan.ai/blog/introducing-span-1 https://www.respan.ai/models/span-01 Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
     }
   ]
 }

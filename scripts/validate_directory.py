@@ -3418,15 +3418,15 @@ def validate_models(
                 for item in license_items
                 if isinstance(item, dict) and item.get("declaration_only") is not True
             }
-            declaration_only = declarations - other_evidence
-            if (
-                model.get("license_review_status") == "declared"
-                and not declaration_only
-            ):
+            # One license ID can cover several components. Text for one
+            # component need not substantiate a declaration for another.
+            if model.get("license_review_status") == "declared" and not declarations:
                 errors.append(
                     f"{prefix}: declared status requires declaration-only license evidence"
                 )
-            if model.get("license_review_status") == "verified" and declaration_only:
+            if model.get("license_review_status") == "verified" and (
+                declarations - other_evidence
+            ):
                 errors.append(
                     f"{prefix}: a declaration alone cannot verify a material license"
                 )
