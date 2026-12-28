@@ -277,6 +277,9 @@ test("a deep-linked model boots from its payload and fetches its own detail", as
 
   const strengths = recordView(page, "model").locator(".detail-block").filter({ hasText: "Strengths" });
   await expect(strengths.locator("li").first()).not.toHaveText("—");
+  const metadata = recordView(page, "model").locator(".detail-block").filter({ hasText: "Release metadata" });
+  await expect(metadata).toContainText("Open weights reported: No");
+  await expect(metadata).toContainText("License reported: Not reported");
   const dimensions = recordView(page, "model").locator(".score-table tr").filter({ hasNotText: "Overall" });
   expect(await dimensions.locator("td:nth-child(2)").allInnerTexts()).not.toContain("—");
 });
@@ -294,6 +297,9 @@ test("a model dialog degrades to dashes when its detail never arrives", async ({
   await expect(dimensions.locator("td").nth(1)).toHaveText("—");
   const boundary = content.locator(".detail-block").filter({ hasText: "Model boundary" });
   await expect(boundary.locator("p").first()).toHaveText("—");
+  const metadata = content.locator(".detail-block").filter({ hasText: "Release metadata" });
+  await expect(metadata).toContainText("Open weights reported: —");
+  await expect(metadata).toContainText("License reported: —");
   await expect(content.locator(".detail-block").filter({ hasText: "Tradeoffs" }).locator("li")).toHaveText(["—"]);
   await expect(content).not.toContainText("undefined");
 });

@@ -1155,6 +1155,11 @@
       "definition": "Headquartered in Cyprus (ISO 3166-1 CY)."
     },
     {
+      "id": "dk",
+      "name": "Denmark",
+      "definition": "Headquartered in Denmark (ISO 3166-1 DK)."
+    },
+    {
       "id": "fr",
       "name": "France",
       "definition": "Headquartered in France (ISO 3166-1 FR)."
@@ -2709,6 +2714,31 @@
     {
       "id": "LicenseRef-OCRia-nano",
       "name": "OCRia-nano Model License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-EcoGPT-Attribution-1.0",
+      "name": "EcoGPT Attribution License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-rikAI-Community-1.0",
+      "name": "rikAI Community License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "CC-BY-NC-SA-4.0",
+      "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Apodex-API-Terms",
+      "name": "Apodex Commercial API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Plapre-4-Use",
+      "name": "Plapre 4 Responsible Use",
       "kind": "restricted"
     }
   ],

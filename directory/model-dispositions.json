@@ -901,6 +901,36 @@
       "disposition": "held",
       "reason": "Morph documents prism-text as a detection API route. Revisit when Morph publishes a dated launch or identifies the route as a fixed snapshot. https://www.morphllm.com/products/prism https://www.morphllm.com/ai-detector/playground/prism Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
       "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "morph/reflex",
+      "disposition": "held",
+      "reason": "Morph shows reflex as an API identifier. Revisit when Morph identifies a stable snapshot or dates the model launch. https://www.morphllm.com/products/reflex https://www.morphllm.com/blog Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "gnani/evon-v3.5",
+      "disposition": "held",
+      "reason": "Gnani announces Evon 3.5 and documents API access. Revisit when the publisher identifies applicable hosted terms or a licensed weight release. https://docs.gnani.ai/api/LLM/overview https://www.gnani.ai/press-releases/gnani-ai-launches-evon-3-5-indic-language-model https://www.gnani.ai/legal/eula Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "levanto/levanto-sage-v1.4",
+      "disposition": "held",
+      "reason": "Levanto documents Sage 2 and a moving alias. Revisit when the developer documents a distinct Sage 1.4 release and access path. https://www.levanto.ai/model https://docs.levanto.ai/decision-model/quickstart Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "minimax/MiniMax-H3-Max",
+      "disposition": "held",
+      "decided_at": "2026-12-28",
+      "reason": "fal trained MiniMax H3 Max from MiniMax H3. Revisit when the catalog can credit fal separately in the MiniMax namespace and the providers clarify how the public H3 territorial restrictions apply to hosted derivatives. https://fal.ai/models/minimax/h3-max/text-to-video/api https://blog.fal.ai/introducing-h3-max-by-fal/ https://www.minimax.io/blog/minimax-h3-family https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence."
+    },
+    {
+      "source_id": "minimax/MiniMax-H3-Max-Turbo",
+      "disposition": "held",
+      "decided_at": "2026-12-28",
+      "reason": "fal trained MiniMax H3 Max Turbo from MiniMax H3. Revisit when the catalog can credit fal separately in the MiniMax namespace and the providers clarify how the public H3 territorial restrictions apply to hosted derivatives. https://fal.ai/models/minimax/h3-max-turbo/text-to-video/api https://blog.fal.ai/introducing-h3-max-by-fal/ https://www.minimax.io/blog/minimax-h3-family https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence."
     }
   ]
 }

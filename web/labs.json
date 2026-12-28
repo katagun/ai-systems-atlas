@@ -9654,6 +9654,523 @@
       ],
       "verified_at": "2026-12-28",
       "display_order": 1690
+    },
+    {
+      "id": "lab-blackfrost-ai",
+      "name": "Blackfrost AI",
+      "url": "https://blackfrostai.com/",
+      "description": "Blackfrost AI trains and hosts models that help security teams evaluate threats and review incidents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Blackfrost Softwares Corp operates the Blackfrost_AI brand in Las Vegas. The IceWall site also names Blackfrost AI LLC. The pages do not explain the relationship between the two entities.",
+      "catalog_names": [
+        "Blackfrost AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://blackfrostai.com/models"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Blackfrost-Research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and location",
+          "url": "https://blackfrostai.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Founder and organization",
+          "url": "https://blackfrostai.com/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://blackfrostai.com/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Operator terms",
+          "url": "https://blackfrostai.com/legal/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "IceWall operator",
+          "url": "https://icewall.blackfrostai.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/Blackfrost-Research",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1700,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-ecogpt",
+      "name": "EcoGPT",
+      "url": "https://ecogpt.com/about",
+      "description": "EcoGPT develops text detectors and runs chat and creative tools. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "EcoGPT identifies itself as a US company on its publisher profile and in its policies. Its about page describes infrastructure in Washington. The terms identify the operator as EcoGPT.",
+      "catalog_names": [
+        "EcoGPT"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ecogpt"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Team and infrastructure",
+          "url": "https://ecogpt.com/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator",
+          "url": "https://ecogpt.com/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Location in privacy policy",
+          "url": "https://ecogpt.com/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Detectors and organization",
+          "url": "https://huggingface.co/ecogpt",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1710,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-edgeinstant",
+      "name": "EdgeInstant",
+      "url": "https://huggingface.co/EdgeInstant",
+      "description": "EdgeInstant publishes models and inference code for processing speech, images and text on local devices. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "EdgeInstant identifies itself as a company on its model hub. Its code and weight pages give a shared contact but name no legal entity, parent or headquarters.",
+      "catalog_names": [
+        "EdgeInstant"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/EdgeInstant"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/EdgeInstant"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and weights",
+          "url": "https://huggingface.co/EdgeInstant",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/EdgeInstant",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "EdgeIn release and contact",
+          "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1720,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-heronetic",
+      "name": "Heronetic",
+      "url": "https://heronetic.com/",
+      "description": "Heronetic develops small language models and software for applications that need quick responses. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Heronetic LLC publishes models under its own name. Its company profile identifies the founder and its contact page gives an email address without naming a headquarters.",
+      "catalog_names": [
+        "Heronetic"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Heronetic"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://heronetic.com/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://heronetic.com/articles/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and research",
+          "url": "https://heronetic.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Contact and legal name",
+          "url": "https://heronetic.com/contact/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Publishing organization",
+          "url": "https://huggingface.co/Heronetic",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model directory",
+          "url": "https://heronetic.com/models/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Publications",
+          "url": "https://heronetic.com/articles/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Nano preview release",
+          "url": "https://heronetic.com/articles/heronetic-1-nano-preview/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1730,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-rustingstudio",
+      "name": "RustingStudio",
+      "url": "https://rustingstudio.com/",
+      "description": "RustingStudio studies compact language models and 3D reconstruction and builds Rust software to train and run them. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "RustingStudio describes itself as an independent research lab based in Germany. Its nonprofit publishing account lists both Spark models. The studio identifies Vasyl Trefilov as the owner.",
+      "catalog_names": [
+        "RustingStudio"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/rusting-studio"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/RustingStudio"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://rustingstudio.com/models"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Studio projects",
+          "url": "https://rustingstudio.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Studio team",
+          "url": "https://rustingstudio.com/team",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit lab and location",
+          "url": "https://huggingface.co/rusting-studio",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model directory",
+          "url": "https://rustingstudio.com/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization",
+          "url": "https://github.com/RustingStudio",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "SparkV1.1 release",
+          "url": "https://huggingface.co/rusting-studio/SparkV1.1-50M",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1740,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-vertex-agi",
+      "name": "Vertex AGI",
+      "url": "https://www.vertexagi.dev/",
+      "description": "Vertex AGI develops small language models for focused tasks such as dialogue and evaluates them on held-out examples. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Vertex AGI describes a single-operator research lab and lists itself as a nonprofit on its publishing profile. Its website and profile provide contact channels without naming a headquarters.",
+      "catalog_names": [
+        "Vertex AGI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/VertexAGI"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://www.vertexagi.dev/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.vertexagi.dev/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab",
+          "url": "https://www.vertexagi.dev/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Development and publication practices",
+          "url": "https://www.vertexagi.dev/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Organization type and contact",
+          "url": "https://huggingface.co/VertexAGI",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://www.vertexagi.dev/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Lab news",
+          "url": "https://www.vertexagi.dev/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Prism release",
+          "url": "https://huggingface.co/VertexAGI/prism-roleplay-2-mini",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1750,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-xjtu-research-group",
+      "name": "XJTU Research Group",
+      "url": "https://huggingface.co/XJTU-Intelligent-Manufacturing1",
+      "description": "The XJTU Research Group studies compact language models for bilingual reading and information extraction. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The university publishing profile identifies the intelligent manufacturing research group at Xi’an Jiaotong University. Its English release credits the XJTU Research Group. The university lists its address in Xi’an, China.",
+      "catalog_names": [
+        "XJTU Research Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/XJTU-Intelligent-Manufacturing1"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University publisher and group name",
+          "url": "https://huggingface.co/XJTU-Intelligent-Manufacturing1",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "English developer credit",
+          "url": "https://huggingface.co/XJTU-Intelligent-Manufacturing1/S-Series-399M",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "University identity and address",
+          "url": "https://en.xjtu.edu.cn/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1760,
+      "verified_at": "2026-12-28",
+      "parent_organization": "Xi’an Jiaotong University"
+    },
+    {
+      "id": "lab-rikai",
+      "name": "rikai",
+      "url": "https://rikaillm.com/",
+      "description": "rikai trains compact translation models and uses local inference in its language learning app. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "rikai LLC publishes models under rikai-translate. Its terms identify a Pennsylvania limited liability company without giving a headquarters or principal address.",
+      "catalog_names": [
+        "rikai"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/rikai-translate"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "App and translation models",
+          "url": "https://rikaillm.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Terms naming rikai LLC",
+          "url": "https://rikaillm.com/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model downloads and privacy",
+          "url": "https://rikaillm.com/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight catalog",
+          "url": "https://huggingface.co/rikai-translate",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1770,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-syv-ai",
+      "name": "syv.ai",
+      "url": "https://syv.ai/",
+      "description": "syv.ai develops Danish language and speech models in Copenhagen. It publishes the Plapre speech synthesizers and helps organizations deploy AI systems. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "dk",
+      "organization_note": "The Danish AI consultancy identifies itself as syv.ai under registration DK44671247. Its syvai account publishes model weights and its syv-ai organization publishes code.",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "syv.ai"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/syvai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/syv-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "AI products and consulting",
+          "url": "https://syv.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Copenhagen team",
+          "url": "https://syv.ai/om-os",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Registration and address",
+          "url": "https://syv.ai/privatlivspolitik",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Plapre development",
+          "url": "https://syv.ai/viden/plapre",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/syvai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/syv-ai",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1780
     }
   ],
   "updated_at": "2026-12-28"
