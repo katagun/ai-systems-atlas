@@ -23,6 +23,28 @@ test("opening a record writes a shareable URL, survives reload, and closes on ba
   await expect(page).toHaveURL(/collection=systems/);
 });
 
+test("the system record pairs exact scores with both sides of its review", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/?collection=systems&record=system:aider");
+  const view = recordView(page, "system");
+  const scores = view.locator(".score-table");
+  await expect(scores.locator("span").first()).toBeVisible();
+  await expect(scores.getByText("Overall")).toBeInViewport();
+  const strengths = view.getByRole("heading", { name: "Strengths" });
+  const weaknesses = view.getByRole("heading", { name: "Weaknesses" });
+  await expect(weaknesses).toBeInViewport();
+  expect((await weaknesses.boundingBox()).x).toBe((await strengths.boundingBox()).x);
+  const bars = await scores.locator("td span").evaluateAll(items => items.map(bar => ({
+    percent: parseFloat(bar.style.getPropertyValue("--score")),
+    score: Number(bar.parentElement.textContent),
+  })));
+  expect(bars.length).toBe(await scores.locator("tr").count() - 1);
+  for (const bar of bars) expect(bar.percent).toBeCloseTo(bar.score * 10);
+  await page.setViewportSize({ width: 320, height: 667 });
+  expect(await view.locator(".dialog-body").evaluate(body => body.scrollWidth - body.clientWidth)).toBe(0);
+  expect((await weaknesses.boundingBox()).y).toBeGreaterThan((await strengths.boundingBox()).y);
+});
+
 test("the record name and actions stay visible while reading evidence on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const release = await hold(page, "**/app/detail/system/claude-code.json*");

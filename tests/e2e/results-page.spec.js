@@ -7,7 +7,7 @@ const { test, expect } = require("@playwright/test");
 const { decodeSearchIndex } = require("../../web/app-core.js");
 const { collectionEntry, familyEntry, openCollection, openFamily, pressedEntry, searchAll } = require("./helpers/landing");
 const { chooseFinderGoal, finderHandoff } = require("./helpers/finder");
-const { clearControl, clearFilters, closeRecord, expectFilter, filterControl, recordView, search, searchBox, setFilter, settled, sortControl } = require("./helpers/results");
+const { clearControl, clearFilters, closeRecord, expectFilter, filterControl, openFilterGroup, recordView, search, searchBox, setFilter, settled, sortControl } = require("./helpers/results");
 
 // A word no record holds, written into one collection's search index so a
 // test controls exactly which collection answers it.
@@ -75,6 +75,7 @@ test("a term only Labs answers is listed in Everything rather than pointed at", 
 // list it. A Systems filter that hides it leaves no "0 records" line, and the
 // Agent packs button counts what Agent packs then lists.
 test("an empty result's collection buttons count where the matches are, when two collections list one record", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=systems&family=memory_system");
   await search(page, "ECC");
   const grid = page.locator("#project-grid");
@@ -309,6 +310,7 @@ test("list views keep selection and scoped scores on screen, with keyboard remov
   const tray = page.locator("#comparison-tray");
   const bottom = await tray.evaluate(el => el.getBoundingClientRect().bottom);
   expect(bottom).toBeLessThanOrEqual((await page.locator("#mobile-nav").boundingBox()).y);
+  await tray.getByRole("button", { name: "2 selected" }).press("Enter");
   const chip = tray.locator("[data-unselect]").first();
   await chip.press("Enter");
   await expect(chip).toBeFocused();
@@ -359,6 +361,50 @@ test("one selection on a short phone leaves four coding rows and an undo in reac
   await expect(tray).toBeHidden();
 });
 
+test("phone comparison keeps four picks in a single bar and reveals each full name", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?collection=models&layout=list&q=perplexity");
+  const tray = page.locator("#comparison-tray");
+  const toggle = tray.locator("#comparison-selection");
+  const names = tray.locator("[data-unselect]");
+  const picks = page.locator("#model-grid [data-compare-id]");
+  for (let i = 0; i < 4; i++) await picks.nth(i).click();
+  await expect(toggle).toHaveText("4 selected");
+  await expect(names.first()).toBeHidden();
+  const url = page.url();
+  for (const width of [375, 320]) {
+    await page.setViewportSize({ width, height: 667 });
+    const box = await tray.boundingBox();
+    expect(box.height).toBeLessThan(68);
+    expect(box.y + box.height).toBeLessThanOrEqual((await page.locator("#mobile-nav").boundingBox()).y);
+    await toggle.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(names).toHaveCount(4);
+    await expect(names.last()).toBeInViewport({ ratio: 1 });
+    const labels = await names.locator("span:first-child").evaluateAll(spans => spans.map(span => ({
+      label: span.textContent, clipped: span.scrollWidth > span.clientWidth || span.scrollHeight > span.clientHeight,
+    })));
+    expect(new Set(labels.map(item => item.label)).size).toBe(4);
+    expect(labels.some(item => item.clipped)).toBe(false);
+    await page.keyboard.press("Tab");
+    await expect(names.first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(toggle).toBeFocused();
+    await expect(names.first()).toBeHidden();
+    await expect(page).toHaveURL(url);
+  }
+  await toggle.click();
+  await names.nth(1).press("Enter");
+  await expect(names.nth(1)).toBeFocused();
+  await expect(toggle).toHaveText("3 selected");
+  await expect(picks.nth(1)).toHaveAttribute("aria-pressed", "false");
+  await searchBox(page).focus();
+  await expect(names.first()).toBeHidden();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(toggle).toBeHidden();
+  await expect(names.first()).toBeVisible();
+});
+
 test("desktop list keeps the column headings below the single toolbar and restores Role after clearing it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/?collection=systems&family=agent_system&role=coding_agent&layout=list");
@@ -402,6 +448,32 @@ test("the rail lists Systems' filters with Role first, and a count equals what c
   await option.locator("input").check();
   await expect(page.locator("#result-count")).toHaveText(new RegExp(`^${count} projects?\\b`));
   await expect(page).toHaveURL(/role=/);
+});
+
+test("on a short laptop the collection picker leaves room for all model filter headings", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/?collection=models&reviewed=1&sort=release");
+  const picker = page.locator("#scope-strip .scope-caption");
+  const rail = page.locator("#filter-rail");
+  await expect(picker).toBeVisible();
+  await expect(rail.locator("details[open]")).toHaveCount(1);
+  await expect(rail.locator("summary").last()).toContainText("Atlas reviewed");
+  await page.evaluate(() => document.fonts.ready);
+  const bounds = await rail.boundingBox();
+  const review = await rail.locator("summary").last().boundingBox();
+  expect(review.y + review.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+  await picker.click();
+  await expect(pressedEntry(page)).toHaveAccessibleName(/^Models \d/);
+  await expect(pressedEntry(page)).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(picker).toBeFocused();
+  await openFilterGroup(rail, "reviewed");
+  const active = rail.locator('[data-filter-group="reviewed"] input:checked');
+  await expect(active).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(picker).toBeHidden();
+  await expect(rail.locator("details[open]")).toHaveCount(2);
+  await expectFilter(page, "models", "reviewed", "1");
 });
 
 test("a group's counts leave its own choice aside, and focus stays while the reader moves through it", async ({ page }) => {
@@ -476,7 +548,8 @@ test("Agent packs count packs only and say so, with no Lab filter", async ({ pag
 test("the Lab filter narrows inference services to one lab's, and a reload keeps it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=inference");
-  const option = page.locator('#filter-rail [data-filter-group="lab"] .filter-option').filter({ has: page.locator('input:not([value=""])') }).first();
+  const lab = await openFilterGroup(page.locator("#filter-rail"), "lab");
+  const option = lab.locator(".filter-option").filter({ has: page.locator('input:not([value=""])') }).first();
   const value = await option.locator("input").getAttribute("value");
   const count = Number(await option.locator(".filter-count").textContent());
   const total = Number((await page.locator("#inference-result-count").textContent()).match(/^\d+/)[0]);
@@ -551,7 +624,8 @@ test("the front door hides the rail and the chips a collection left set", async 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await openCollection(page, "inference");
-  await page.locator('#filter-rail [data-filter-group="delivery"] input').nth(1).check();
+  const delivery = await openFilterGroup(page.locator("#filter-rail"), "delivery");
+  await delivery.locator("input").nth(1).check();
   await expect(page.locator("#filter-chips")).toBeVisible();
   await page.goBack();
   await expect(page.locator("#front-door")).toBeVisible();
@@ -606,6 +680,7 @@ async function expectRailEndsAbove(page, overlay, side) {
   const rail = page.locator("#filter-rail");
   await expect.poll(() => page.evaluate(selector => document.querySelector("#filter-rail").getBoundingClientRect().bottom
     - document.querySelector(selector).getBoundingClientRect().top, overlay), { message: `the rail ends above ${overlay}` }).toBeLessThanOrEqual(0);
+  await openFilterGroup(rail, await rail.locator(".filter-group").last().getAttribute("data-filter-group"));
   await rail.evaluate(element => element.scrollTo({ top: element.scrollHeight, behavior: "instant" }));
   const last = rail.locator(".filter-option").last();
   const spot = await last.evaluate((element, side) => new Promise(resolve => requestAnimationFrame(() => {
@@ -837,7 +912,8 @@ test("a collection with no group of two values gets no rail and no Filters butto
 test("Show all N appears after eight values and focuses the first value it reveals", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=systems");
-  const values = page.locator('#filter-rail [data-filter-group="license"] input:not([value=""])');
+  const group = await openFilterGroup(page.locator("#filter-rail"), "license");
+  const values = group.locator('input:not([value=""])');
   await expect(values).toHaveCount(8);
   const total = await filterControl(page, "systems", "license").locator('option:not([value=""])').count();
   expect(total).toBeGreaterThan(8);
@@ -855,7 +931,7 @@ test("Show all N appears after eight values and focuses the first value it revea
 test("Agent packs' rail counts packs only, not the installed systems beside them", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=packs");
-  const group = page.locator('#filter-rail [data-filter-group="license"]');
+  const group = await openFilterGroup(page.locator("#filter-rail"), "license");
   await expect(group).toBeVisible();
   const more = group.getByRole("button", { name: /^Show all \d+$/ });
   if (await more.isVisible()) await more.click();
@@ -876,7 +952,7 @@ test("Agent packs' rail counts packs only, not the installed systems beside them
 test("the Lab group lists its labs A–Z", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=systems");
-  const group = page.locator('#filter-rail [data-filter-group="lab"]');
+  const group = await openFilterGroup(page.locator("#filter-rail"), "lab");
   await group.getByRole("button", { name: /^Show all \d+$/ }).click();
   const names = await group.locator('.filter-option:has(input:not([value=""])) > span:not(.filter-count)').allTextContents();
   expect(names.length).toBeGreaterThan(8);
@@ -890,12 +966,45 @@ test("a value that lists nothing shows 0 and cannot be chosen", async ({ page })
   await page.goto("/?collection=inference");
   await page.locator('#filter-rail [data-filter-group="type"] input').nth(1).check();
   const empty = page.locator("#filter-rail .filter-option").filter({ has: page.locator(".filter-count", { hasText: /^0$/ }) });
+  await openFilterGroup(page.locator("#filter-rail"), await empty.first().locator("..").getAttribute("data-filter-group"));
   await expect(empty.first()).toBeVisible();
   const invalid = await empty.evaluateAll(options => options.filter(option => {
     const inputs = option.querySelectorAll("input");
     return inputs.length !== 1 || !inputs[0].matches(":disabled");
   }).map(option => option.textContent.trim()));
   expect(invalid, "Each empty option has one disabled input").toEqual([]);
+});
+
+test("phone filter summary keeps the role, opens active choices first and restores focus", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?collection=systems&family=agent_system&role=coding_agent&layout=list&sourceModel=open_source&deployment=local_cli&architecture=plain_files&agentInterface=terminal&license=Apache-2.0");
+  const more = page.locator("#more-filters");
+  const chips = page.locator("#filter-chips .filter-chip:visible");
+  await expect(more).toHaveText("+5 filters");
+  await expect(chips).toHaveCount(1);
+  await expect(chips).toContainText("Coding agent");
+  await page.evaluate(() => document.fonts.ready);
+  const fourth = await page.locator("#project-grid tbody tr").nth(3).boundingBox();
+  expect(fourth.y + fourth.height).toBeLessThanOrEqual((await page.locator("#mobile-nav").boundingBox()).y);
+  const address = page.url();
+  await more.click();
+  const sheet = page.locator("#filter-sheet");
+  const selected = await sheet.locator("summary .sheet-value").allTextContents();
+  expect(selected.slice(0, 6).every(Boolean)).toBe(true);
+  const licenses = await openFilterGroup(sheet, "license");
+  await licenses.locator("[data-filter-more]").click();
+  await expect(sheet.locator("summary .sheet-value")).toHaveText(selected);
+  await expect(licenses.locator("input:checked")).toHaveValue("Apache-2.0");
+  await page.keyboard.press("Escape");
+  await expect(more).toBeFocused();
+  expect(page.url()).toBe(address);
+  await more.click();
+  await sheet.locator("#sheet-clear").click();
+  await sheet.locator("#filter-sheet-done").click();
+  await expect(page.locator("#filters-button")).toBeFocused();
+  await expect(more).toBeHidden();
+  await expect(chips).toHaveCount(0);
+  await expect(page).toHaveURL(url => url.searchParams.get("layout") === "list" && url.searchParams.get("family") === "agent_system");
 });
 
 test("Escape closes the phone sheet and returns focus to the Filters button", async ({ page }) => {
@@ -956,7 +1065,8 @@ test("a focused control's whole ring shows in the rail, which lines up with Coll
   await searchBox(page).focus();
   const rings = await walkRings(page, "#filter-rail");
   expect(rings[0].name, "the walk starts at the skip button").toBe("Skip to results");
-  expect(rings[1].name, "and goes on to the first value").toBe("role=");
+  expect(rings[1].name, "and goes on to the first group").toBe("Role");
+  expect(rings[2].name, "then its checked value").toBe("role=");
   expectWholeRings(rings, "rail");
 });
 
@@ -1040,7 +1150,7 @@ test("on a phone Clear search stays one line beside the count in All and Models"
 test("Models' Lab group offers only labs that join a model", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=models");
-  const group = page.locator('#filter-rail [data-filter-group="lab"]');
+  const group = await openFilterGroup(page.locator("#filter-rail"), "lab");
   await group.getByRole("button", { name: /^Show all \d+$/ }).click();
   const counts = await group.locator('.filter-option:has(input:not([value=""])) .filter-count').allTextContents();
   expect(counts.length).toBeGreaterThan(8);

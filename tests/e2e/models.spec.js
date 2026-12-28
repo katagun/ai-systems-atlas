@@ -21,9 +21,12 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
 
   await expect(viewTab(page, "directory")).toHaveClass(/is-active/);
   await expect(page.locator("#models-directory-panel")).not.toHaveAttribute("hidden");
-  await expect(page.locator("#model-result-count")).toHaveText(
-    `${catalogCounts.models} models · ${catalogCounts.reviewedModels} Atlas reviewed; source imports are unscored`,
-  );
+  await expect(page.locator("#model-result-count")).toHaveText(`${catalogCounts.models} models`);
+  await expect(page.locator("#models-kicker")).toBeHidden();
+  await page.locator("#model-method-toggle").click();
+  await expect(page.locator("#models-kicker")).toBeVisible();
+  await expect(page.locator("#models-kicker")).toContainText(`${catalogCounts.reviewedModels} Atlas reviewed`);
+  await page.locator("#model-method-toggle").click();
   await expect(page.locator("#model-grid .project-card h2").first()).toHaveText(
     catalogCounts.topReviewedModelName(),
   );
@@ -61,6 +64,34 @@ test("Models exposes every source record and keeps Atlas reviews distinct", asyn
   await expect(dialog).toContainText("imported discovery metadata, not an Atlas capability test");
 });
 
+test("a model card keeps the release date, classification and actions visible while license IDs expand in place", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const record = require("../../web/models.json").models.find(row => row.id === "model-minico-minico-m2-1-1-7b");
+  await page.goto("/?collection=models&reviewed=1&sort=release&q=Minico");
+  const card = page.locator(`#model-grid article:has([data-model="${record.id}"])`);
+  await expect(card.locator("time")).toHaveText(record.source_metadata.release_date);
+  await expect(card.locator(".source-badge")).toBeVisible();
+  await expect(card.locator(".model-review")).toHaveAttribute("data-policy", "ADR 058");
+  await expect(card.locator(".license-badge").first()).toBeHidden();
+  await page.evaluate(() => document.fonts.ready);
+  const actions = await card.locator(".card-actions").boundingBox();
+  expect(actions.y + actions.height).toBeLessThan((await page.locator("#badge-legend").boundingBox()).y);
+  const toggle = card.locator("summary");
+  const url = page.url();
+  await toggle.click();
+  await expect(card.locator(".license-badge")).toHaveText(record.licenses);
+  await expect(card.locator(".license-badge").last()).toBeVisible();
+  await toggle.press("Enter");
+  await expect(card.locator(".license-badge").first()).toBeHidden();
+  expect(page.url()).toBe(url);
+  await page.setViewportSize({ width: 320, height: 667 });
+  await toggle.click();
+  await expect(card.locator(".license-badge").first()).toBeVisible();
+  expect(await card.evaluate(element => element.scrollWidth - element.clientWidth)).toBe(0);
+  await card.locator(".card-open").click();
+  await expect(recordView(page, "model")).toContainText(record.description);
+});
+
 test("reviewed model licensing distinguishes a declaration and a pinned license file", async ({ page }) => {
   const xiaomi = "model-xiaomi-mimo-v2-6-flash";
   const qwen = "model-alibaba-qwen3-embedding-8b";
@@ -91,6 +122,8 @@ test("an imported models.dev record is unscored and opens attributed source deta
   await search(page, "Sarvam 105B");
 
   const card = page.locator("#model-grid .imported-model-card").filter({ hasText: "Sarvam 105B" });
+  const source = require("../../web/app/models.json").models.find(row => row.id === "model-sarvam-sarvam-105b");
+  await expect(card.locator("time")).toHaveText(source.source_metadata.release_date);
   await expect(card).not.toContainText("Namespace ·");
   await expect(card).toContainText("Imported metadata · Not Atlas reviewed");
   await expect(card.locator(".score-ring")).toHaveCount(0);

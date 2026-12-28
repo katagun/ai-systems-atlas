@@ -432,6 +432,7 @@ test("the Systems entry clears a family, and the Models entry opens its collecti
 // A grid repaints under the strip as a search runs; a reader's focus on a
 // strip entry must survive it.
 test("a focused strip entry keeps its focus while the grid repaints", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?collection=inference");
   const entry = collectionEntry(page, "runtimes");
   await entry.focus();
@@ -475,7 +476,7 @@ test("the family row stays compact and desktop collections form a single labelle
     await page.goto("/?collection=systems");
     const strip = page.locator("#scope-strip");
     await expect(strip.locator(".family-row")).toHaveCount(1);
-    if (width <= 1000) await strip.locator(".scope-caption").click();
+    if (width <= 1000 || height <= 800) await strip.locator(".scope-caption").click();
     const left = await strip.locator(".scope-row .scope-entry").evaluateAll(entries => entries.map(entry => entry.getBoundingClientRect().left));
     expect(new Set(left).size, `${width}: one column`).toBe(1);
     await expect(strip.locator(".scope-name:visible")).toHaveCount(9);
@@ -483,6 +484,7 @@ test("the family row stays compact and desktop collections form a single labelle
     expect(height_, `${width}: the strip stays short`).toBeLessThanOrEqual(96);
   }
   await page.setViewportSize({ width: 1024, height: 768 });
+  await page.locator("#scope-strip .scope-caption").click();
   const services = collectionEntry(page, "inference");
   await expect(services.locator(".scope-name")).toHaveText("Inference services");
   await expect(services).toHaveAccessibleName(/^Inference services \d/);

@@ -39,7 +39,7 @@ test("Explore counts reviewed releases and every matrix link matches its catalog
       && model.distribution_modes.includes(params.get("distribution")));
     expect(count).toBe(expected.length);
     await page.goto(`/${href}`);
-    await expect(page.locator("#model-result-count")).toContainText(`${count} ${count === 1 ? "model" : "models"} ·`);
+    await expect(page.locator("#model-result-count .result-total")).toHaveText(`${count} ${count === 1 ? "model" : "models"}`);
     await expect(page.locator("#model-grid .imported-model-card")).toHaveCount(0);
     await expectFilter(page, "models", "sourceModel", params.get("sourceModel"));
     await expectFilter(page, "models", "distribution", params.get("distribution"));
@@ -198,16 +198,86 @@ test("lab relationships count covered releases and disclose unmatched developers
   expect(errors).toEqual([]);
 });
 
-test("lab relationship drill-downs reach exact releases and dialogs with Back restoring Explore", async ({ page }) => {
+test("Explore follows shared fragments below sticky topics and sorts lab counts without changing links", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/?view=explore#lab-relationships-title");
+  const title = page.locator("#lab-relationships-title");
+  const topics = page.locator(".explore-sections");
+  await expect(title).toBeInViewport();
+  await expect(topics.locator("[aria-current]")).toHaveText("Lab relationships");
+  const nav = await topics.boundingBox();
+  const edge = nav.y + nav.height;
+  expect((await title.boundingBox()).y).toBeGreaterThanOrEqual(edge - 1);
+  const table = page.locator(".lab-releases");
+  const rows = table.locator("tbody tr");
+  const values = await rows.evaluateAll(items => items.map(row => {
+    const bar = row.querySelector(".access-route-track");
+    return {
+      count: Number(row.querySelector("strong").textContent),
+      fraction: bar.firstElementChild.getBoundingClientRect().width / bar.getBoundingClientRect().width,
+      name: row.querySelector("th").textContent,
+    };
+  }));
+  const counts = values.map(row => row.count);
+  expect(counts).toEqual([...counts].sort((a, b) => b - a));
+  for (const row of values) expect(row.fraction).toBeCloseTo(row.count / counts[0], 2);
+  const order = page.locator("#lab-release-order");
+  await order.selectOption("name");
+  await expect(table.locator("th[aria-sort=ascending]")).toHaveText("Lab");
+  const names = values.map(row => row.name).sort((a, b) => a.localeCompare(b));
+  await expect(rows.locator("th")).toHaveText(names);
+  await order.selectOption("reverse");
+  await expect(rows.locator("th")).toHaveText(names.reverse());
+  await order.selectOption("fewest");
+  await expect(rows.locator("strong")).toHaveText(counts.reverse().map(String));
+  await expect(page).toHaveURL(/\?view=explore#lab-relationships-title$/);
+  await page.evaluate(() => window.scrollBy({ top: 600, behavior: "instant" }));
+  expect((await table.locator("thead th").first().boundingBox()).y).toBeCloseTo(edge, 0);
+  expect((await topics.boundingBox()).y).toBeCloseTo(nav.y, 0);
+});
+
+test("phone Explore fits the access routes and the topic picker navigates the same fragments", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?view=explore");
+  const bars = page.locator(".access-route-list");
+  await expect(bars).toBeInViewport();
+  const chart = await bars.boundingBox();
+  expect(chart.y + chart.height).toBeLessThan((await page.locator("[data-mobile-nav=explore]").boundingBox()).y);
+  await page.locator(".explore-method summary").click();
+  await expect(page.locator(".explore-method .explore-compact")).toContainText("imported records excluded");
+  const picker = page.locator(".explore-sections button");
+  await picker.click();
+  const labs = page.locator('#explore-topics a[href="#lab-relationships-title"]');
+  await labs.focus();
+  await page.keyboard.press("Escape");
+  await expect(picker).toBeFocused();
+  await expect(labs).toBeHidden();
+  await picker.click();
+  await labs.click();
+  await expect(page).toHaveURL(/#lab-relationships-title$/);
+  await expect(page.locator("#lab-relationships-title")).toBeInViewport();
+  await expect(picker).toContainText("Lab relationships");
+  await expect(picker).toHaveAttribute("aria-expanded", "false");
+  await page.goBack();
+  await expect(bars).toBeInViewport();
+  await page.goForward();
+  await expect(page.locator("#lab-relationships-title")).toBeInViewport();
+});
+
+test("lab relationship drill-downs reach the lab's releases and imports with Back restoring Explore", async ({ page }) => {
+  await page.goto("/?view=explore#lab-relationships-title");
   const link = page.locator("#lab-relationships-content tbody a").first();
   const params = new URLSearchParams((await link.getAttribute("href")).slice(1));
   const row = link.locator("xpath=ancestor::tr");
-  const count = Number(await row.locator("strong").textContent());
+  const lab = require("../../directory/labs.json").labs.find(item => item.id === params.get("lab"));
+  const related = require("../../web/app-core").labRelations(lab, require("../../web/app/models.json"));
+  await expect(row.locator("strong")).toHaveText(String(related.models.length));
+  const count = related.models.length + related.sourceRows.length;
   await link.click();
   await expect(page).toHaveURL(/collection=models/);
   await expectFilter(page, "models", "lab", params.get("lab"));
-  await expect(page.locator("#model-result-count")).toContainText(`${count} ${count === 1 ? "model" : "models"} ·`);
+  await expect(page.locator("#model-result-count .result-total")).toHaveText(`${count} ${count === 1 ? "model" : "models"}`);
   await page.goBack();
   await expect(page.locator("#explore")).toBeVisible();
   const labless = page.locator("#lab-relationships-content [data-open-lab]").first();
@@ -219,6 +289,8 @@ test("lab relationship drill-downs reach exact releases and dialogs with Back re
     await page.goBack();
     await expect(recordView(page, "lab")).not.toBeVisible();
     await expect(page.locator("#explore")).toBeVisible();
+    await expect(labless).toBeFocused();
+    await expect(labless).toBeInViewport();
   }
 });
 
