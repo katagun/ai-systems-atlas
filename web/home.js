@@ -139,7 +139,7 @@ window.AtlasHome = (() => {
   const mobile = window.matchMedia("(max-width: 767px)");
   const startup = new AbortController();
   const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: startup.signal });
-  const api = { loadJSON, closeDocsMenu, syncFamily, family: "agent_system" };
+  const api = { loadJSON, closeDocsMenu, syncFamily, modelHeader, family: "agent_system" };
   let names;
   function warmSearch() {
     names ??= loadJSON("app/views/quick-search.json").then(rows => {
@@ -257,6 +257,15 @@ window.AtlasHome = (() => {
 
   let firstModels;
   let pendingPreview;
+  // The initial linked cards and the full catalog share a heading. Only
+  // the full catalog has release dates and the joined developer marks.
+  function modelHeader({ name, developer, type, mark, score, date }) {
+    const scoreMarkup = score == null ? "" : `<div class="score-ring" aria-label="Model-access score ${escapeHTML(score)} out of 10">${escapeHTML(score)}</div>`;
+    const released = date ? ` · <span class="visually-hidden">Released </span><time>${escapeHTML(date)}</time>` : "";
+    return `<div class="card-top"><div class="card-identity">${mark}<p class="family-label">${escapeHTML(type)}</p></div>${scoreMarkup}</div>
+      <div class="model-title"><h2>${escapeHTML(name)}</h2><div class="repo">${escapeHTML(developer)}${released}</div></div>`;
+  }
+
   function showFirstModels(data, order) {
     const rows = data[order];
     if (!rows?.length || $("#door-search").value) return;
@@ -265,7 +274,7 @@ window.AtlasHome = (() => {
     const cards = rows.map(row => {
       const href = query + "&record=" + encodeURIComponent("model:" + row.id);
       return `<article class="project-card model-card">
-        <div class="card-top"><div class="card-identity"><span class="card-mark card-monogram" aria-hidden="true">${escapeHTML(row.glyph)}</span><div><p class="family-label">${escapeHTML(row.type)}</p><h2>${escapeHTML(row.name)}</h2><div class="repo">${escapeHTML(row.developer)}</div></div></div><div class="score-ring" aria-label="Model-access score ${escapeHTML(row.score)} out of 10">${escapeHTML(row.score)}</div></div>
+        ${modelHeader({ ...row, mark: `<span class="card-mark card-monogram" aria-hidden="true">${escapeHTML(row.glyph)}</span>` })}
         <div class="license-row"><span class="source-badge">${escapeHTML(row.source)}</span>${row.licenses.map(id => `<span class="license-badge">${escapeHTML(id)}</span>`).join("")}${row.declared ? '<span class="review-badge">Publisher-declared license</span>' : ""}</div>
         <p>${escapeHTML(row.description)}</p>
         <div class="card-footer"><a class="card-open" data-start-model="${escapeHTML(row.id)}" href="${escapeHTML(href)}">View details<span class="visually-hidden"> for ${escapeHTML(row.name)}</span> →</a></div>

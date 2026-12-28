@@ -779,6 +779,7 @@ test("the systems deployment filter reaches systems installed into a host agent"
 });
 
 test("every family chip counts exactly the systems it lists", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   // Memory goes first, so Systems has a family to clear.
   const steps = [["family", "memory_system"], ["collection", "systems"], ["family", "agent_system"], ["family", "assistant_system"]];
@@ -793,6 +794,7 @@ test("every family chip counts exactly the systems it lists", async ({ page }) =
 });
 
 test("the Systems chip lists every active system after a Finder handoff", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   // Straight from the handoff, and by way of All, which keeps the family.
   for (const via of [[], ["All"]]) {
     await page.goto("/?view=finder");

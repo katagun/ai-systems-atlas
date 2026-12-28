@@ -152,7 +152,7 @@
       <div id="results-frame" class="results-frame" hidden>
         <aside id="filter-rail" class="filter-rail" aria-labelledby="filter-rail-title" hidden>
           <button id="skip-to-results" class="rail-skip" type="button">Skip to results</button>
-          <h2 id="filter-rail-title" class="visually-hidden">Filters</h2>
+          <h2 id="filter-rail-title">Filters</h2>
           <div class="filter-groups"></div>
         </aside>
         <div class="results-main">
@@ -223,6 +223,7 @@
               <div id="filter-chips" class="filter-chips" hidden>
                 <span class="filter-chip-list"></span>
                 <button id="finder-roles-chip" class="filter-chip" type="button" hidden></button>
+                <button id="more-filters" type="button" aria-haspopup="dialog" aria-controls="filter-sheet" hidden></button>
                 <button id="clear-filters" class="link-button" type="button">Clear filters</button>
               </div>
               <div class="result-row"><p id="all-directory-result-count" class="result-count" aria-live="polite" tabindex="-1"></p><span id="search-progress" role="status" hidden></span><button id="scope-info" type="button" class="link-button" aria-expanded="false" aria-controls="scope-notes">About</button></div>
@@ -234,7 +235,14 @@
               <p class="scope-note" data-scope-note="runtimes" hidden>Scores compare documented execution capability on hardware you operate. They exclude throughput, latency, and benchmark rank, so filter for hardware and format fit first. <button data-open-tab="taxonomy">How scoring works →</button></p>
               <p class="scope-note" data-scope-note="packs" hidden>Browse agent packs and systems that install into a host. Pack records describe what they install and where. A host-installed system owns durable state or uses its own code to enforce or perform work. This view hides scores. <button data-open-tab="taxonomy">How packs are classified →</button></p>
               <p class="scope-note" data-scope-note="robots" hidden>Robots are listed for what their makers document: the models they name or the way they let you run your own, the hardware, how to get one, and the terms. The Atlas does not test robots, so nothing here is scored or compared. <button data-open-tab="taxonomy">How robots are classified →</button></p>
-              <p class="scope-note" data-scope-note="models" hidden><span id="models-kicker" class="scope-note-facts">models.dev source catalog and Atlas reviews</span> Artifact licensing describes reviewed release artifacts and mandatory terms, not training code or training data openness. Imported source records have no Atlas score. Reviewed scores compare access and deployability only; they exclude output quality, benchmarks, parameter count, current price, latency, and throughput. <button data-open-tab="taxonomy">How scoring works →</button></p>
+              <div class="scope-note" data-scope-note="models" hidden>
+                Scores cover access and deployability only. Imported source records have no Atlas score.
+                <button id="model-method-toggle" type="button" aria-expanded="false" aria-controls="model-method">Method and coverage</button>
+                <div id="model-method">
+                  <strong>Entire catalog</strong> · <span id="models-kicker" class="scope-note-facts">models.dev source catalog and Atlas reviews</span>
+                  <p>Artifact licensing covers reviewed release artifacts and mandatory terms. Training code and training data are outside its scope. Scores exclude output quality, benchmarks, parameter count, current price, latency, and throughput. See each record for review details and evidence. <button data-open-tab="taxonomy">How scoring works →</button></p>
+                </div>
+              </div>
               <p class="scope-note" data-scope-note="labs" hidden><span id="labs-kicker" class="scope-note-facts">The organizations behind the models</span> A lab is listed once the Atlas has reviewed a model release, a system, or a robot it made, or once it says on its own pages that it is building frontier models. Releases keeps a lab with at least one reviewed release distributed that way; each release keeps its own licence and score in Models. <button data-open-tab="taxonomy">How labs are classified →</button></p>
               <p class="scope-note" data-scope-note="specifications" hidden><span id="specifications-kicker" class="scope-note-facts">Interoperability artifacts</span> Unscored protocols, schemas, conventions, and formats, classified by what they standardize.</p>
             </div>
@@ -247,73 +255,91 @@
     </section>
 
     <section id="explore" class="view" aria-labelledby="explore-title">
-      <nav class="explore-sections" aria-label="Explore topics"><a href="#explore-title">Model access</a><a href="#runtime-matrix-title">Local runtimes</a><a href="#deployment-title">System deployment</a><a href="#lab-relationships-title">Lab relationships</a></nav>
+      <nav class="explore-sections" aria-label="Explore topics">
+        <button type="button" aria-expanded="false" aria-controls="explore-topics">Explore <span>Model access</span></button>
+        <div id="explore-topics">
+          <a href="#explore-title" aria-current="location">Model access</a>
+          <a href="#runtime-matrix-title">Local runtimes</a>
+          <a href="#deployment-title">System deployment</a>
+          <a href="#lab-relationships-title">Lab relationships</a>
+        </div>
+      </nav>
       <div class="section-heading explore-heading">
         <p class="eyebrow">Explore the data · Models</p>
-        <h1 id="explore-title" tabindex="-1">How can you access a model?</h1>
+        <h1 id="explore-title" tabindex="-1"><span>How can you access a model?</span><span class="explore-compact">Access routes</span></h1>
         <p>Downloadable weights, developer APIs, and third-party hosts overlap. Explore how access and licensing intersect among releases reviewed in Atlas.</p>
         <p id="explore-data-note" class="explore-data-note"></p>
       </div>
       <div id="model-access-content"></div>
-      <details class="explore-method">
-        <summary>About these counts</summary>
-        <p>Each Atlas-reviewed model release counts once in its license classification and once in every documented distribution mode it carries. A model with several licenses still counts as one release. Distribution columns overlap and must not be added together.</p>
-        <p>Percentages in the bars use all reviewed releases; percentages in the table use the number of releases in that row. Zero means no matching reviewed record in this catalog, not that a route cannot exist. Counts describe Atlas coverage, not market share or model quality.</p>
-        <p>The exact-combinations table counts each release once and uses the full reviewed total for its percentages. Releases without a recorded route stay in that total.</p>
-        <p>The analysis uses Atlas classifications from <code>models.json</code>. The separate models.dev snapshot carries reported licenses and weight availability. The catalog review date describes the collection. Open a release for its own review date and evidence.</p>
-        <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="?view=taxonomy">Classification definitions</a></p>
-      </details>
-      <section id="runtime-features" class="runtime-features" aria-labelledby="runtime-matrix-title">
-        <div class="explore-section-heading">
-          <p class="eyebrow">Explore the data · Local runtimes</p>
-          <h2 id="runtime-matrix-title" tabindex="-1">What runs on your hardware?</h2>
-          <p>Explore documented accelerators, model formats, and API styles. Open a runtime for its hardware requirements, build-specific limits, and evidence.</p>
-          <p id="runtime-matrix-date" class="explore-data-note"></p>
-        </div>
-        <div class="runtime-matrix-controls">
-          <label><span>Accelerator</span><select id="matrix-accelerator"><option value="">All accelerators</option></select></label>
-          <label><span>Model format</span><select id="matrix-format"><option value="">All formats</option></select></label>
-          <label><span>Show columns</span><select id="matrix-columns"><option value="accelerators">Hardware</option><option value="model_formats">Model formats</option><option value="api_styles">API styles</option></select></label>
-          <button id="matrix-reset" type="button" class="ghost-button">Reset matrix</button>
-        </div>
-        <p id="runtime-matrix-count" aria-live="polite"></p>
-        <p id="runtime-matrix-note" class="runtime-matrix-note">● Recorded in the review · — Not recorded. Features can depend on the build, backend, and model; a row does not guarantee every combination works together. API compatibility does not imply full endpoint parity.</p>
-        <p class="runtime-scroll-hint">Scroll the table horizontally to see every column.</p>
-        <div id="runtime-matrix-content"></div>
-        <p><a id="runtime-matrix-browse" href="?collection=runtimes&amp;sort=name">Browse these runtimes in the catalog →</a></p>
-        <p><a href="local-runtimes.json">Reviewed runtime data (JSON)</a></p>
-      </section>
-      <section id="system-deployment" class="runtime-features" aria-labelledby="deployment-title">
-        <div class="explore-section-heading">
-          <p class="eyebrow">Explore the data · Systems</p>
-          <h2 id="deployment-title" tabindex="-1">Where can you run a system?</h2>
-          <p>Compare deployment options by family, then see how deployment, local-first storage, licensing, and provider relationships overlap. Select a linked count or expand a list to inspect its systems.</p>
-          <p id="deployment-data-note" class="explore-data-note"></p>
-        </div>
-        <div id="system-deployment-content"></div>
-        <details class="deployment-method">
-          <summary>How to read these tables</summary>
-          <p>Only active systems count. Deployment by family and local-first by license classification use each row’s total. The trait tables use the full active total of the named family for every cell. Darker cells represent larger shares.</p>
-          <p>Deployment columns overlap because a system can have several modes. Systems with no recorded mode stay in the denominator. Local-first and provider relationship each place a system in one group, including “Not recorded” when the field is absent.</p>
-          <p>Local-first describes where the system keeps its working content by default and whether its vendor retains it. A local-first system can still call an online model. “No” includes libraries that leave storage to the application.</p>
-          <p>A zero means there is no matching record in this catalog. The dates show when individual system reviews were recorded.</p>
-          <p><a href="projects.json">Reviewed system data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
+      <template id="explore-reports">
+        <details class="explore-method">
+          <summary>About these counts</summary>
+          <p class="explore-compact"></p>
+          <p>Each Atlas-reviewed model release counts once in its license classification and once in every documented distribution mode it carries. A model with several licenses still counts as one release. Distribution columns overlap and must not be added together.</p>
+          <p>Percentages in the bars use all reviewed releases; percentages in the table use the number of releases in that row. Zero means no matching reviewed record in this catalog, not that a route cannot exist. Counts describe Atlas coverage, not market share or model quality.</p>
+          <p>The exact-combinations table counts each release once and uses the full reviewed total for its percentages. Releases without a recorded route stay in that total.</p>
+          <p>The analysis uses Atlas classifications from <code>models.json</code>. The separate models.dev snapshot carries reported licenses and weight availability. The catalog review date describes the collection. Open a release for its own review date and evidence.</p>
+          <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="?view=taxonomy">Classification definitions</a></p>
         </details>
-      </section>
-      <section id="lab-relationships" class="runtime-features" aria-labelledby="lab-relationships-title">
-        <div class="explore-section-heading">
-          <p class="eyebrow">Explore the data · Labs</p>
-          <h2 id="lab-relationships-title" tabindex="-1">Which labs develop the reviewed releases?</h2>
-          <p>See which reviewed releases match each lab. Labs admitted through a system, a robot, or a frontier-model announcement can have zero reviewed releases.</p>
-          <p id="lab-relationships-data-note" class="explore-data-note"></p>
-        </div>
-        <div id="lab-relationships-content"></div>
-        <details class="deployment-method">
-          <summary>How to read this table</summary>
-          <p>Each row counts reviewed releases whose <code>developer</code> exactly matches one of that lab’s <code>catalog_names</code>. Select a linked count to browse those releases. The table reports unmatched or shared developer names beside the rows. Namespaces come from the linked models.dev source IDs of the lab’s reviewed releases.</p>
-          <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="labs.json">Lab data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
-        </details>
-      </section>
+        <section id="runtime-features" class="runtime-features" aria-labelledby="runtime-matrix-title">
+          <div class="explore-section-heading">
+            <p class="eyebrow">Explore the data · Local runtimes</p>
+            <h2 id="runtime-matrix-title" tabindex="-1">What runs on your hardware?</h2>
+            <p>Explore documented accelerators, model formats, and API styles. Open a runtime for its hardware requirements, build-specific limits, and evidence.</p>
+            <p id="runtime-matrix-date" class="explore-data-note"></p>
+          </div>
+          <div class="runtime-matrix-controls">
+            <label><span>Accelerator</span><select id="matrix-accelerator"><option value="">All accelerators</option></select></label>
+            <label><span>Model format</span><select id="matrix-format"><option value="">All formats</option></select></label>
+            <label><span>Show columns</span><select id="matrix-columns"><option value="accelerators">Hardware</option><option value="model_formats">Model formats</option><option value="api_styles">API styles</option></select></label>
+            <button id="matrix-reset" type="button" class="ghost-button">Reset matrix</button>
+          </div>
+          <p id="runtime-matrix-count" aria-live="polite"></p>
+          <p id="runtime-matrix-note" class="runtime-matrix-note">● Recorded in the review · — Not recorded. Features can depend on the build, backend, and model; a row does not guarantee every combination works together. API compatibility does not imply full endpoint parity.</p>
+          <p class="runtime-scroll-hint">Scroll the table horizontally to see every column.</p>
+          <div id="runtime-matrix-content"></div>
+          <p><a id="runtime-matrix-browse" href="?collection=runtimes&amp;sort=name">Browse these runtimes in the catalog →</a></p>
+          <p><a href="local-runtimes.json">Reviewed runtime data (JSON)</a></p>
+        </section>
+        <section id="system-deployment" class="runtime-features" aria-labelledby="deployment-title">
+          <div class="explore-section-heading">
+            <p class="eyebrow">Explore the data · Systems</p>
+            <h2 id="deployment-title" tabindex="-1">Where can you run a system?</h2>
+            <p>Compare deployment options by family, then see how deployment, local-first storage, licensing, and provider relationships overlap. Select a linked count or expand a list to inspect its systems.</p>
+            <p id="deployment-data-note" class="explore-data-note"></p>
+          </div>
+          <div id="system-deployment-content"></div>
+          <details class="deployment-method">
+            <summary>How to read these tables</summary>
+            <p>Only active systems count. Deployment by family and local-first by license classification use each row’s total. The trait tables use the full active total of the named family for every cell. Darker cells represent larger shares.</p>
+            <p>Deployment columns overlap because a system can have several modes. Systems with no recorded mode stay in the denominator. Local-first and provider relationship each place a system in one group, including “Not recorded” when the field is absent.</p>
+            <p>Local-first describes where the system keeps its working content by default and whether its vendor retains it. A local-first system can still call an online model. “No” includes libraries that leave storage to the application.</p>
+            <p>A zero means there is no matching record in this catalog. The dates show when individual system reviews were recorded.</p>
+            <p><a href="projects.json">Reviewed system data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
+          </details>
+        </section>
+        <section id="lab-relationships" class="runtime-features" aria-labelledby="lab-relationships-title">
+          <div class="explore-section-heading labs-heading">
+            <h2 id="lab-relationships-title" tabindex="-1">Reviewed model releases by lab</h2>
+            <label class="lab-sort">Sort by
+              <select id="lab-release-order">
+                <option value="most">Most releases</option>
+                <option value="fewest">Fewest releases</option>
+                <option value="name">Lab A–Z</option>
+                <option value="reverse">Lab Z–A</option>
+              </select>
+            </label>
+            <p><span id="lab-relationships-data-note"></span> A zero means no exact developer match. Linked results also include imports from the listed namespaces.</p>
+          </div>
+          <div id="lab-relationships-content"></div>
+          <details class="deployment-method">
+            <summary>How to read this table</summary>
+            <p>Bars use the largest reviewed release count as their scale. Labs admitted through a system, a robot, or a frontier-model announcement can have zero reviewed releases.</p>
+            <p>Each row counts reviewed releases whose <code>developer</code> exactly matches one of that lab’s <code>catalog_names</code>. Select a linked count to browse those releases. The table reports unmatched or shared developer names beside the rows. Namespaces come from the linked models.dev source IDs of the lab’s reviewed releases.</p>
+            <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="labs.json">Lab data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
+          </details>
+        </section>
+      </template>
     </section>
 
     <section id="finder" class="view" aria-labelledby="finder-title">
@@ -465,6 +491,7 @@
   <aside id="comparison-tray" class="comparison-tray" aria-label="Comparison selection" hidden>
     <div class="comparison-tray-copy">
       <strong id="comparison-tray-title"></strong>
+      <button type="button" id="comparison-selection" class="ghost-button" aria-expanded="false" aria-controls="comparison-tray-items"></button>
       <span id="comparison-tray-items"></span>
       <small id="comparison-status" aria-live="polite"></small>
     </div>

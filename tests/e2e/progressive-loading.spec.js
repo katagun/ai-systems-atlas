@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { openCollection, openView } = require("./helpers/landing");
+const { chooseCollection, openCollection, openView } = require("./helpers/landing");
 
 function requests(page) {
   const paths = [];
@@ -74,7 +74,7 @@ test("late data cannot take over from the reader’s newer choice", async ({ pag
   await page.route("**/app/models.json*", async route => { await held; await route.continue(); });
   await page.goto("/?collection=systems");
   const loading = page.waitForRequest("**/app/models.json*");
-  await page.locator('#scope-strip [data-open-collection="models"]').click();
+  await chooseCollection(page, "models");
   await loading;
   await openView(page, "taxonomy");
   await expect(page.locator("#taxonomy")).toBeVisible();

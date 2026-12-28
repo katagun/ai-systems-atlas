@@ -55,6 +55,13 @@ function filterControl(page, scope, key) {
   return page.locator(FILTER_CONTROLS[scope][key]);
 }
 
+async function openFilterGroup(container, key) {
+  const group = container.locator(`[data-filter-group="${key}"]`);
+  const disclosure = group.locator("..");
+  if (await disclosure.getAttribute("open") === null) await disclosure.locator("summary").click();
+  return group;
+}
+
 // The rail on wide screens, the sheet from the Filters button on narrow
 // ones (Phase 3 task 3). Systems' family is the strip's row. Straight after
 // page.goto the page may not have booted, and then neither shows yet, so
@@ -70,8 +77,7 @@ async function setFilter(page, scope, key, value) {
   const onRail = await rail.isVisible();
   if (!onRail) await page.locator("#filters-button").click();
   const container = onRail ? rail : page.locator("#filter-sheet");
-  const group = container.locator(`[data-filter-group="${key}"]`);
-  if (!onRail) await group.locator("..").locator("summary").click();
+  const group = await openFilterGroup(container, key);
   const more = group.locator("[data-filter-more]");
   if (await more.isVisible()) await more.click();
   await group.locator(`input[type="radio"][value="${value}"]`).check();
@@ -120,4 +126,4 @@ async function closeRecord(page, kind) {
   await recordView(page, kind).locator(".dialog-close").click();
 }
 
-module.exports = { clearControl, clearFilters, closeRecord, expectFilter, filterControl, recordHeading, recordView, search, searchBox, setFilter, settled, sortControl };
+module.exports = { clearControl, clearFilters, closeRecord, expectFilter, filterControl, openFilterGroup, recordHeading, recordView, search, searchBox, setFilter, settled, sortControl };
