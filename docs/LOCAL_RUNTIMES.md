@@ -89,7 +89,7 @@ Build the discovery union, normalize aliases to a named runtime boundary, then a
 4. Classify type, accelerators, model formats, serving modes, API styles, and deployment surfaces from those sources.
 5. Write boundary, model management, hardware requirements, operational controls, strengths, and tradeoffs with explicit limits.
 6. Score every dimension from the same evidence, calculate the weighted overall, and check that no value imports model quality, throughput, or popularity.
-7. Add dated evidence, then run synchronization and the complete verification suite.
+7. Add dated evidence. [Double-check](RUNBOOKS.md#autonomous-editorial-review) the runtime boundary, license scope and score against the upstream materials. Regenerate the catalog and run the complete verification suite.
 8. Exercise search, every local-runtime filter, score sorting, comparison, and the detail dialog in a browser.
 
 Local runtimes use a dedicated score profile and default to score sorting inside their Directory scope. Mixed Directory browsing hides every numeric score. See [ADR 015](adr/015-local-runtimes-are-self-operated-execution-records.md), [ADR 013](adr/013-distinct-collections-share-one-directory-surface.md), and [ADR 014](adr/014-comparisons-are-scoped-to-one-score-profile.md).

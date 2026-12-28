@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Orchestrate one candidate-triage run: prepare evidence, then verify and commit.
 
-The judgment between `prepare` and `finish` belongs to a human or to the routine
-described in docs/routines/candidate-triage.md. Everything here is mechanical.
+Between `prepare` and `finish`, the routine in docs/routines/candidate-triage.md
+proposes an assessment. A separate catalog review resolves each candidate.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ ALLOWED_CHANGES = {QUEUE}
 
 # The only fields the routine may write. Everything else in a candidate record —
 # classification, confidence, status, the membership of the queue itself — belongs to
-# human review under docs/CURATION.md, and a file-level guard cannot tell the difference.
+# catalog review under docs/CURATION.md, and a file-level guard cannot tell the difference.
 NULLABLE_WHEN_HELD = ("proposed_system_family", "proposed_primary_role")
 MISSING = object()
 
@@ -114,7 +114,7 @@ def candidate_field_changes(
         if field in NULLABLE_WHEN_HELD and now is None and held:
             continue  # a held record may wait for a collection that does not exist yet
         problems.append(
-            f"candidate {key}: {field!r} is human review's field and the run changed it"
+            f"candidate {key}: the run changed {field!r} outside the scope of triage"
         )
     return problems
 
@@ -126,9 +126,8 @@ def unexpected_field_changes(
 
     Permitted: adding a `triage` block to a candidate that has none, and nulling
     `proposed_system_family` / `proposed_primary_role` on a candidate whose new block
-    names the decision holding it. Everything else — a rewritten classification, a nudged
-    confidence, a changed status, an added or deleted candidate — is a human's, and the
-    blast-radius check cannot see it because it all lands in the one permitted file.
+    names the decision holding it. Field checks prevent changes to classification,
+    confidence, status and queue membership that a file-level check would miss.
 
     `base_label` names the revision `before` was read from, for diagnostics only. It
     defaults to "origin/main" so every existing call and test is unaffected; `finish`
@@ -154,7 +153,7 @@ def unexpected_field_changes(
         for key in sorted(set(new) - set(old))
     )
     problems.extend(
-        f"the run removed the candidate {key!r}; only a human resolves a candidate"
+        f"the run removed the candidate {key!r} without a separate catalog review"
         for key in sorted(set(old) - set(new))
     )
     for key in sorted(set(old) & set(new)):

@@ -452,7 +452,7 @@ class EvidenceLinkTests(unittest.TestCase):
             by_url["https://example.com/response"].references,
         )
 
-    def test_terms_drift_stays_open_until_a_newer_human_review(self) -> None:
+    def test_terms_drift_stays_open_until_a_newer_review(self) -> None:
         # The previous run predates the review, so the first sight may set the baseline.
         cache = {"version": "1.0", "updated_at": "2026-08-31T00:00:00Z", "entries": {}}
         first = check_evidence_links.check_targets(
@@ -1680,7 +1680,7 @@ class SharedCacheTests(unittest.TestCase):
         self.assertEqual("2026-09-15", entry["terms_drift_detected_at"])
         self.assertEqual([TERMS_URL], report.conflict_urls)
 
-        # The opened drift holds until a newer human review, like any other drift.
+        # The opened drift holds until a newer review, like any other drift.
         summary = self.check_terms(
             shared, reviewed_at="2026-09-12", now=datetime(2026, 9, 15, tzinfo=UTC)
         )

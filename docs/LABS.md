@@ -62,8 +62,8 @@ Record `safety_framework` when the organization publishes a frontier-safety, res
 2. Collect the other names from `inference-services.json`, `local-runtimes.json`, `specifications.json`, `packs.json`, and `robots.json`, and the systems from `projects.json` and `robots.json`, following the naming rules above.
 3. Read the organization's own terms, privacy policy, imprint, or about page for its legal entity and headquarters, and its about or investor pages for its type and any parent. Cite each as dated `web` evidence, and open each page yourself with [`scripts/read_page.mjs`](OPERATIONS.md#reading-a-cited-page-directly): a search-engine extract is a lead, not a read, and a filing or annual report must be the named company's own document. The governing-terms page an inference-service record already cites is often the right source.
 4. Read each channel page and the safety framework before recording it.
-5. Write `description` as one sentence and `organization_note` as the organization's own structure.
-6. Run synchronization, payload and share-page generation, validation, all tests, and the Labs browser checks in [`WEB.md`](WEB.md).
+5. Describe the organization in one sentence and explain its structure in `organization_note`. Complete the [second pass](RUNBOOKS.md#autonomous-editorial-review) on the admission basis, entity, type, names, locations and joins. Defer a lab with insufficient evidence while keeping independently verified releases eligible.
+6. Run `uv run python scripts/regenerate.py`, validation, all tests and the Labs browser checks in [`WEB.md`](WEB.md).
 
 Labs are never scored, ranked, or sorted by anything but name. Funding, valuation, revenue, headcount, compute, leadership, benchmarks, and news are not fields.
 

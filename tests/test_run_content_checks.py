@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
+import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts import run_content_checks as checks
@@ -92,6 +96,38 @@ class ContentCheckSelectionTests(unittest.TestCase):
 
 
 class ContentCheckCommandTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.enterContext(patch.dict(os.environ, GITHUB_EVENT_NAME="push"))
+
+    def test_pr_content_gate_requires_reviews_against_target_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            event = Path(tmp) / "event.json"
+            base = "a" * 40
+            event.write_text(json.dumps({"pull_request": {"base": {"sha": base}}}))
+            with (
+                patch.dict(
+                    os.environ,
+                    GITHUB_EVENT_NAME="pull_request",
+                    GITHUB_EVENT_PATH=str(event),
+                ),
+                patch.object(checks, "build_suite", return_value=unittest.TestSuite()),
+                patch.object(
+                    checks.check_catalog_review, "check", return_value=0
+                ) as guard,
+                contextlib.redirect_stdout(io.StringIO()),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(0, checks.main([]))
+                guard.assert_called_once_with(base)
+                guard.side_effect = ValueError("stale review")
+                self.assertEqual(1, checks.main(["--scope", "catalog"]))
+                self.assertEqual(0, checks.main(["--scope", "docs"]))
+                event.write_text("{}")
+                self.assertEqual(1, checks.main([]))
+                event.write_text(json.dumps({"pull_request": {"base": {"sha": ""}}}))
+                self.assertEqual(1, checks.main([]))
+                self.assertEqual(2, guard.call_count)
+
     def test_no_scope_runs_all_content_checks(self) -> None:
         with (
             patch.object(

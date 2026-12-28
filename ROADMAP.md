@@ -12,7 +12,7 @@ Make the Atlas broad enough to represent important memory, agent, and assistant-
 - Review provisional projects in small domain batches, continuing with assistants, managed proprietary platforms, coding agents, source-model diversity, and thin operational roles.
 - Measure coverage by operational role, source-model diversity, and meaningful alternatives—not one misleading project total.
 - Combine GitHub repository discovery with a conservative allowlist of authoritative vendor feeds so proprietary products can enter the same provisional queue.
-- Keep licensing, classifications, scores, and evidence human-owned while automation refreshes only live metadata and opens review signals.
+- Require automation to double-check licensing, classifications, scores and evidence for each editorial decision under [ADR 058](docs/adr/058-autonomous-catalog-review.md). Keep discovery and metadata refresh separate from accepted reviews.
 - Maintain an unscored specification collection for the contracts between systems, without treating conventions as products or ranking unlike artifacts.
 - Maintain a bounded inference-service collection with a dedicated operational score, surfaced alongside systems in one Directory without treating providers as a fourth system family or ranking model quality, price, and transient performance.
 - Maintain a bounded local-runtime collection with a dedicated execution-capability score for software the user operates on their own hardware, keeping managed tiers of a runtime in the inference-service collection and keeping throughput, latency, and benchmark rank out of the score.

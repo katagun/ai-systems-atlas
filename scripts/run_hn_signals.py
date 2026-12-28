@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Orchestrate one attention-source signal run: prepare pinned pages, then verify and commit.
 
-The judgment between `prepare` and `finish` belongs to a human or to the routine
-described in docs/routines/hn-signals.md. Everything here is mechanical. See ADR 028:
-a signal is a pointer, never a claim, and this routine may add an assessment of one but
-may never write a classification.
+Between `prepare` and `finish`, the routine in docs/routines/hn-signals.md
+may add an assessment. ADR 028 reserves classification for catalog review.
 """
 
 from __future__ import annotations
@@ -90,12 +88,11 @@ def signal_field_changes(
         now = new.get(field, MISSING)
         if was == now:
             continue
-        # `was is MISSING` matters: overwriting an existing assessment is an edit to
-        # a proposal a human may already have read, not a new proposal.
+        # Keep existing assessments intact for catalog review.
         if field == "assessment" and was is MISSING:
             continue
         problems.append(
-            f"the signal {key!r} field {field!r} is human review's and the run changed it"
+            f"the signal run changed protected field {field!r} on signal {key!r}"
         )
     return problems
 
@@ -149,7 +146,7 @@ def unexpected_field_changes(
         for key in sorted(set(new) - set(old))
     )
     problems.extend(
-        f"the run removed the signal {key!r}; only a human resolves a signal"
+        f"the run removed the signal {key!r} without a separate catalog review"
         for key in sorted(set(old) - set(new))
     )
     for key in sorted(set(old) & set(new)):
@@ -189,10 +186,9 @@ def drop_drifted_assessments(
     """Remove this run's assessments whose cited page no longer hashes to its pin.
 
     Returns the dropped story ids, any re-fetch failures, and the queue text to carry
-    forward. Only an assessment the base queue lacked is in scope, so a block a human may
-    already have read is never touched, and only a digest mismatch drops one: a page that
-    cannot be fetched at all proves nothing about its content, so that is a failure that
-    aborts the run rather than silently deleting work. The url fetched and the digest
+    forward. A digest mismatch drops an assessment only if this run added it.
+    A fetch failure says nothing about page content and aborts the run to
+    preserve the work. The URL fetched and the digest
     compared come from the base queue, never the run's copy, because this runs before the
     field guard has confirmed the run left both untouched. A queue either side cannot
     parse is returned unchanged for the field guard to report.

@@ -1657,6 +1657,15 @@ test("llms.txt starts with an H1 title and a blockquote summary", () => {
   assert.match(text, /^# [^\n]+\n\n> [^\n]+\n/);
 });
 
+test("API and agent guidance point to the current autonomous review policy", () => {
+  const policy = "docs/adr/058-autonomous-catalog-review.md";
+  for (const file of ["web/index.html", "web/llms.txt", "skills/ai-systems-atlas/SKILL.md"]) {
+    const text = fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+    assert.ok(text.includes(policy), `${file} lacks a link to ${policy}`);
+    assert.doesNotMatch(text, /human spot[- ]checks/i, file);
+  }
+});
+
 test("llms.txt only links to files that actually exist", () => {
   const text = fs.readFileSync(path.join(__dirname, "..", "web", "llms.txt"), "utf8");
   const links = [...text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map(match => match[1]);

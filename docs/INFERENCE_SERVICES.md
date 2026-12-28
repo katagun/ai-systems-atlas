@@ -57,7 +57,7 @@ Do not copy per-token prices, rate limits, exhaustive model inventories, or benc
 
 ## Trust record
 
-A trust record is an optional, unscored, human-owned block that says whether the operator documents six properties, and lists dated third-party findings about the named service. It never enters the score. [ADR 029](adr/029-trust-records-are-unscored-and-never-first-hand.md) is the governing decision.
+A trust record is an optional, unscored editorial block that says whether the operator documents six properties, and lists dated third-party findings about the named service. It never enters the score. [ADR 029](adr/029-trust-records-are-unscored-and-never-first-hand.md) is the governing decision.
 
 | Property | `documented_yes` means the operator publishes… |
 |---|---|
@@ -94,8 +94,8 @@ For geographically broad batches, explicitly screen direct model developers, hyp
 3. Classify type, delivery modes, model sources, and API styles from those sources.
 4. Write regional, retention, routing, customization, strengths, and tradeoffs with explicit limits.
 5. Score every dimension from the same evidence, calculate the weighted overall, and check that no value imports model quality, price, or unverified performance.
-6. Add dated evidence and terms, then run synchronization and the complete verification suite.
+6. Add dated evidence and terms.
 7. Optionally review the trust record: answer each of the six properties from first-party pages with a scoped URL and a note quoting the deciding sentence, record any admissible third-party finding with its pinned hash, and set `trust.verified_at`. A service without this step carries no `trust` block and renders as unexamined.
-8. Exercise search, every inference-service filter, score sorting, and the detail dialog in a browser.
+8. [Double-check the review](RUNBOOKS.md#autonomous-editorial-review), including scope and dates for any trust findings. Regenerate the catalog and run the full verification suite. Exercise search, every inference-service filter, score sorting and the detail dialog in a browser.
 
 Inference services use a dedicated score profile and default to score sorting inside their Directory scope. Mixed Directory browsing hides every numeric score. See [ADR 010](adr/010-inference-services-are-unscored-service-records.md), [ADR 012](adr/012-inference-services-use-a-dedicated-score-profile.md), and [ADR 013](adr/013-distinct-collections-share-one-directory-surface.md).

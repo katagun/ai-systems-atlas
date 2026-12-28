@@ -1,10 +1,9 @@
 const { test, expect } = require("@playwright/test");
 const { recordView } = require("./helpers/results");
 
-// A trust record is an optional, unscored, human-owned block on a service. No
-// published record carries one until the first review batch lands, so these
-// tests serve one into the detail payload and hold the three rendered states:
-// absent, reviewed with findings, reviewed with none — never "clean".
+// A trust record is an optional, unscored block on a service. Inject fixtures
+// into the detail payload to exercise the absent state and reviews with and
+// without findings.
 
 const property = (status, note) => ({
   status,

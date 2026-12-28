@@ -55,7 +55,7 @@ Assign `status` from the project statuses so a discontinued robot is labelled ra
 6. Write `not_verified` in the record's own words: the fact the record rests on — the named model, the documented interface, or both — is the vendor's claim, and the evidence is mutable web content.
 7. Run the regeneration sequence in [`../AGENTS.md`](../AGENTS.md), validation, all tests, and the robots row of the browser verification matrix in [`WEB.md`](WEB.md).
 
-A subagent's research is a lead, never evidence. Re-fetch every URL and re-read every quotation yourself before it lands.
+For the [second pass](RUNBOOKS.md#autonomous-editorial-review), re-fetch every URL and re-read every quotation yourself. Check the model name or interface, product variants and terms against the manufacturer's documentation. Treat a subagent's research as a lead.
 
 ## The maker as a lab
 

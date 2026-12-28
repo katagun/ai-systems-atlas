@@ -3891,7 +3891,7 @@ function systemDialogMarkup(project) {
       ${statusNotice}
       ${predecessorNotice}
       ${boundaryNote || identity}
-      <section class="detail-block detail-terms"><h3>Licenses and terms</h3><p>${licenses.map(escapeHTML).join(" · ")}</p>${licenseLinks}${project.license_review_status === "review_required" ? '<p class="notice">The reviewed license evidence may be stale and requires human review.</p>' : ""}</section>
+      <section class="detail-block detail-terms"><h3>Licenses and terms</h3><p>${licenses.map(escapeHTML).join(" · ")}</p>${licenseLinks}${project.license_review_status === "review_required" ? '<p class="notice">The license evidence may be out of date. Review is pending.</p>' : ""}</section>
       ${boundaryNote ? identity : ""}
       <section class="detail-block"><h3>${escapeHTML(scoreProfileName(project.score_profile))}</h3><table class="score-table">${dimensions.map(([name, value]) => `<tr><td>${escapeHTML(label(name))}</td><td>${escapeHTML(value)}</td></tr>`).join("")}<tr><td><strong>Overall</strong></td><td>${escapeHTML(project.score.overall)}</td></tr></table></section>
       <section class="detail-block"><h3>Strengths</h3>${detailList(project.strengths)}</section>
@@ -3983,7 +3983,7 @@ function robotDialogMarkup(robot) {
     </div>`;
 }
 
-// A trust record is unscored and human-owned. Each status says whether the operator
+// A trust record is unscored. Each status says whether the operator
 // publishes a statement about a property, never what the service does; the note
 // carries every exception. Nothing rendered here enters a score. See ADR 029.
 const TRUST_PROPERTY_LABELS = {

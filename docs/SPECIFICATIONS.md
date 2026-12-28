@@ -37,7 +37,7 @@ Then choose the single integration scope that best answers “what boundary does
 3. Inspect license files and path-specific terms. Record every material code or content license with scope.
 4. Write `standardizes` and `does_not_standardize` before adding relationships; this prevents adjacent protocols from being collapsed into one category.
 5. Relate records only when the relationship aids navigation. A relationship is not a compatibility claim.
-6. Run synchronization, validation, all tests, and the specification browser checks in [`WEB.md`](WEB.md).
+6. [Double-check](RUNBOOKS.md#autonomous-editorial-review) the contract boundary, scoped terms and relationships against the normative text. Regenerate the catalog and run validation, all tests and the specification browser checks in [`WEB.md`](WEB.md).
 
 Specifications are never scored, sorted by popularity, or assigned a system family. Star counts are descriptive live metadata on cards for records with a repository, refreshed from GitHub alongside systems and runtimes; they never enter a score, and the scope has no stars sort: it is alphabetical while browsing, and a search orders its results by match ([ADR 040](adr/040-search-orders-by-match-never-by-score.md)). See [ADR 008](adr/008-specifications-are-unscored-artifacts.md).
 

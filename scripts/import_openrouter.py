@@ -10,7 +10,7 @@ benchmarks, rankings, latency, throughput, provider endpoints, parameters, or li
 Nothing it writes is published, and it never creates or edits a reviewed model, a
 models.dev row, a queue candidate, or a disposition.
 
-It makes no request until a maintainer has read OpenRouter's terms and recorded
+It makes no request until a review of OpenRouter's terms has established
 `terms_reviewed_at` in `directory/openrouter-model-dispositions.json`.
 """
 

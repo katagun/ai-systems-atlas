@@ -24,12 +24,12 @@ metadata in reviewed models retain their MIT notice.
 
 ## Reference
 
-Use each record’s `verified_at` for its editorial review date. Compare scores only within a single `score_profile`. Automation may author reviewed records with machine verification, per-record disclosure, and human spot checks.
+Use each record’s `verified_at` for its editorial review date. Compare scores only within a single `score_profile`. Automation reviews each new or revised record and rechecks its conclusions against the evidence. Use the disclosure on the record to identify how that review was conducted.
 
 - [Taxonomy](https://github.com/katagun/ai-systems-atlas/blob/main/docs/TAXONOMY.md): system families, roles, independent traits, and score scope
 - [Curation](https://github.com/katagun/ai-systems-atlas/blob/main/docs/CURATION.md): the inclusion rules and review workflow
 - [Data model](https://github.com/katagun/ai-systems-atlas/blob/main/docs/DATA_MODEL.md): field definitions and timestamp semantics
-- [Review authorship](https://github.com/katagun/ai-systems-atlas/blob/main/docs/adr/055-automation-authors-reviewed-records-with-disclosure.md): verification and disclosure rules for automation-authored records
+- [Review policy](https://github.com/katagun/ai-systems-atlas/blob/main/docs/adr/058-autonomous-catalog-review.md): autonomous review, verification and disclosure
 - [Agent Skill](https://github.com/katagun/ai-systems-atlas/blob/main/skills/ai-systems-atlas/SKILL.md): a packaged skill for querying this data, in the Agent Skills format
 - [Atlas data license](https://github.com/katagun/ai-systems-atlas/blob/main/LICENSE-DATA): attribution and reuse terms
 - [models.dev MIT notice](https://github.com/katagun/ai-systems-atlas/blob/main/third_party/models.dev-LICENSE.txt): notice for attributed source metadata

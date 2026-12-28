@@ -36,7 +36,7 @@ A marketplace record pins its manifest and names its steward, hosts, install mec
 3. Inspect licence files and path-specific terms; record every material licence with scoped `git_blob` evidence. When no licence file is served at any usual path, record `LicenseRef-Unclear` with `web_terms` evidence pointing at the README and say so in `license_note`; never rewrite it as open source by inference.
 4. Write `installs` from the tree in countable terms: how many skill directories, command files, agent definitions, hook configurations, templates, and where the host reads them. Write `not_a_system` in ADR 031's terms, or, for a marketplace, that it lists packs rather than being one.
 5. Relate records only when it aids navigation; a relationship is not a compatibility claim.
-6. Run synchronization, payload and share-page generation, validation, all tests, and the pack browser checks in [`WEB.md`](WEB.md).
+6. [Double-check](RUNBOOKS.md#autonomous-editorial-review) the pack boundary, manifest and license scope against the pinned tree. Regenerate the catalog and run validation, all tests and the pack browser checks in [`WEB.md`](WEB.md).
 
 Packs are never scored, sorted by popularity, or assigned a system family. Star counts are descriptive live metadata on every pack card, refreshed from GitHub alongside systems and runtimes; they never enter a score, and the scope has no stars sort: it is alphabetical while browsing, and a search orders its results by match ([ADR 040](adr/040-search-orders-by-match-never-by-score.md)).
 

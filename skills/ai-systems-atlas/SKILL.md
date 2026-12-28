@@ -5,7 +5,7 @@ description: Find, compare, or cite reviewed systems, models, inference services
 
 # AI Systems Atlas
 
-Reviewed Atlas records carry evidence and a `verified_at` date. Automation may author them with machine verification, per-record disclosure, and human spot checks under [ADR 055](../../docs/adr/055-automation-authors-reviewed-records-with-disclosure.md). The models.dev importer maintains a separate attributed snapshot. Use reviewed records for Atlas conclusions and the source snapshot for discovery.
+Use reviewed Atlas records for conclusions, their evidence for individual claims, and `verified_at` for the review date. Under [ADR 058](../../docs/adr/058-autonomous-catalog-review.md), automation reviews each record and checks its conclusions again against the evidence. Read the disclosure on the record to identify the process used for that review. Older disclosures describe earlier reviews. The separate models.dev snapshot supplies attributed discovery metadata.
 
 ## Fetch the right file for the question
 

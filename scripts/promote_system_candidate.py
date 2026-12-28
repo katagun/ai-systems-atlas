@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guarded human-review workflow for promoting one system candidate.
+"""Check a system review before promoting one candidate.
 
 The command scaffolds review work but never invents editorial conclusions. Its
 apply path writes only after the complete proposed `projects.json`,
@@ -122,10 +122,9 @@ def _blob_path(repo: str, url: object) -> str:
 def build_draft(candidate: dict[str, Any]) -> dict[str, Any]:
     """Create an intentionally incomplete full-schema review draft.
 
-    Only identity and automation-owned GitHub facts are prefilled. The
-    proposed classification a keyword classifier attached to the candidate is
-    never copied in: `docs/RUNBOOKS.md` requires a human to choose
-    `system_family` and `primary_role` from scratch.
+    Prefill only identity and GitHub metadata. The reviewer chooses
+    `system_family` and `primary_role` independently of the keyword
+    classifier's proposals under `docs/RUNBOOKS.md`.
     """
     repo = candidate.get("repo")
     if not isinstance(repo, str) or not repo:
@@ -374,7 +373,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    init = commands.add_parser("init", help="write an incomplete human-review draft")
+    init = commands.add_parser("init", help="write an incomplete review draft")
     init.add_argument("candidate", help="GitHub 'owner/repo' or the candidate's URL")
     init.add_argument(
         "--output", type=Path, required=True, help="new JSON review-draft path"

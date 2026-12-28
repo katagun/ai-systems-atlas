@@ -168,14 +168,11 @@ def eligible_stories_with_total(
 def decided_url_keys(
     projects: dict[str, Any], exclusions: dict[str, Any], candidates: dict[str, Any]
 ) -> set[str]:
-    """Return the canonical URL keys of pages a human has already decided on.
+    """Return the canonical URL keys of pages already reviewed or queued.
 
-    A project is already a reviewed record, an exclusion is a durable human
-    rejection, and a candidate is already queued for review; a story pointing at any
-    of them has already been decided and must not be re-queued. Mirrors the
-    null-handling in `update_directory.known_urls_from`: a record without a string
-    `url` (exclusions and candidates both carry those) contributes nothing rather
-    than raising, since not every record carries one.
+    Projects and exclusions record decisions. Candidates await review.
+    Skip stories pointing at any of the three. As in
+    `update_directory.known_urls_from`, ignore records without a string `url`.
     """
     raw_urls: list[Any] = [
         *(
@@ -216,7 +213,7 @@ def load_decided_url_keys() -> set[str]:
 def drop_decided_stories(
     stories: list[dict[str, Any]], decided: set[str]
 ) -> tuple[list[dict[str, Any]], int]:
-    """Remove stories whose outbound URL a human has already decided on.
+    """Remove stories whose outbound URL is already reviewed or queued.
 
     Runs before any page is fetched, so an already-decided story never costs a fetch.
     Comparison uses `canonical_url_key`, the same key `update_directory.py` uses for
@@ -320,7 +317,7 @@ def build_document(
     qualified.
 
     `suppressed` is the count `drop_decided_stories` already removed from `stories`
-    before this call, one per story whose URL a human already decided on (an
+    before this call, one per story whose URL is already recorded (an
     exclusion, a project, or a candidate). It is recorded in the envelope so an
     operator reading the committed queue can see how much of the day's attention
     volume was already-decided noise, the same way `truncated` surfaces the cap.
@@ -433,8 +430,7 @@ def main(argv: list[str] | None = None) -> int:
         stories, qualifying_count = eligible_stories_with_total(
             payload, points_floor=args.points_floor
         )
-        # Skip anything a human has already decided on before any page is fetched, so
-        # the fetch cost — not just the triage cost — is saved too. A read/parse
+        # Skip known pages before fetching them to save fetch and triage work. A read/parse
         # failure on any catalog file raises here and is caught below: fail closed
         # rather than silently suppressing nothing.
         decided = load_decided_url_keys()

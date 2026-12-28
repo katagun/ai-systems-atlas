@@ -93,8 +93,8 @@ docs/                           task-focused policy, model, operations, and ADRs
 ## Trust model
 
 - Operational relevance determines inclusion; source model and licenses are reviewed traits and filters.
-- Authoritative license and terms sources are human-reviewed; GitHub metadata is only a drift signal.
-- A detected license mismatch marks evidence for review without hiding the project or rewriting human conclusions.
+- Under [ADR 058](docs/adr/058-autonomous-catalog-review.md), automation reviews each new or revised record and makes a second pass through the evidence to challenge its conclusions. The record discloses automated authorship. Earlier reviews retain their original disclosures.
+- Atlas checks the license and terms that apply to each release or product. GitHub metadata can signal a change. A mismatch opens a review while the project and its existing classification remain visible.
 - Automated model-source records are visibly attributed and receive no editorial score or review date; workflow candidates remain unpublished.
 - OpenRouter's public model list is an unpublished cross-check for models.dev gaps: its leads are pointers, never evidence, and nothing is fetched before a recorded terms review.
 - Editorial verification dates are separate from live GitHub metadata dates.

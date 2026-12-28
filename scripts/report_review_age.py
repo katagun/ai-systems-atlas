@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Report how long each reviewed record has gone without human review.
+"""Report the age of each record's editorial review.
 
 Each record gets three ages, kept apart on purpose (ROADMAP.md; docs/DATA_MODEL.md):
-its own editorial ``verified_at``; the oldest human review date on its evidence,
+its own editorial ``verified_at``; the oldest review date on its evidence,
 terms, trust record, and reviewed flags; and the newest automated metadata
 timestamp. The report is read-only and never a gate: it changes no date, fetches
 nothing, and exits 0.
@@ -31,10 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTIONS = COLLECTION_TRIPLES
 COLLECTION_ORDER = {name: index for index, name in enumerate(REVIEW_AGE_ORDER)}
 
-# Refresh timestamps that feed the metadata column. Usually automation-owned, but
-# metadata_verified_at is human-attested on a model with source_id null (ADR 038):
-# no importer ever touches that record, so a person dates the metadata by hand. The
-# editorial walk matches the key "verified_at" exactly, so neither these nor
+# For models with source_id null, the Atlas reviewer dates the metadata
+# because no importer touches it (ADR 038). The editorial walk matches
+# the key "verified_at" exactly, so neither these timestamps nor
 # upstream dates such as pushed_at or fetched_at can reach an editorial column.
 METADATA_KEYS = ("metadata_verified_at", "stars_verified_at")
 
@@ -90,7 +89,7 @@ def _review_dates(value: object, path: str) -> Iterator[tuple[str, str]]:
 
 
 def evidence_review_dates(record: dict) -> Iterator[tuple[str, str]]:
-    """Yield (location, date) for every human review date below the record itself."""
+    """Yield (location, date) for every review date below the record itself."""
     for key, child in record.items():
         if key != "verified_at":
             yield from _review_dates(child, key)

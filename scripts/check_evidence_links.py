@@ -1437,7 +1437,7 @@ def _review_map(raw: object, keys: Iterable[str]) -> dict[str, object]:
 def _reviewed_strictly_later(
     candidate: Mapping[str, Any], other: Mapping[str, Any]
 ) -> bool:
-    """True when candidate was accepted after a newer human review of every reference."""
+    """True when candidate was accepted after a newer review of every reference."""
     raw_candidate = candidate.get("terms_reviewed_at")
     raw_other = other.get("terms_reviewed_at")
     keys = {
@@ -1509,7 +1509,7 @@ def _merge_entry(
     if winner is not None:
         report.newer_review += 1
         return dict(winner)
-    # Two baselines and no later human review to choose between them: fail closed.
+    # Keep the drift open until a later review resolves the conflicting baselines.
     base = _newest_checked(current, incoming)
     other = incoming if base is current else current
     merged = dict(base)

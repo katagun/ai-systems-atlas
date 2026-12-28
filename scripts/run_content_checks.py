@@ -13,10 +13,19 @@ No scopes means all content checks. Repeat --scope to narrow a local run, or use
 from __future__ import annotations
 
 import argparse
+import json
+import os
+import subprocess
 import sys
 import unittest
 from collections.abc import Iterable, Iterator, Sequence
 from pathlib import Path
+
+try:
+    from . import check_catalog_review, ci_changes
+except ImportError:  # Direct script invocation.
+    import check_catalog_review
+    import ci_changes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -109,6 +118,16 @@ def build_suite(scopes: Sequence[str]) -> unittest.TestSuite:
     return unittest.TestSuite(tests[name] for name in sorted(tests))
 
 
+def check_pull_request(event_path: Path) -> None:
+    """Compare the tested merge tree with the target branch, including on data-only PRs."""
+    event = json.loads(event_path.read_text(encoding="utf-8"))
+    base = event["pull_request"]["base"]["sha"]
+    if not isinstance(base, str) or not ci_changes.SHA.fullmatch(base):
+        raise ValueError("expected the pull request base commit SHA")
+    count = check_catalog_review.check(base)
+    print(f"Verified review reports for {count} editorial decisions.")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scope", action="append", choices=CONTENT_TESTS)
@@ -125,6 +144,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         for test in iter_tests(suite):
             print(test.id())
         return 0
+    if (not args.scope or "catalog" in args.scope) and os.environ.get(
+        "GITHUB_EVENT_NAME"
+    ) == "pull_request":
+        try:
+            check_pull_request(Path(os.environ["GITHUB_EVENT_PATH"]))
+        except (
+            KeyError,
+            OSError,
+            TypeError,
+            ValueError,
+            subprocess.CalledProcessError,
+        ) as exc:
+            print(f"Catalog review failed: {exc}", file=sys.stderr)
+            return 1
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
 
 

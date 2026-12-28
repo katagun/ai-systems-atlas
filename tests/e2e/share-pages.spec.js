@@ -1,12 +1,18 @@
 const { test, expect } = require("@playwright/test");
 const { recordHeading, recordView } = require("./helpers/results");
 
-test("an automation-authored system discloses its review in the share page and dialog", async ({ page }) => {
+test("the share page and dialog preserve the disclosure from the actual review", async ({ page }) => {
+  const { description } = require("../../directory/projects.json").projects.find(row => row.id === "codex");
+  const disclosure = [
+    "Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.",
+    "Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+  ].find(text => description.includes(text));
+  expect(disclosure).toBeTruthy();
   await page.goto("/records/systems/codex/");
-  await expect(page.locator("main .lead")).toContainText("Reviewed by automation under ADR 055 with human spot-checks");
+  await expect(page.locator("main .lead")).toContainText(disclosure);
 
   await page.getByRole("link", { name: "Open in the directory" }).click();
-  await expect(page.locator("#record-dialog")).toContainText("Reviewed by automation under ADR 055 with human spot-checks");
+  await expect(page.locator("#record-dialog")).toContainText(disclosure);
 });
 
 test("a share page carries record metadata and opens the record in the Atlas", async ({ page }) => {
