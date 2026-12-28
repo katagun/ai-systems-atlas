@@ -121,8 +121,7 @@ BOOT_FIELDS = {
     # for the same reason the flat ones are: the card prints the family and the
     # modality route out of it, and the modality facet filters on
     # source_metadata.modalities. The complete block rides with the detail.
-    # Group the repeated classification fields for gzip without changing
-    # record order, which breaks ties in the browser's model sorts.
+    # Group repeated classification fields for gzip.
     "models": (
         "id",
         "source_id",
@@ -439,12 +438,12 @@ def search_entry(collection: str, record: dict) -> str:
 def search_index(collection: str, records: list[dict]) -> dict:
     """Share common words beyond gzip's 32 KiB sliding window.
 
-    Entries are lowercase, so a capital always starts a word code. Codes
-    separated by one space can run together. Preserve all other separators.
+    Entries are lowercase, so a capital always starts a word code. The
+    decoder restores a single space between any ASCII letter and a code.
     The smaller indexes save little or nothing after shipping a dictionary.
     """
     entries = {row["id"]: search_entry(collection, row) for row in records}
-    if collection not in {"models", "systems", "inference", "labs"}:
+    if collection not in {"models", "systems", "inference", "labs", "runtimes"}:
         return entries
 
     pattern = re.compile("[a-z]{2,}")
@@ -458,12 +457,13 @@ def search_index(collection: str, records: list[dict]) -> dict:
         for width in (1, 2, 3)
         for chars in product(ascii_uppercase, repeat=width)
     )
-    words = (word for word, count in counts.most_common() if count >= 4)
+    min_count = 3 if collection in {"models", "systems"} else 4
+    words = (word for word, count in counts.most_common() if count >= min_count)
     encode = dict(zip(words, codes, strict=False))
 
     def pack(text: str) -> str:
         coded = pattern.sub(lambda m: encode.get(m[0], m[0]), text)
-        return re.sub(r"([A-Z][a-z]*) (?=[A-Z])", r"\1", coded)
+        return re.sub(r"([a-zA-Z]) (?=[A-Z])", r"\1", coded)
 
     return {"words": " ".join(encode), "runs": {k: pack(v) for k, v in entries.items()}}
 
@@ -511,6 +511,13 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
     payloads: dict[str, str] = {}
     model_source_details: dict[str, dict] = {}
     overlaid_models, unlisted_count = _overlay_models(catalog)
+    # Group related releases for gzip before deriving views so lab links
+    # and live joins agree. The stable sort keeps the original order of
+    # equal names, the last tie-breaker in the browser.
+    first_id = {}
+    for model in overlaid_models:
+        first_id.setdefault(model["name"], model["id"])
+    overlaid_models.sort(key=lambda row: first_id[row["name"]])
     for collection, name, key, kind in COLLECTIONS:
         document = catalog[name]
         records = overlaid_models if collection == "models" else document[key]

@@ -10171,6 +10171,795 @@
       ],
       "verified_at": "2026-12-28",
       "display_order": 1780
+    },
+    {
+      "id": "lab-abacus-ai",
+      "name": "Abacus.AI",
+      "url": "https://abacus.ai/",
+      "description": "Abacus.AI develops Smaug models and tools that use models for multi-step work. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Abacus.AI, Inc. names San Francisco as its headquarters and identifies its California corporation in the customer terms.",
+      "catalog_names": [
+        "Abacus.AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/abacusai"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://abacus.ai/smaug"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://abacus.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Operations and headquarters",
+          "url": "https://abacus.ai/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Customer agreement",
+          "url": "https://abacus.ai/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://abacus.ai/smaug",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Published weights",
+          "url": "https://huggingface.co/abacusai",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1790,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-arkheon",
+      "name": "Arkheon Technologies",
+      "url": "https://arkheon.io/",
+      "description": "Arkheon Technologies develops simulation software and trains compact decision models for routing and interpreting commands. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "ee",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The model notices credit Arkheon Technologies. The Arkheon site identifies Tallinn, Estonia as headquarters and Ankara, Türkiye as its research and development center.",
+      "catalog_names": [
+        "Arkheon Technologies"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Arkheon"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Business, headquarters and research center",
+          "url": "https://arkheon.io/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile and model catalog",
+          "url": "https://huggingface.co/Arkheon",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1800,
+      "verified_at": "2026-12-28",
+      "research_locations": [
+        "tr"
+      ]
+    },
+    {
+      "id": "lab-bitropy",
+      "name": "Bitropy",
+      "url": "https://bitropy.io/",
+      "description": "Bitropy builds tools for managing enterprise AI use and trains models that route requests by difficulty. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "pl",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Bitropy sp. z o.o. lists a business address in Poznań, Poland, in both the service terms and privacy notice.",
+      "catalog_names": [
+        "Bitropy"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Bitropy"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Enterprise products",
+          "url": "https://bitropy.io/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Team",
+          "url": "https://bitropy.io/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and contact address",
+          "url": "https://bitropy.io/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Service terms",
+          "url": "https://bitropy.io/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/Bitropy",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1810,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-general-reasoning",
+      "name": "General Reasoning",
+      "url": "https://www.gr.inc/",
+      "description": "General Reasoning develops models that use historical evidence to study forecasts and decision making. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "admission_basis": "reviewed_release",
+      "organization_note": "General Reasoning Ltd names a London address in the API and ChatY2K contracts. The team describes its work in London. The status page uses General Reasoning, Inc. without explaining the relationship.",
+      "catalog_names": [
+        "General Reasoning"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/GeneralReasoning"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.gr.inc/news"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and models",
+          "url": "https://www.gr.inc/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Relic announcement",
+          "url": "https://www.gr.inc/releases/relic",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/GeneralReasoning",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release index",
+          "url": "https://www.gr.inc/news",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "API contracting company",
+          "url": "https://platform.gr.inc/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Chat contracting company",
+          "url": "https://chaty2k.com/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research team",
+          "url": "https://www.gr.inc/careers",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Status page",
+          "url": "https://status.gr.inc/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1820,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-huawei",
+      "name": "Huawei",
+      "url": "https://www.huawei.com/en/corporate-information",
+      "description": "Huawei develops openPangu language models alongside its telecommunications, computing and device businesses. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Huawei Technologies Co., Ltd. grants the openPangu model license. Huawei lists its corporate headquarters in Shenzhen, China.",
+      "catalog_names": [
+        "Huawei"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/openpangu"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Corporate profile",
+          "url": "https://www.huawei.com/en/corporate-information",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.huawei.com/en/contact-us",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Legal notice",
+          "url": "https://www.huawei.com/en/legal",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/openpangu",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1830,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-konan-technology",
+      "name": "Konan Technology",
+      "url": "https://www.konantech.com/en",
+      "description": "Konan Technology builds language and vision models, search software and enterprise AI products. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Konan Technology Inc. gives its corporate address in Seoul, South Korea. The company publishes the Konan embedding models under konantech.",
+      "catalog_names": [
+        "Konan Technology"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/konantech"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company products",
+          "url": "https://www.konantech.com/en",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company history and Seoul address",
+          "url": "https://www.konantech.com/en/company/overview",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher and release history",
+          "url": "https://huggingface.co/konantech",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1840,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-lablup",
+      "name": "Lablup",
+      "url": "https://www.lablup.com/about/company",
+      "description": "Lablup builds computing infrastructure for AI teams and develops experimental language models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Lablup Inc. lists its headquarters in Seoul, South Korea, and a US subsidiary in San Jose. Its product range includes the Backend.AI infrastructure platform.",
+      "catalog_names": [
+        "Lablup"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/lablup"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/lablup"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and offices",
+          "url": "https://www.lablup.com/about/company",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Infrastructure products",
+          "url": "https://www.lablup.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Contact and company name",
+          "url": "https://www.lablup.com/contact",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/lablup",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization",
+          "url": "https://github.com/lablup",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1850,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-moondream",
+      "name": "Moondream",
+      "url": "https://moondream.ai/",
+      "description": "Moondream develops visual question answering and object localization models for local and hosted inference. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "M87 Labs, Inc. develops Moondream. Its service agreement lists a notice address in Seattle, Washington.",
+      "catalog_names": [
+        "Moondream"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/moondream"
+        },
+        {
+          "kind": "news",
+          "url": "https://moondream.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Moondream and M87 Labs",
+          "url": "https://moondream.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company and notice address",
+          "url": "https://moondream.ai/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy and data controller",
+          "url": "https://moondream.ai/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://moondream.ai/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/moondream",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1860,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-pruna-ai",
+      "name": "Pruna AI",
+      "url": "https://www.pruna.ai/",
+      "description": "Pruna AI develops compact image and video models and provides tools for running them efficiently. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Pruna AI GmbH gives a single address in Munich in its legal notice. Pruna and Ideogram each credit the collaboration on P-Image-Ideogram.",
+      "catalog_names": [
+        "Pruna AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.pruna.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and products",
+          "url": "https://www.pruna.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and address",
+          "url": "https://www.pruna.ai/legal-notice",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted service provider",
+          "url": "https://docs.api.pruna.ai/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Co-development with Ideogram",
+          "url": "https://www.pruna.ai/p-image-ideogram",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release articles",
+          "url": "https://www.pruna.ai/blog",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1870,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-qdrant",
+      "name": "Qdrant",
+      "url": "https://qdrant.tech/",
+      "description": "Qdrant develops a vector search engine, embedding tools and the Polaris retrieval model. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Qdrant Solutions GmbH operates the website and gives a Berlin address in its imprint and privacy policy. The business also develops database infrastructure.",
+      "catalog_names": [
+        "Qdrant"
+      ],
+      "systems": [
+        "qdrant"
+      ],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Qdrant"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/qdrant"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Products and database",
+          "url": "https://qdrant.tech/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company background",
+          "url": "https://qdrant.tech/about-us/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Legal imprint",
+          "url": "https://qdrant.tech/legal/impressum/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy controller",
+          "url": "https://qdrant.tech/legal/privacy-policy/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/qdrant",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/Qdrant",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1880,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-runway",
+      "name": "Runway",
+      "url": "https://runwayml.com/",
+      "description": "Runway develops generative video models, interactive world models and creative editing tools. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Runway AI, Inc. is a Delaware corporation. Its terms direct general notices to Dover, Delaware. Its team lists offices in several countries without naming a headquarters.",
+      "catalog_names": [
+        "Runway"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.dev.runwayml.com/guides/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://runwayml.com/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Runway",
+          "url": "https://runwayml.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Team locations",
+          "url": "https://runwayml.com/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate entity",
+          "url": "https://runway.com/enterprise-terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy policy",
+          "url": "https://runwayml.com/privacy-policy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "API catalog",
+          "url": "https://docs.dev.runwayml.com/guides/models/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research index",
+          "url": "https://runwayml.com/research",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Safety practices",
+          "url": "https://runwayml.com/safety",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "General notices under section 18.8",
+          "url": "https://runwayml.com/terms-of-use",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1890,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-sapienza-nlp",
+      "name": "Sapienza NLP",
+      "url": "https://nlp.uniroma1.it/",
+      "description": "Sapienza NLP develops multilingual language models and studies how to combine symbolic knowledge with deep learning. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "it",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Natural Language Processing Group belongs to Sapienza University of Rome. The group publishes MinervaE jointly with Babelscape, a university spin-off.",
+      "catalog_names": [
+        "Sapienza NLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/sapienzanlp"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/SapienzaNLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and university affiliation",
+          "url": "https://nlp.uniroma1.it/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher profile",
+          "url": "https://huggingface.co/sapienzanlp",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization and location",
+          "url": "https://github.com/SapienzaNLP",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "University and Rome address",
+          "url": "https://www.uniroma1.it/en/pagina/about-us",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Babelscape",
+          "url": "https://babelscape.com/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1900,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-suarify",
+      "name": "Suarify",
+      "url": "https://suarify.my/",
+      "description": "Suarify develops multilingual speech models and commercial voice agents for phone calls. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "my",
+      "admission_basis": "reviewed_release",
+      "organization_note": "SUARify SDN. BHD. gives a single company address in Kuala Lumpur, Malaysia. The Kuih TTS project credits Suarify and links the company site.",
+      "catalog_names": [
+        "Suarify"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://blog.suarify.my/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company address, service terms and privacy policy",
+          "url": "https://suarify.my/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company blog",
+          "url": "https://blog.suarify.my/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Kuih speech project",
+          "url": "https://suarify.github.io/kuih-tts/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Project notice and company attribution",
+          "url": "https://github.com/suarify/kuih-tts/blob/main/NOTICE",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Published models and sizes",
+          "url": "https://github.com/suarify/kuih-tts",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1910,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-basically-ai",
+      "name": "basically AI",
+      "url": "https://basicallyai.co/",
+      "description": "basically AI develops the Pebble language and vision models and studies AI safety. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "basically AI describes itself as independent. Its about page and privacy notice give contact information without naming a legal entity, parent or headquarters.",
+      "catalog_names": [
+        "basically AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/basically-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and releases",
+          "url": "https://basicallyai.co/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research and independence",
+          "url": "https://basicallyai.co/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Website privacy notice",
+          "url": "https://basicallyai.co/privacy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Verified publisher account",
+          "url": "https://huggingface.co/basically-ai",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1920,
+      "verified_at": "2026-12-28"
     }
   ],
   "updated_at": "2026-12-28"

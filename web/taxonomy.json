@@ -1160,6 +1160,11 @@
       "definition": "Headquartered in Denmark (ISO 3166-1 DK)."
     },
     {
+      "id": "ee",
+      "name": "Estonia",
+      "definition": "Headquartered in Estonia (ISO 3166-1 EE)."
+    },
+    {
       "id": "fr",
       "name": "France",
       "definition": "Headquartered in France (ISO 3166-1 FR)."
@@ -1180,6 +1185,11 @@
       "definition": "Headquartered in Israel (ISO 3166-1 IL)."
     },
     {
+      "id": "it",
+      "name": "Italy",
+      "definition": "Headquartered in Italy (ISO 3166-1 IT)."
+    },
+    {
       "id": "jp",
       "name": "Japan",
       "definition": "Headquartered in Japan (ISO 3166-1 JP)."
@@ -1193,6 +1203,16 @@
       "id": "lt",
       "name": "Lithuania",
       "definition": "Headquartered in Lithuania (ISO 3166-1 LT)."
+    },
+    {
+      "id": "my",
+      "name": "Malaysia",
+      "definition": "Headquartered in Malaysia (ISO 3166-1 MY)."
+    },
+    {
+      "id": "pl",
+      "name": "Poland",
+      "definition": "Headquartered in Poland (ISO 3166-1 PL)."
     },
     {
       "id": "ro",
@@ -2740,6 +2760,66 @@
       "id": "LicenseRef-Plapre-4-Use",
       "name": "Plapre 4 Responsible Use",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Moondream-Model-1.0",
+      "name": "Moondream Model License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-General-Reasoning-Terms",
+      "name": "General Reasoning API and ChatY2K Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Xiaomi-MiMo-Terms",
+      "name": "Xiaomi MiMo Service Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-BigScience-OpenRAIL-M",
+      "name": "BigScience OpenRAIL-M",
+      "kind": "restricted"
+    },
+    {
+      "id": "CC-BY-3.0",
+      "name": "Creative Commons Attribution 3.0 Unported",
+      "kind": "open_content"
+    },
+    {
+      "id": "CC0-1.0",
+      "name": "Creative Commons Zero 1.0 Universal",
+      "kind": "open_content"
+    },
+    {
+      "id": "LicenseRef-Tsukuyomi-Corpus",
+      "name": "Tsukuyomi-chan Corpus Terms",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-MAI-Labs-Terms",
+      "name": "Microsoft MAI Labs Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OpenPangu-2.0",
+      "name": "OpenPangu Model License Agreement Version 2.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Runway-Terms",
+      "name": "Runway Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Pruna-API-Terms",
+      "name": "Pruna AI API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Moondream-Cloud-Terms",
+      "name": "Moondream Cloud Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

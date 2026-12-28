@@ -1,0 +1,622 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-abacusai-smaug-flash",
+      "sha256": "d008de4963bdf9370286dc21dcdbbf012f4bff7550eba590b857b2a7436bb730",
+      "challenge": "Could Smaug Flash be an alias or a conversion of the July checkpoint?",
+      "outcome": "Abacus describes additional training on agent trajectories. I compared the complete MIT texts and scoped the initial upload date separately from the inventory date."
+    },
+    {
+      "record": "models:model-alibaba-happyhorse-1-0",
+      "sha256": "a351f2228d3d2769f8b451434a8690d66336ac417f729a374710aa6aaed35ee5",
+      "challenge": "Does the later video editing endpoint establish another release?",
+      "outcome": "The release notes date the initial generation routes and the later edits separately. The API assigns the edit route to the same 1.0 version."
+    },
+    {
+      "record": "models:model-alibaba-happyhorse-1-1",
+      "sha256": "4f80fe859dfef0782b43ce06d387121a0152b9a6aefb4e479d3364b07fae83aa",
+      "challenge": "Is 1.1 only a new default for the existing 1.0 model?",
+      "outcome": "Both versions have explicit text-to-video IDs in the same API contract. The June release log groups three 1.1 task variants."
+    },
+    {
+      "record": "models:model-alibaba-happyoyster-1-0-acting",
+      "sha256": "2c2a5facd0746e971690011355e24a12dbff756dd59cb115c931c913f6108980",
+      "challenge": "Could Acting be a menu setting on one shared video generator?",
+      "outcome": "The Acting card identifies a separate invitational preview. It supports persona control and pause but lacks Directing’s rewind feature. Alibaba lists independent deployments and distinct IDs."
+    },
+    {
+      "record": "models:model-alibaba-happyoyster-1-0-adventure",
+      "sha256": "666d8a4dc2a322887587c6ad46fff8038a47583feb0f365e80d2b44c0696badf",
+      "challenge": "Could Adventure be a menu setting on one shared video generator?",
+      "outcome": "Adventure 1.0 supports movement commands and fixed session lengths. Version 1.5 has separate limits and adds free-text control. Alibaba lists independent deployments and distinct IDs."
+    },
+    {
+      "record": "models:model-alibaba-happyoyster-1-0-directing",
+      "sha256": "37f8aca8df34cbfe7808e7d81e25775c4945522b73f2aa578d0404260458dc0e",
+      "challenge": "Could Directing be a menu setting on one shared video generator?",
+      "outcome": "The Directing release supports scripted instructions and rewind. Neither behavior follows from Adventure movement controls. Alibaba lists independent deployments and distinct IDs."
+    },
+    {
+      "record": "models:model-alibaba-qwen3-7-text-embedding",
+      "sha256": "ccb85c9473d4c31492a71f14b9ed495a5ba37c7f9775baa8fb1db7dd1418613c",
+      "challenge": "Does the international release date contradict the July 15 source date?",
+      "outcome": "The mainland update on July 15 precedes the international July 31 listing. Both support the same release and their respective service contracts are recorded."
+    },
+    {
+      "record": "models:model-alibaba-qwen3-7-text-embedding-flash",
+      "sha256": "13b6c62f7c76d58eea6a2f4528bdcdf93fbd72177b6ec836f692a63fc86f195f",
+      "challenge": "Is Flash just a lower-dimensional setting of the July encoder?",
+      "outcome": "The September 1 log names a distinct Flash release and the Beijing card specifies its own service and dimension range. I scoped access to the mainland terms."
+    },
+    {
+      "record": "models:model-alibaba-qwen3-7-text-rerank",
+      "sha256": "5f11a0c5956d0dc9d24c79fc1629ecf4a68d8d19b07d9a10b20cee7e7be57c8d",
+      "challenge": "Does the September launch refer to an encoder or a renamed Qwen3 ranker?",
+      "outcome": "The log separately identifies the Flash encoder, compares the new ranker with Qwen3 and gives it its own ID. The Beijing card confirms input pricing and a ranking interface."
+    },
+    {
+      "record": "models:model-alibaba-qwen3-asr-0-6b",
+      "sha256": "8eb300bf6f0dd3298bd692cddc9bb13698f2e88ed4244856ec2a39a2fb8c5fc8",
+      "challenge": "Could the 0.6B entry be a serving preset or the forced aligner?",
+      "outcome": "The release table names a separate 0.6B recognizer with both operating modes. The January 28 upload precedes the January 29 announcement. The code license does not upgrade the card-only weight declaration."
+    },
+    {
+      "record": "models:model-alibaba-qwen3-asr-1-7b",
+      "sha256": "46aa09904ba997a46b8c45624601edddcfe9cb67c65cc90c2fb08ec56515e854",
+      "challenge": "Could the 1.7B entry be a serving preset or the forced aligner?",
+      "outcome": "The release table names a separate 1.7B recognizer with both operating modes. The January 28 upload precedes the January 29 announcement. The code license does not upgrade the card-only weight declaration."
+    },
+    {
+      "record": "models:model-alibaba-wan2-7",
+      "sha256": "98bf6e379c7b5ca5aafc5698e594743f2c666644110f9fa7eaa93f734c8e9d18",
+      "challenge": "Do dated variants require additional release records?",
+      "outcome": "The publisher lists subsequent revisions of individual Wan2.7 task paths. The service guide and pricing keep the 2.7 family distinct from Wan3.0."
+    },
+    {
+      "record": "models:model-arkheon-arkheon-command-0-8b",
+      "sha256": "f2c0f17bcb2c5f2d0c7f71976ebc3155cfa82fb9420a66a51dd10e76c1557ffa",
+      "challenge": "Is Command simply another file format of the other Arkheon checkpoint?",
+      "outcome": "The December 14 notice records order-specific training before quantization. The later card update kept the GGUF identity. The base and license agree, but the adapters, outputs and trained weights differ."
+    },
+    {
+      "record": "models:model-arkheon-arkheon-verdict-0-8b",
+      "sha256": "5560611be21ae545d9ce29bf1f0c0b44d8a09db656b544dc99c1da63d25924bb",
+      "challenge": "Is Verdict simply another file format of the other Arkheon checkpoint?",
+      "outcome": "The December 7 notice records separate bilingual routing training. The base and license agree, but the adapters, outputs and trained weights differ."
+    },
+    {
+      "record": "models:model-arrowlabs-aresxs1-3m",
+      "sha256": "ac4aef29382f9d6983c184c045d82e308e88e3119eeaa9ec3e797ec63621aa15",
+      "challenge": "Does the repository copy an existing catalog release?",
+      "outcome": "The initial history mentions duplication within ArrowLabs. I found no second catalog identity for these weights. The card identifies its specific architecture and distinct generation example."
+    },
+    {
+      "record": "models:model-azerdsq-g2-pico-base",
+      "sha256": "eedcdc319f0a0276fe95f937afef5890c14a2b01f37d6d41aea781207dbd1333",
+      "challenge": "Is Pico an instruction variant or quantization of Nano?",
+      "outcome": "The architecture and distillation description identify a smaller student. The linked teacher describes a base model despite the wording of the Pico footer."
+    },
+    {
+      "record": "models:model-bananapeellabs-peel-listen-1",
+      "sha256": "3ce701bad18dbdfc5e13b6af8061d8bdae9fe1037632f599d2cd390397ce7c30",
+      "challenge": "Are these two simple conversions of SpeedASR and does Apache cover the detector?",
+      "outcome": "The December 28 release records further training of every layer. Both bit depths package that result. I checked the separate MIT grant for Silero alongside both Apache licenses. The BananaPeelLabs profile names individual publisher Jacob Kuchinsky."
+    },
+    {
+      "record": "models:model-basically-ai-pebble-1-5",
+      "sha256": "c4904d3dd5b00ccb2ac38abc8371f9e042db7b31930340656e8630d53d56d780",
+      "challenge": "Is Pebble 1.5 a new text-only checkpoint or a conversion of the original Pebble?",
+      "outcome": "The December 28 upload contains a new implementation and checkpoint. The card specifies image training and inference. Its Apache declaration lacks standalone text, so I lowered license clarity."
+    },
+    {
+      "record": "models:model-bitropy-prompt-difficulty-router-small",
+      "sha256": "11f0b7d97a643a7d92e7ad68fabeda1a73aa3f0cdd3f250763491657e3db1d7b",
+      "challenge": "Is this just a threshold applied to the Horizon Labs classifier?",
+      "outcome": "The December 16 checkpoint distills 22 layers to six and changes the head and vocabulary. Reading the notice added the MIT scope missing from the top-level Apache tag."
+    },
+    {
+      "record": "models:model-bytedance-seed-seed-2-1-lite",
+      "sha256": "0658e8ccd66194c017d0f957bcfa193ae6ace8696b77f3847c90760fa29a3a84",
+      "challenge": "Is Lite simply a lower-cost request mode for Seed 2.1 Pro?",
+      "outcome": "The September inventory lists separate 260915 IDs and limits for Lite and Pro. The family announcement alone would not establish a Lite release. I added the incorporated AI use rules and the commercial permission requirement from section 3.1."
+    },
+    {
+      "record": "models:model-bytedance-seed-seed-audio-1-5",
+      "sha256": "89883564c43f773fb2cd84c18aeceacb5b3e1ae254b2e8b131e8b5b20ebac1a0",
+      "challenge": "Does version 1.5 merely rename the 1.0 API?",
+      "outcome": "The migration guide documents distinct serving systems and expanded reference and duration support. The November log pins the 261128 release, whose Ark access has its own contracts. I added the incorporated AI use rules and the commercial permission requirement from section 3.1."
+    },
+    {
+      "record": "models:model-bytedance-seed-seed-world-1-0-preview",
+      "sha256": "32809257351d5cc58e630c25014fd86a7f520eb57f30f16773f9966177b9509a",
+      "challenge": "Is this a demonstration of Seedance or an SDK without a model release?",
+      "outcome": "The tutorial distinguishes real-time streaming from Seedance batch generation. The December release log and Create World API identify a separate 261215 model with restricted access. I added the incorporated AI use rules and the commercial permission requirement from section 3.1."
+    },
+    {
+      "record": "models:model-carpchoi-ettin-reranker-68m",
+      "sha256": "a0b33da2f86cbc1cd5e649626339691b8e9223d375a7f6746c22a975b42df096",
+      "challenge": "Could the checkpoint be the unchanged Ettin encoder used for embeddings?",
+      "outcome": "The December 26 upload describes relevance training and a cross-encoder scoring interface. The original MIT declaration remains material alongside the reranker’s Apache declaration."
+    },
+    {
+      "record": "models:model-dalabcommunity-haidass-2-0-146m-base",
+      "sha256": "da948788437a21df1d1d12522ee932c9b623ffbe53581a67bf0be0ec5d41afac",
+      "challenge": "Does Boris-2 supply the model weights?",
+      "outcome": "The notice credits Boris-2 for the implementation. Training and tokenizer details support a separate base checkpoint."
+    },
+    {
+      "record": "models:model-dalabcommunity-haidass-2-0-146m-instruct",
+      "sha256": "2a17f4df3cffc8c2db79f2cadc0c8bc14b6faaf68331cc14c599ba745be3bd8a",
+      "challenge": "Does Instruct add only a prompt template to the base download?",
+      "outcome": "The supervised data mix and separate checkpoint show additional training. The implementation notice retains the upstream credit."
+    },
+    {
+      "record": "models:model-dalabcommunity-haidass-chat-2-0-146m-zh",
+      "sha256": "3a2aa8549e7269f55b1132f4322f3295ac7e99c7c19501c146d3ca572687009c",
+      "challenge": "Should the signed arithmetic patch count as a separate release?",
+      "outcome": "The release log and latest commit identify revision two of the existing Chinese model. Its training differs from the English Instruct release. I retained only the latest Chinese weights."
+    },
+    {
+      "record": "models:model-duck1201-qwen3-rag-guardrail-0-6b-ptbr",
+      "sha256": "1720cafe691b1601ceb0d4fbc29708ab74ffe2307d1991b0e37cfda7322d3f49",
+      "challenge": "Does the reranker parent mean the new release simply reorders documents?",
+      "outcome": "The December 26 training description and judge script specify an answerability probability for a single passage. I grouped the local formats together and retained declared status."
+    },
+    {
+      "record": "models:model-emotionmachine-pyralm-10m-v2",
+      "sha256": "590fc4459f1c207b339c1ef636d27ebc0cb4329963f4ceb5a75ce0657df15026",
+      "challenge": "Is the smaller v2 just the earlier 10M model under a new name?",
+      "outcome": "The license and architecture identify 12 layers, a 5,120-entry vocabulary and training from random initialization. The December 21 update revises rankings. The release date follows the weight upload."
+    },
+    {
+      "record": "models:model-emotionmachine-pyralm-50m",
+      "sha256": "a4ded9d368f40d9055556a1da1108711d6158cefccad8d1aabdfe5dc94b54c69",
+      "challenge": "Is the 50M file a larger precision export of the 10M model?",
+      "outcome": "The license and architecture identify 20 layers, a 16,384-entry vocabulary and training from random initialization. The December 21 update revises rankings. The release date follows the weight upload."
+    },
+    {
+      "record": "models:model-generalreasoning-relic-y2k-20b-chat",
+      "sha256": "2e0d3e754465fe753d65677361da2fa19e13ca3b0b7c2eebd72684c5307d872f",
+      "challenge": "Do the December 17 repository and 1999 cutoff identify other releases, and do the Apache terms cover all three routes?",
+      "outcome": "The December 13 news and release pages identify a single chat model. December 17 marks the hub repository and 1999 is the knowledge boundary. The two hosted products have separate contracts, so the complete release is mixed-source."
+    },
+    {
+      "record": "models:model-harrypham-koala-solo-52m-en",
+      "sha256": "237c729411606f3d285616f23e74de7884f714f6deadd5d40cea9819b5a154cd",
+      "challenge": "Does the hub fine-tune tag indicate a redistribution of Chatterbox weights with cleared voice rights?",
+      "outcome": "The publisher explains the tag and confirms distillation of a new network. The included MIT notice excludes teacher weights. I retained both published uncertainties about the voice and timing labels."
+    },
+    {
+      "record": "models:model-huawei-openpangu-2-0-flash",
+      "sha256": "3c444b1a73b7e5c624d1e4e6d79355cb6181af6ba57ef96775be90dc73d67379",
+      "challenge": "Is Flash a quantized copy of the other openPangu model, and does Apache cover all files?",
+      "outcome": "The card specifies a separate 92B architecture. I checked the software notice, both code headers and the model agreement. The territorial restriction applies to weights even though the code uses Apache 2.0."
+    },
+    {
+      "record": "models:model-huawei-openpangu-2-0-pro",
+      "sha256": "6d40b5f1449752451f096912cc12c20c1798d0f131e9e15aff4770014b34c3a8",
+      "challenge": "Is Pro a quantized copy of the other openPangu model, and does Apache cover all files?",
+      "outcome": "The card specifies a separate 505B architecture. I checked the software notice, both code headers and the model agreement. The territorial restriction applies to weights even though the code uses Apache 2.0."
+    },
+    {
+      "record": "models:model-justanurag-ashlm",
+      "sha256": "1b6c8b63ddedf607201b063e0570c0985f2e4a5d686052385b7ab763ab784d2d",
+      "challenge": "Is this a renamed copy of the supervised model?",
+      "outcome": "The training stages, separate uploads and math results confirm another round of training. I rechecked the updated card against the same weight release."
+    },
+    {
+      "record": "models:model-justanurag-ashlm-base",
+      "sha256": "9ecbfe5633d5702bd2bbb9bfedc17fb2c9ff05a50b557409df7366267259df89",
+      "challenge": "Is this a chat checkpoint without the conversation template?",
+      "outcome": "The upload and training table end at pretraining. The developer links two later chat models with separate weight files."
+    },
+    {
+      "record": "models:model-justanurag-ashlm-sft",
+      "sha256": "11bdbe5bd1bcad26c580dd675e3692eaea9ef6f8c9c6d76a4a9474eeca60eefa",
+      "challenge": "Is SFT a training recipe or a separately usable model?",
+      "outcome": "The author published a complete intermediate checkpoint with a chat template, calculator examples and separate results. The revised card changed the example."
+    },
+    {
+      "record": "models:model-kevinzhow-mili-tts",
+      "sha256": "81afb957ad21528292a5056d45c717e8e5134eacaab3b7972b86419b842eda01",
+      "challenge": "Does Apache 2.0 cover every GGUF file, and should the three acoustic exports count separately?",
+      "outcome": "The December 28 C1-v2 upload lists three formats for one acoustic network. I separated the voice grant and its required notice from the Apache code and helper declaration."
+    },
+    {
+      "record": "models:model-konantech-konan-embedding-21",
+      "sha256": "7f7244615addda462e61e7b3f38e0e5db0de2b9b265bdd914eebec4489c5aa94",
+      "challenge": "Is the Korean checkpoint a repackaged NVIDIA model with an Apache tag?",
+      "outcome": "The December 17 card describes updating language weights that were frozen in the original training. The retained notice and second license add OpenMDW to the Apache scope."
+    },
+    {
+      "record": "models:model-lablup-mir-11b-base-preview",
+      "sha256": "57be898835c4a6b7bba44f3eaf945f7f846926cac8939f7fb0a7f18e2095ded1",
+      "challenge": "Do the beomi links and Lablup downloads identify separate base releases?",
+      "outcome": "The card credits Lablup and uses the same release name and training run in both namespaces. I recorded one publisher release. The public catalog shows weight files and a contact-sharing gate. I checked the Apache declaration without accessing gated weights."
+    },
+    {
+      "record": "models:model-lablup-mir-11b-preview",
+      "sha256": "5f208ed604451ac34c5694cf59bd6328fcdc692a4ab731893a02993e270e2970",
+      "challenge": "Is the preview only a new decoder for the base checkpoint?",
+      "outcome": "The author describes supervised training followed by preference optimization. This produces different weights, while the parallel and token-level modes use one checkpoint. The public catalog shows weight files and a contact-sharing gate. I checked the Apache declaration without accessing gated weights."
+    },
+    {
+      "record": "models:model-leverage-computer-lacuna",
+      "sha256": "ffc576b9e324109e00bd5e41a4e91197a8f332ca3d80bf579298c3d9c848a7ea",
+      "challenge": "Do the package and model versions identify separate detectors?",
+      "outcome": "The December 28 upload replaces v15 with trained v16. The card separately names the client version and describes learned span classification. Both model licenses rest on declarations."
+    },
+    {
+      "record": "models:model-lighttone-lighttone-tts-v3-2-nano",
+      "sha256": "821aa717a445cb2b79615849e9f0ec8354c60704d90d60b08ddcf56d58469947",
+      "challenge": "Does MIT cover the full release, and do the six presets establish six models?",
+      "outcome": "The December 28 upload combines the generator, BlueCodec decoder and six preset files. I checked both OpenRAIL texts, code and dictionary licenses and language-specific recording terms. The preset files share this release."
+    },
+    {
+      "record": "models:model-liquid-lfm2-5-embedding-350m",
+      "sha256": "4fe0a5394890c8c93ed945702507547264e8ca49051b422f46f149922337f46d",
+      "challenge": "Do the dense encoder and late interaction variant share a single set of weights?",
+      "outcome": "The June 18 release table separates the output shapes and checkpoints. The dense encoder has its own bidirectional implementation. Both release and parent carry the revenue restriction."
+    },
+    {
+      "record": "models:model-meta-muse-image-1-0",
+      "sha256": "5a8c67372812e13e6fc61309f160ddde9e6704545985aca45367d57300a7b5de",
+      "challenge": "Did Muse Image 2 replace the initial release entirely?",
+      "outcome": "The current guide still gives the generation and edit routes for muse-image-1.0. The launch distinguishes image access from the contemporary video preview."
+    },
+    {
+      "record": "models:model-microsoft-mai-thinking-1",
+      "sha256": "93a89d5c03c9f7ad9c0d0fd5bf1015eefdd45967183fbde98418eb1f0b1e0895",
+      "challenge": "Does the playground expose a distinct multimodal model or the same reasoning preview?",
+      "outcome": "The model card limits both input and output to text. Microsoft names the same model in Foundry and the playground. I verified the separate commercial preview and personal-use terms."
+    },
+    {
+      "record": "models:model-mindlab-macaron-v1-tall",
+      "sha256": "636b24aa90ab1cce9285aa88639a87a77d6edebdd752a9cf7103540891cebd19",
+      "challenge": "Does the published MIT tag resolve Tall’s entire license and does the gateway match the weight architecture?",
+      "outcome": "Tall uses Qwen3.6 and a separate API ID. The README declares MIT but the license bytes match the Apache parent. I marked the review declared, counted both licenses and avoided the conflicting specialist sizes."
+    },
+    {
+      "record": "models:model-mindlab-macaron-v1-venti",
+      "sha256": "d24e4a2ed6f11eb3a728a965fa704a31c4357d50c1893d4b40877b82ada62f37",
+      "challenge": "Does Venti refer to the GLM-5.3 successor, and do the hosted terms also govern the download?",
+      "outcome": "Mint distinguishes the GLM-5.2 and GLM-5.3 checkpoints. I verified MIT in the original Venti and parent files and limited the Mint contract to API use."
+    },
+    {
+      "record": "models:model-mistral-mistral-ocr-4-1",
+      "sha256": "e3a3c073452b1eb2200321dd332f32d4fc37a907f777cb3cf4be0ee88d9cccde",
+      "challenge": "Does the 4.1 label merely refer to the latest OCR alias, and was August the launch?",
+      "outcome": "The publisher separates the versioned ID from both aliases and dates launch and general availability independently. Structural text extraction supports the multimodal language classification. I confirmed direct playground use too."
+    },
+    {
+      "record": "models:model-mistral-voxtral-mini-transcribe-realtime-2602",
+      "sha256": "e519c760623c774ea4401f22eca3dd8185151fc7a2feadbc511cc0a10a3c89db",
+      "challenge": "Does retirement of the hosted ID remove access or make this identical to Realtime 3?",
+      "outcome": "The model page records the October deprecation and distinct successor. The February 4 weights remain available. Both release and base link Apache 2.0, with separate rights reminders."
+    },
+    {
+      "record": "models:model-mistral-voxtral-mini-tts-2603",
+      "sha256": "6d763bba17bd8f98c17965b1bfd22dca73547999574160b7db0dff60393b80d4",
+      "challenge": "Does the launch date conflict with the repository upload or imply the hosted API is current?",
+      "outcome": "The dated launch predates the first weight commit by three days. The linked demo is running and the older API documentation is deprecated. I separated the noncommercial model from its Apache parent."
+    },
+    {
+      "record": "models:model-moondream-moondream3-1-9b-a2b",
+      "sha256": "2a824ecef5fe164c9af703e1ef580e1af92f7d4b9621972741d21eaa8520e174",
+      "challenge": "Does the June repository upload predate release, and can anyone provide a general-purpose API?",
+      "outcome": "The July 7 launch explicitly lists the playground, cloud and local weights. Its license allows product integration but limits general-purpose hosted services. I reviewed the separate Cloud terms and privacy policy."
+    },
+    {
+      "record": "models:model-nvidia-ising-calibration-1-5-31b",
+      "sha256": "693ff4722b44cb5edf1128ae8f6bcea2bb4131ae28ea764756793123797caa54",
+      "challenge": "Is the July 20 date inconsistent with the July 23 public weight release, and do general Gemma terms apply?",
+      "outcome": "The hosted card dates preview access to July 20. The repository dates its own publication three days later and ships the Apache text for this Gemma 4 base. I checked both routes and kept their conditions separate."
+    },
+    {
+      "record": "models:model-nvidia-nemotron-3-embed-1b",
+      "sha256": "a2178b7a73fe3188b6145a237de8e6593ebae29e8b05f68ca5c1178722bee2ad",
+      "challenge": "Does shortening another Embed model’s vectors produce this 1B checkpoint?",
+      "outcome": "NVIDIA identifies the July 16 release separately with 2,048 native dimensions and a Ministral 3B parent. The notice and model card agree. I excluded separately installed serving software and kept the later multimodal version distinct."
+    },
+    {
+      "record": "models:model-nvidia-nemotron-3-embed-8b",
+      "sha256": "09c2d39e00b85e4d3d1df8b96333832c18804294f8e76d26c379e88d97de96a2",
+      "challenge": "Does shortening another Embed model’s vectors produce this 8B checkpoint?",
+      "outcome": "NVIDIA identifies the July 16 release separately with 4,096 native dimensions and a Ministral 8B parent. The notice and model card agree. I excluded separately installed serving software and kept the later multimodal version distinct."
+    },
+    {
+      "record": "models:model-nvidia-riva-translate-4b-instruct-v2",
+      "sha256": "1c92d06efa39731608fc012c23bcc5c3add3cd1cd2bd2f6042cb6d8b0cfbad23",
+      "challenge": "Could the July date be a re-upload or the model name describe a speech service?",
+      "outcome": "The official API card gives July 27 as the hosted date. The weight card describes text translation with language tags and the NeMo initialization. I checked both the download license and trial agreement."
+    },
+    {
+      "record": "models:model-paddlepaddle-paddleocr-vl",
+      "sha256": "e7661e0c67c5bab517dbb18e5efb08efdf72a17ceed92013c5e656b057d9a46f",
+      "challenge": "Does this name refer to the entire OCR toolkit or another name for the current VL checkpoint?",
+      "outcome": "The v1 documentation and original repository identify the 0.9B recognizer. The actual checkpoint license and code headers agree. I excluded the surrounding application."
+    },
+    {
+      "record": "models:model-paddlepaddle-paddleocr-vl-1-6",
+      "sha256": "f343173c4c03a77a43f92395e14a7e42c2979e8995292eba23c125026ace0aa5",
+      "challenge": "Does this name refer to the entire OCR toolkit or another name for the current VL checkpoint?",
+      "outcome": "The May 28 card and versioned documentation identify updated 1.6 weights apart from the report and 1.8. The actual checkpoint license and code headers agree. I excluded the surrounding application."
+    },
+    {
+      "record": "models:model-perennialtech-hayai-ocr-v2-7-supernova-zh",
+      "sha256": "6f976cbf719d38f8a56cf38b7192fd496cfb8d9788490cf9503e00081b494c17",
+      "challenge": "Is this the original recognizer repackaged for another runtime?",
+      "outcome": "The publisher identifies a Chinese fine-tune and the history records a weight update on December 24. Later benchmark edits leave that identity intact. Both licenses remain declarations."
+    },
+    {
+      "record": "models:model-plasmova-superintelligence-1",
+      "sha256": "f82d52fb920a3fe3e72554d0af0d06aa173c202bf3648f103c6aed9aa8067154",
+      "challenge": "Is the effort setting a separate model, and do the GGUF exports represent other releases?",
+      "outcome": "The card adjusts generation with a system message and links the converted files. I kept one checkpoint and checked the code for conflicting notices. I corrected the release date to the December 26 v1.1.0 revision. It includes additional training after the initial December 25 upload."
+    },
+    {
+      "record": "models:model-princetonpli-goedel-prover-v3",
+      "sha256": "0c7c770e5d1fc22a0a030f2c4898482e948efffb2770837700a25b7828541751",
+      "challenge": "Is Goedel a software agent without a separate model release?",
+      "outcome": "The BF16 upload precedes the December 4 model card. The project lists that checkpoint and its FP8 equivalent separately from the execution environment."
+    },
+    {
+      "record": "models:model-pruna-p-flux-2-klein-4b-dwd",
+      "sha256": "3fb8065a76305c5843d78dac9aee10fa36768926f8b516aae20b2532e4e1041d",
+      "challenge": "Does the shared DWD launch describe a single model or a decoder optimization alone?",
+      "outcome": "The December 2 launch follows November staging. The notice identifies trained blocks specific to FLUX.2 Klein 4B. The discriminator file also carries the MIT text, so the Apache tag alone would miss a license."
+    },
+    {
+      "record": "models:model-pruna-p-image-ideogram",
+      "sha256": "9d60dd57be9247173b51392ecd590a24ceef7a3c9e31c8130fd55df02abb921a",
+      "challenge": "Is this merely a resale of a standard Ideogram endpoint, or a distinct model at each provider?",
+      "outcome": "Both developers credit a joint model. The API identifier and adjustable quality settings match. I counted the partnership once, checked both contracts and retained the source date without inferring a precise announcement day."
+    },
+    {
+      "record": "models:model-pruna-p-judge-image-oss",
+      "sha256": "9a82552db2aed02f7fdf5de03dae97a6f43635650eca739be79b2620db5cd12e",
+      "challenge": "Could this be a wrapper around Clef, or an image generator?",
+      "outcome": "The notice identifies a merged adapter and a new joint head. The December 18 announcement follows repository creation and documents a six-level judgment, with no generated image."
+    },
+    {
+      "record": "models:model-pruna-p-q-image-2-1-dwd",
+      "sha256": "c85803f9e1f30285727bc661eeab8d1581f4a960841146e02f72fe1dfca57ad4",
+      "challenge": "Does the shared DWD launch describe a single model or a decoder optimization alone?",
+      "outcome": "The December 2 launch follows November staging. The notice identifies trained blocks specific to Qwen-Image-2.1-Turbo. The Apache grant covers code only. The tuned tail retains research restrictions."
+    },
+    {
+      "record": "models:model-pruna-p-q-image-2-1-outpaint",
+      "sha256": "96815f9b8c6937993918729c515f327c9d5ed116b5b59c174da41d6c5183b02f",
+      "challenge": "Does Outpaint just select a step count on the base pipeline?",
+      "outcome": "The release trains for extending the canvas. The modification notice identifies new adapter weights. I kept schedule and UI variants together and checked the Qwen research limits."
+    },
+    {
+      "record": "models:model-pruna-p-q-image-2-1-remove-object",
+      "sha256": "432619a5a5405ace9ba098b4d374973a3ff5a3a5091805b63b8e4c3a476d2d7c",
+      "challenge": "Does Remove-Object just select a step count on the base pipeline?",
+      "outcome": "The November post names the removal task and links to weights uploaded two days earlier. The modification notice identifies new adapter weights. I kept schedule and UI variants together and checked the Qwen research limits."
+    },
+    {
+      "record": "models:model-pujiimr-aigrow-tts-1-0",
+      "sha256": "c956cdcde03e0499e44db788f417162ea57a7489f2dfa5e33153158b97b820b2",
+      "challenge": "Is the first upload identical to the polished version?",
+      "outcome": "The history shows a distinct December 28 weight upload. The 1.1 card confirms continued training and a change from the earlier MIT declaration."
+    },
+    {
+      "record": "models:model-pujiimr-aigrow-tts-1-1",
+      "sha256": "f2608aede6fdd13285e17aecc555b2d37d8c746b583c60b1b6e8897db8017f14",
+      "challenge": "Did version 1.1 change only its export format?",
+      "outcome": "The card describes 50 additional training epochs before subsequent ONNX exports. The 1.1 release declares CC BY-NC and the initialization declares MIT."
+    },
+    {
+      "record": "models:model-pujiimr-aigrow-tts-2-0",
+      "sha256": "1afd51fa913e8039459948a89baa348e736d68b3e3d23601e4036d4f6b352cd1",
+      "challenge": "Is the smaller download just a compressed version of 1.1?",
+      "outcome": "The December 28 upload switches to Piper VITS, phoneme input and a different sample rate. The weight label covers the model and does not relicense the separately installed player."
+    },
+    {
+      "record": "models:model-qdrant-polaris-embed-base-en-v1",
+      "sha256": "939c58891de91a73a0eb5478c3d6555b7c5f9ac5813ccf31e4f00a60dbd93564",
+      "challenge": "Does the FastEmbed -Q identifier establish a second release?",
+      "outcome": "The December 21 history and model file table place both ONNX precisions under the same distilled encoder. The upstream cards agree on Apache but do not supply a pinned license for Polaris."
+    },
+    {
+      "record": "models:model-runway-aleph-2",
+      "sha256": "f684278595bb5fe59b985e93292655b98648c3200a45e8d25af85dc9474ce8a0",
+      "challenge": "Could Aleph simply be the name of a video editing workflow?",
+      "outcome": "The dated API entry distinguishes aleph2 from Gen models. Runway directs users to Edit Studio or its API. Both paths share the standard usage policy."
+    },
+    {
+      "record": "models:model-sapienzanlp-minervae-20b-a3b-base",
+      "sha256": "0102a6d3adb55eccc5354daa7e73d931d57aec610bdb96834c75355235d86f5c",
+      "challenge": "Does the long context identify a second base release?",
+      "outcome": "The extension is a training step within the released base. The weight upload on December 16 predates the December 22 documentation update."
+    },
+    {
+      "record": "models:model-sapienzanlp-minervae-20b-a3b-instruct",
+      "sha256": "b9f4f71920d85375f1da03c0da270bb79fceeb99ee7df5acaeea61d507a078dd",
+      "challenge": "Does the Instruct label identify a new checkpoint or just a chat template?",
+      "outcome": "The upload history and card establish separate supervised weights. I retained both developer credits and joined the publishing university group."
+    },
+    {
+      "record": "models:model-speedaudio-speedasr-v1-65m",
+      "sha256": "25d097fc717d47cb9376363e49868bd2c4b3639acc7b18f2c0ca3ef94ef2f2b8",
+      "challenge": "Does the ONNX filename imply a separate training checkpoint or later release?",
+      "outcome": "The November 19 upload contains the original weights. The publisher explicitly maps epoch-99 exports to the same averaged checkpoint and includes Apache terms for both the model and inference code."
+    },
+    {
+      "record": "models:model-stepfun-stepaudio-2-5-chat",
+      "sha256": "893178f25a213d6056d7a7cb1aac4d62c5286b6daef686d1dce4930c5e630c86",
+      "challenge": "Could this be the realtime model or a retired alias for StepAudio 3?",
+      "outcome": "The regional guides still show stepaudio-2.5-chat with text-only output and a distinct realtime route. I checked the migration schedule and regional platform contracts."
+    },
+    {
+      "record": "models:model-suarify-kuih-tts-yvonneta-singlish-1mb-v0-1",
+      "sha256": "ef5e68a8796d22f3fb6c65c32afb18baca18537e7401442cd295ec021fb724bf",
+      "challenge": "Do Fast and standard exports deserve separate model records?",
+      "outcome": "The December 28 card pairs both compact files and the release table groups them separately from the 9MB decoder. I counted Fast once with the compact release. I retained the weight declaration because the runtime notice disclaims bundling the weights."
+    },
+    {
+      "record": "models:model-suarify-kuih-tts-yvonneta-singlish-9mb-v0-2",
+      "sha256": "706a548056df921ec0aa6dc834bd1c4d052a8a92f4163487a06f72f1d766fa79",
+      "challenge": "Is v0.2 a repackaged v0.1 file?",
+      "outcome": "The December 28 card reports additional decoder training with changed results for Singlish and Tamil. I retained the weight declaration because the runtime notice disclaims bundling the weights."
+    },
+    {
+      "record": "models:model-tencent-kinfra-text-embedding-0-6b",
+      "sha256": "9e73f418503c43a2f346f2a10092ba6defa8556a6d366acea3dd91cb011fb45f",
+      "challenge": "Could 1,024 dimensions be a parameter on another Kinfra endpoint?",
+      "outcome": "The July 7 documentation and international model list identify kinfra-text-embedding-0.6b separately with 1,024 dimensions. Pricing distinguishes text inputs. The dated documentation establishes availability by that date, without assigning an exact launch day."
+    },
+    {
+      "record": "models:model-tencent-kinfra-text-embedding-4b",
+      "sha256": "92edb09694c85839051aee2e072d88d3bcc365931b40ee0b5c401b440b486dc5",
+      "challenge": "Could 2,560 dimensions be a parameter on another Kinfra endpoint?",
+      "outcome": "The July 7 documentation and international model list identify kinfra-text-embedding-4b separately with 2,560 dimensions. Pricing distinguishes text inputs. The dated documentation establishes availability by that date, without assigning an exact launch day."
+    },
+    {
+      "record": "models:model-tencent-kinfra-vl-embedding-2b",
+      "sha256": "38dc699bba5c5c90fe4c7118bb6e88f95da5df7df046ae0c08b7eb75e1ba40f3",
+      "challenge": "Could 2,048 dimensions be a parameter on another Kinfra endpoint?",
+      "outcome": "The July 7 documentation and international model list identify kinfra-vl-embedding-2b separately with 2,048 dimensions. Pricing distinguishes text, images and video inputs. The dated documentation establishes availability by that date, without assigning an exact launch day."
+    },
+    {
+      "record": "models:model-tencent-kinfra-vl-embedding-8b",
+      "sha256": "845d472eca9ba7954e748379b4201b84e39c0d3d461cdc3ef4e827b0b84ab978",
+      "challenge": "Could 4,096 dimensions be a parameter on another Kinfra endpoint?",
+      "outcome": "The July 7 documentation and international model list identify kinfra-vl-embedding-8b separately with 4,096 dimensions. Pricing distinguishes text, images and video inputs. The dated documentation establishes availability by that date, without assigning an exact launch day."
+    },
+    {
+      "record": "models:model-xiaomi-mimo-v2-5-asr",
+      "sha256": "d70dd34e32aa231ad4089a7aab98c082ab9cc67b625f701f5f04bb00c1c7bd94",
+      "challenge": "Did Xiaomi retire all V2.5 models, and does one MIT label cover every path?",
+      "outcome": "The current catalog and API reference retain the ASR ID. The checkpoint and tokenizer separately declare MIT. I retained publisher-declared status and included the hosted terms."
+    },
+    {
+      "record": "models:model-xiaomi-mimo-v2-5-tts",
+      "sha256": "1be8c63e7c5a29621b48a87075581b5875a24affb7d28e3ffdf1b00fe6dbfa78",
+      "challenge": "Does the unsuffixed ID name only the overall family?",
+      "outcome": "The December recheck found mimo-v2.5-tts in the live selection guide. This model uses preset voices. The retirement notice names other IDs. I checked the December 24 service agreement and its incorporated policies."
+    },
+    {
+      "record": "models:model-xiaomi-mimo-v2-5-tts-voiceclone",
+      "sha256": "2e84c360d82126dad843cc3f7caaba9a6851c2ddb41b016e2aa71367aada7f0f",
+      "challenge": "Is the upload simply a reference option for VoiceDesign?",
+      "outcome": "The December recheck found mimo-v2.5-tts-voiceclone in the live selection guide. VoiceClone conditions synthesis on supplied speech. The retirement notice names other IDs. I checked the December 24 service agreement and its incorporated policies."
+    },
+    {
+      "record": "models:model-xiaomi-mimo-v2-5-tts-voicedesign",
+      "sha256": "f86fbc443477ffc9b030ca90bc96205affc2fbe82b34274173f818e50c1864d7",
+      "challenge": "Is voice design just a style parameter on the stock model?",
+      "outcome": "The December recheck found mimo-v2.5-tts-voicedesign in the live selection guide. VoiceDesign uses a description to specify timbre. The retirement notice names other IDs. I checked the December 24 service agreement and its incorporated policies."
+    },
+    {
+      "record": "labs:lab-abacus-ai",
+      "sha256": "1f818cad41c3afa666323b99ec5f3f65b9f5655094020f92fc032d0a0ed75245",
+      "challenge": "Is Abacus only a platform for other developers’ releases?",
+      "outcome": "Its company profile and Smaug catalog describe fine-tuning. The terms agree with the company’s explicit headquarters statement."
+    },
+    {
+      "record": "labs:lab-arkheon",
+      "sha256": "8fb5291f801106378531281f7b311655f3dba07b957d141872d081f2744e2737",
+      "challenge": "Do the Turkish training examples or the Ankara research center establish headquarters in Türkiye?",
+      "outcome": "The publisher account links the company website. Two readings of the site distinguish Tallinn headquarters from the Ankara research center. I recorded Türkiye separately as a research location."
+    },
+    {
+      "record": "labs:lab-basically-ai",
+      "sha256": "6ebfdacbb1d78378d4490832ccbe6aa57a1e1026292062abb1b6be9a75e9276d",
+      "challenge": "Is this a personal upload or the work of a named company?",
+      "outcome": "The verified company profile connects Pebble to the website. The company page attributes the model family to its own research. I found no principal address in the privacy notice."
+    },
+    {
+      "record": "labs:lab-bitropy",
+      "sha256": "f5aa9776e4faa4415e0b5e6577a8a7c77ec92e211531258b4aa9f65d59fc6def",
+      "challenge": "Is Bitropy only a platform for routing requests, and is Poland merely the governing jurisdiction?",
+      "outcome": "The publisher account distributes a separately trained router. The company terms and privacy policy give the same Poznań address as well as the corporate name."
+    },
+    {
+      "record": "labs:lab-general-reasoning",
+      "sha256": "0ab3341ff2fb05951298106693524073a7c8dfa6a489281687c349edec0b87e5",
+      "challenge": "Does the Inc. name on the status page establish a US headquarters or a different developer?",
+      "outcome": "The product names and company account agree on the developer. Both contracts name a UK entity at one London address. I kept the status-page name visible without assuming a corporate relationship."
+    },
+    {
+      "record": "labs:lab-huawei",
+      "sha256": "3427368ac2b349d6deb30779f4e3eab66465a4ce2dd2a10e7b81905706575890",
+      "challenge": "Could openPangu be a separate project or a third-party mirror?",
+      "outcome": "Both weight licenses identify Huawei Technologies as the licensor. The openPangu organization lists the corresponding releases. The company’s contact page explicitly labels Shenzhen as headquarters."
+    },
+    {
+      "record": "labs:lab-konan-technology",
+      "sha256": "b238c61d5753195814dfce0216a1bcffacbfe634ff7896d447e577abf1a62380",
+      "challenge": "Does the NVIDIA initialization make Konan a distributor rather than the model developer?",
+      "outcome": "The company account identifies Konan Technology and publishes its own trained document encoder. The corporate overview names the entity and a single Seoul address. Its business spans software beyond model releases."
+    },
+    {
+      "record": "labs:lab-lablup",
+      "sha256": "252a9552483f7d689d33270baaa36e150d9e218bc4fb1d19893463d77672ded0",
+      "challenge": "Does the hosting platform alone qualify the company, and is the US office the headquarters?",
+      "outcome": "The model cards credit the training team at Lablup and the company account lists both MIR checkpoints. The company identifies Seoul as headquarters and San Jose as a subsidiary."
+    },
+    {
+      "record": "labs:lab-moondream",
+      "sha256": "16e319515d0cf45cf7a1dd8a3fb4f094392e0bc813b8bb2e658fd2addcefa10f",
+      "challenge": "Does the Cloudflare partnership transfer authorship or ownership of Moondream?",
+      "outcome": "The Moondream site names M87 Labs as builder. The publisher profile and launch blog agree. I used the US contact address in the service terms independently of governing law."
+    },
+    {
+      "record": "labs:lab-pruna-ai",
+      "sha256": "ac8bab8f18ed8876686debd803776e14c8fe25adef49618bfd9304f8b844590e",
+      "challenge": "Is Pruna exclusively a hosting or optimization provider for models developed elsewhere?",
+      "outcome": "The company and Ideogram both credit joint development. Pruna also publishes its own model releases. The legal notice identifies the Munich address and the API agreement names the same GmbH."
+    },
+    {
+      "record": "labs:lab-qdrant",
+      "sha256": "7b037a05caf0ec78d756a80b67287594b5abed1ed998ed57b7f0039c95962419",
+      "challenge": "Could Qdrant simply be distributing an external model for its database?",
+      "outcome": "The verified Qdrant organization publishes its distilled Polaris encoder. The site describes the wider database business. The imprint and privacy policy give the same Berlin address. The code organization also publishes the existing Qdrant system. I added that system link after checking the repository."
+    },
+    {
+      "record": "labs:lab-runway",
+      "sha256": "830947d70d52f24edb75395db7f271379bde1ede8d8113e014425fdf9667138a",
+      "challenge": "Does the multi-provider catalog establish that Runway developed Aleph, and does Delaware establish its headquarters?",
+      "outcome": "The developer catalog and research page credit Runway for Aleph. I found a single US notice address in section 18.8 after checking the seven-office list, so I corrected the country to the United States."
+    },
+    {
+      "record": "labs:lab-sapienza-nlp",
+      "sha256": "b88280045b9a304afde9fdd9980001a9495c5a8af6dd4561e8155604886bf6a6",
+      "challenge": "Does the commercial collaborator own the university laboratory?",
+      "outcome": "The group identifies itself as a university department’s research team in Rome and identifies Babelscape separately. I credited both developers on the releases and joined the university publisher."
+    },
+    {
+      "record": "labs:lab-suarify",
+      "sha256": "2130df2023d0d2f03e2346272e05006a078c3be39208564834730a2a2105496c",
+      "challenge": "Is Malaysia merely the target market, and does the speech project belong to the phone service?",
+      "outcome": "The company footer names SUARify SDN. BHD. and a single Kuala Lumpur address. The Kuih copyright notice links that company. The publisher table identifies the reviewed Yvonneta models and the company blog identifies its team."
+    },
+    {
+      "record": "model-dispositions:meta/muse-video",
+      "sha256": "3a47c03350fec2116359a526d82aa4c40d33266ffddda6a8aab1e866b037f687",
+      "challenge": "Did the first Muse Video become available alongside Muse Image 1?",
+      "outcome": "The launch explicitly distinguishes a video preview from the image rollout. The current inventory retains Image 1 but lists only Video 2.0."
+    },
+    {
+      "record": "model-dispositions:mistral/mistral-medium-3-5",
+      "sha256": "312a53e7410e7da4e829aab55c597574ea90308fab5d86e8cf940851d2346742",
+      "challenge": "Does the one-day difference between April source dates indicate two checkpoints?",
+      "outcome": "Both rows point to the same 128B repository. Mistral identifies a single April 3.5 model and a moving latest alias. The different source slugs do not establish a second release."
+    },
+    {
+      "record": "model-dispositions:sourceful/riverflow-v2.5-fast",
+      "sha256": "c49f35bceadf57e6a75878f2041188aede1df4c86ad6de73d13675ff87e755bb",
+      "challenge": "Does the Fast label establish a distinct Riverflow 2.5 checkpoint?",
+      "outcome": "The catalog groups Fast with Pro. The release page describes one reasoning model and does not identify a separate dated Fast checkpoint."
+    },
+    {
+      "record": "model-dispositions:sourceful/riverflow-v2.5-pro",
+      "sha256": "718799c756224f0cf2d58782a01138fc1be3080fb144818a8d07944b1aa615cb",
+      "challenge": "Does the Pro label establish a distinct Riverflow 2.5 checkpoint?",
+      "outcome": "The API shows a Pro High request key, which can denote a setting. The release page describes one reasoning model and does not identify a separate dated Pro checkpoint."
+    }
+  ]
+}

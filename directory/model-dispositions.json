@@ -931,6 +931,30 @@
       "disposition": "held",
       "decided_at": "2026-12-28",
       "reason": "fal trained MiniMax H3 Max Turbo from MiniMax H3. Revisit when the catalog can credit fal separately in the MiniMax namespace and the providers clarify how the public H3 territorial restrictions apply to hosted derivatives. https://fal.ai/models/minimax/h3-max-turbo/text-to-video/api https://blog.fal.ai/introducing-h3-max-by-fal/ https://www.minimax.io/blog/minimax-h3-family https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence."
+    },
+    {
+      "source_id": "mistral/mistral-medium-3-5",
+      "disposition": "excluded",
+      "reason": "This row links to the same Mistral Medium 3.5 128B checkpoint as the reviewed mistral/mistral-medium-2604 release. https://docs.mistral.ai/models/mistral-medium-3-5-26-04 https://huggingface.co/mistralai/Mistral-Medium-3.5-128B Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "meta/muse-video",
+      "disposition": "held",
+      "reason": "The July announcement previews Muse Video. The current API lists 2.0. Revisit if Meta documents access to the earlier video release independently. https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/ https://dev.meta.ai/docs/models https://dev.meta.ai/docs/muse-video Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "sourceful/riverflow-v2.5-pro",
+      "disposition": "held",
+      "reason": "Sourceful groups Riverflow 2.5 options. Revisit when it confirms that Pro is a distinct dated model release. https://www.riverflow.ai/models/riverflow-2.5 https://www.riverflow.ai/models https://www.riverflow.ai/developers/api Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "sourceful/riverflow-v2.5-fast",
+      "disposition": "held",
+      "reason": "Sourceful groups Riverflow 2.5 options. Revisit when it confirms that Fast is a distinct dated model release. https://www.riverflow.ai/models/riverflow-2.5 https://www.riverflow.ai/models https://www.riverflow.ai/developers/api Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
     }
   ]
 }
