@@ -3748,6 +3748,17 @@ test("compact search codes cross both word table boundaries", () => {
   assert.deepEqual(decodeSearchIndex({ words: "", entries: { A: "plain" } }), { A: "plain" });
 });
 
+test("packed word runs restore only single spaces between codes", () => {
+  const words = Array(703).fill("other");
+  words[0] = "name";
+  words[26] = "open";
+  words[702] = "weights";
+  const runs = { Aaa: "\tA\tAaAaaA  Aa-Aaa a Aa.東京Aa2Aaa" };
+  const decoded = decodeSearchIndex({ words: words.join(" "), runs });
+  assert.deepEqual(decoded, { Aaa: "\tname\topen weights name  open-weights a open.東京open2weights" });
+  assert.throws(() => decodeSearchIndex({ words: "one", runs: { x: "AB" } }));
+});
+
 test("bad search payloads fail before an index can replace the card fallback", () => {
   const legacy = { words: "plain TEXT", entries: "\tid\tprose" };
   assert.deepEqual(decodeSearchIndex(legacy), legacy);

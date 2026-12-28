@@ -8984,6 +8984,676 @@
       ],
       "display_order": 1570,
       "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-ant-digital-technologies",
+      "name": "Ant Digital Technologies",
+      "url": "https://intl.antdigital.com/en/",
+      "description": "Ant Digital Technologies develops document recognition and identity verification models alongside mobile platforms and blockchain infrastructure. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Ant Group identifies Ant Digital Technologies as an independent unit following its 2024 reorganization. The DT-OCR card names this unit as developer even though inclusionAI publishes the checkpoint. The company labels its Hangzhou address as headquarters and lists Shanghai and Singapore as offices.",
+      "catalog_names": [
+        "Ant Digital Technologies"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://intl.antdigital.com/en/company/news-and-press"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Products and platforms",
+          "url": "https://intl.antdigital.com/en/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and other offices",
+          "url": "https://intl.antdigital.com/en/company/contact-us",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "AI and blockchain business",
+          "url": "https://intl.antdigital.com/en/company/about-us",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Press and product releases",
+          "url": "https://intl.antdigital.com/en/company/news-and-press",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Organizational independence",
+          "url": "https://www.antgroup.com/en/news-media/press-releases/1751248800000",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "DT-OCR developer credit",
+          "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0/blob/5013ff115d34528a2b99fe664cc7c03041f9bb15/README.md",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1580,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-bria",
+      "name": "Bria",
+      "url": "https://bria.ai/",
+      "description": "Bria develops visual generation and editing models that let users control a scene through structured prompts. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "il",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Bria Artificial Intelligence Ltd. gives a single controller address in Tel Aviv-Yafo, Israel. The company publishes FIBO weights through briaai and supporting software through Bria-AI.",
+      "catalog_names": [
+        "Bria"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/briaai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Bria-AI"
+        },
+        {
+          "kind": "news",
+          "url": "https://bria.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Visual AI business",
+          "url": "https://bria.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company identity and controller address",
+          "url": "https://bria.ai/privacy-policy",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "FIBO checkpoint",
+          "url": "https://huggingface.co/briaai/Fibo-1.5",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/briaai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software publisher",
+          "url": "https://github.com/Bria-AI",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release news",
+          "url": "https://bria.ai/blog",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Safety controls",
+          "url": "https://bria.ai/brias-safety-architecture",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1590,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-byteai",
+      "name": "ByteAI",
+      "url": "https://byte.sa/",
+      "description": "ByteAI builds Arabic and English models for search and document processing. Its agent platform connects to an organization’s files and applications. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "sa",
+      "admission_basis": "reviewed_release",
+      "organization_note": "BYTE Solutions operates ByteAI in Riyadh. Its byte-ai-sa publishing account identifies the same company site and distributes the Byte retrieval models.",
+      "catalog_names": [
+        "ByteAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/byte-ai-sa"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Operator and registration",
+          "url": "https://byte.sa/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research and release catalog",
+          "url": "https://huggingface.co/byte-ai-sa",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1600,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-cartesia",
+      "name": "Cartesia",
+      "url": "https://www.cartesia.ai/",
+      "description": "Cartesia develops speech generation and recognition models for real-time voice agents. Its founding team studied state space models at the Stanford AI Lab. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "organization_note": "Cartesia AI, Inc. operates the APIs for Sonic and Ink. Its terms give a San Francisco contact address. The company also lists an office in London.",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "Cartesia"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.cartesia.ai/get-started/overview"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.cartesia.ai/changelog/2026"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.cartesia.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and voice products",
+          "url": "https://www.cartesia.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Team and research origins",
+          "url": "https://www.cartesia.ai/about",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "API operator and contact address",
+          "url": "https://www.cartesia.ai/terms",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Model documentation",
+          "url": "https://docs.cartesia.ai/get-started/overview",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release history",
+          "url": "https://docs.cartesia.ai/changelog/2026",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Developer news",
+          "url": "https://www.cartesia.ai/blog",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1610
+    },
+    {
+      "id": "lab-emergent-knowledge",
+      "name": "Emergent Knowledge",
+      "url": "https://huggingface.co/Emergent-Knowledge",
+      "description": "Emergent Knowledge trains small English language models and publishes the Kestrel series with code for running the checkpoints. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group identifies as a nonprofit on its publishing account. Its Kestrel card credits a compute grant from Lium. Neither page establishes a parent company, a legal name beyond the group name, or a headquarters.",
+      "catalog_names": [
+        "Emergent Knowledge"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Emergent-Knowledge"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research organization and publishing account",
+          "url": "https://huggingface.co/Emergent-Knowledge",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Published checkpoint",
+          "url": "https://huggingface.co/Emergent-Knowledge/kestrel-1.6",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1620,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-hrflow-ai",
+      "name": "HrFlow.ai",
+      "url": "https://hrflow.ai/about-us",
+      "description": "HrFlow.ai builds models for recruiting software. Its PeopleBERT encoder compares job descriptions with candidate profiles across languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Riminder SAS trades as HrFlow.ai and lists a registered office in Paris. It licenses PeopleBERT under that name and publishes the model through HrFlowAI.",
+      "catalog_names": [
+        "HrFlow.ai"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/HrFlowAI"
+        },
+        {
+          "kind": "news",
+          "url": "https://blog.hrflow.ai/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and hiring research",
+          "url": "https://hrflow.ai/about-us",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Riminder registration",
+          "url": "https://help.hrflow.ai/en/articles/8267507-general-terms-and-conditions-of-sale-for-hrflow-ai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/HrFlowAI",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "PeopleBERT release",
+          "url": "https://huggingface.co/HrFlowAI/PeopleBERT-0.5B",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Company news",
+          "url": "https://blog.hrflow.ai/",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1630,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-jina-ai",
+      "name": "Jina AI",
+      "url": "https://jina.ai/",
+      "description": "Jina AI develops search models that embed, rerank and evaluate content. It also offers hosted inference for these models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Jina AI GmbH operates the service in Berlin and publishes its models as jinaai. Elastic acquired the company in October 2025.",
+      "catalog_names": [
+        "Jina AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://jina.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://jina.ai/news/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/jinaai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/jina-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Search products",
+          "url": "https://jina.ai/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate entity and address",
+          "url": "https://jina.ai/legal/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Acquisition completion",
+          "url": "https://ir.elastic.co/News--Events/news/news-details/2025/Elastic-Completes-Acquisition-of-Jina-AI-a-Leader-in-Frontier-Models-for-Multimodal-and-Multilingual-Search/default.aspx",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Developer model catalog",
+          "url": "https://jina.ai/models",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://jina.ai/news/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/jinaai",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization",
+          "url": "https://github.com/jina-ai",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1640,
+      "verified_at": "2026-12-28",
+      "parent_organization": "Elastic"
+    },
+    {
+      "id": "lab-linkup",
+      "name": "Linkup",
+      "url": "https://www.linkup.so/",
+      "description": "Linkup develops search and retrieval models. Its research team publishes the Racine encoders and retrievers alongside the company’s web search API. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Linkup Technologies operates the search service from France. Linkup Research develops the models and publishes checkpoints through Linkup-Platform.",
+      "catalog_names": [
+        "Linkup"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Linkup-Platform"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.linkup.so/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Web search products",
+          "url": "https://www.linkup.so/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "French operating company",
+          "url": "https://www.linkup.so/terms-of-use",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Contact locations",
+          "url": "https://www.linkup.so/contact",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research and model releases",
+          "url": "https://www.linkup.so/blog/introducing-racine-by-linkup",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/Linkup-Platform",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Release news",
+          "url": "https://www.linkup.so/blog",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1650,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-supralabs",
+      "name": "SupraLabs",
+      "url": "https://supra-labs.com/",
+      "description": "SupraLabs studies compact language models for consumer hardware. Its Supra series includes both hybrid attention and recurrent state-space designs. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "SupraLabs describes itself as an independent nonprofit research group. Its site and publishing accounts do not identify a parent, a separate corporate name or a headquarters.",
+      "catalog_names": [
+        "SupraLabs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/SupraLabs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/SupraLabs-AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and mission",
+          "url": "https://supra-labs.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Research organization and publishing account",
+          "url": "https://huggingface.co/SupraLabs",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Published checkpoint",
+          "url": "https://huggingface.co/SupraLabs/Supra2.7-M3-Base",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Official code organization",
+          "url": "https://github.com/SupraLabs-AI",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1660,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-tiny-nx-labs",
+      "name": "Tiny NX Labs",
+      "url": "https://huggingface.co/TinyNX",
+      "description": "Tiny NX Labs develops compact language models, training datasets and evaluation software. It publishes its first 145M model under the TinyNX name. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit research group uses Tiny NX Labs as its display name and TinyNX for its publishing account. Its profile gives no headquarters, parent or separate registered entity.",
+      "catalog_names": [
+        "Tiny NX Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/TinyNX"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research organization and publishing account",
+          "url": "https://huggingface.co/TinyNX",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Published checkpoint",
+          "url": "https://huggingface.co/TinyNX/TinyNX-1.0-145M",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1670,
+      "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-ukp-lab",
+      "name": "UKP Lab",
+      "url": "https://www.informatik.tu-darmstadt.de/ukp/ukp_home/index.en.jsp",
+      "description": "The Ubiquitous Knowledge Processing Lab at TU Darmstadt studies language and information retrieval. It publishes RDR-8B for searches that use evidence from earlier steps. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The UKP Lab is part of TU Darmstadt’s computer science department in Germany. The group publishes recursive retrieval research and code as UKPLab with collaborators from other institutions.",
+      "catalog_names": [
+        "UKP Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/UKPLab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University affiliation",
+          "url": "https://www.informatik.tu-darmstadt.de/ukp/ukp_home/index.en.jsp",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Group location and code",
+          "url": "https://github.com/UKPLab",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "RDR project and collaborators",
+          "url": "https://ukplab.github.io/RecursiveDenseRetrieval/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Training and retrieval software",
+          "url": "https://github.com/UKPLab/RecursiveDenseRetrieval",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "display_order": 1680,
+      "verified_at": "2026-12-28",
+      "parent_organization": "TU Darmstadt"
+    },
+    {
+      "id": "lab-voxrt",
+      "name": "VoxRT",
+      "url": "https://voxrt.com/",
+      "description": "VoxRT trains speech synthesis and keyword detection models for phones and other devices that process audio locally. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "organization_note": "Wiseport Ltd. trades as VoxRT. Its Studio terms identify incorporation in Cyprus without naming a headquarters. The team trains Linnet and ports some other developers’ speech models to its runtime.",
+      "admission_basis": "reviewed_release",
+      "catalog_names": [
+        "VoxRT"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoxRT"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/VoxRT"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Device speech products",
+          "url": "https://voxrt.com/",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "In-house development and external models",
+          "url": "https://github.com/VoxRT",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher weights",
+          "url": "https://huggingface.co/VoxRT",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Linnet releases",
+          "url": "https://github.com/VoxRT/LinnetTTS/releases",
+          "verified_at": "2026-12-28"
+        },
+        {
+          "kind": "web",
+          "label": "Studio operator and registration",
+          "url": "https://app.voxrt.com/terms",
+          "verified_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "display_order": 1690
     }
   ],
   "updated_at": "2026-12-28"

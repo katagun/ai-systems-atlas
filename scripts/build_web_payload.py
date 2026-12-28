@@ -441,8 +441,8 @@ def search_entry(collection: str, record: dict) -> str:
 def search_index(collection: str, records: list[dict]) -> dict:
     """Share common words beyond gzip's 32 KiB sliding window.
 
-    Entries are lowercase, so uppercase runs can stand for whole words
-    without escaping. Keep every separator and leave record IDs untouched.
+    Entries are lowercase, so a capital always starts a word code. Codes
+    separated by one space can run together. Preserve all other separators.
     The smaller indexes save little or nothing after shipping a dictionary.
     """
     entries = {row["id"]: search_entry(collection, row) for row in records}
@@ -453,22 +453,21 @@ def search_index(collection: str, records: list[dict]) -> dict:
     counts = Counter(
         word for text in entries.values() for word in pattern.findall(text)
     )
-    # Table position gives the code (A ... Z, AA ... ZZ, AAA ... ZZZ).
+    # Table position gives the code (A ... Z, Aa ... Zz, Aaa ... Zzz).
     # Stop at three letters so rare words cannot grow the table indefinitely.
     codes = (
-        "".join(chars)
+        "".join(chars).capitalize()
         for width in (1, 2, 3)
         for chars in product(ascii_uppercase, repeat=width)
     )
     words = (word for word, count in counts.most_common() if count >= 4)
     encode = dict(zip(words, codes, strict=False))
-    return {
-        "words": " ".join(encode),
-        "entries": {
-            key: pattern.sub(lambda m: encode.get(m[0], m[0]), text)
-            for key, text in entries.items()
-        },
-    }
+
+    def pack(text: str) -> str:
+        coded = pattern.sub(lambda m: encode.get(m[0], m[0]), text)
+        return re.sub(r"([A-Z][a-z]*) (?=[A-Z])", r"\1", coded)
+
+    return {"words": " ".join(encode), "runs": {k: pack(v) for k, v in entries.items()}}
 
 
 RECENT_LIMIT = 3

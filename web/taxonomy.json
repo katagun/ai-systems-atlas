@@ -1195,6 +1195,11 @@
       "definition": "Headquartered in Romania (ISO 3166-1 RO)."
     },
     {
+      "id": "sa",
+      "name": "Saudi Arabia",
+      "definition": "Headquartered in Saudi Arabia (ISO 3166-1 SA)."
+    },
+    {
       "id": "sg",
       "name": "Singapore",
       "definition": "Headquartered in Singapore (ISO 3166-1 SG)."
@@ -2670,6 +2675,41 @@
       "id": "LicenseRef-Deepgram-Service-Terms",
       "name": "Deepgram Terms of Service",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ByteAI-Non-Commercial-1.0",
+      "name": "ByteAI Non-Commercial License v1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-PeopleBERT-Open-Weight-1.0",
+      "name": "PeopleBERT Open-Weight License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Jina-AI-Service-Terms",
+      "name": "Jina AI Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-FLUX-Kommunity-1.0",
+      "name": "FLUX Kommunity License v1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Bria-Weight-Access",
+      "name": "Bria Model Download Conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Cartesia-Terms",
+      "name": "Cartesia Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OCRia-nano",
+      "name": "OCRia-nano Model License",
+      "kind": "restricted"
     }
   ],
   "source_models": [

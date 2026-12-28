@@ -865,6 +865,42 @@
       "disposition": "held",
       "reason": "Respan says Span-02 replaced Span-01. Atlas covers the successor as model-respan-span-02. Hold until Respan documents a current way to request the original release. https://www.respan.ai/blog/introducing-span-1 https://www.respan.ai/models/span-01 Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
       "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "cartesia/sonic-3",
+      "disposition": "excluded",
+      "reason": "The short model ID can shift between dated releases. Cartesia retired the October 2025 version and still serves the separately reviewed January 2026 snapshot. https://docs.cartesia.ai/build-with-cartesia/tts-models/older-models https://www.cartesia.ai/learn/cartesia-sonic Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "deepgram/flux-general-en",
+      "disposition": "excluded",
+      "reason": "flux-general-en tracks the default English version. The fixed flux-general-en-v1.0 and its 1.5 successor have separate reviews. https://developers.deepgram.com/docs/flux/model-versions Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "deepgram/flux-general-multi",
+      "disposition": "excluded",
+      "reason": "flux-general-multi tracks the default Multilingual version. The fixed flux-general-multi-v1.0 and its 1.5 successor have separate reviews. https://developers.deepgram.com/docs/flux/model-versions Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "deepgram/flux-tts",
+      "disposition": "excluded",
+      "reason": "Flux TTS covers separate English and multilingual models. The catalog reviews each model and groups its voice and transport options together. https://developers.deepgram.com/changelog/2026/12/1 https://developers.deepgram.com/docs/flux-tts/voices Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "sourceful/riverflow-v2.7-pro",
+      "disposition": "held",
+      "reason": "Riverflow lists 2.6 Pro. Its model catalog and API documentation do not establish the 2.7 Pro release. Revisit when the publisher identifies a dated 2.7 Pro model or deployment. https://www.riverflow.ai/models https://www.riverflow.ai/developers/api Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
+    },
+    {
+      "source_id": "morph/prism-text",
+      "disposition": "held",
+      "reason": "Morph documents prism-text as a detection API route. Revisit when Morph publishes a dated launch or identifies the route as a fixed snapshot. https://www.morphllm.com/products/prism https://www.morphllm.com/ai-detector/playground/prism Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "decided_at": "2026-12-28"
     }
   ]
 }

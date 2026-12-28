@@ -54,6 +54,7 @@
     kz: "🇰🇿",
     lt: "🇱🇹",
     ro: "🇷🇴",
+    sa: "🇸🇦",
     sg: "🇸🇬",
     tr: "🇹🇷",
     us: "🇺🇸",
@@ -820,7 +821,9 @@
     const isMap = value => value && typeof value === "object" && !Array.isArray(value);
     if (!isMap(payload)) throw new Error("Invalid search index");
     let index = payload;
-    if (isMap(payload.entries) && (typeof payload.words === "string" || isMap(payload.words))) {
+    const packed = isMap(payload.runs) && typeof payload.words === "string";
+    const entries = packed ? payload.runs : payload.entries;
+    if (isMap(entries) && (typeof payload.words === "string" || isMap(payload.words))) {
       // New tables imply codes by position. Keep reading older explicit maps.
       const words = typeof payload.words === "string"
         ? (payload.words ? payload.words.split(" ") : [])
@@ -839,8 +842,15 @@
         if (!Object.hasOwn(words, key)) throw new Error("Unknown search code");
         return words[key];
       };
-      index = Object.fromEntries(Object.entries(payload.entries).map(([id, text]) =>
-        [id, text.replace(/[A-Z]+/g, expand)]));
+      index = Object.fromEntries(Object.entries(entries).map(([id, text]) => {
+        // Adjacent capitalized codes stand for words separated by one space.
+        // Restore the boundary before expanding so literal words stay intact.
+        if (packed) {
+          const spaced = text.replace(/([a-zA-Z])(?=[A-Z])/g, "$1 ");
+          return [id, spaced.replace(/[A-Z][a-z]*/g, code => expand(code.toUpperCase()))];
+        }
+        return [id, text.replace(/[A-Z]+/g, expand)];
+      }));
     }
     if (Object.values(index).some(text => typeof text !== "string"
         || (text.startsWith("\t") && !/^\t[a-z_ ]+\t/.test(text)))) throw new Error("Invalid search entry");
