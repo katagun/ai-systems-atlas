@@ -1,0 +1,478 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-asr-flash",
+      "sha256": "57afbb8627c4f0a9301e3d30d0d34ed810a5787409c113eab34593dc2c78a25a",
+      "challenge": "Does the imported June date contradict the July international announcement?",
+      "outcome": "The card identifies a June model update and the July 30 notes document the international listing. Kept the imported month and recorded the distinction."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-asr-flash-filetrans",
+      "sha256": "bed190a631e5aac69c57c3b2b5ac41f0f1a31f6367f0a6cb71961538693591d9",
+      "challenge": "Does video file support make this a general visual model?",
+      "outcome": "The July launch separates the complete-file model from real-time ASR. Its own input and output table specifies audio and text. The video support refers to the audio track."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-asr-flash-streaming",
+      "sha256": "1d5edd900ff6c922b608fe449168c80739609037001ee7e9fd8deabd42c5eac5",
+      "challenge": "Could this be a later name for the September streaming model?",
+      "outcome": "The July launch, 3.0 model page and separate pricing entries confirm the earlier streaming release remains identifiable alongside 3.1."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-realtime-flash",
+      "sha256": "7699912e053d197902e01c15dc7bda3807c05a9a9f753f469e1e0342d3ec942c",
+      "challenge": "Is 3.0 Flash a selectable voice or billing tier on another model?",
+      "outcome": "The 2026-08-10 release log and current inference card identify a separate 3.0 Flash model. The capability table confirms text and audio in both directions. Rechecked the published context against the adjacent generation. August 10 marks the Singapore rollout. The Beijing release log lists July 14."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-realtime-plus",
+      "sha256": "8db9e872e279f8d5d0bdb09bc74d552004edadcd1730c38733b901f0908bd345",
+      "challenge": "Is 3.0 Plus a selectable voice or billing tier on another model?",
+      "outcome": "The 2026-08-10 release log and current inference card identify a separate 3.0 Plus model. The capability table confirms text and audio in both directions. Rechecked the published context against the adjacent generation. August 10 marks the Singapore rollout. The Beijing release log lists July 14."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-tts-flash",
+      "sha256": "e1e002a5877b80103c333fc888230286d10a6b93f81ab851ada091a63f27368f",
+      "challenge": "Does the October Flash launch replace the first model under the same ID?",
+      "outcome": "The July 14 log establishes the 3.0 release. October names 3.1 separately, and the current catalog retains the 3.0 Flash ID."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-0-tts-plus",
+      "sha256": "4943a83faacfd40aeddaaaf8085058a9a22be4dbca725afc3e6b017db7783829",
+      "challenge": "Is Plus a quality setting on Flash?",
+      "outcome": "The July notes name both variants. The Plus page documents a separate ID and controls for style and delivery."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-1-asr-flash",
+      "sha256": "bd557be6468d3212e3f97663f9a352bcfcb0527abca154322961545fffffb297",
+      "challenge": "Does the short recording ID simply route to the Filetrans model?",
+      "outcome": "The September release notes name both models separately. The short model documents transcript polishing and speaker attribution. The file model explicitly targets long recordings."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-1-asr-flash-filetrans",
+      "sha256": "4ba50f14f20a533c27ae2ba8d6523f1d54422678f7d55413c2d116e5bb7fb312",
+      "challenge": "Does offline recognition imply software that runs locally?",
+      "outcome": "The publisher identifies a separate long-file model in its dated lineup. Offline refers to completed recordings and the model page names Alibaba Cloud as inference provider."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-1-asr-flash-message",
+      "sha256": "f4049164e4a1fd4692b7d8aea3e6d46407afae0e55e2661073b1148751d12b67",
+      "challenge": "Is Message a parameter for the ordinary Flash transcriber?",
+      "outcome": "The release log gives Message its own entry. The model page and pricing table independently list that ID with configurable language and terminology support."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-1-asr-flash-streaming",
+      "sha256": "ad7415f3c19a73662ab9253b5ce969fd83f46c7867f446e5c13ff5084b3036a9",
+      "challenge": "Is Streaming just a transport option on short ASR Flash?",
+      "outcome": "Alibaba lists a separate streaming checkpoint in the September launch, documents a dedicated streaming model ID and bills the two models separately."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-1-realtime-flash",
+      "sha256": "bfda2bc68a3ab71e446cd6d7715a49aa2630b29b007503d4bf600c846d25f352",
+      "challenge": "Is 3.1 Flash a selectable voice or billing tier on another model?",
+      "outcome": "The 2026-10-27 release log and current inference card identify a separate 3.1 Flash model. The capability table confirms text and audio in both directions. Rechecked the published context against the adjacent generation."
+    },
+    {
+      "record": "models:model-alibaba-qwen-audio-3-1-realtime-plus",
+      "sha256": "32af02391a6d8a4b59cf9fc604174952ac19be331c188e1dcfdcdff8262dd932",
+      "challenge": "Is 3.1 Plus a selectable voice or billing tier on another model?",
+      "outcome": "The 2026-09-20 release log and current inference card identify a separate 3.1 Plus model. The capability table confirms text and audio in both directions. Rechecked the published context against the adjacent generation."
+    },
+    {
+      "record": "models:model-alibaba-qwen-image-2-1-pro",
+      "sha256": "d37aa87aac950e9bed7022f55ce70957efcf6da408fceb66b63458fdd8de0d03",
+      "challenge": "Do the downloadable 2.1 or Turbo checkpoints cover the Pro identifier and license?",
+      "outcome": "The October 2 release and model page name Pro separately. The later Turbo announcement describes different weights. Only the Model Studio terms apply to this Pro API review."
+    },
+    {
+      "record": "models:model-alibaba-qwen-image-3-0",
+      "sha256": "834ed2642d66ab3a7ef65bb0133dd8fcddf8e9b7847f42da7324b323973c8124",
+      "challenge": "Are the standard and Pro versions simply two names for one August deployment?",
+      "outcome": "The Singapore release log separates the August 4 standard model from July 20 Pro. The selection guide calls this the faster version. The global rollout repeats the same identifier."
+    },
+    {
+      "record": "models:model-alibaba-qwen-image-3-0-pro",
+      "sha256": "f31516886b8cec153e53db50e85b3f3bc22d2b4c5a91c1e7a5a5b64ddbce8d50",
+      "challenge": "Does the matching imported date make this a duplicate of the standard model?",
+      "outcome": "The July 20 Pro entry precedes the August standard release. The guide uses Pro for layout and editing requests, and the model page documents its own API identifier."
+    },
+    {
+      "record": "models:model-alibaba-wan3-0-video",
+      "sha256": "3189d518cf1ebea2c0396049430bb3c28a7a311184450be9d91f665344953445",
+      "challenge": "Is the later global availability date a new checkpoint or a renamed HappyWan release?",
+      "outcome": "The August 6 release and December listing share the same Wan identifier. HappyWan is separately named. The model page puts all reference modes under one release."
+    },
+    {
+      "record": "models:model-alibaba-wan3-0-video-prime",
+      "sha256": "bf53ec90e8a6e832b17a349fdd5f662d39aa73add277c8f289ed876ec30ccfa3",
+      "challenge": "Is Prime only a billing option, given the fallback to standard processing?",
+      "outcome": "The August 20 announcement and the model comparison list a distinct Prime identifier with a documented throughput target. Capacity fallback affects individual tasks."
+    },
+    {
+      "record": "models:model-allenai-specter3-base",
+      "sha256": "09213422d8d52b3b130592d37bb740ce00a64d8f4d326325cdca0da1d61bef6d",
+      "challenge": "Could base be a dimensional setting of another SPECTER3 model, with only Apache 2.0 applying?",
+      "outcome": "The December 8 announcement and card identify harrier-oss-v1-0.6b as the initialization and 1,024 dimensions per document. The explicit reference to Ai2 guidelines adds use restrictions. The checkpoint only declares Apache 2.0."
+    },
+    {
+      "record": "models:model-allenai-specter3-large",
+      "sha256": "73e2e3539c293b3d54137768dc2fa9e18904c3f75f2b7b96498b35ad4ce65057",
+      "challenge": "Could large be a dimensional setting of another SPECTER3 model, with only Apache 2.0 applying?",
+      "outcome": "The December 8 announcement and card identify Octen-Embedding-4B as the initialization and 2,560 dimensions per document. The explicit reference to Ai2 guidelines adds use restrictions. The checkpoint only declares Apache 2.0."
+    },
+    {
+      "record": "models:model-allenai-specter3-late",
+      "sha256": "032297bd9c6a659a431e2fb4b7e547e5bc6146fe0884e5d2a6ba411cc0b2598e",
+      "challenge": "Could late be a dimensional setting of another SPECTER3 model, with only Apache 2.0 applying?",
+      "outcome": "The December 8 announcement and card identify pplx-embed-v2-late-0.6b as the initialization and 128 dimensions per token. The explicit reference to Ai2 guidelines adds use restrictions. The checkpoint only declares Apache 2.0."
+    },
+    {
+      "record": "models:model-allenai-specter3-small",
+      "sha256": "cca7104e5493448de27ba78cfbd75347eb05eb4afd1d1770fcba8fa53bc58c06",
+      "challenge": "Could small be a dimensional setting of another SPECTER3 model, with only Apache 2.0 applying?",
+      "outcome": "The December 8 announcement and card identify harrier-oss-v1-270m as the initialization and 640 dimensions per document. The explicit reference to Ai2 guidelines adds use restrictions. The checkpoint only declares Apache 2.0."
+    },
+    {
+      "record": "models:model-apodex-apodex-1-1-mini",
+      "sha256": "e713d0734ac3e8bfa89ba832ea14232dd654e4b57ac0a21d17d5733d3fe4f230",
+      "challenge": "Is the text-only source row distinct from the reviewed multimodal checkpoint, and does Apache 2.0 cover hosted access?",
+      "outcome": "The source links the same Mini weights and configuration with vision support. The API lists Mini separately and its commercial terms add a second access scope. I linked the existing ID, retained imported text metadata, removed third-party routing claims and rescored both paths."
+    },
+    {
+      "record": "models:model-blackfrost-research-icewall-8b",
+      "sha256": "d05ffa358a1a5941eb9507ebcf59874548d78f6fff32c8af6b8753dc97c26157",
+      "challenge": "Is the 8B download the hosted Omni model, and does its OpenMDW file cover every upstream component?",
+      "outcome": "The December 24 v4 revision separates the 8B classifier from commercial Omni. The downloaded notices retain NVIDIA tokenizer and diffusion terms and Apache attribution for Ministral. The commercial license covers separately purchased items."
+    },
+    {
+      "record": "models:model-bytedance-seed-seedance-2-0",
+      "sha256": "e313cc5238928196adcb12f9440e4b8fca9da687f7f94ce7ac279c905a2a9f6b",
+      "challenge": "Did the later 2.5 and 2.6 releases retire this version or absorb the Fast checkpoint?",
+      "outcome": "Ark still lists the standard 260128 ID with 4K output alongside Fast and Mini. ByteDance describes one release covering mixed references and synchronized sound."
+    },
+    {
+      "record": "models:model-bytedance-seed-seedance-2-0-fast",
+      "sha256": "2bf3a9eb4dc57a7a42d8cc038f201988d342bd9c477a6f05dfb6f97b523e4b52",
+      "challenge": "Is Fast a request parameter on the standard snapshot with the same date suffix?",
+      "outcome": "Ark assigns a distinct fast-260128 identifier and limits it to two resolutions. Both snapshots remain in the current catalog."
+    },
+    {
+      "record": "models:model-bytedance-seed-seedance-2-0-mini",
+      "sha256": "03eda81fc6fe29d7fa3860bcb939a7c59ded84ec7ce8b8eb1b120d49d8305ba5",
+      "challenge": "Could the cheaper Mini route be a Fast discount or a draft mode?",
+      "outcome": "The 260615 snapshot has its own ID in both the catalog and the capability table. The table explicitly rules out draft mode and shows the 720p ceiling."
+    },
+    {
+      "record": "models:model-bytedance-seed-seedream-5-0-flash",
+      "sha256": "b7feee85af05e0c93812e4727e7ab737c735f93fd8855b8a433e9b7638a53d79",
+      "challenge": "Does Flash use the same checkpoint as Pro since their features match?",
+      "outcome": "The September release announcement distinguishes the faster 260915 model. The tutorial confirms the shared controls, separate model IDs and quality tradeoff."
+    },
+    {
+      "record": "models:model-bytedance-seed-seedream-5-0-pro",
+      "sha256": "0ff20af10467d107550e9a70b2552d7de6c7ce8e66131907e79f4fbff9e98f16",
+      "challenge": "Is the July import a separate release from the June Pro identifier, and does it inherit the 5.5 layer limit?",
+      "outcome": "Ark’s June release log and current list agree on the 260628 Pro snapshot. The 5.0 comparison limits the output to 16 layers above a base and keeps Flash separate."
+    },
+    {
+      "record": "models:model-cohere-cohere-transcribe-03-2026",
+      "sha256": "1b8caec100984135a45732cffef004f38987a5a95b8feaac847e85e8e753d03b",
+      "challenge": "Did Transcribe 2 retire the March model or supersede a moving alias?",
+      "outcome": "The live guide retains the March ID and its own 2B weights while recommending Transcribe 2. Both access routes remain documented. The automatic gate requires sharing contact information, and the Apache grant rests on publisher declarations."
+    },
+    {
+      "record": "models:model-cohere-cohere-transcribe-arabic-07-2026",
+      "sha256": "e0529e713087f98dd7f6a2588a91359474066b816c88602fa4fd46605f4dfa3a",
+      "challenge": "Does Arabic refer to a language selector on the multilingual model?",
+      "outcome": "The July release and separate weight repository name a 2B fine-tune of the March model. Both access routes remain documented. The automatic gate requires sharing contact information, and the Apache grant rests on publisher declarations."
+    },
+    {
+      "record": "models:model-ecogpt-dualdet-v3-9b",
+      "sha256": "bda1ef9fe4fc9b3c6709df1179bee80473e2342ca3fda83522a41a04f1fb3abb",
+      "challenge": "Are DualDet and EcoSlop separate checkpoints, and does commercial permission remove attribution requirements?",
+      "outcome": "The December 19 upload and December 23 rename concern one adapter. Sections 1 and 2 cover the old and new names and require credit even on hosted deployments. The Qwen license applies separately."
+    },
+    {
+      "record": "models:model-edgeinstant-edgein-omni-2b",
+      "sha256": "825ea9d6e58bfaa3ea003bd41d6d33dceb87af7f751a4df571cd26eae7d36773",
+      "challenge": "Does the code grant extend to the weights, and do the device benchmarks imply the download runs on all those boards?",
+      "outcome": "The December 15 revision separates LICENSE from LICENSE-CODE and traces upstream Qwen components in NOTICE. The card describes text and speech output but ships a GPU reference implementation. Board timings do not establish runtime availability."
+    },
+    {
+      "record": "models:model-heronetic-heronetic-1-nano-preview",
+      "sha256": "b9800d25d33d2bcd1de810553f28864e4cd646aa4fa09d581ef539bb23d5ffe2",
+      "challenge": "Does the December 25 upload mark a separate release from the December 24 announcement?",
+      "outcome": "The launch and card share the same 218.1M architecture. The card identifies an unmodified base preview without post-training. The publisher date takes precedence and the grant remains declared."
+    },
+    {
+      "record": "models:model-ibm-granite-4-2-8b",
+      "sha256": "31b987a1aebcbe024b87e318270187f39ab3b1029ece60d7cfb77972082800d7",
+      "challenge": "Does the new source row represent a second release or the earlier 4.1 base? Does IBM license both checkpoints?",
+      "outcome": "The source weight URL, size and August 25 release date match the existing 4.2 review. Both cards link the full Apache terms. I linked the row in place, checked local access and rescored the release."
+    },
+    {
+      "record": "models:model-inclusionai-ling-3-0-flash-sante",
+      "sha256": "ac0dfd37859c624e0f69501446f4d939e4dc8f3fbd64166f1a8cd700e1651843",
+      "challenge": "Is Ling 3.0 Flash Sante a renamed release, and does its MIT tag cover the whole package?",
+      "outcome": "The healthcare card documents specialization of Flash and a later October weights publication. The implementation header and publisher restrictions require additional scopes. Imported metadata is preserved."
+    },
+    {
+      "record": "models:model-inclusionai-ling-3-0-tiny",
+      "sha256": "e39811b02612567b87ef325743071ef4d5e4367c0495cf67a103a9caa5ee2080",
+      "challenge": "Is Ling 3.0 Tiny a renamed release, and does its MIT tag cover the whole package?",
+      "outcome": "The 7.9B hybrid model has its own architecture and release files. The August 10 repository postdates the imported August 7 date. The implementation header and publisher restrictions require additional scopes. Imported metadata is preserved."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-agent",
+      "sha256": "a79a4f497d11aca96d01cda311f5ae7c16f46d5f8b6fb3c0dfab052d317f6f61",
+      "challenge": "Does the example describe a hosted agent service or a prompt for Base-Agentic?",
+      "outcome": "The model has its own supervised weights and a distinct thinking default. The examples assign tool execution to the caller and document local serving. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-base",
+      "sha256": "e3bf8eb632f5a5e228233645f8b232d2402b1ea84c6277f6da7e77aa3c44155b",
+      "challenge": "Is Base another name for PretrainMerge or the final numbered checkpoint?",
+      "outcome": "Base combines steps 68,000, 76,000 and 92,000 of the subsequent training stage. Its card specifies the shorter context and plain text prompts. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-base-agentic",
+      "sha256": "523c09f1a467d3409366fbee52851d34f79ada556f50ec0a3ca3d4b3df947205",
+      "challenge": "Does the Agentic name mean this is the finished Agent model?",
+      "outcome": "The card specifies 19,000 further steps after Base-Long. The separate Agent card starts its supervised training from this model, so tool calling is left unconfirmed for the base. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-base-long",
+      "sha256": "585d61e91aac98f7f056fc716008d4d38e957ea27e00d7f9561af02692e8c86b",
+      "challenge": "Does a longer runtime setting alone explain the difference from Base?",
+      "outcome": "The training history identifies a separate step 3,000 checkpoint. The architecture table specifies 262,144 tokens, while the shorter evaluation window limits the benchmark claim. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-blender",
+      "sha256": "45950e79d69c96ada7760daa9332251f155b42418fdf626a0e7cf204212c867f",
+      "challenge": "Is Blender a 3D generator or an example prompt for the general model?",
+      "outcome": "The training section describes paired scene descriptions and Python scripts. The separate fine-tune produces text. Blender renders the scene outside inference. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-instruct",
+      "sha256": "89a2efe03df9a9c3ced4b8ea8dd3899ce5c56bc7026528af558dd1ba0571f7cb",
+      "challenge": "Does Instruct simply turn off thinking on the Agent weights?",
+      "outcome": "The Instruct card documents a weighted merge of four supervised runs. Agent uses a separate training recipe. The card distinguishes its direct default from reasoning in evaluations. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-internlm-sage-ncp-preview-9b-pretrainmerge",
+      "sha256": "55a5160f423b210bd7a70910d537f29e7521ea2713d703d4d457222ea5e93019",
+      "challenge": "Is this identical to the last numbered pretraining checkpoint?",
+      "outcome": "Four checkpoints contribute equal shares. Step 596,047 alone supplies the optimizer state for the next stage. Retained the named merge and omitted the individual training steps. The release card and license cover code and weights together."
+    },
+    {
+      "record": "models:model-jasperan-tool-output-reranker",
+      "sha256": "3f160468667ce653ef7d0a5847c566cf7f3697ef2a0ef6c40cf29fa46e92e0de",
+      "challenge": "Does the Oracle export define a new Oracle model or does v2 reuse the initial weights?",
+      "outcome": "The December 25 history identifies v1.1 as an ONNX package of v1. The version table distinguishes v2 by additional training data and a wider line window. The release is credited to its individual publisher."
+    },
+    {
+      "record": "models:model-llm-jp-sci-llm-jp-4-8b-thinking",
+      "sha256": "a0a780963942651bc41f176e7c048f7eaa17da1b7b9f1a0833b337ef7a47d59f",
+      "challenge": "Is this the previously reviewed LLM-jp 4.2 model with a science evaluation added?",
+      "outcome": "The science card traces the December 27 weights to the original 4 8B Base and lists separate academic training followed by two reasoning stages. Neither repository supplies a standalone grant."
+    },
+    {
+      "record": "models:model-microsoft-mai-image-2-5",
+      "sha256": "4745c9e6ebd9cb4122e419c97609e3abe093010d233190eb915bb54fbac65d37",
+      "challenge": "Do June 2 and the separate Flash listing describe the same version with a speed switch?",
+      "outcome": "The launch names two models. The Foundry table gives distinct deployment names for standard and Flash despite matching dates. It marks both as previews, so the supplemental terms apply."
+    },
+    {
+      "record": "models:model-microsoft-mai-image-2-5-flash",
+      "sha256": "0fa180ca2e0ac6628fdd6768e9df747519f0d5d51c3e5d5a8951beea0bfe7d2a",
+      "challenge": "Does Flash only label a pricing option or the July voice model?",
+      "outcome": "The June image announcement and the dedicated Foundry catalog page identify a distinct 2.5 Flash deployment for image output. The version table confirms editing and preview terms."
+    },
+    {
+      "record": "models:model-microsoft-mai-image-2-5-pro",
+      "sha256": "4041286863099c46a2bf73d6342ee699ff6716ca1a55877f8a44bf829314d53a",
+      "challenge": "Do the June and July dates describe separate Pro models, or is Pro a later alias for standard?",
+      "outcome": "The July announcement names the same Pro variant as the June 19 Foundry version. The deployment table lists it separately from standard and identifies preview status."
+    },
+    {
+      "record": "models:model-microsoft-mai-transcribe-1-5",
+      "sha256": "14327b4006f440039b8b8be0c07e0ed5f30e14cc7d906b519633afeb29260c62",
+      "challenge": "Is the September retirement notice for the original Transcribe also a retirement of 1.5?",
+      "outcome": "The retirement table names 1.5 as the replacement for version 1. The Foundry page identifies version 2026-06-02 and its expanded language coverage."
+    },
+    {
+      "record": "models:model-microsoft-mai-voice-2",
+      "sha256": "95afb4831d4e2406f1307e77f2f41d8f710449c9c4595ced919a25285a0f7fbe",
+      "challenge": "Does the current Voice 2.1 landing page erase the earlier model identity?",
+      "outcome": "The original announcement and Foundry version 2026-06-02 identify the separate Voice 2 preview. The current guide covers the later 2.1 model."
+    },
+    {
+      "record": "models:model-microsoft-mai-voice-2-flash",
+      "sha256": "2b9599d3d738491f2adcbb1dcc7c99707bc5c0e53a83bae8cf2086ec667ba75b",
+      "challenge": "Does the July 22 catalog date conflict with July 23 in the source metadata?",
+      "outcome": "The Foundry field identifies the version. Microsoft announced Flash the next day. The dated model and its shorter prompt limits distinguish it from Voice 2 and 2.1 Flash."
+    },
+    {
+      "record": "models:model-minimax-asr-1-0",
+      "sha256": "bcc606239fbc7b85499e4870dbfc9360860255fc825609eeb45a34d5bc1d6511",
+      "challenge": "Could the September date describe only a new CLI command, with no identifiable model behind it?",
+      "outcome": "The September 19 first-party release names asr-1.0 and documents its use in both clients. The current guide names the same public model and the API reference independently confirms the file endpoint. Streaming and subtitle modes are output options. The rendered privacy policy covers voice inputs. Section 1.1 of the Paid Services Agreement includes paid API access."
+    },
+    {
+      "record": "models:model-minimax-minimax-h3-highspeed",
+      "sha256": "4c68a6f23c18fff826d386288096cd116dc831e88ba7e8234c8e2074549fc155",
+      "challenge": "Is Highspeed an inference setting on the flagship or a fal Max alias?",
+      "outcome": "The November family announcement separates MiniMax Highspeed from fal’s post-trained versions. The API exposes its own identifier and limits output to 768p. The earlier imported date does not establish a separate launch."
+    },
+    {
+      "record": "models:model-rikai-translate-rikai-chinese-english-translation-0-5b",
+      "sha256": "c4c83ee193ccf88f5f555ab6065fa1852fd0fd8ed03a7f6f8f5982c773608fe7",
+      "challenge": "Is this only a quantized NiuTrans download under Apache 2.0, or a separate translator?",
+      "outcome": "The notice records changed weights and vocabulary. The first upload on December 22 follows the license date by one day. Sections 2 and 3 impose separate commercial conditions on Rikai itself."
+    },
+    {
+      "record": "models:model-rusting-studio-sparkv1-1-50m",
+      "sha256": "aa3c6c69fa2d9c35af4eb0d9403167768f97896923c11e897243dd6b9d9d9ea5",
+      "challenge": "Does the 50M model simply export SparkV1 to a different GGUF precision?",
+      "outcome": "The card documents a new training run, larger core and lookup tables, and a distinct architecture identifier. Its four precision downloads use one checkpoint and one Apache license."
+    },
+    {
+      "record": "models:model-rusting-studio-sparkv1-10m-a7m",
+      "sha256": "f92141210f76e500e3406f8a27eeebecb49f996657cfb3d5ebcb9aff7742beb1",
+      "challenge": "Did Kaze and SparkV1 ship separate weights, and does the code corpus notice replace the weight grant?",
+      "outcome": "The December 23 history explicitly renames the earlier 10M checkpoint. NOTICE identifies Apache 2.0 for weights and describes missing per-file training metadata separately."
+    },
+    {
+      "record": "models:model-shima-ai-tamaki-3b",
+      "sha256": "7465fae827818cc36caf100c91ce2181d09a976402854d5a0eda7c89946a27a2",
+      "challenge": "Could this be a December 24 quantization of the original Nanbeige model?",
+      "outcome": "The December 28 release commit replaces the preview. New shared cache layers, distillation and reinforcement learning establish a trained model. The four precision variants share a record. Only the upstream grant relies on a declaration."
+    },
+    {
+      "record": "models:model-syvai-plapre-4",
+      "sha256": "ad47235fd8b35e0b57cc97ec7fc12ef25aa3e3c34fdb37e634798c3bf848018d",
+      "challenge": "Is this a repackaged Pocket TTS voice, with attribution as the only condition?",
+      "outcome": "The card identifies a 336M Danish retraining with its own checkpoint and two fixed voices. The repository records its December 28 upload. Rechecked the linked CC grant and separately recorded the responsible use instructions."
+    },
+    {
+      "record": "models:model-syvai-plapre-4-nano",
+      "sha256": "0bb08d53b451a508f320ba841e6e8093519c9a703de9681e1f0e3b9a4259a185",
+      "challenge": "Could nano be a quantization of Plapre 4 with the same parameter count?",
+      "outcome": "The two release histories show separate December 28 checkpoints. The comparison lists 110M parameters for nano and 336M for the larger model. Rechecked the linked CC grant and separately recorded the responsible use instructions."
+    },
+    {
+      "record": "models:model-track9-iris-translate-1-0",
+      "sha256": "a90ee6e7a9bd4755757e7a0a214feaddb9da9b9933cd5129b0e6802c20e5fff0",
+      "challenge": "Are the two directions and operating profiles separate releases, or just deployment choices?",
+      "outcome": "The December 16 revision and model card describe one bilingual release with configurable decoding. No standalone license was present, so Apache 2.0 stays publisher-declared."
+    },
+    {
+      "record": "models:model-umianta-docpdf-4b",
+      "sha256": "359ca397bbcf5e73f81fe2fc6c25a1fd2423320656f8c9a62a114517af2ae52c",
+      "challenge": "Does DocPdf use page images, and did the December 27 rename or GGUF release introduce a second model?",
+      "outcome": "The December 26 weight upload uses layout tokens from the text layer. The card records the later name and conversions. The separate converter supplies the text input. No native vision capability was assigned."
+    },
+    {
+      "record": "models:model-vertexagi-prism-roleplay-2-mini",
+      "sha256": "63beab1b51c6779826a47a7dbe34c62d61ef0ff67dd2b9983ab1a817b1a0e36c",
+      "challenge": "Is Mini a lower precision copy of Small, and can tool use be assumed on every export?",
+      "outcome": "The Mini card names Qwen3 4B and a separate tuning run. Small uses 8B weights. The card reports missed calls in the four-bit build. The fine-tune declares its license separately from the training data terms. The card flags unresolved upstream rights for about 250 training examples. I disclosed that issue separately from the weight license."
+    },
+    {
+      "record": "models:model-vllm-sr-mobius-1-flash",
+      "sha256": "ca2ae0350410bf725574e320577b49f0f921f7c67ceac1a820428aa0c9a20637",
+      "challenge": "Could Flash be another quantization of the 30B release, or a text generator because it uses Qwen weights?",
+      "outcome": "The December 28 upload and NOTICE identify a separate 9B backbone and a replacement decision head. The card groups INT4 and FP8 with Flash. The original MOBIUS remains separate."
+    },
+    {
+      "record": "models:model-xjtu-intelligent-manufacturing1-s-series-399m",
+      "sha256": "d75b2e228b0d236ea8a6040a9d1107d2f4504033038aea21f7ee7201748a5ad1",
+      "challenge": "Do the smaller files simply convert SmolLM2 to a new precision?",
+      "outcome": "The release notice details a wider decoder and changed embedding weights. The card describes additional bilingual training. GGUF and E5M2 files remain exports of this release. Upstream cards keep the review declared."
+    },
+    {
+      "record": "labs:lab-blackfrost-ai",
+      "sha256": "f9abc7685045555817bed798ef9fd41f4ecaf620510ca4f16aad580100bf739a",
+      "challenge": "Could Blackfrost Research and the hosted IceWall service be separate labs?",
+      "outcome": "The publisher and catalog connect the Las Vegas lab to the IceWall weights. The terms identify the brand operator. I kept the separate LLC name visible and did not infer a parent relationship."
+    },
+    {
+      "record": "labs:lab-ecogpt",
+      "sha256": "a9b12e1169ab7554a0c357ba13ce1ec71a9ef1dcbcf2183d3137bf938c6b2952",
+      "challenge": "Does the EcoSlop name identify another company, and is the data center a headquarters?",
+      "outcome": "The EcoGPT account publishes the detector. Its profile identifies a company and its privacy policy states a US base. The server location does not determine the headquarters."
+    },
+    {
+      "record": "labs:lab-edgeinstant",
+      "sha256": "8fa6e48a2b015fd7908921fc358d75d2a49983760d1c072783c10161c3261b45",
+      "challenge": "Could the code organization simply mirror another developer’s weights?",
+      "outcome": "The company profile and the EdgeIn repository link the same release and contact. Both channels belong to the developer. Neither establishes a country or a formal corporate name."
+    },
+    {
+      "record": "labs:lab-heronetic",
+      "sha256": "7dc2f57c885d168a18025cb06bd3b1e1757a48172657ad498af7a0b4b3f9d281",
+      "challenge": "Is this a personal account, and does the LLC suffix establish a US headquarters?",
+      "outcome": "The company page and release article identify Heronetic LLC. The profile uses the same domain and catalog. The contact page gives no principal address, so no country is inferred."
+    },
+    {
+      "record": "labs:lab-rikai",
+      "sha256": "828a0d8a907fde53223523369571a424ce6a60e712640a3850da7df2628e4c64",
+      "challenge": "Does a community profile establish an independent organization or a headquarters in Pennsylvania?",
+      "outcome": "The app links its own model development to rikai-translate and the terms identify rikai LLC. Registration and governing law alone do not establish where the company is based."
+    },
+    {
+      "record": "labs:lab-rustingstudio",
+      "sha256": "b3cdbffadf5d8b016073b815ecb5d63eb133284e3e99c9d2f592c4db0cf983aa",
+      "challenge": "Is this solely an inference software project or a German research organization that also trains models?",
+      "outcome": "The publisher identifies an independent German lab and selects the nonprofit category. Its project and code pages match that location and list the Spark training work separately from RustingStrata."
+    },
+    {
+      "record": "labs:lab-syv-ai",
+      "sha256": "dc48f169b8d59f46273266e82218cb16ff50940b8b04aa16c74537bd075c7a06",
+      "challenge": "Does the Danish consultancy simply deploy Kyutai models for customers?",
+      "outcome": "The company describes its own Danish training work. The publishing profile links syv.ai, the Plapre cards credit its retraining and the company and privacy pages both place it in Copenhagen."
+    },
+    {
+      "record": "labs:lab-vertex-agi",
+      "sha256": "bceb2f89589a2c11abdb0d3478c9539772c065bf8f3121eb9d8f82effb3de274",
+      "challenge": "Does the single operator imply a personal account or affiliation with a hosted platform using the Vertex name?",
+      "outcome": "The nonprofit profile links the independent lab’s own site and explains its solo operation. The catalog documents its own fine-tuning and evaluation. Neither source establishes incorporation or a country."
+    },
+    {
+      "record": "labs:lab-xjtu-research-group",
+      "sha256": "c59b845a34ea8aeae4ae491830720063f07d46ee59570a2e7597cf21144366d7",
+      "challenge": "Does the S Series release belong to Hugging Face because it uses SmolLM2, or to the university group?",
+      "outcome": "The university profile gives the group’s name in Chinese, the model card credits the XJTU Research Group and the notice describes its modifications. The university lists its location in China."
+    },
+    {
+      "record": "model-dispositions:gnani/evon-v3.5",
+      "sha256": "47c4f9a514bf049d5aa245051607e40493c7cd9c2f12be292c96e64c71c8b718",
+      "challenge": "Does the software EULA establish terms for the announced Evon 3.5 API?",
+      "outcome": "The launch and model identifier agree. The device software agreement does not establish the hosted service rights and I found no separate weight license."
+    },
+    {
+      "record": "model-dispositions:levanto/levanto-sage-v1.4",
+      "sha256": "a50380130105c0d87c9b2d6566e914e90c1685ec9223ba352daceb5f0ce9360f",
+      "challenge": "Does the current Sage API still identify version 1.4?",
+      "outcome": "The model page and quickstart do not identify an accessible 1.4 checkpoint. Mapping the alias to 1.4 could duplicate Sage 2."
+    },
+    {
+      "record": "model-dispositions:minimax/MiniMax-H3-Max",
+      "sha256": "10eefc8eb7bca9e720ad39ed27992127b8b02d4405ca1d0915a08ac909260121",
+      "challenge": "Is fal merely hosting MiniMax H3, and should the August 27 article override the imported date?",
+      "outcome": "fal Research credits its own post-training and dates the launch to August 26. The article followed on August 27. MiniMax also credits fal. Both service contracts apply to their respective routes. The public upstream grant leaves separate territorial permissions uncertain. Holding the release because the MiniMax namespace cannot identify fal as a separate developer under the current lab rules and hosted permissions remain unresolved."
+    },
+    {
+      "record": "model-dispositions:minimax/MiniMax-H3-Max-Turbo",
+      "sha256": "4faec65ffba82b15412131b32def7f8a1c3ee82ddd5e0d25da841c5b7702718f",
+      "challenge": "Is Turbo just a cheaper serving option or a renamed MiniMax Highspeed model?",
+      "outcome": "fal explicitly describes two post-trained models and separate endpoints. Its September 8 comparison distinguishes Turbo, while MiniMax lists Highspeed separately. Both service contracts apply to their respective routes. The public upstream grant leaves separate territorial permissions uncertain. Holding the release because the MiniMax namespace cannot identify fal as a separate developer under the current lab rules and hosted permissions remain unresolved."
+    },
+    {
+      "record": "model-dispositions:morph/reflex",
+      "sha256": "749b39b6717c470ad0cd527a87d4c2c559e2db07c995e8ce769a8fab3e60413c",
+      "challenge": "Does the request example establish a fixed Reflex release?",
+      "outcome": "The product page supports an API route. I could not establish a snapshot or launch date in the publisher’s release posts."
+    }
+  ]
+}

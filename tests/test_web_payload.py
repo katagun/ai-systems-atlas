@@ -415,7 +415,7 @@ class WebPayloadTests(unittest.TestCase):
         self.assertTrue(boot)
         for entry in boot:
             self.assertEqual(
-                set(MODEL_SOURCE_CARD_METADATA), set(entry["source_metadata"])
+                {"family", "modalities", "release_date"}, set(entry["source_metadata"])
             )
             detail = json.loads(self.payloads[f"app/detail/model/{entry['id']}.json"])
             self.assertEqual(

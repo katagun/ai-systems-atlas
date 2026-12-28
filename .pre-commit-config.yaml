@@ -99,6 +99,8 @@ repos:
         name: codespell typo scan
         entry: uvx codespell@2.3.0
         args:
+          # Preserve the operator's legal spelling in the Blackfrost AI review.
+          - '--ignore-regex=\bBlackfrost Softwares Corp\b'
           - -L
           - slite,asure,grup,unparseable,nce,coexistance,newyorker,commitable,ake,assertin,assertIn,nams,soket,riminder
         types: [text]

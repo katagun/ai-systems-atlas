@@ -2,41 +2,41 @@
   "generator": "scripts/build_analysis_exports.py",
   "inputs": {
     "inference-services.json": "ee50776f1e37af5a49f4afa1032b9cbc3e27dbf9cf45fd223d461ceeb1600945",
-    "labs.json": "9950cc5426b4721fce6181d348624c5449cb84017ad3d690713b918f58b7b4c9",
+    "labs.json": "dc3b2f509f39f3ad6ed61a6fdab35cfe4a1ad3cf5895e0f72ffbd6647a579f0b",
     "license-evidence.json": "428b0dae0067f97e6ba0ab8ecbb5fa7b9ddc88a9a18fb17666c56f73d94dff6a",
     "local-runtimes.json": "5ebbd9a8b93abce9ef3b3b188332cff08a8270af2da5780ea13c3b0172dfd9da",
     "models-dev.json": "59aaaa5b40a19d7e2282e379b264be3fbf3336be5021fc225aa94641e27d5bfa",
-    "models.json": "3131b5f3fce588b8284a8e85c690e8e0f30bbc1ea7a01c85f379123a12ef0183",
+    "models.json": "89a41f37ea1df65ab5d581324cf5ba60e5af16612a349569514df3b36efa3520",
     "packs.json": "d70c5cc5dd17e2cc1cfa3ebfa2557bd3b9770b9a6868027dda116e60f34b2b69",
     "projects.json": "25127a76c3601a90142cd89ad8f2f617885e6b1c046740612f4e09415590c39a",
     "robots.json": "c41118ab23fcdded68029b280cd1d9010b98ba7c9f8f37ad51614e02a1a39ea2",
     "specifications.json": "c69d59bb790aefaf4dc918f894c170b560ac8a74d35d91b147fc29509f4f2a04"
   },
-  "source_revision": "bb6e3edc21f1b3a7e0c8cdd33a45bd070f8b429e",
+  "source_revision": "57d50aa2b204c20034be4557c7e6781410f30336",
   "tables": {
     "data_dictionary": {
       "rows": 37,
       "sha256": "e33c9b55336eeaf2a33d11bf31b3fd54a9b0c18ae4e49e597e0a5ca5fa22c437"
     },
     "evidence": {
-      "rows": 2704,
-      "sha256": "3b14ae12da8718fcddf9db15a32072271888904b720a9c89bfeb7ff90c25d2b3"
+      "rows": 2924,
+      "sha256": "6401056ad4514dddc3f6a13db3fdb789484ef57f64d77754c2510c270e215e73"
     },
     "material_licenses": {
-      "rows": 1605,
-      "sha256": "b97b18cbd6f652b3fa3bf83f5a63ce06d869d562049700eeec9abb943d994e50"
+      "rows": 1689,
+      "sha256": "cd2d65690ace75e50d934ac91e0d9f336c386d8348ea0d585aa9f9e55b2c2ab7"
     },
     "model_distributions": {
-      "rows": 1274,
-      "sha256": "0e2f3be36a0f2d4eaa178462a0b157fe987364dae9c16e88dba1308bec5b5e23"
+      "rows": 1339,
+      "sha256": "6dbba48e9557de038216be3fc846cf3e2d20773c1b64e6bc5a6bf9f9534217c5"
     },
     "records": {
-      "rows": 2013,
-      "sha256": "b95ae623f6df37b7ea06ffbbe9fc6919d1763700c12e04d7e2553d35d89feb9b"
+      "rows": 2058,
+      "sha256": "8d4b76f918ac4444573089bfb9475a24633aa3ddd598eb2aeca02db1eb12eaed"
     },
     "score_dimensions": {
-      "rows": 9393,
-      "sha256": "bda3b059e24b595c76c5f217ca0b787513863b32bb67bf97fb4d41b16d46f018"
+      "rows": 9834,
+      "sha256": "ede6b2656109d00f90de861ff855a91eed23bf31b98eafffedb1c84e8d9917b1"
     }
   }
 }

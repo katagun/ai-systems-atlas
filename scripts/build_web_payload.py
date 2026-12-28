@@ -120,21 +120,21 @@ BOOT_FIELDS = {
     # source_metadata is a nested block rather than a card field, and it is here
     # for the same reason the flat ones are: the card prints the family and the
     # modality route out of it, and the modality facet filters on
-    # source_metadata.modalities. Only the MODEL_SOURCE_CARD_METADATA subset
-    # boots, for reviewed and imported rows alike; the complete block rides with
-    # the record's detail, which saved about 16 KB gzipped on 2026-10-06.
+    # source_metadata.modalities. The complete block rides with the detail.
+    # Group the repeated classification fields for gzip without changing
+    # record order, which breaks ties in the browser's model sorts.
     "models": (
         "id",
-        "name",
-        "model_type",
-        "developer",
-        "description",
         "source_id",
+        "developer",
+        "name",
+        "description",
+        "source_metadata",
+        "model_type",
         "source_model",
         "licenses",
         "distribution_modes",
         "score_profile",
-        "source_metadata",
         "review_status",
     ),
     "packs": (
@@ -311,15 +311,13 @@ SEARCH_FIELDS = {
     ),
 }
 
-# An imported row's card prints the family, modality route, and reported
-# openness; release_date rides along because the Models release-date sort
-# orders imported rows beside reviewed ones before any detail loads.
-MODEL_SOURCE_CARD_METADATA = (
-    "family",
-    "modalities",
+# Both card types use family, modalities and the release-date sort. Only
+# imported cards show upstream license and open-weight claims at boot.
+MODEL_SOURCE_CARD_METADATA = ("release_date", "family", "modalities")
+IMPORTED_MODEL_CARD_METADATA = (
+    *MODEL_SOURCE_CARD_METADATA,
     "reported_open_weights",
     "reported_license",
-    "release_date",
 )
 
 # Envelope keys the page reads: bootstrap() prints the newest of these as "Data updated".
@@ -530,9 +528,13 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                 # Every model row, reviewed or imported, boots with only the card
                 # metadata; the full models.dev block (capabilities, limits, links,
                 # weights) arrives with the record's detail.
+                card_fields = (
+                    IMPORTED_MODEL_CARD_METADATA
+                    if record["review_status"] == "imported"
+                    else MODEL_SOURCE_CARD_METADATA
+                )
                 entry["source_metadata"] = {
-                    field: record["source_metadata"][field]
-                    for field in MODEL_SOURCE_CARD_METADATA
+                    field: record["source_metadata"][field] for field in card_fields
                 }
             if collection == "models" and record.get("review_status") == "imported":
                 entry.pop("description", None)
