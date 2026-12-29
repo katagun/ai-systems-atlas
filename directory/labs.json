@@ -11874,6 +11874,1089 @@
       ],
       "verified_at": "2026-12-29",
       "display_order": 2070
+    },
+    {
+      "id": "lab-ai4bharat",
+      "name": "AI4Bharat",
+      "url": "https://ai4bharat.iitm.ac.in/",
+      "description": "AI4Bharat develops language, speech and vision models at the Indian Institute of Technology Madras. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "IIT Madras hosts AI4Bharat as a research lab. Its Indian language research includes IndicBART, while its release catalog also covers English Braille transcription.",
+      "catalog_names": [
+        "AI4Bharat"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://ai4bharat.iitm.ac.in/areas/llm/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/AI4Bharat"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ai4bharat"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab affiliation and research areas",
+          "url": "https://ai4bharat.iitm.ac.in/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language models including IndicBART",
+          "url": "https://ai4bharat.iitm.ac.in/areas/llm/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher and country",
+          "url": "https://github.com/AI4Bharat",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases and official website",
+          "url": "https://huggingface.co/ai4bharat",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2080,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Indian Institute of Technology Madras"
+    },
+    {
+      "id": "lab-awarri",
+      "name": "Awarri Technologies",
+      "url": "https://www.awarri.com/company/about-us",
+      "description": "Awarri Technologies develops speech and language models for Nigerian languages at its AI research lab in Lagos. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ng",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Awarri describes its Lagos lab and its partnership with Nigeria’s federal government. Awarri maintains Yoruba-ASR, which the National Centre for Artificial Intelligence and Robotics distributes through its own repository.",
+      "catalog_names": [
+        "Awarri Technologies"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.awarri.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab, company and public partnership",
+          "url": "https://www.awarri.com/company/about-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company location",
+          "url": "https://www.awarri.com/contact-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model and voice products",
+          "url": "https://www.awarri.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company research and news",
+          "url": "https://www.awarri.com/blog",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Maintenance and federal oversight of Yoruba-ASR",
+          "url": "https://huggingface.co/NCAIR1/Yoruba-ASR",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2090,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-buet-cse-nlp",
+      "name": "BUET CSE NLP Group",
+      "url": "https://csebuetnlp.github.io/",
+      "description": "BUET CSE NLP Group trains Bengali generation models and studies machine translation and multilingual language processing. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "bd",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group works in the Department of Computer Science and Engineering at Bangladesh University of Engineering and Technology in Dhaka. It publishes checkpoints and training code as csebuetnlp.",
+      "catalog_names": [
+        "BUET CSE NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://csebuetnlp.github.io/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/csebuetnlp"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/csebuetnlp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Group members and release announcements",
+          "url": "https://csebuetnlp.github.io/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University NLP research and Dhaka address",
+          "url": "https://cse.buet.ac.bd/home/ra_nlp",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher and named university",
+          "url": "https://github.com/csebuetnlp",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Pretrained and adapted checkpoints",
+          "url": "https://huggingface.co/csebuetnlp",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2100,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Bangladesh University of Engineering and Technology"
+    },
+    {
+      "id": "lab-ghana-nlp",
+      "name": "Ghana NLP",
+      "url": "https://ghananlp.org/about",
+      "description": "Ghana NLP develops speech and text models for Ghanaian languages, including a classifier that identifies the language of speech transcripts. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "gh",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit research community publishes code as GhanaNLP and model weights as Ghana NLP Community. Its code organization lists Ghana as its location.",
+      "catalog_names": [
+        "Ghana NLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ghananlpcommunity"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/GhanaNLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Community research and goals",
+          "url": "https://ghananlp.org/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit model publisher",
+          "url": "https://huggingface.co/ghananlpcommunity",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization, volunteer work and location",
+          "url": "https://github.com/GhanaNLP",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project ownership and release",
+          "url": "https://ghananlp.org/project/ghana-speech-id/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2110,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-insait",
+      "name": "INSAIT",
+      "url": "https://insait.ai/sofia-university/",
+      "description": "INSAIT develops the BgGPT family for Bulgarian and serves the models through its own API. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "bg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Institute for Computer Science, Artificial Intelligence and Technology belongs to Sofia University in Bulgaria. The university provides the BgGPT service through INSAIT, which publishes the adapted models.",
+      "catalog_names": [
+        "INSAIT"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://models.bggpt.ai/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/INSAIT-Institute"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University affiliation",
+          "url": "https://insait.ai/sofia-university/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Sofia address",
+          "url": "https://insait.ai/contact/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://models.bggpt.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Weights and publisher",
+          "url": "https://huggingface.co/INSAIT-Institute",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University and API operator",
+          "url": "https://bggpt.ai/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Training and release announcement",
+          "url": "https://models.bggpt.ai/blog/bggpt-4-release-en/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2120,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Sofia University St. Kliment Ohridski"
+    },
+    {
+      "id": "lab-issai",
+      "name": "Institute of Smart Systems and Artificial Intelligence",
+      "url": "https://issai.nu.edu.kz/",
+      "description": "ISSAI at Nazarbayev University trains Kazakh language and multimodal models and builds speech resources for Kazakhstan. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The institute works at Nazarbayev University in Astana. It publishes trained models under issai and maintains its research code under IS2AI.",
+      "catalog_names": [
+        "Institute of Smart Systems and Artificial Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/issai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/IS2AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Institute mission, university and Astana location",
+          "url": "https://issai.nu.edu.kz/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Institute model publisher",
+          "url": "https://huggingface.co/issai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "ISSAI research code",
+          "url": "https://github.com/IS2AI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2130,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Nazarbayev University"
+    },
+    {
+      "id": "lab-jsi-knowledge-technologies",
+      "name": "Jožef Stefan Institute, Department of Knowledge Technologies",
+      "url": "https://kt.ijs.si/",
+      "description": "The Department of Knowledge Technologies develops machine learning methods for language analysis, including sentiment scoring for Slovenian dialogue. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "si",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The department is part of the Jožef Stefan Institute in Ljubljana, Slovenia. Its researcher developed the contextual RogSent model and published it through the shared CLASSLA repository.",
+      "catalog_names": [
+        "Jožef Stefan Institute, Department of Knowledge Technologies"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://kt.ijs.si/#news"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Department research and location",
+          "url": "https://kt.ijs.si/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language technology remit",
+          "url": "https://www.ijs.si/ijsw/Knowledge%20Technologies%20E8",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "RogSent developer affiliation",
+          "url": "https://kt.ijs.si/members/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model development credit",
+          "url": "https://huggingface.co/classla/xlm-r-rogsent-ctx-si/resolve/6b0b660a60c7aa6893b1f52a54fd490834852311/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Shared publishing infrastructure",
+          "url": "https://www.clarin.si/info/k-centre/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Department news and events",
+          "url": "https://kt.ijs.si/#news",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2140,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Jožef Stefan Institute"
+    },
+    {
+      "id": "lab-kstu-nlp",
+      "name": "KSTU NLP",
+      "url": "https://huggingface.co/kstunlp",
+      "description": "KSTU NLP develops Kyrgyz speech recognition models and experiments with small adapters that score decisions from written evidence. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "KSTU NLP is the publishing group at Kyrgyz State Technical University in Bishkek. Its kstunlp account carries the university’s speech and decision releases.",
+      "catalog_names": [
+        "KSTU NLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/kstunlp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University research group and model catalog",
+          "url": "https://huggingface.co/kstunlp",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University identity and Bishkek address",
+          "url": "https://kstu.kg/en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research group attribution and Kyrgyz speech training",
+          "url": "https://huggingface.co/kstunlp/kstu-asr/resolve/f967438e89f6799f14cd906fb97545f6b193870f/README.md",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2150,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Kyrgyz State Technical University"
+    },
+    {
+      "id": "lab-kyrgyz-ai-research-institute",
+      "name": "Kyrgyz AI Research Institute",
+      "url": "https://www.kyrgyzai.org/",
+      "description": "The Kyrgyz AI Research Institute develops speech models, language datasets and evaluation tools for Kyrgyz. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit institute is based in Bishkek. Its Cramer Project created AkylAI. The institute names Nineninesix.ai as a collaborator on the voice assistant and publishes its own research under kyrgyz-ai.",
+      "catalog_names": [
+        "Kyrgyz AI Research Institute"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/kyrgyz-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.kyrgyzai.org/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Institute location, projects and collaborators",
+          "url": "https://www.kyrgyzai.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit publisher and speech models",
+          "url": "https://huggingface.co/kyrgyz-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research articles and project history",
+          "url": "https://www.kyrgyzai.org/blog",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2160,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-lelapa-ai",
+      "name": "Lelapa AI",
+      "url": "https://lelapa.ai/",
+      "description": "Lelapa AI develops compact language models and speech recognition systems for African languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "za",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Lelapa AI identifies Johannesburg as its base. Its Fundamental Research Team publishes InkubaLM, and the company sells transcription and translation through Vulavula.",
+      "catalog_names": [
+        "Lelapa AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/lelapa"
+        },
+        {
+          "kind": "news",
+          "url": "https://lelapa.ai/publications"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Commercial language technology",
+          "url": "https://lelapa.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company location and operations",
+          "url": "https://lelapa.ai/privacy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://lelapa.ai/publications",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/lelapa",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "InkubaLM research team",
+          "url": "https://huggingface.co/lelapa/InkubaLM-0.4B",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2170,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-metric-ai-lab",
+      "name": "Metric AI Lab",
+      "url": "https://metricailab.com/",
+      "description": "Metric AI Lab develops Armenian speech and language models and trains retrieval models for languages with limited training data. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "am",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab identifies Yerevan, Armenia as its base. It publishes as Metric-AI and describes the Uzbek legal retrieval work as a client project.",
+      "catalog_names": [
+        "Metric AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Metric-AI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/metric-ai-lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab research and client work",
+          "url": "https://metricailab.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile, Yerevan location and model catalog",
+          "url": "https://huggingface.co/Metric-AI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Evaluation and research repositories",
+          "url": "https://github.com/metric-ai-lab",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2180,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-nbk-ai-center",
+      "name": "NBK AI Center",
+      "url": "https://huggingface.co/ddcnb",
+      "description": "The National Bank of Kazakhstan’s AI center develops Kazakh language technology, including Iris speech recognition and translation models for Kazakh, Russian and English. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The center identifies itself as the National Bank of Kazakhstan’s AI research unit. It publishes under ddcnb and also studies speech synthesis and benchmarks for Kazakh. Its code organization lists Kazakhstan and maintains the Iris speech server.",
+      "catalog_names": [
+        "NBK AI Center"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ddcnb"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/NBK-AI-Center"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Country, parent institution and serving code",
+          "url": "https://github.com/NBK-AI-Center",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Center identity, parent and research program",
+          "url": "https://huggingface.co/ddcnb",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Center’s three Iris releases",
+          "url": "https://huggingface.co/collections/ddcnb/iris-models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release history and authorship",
+          "url": "https://huggingface.co/organizations/ddcnb/activity/all",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2190,
+      "verified_at": "2026-12-29",
+      "parent_organization": "National Bank of Kazakhstan"
+    },
+    {
+      "id": "lab-nlpc-uom",
+      "name": "National Languages Processing Centre",
+      "url": "https://uom.lk/nlp",
+      "description": "The National Languages Processing Centre builds Sinhala and Tamil language resources, masked language models and translation software. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "lk",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of Moratuwa hosts the centre in Katubedda, Sri Lanka. Its NLPC-UOM publishing account distributes the two Sinhala SinBERT checkpoints alongside language datasets.",
+      "catalog_names": [
+        "National Languages Processing Centre"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/NLPC-UOM"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University centre, research and postal address",
+          "url": "https://uom.lk/nlp",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research scope and institutional home",
+          "url": "https://uom.lk/nlp/overview",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases and university affiliation",
+          "url": "https://huggingface.co/NLPC-UOM",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2200,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Moratuwa"
+    },
+    {
+      "id": "lab-nb-ai-lab",
+      "name": "National Library of Norway AI Lab",
+      "url": "https://ai.nb.no/about-us/",
+      "description": "The National Library of Norway’s AI Lab develops Norwegian language models and tools for work with library collections. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "no",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab is a research unit of the National Library of Norway. It publishes under NbAiLab, and the library signs the Borealis checkpoints.",
+      "catalog_names": [
+        "National Library of Norway AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://ai.nb.no/models/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and parent institution",
+          "url": "https://ai.nb.no/about-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Library mandate in Norway",
+          "url": "https://www.nb.no/en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Lab model catalog",
+          "url": "https://ai.nb.no/models/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Borealis development and publication",
+          "url": "https://ai.nb.no/borealis/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Signature verification",
+          "url": "https://ai.nb.no/verify/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2210,
+      "verified_at": "2026-12-29",
+      "parent_organization": "National Library of Norway"
+    },
+    {
+      "id": "lab-sunbird-ai",
+      "name": "Sunbird AI",
+      "url": "https://sunbird.ai/about-us/",
+      "description": "Sunbird AI develops language models and speech tools for translation and public services in Africa. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ug",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Sunbird AI Limited is a nonprofit research organization in Kampala. Its team develops the Sunflower models and runs their hosted API.",
+      "catalog_names": [
+        "Sunbird AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Sunbird"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/SunbirdAI"
+        },
+        {
+          "kind": "news",
+          "url": "https://sunbird.ai/blog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research mission and organization",
+          "url": "https://sunbird.ai/about-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Registered name, location and service terms",
+          "url": "https://api.sunbird.ai/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases and official code organization",
+          "url": "https://huggingface.co/Sunbird",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code and research projects",
+          "url": "https://github.com/SunbirdAI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Announcements",
+          "url": "https://sunbird.ai/blog/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Sunflower training and release",
+          "url": "https://sunbird.ai/introducing-sunflower-v2-an-open-source-ai-suite-for-african-languages/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2220,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-tahrirchi",
+      "name": "Tahrirchi",
+      "url": "https://huggingface.co/tahrirchi",
+      "description": "Tahrirchi trains Uzbek language models and develops grammar correction and translation tools for Turkic languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "uz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company identifies itself as a research and development team in Tashkent, Uzbekistan. It publishes its encoders and code as Tahrirchi and operates the Tilmoch translation product.",
+      "catalog_names": [
+        "Tahrirchi"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/tahrirchi"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/tahrirchi"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company location, product identity and trained encoders",
+          "url": "https://huggingface.co/tahrirchi",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Uzbek software and evaluation projects",
+          "url": "https://github.com/tahrirchi",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2230,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-tartunlp",
+      "name": "TartuNLP",
+      "url": "https://tartunlp.ai/",
+      "description": "TartuNLP develops Estonian language models, translation engines and speech synthesis tools. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ee",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group is part of the University of Tartu’s Institute of Computer Science in Tartu, Estonia. It shares development credit for EstLLM 70B Instruct with TalTechNLP and publishes the weights under TartuNLP.",
+      "catalog_names": [
+        "TartuNLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/tartuNLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research projects and address",
+          "url": "https://tartunlp.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research group and university affiliation",
+          "url": "https://github.com/TartuNLP",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "EstLLM releases",
+          "url": "https://huggingface.co/tartuNLP",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2240,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Tartu"
+    },
+    {
+      "id": "lab-turkunlp",
+      "name": "TurkuNLP",
+      "url": "https://turkunlp.org/",
+      "description": "TurkuNLP builds Finnish language models and tools for parsing and analyzing multilingual text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "fi",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of Turku’s Department of Computing lists TurkuNLP as a research group. It publishes Finnish ModernBERT from Turku, Finland, using computing resources supplied by CSC.",
+      "catalog_names": [
+        "TurkuNLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/TurkuNLP"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/TurkuNLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and publication channels",
+          "url": "https://turkunlp.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Department and laboratory roles",
+          "url": "https://tt.utu.fi/en/language-and-speech-technology/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code and location",
+          "url": "https://github.com/TurkuNLP",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://huggingface.co/TurkuNLP",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2250,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Turku"
+    },
+    {
+      "id": "lab-typhoon",
+      "name": "Typhoon",
+      "url": "https://opentyphoon.ai/about",
+      "description": "Typhoon develops Thai language models and document readers for printed and photographed pages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Typhoon is the AI research initiative behind the typhoon-ai checkpoints. Its documentation credits SCB 10X for early development. The current terms identify SCB DataX as operator, and its privacy notice lists the head office in Bangkok, Thailand.",
+      "catalog_names": [
+        "Typhoon"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://opentyphoon.ai/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://opentyphoon.ai/blog"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/typhoon-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research initiative and team",
+          "url": "https://opentyphoon.ai/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Typhoon models",
+          "url": "https://opentyphoon.ai/models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Document parser launches",
+          "url": "https://opentyphoon.ai/blog",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Current release account",
+          "url": "https://huggingface.co/typhoon-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Earlier SCB 10X attribution",
+          "url": "https://docs.opentyphoon.ai/en/faq/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Current operator and model terms",
+          "url": "https://opentyphoon.ai/tac",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Operator head office",
+          "url": "https://opentyphoon.ai/privacy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Thai office contact",
+          "url": "https://www.data-x.ai/contact",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2260,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-vietai",
+      "name": "VietAI",
+      "url": "https://vietai.org/",
+      "description": "VietAI is a nonprofit that trains AI researchers and develops Vietnamese language models for generation and translation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit runs a research group under the VietAI name and publishes ViT5 through its own code and model accounts. Its education program serves Vietnam. The organization and contact pages give no headquarters address.",
+      "catalog_names": [
+        "VietAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://research.vietai.org/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/vietai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/VietAI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Nonprofit purpose and education program",
+          "url": "https://vietai.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research and publication index",
+          "url": "https://research.vietai.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Contact details",
+          "url": "https://vietai.org/contact/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project code",
+          "url": "https://github.com/vietai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Organization and model releases",
+          "url": "https://huggingface.co/VietAI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2270,
+      "verified_at": "2026-12-29"
     }
   ],
   "updated_at": "2026-12-28"

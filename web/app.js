@@ -1483,9 +1483,16 @@ function syncScopeStrip() {
   const searching = isSearching();
   const progress = $("#search-progress");
   const pending = searching && (widening || catalogIndexesPending());
-  progress.hidden = !pending;
-  const message = pending ? "Updating counts…" : "";
-  if (progress.textContent !== message) progress.textContent = message;
+  const incomplete = searching && !pending && searchIndexes.models && !modelDescriptions;
+  progress.hidden = !pending && !incomplete;
+  if (incomplete) {
+    if (!progress.firstElementChild) {
+      progress.innerHTML = 'Partial results. <button type="button" class="link-button" data-retry-descriptions>Retry model descriptions</button>';
+    }
+  } else {
+    const message = pending ? "Updating counts…" : "";
+    if (progress.textContent !== message) progress.textContent = message;
+  }
   const matched = searching ? currentMatches() : null;
   const counts = searching ? AppCore.collectionMatchCounts(matched, payloads) : null;
   const matchWord = count => (count === 1 ? " match" : " matches");
@@ -2441,8 +2448,15 @@ let modelDescriptions;
 let descriptionRequest;
 function applyModelDescriptions() {
   if (!modelDescriptions) return;
+  // Descriptions can arrive before the cards. Check the pair once both
+  // are present, before applying any portion of a stale dictionary.
+  if (state.models.some(row => isReviewedModel(row) && !row.description && !Object.hasOwn(modelDescriptions, row.id))) {
+    modelDescriptions = undefined;
+    descriptionRequest = null;
+    return;
+  }
   for (const model of state.models) {
-    if (isReviewedModel(model) && !model.description && Object.hasOwn(modelDescriptions, model.id)) {
+    if (isReviewedModel(model) && !model.description) {
       model.description = modelDescriptions[model.id];
     }
   }
@@ -2452,8 +2466,7 @@ function applyModelDescriptions() {
 function loadModelDescriptions() {
   descriptionRequest ??= loadJSON("app/views/model-descriptions.json").then(data => {
     if (!data || typeof data !== "object" || Array.isArray(data)
-        || Object.values(data).some(text => typeof text !== "string" || !text)
-        || state.models.some(row => isReviewedModel(row) && !row.description && !Object.hasOwn(data, row.id))) {
+        || Object.values(data).some(text => typeof text !== "string" || !text)) {
       throw new Error("Invalid model descriptions");
     }
     modelDescriptions = data;
@@ -2467,12 +2480,13 @@ function loadModelDescriptions() {
         retry.type = "button";
         retry.className = "link-button";
         retry.textContent = "Retry descriptions";
-        retry.onclick = () => {
-          loadModelDescriptions().then(() => { if (isSearching()) renderSearchSurfaces(); });
-        };
+        retry.onclick = loadModelDescriptions;
         node.append(" ", retry);
       }
     }
+    // The initial search waits for both files. A later successful request
+    // can also come from a visible card, so refresh matches here on recovery.
+    if (modelDescriptions && searchIndexes.models && isSearching()) renderSearchSurfaces();
   });
   return descriptionRequest;
 }
@@ -3897,6 +3911,11 @@ function emptyStateMarkup(scope, fallback) {
   if (partial && !widening) return '<p class="notice">Some collections are unavailable. Retry to check the entire catalog.</p>';
   const settled = !catalogIndexesPending() && !widening;
   const { hidden, elsewhere, searchAll, found } = settled ? emptyResultMatches(scope, term) : { hidden: [], elsewhere: [], searchAll: false, found: false };
+  // A match may be in a deferred description. Avoid offering a submission
+  // until the reader has had a chance to retry from the results bar.
+  if (settled && !found && searchIndexes.models && !modelDescriptions) {
+    return '<p class="notice">Some model descriptions are unavailable. Retry to check the entire catalog.</p>';
+  }
   const typed = comparableName(term);
   const names = AppCore.suggestNames(facetedRecords(scope), term).filter(name => comparableName(name) !== typed);
   const excluded = settled ? excludedEntry(term) : null;
@@ -4651,7 +4670,7 @@ function loadSearchIndex(collection) {
 // box, the one caller that passes `retry`, as an empty result leaves it.
 function fetchSearchIndex(collection, { retry = false } = {}) {
   if (retry && collection === "models" && searchIndexes.models && !descriptionRequest) {
-    loadModelDescriptions().then(renderSearchSurfaces);
+    loadModelDescriptions();
   }
   if (searchIndexes[collection] || searchIndexRequests[collection]) return;
   if (searchIndexFailed.has(collection) && !retry) return;
@@ -5695,7 +5714,10 @@ function bindEvents() {
     const loadIndexes = () => {
       const focused = state.directoryCollection;
       for (const collection of collections) {
-        if (collection === focused || searchIndexFailed.has(collection)) fetchSearchIndex(collection, { retry: true });
+        if (collection === focused || searchIndexFailed.has(collection)
+            || (collection === "models" && searchIndexes.models && !descriptionRequest)) {
+          fetchSearchIndex(collection, { retry: true });
+        }
       }
     };
     input.addEventListener("focus", loadIndexes);
@@ -5949,6 +5971,10 @@ function bindEvents() {
     if (goal) {
       const [direction, id] = goal.dataset.openFinderGoal.split(":");
       openFinderAt(direction, id);
+      return;
+    }
+    if (event.target.closest("[data-retry-descriptions]")) {
+      loadModelDescriptions();
       return;
     }
     if (event.target.closest("[data-empty-unfilter]")) {

@@ -492,6 +492,14 @@ class WebPayloadTests(unittest.TestCase):
             )
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
             cards = self.boot_payload(collection)
+            if collection == "models":
+                # Mirror applyModelDescriptions before checking the full search text.
+                deferred = json.loads(
+                    self.payloads["app/views/model-descriptions.json"]
+                )
+                for row in cards["models"]:
+                    if row["id"] in deferred:
+                        row["description"] = deferred[row["id"]]
             inputs.append([kind, cards[collection], index, cards.get("model_order")])
             for record in records:
                 expected[f"{kind}:{record['id']}"] = " ".join(
