@@ -363,7 +363,11 @@ for (const theme of ["light", "dark"]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       await expectCellsToFit(page.locator(".access-matrix a"), width);
       if (width < 400) {
+        const matrix = page.locator("#matrix-view");
+        if (width === 390) await matrix.click();
+        await expect(matrix).toHaveAttribute("aria-pressed", "true");
         const scroll = page.locator(".runtime-matrix-scroll");
+        await expect(page.locator("#runtime-scroll-hint")).toBeVisible();
         await scroll.focus();
         // The same scroll region survives both phone widths.
         await scroll.evaluate(element => { element.scrollLeft = 0; });
@@ -383,6 +387,70 @@ for (const theme of ["light", "dark"]) {
     expect(details).toEqual([]);
   });
 }
+
+test("runtime headings stay under Explore and only wide matrices prompt scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/?view=explore#runtime-matrix-title");
+  const header = page.locator(".runtime-matrix thead th").first();
+  await expect(page.locator(".runtime-matrix tbody tr").nth(7)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#runtime-scroll-hint")).toBeHidden();
+  await page.evaluate(() => window.scrollBy({ top: 530, behavior: "instant" }));
+  const topics = await page.locator(".explore-sections").boundingBox();
+  expect((await header.boundingBox()).y).toBeCloseTo(topics.y + topics.height, 0);
+  await page.setViewportSize({ width: 890, height: 720 });
+  const region = page.locator(".runtime-matrix-scroll");
+  await expect(page.locator("#runtime-scroll-hint")).toBeVisible();
+  await region.evaluate(element => element.scrollTo(120, 150));
+  const bounds = await region.boundingBox();
+  expect((await header.boundingBox()).y).toBeCloseTo(bounds.y, 0);
+  expect((await header.boundingBox()).x).toBeCloseTo(bounds.x, 0);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(page.locator("#runtime-scroll-hint")).toBeHidden();
+});
+
+test("phone runtime list uses only recorded traits and shares the matrix filters and links", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?view=explore#runtime-matrix-title");
+  const list = page.locator(".runtime-list");
+  await expect(list.locator("tbody tr").nth(2)).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#runtime-scroll-hint")).toBeHidden();
+  const about = page.getByRole("button", { name: "About these results" });
+  await about.click();
+  await expect(page.locator("#runtime-matrix-note .explore-compact")).toContainText("Catalog review date");
+  await expect(page.locator("#runtime-matrix-note")).toContainText("full endpoint parity");
+  await about.click();
+  const groups = { accelerators: "runtime_accelerators", model_formats: "runtime_model_formats", api_styles: "inference_api_styles" };
+  for (const [field, group] of Object.entries(groups)) {
+    await page.locator("#matrix-columns").selectOption(field);
+    const rows = await list.locator("tbody tr").evaluateAll(items => items.map(row =>
+      [row.querySelector("th").textContent, [...row.querySelectorAll("li")].map(item => item.textContent)]));
+    expect(rows).toEqual([...runtimes].sort((a, b) => a.name.localeCompare(b.name)).map(runtime =>
+      [runtime.name, taxonomy[group].filter(item => runtime[field].includes(item.id)).map(item => item.name)]));
+  }
+  const toggle = page.locator("#matrix-filters");
+  await toggle.click();
+  await page.locator("#matrix-accelerator").selectOption("metal");
+  await page.locator("#matrix-format").selectOption("gguf");
+  await toggle.click();
+  await expect(toggle).toContainText("(2)");
+  const url = page.url();
+  const names = await list.locator("tbody a").evaluateAll(links => links.map(link => link.href));
+  expect(names.length).toBeGreaterThan(0);
+  await page.locator("#matrix-view").click();
+  await expect(list).toBeHidden();
+  expect(await page.locator(".runtime-matrix tbody a").evaluateAll(links => links.map(link => link.href))).toEqual(names);
+  await page.locator("#matrix-view").click();
+  await expect(list).toBeVisible();
+  expect(page.url()).toBe(url);
+  await page.reload();
+  await expect(toggle).toContainText("(2)");
+  await expect(list.locator("tbody tr")).toHaveCount(names.length);
+  await expect(page.locator("#matrix-columns")).toHaveValue("api_styles");
+  await toggle.click();
+  await page.locator("#matrix-reset").click();
+  await expect(list.locator("tbody tr")).toHaveCount(runtimes.length);
+  await expect(page).not.toHaveURL(/runtimeAccelerator|runtimeFormat|matrix=/);
+});
 
 test("runtime matrix cells match reviewed traits in every feature group", async ({ page }) => {
   await page.goto("/?view=explore");

@@ -801,8 +801,11 @@ function syncActiveMatchCount() {
   if (count) count.toggleAttribute("data-repeats-total", isSearching() && Number(count.textContent) === state.resultCounts[state.directoryCollection]);
 }
 
-// "12 results" beside a search box while it holds a query.
+// Update the sticky count and hide the badge key when no records remain.
 function setSearchCount(scope, count) {
+  const wasEmpty = state.resultCounts[scope] === 0;
+  state.resultCounts[scope] = count;
+  if (wasEmpty !== (count === 0)) syncBadgeLegend();
   syncActiveMatchCount();
   const selector = SCOPE_CONTROLS[scope]?.q;
   const input = selector && $(selector);
@@ -1668,6 +1671,9 @@ function syncFilterRail() {
 // are replaced only when one changes, so a repaint never takes the focus or
 // a click from one.
 let chipMarkup = null;
+// A grid repaint replaces the empty panel. Keep the same reset control
+// and listener as it moves between that panel and the results toolbar.
+const clearResults = $("#clear-filters");
 function renderFilterChips(scope, values) {
   const chips = AppCore.FILTER_GROUPS[scope].flatMap(group => {
     const chosen = values[group.key] ?? "";
@@ -1694,14 +1700,16 @@ function renderFilterChips(scope, values) {
   const more = $("#more-filters");
   more.hidden = active < 2;
   if (!more.hidden) more.textContent = `+${active - 1} ${active === 2 ? "filter" : "filters"}`;
-  // Clear shows while anything is set, a chip or a query that searches. It
-  // follows the chips, or with none it ends the collection's result row, so
-  // a query alone adds no row. It reads "Clear search" while the query is
-  // all it clears; Systems' family, which it resets too, is not a chip. It
-  // moves only when its place changes, so a repaint keeps a focus on it.
-  const clear = $("#clear-filters");
-  const place = chipped ? $("#filter-chips") : $(".collection-panel .result-row");
-  if (clear.parentElement !== place) place.append(clear);
+  // In empty results the reset becomes the main action. Otherwise it
+  // follows the chips or ends the result row. Systems' family resets too.
+  const clear = clearResults;
+  const recovery = $(".empty-actions");
+  const place = recovery || (chipped ? $("#filter-chips") : $(".collection-panel .result-row"));
+  if (clear.parentElement !== place) {
+    if (recovery) recovery.prepend(clear);
+    else place.append(clear);
+  }
+  clear.className = recovery ? "primary-button" : "link-button";
   clear.hidden = !chipped && !isSearching();
   const hasFilters = chipped || (scope === "systems" && $("#family-filter").value);
   clear.textContent = mobileLayout.matches && active > 1 ? "Clear all" : hasFilters ? "Clear filters" : "Clear search";
@@ -1979,9 +1987,14 @@ function setPageSize(pageSize) {
   RESULT_VIEWS[state.directoryCollection].render();
 }
 
-function renderPager(key, { page, pageCount }) {
+function renderPager(key, { page, pageCount, totalCount }) {
   const container = $(RESULT_VIEWS[key]?.pager);
   if (!container) return;
+  container.hidden = totalCount === 0;
+  if (container.hidden) {
+    container.replaceChildren();
+    return;
+  }
   container.innerHTML = `
     <label class="pager-size"><span>Show</span>
       <select aria-label="Results per page">${PAGE_SIZE_OPTIONS.map(size => `<option value="${size}" ${size === state.pageSize ? "selected" : ""}>${size}</option>`).join("")}</select>
@@ -2165,8 +2178,8 @@ function syncBadgeLegend() {
   const activeViewId = $(".view.is-active")?.id;
   const inDirectory = activeViewId === "directory";
   const systemFamily = state.directoryCollection === "systems" ? $("#family-filter").value : "";
-  // The front door shows no cards, so it has no badges to explain.
-  const legend = inDirectory && state.directoryStage === "door" ? null
+  // The front door and empty collections have no badges to explain.
+  const legend = inDirectory && (state.directoryStage === "door" || state.resultCounts[state.directoryCollection] === 0) ? null
     : inDirectory ? AppCore.badgeLegend(state.directoryCollection, systemFamily)
     : ["models", "specifications", "labs"].includes(activeViewId) ? AppCore.badgeLegend(activeViewId)
     : null;
@@ -2203,12 +2216,22 @@ function packHosts(pack) {
   return pack.hosts.map(item => taxonomyName("pack_hosts", item)).join(" · ");
 }
 
+// In a scoped grid keep single identifiers in sight. Mixed cards keep
+// their explicit labels, and Models retains its own license count.
+function cardLicenses(record, { mixed = false, model = false } = {}) {
+  const labels = record.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("");
+  const count = record.licenses.length;
+  if (mixed || !count || (!model && count === 1)) return labels;
+  const noun = model ? (count === 1 ? "license" : "licenses") : "terms";
+  return `<details class="${model ? "model-licenses" : "card-terms"}"><summary>${count} ${noun}<span class="visually-hidden"> for ${escapeHTML(record.name)}</span></summary><div>${labels}</div></details>`;
+}
+
 function packCard(pack, { mixed = false } = {}) {
   const typeLabel = taxonomyName("pack_types", pack.pack_type);
   return `<article class="project-card agent-pack-card${mixed ? " mixed-directory-card" : ""}">
     <div class="card-top"><div class="card-identity">${cardMark(pack)}<div><p class="family-label">${mixed ? "Agent pack · " : ""}${escapeHTML(typeLabel)}</p><h2>${escapeHTML(pack.name)}</h2><div class="repo">${escapeHTML(pack.steward)}</div></div></div></div>
     <span class="role-badge">${escapeHTML(packHosts(pack))}</span>
-    <div class="license-row">${pack.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("")}</div>
+    <div class="license-row">${cardLicenses(pack, { mixed })}</div>
     <p>${escapeHTML(pack.description)}</p>
     ${badgeRow(AppCore.cardBadges("pack", pack))}
     <div class="card-footer"><span>${footerFacts(starCount(pack), escapeHTML(taxonomyName("pack_install_mechanisms", pack.install_mechanism)))}${pack.status === "active" ? "" : ` · ${escapeHTML(label(pack.status))}`}</span>${detailsButton("data-pack", pack.id, pack.name)}</div>
@@ -2231,7 +2254,7 @@ function specificationCard(specification, { mixed = false } = {}) {
   return `<article class="project-card specification-card${mixed ? " mixed-directory-card" : ""}">
       <div class="card-top"><div><p class="family-label">${mixed ? "Specification · " : ""}${escapeHTML(taxonomyName("specification_types", specification.specification_type))}</p><h2>${escapeHTML(specification.short_name)}</h2><div class="repo">${escapeHTML(specification.repo || new URL(specification.url).hostname)}</div></div><span class="status-badge">${version}</span></div>
       <span class="role-badge">${escapeHTML(taxonomyName("specification_scopes", specification.scope))}</span>
-      <div class="license-row">${specification.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("")}</div>
+      <div class="license-row">${cardLicenses(specification, { mixed })}</div>
       <p>${escapeHTML(specification.description)}</p>
       <div class="tags"><span>${escapeHTML(taxonomyName("specification_statuses", specification.status))}</span><span>${escapeHTML(specification.stewards[0])}</span></div>
       ${badgeRow(AppCore.cardBadges("spec", specification))}
@@ -2357,18 +2380,30 @@ function importedModelCard(model, { mixed = false } = {}) {
   </article>`;
 }
 
-function systemCard(project, { mixed = false, family = "" } = {}) {
+// Only split off a recognized, complete trailing disclosure. Unrecognized
+// wording stays in the description, and the underlying record is untouched.
+function reviewNotice(text) {
+  return text.match(/ Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.$/);
+}
+
+function systemCard(project, { mixed = false, family = "", role = "" } = {}) {
   const showScore = !mixed && Boolean(family);
   const score = showScore ? `<div class="score-ring" aria-label="${escapeHTML(project.score_profile)} score ${escapeHTML(project.score.overall)} out of 10">${escapeHTML(project.score.overall)}</div>` : "";
   const githubSignal = !mixed && project.stars == null ? "No GitHub metrics" : starCount(project);
   const label = mixed ? `System · ${familyName(project.system_family)}` : familyName(project.system_family);
+  const familyLabel = family === project.system_family ? "" : `<p class="family-label">${escapeHTML(label)}</p>`;
+  const notice = mixed ? null : reviewNotice(project.description);
+  const text = notice ? project.description.slice(0, notice.index) : project.description;
+  const review = notice ? `<details class="card-review"><summary>Automated review · ${escapeHTML(notice[1])}<span class="visually-hidden"> for ${escapeHTML(project.name)}</span></summary><p>${escapeHTML(notice[0].trim())}</p></details>` : "";
   const compare = showScore ? `<button class="compare-toggle" data-compare-kind="system" data-compare-id="${escapeHTML(project.id)}" aria-label="Add ${escapeHTML(project.name)} to comparison" aria-pressed="false">Compare</button>` : "";
   const actions = compare ? `<div class="card-actions">${compare}${detailsButton("data-project", project.id, project.name)}</div>` : detailsButton("data-project", project.id, project.name);
-  return `<article class="project-card${mixed ? " mixed-directory-card" : ""} ${escapeHTML(project.system_family)}">
-      <div class="card-top"><div class="card-identity">${cardMarkWithGeography("system", project)}<div><p class="family-label">${escapeHTML(label)}</p><h2>${escapeHTML(project.name)}</h2><div class="repo">${escapeHTML(projectLocation(project))}</div></div></div>${score}</div>
-      <span class="role-badge">${escapeHTML(roleName(project.primary_role))}</span>
-      <div class="license-row"><span class="source-badge">${escapeHTML(sourceModelName(project.source_model))}</span>${project.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("")}${evidenceReviewLabel(project)}</div>
-      <p>${escapeHTML(project.description)}</p>
+  return `<article class="project-card system-card${mixed ? " mixed-directory-card" : ""} ${escapeHTML(project.system_family)}">
+      <div class="card-top"><div class="card-identity">${cardMarkWithGeography("system", project)}<div>${familyLabel}<h2>${escapeHTML(project.name)}</h2></div></div>${score}</div>
+      <div class="repo">${escapeHTML(projectLocation(project))}</div>
+      ${role === project.primary_role ? "" : `<span class="role-badge">${escapeHTML(roleName(project.primary_role))}</span>`}
+      <div class="license-row"><span class="source-badge">${escapeHTML(sourceModelName(project.source_model))}</span>${cardLicenses(project, { mixed })}${evidenceReviewLabel(project)}</div>
+      <p>${escapeHTML(text)}</p>
+      ${review}
       ${badgeRow(AppCore.cardBadges("system", project))}
       <div class="card-footer"><span>${footerFacts(githubSignal, systemStatus(project))}</span>${actions}</div>
     </article>`;
@@ -2392,7 +2427,7 @@ function inferenceCard(service, { mixed = false } = {}) {
 function runtimeCard(runtime, { mixed = false } = {}) {
   const score = mixed ? "" : `<div class="score-ring" aria-label="Local-runtime score ${escapeHTML(runtime.score.overall)} out of 10">${escapeHTML(runtime.score.overall)}</div>`;
   const label = `${mixed ? "Local runtime · " : ""}${taxonomyName("local_runtime_types", runtime.runtime_type)}`;
-  const licenses = mixed ? "" : `<div class="license-row"><span class="source-badge">${escapeHTML(sourceModelName(runtime.source_model))}</span>${runtime.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("")}</div>`;
+  const licenses = mixed ? "" : `<div class="license-row"><span class="source-badge">${escapeHTML(sourceModelName(runtime.source_model))}</span>${cardLicenses(runtime)}</div>`;
   const footer = mixed ? starCount(runtime) : footerFacts(starCount(runtime), escapeHTML(runtime.model_formats.map(item => taxonomyName("runtime_model_formats", item)).join(" · ")));
   const compare = mixed ? "" : `<button class="compare-toggle" data-compare-kind="runtime" data-compare-id="${escapeHTML(runtime.id)}" aria-label="Add ${escapeHTML(runtime.name)} to comparison" aria-pressed="false">Compare</button>`;
   const actions = compare ? `<div class="card-actions">${compare}${detailsButton("data-local-runtime", runtime.id, runtime.name)}</div>` : detailsButton("data-local-runtime", runtime.id, runtime.name);
@@ -2460,7 +2495,7 @@ function loadModelDescriptions() {
 // the full record. Separate it from the excerpt so it never ends mid-notice.
 function modelDescriptionMarkup(text, preview) {
   if (!preview) return escapeHTML(text);
-  const notice = text.match(/ Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.$/);
+  const notice = reviewNotice(text);
   const excerpt = notice ? text.slice(0, notice.index) : text;
   const review = notice ? `<span class="model-review" data-policy="${escapeHTML(notice[1])}"><span class="visually-hidden">${escapeHTML(notice[0])}</span></span>` : "";
   return `<span class="model-excerpt">${escapeHTML(excerpt)}</span>${review}`;
@@ -2478,9 +2513,7 @@ function modelDescription(model, preview = false) {
 
 function reviewedModelCard(model, { mixed = false } = {}) {
   const label = mixed ? `Model release · ${taxonomyName("model_types", model.model_type)}` : taxonomyName("model_types", model.model_type);
-  const licenses = model.licenses.map(item => `<span class="license-badge" title="${escapeHTML(licenseName(item))}">${escapeHTML(item)}</span>`).join("");
-  const count = model.licenses.length;
-  const terms = mixed || !count ? licenses : `<details class="model-licenses"><summary>${count} ${count === 1 ? "license" : "licenses"}<span class="visually-hidden"> for ${escapeHTML(model.name)}</span></summary><div>${licenses}</div></details>`;
+  const terms = cardLicenses(model, { mixed, model: true });
   const badges = badgeRow(AppCore.cardBadges("model", model), AppCore.cardFlags("model", model), model);
   const footer = mixed ? "<span>Dedicated model-access score</span>"
     : `<div class="model-credit">${badges}<span>${escapeHTML(AppCore.modelSourceLabel(model))}</span></div>`;
@@ -2569,7 +2602,6 @@ function renderAllDirectoryEntries() {
     specSearchIndex: searchIndexes.specifications,
     labelOf: searchLabel,
   }, state.packs, state.robots, state.labs, state.specifications);
-  state.resultCounts.all = entries.length;
   const progress = widening ? "Loading more · " : partial ? "Partial results · " : "";
   renderResultCount("#all-directory-result-count", `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`, "Scores hidden across collections", progress);
   setSearchCount("all", entries.length);
@@ -2683,10 +2715,10 @@ const COLLECTIONS = {
         : "";
       // Scores are never comparable across families, so the compare control
       // only exists once a family narrows the grid to one score profile.
-      return { family, suffix, comparable: Boolean(family) };
+      return { family, role: $("#role-filter").value, suffix, comparable: Boolean(family) };
     },
     records: term => filteredProjects(term),
-    card: (project, context) => systemCard(project, { family: context.family }),
+    card: systemCard,
     listHeaders: systemListHeaders,
     listRow: systemListRow,
   },
@@ -2832,7 +2864,10 @@ const COLLECTIONS = {
     listHeaders: () => ["Name", "Developer", "Type", "Released", "Review", "Score", "Compare"],
     listRow: model => {
       const reviewed = isReviewedModel(model);
-      return `<tr>${listName("data-model", model, badgeRow(AppCore.cardBadges("model", model), reviewed ? AppCore.cardFlags("model", model) : [], model))}${tableCell(reviewed ? model.developer : AppCore.modelCardDeveloperLabel(model, state.labIndex))}${tableCell(taxonomyName("model_types", model.model_type))}${tableCell(AppCore.releaseDate(model), "fit")}${tableCell(reviewed ? "Atlas reviewed" : "Source record", "fit")}${tableCell(reviewed ? String(model.score.overall) : "", "score")}${listCompare("model", model, reviewed)}</tr>`;
+      const status = reviewed ? "Atlas reviewed" : "Source record";
+      const badges = badgeRow(AppCore.cardBadges("model", model), reviewed ? AppCore.cardFlags("model", model) : [], model);
+      const identity = listName("data-model", model, `<div class="list-model-meta">${badges}<span>${status}</span></div>`);
+      return `<tr>${identity}${tableCell(reviewed ? model.developer : AppCore.modelCardDeveloperLabel(model, state.labIndex))}${tableCell(taxonomyName("model_types", model.model_type))}${tableCell(AppCore.releaseDate(model), "fit")}${tableCell(status, "fit")}${tableCell(reviewed ? String(model.score.overall) : "", "score")}${listCompare("model", model, reviewed)}</tr>`;
     },
   },
   robots: {
@@ -2863,7 +2898,6 @@ function renderCollection(name) {
   const collection = COLLECTIONS[name];
   const context = collection.context();
   const records = collection.records(currentQuery());
-  state.resultCounts[name] = records.length;
   const noun = collection.noun[records.length === 1 ? 0 : 1];
   renderResultCount(collection.resultCount, `${records.length} ${noun}`, context.suffix);
   setSearchCount(name, records.length);
@@ -2913,6 +2947,23 @@ function initExplore() {
   renderSystemDeployment(datasets.get("explore").dates);
   renderLabRelationships();
   $("#lab-release-order").addEventListener("change", renderLabRelationships);
+  $("#matrix-filters").addEventListener("click", event => {
+    const button = event.currentTarget;
+    button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+  });
+  $(".runtime-matrix-summary button").addEventListener("click", event => {
+    const note = $("#runtime-matrix-note");
+    note.hidden = !note.hidden;
+    event.currentTarget.setAttribute("aria-expanded", String(!note.hidden));
+  });
+  $("#matrix-view").addEventListener("click", event => {
+    const button = event.currentTarget;
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    renderRuntimeMatrix();
+  });
+  mobileLayout.addEventListener("change", () => {
+    if ($("#explore").classList.contains("is-active")) renderRuntimeMatrix();
+  });
   Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector }) => $(selector).addEventListener("change", updateRuntimeMatrix));
   $("#matrix-reset").addEventListener("click", () => {
     Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector, fallback }) => { $(selector).value = fallback; });
@@ -3018,6 +3069,35 @@ function updateRuntimeMatrix() {
   renderRuntimeMatrix();
 }
 
+// Only a genuinely wide table needs a scroll container. Otherwise the sticky
+// headings should follow the page, just below Explore's topic navigation.
+// Capping a wide table also changes the report's height. Apply resize-driven
+// updates outside the observer callback to avoid a resize notification loop.
+const runtimeMatrixSize = new ResizeObserver(() => requestAnimationFrame(syncRuntimeMatrixScroll));
+
+function syncRuntimeMatrixScroll() {
+  const scroll = $(".runtime-matrix-scroll");
+  if (!scroll) return;
+  const wide = scroll.scrollWidth > scroll.clientWidth;
+  if (wide === scroll.hasAttribute("tabindex")) return;
+  $("#runtime-scroll-hint").hidden = !wide;
+  if (wide) scroll.tabIndex = 0;
+  else scroll.removeAttribute("tabindex");
+  scroll.setAttribute("aria-describedby", wide ? "runtime-matrix-note runtime-scroll-hint" : "runtime-matrix-note");
+}
+
+function runtimeFeatureCells(columns, traits, list) {
+  if (list) {
+    const items = columns.filter(column => traits.includes(column.id))
+      .map(column => `<li>${escapeHTML(column.name)}</li>`).join("");
+    return `<td>${items ? `<ul>${items}</ul>` : "Not recorded"}</td>`;
+  }
+  return columns.map(column => {
+    const recorded = traits.includes(column.id);
+    return `<td${recorded ? ' class="is-recorded"' : ""}><span aria-hidden="true">${recorded ? "●" : "—"}</span><span class="visually-hidden">${recorded ? "Recorded" : "Not recorded"}</span></td>`;
+  }).join("");
+}
+
 function renderRuntimeMatrix() {
   const accelerator = $("#matrix-accelerator").value;
   const modelFormat = $("#matrix-format").value;
@@ -3025,12 +3105,22 @@ function renderRuntimeMatrix() {
   const rows = AppCore.filterLocalRuntimes(state.localRuntimes, { accelerator, modelFormat, sort: "name" });
   const columns = runtimeMatrixColumns(field);
   const group = RUNTIME_MATRIX_GROUPS[field].name;
+  const list = mobileLayout.matches && $("#matrix-view").getAttribute("aria-pressed") !== "true";
   const params = new URLSearchParams({ collection: "runtimes", sort: "name" });
   if (accelerator) params.set("accelerator", accelerator);
   if (modelFormat) params.set("modelFormat", modelFormat);
   $("#runtime-matrix-browse").href = `?${params}`;
-  $("#runtime-matrix-date").textContent = `Catalog review date ${state.runtimesVerifiedAt || "not recorded"}`;
-  $("#runtime-matrix-count").textContent = `${rows.length} of ${state.localRuntimes.length} reviewed runtimes`;
+  const date = `Catalog review date ${state.runtimesVerifiedAt || "not recorded"}`;
+  $("#runtime-matrix-date").textContent = date;
+  $("#runtime-matrix-note .explore-compact").textContent = date;
+  const filters = [accelerator, modelFormat].filter(Boolean).length;
+  $("#matrix-filters span").textContent = filters ? `(${filters})` : "";
+  const count = `${rows.length} of ${state.localRuntimes.length}`;
+  $("#runtime-matrix-count").textContent = mobileLayout.matches
+    ? `${filters ? count : rows.length} runtimes` : `${count} reviewed runtimes`;
+  $(".runtime-matrix-key").hidden = list || !rows.length;
+  runtimeMatrixSize.disconnect();
+  $("#runtime-scroll-hint").hidden = true;
   if (!rows.length) {
     $("#runtime-matrix-content").innerHTML = '<p class="notice">No reviewed runtimes match both filters. Change a filter or reset the matrix.</p>';
     return;
@@ -3038,16 +3128,17 @@ function renderRuntimeMatrix() {
   const body = rows.map(runtime => {
     const recordParams = new URLSearchParams(params);
     recordParams.set("record", `runtime:${runtime.id}`);
-    const cells = columns.map(column => {
-      const recorded = (runtime[field] || []).includes(column.id);
-      return `<td${recorded ? ' class="is-recorded"' : ""}><span aria-hidden="true">${recorded ? "●" : "—"}</span><span class="visually-hidden">${recorded ? "Recorded" : "Not recorded"}</span></td>`;
-    }).join("");
+    const cells = runtimeFeatureCells(columns, runtime[field] || [], list);
     return `<tr><th scope="row"><a href="?${escapeHTML(recordParams.toString())}">${escapeHTML(runtime.name)}</a></th>${cells}</tr>`;
   }).join("");
-  $("#runtime-matrix-content").innerHTML = `<div class="runtime-matrix-scroll" role="region" aria-label="Runtime ${escapeHTML(group)} table, scroll horizontally for more columns" tabindex="0" aria-describedby="runtime-matrix-note">
-    <table class="runtime-matrix"><caption>${escapeHTML(group)} recorded for the selected runtimes. Names open reviewed details.</caption>
-    <thead><tr><th scope="col">Runtime</th>${columns.map(column => `<th scope="col">${escapeHTML(column.name)}</th>`).join("")}</tr></thead>
+  const headings = list ? [`Recorded ${group === "API styles" ? group : group.toLowerCase()}`] : columns.map(column => column.name);
+  $("#runtime-matrix-content").innerHTML = `<div class="runtime-matrix-scroll" role="region" aria-label="Runtime ${escapeHTML(group)} table" aria-describedby="runtime-matrix-note">
+    <table class="runtime-matrix${list ? " runtime-list" : ""}"><caption class="visually-hidden">${escapeHTML(group)} recorded for the selected runtimes. Names open reviewed details.</caption>
+    <thead><tr><th scope="col">Runtime</th>${headings.map(name => `<th scope="col">${escapeHTML(name)}</th>`).join("")}</tr></thead>
     <tbody>${body}</tbody></table></div>`;
+  syncRuntimeMatrixScroll();
+  runtimeMatrixSize.observe($(".runtime-matrix-scroll"));
+  runtimeMatrixSize.observe($(".runtime-matrix"));
 }
 
 function systemAnalysisCell(cell, row, facet, rowFacet) {
@@ -3297,7 +3388,6 @@ function packScope(term) {
 
 function renderPacks() {
   const { packs, systems, entries } = packScope(currentQuery());
-  state.resultCounts.packs = entries.length;
   const packNoun = packs.length === 1 ? "pack" : "packs";
   const systemNoun = systems.length === 1 ? "installed system" : "installed systems";
   $("#pack-result-count").textContent = `${packs.length} ${packNoun} · ${systems.length} ${systemNoun} · Scores hidden`;
@@ -3344,7 +3434,15 @@ function renderSearchSurfaces(changed) {
     if (!changed || scope === "all" || scope === changed || (scope === "packs" && changed === "systems")
         || !state.resultCounts[scope] || restoredSearch) {
       if (restoredSearch) state.page[scope] = restoredSearch.page;
+      // An index or the exclusions list can replace the empty panel
+      // while the reader is tabbing through its actions.
+      const focused = document.activeElement;
+      const inActions = focused?.closest(".empty-actions");
       pageRenderer(scope)?.();
+      if (inActions && document.activeElement === document.body) {
+        const button = focused === clearResults ? clearResults : $("[data-empty-finder]");
+        (button || $("#results-search")).focus({ preventScroll: true });
+      }
       if (restoredSearch) restoredSearch.url = location.href;
     }
     syncScopeStrip();
@@ -3789,19 +3887,27 @@ function catalogIndexesPending() {
   return CATALOG_INDEXES.some(key => !searchIndexes[key] && !searchIndexFailed.has(key));
 }
 
-// An empty result names what the reader can do next (R-P1-11, R-P1-15): a
-// match the facets hide is offered back, and a match in another collection is
-// offered through that collection or All. The query is suggested for review
-// only when nothing in the catalog answers it and no exclusion names it. An
-// imported models.dev row is not Atlas reviewed, so a hidden count holding
-// one does not say "reviewed".
-// Until every index has settled, part of the catalog is searched by its boot
-// fields alone, so only did-you-mean, which reads names, and the Finder show.
+// renderFilterChips places the shared reset button beside the Finder.
+function emptyPanel(title, guidance, suggest = "") {
+  return `<div class="empty-search">
+    <span class="empty-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"></circle><path d="m15 15 6 6M7.5 10h5"></path></svg></span>
+    <div class="empty-message">
+      <h2>${escapeHTML(title)}</h2>
+      ${guidance}
+      <div class="empty-actions"><button type="button" class="ghost-button" data-empty-finder>Try the Finder</button></div>
+    </div>
+    ${suggest ? `<div class="empty-suggest">Missing from the catalog? <a href="${escapeHTML(suggestionURL(suggest))}" target="_blank" rel="noreferrer">Suggest it for review<span aria-hidden="true"> ↗</span></a></div>` : ""}
+  </div>`;
+}
+
+// Wait for the full indexes before reporting hidden or cross-collection
+// matches. Imported models.dev rows cannot be described as reviewed.
+// Name suggestions and the Finder are available during that wait.
 function emptyStateMarkup(scope, fallback) {
   if (scope === "all" && widening) return '<p class="notice">Loading the remaining collections…</p>';
   const selector = SCOPE_CONTROLS[scope]?.q;
   const term = selector ? $(selector).value : "";
-  if (!isSearching(term)) return `<div class="notice">${fallback}</div>`;
+  if (!isSearching(term)) return emptyPanel(fallback, "<p>Try removing a filter to see more results.</p>");
   if (partial && !widening) return '<p class="notice">Some collections are unavailable. Retry to check the entire catalog.</p>';
   const settled = !catalogIndexesPending() && !widening;
   const { hidden, elsewhere, searchAll, found } = settled ? emptyResultMatches(scope, term) : { hidden: [], elsewhere: [], searchAll: false, found: false };
@@ -3817,8 +3923,8 @@ function emptyStateMarkup(scope, fallback) {
   // of a name the review already left out.
   const suggest = settled && !found && !excluded && Array.isArray(state.exclusions);
   const reviewed = hidden.every(({ kind, record }) => kind !== "model" || isReviewedModel(record)) ? "reviewed " : "";
-  return `<div class="notice empty-search">
-    <p><strong>No matches for “${escapeHTML(term.trim())}”${hidden.length ? " with these filters" : ""}.</strong></p>
+  const title = `No matches for “${term.trim()}”${hidden.length ? " with these filters" : ""}.`;
+  const guidance = `
     ${hidden.length ? `<p>It matches ${hidden.length} ${reviewed}${hidden.length === 1 ? "record" : "records"} your filters hide. <button type="button" class="link-button" data-empty-unfilter>${hidden.length === 1 ? "Show it" : "Show them"}</button></p>` : ""}
     ${elsewhere.length || searchAll ? `<p>It matches records in other collections: ${[
       ...elsewhere.map(entry => `<button type="button" class="link-button" data-empty-open-collection="${escapeHTML(entry.id)}">${escapeHTML(entry.name)} ${entry.count}</button>`),
@@ -3826,8 +3932,8 @@ function emptyStateMarkup(scope, fallback) {
     ].join(" · ")}</p>` : ""}
     ${names.length ? `<p>Did you mean ${names.map(name => `<button type="button" class="link-button" data-suggest-query="${escapeHTML(name)}">${escapeHTML(name)}</button>`).join(", ")}?</p>` : ""}
     ${excluded ? `<p><strong>Reviewed and left out:</strong> ${escapeHTML(excluded.name)}. ${escapeHTML(excluded.reason)}</p>` : ""}
-    <p><button type="button" class="link-button" data-empty-finder>Try the Finder</button>${suggest ? ` · <a href="${escapeHTML(suggestionURL(term))}" target="_blank" rel="noreferrer">Suggest it for review</a>` : ""}</p>
-  </div>`;
+  `.trim();
+  return emptyPanel(title, guidance || "<p>Try a shorter name or check the spelling.</p>", suggest ? term : "");
 }
 
 // Null once this goal's candidates have been waited on, so a detail file that
@@ -3995,7 +4101,7 @@ function revealDirectoryResults() {
   $(COLLECTIONS[state.directoryCollection].resultCount).focus({ preventScroll: true });
 }
 
-function renderTaxonomy() {
+function taxonomyTopics() {
   const roleGroups = state.taxonomy.system_families.map(family => [
     `${family.name} roles`,
     state.taxonomy.primary_roles.filter(item => item.family === family.id),
@@ -4031,55 +4137,177 @@ function renderTaxonomy() {
     profile.dimensions.map(item => ({ name: `${label(item.id)} · ${Math.round(item.weight * 100)}%`, definition: item.definition })),
     { lede },
   ];
-  const groups = [
-    ["System families", state.taxonomy.system_families], ...roleGroups,
-    ["Collection symbols", AppCore.COLLECTIONS.map(entry => ({ name: entry.name, definition: entry.meaning, emblem: AppCore.collectionEmblem(entry), family: "type" })), { lede: "Navigation symbols identify collections. Card badges describe individual records; shared artwork does not imply the same record type." }],
-    ...badgeGroups,
-    ["Model artifact licensing", AppCore.modelLicenseCategories(state.taxonomy.source_models), { lede: "These labels describe reviewed release artifacts and mandatory terms, not training code or training data openness. Downloadable weights are a separate access fact. Imported records have reported licenses only." }],
-    ["AI relationship", state.taxonomy.agent_relations], ["Provider relationships", state.taxonomy.provider_relationships],
-    ["Model backends", state.taxonomy.model_backends], ["Architecture", state.taxonomy.architectures],
-    ["Retrieval modes", state.taxonomy.retrieval_modes], ["Capture modes", state.taxonomy.capture_modes],
-    ["Memory lifecycle", state.taxonomy.memory_lifecycle], ["Agent interfaces", state.taxonomy.agent_interfaces],
-    ["Execution boundaries", state.taxonomy.execution_boundaries], ["Agent capabilities", state.taxonomy.agent_capabilities],
-    ["Deployment modes", state.taxonomy.deployment_modes], ["Project statuses", state.taxonomy.project_statuses],
-    ["Provenance levels", state.taxonomy.provenance_levels], ["Research confidence", state.taxonomy.research_confidence_levels],
-    ["Source models", state.taxonomy.source_models, { lede: "This classification describes the software and terms within the reviewed product boundary. Model releases use the artifact labels above." }],
-    ["License review statuses", state.taxonomy.license_review_statuses.map(item => ({
-      ...item,
-      definition: {
-        verified: "Reviewed evidence supports the recorded license.",
-        declared: "At least one material model license rests on the publisher’s declaration. Check the record for its scope.",
-        review_required: "Evidence needs review. The record keeps its reviewed classification while the evidence is checked.",
-      }[item.id],
-    }))],
-    ...state.taxonomy.score_profiles.map(profile => scoreGroup(profile)),
-    ["Inference service types", state.taxonomy.inference_service_types],
-    ["Inference delivery modes", state.taxonomy.inference_delivery_modes], ["Inference model sources", state.taxonomy.inference_model_sources],
-    ["Inference API styles", state.taxonomy.inference_api_styles],
-    ["Trust property statuses", state.taxonomy.trust_property_statuses],
-    scoreGroup(state.taxonomy.inference_service_score_profile, "This profile evaluates the documented serving operation and its controls. Model quality, current price, and transient performance are outside its scope."),
-    ["Local runtime types", state.taxonomy.local_runtime_types],
-    ["Runtime accelerators", state.taxonomy.runtime_accelerators],
-    ["Runtime model formats", state.taxonomy.runtime_model_formats],
-    ["Runtime serving modes", state.taxonomy.runtime_serving_modes],
-    ["Runtime deployment surfaces", state.taxonomy.runtime_deployment_surfaces],
-    scoreGroup(state.taxonomy.local_runtime_score_profile, "This profile evaluates documented self-operated inference. Throughput, latency, and hardware cost are outside its scope."),
-    ["Model types", state.taxonomy.model_types],
-    ["Model modalities", state.taxonomy.model_modalities],
-    ["Model distribution modes", state.taxonomy.model_distribution_modes],
-    scoreGroup(state.taxonomy.model_score_profile, "This profile evaluates how you can obtain and deploy a release. Quality, benchmarks, price, performance, and safety rankings are outside its scope."),
-    ...flagGroups,
-    ["Specification types", state.taxonomy.specification_types],
-    ["Specification scopes", state.taxonomy.specification_scopes], ["Specification statuses", state.taxonomy.specification_statuses],
-    ["Pack types", state.taxonomy.pack_types], ["Pack hosts", state.taxonomy.pack_hosts],
-    ["Pack install mechanisms", state.taxonomy.pack_install_mechanisms],
-    ["Lab types", state.taxonomy.lab_types], ["Lab admission bases", state.taxonomy.lab_admission_bases],
-    ["Lab channels", state.taxonomy.lab_channel_kinds],
-    ["Robot forms", state.taxonomy.robot_form_factors], ["How a robot uses AI", state.taxonomy.robot_ai_bases], ["Robot availability", state.taxonomy.robot_availability],
-    ["Kinds of model a robot maker names", state.taxonomy.robot_model_kinds], ["Robot terms", state.taxonomy.robot_terms_kinds],
-    ["Licenses and terms", state.taxonomy.licenses]
-  ];
-  $("#taxonomy-content").innerHTML = groups.map(([name, items, extra = {}]) => `<section class="taxonomy-group"${extra.badgeFamily ? ` data-badge-family="${escapeHTML(extra.badgeFamily)}"` : ""}${extra.reviewedFlags ? " data-reviewed-flags" : ""}><h2>${escapeHTML(name)}</h2>${extra.lede ? `<p class="taxonomy-lede">${escapeHTML(extra.lede)}</p>` : ""}<div class="taxonomy-grid">${items.map(item => `<article class="taxonomy-item"${item.family ? ` data-family="${escapeHTML(item.family)}"` : ""}>${item.emblem || ""}<strong>${escapeHTML(item.name)}</strong>${item.definition || item.note ? `<p>${escapeHTML(item.definition || item.note)}</p>` : ""}</article>`).join("")}</div></section>`).join("");
+  return {
+    "Families and roles": [["System families", state.taxonomy.system_families], ...roleGroups],
+    "Symbols and badges": [
+      ["Collection symbols", AppCore.COLLECTIONS.map(entry => ({ name: entry.name, definition: entry.meaning, emblem: AppCore.collectionEmblem(entry), family: "type" })), { lede: "Navigation symbols identify collections. Card badges describe individual records; shared artwork does not imply the same record type." }],
+      ...badgeGroups,
+    ],
+    "Model licensing": [["Model artifact licensing", AppCore.modelLicenseCategories(state.taxonomy.source_models), { lede: "These labels describe reviewed release artifacts and mandatory terms, not training code or training data openness. Downloadable weights are a separate access fact. Imported records have reported licenses only." }]],
+    "System traits": [
+      ["AI relationship", state.taxonomy.agent_relations], ["Provider relationships", state.taxonomy.provider_relationships],
+      ["Model backends", state.taxonomy.model_backends], ["Architecture", state.taxonomy.architectures],
+      ["Retrieval modes", state.taxonomy.retrieval_modes], ["Capture modes", state.taxonomy.capture_modes],
+      ["Memory lifecycle", state.taxonomy.memory_lifecycle], ["Agent interfaces", state.taxonomy.agent_interfaces],
+      ["Execution boundaries", state.taxonomy.execution_boundaries], ["Agent capabilities", state.taxonomy.agent_capabilities],
+      ["Deployment modes", state.taxonomy.deployment_modes],
+      ["Memory concepts", [
+        { name: "External agent memory", definition: "A separate library or service persists memory outside the agent runtime. Another agent can reuse that store if it has compatible access and the data has been retained." },
+        { name: "Ambient capture", definition: "Passive collection of activity such as screenshots, audio, active apps, window titles, or events. The record’s privacy and data controls describe what the system captures, keeps, and lets users change." },
+        { name: "Vector retrieval", definition: "Search by similarity between embeddings. Note-taking tools, retrieval-augmented apps, memory services, and agents can all use this technique." },
+      ]],
+    ],
+    "Review standards": [
+      ["Project statuses", state.taxonomy.project_statuses],
+      ["Provenance levels", state.taxonomy.provenance_levels], ["Research confidence", state.taxonomy.research_confidence_levels],
+      ["Source models", state.taxonomy.source_models, { lede: "This classification describes the software and terms within the reviewed product boundary. For model releases, see Model artifact licensing." }],
+      ["License review statuses", state.taxonomy.license_review_statuses.map(item => ({
+        ...item,
+        definition: {
+          verified: "Reviewed evidence supports the recorded license.",
+          declared: "At least one material model license rests on the publisher’s declaration. Check the record for its scope.",
+          review_required: "Evidence needs review. The record keeps its reviewed classification while the evidence is checked.",
+        }[item.id],
+      }))],
+    ],
+    "System scores": state.taxonomy.score_profiles.map(profile => scoreGroup(profile)),
+    "Inference services": [
+      ["Inference service types", state.taxonomy.inference_service_types],
+      ["Inference delivery modes", state.taxonomy.inference_delivery_modes], ["Inference model sources", state.taxonomy.inference_model_sources],
+      ["Inference API styles", state.taxonomy.inference_api_styles],
+      ["Trust property statuses", state.taxonomy.trust_property_statuses],
+      scoreGroup(state.taxonomy.inference_service_score_profile, "This profile evaluates the documented serving operation and its controls. Model quality, current price, and transient performance are outside its scope."),
+    ],
+    "Local runtimes": [
+      ["Local runtime types", state.taxonomy.local_runtime_types],
+      ["Runtime accelerators", state.taxonomy.runtime_accelerators],
+      ["Runtime model formats", state.taxonomy.runtime_model_formats],
+      ["Runtime serving modes", state.taxonomy.runtime_serving_modes],
+      ["Runtime deployment surfaces", state.taxonomy.runtime_deployment_surfaces],
+      scoreGroup(state.taxonomy.local_runtime_score_profile, "This profile evaluates documented self-operated inference. Throughput, latency, and hardware cost are outside its scope."),
+    ],
+    "Models": [
+      ["Model types", state.taxonomy.model_types],
+      ["Model modalities", state.taxonomy.model_modalities],
+      ["Model distribution modes", state.taxonomy.model_distribution_modes],
+      scoreGroup(state.taxonomy.model_score_profile, "This profile evaluates how you can obtain and deploy a release. Quality, benchmarks, price, performance, and safety rankings are outside its scope."),
+    ],
+    "Risk statements": flagGroups,
+    "Specifications": [
+      ["Specification types", state.taxonomy.specification_types],
+      ["Specification scopes", state.taxonomy.specification_scopes], ["Specification statuses", state.taxonomy.specification_statuses],
+    ],
+    "Agent packs": [
+      ["Pack types", state.taxonomy.pack_types], ["Pack hosts", state.taxonomy.pack_hosts],
+      ["Pack install mechanisms", state.taxonomy.pack_install_mechanisms],
+    ],
+    "Labs": [
+      ["Lab types", state.taxonomy.lab_types], ["Lab admission bases", state.taxonomy.lab_admission_bases],
+      ["Lab channels", state.taxonomy.lab_channel_kinds],
+    ],
+    "Robots": [
+      ["Robot forms", state.taxonomy.robot_form_factors], ["How a robot uses AI", state.taxonomy.robot_ai_bases], ["Robot availability", state.taxonomy.robot_availability],
+      ["Kinds of model a robot maker names", state.taxonomy.robot_model_kinds], ["Robot terms", state.taxonomy.robot_terms_kinds],
+    ],
+    "Licenses and terms": [["Licenses and terms", state.taxonomy.licenses]],
+  };
+}
+
+function taxonomyItem(item) {
+  const definition = item.definition || item.note;
+  return `<article class="taxonomy-item"${item.family ? ` data-family="${escapeHTML(item.family)}"` : ""}>
+    <div>${item.emblem || ""}<strong>${escapeHTML(item.name)}</strong></div>
+    ${definition ? `<p>${escapeHTML(definition)}</p>` : ""}
+  </article>`;
+}
+
+function taxonomyGroup([name, items, extra = {}]) {
+  const family = extra.badgeFamily ? ` data-badge-family="${escapeHTML(extra.badgeFamily)}"` : "";
+  return `<section class="taxonomy-group"${family}${extra.reviewedFlags ? " data-reviewed-flags" : ""}>
+    <h2>${escapeHTML(name)}</h2>
+    ${extra.lede ? `<p class="taxonomy-lede">${escapeHTML(extra.lede)}</p>` : ""}
+    <div class="taxonomy-grid">${items.map(taxonomyItem).join("")}</div>
+  </section>`;
+}
+
+// Keep the entire glossary available to browser Find on first open. Topic and
+// text filters are local to this view and never reuse the Directory query.
+function renderTaxonomy() {
+  const topics = taxonomyTopics();
+  const input = $("#taxonomy-search");
+  const picker = $("#taxonomy-topic");
+  const rail = $("#taxonomy-topics");
+  const reset = $("#taxonomy-reset");
+  const names = ["", ...Object.keys(topics)];
+  picker.innerHTML = names.map(name => `<option value="${escapeHTML(name)}"></option>`).join("");
+  rail.innerHTML = names.map(name => `<button type="button" value="${escapeHTML(name)}" aria-controls="taxonomy-content">${escapeHTML(name || "All topics")} <span></span></button>`).join("");
+  $("#taxonomy-content").innerHTML = Object.entries(topics).map(([name, groups]) =>
+    `<div data-topic="${escapeHTML(name)}">${groups.map(taxonomyGroup).join("")}</div>`
+  ).join("");
+
+  // Cache searchable text once, including the group for queries such as
+  // “runtime accelerators”. Keep the original headings, emblems and order.
+  const groups = $$("#taxonomy-content .taxonomy-group").map(group => {
+    const topic = group.parentElement.dataset.topic;
+    const heading = $("h2", group).textContent;
+    const rows = $$(".taxonomy-item", group).map(row => ({
+      row, text: AppCore.comparableText(`${heading} ${row.textContent}`),
+    }));
+    return { group, topic, rows };
+  });
+  const buttons = $$("button", rail);
+  function filter() {
+    const query = input.value.trim();
+    const words = (AppCore.comparableText(query) || query).split(" ");
+    const counts = new Map(names.map(name => [name, 0]));
+    for (const { group, topic, rows } of groups) {
+      let count = 0;
+      for (const { row, text } of rows) {
+        row.hidden = !words.every(word => text.includes(word));
+        if (!row.hidden) count++;
+      }
+      group.hidden = !count || (picker.value !== "" && picker.value !== topic);
+      counts.set(topic, counts.get(topic) + count);
+      counts.set("", counts.get("") + count);
+    }
+    buttons.forEach((button, i) => {
+      const count = counts.get(button.value);
+      button.setAttribute("aria-pressed", String(button.value === picker.value));
+      $("span", button).textContent = count;
+      picker.options[i].textContent = `${button.value || "All topics"} (${count})`;
+    });
+    const visible = counts.get(picker.value);
+    reset.hidden = !query && !picker.value;
+    $("#taxonomy-status").textContent = reset.hidden ? "" : visible
+      ? `${visible} ${visible === 1 ? "definition" : "definitions"}`
+      : counts.get("") ? "No matches in this topic. Try All topics." : "No matching definitions.";
+  }
+  function update() {
+    filter();
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  input.placeholder = `Search ${groups.reduce((sum, group) => sum + group.rows.length, 0)} terms and definitions`;
+  input.addEventListener("input", update);
+  picker.addEventListener("change", update);
+  for (const button of buttons) button.addEventListener("click", () => {
+    picker.value = button.value;
+    update();
+  });
+  function clearFilters() {
+    input.value = "";
+    picker.value = "";
+    update();
+  }
+  reset.addEventListener("click", () => {
+    clearFilters();
+    input.focus({ preventScroll: true });
+  });
+  // Contextual help always opens the full glossary, even after an earlier
+  // search. The regular Concepts menu item keeps the reader's filters.
+  for (const link of $$('#badge-legend-more, [data-open-tab="taxonomy"]')) {
+    link.addEventListener("click", clearFilters);
+  }
+  filter();
 }
 
 // Every record dialog is the same frame — find the record, paint one content
@@ -5028,7 +5256,8 @@ async function copyRecordLink(button) {
 const scoreCell = value => Number.isFinite(value) ? { score: value } : null;
 // The same for a list a detail file carries: absent and empty both become "—",
 // so a degraded table reads consistently rather than mixing blanks and dashes.
-const listCell = values => (values || []).join(" • ") || null;
+const listCell = values => values?.length ? values : null;
+const comparisonLicenses = item => listCell(item.licenses.map(value => `${value} — ${licenseName(value)}`));
 
 function trustComparisonCell(service, name) {
   // Detail not loaded yet (or never arrived) is unknown, not "not examined" —
@@ -5041,9 +5270,14 @@ function trustComparisonCell(service, name) {
 }
 
 // Preserve the hover note and let touch and keyboard users read it in place.
-// Narrow screens repeat the column name when more than two records wrap.
-function comparisonCell(value, record) {
+// Stacked text repeats the choice visually. Its accessible name already comes
+// from the column header, and the extra label never enters the difference test.
+function comparisonCell(value, record, narrative) {
   const attrs = `role="cell" data-choice="${escapeHTML(record.name)}"`;
+  if (narrative) {
+    const name = `<strong class="comparison-choice" aria-hidden="true">${cardMark(record, state.comparison.kind)}${escapeHTML(record.name)}</strong>`;
+    return `<td ${attrs}>${name}${Array.isArray(value) ? detailList(value) : detailText(value)}</td>`;
+  }
   if (value?.score != null) {
     return `<td ${attrs} class="comparison-score">${escapeHTML(value.score)}<small> / 10</small><span aria-hidden="true" style="--score: ${value.score * 10}%"></span></td>`;
   }
@@ -5055,17 +5289,18 @@ function comparisonCell(value, record) {
 
 function comparisonDimensions(profile, records) {
   return profile.dimensions.map(({ id, weight }) => [
-    label(id), records.map(item => scoreCell(item.score[id])), weight,
+    label(id), records.map(item => scoreCell(item.score[id])), { weight },
   ]);
 }
 
-function comparisonRow([name, values, weight], records) {
+function comparisonRow([name, values, { weight, narrative } = {}], records) {
   // Trust notes include their dated evidence. Equal statuses with different
   // notes must still let the reader examine each operator's documentation.
   const same = new Set(values.map(value => JSON.stringify(value))).size === 1;
   const percentage = weight == null ? "" : ` <small><span>· </span>${Math.round(weight * 100)}%</small>`;
-  const cells = values.map((value, index) => comparisonCell(value, records[index])).join("");
-  return `<tr role="row"${same ? ' class="same-factor"' : ""}><th scope="row" role="rowheader">${escapeHTML(name)}${percentage}</th>${cells}</tr>`;
+  const cells = values.map((value, index) => comparisonCell(value, records[index], narrative)).join("");
+  const classes = [same && "same-factor", narrative && "comparison-detail"].filter(Boolean).join(" ");
+  return `<tr role="row" class="${classes}"><th scope="row" role="rowheader">${escapeHTML(name)}${percentage}</th>${cells}</tr>`;
 }
 
 function comparisonTable(records, rows) {
@@ -5119,6 +5354,7 @@ function openComparison() {
     comparisonDetailAwaited.add(selection);
   }
   clearComparisonPending();
+  const narrative = (name, read) => [name, records.map(read), { narrative: true }];
   let profile;
   let rows;
   let eyebrow;
@@ -5133,11 +5369,11 @@ function openComparison() {
       ["Local-first", records.map(item => item.local_first ? "Yes" : "No")],
       ["Primary role", records.map(item => roleName(item.primary_role))],
       ...comparisonDimensions(profile, records),
-      ["Licenses / terms", records.map(item => item.licenses.map(value => `${value} — ${licenseName(value)}`).join(" · "))],
+      narrative("Licenses / terms", comparisonLicenses),
       ["Deployment", records.map(item => item.deployment.map(value => taxonomyName("deployment_modes", value)).join(" · "))],
       ["Architecture", records.map(item => item.architectures.map(architectureName).join(" · "))],
-      ["Strengths", records.map(item => listCell(item.strengths))],
-      ["Watchouts", records.map(item => listCell(item.weaknesses))],
+      narrative("Strengths", item => listCell(item.strengths)),
+      narrative("Watchouts", item => listCell(item.weaknesses)),
       ["Editorially verified", records.map(item => item.verified_at)],
     ];
   } else if (state.comparison.kind === "model") {
@@ -5159,10 +5395,10 @@ function openComparison() {
         if (!limits) return null;
         return limits.context == null ? "Not reported" : Intl.NumberFormat("en").format(limits.context);
       })],
-      ["Artifact licensing", records.map(item => footerFacts(modelLicenseName(item.source_model), declaredLicenseLabel(item)))],
-      ["Licenses", records.map(item => item.licenses.map(value => `${value} — ${licenseName(value)}`).join(" · "))],
-      ["Strengths", records.map(item => listCell(item.strengths))],
-      ["Tradeoffs", records.map(item => listCell(item.tradeoffs))],
+      narrative("Artifact licensing", item => footerFacts(modelLicenseName(item.source_model), declaredLicenseLabel(item))),
+      narrative("Licenses", comparisonLicenses),
+      narrative("Strengths", item => listCell(item.strengths)),
+      narrative("Tradeoffs", item => listCell(item.tradeoffs)),
       ["Editorially verified", records.map(item => item.verified_at)],
     ];
   } else if (state.comparison.kind === "runtime") {
@@ -5180,11 +5416,11 @@ function openComparison() {
       ["API styles", records.map(item => item.api_styles.map(value => taxonomyName("inference_api_styles", value)).join(" · "))],
       ["Deployment", records.map(item => item.deployment_surfaces.map(value => taxonomyName("runtime_deployment_surfaces", value)).join(" · "))],
       ["Source model", records.map(item => sourceModelName(item.source_model))],
-      ["Licenses", records.map(item => item.licenses.map(value => `${value} — ${licenseName(value)}`).join(" · "))],
-      ["Hardware requirements", records.map(item => item.hardware_requirements)],
-      ["Model management", records.map(item => item.model_management)],
-      ["Strengths", records.map(item => listCell(item.strengths))],
-      ["Tradeoffs", records.map(item => listCell(item.tradeoffs))],
+      narrative("Licenses", comparisonLicenses),
+      narrative("Hardware requirements", item => item.hardware_requirements),
+      narrative("Model management", item => item.model_management),
+      narrative("Strengths", item => listCell(item.strengths)),
+      narrative("Tradeoffs", item => listCell(item.tradeoffs)),
       ["Editorially verified", records.map(item => item.verified_at)],
     ];
   } else {
@@ -5199,16 +5435,16 @@ function openComparison() {
       ["Delivery", records.map(item => item.delivery_modes.map(value => taxonomyName("inference_delivery_modes", value)).join(" · "))],
       ["Model sources", records.map(item => item.model_sources.map(value => taxonomyName("inference_model_sources", value)).join(" · "))],
       ["API styles", records.map(item => item.api_styles.map(value => taxonomyName("inference_api_styles", value)).join(" · "))],
-      ["Regional controls", records.map(item => item.regional_controls)],
-      ["Retention controls", records.map(item => item.retention_controls)],
-      ["Routing", records.map(item => item.routing)],
-      ["Customization", records.map(item => item.customization)],
+      narrative("Regional controls", item => item.regional_controls),
+      narrative("Retention controls", item => item.retention_controls),
+      narrative("Routing", item => item.routing),
+      narrative("Customization", item => item.customization),
       ...TRUST_PROPERTY_ORDER.map(name => [
         `${TRUST_PROPERTY_LABELS[name]} · trust record, unscored`,
         records.map(item => trustComparisonCell(item, name)),
       ]),
-      ["Strengths", records.map(item => listCell(item.strengths))],
-      ["Tradeoffs", records.map(item => listCell(item.tradeoffs))],
+      narrative("Strengths", item => listCell(item.strengths)),
+      narrative("Tradeoffs", item => listCell(item.tradeoffs)),
       ["Editorially verified", records.map(item => item.verified_at)],
     ];
   }
@@ -5611,9 +5847,10 @@ function bindEvents() {
     chooseFilter(chip.dataset.chipKey, AppCore.SCOPE_URL_PARAMS[state.directoryCollection][chip.dataset.chipKey] ?? "");
     $(RESULT_VIEWS[state.directoryCollection].count).focus();
   });
-  $("#clear-filters").addEventListener("click", () => {
+  clearResults.addEventListener("click", () => {
+    const fromEmpty = clearResults.closest(".empty-actions");
     resetCollection(state.directoryCollection);
-    $(RESULT_VIEWS[state.directoryCollection].count).focus();
+    (fromEmpty ? $("#results-search") : $(RESULT_VIEWS[state.directoryCollection].count)).focus();
   });
   // An expanded group can start at the very bottom of the rail. Bring its
   // options into view without scrolling the results or hiding the summary.
