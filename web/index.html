@@ -282,21 +282,36 @@
           <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="?view=taxonomy">Classification definitions</a></p>
         </details>
         <section id="runtime-features" class="runtime-features" aria-labelledby="runtime-matrix-title">
-          <div class="explore-section-heading">
-            <p class="eyebrow">Explore the data · Local runtimes</p>
+          <div class="explore-section-heading runtime-heading">
             <h2 id="runtime-matrix-title" tabindex="-1">What runs on your hardware?</h2>
-            <p>Explore documented accelerators, model formats, and API styles. Open a runtime for its hardware requirements, build-specific limits, and evidence.</p>
-            <p id="runtime-matrix-date" class="explore-data-note"></p>
+            <span id="runtime-matrix-date" class="explore-data-note"></span>
           </div>
           <div class="runtime-matrix-controls">
-            <label><span>Accelerator</span><select id="matrix-accelerator"><option value="">All accelerators</option></select></label>
-            <label><span>Model format</span><select id="matrix-format"><option value="">All formats</option></select></label>
-            <label><span>Show columns</span><select id="matrix-columns"><option value="accelerators">Hardware</option><option value="model_formats">Model formats</option><option value="api_styles">API styles</option></select></label>
-            <button id="matrix-reset" type="button" class="ghost-button">Reset matrix</button>
+            <label><span>Show columns</span><select id="matrix-columns" aria-label="Show columns"><option value="accelerators">Hardware</option><option value="model_formats">Model formats</option><option value="api_styles">API styles</option></select></label>
+            <button id="matrix-filters" class="ghost-button" type="button" aria-expanded="false" aria-controls="matrix-options">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h5m4 0h9M1 15h10m4 0h4"></path><circle cx="8" cy="5" r="2.2"></circle><circle cx="13" cy="15" r="2.2"></circle></svg>
+              Filters <span></span>
+            </button>
+            <button id="matrix-view" type="button" class="ghost-button" aria-controls="runtime-matrix-content" aria-pressed="false">
+              Matrix <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"></rect><path d="M2 7h16M2 13h16M8 2v16"></path></svg>
+            </button>
+            <div id="matrix-options">
+              <label><span>Accelerator</span><select id="matrix-accelerator"><option value="">All accelerators</option></select></label>
+              <label><span>Model format</span><select id="matrix-format"><option value="">All formats</option></select></label>
+              <button id="matrix-reset" type="button" class="ghost-button" aria-label="Reset matrix">Reset</button>
+            </div>
           </div>
-          <p id="runtime-matrix-count" aria-live="polite"></p>
-          <p id="runtime-matrix-note" class="runtime-matrix-note">● Recorded in the review · — Not recorded. Features can depend on the build, backend, and model; a row does not guarantee every combination works together. API compatibility does not imply full endpoint parity.</p>
-          <p class="runtime-scroll-hint">Scroll the table horizontally to see every column.</p>
+          <div class="runtime-matrix-summary">
+            <strong id="runtime-matrix-count" aria-live="polite"></strong>
+            <span class="runtime-matrix-key"><b>●</b> Recorded &nbsp; — &nbsp; Not recorded</span>
+            <button type="button" aria-expanded="false" aria-controls="runtime-matrix-note">About these results</button>
+          </div>
+          <div id="runtime-matrix-note" hidden>
+            <p class="explore-compact"></p>
+            <p>Explore documented accelerators, model formats, and API styles. Open a runtime for its hardware requirements, build-specific limits, and evidence.</p>
+            <p>Features can depend on the build, backend, and model. A row does not guarantee every combination works together. API compatibility does not imply full endpoint parity. A missing entry means the feature was not recorded in the review.</p>
+          </div>
+          <p id="runtime-scroll-hint" class="runtime-scroll-hint" hidden>Scroll the table horizontally to see every column.</p>
           <div id="runtime-matrix-content"></div>
           <p><a id="runtime-matrix-browse" href="?collection=runtimes&amp;sort=name">Browse these runtimes in the catalog →</a></p>
           <p><a href="local-runtimes.json">Reviewed runtime data (JSON)</a></p>
@@ -352,18 +367,36 @@
     </section>
 
     <section id="taxonomy" class="view" aria-labelledby="taxonomy-title">
-      <div class="section-heading">
+      <div class="taxonomy-heading">
         <h1 id="taxonomy-title" tabindex="-1">Catalog concepts</h1>
-        <p>Each system has one family and one primary role. Independent traits describe facts such as deployment, provider support, and where the system keeps its working content. Other collections use their own classifications.</p>
-        <p>Compare scores only within one profile. Specifications, packs, labs, robots, and imported models.dev records are unscored.</p>
-        <p><a href="taxonomy.json">Complete taxonomy (JSON)</a></p>
+        <a href="taxonomy.json" aria-label="Complete taxonomy (JSON)"><span>Complete taxonomy (</span>JSON<span>)</span></a>
       </div>
-      <div id="taxonomy-content" class="taxonomy-content"></div>
-      <section class="definitions">
-        <article><h2>External agent memory</h2><p>A separate library or service persists memory outside the agent runtime. Another agent can reuse that store if it has compatible access and the data has been retained.</p></article>
-        <article><h2>Ambient capture</h2><p>Passive collection of activity such as screenshots, audio, active apps, window titles, or events. The record’s privacy and data controls describe what the system captures, keeps, and lets users change.</p></article>
-        <article><h2>Vector retrieval</h2><p>Search by similarity between embeddings. Note-taking tools, retrieval-augmented apps, memory services, and agents can all use this technique.</p></article>
-      </section>
+      <div class="taxonomy-tools">
+        <label class="taxonomy-search">
+          <span class="visually-hidden">Search terms and definitions</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+          <input id="taxonomy-search" type="search" autocomplete="off" aria-controls="taxonomy-content">
+        </label>
+        <label class="taxonomy-picker">Topic <select id="taxonomy-topic" aria-controls="taxonomy-content"></select></label>
+      </div>
+      <div class="taxonomy-layout">
+        <aside class="taxonomy-index" aria-label="Filter concepts by topic">
+          <div class="eyebrow">Topics</div>
+          <div id="taxonomy-topics"></div>
+        </aside>
+        <div>
+          <details class="taxonomy-intro">
+            <summary>How to read the catalog</summary>
+            <p>Each system has one family and one primary role. Independent traits describe facts such as deployment, provider support, and where the system keeps its working content. Other collections use their own classifications.</p>
+            <p>Compare scores only within one profile. Specifications, packs, labs, robots, and imported models.dev records are unscored.</p>
+          </details>
+          <div class="taxonomy-results">
+            <span id="taxonomy-status" role="status"></span>
+            <button class="link-button" type="button" id="taxonomy-reset" hidden>Clear filters</button>
+          </div>
+          <div id="taxonomy-content" class="taxonomy-content"></div>
+        </div>
+      </div>
     </section>
 
     <section id="api" class="view" aria-labelledby="api-title">
