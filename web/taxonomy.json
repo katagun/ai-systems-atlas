@@ -1134,6 +1134,10 @@
       "definition": "Headquartered in Australia (ISO 3166-1 AU)."
     },
     {
+      "id": "az",
+      "name": "Azerbaijan"
+    },
+    {
       "id": "bd",
       "name": "Bangladesh"
     },
@@ -1199,6 +1203,10 @@
       "name": "Ghana"
     },
     {
+      "id": "gr",
+      "name": "Greece"
+    },
+    {
       "id": "in",
       "name": "India",
       "definition": "Headquartered in India (ISO 3166-1 IN)."
@@ -1259,6 +1267,10 @@
       "definition": "Headquartered in Poland (ISO 3166-1 PL)."
     },
     {
+      "id": "qa",
+      "name": "Qatar"
+    },
+    {
       "id": "ro",
       "name": "Romania",
       "definition": "Headquartered in Romania (ISO 3166-1 RO)."
@@ -1267,6 +1279,10 @@
       "id": "sa",
       "name": "Saudi Arabia",
       "definition": "Headquartered in Saudi Arabia (ISO 3166-1 SA)."
+    },
+    {
+      "id": "sn",
+      "name": "Senegal"
     },
     {
       "id": "sg",
@@ -1303,6 +1319,10 @@
       "id": "ch",
       "name": "Switzerland",
       "definition": "Headquartered in Switzerland (ISO 3166-1 CH)."
+    },
+    {
+      "id": "tw",
+      "name": "Taiwan"
     },
     {
       "id": "th",
@@ -2987,6 +3007,26 @@
       "id": "LicenseRef-Copuchat-Data-Consent",
       "name": "Copuchat Research Data Consent",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-AyurParam2-Use",
+      "name": "AyurParam2 Research Preview Use Conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-BharatGen-Playground",
+      "name": "BharatGen Playground Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-VISWAM-Hindi-Voice-Use",
+      "name": "VISWAM.ai Hindi Voice Use Conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-OpenFormosa-AUP",
+      "name": "OpenFormosa Acceptable Use Policy and Access Terms",
+      "kind": "restricted"
     }
   ],
   "source_models": [

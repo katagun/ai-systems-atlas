@@ -14005,6 +14005,1021 @@
       ],
       "display_order": 2460,
       "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-adalat-ai",
+      "name": "Adalat AI",
+      "url": "https://www.adalat.ai/",
+      "description": "Adalat AI builds speech recognition and language tools for courts and publishes general dictation models for Indian languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Adalat AI is a nonprofit headquartered in New Delhi. Its public Koyal checkpoints support general dictation. The team uses a separate system for legal dictation in court.",
+      "catalog_names": [
+        "Adalat AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/adalat-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/adalat-ai-tech"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Court products",
+          "url": "https://www.adalat.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Team and mission",
+          "url": "https://www.adalat.ai/about-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit status",
+          "url": "https://www.adalat.ai/careers/head-of-speech-technology",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.linkedin.com/company/adalat-in/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Organization location",
+          "url": "https://github.com/adalat-ai-tech",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher profile",
+          "url": "https://huggingface.co/adalat-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Koyal launch",
+          "url": "https://www.adalat.ai/blog/tech/koyal-model-release",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Public demo scope",
+          "url": "https://huggingface.co/spaces/adalat-ai/Koyal-browser-demo/raw/main/README.md",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2470,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-bharatgen",
+      "name": "BharatGen",
+      "url": "https://bharatgen.com/about/",
+      "description": "BharatGen develops language, document and speech models for Indian languages with a consortium of academic institutions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "BharatGen Technology Foundation is a Section 8 nonprofit based at IIT Bombay in Mumbai. The foundation publishes its checkpoints as bharatgenai. Indian government programmes support the consortium.",
+      "catalog_names": [
+        "BharatGen"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://bharatgen.com/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://bharatgen.com/press-releases/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/bharatgenai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Foundation and consortium",
+          "url": "https://bharatgen.com/about/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Mumbai office",
+          "url": "https://bharatgen.com/contact/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and address",
+          "url": "https://bharatgen.com/terms-of-service/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://bharatgen.com/models/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Newsroom",
+          "url": "https://bharatgen.com/press-releases/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Weight releases",
+          "url": "https://huggingface.co/bharatgenai",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2480,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-castorini",
+      "name": "Castorini",
+      "url": "https://github.com/castorini",
+      "description": "Castorini is a University of Waterloo research group that develops search tools, language models and passage rerankers. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ca",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Jimmy Lin’s group at the University of Waterloo uses Castorini for both its code organization and its model releases. The group lists Waterloo, Ontario, Canada as its location.",
+      "catalog_names": [
+        "Castorini"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/castorini"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/castorini"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and location",
+          "url": "https://github.com/castorini",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Group affiliation",
+          "url": "https://github.com/castorini/onboarding",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University address",
+          "url": "https://uwaterloo.ca/about/contact-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Published models",
+          "url": "https://huggingface.co/castorini",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2490,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Waterloo"
+    },
+    {
+      "id": "lab-ilsp",
+      "name": "Institute for Language and Speech Processing",
+      "url": "https://www.ilsp.gr/en/",
+      "description": "The Institute for Language and Speech Processing develops Greek language technologies, including models for transcribing Cypriot Greek. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "gr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "ILSP is an institute of Athena Research Center in Greece. Its Athens and Xanthi sites belong to the same institute, which publishes the speech checkpoints under the ilsp name.",
+      "catalog_names": [
+        "Institute for Language and Speech Processing"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ilsp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Institute profile, affiliation and contact addresses",
+          "url": "https://www.ilsp.gr/en/profile/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "ILSP research and news",
+          "url": "https://www.ilsp.gr/en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language models and publisher identity",
+          "url": "https://huggingface.co/ilsp",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2500,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Athena Research Center"
+    },
+    {
+      "id": "lab-localdoc",
+      "name": "LocalDoc",
+      "url": "https://huggingface.co/LocalDoc",
+      "description": "LocalDoc builds language models, speech recognition systems and spelling tools for Azerbaijani. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "az",
+      "admission_basis": "reviewed_release",
+      "organization_note": "LocalDoc identifies itself as a company based in Azerbaijan. Its research team publishes the models and the Azerbaijani datasets used to develop them through the LocalDoc account.",
+      "catalog_names": [
+        "LocalDoc"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/LocalDoc"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company location, research and model catalog",
+          "url": "https://huggingface.co/LocalDoc",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Azerbaijani language projects",
+          "url": "https://github.com/LocalDoc-Azerbaijan",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2510,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-korea-university-nlpai",
+      "name": "NLP&AI Lab",
+      "url": "https://nlp.korea.ac.kr/",
+      "description": "Korea University’s NLP&AI Lab builds models for text retrieval, language understanding and selecting evidence for question answering. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab gives its address on Korea University’s Seoul campus. Its nlpai-lab account links the university lab site and distributes the KURE and LEAN model families.",
+      "catalog_names": [
+        "NLP&AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/nlpai-lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab identity and Seoul address",
+          "url": "https://nlp.korea.ac.kr/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research areas",
+          "url": "https://nlp.korea.ac.kr/research-2/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University model publisher",
+          "url": "https://huggingface.co/nlpai-lab",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "LEAN checkpoints and training",
+          "url": "https://github.com/dltmddbs100/LEAN",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2520,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Korea University"
+    },
+    {
+      "id": "lab-openformosa",
+      "name": "OpenFormosa",
+      "url": "https://openformosa.com/",
+      "description": "OpenFormosa develops language, speech and document recognition models for Taiwan and publishes tools for running them locally. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "tw",
+      "admission_basis": "reviewed_release",
+      "organization_note": "OpenFormosa describes itself as an unincorporated research community in Taiwan. It credits Taipei-1 and two National Taiwan University labs for support and publishes weights and software under its own name.",
+      "catalog_names": [
+        "OpenFormosa"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/OpenFormosa"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/OpenFormosa"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://openformosa.com/models/"
+        },
+        {
+          "kind": "news",
+          "url": "https://openformosa.com/blog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Project and research areas",
+          "url": "https://openformosa.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Community governance",
+          "url": "https://openformosa.com/community/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Taiwan location and research partners",
+          "url": "https://github.com/OpenFormosa",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/OpenFormosa",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model families",
+          "url": "https://openformosa.com/models/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release articles",
+          "url": "https://openformosa.com/blog/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Access policy",
+          "url": "https://openformosa.com/acceptable-use/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2530,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-openmoss",
+      "name": "OpenMOSS",
+      "url": "https://openmoss.ai/",
+      "description": "OpenMOSS trains language and multimodal models and studies how agents can use software tools to interact with robots. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The team describes itself as a research group at Shanghai Innovation Institute, formed with Fudan University’s NLP Lab and MOSS-AI. Both listed sites are in Shanghai. It publishes models under OpenMOSS-Team.",
+      "catalog_names": [
+        "OpenMOSS"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/OpenMOSS-Team"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/OpenMOSS"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research partners and Shanghai addresses",
+          "url": "https://openmoss.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Group affiliation and country",
+          "url": "https://github.com/OpenMOSS",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/OpenMOSS-Team",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "OpenETA family",
+          "url": "https://huggingface.co/collections/OpenMOSS-Team/openeta",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Reinforcement learning report",
+          "url": "https://openmoss.ai/OpenETA-RL/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2540,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Shanghai Innovation Institute"
+    },
+    {
+      "id": "lab-parakeet-inc",
+      "name": "Parakeet Inc.",
+      "url": "https://parakeet-inc.com/",
+      "description": "Parakeet develops Japanese speech recognition and voice synthesis models and integrates them into transcription and voice conversion software. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Parakeet Inc. lists its headquarters in Hirono, Fukushima, and a separate Tokyo office. The company publishes its speech models and the Parapper transcription app under the Parakeet-Inc name.",
+      "catalog_names": [
+        "Parakeet Inc."
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Parakeet-Inc"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Parakeet-Inc"
+        },
+        {
+          "kind": "news",
+          "url": "https://parakeet-inc.com/news"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and headquarters",
+          "url": "https://parakeet-inc.com/company",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Speech products",
+          "url": "https://parakeet-inc.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/Parakeet-Inc",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Software publisher",
+          "url": "https://github.com/Parakeet-Inc",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company announcements",
+          "url": "https://parakeet-inc.com/news",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model roles in Parapper",
+          "url": "https://github.com/Parakeet-Inc/Parapper-ASR",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2550,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-pleias",
+      "name": "Pleias",
+      "url": "https://pleias.ai/",
+      "description": "Pleias develops language models and tools to prepare training data. Its Synth-Ethics models let researchers select a moral framework for an answer. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Pleias is a French SAS with a registered office in Paris. It publishes weights as PleIAs and uses Synth to generate training data.",
+      "catalog_names": [
+        "Pleias"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/PleIAs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Products and research team",
+          "url": "https://pleias.ai/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Registered office and legal form",
+          "url": "https://pleias.ai/legal-mentions",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher identity and models",
+          "url": "https://huggingface.co/PleIAs",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Synth-Ethics research",
+          "url": "https://pleias.ai/blog/synth-ethics-one-moral-question",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2560,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-polyai",
+      "name": "PolyAI",
+      "url": "https://poly.ai/",
+      "description": "PolyAI develops voice agents and publishes audio decision models that can answer questions during a call. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "admission_basis": "reviewed_release",
+      "organization_note": "PolyAI Limited operates the website and publishes the Dialog-DCN-1 checkpoints. The company identifies London as its headquarters and PolyAI Technologies Inc. as an affiliate involved in service operations.",
+      "catalog_names": [
+        "PolyAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/PolyAI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/PolyAI-LDN"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Voice agent platform",
+          "url": "https://poly.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and origin",
+          "url": "https://poly.ai/blog/sscl-partners-with-polyai-to-empower-next-generation-customer-experience",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company and service affiliate",
+          "url": "https://poly.ai/privacy-policy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/PolyAI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Developer repositories",
+          "url": "https://github.com/PolyAI-LDN",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Audio decision research",
+          "url": "https://poly.ai/dialog-dcn-1",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2570,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-proxecto-nos",
+      "name": "Proxecto Nós",
+      "url": "https://nos.gal/en",
+      "description": "Proxecto Nós develops speech and text models for Galician, including translation between Galician and English or Spanish. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "es",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Xunta de Galicia entrusted the project to the Universidade de Santiago de Compostela in Spain. Its Instituto da Lingua Galega and CiTIUS carry out the work and publish weights under the shared project name.",
+      "catalog_names": [
+        "Proxecto Nós"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/proxectonos"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Project remit and research groups",
+          "url": "https://nos.gal/en/proxecto-nos/about-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University affiliation and Spanish address",
+          "url": "https://nos.gal/gl/proxecto-nos/aviso-legal",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Proxecto Nós model releases",
+          "url": "https://huggingface.co/proxectonos",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2580,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-qcri",
+      "name": "Qatar Computing Research Institute",
+      "url": "https://www.hbku.edu.qa/en/qcri",
+      "description": "Qatar Computing Research Institute develops Arabic and multilingual models for language analysis, speech and related computing research. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "qa",
+      "admission_basis": "reviewed_release",
+      "organization_note": "QCRI is a national research institute at Hamad Bin Khalifa University in Doha. Its model account publishes ProBel-MTL alongside the institute’s datasets and benchmarks.",
+      "catalog_names": [
+        "Qatar Computing Research Institute"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/QCRI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University institute profile",
+          "url": "https://www.hbku.edu.qa/en/qcri",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Doha contact address",
+          "url": "https://www.hbku.edu.qa/en/qcri/contact-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Institute identity and model publisher",
+          "url": "https://huggingface.co/QCRI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2590,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Hamad Bin Khalifa University"
+    },
+    {
+      "id": "lab-soynade-research",
+      "name": "Soynade Research",
+      "url": "https://soynade.ai/company",
+      "description": "Soynade Research builds speech recognition, translation and language models for West African languages including Wolof and Bambara. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "sn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company identifies itself as SOYNADE RESEARCH SARL in Dakar, Senegal. It publishes trained models under Soynade Research and offers hosted speech tools under the Oolel name.",
+      "catalog_names": [
+        "Soynade Research"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://soynade.ai/research"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/soynade-research"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/soynade-research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and Dakar address",
+          "url": "https://soynade.ai/company",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and service boundaries",
+          "url": "https://soynade.ai/terms-of-service",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Published research and release announcements",
+          "url": "https://soynade.ai/research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research code",
+          "url": "https://github.com/soynade-research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/soynade-research",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2600,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-til-qazyna",
+      "name": "Til-Qazyna",
+      "url": "https://tilqazyna.kz/",
+      "description": "Til-Qazyna builds Kazakh language models and tools for terminology, spelling and word analysis. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Sh. Shayakhmetov National Scientific and Practical Centre in Astana publishes checkpoints under the TilQazyna account. QazTerm is the terminology system that uses the center’s morpheme segmenter.",
+      "catalog_names": [
+        "Til-Qazyna"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/TilQazyna"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Center and Kazakh language projects",
+          "url": "https://tilqazyna.kz/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official Astana contact address",
+          "url": "https://tilqazyna.kz/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Center identity and operating address",
+          "url": "https://router.tilqazyna.kz/ru/privacy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research publisher and model inventory",
+          "url": "https://huggingface.co/TilQazyna",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2610,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-viswam-ai",
+      "name": "VISWAM.ai",
+      "url": "https://viswam.ai/",
+      "description": "VISWAM.ai develops language technologies for the Global South, including speech synthesis and translation for Indian languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Swecha and IIIT Hyderabad jointly run the Centre of Excellence on AI for the Global South. Its India-based code organization uses viswamai and its model releases use viswamaicoe.",
+      "catalog_names": [
+        "VISWAM.ai"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/viswamaicoe"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/viswamai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Joint initiative",
+          "url": "https://viswam.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization and location",
+          "url": "https://github.com/viswamai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/viswamaicoe",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2620,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-voicelab",
+      "name": "VoiceLab",
+      "url": "https://voicelab.ai/en/",
+      "description": "VoiceLab builds speech recognition and voice assistants. Its WERdict model estimates the error rate of a Polish transcript from the text alone. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "pl",
+      "admission_basis": "reviewed_release",
+      "organization_note": "VoiceLab is the brand used by Voicelab.ai Sp. z o.o., registered in Gdańsk, Poland. The company operates the VoiceLab ASR service and publishes WERdict-pl on its verified model channel.",
+      "catalog_names": [
+        "VoiceLab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Voicelab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "VoiceLab products",
+          "url": "https://voicelab.ai/en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "ASR operator and registered office",
+          "url": "https://voicelab.ai/en/terms/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Verified publisher and WERdict-pl",
+          "url": "https://huggingface.co/Voicelab",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2630,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-ytu-cosmos",
+      "name": "YTU COSMOS",
+      "url": "https://huggingface.co/ytu-ce-cosmos",
+      "description": "YTU COSMOS develops Turkish language models, prompt classifiers and retrieval tools at Yıldız Technical University. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "tr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Computer Engineering Department’s COSMOS research group publishes the CulTURLU and ModernBERT-TR checkpoints under ytu-ce-cosmos. Yıldız Technical University lists its principal campus in Istanbul.",
+      "catalog_names": [
+        "YTU COSMOS"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ytu-ce-cosmos"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Computer engineering research group and releases",
+          "url": "https://huggingface.co/ytu-ce-cosmos",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University contact addresses",
+          "url": "https://yildiz.edu.tr/en/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Principal campus in Istanbul",
+          "url": "https://www.yildiz.edu.tr/en/campuses",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2640,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Yıldız Technical University"
+    },
+    {
+      "id": "lab-zurichnlp",
+      "name": "ZurichNLP",
+      "url": "https://github.com/ZurichNLP",
+      "description": "ZurichNLP develops multilingual language models and text comparison tools in the University of Zurich’s Department of Computational Linguistics. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ch",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The department publishes code and model weights under ZurichNLP. Its Zurich, Switzerland team trained the SensiDiff encoders to identify differences between two passages.",
+      "catalog_names": [
+        "ZurichNLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ZurichNLP"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ZurichNLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University department and model channel",
+          "url": "https://huggingface.co/ZurichNLP",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Department affiliation and Swiss location",
+          "url": "https://github.com/ZurichNLP",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "SensiDiff releases and training procedure",
+          "url": "https://github.com/ZurichNLP/sensidiff",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2650,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Zurich"
     }
   ],
   "updated_at": "2026-12-28"

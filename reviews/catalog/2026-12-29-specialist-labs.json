@@ -1,0 +1,484 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-adalat-ai-koyal-hi-120m-1-0",
+      "sha256": "c506da1cb7a630db4d2ac5b38ccbca27c5522b16a6887a183ac8e9e05d85ba73",
+      "challenge": "Did the November ONNX publication introduce a different Hindi model?",
+      "outcome": "Adalat’s September announcement and publication history identify the Hindi checkpoint. The ONNX card names that checkpoint as its input and explains the precision conversions. I included the browser route once and checked the separate MahaDhwani terms."
+    },
+    {
+      "record": "models:model-adalat-ai-koyal-indic-600m-1-0",
+      "sha256": "3ceb4a47b0d72127c3b02960c931c6477b85f94bb5dd450986f5f571f16a7dc0",
+      "challenge": "Should streaming delays be separate releases, and do the CC BY and MIT terms of the smaller models carry over?",
+      "outcome": "The multilingual card configures all operating points on one 600M checkpoint. The base and fine-tune both link to OpenMDW 1.1. The September launch documents a new tokenizer and decoder and omits Tamil."
+    },
+    {
+      "record": "models:model-adalat-ai-koyal-kn-120m-1-0",
+      "sha256": "149e5a2c5fed58af91a9b73996dce817b6aeeaf8d2fb6f2f49ad5207d4df81a2",
+      "challenge": "Does the browser’s live recording interface make this a streaming version of the multilingual checkpoint?",
+      "outcome": "The Kannada card describes offline transcription with a MahaDhwani encoder. The application downloads its ONNX export, while the separate 600M model uses a cache-aware Nemotron encoder. I kept one Kannada release under the two declared licenses."
+    },
+    {
+      "record": "models:model-adalat-ai-koyal-ml-120m-1-0",
+      "sha256": "0958eed04cd0000db16b30bf20cc12654ad205d0e009657d62fe47e2b14b14fc",
+      "challenge": "Is Malayalam a language setting on the 600M model rather than an independent smaller release?",
+      "outcome": "The launch lists a 120M Malayalam artifact. Its card specifies language-specific training and the export points back to the same NeMo weights. I checked MIT for the inherited encoder and CC BY for the tuned model."
+    },
+    {
+      "record": "models:model-adalat-ai-koyal-ta-120m-1-0",
+      "sha256": "4865f16b088d8fd7ffa9a337b6e52831899bf0340fe6b93ace9f67fa0d257f1c",
+      "challenge": "Is the Tamil download just another precision of a September model, and is the referenced native checkpoint available?",
+      "outcome": "September lists four other languages. The December 22 export and Adalat’s browser manifest independently identify a Tamil model and its encoder. The linked native repository was inaccessible. I recorded only the public ONNX release and grouped all three precisions."
+    },
+    {
+      "record": "models:model-adalat-ai-koyal-te-120m-1-0",
+      "sha256": "dfc555f7fc1cb0224b403e0aca05ba3a5f8af01d9563587a671f20368d1668c8",
+      "challenge": "Does the limited NeMo download mean all Telugu weights require registration?",
+      "outcome": "The official export contains directly downloadable ONNX graphs in three precisions. The September Telugu card and launch establish a single offline checkpoint. I added the public browser path and kept the original publication date."
+    },
+    {
+      "record": "models:model-bharatgenai-ayurparam2-research-preview",
+      "sha256": "f530bd89f8c43b96e0f15d932d08daed49161016745315124d3a20f2144971a2",
+      "challenge": "Could the original AyurParam listing and the Apache download alone describe the release?",
+      "outcome": "The preview card identifies a new 17B mixture of experts trained from an internal checkpoint, published on December 23. I retained the explicit clinical exclusions separately from the Apache grant and the data credits. The contact form grants automatic access."
+    },
+    {
+      "record": "models:model-bharatgenai-mandyaliparam-2",
+      "sha256": "2f20a5258d4309f3e90ace551b237e0f93b4b9dda55d2aa94a103626e5f019ea",
+      "challenge": "Are the two directions distinct artifacts, or is this just a prompt for the general Param 2 release?",
+      "outcome": "The card documents continued training and supervised tuning with a shared bilingual corpus. I counted one new checkpoint, checked its NOTICE and both Apache files, and used the December 24 publication rather than the December 23 upload."
+    },
+    {
+      "record": "models:model-bharatgenai-param2-embedding-1-4b",
+      "sha256": "e7c35dcb35edff50fa012135d21f401c350863136ada60c351143e706c79ef7a",
+      "challenge": "Did the 1B launch and the 1.4B repository introduce different embedding models on December 17 and December 15?",
+      "outcome": "The December 17 release gives the launch as December 16 and specifies 1.42B parameters. This matches the card, publisher activity and pooled vector dimensions. I used one entry and treated the vLLM endpoint as local deployment."
+    },
+    {
+      "record": "models:model-bharatgenai-patram1-5-7b",
+      "sha256": "af33cb1126f37584cad6f5713ddea72d5548ff6c14a5ce679a15decb829dcdd8",
+      "challenge": "Does the repository license cover every component and hosted use, and does October creation establish public access?",
+      "outcome": "The publisher names a SigLIP 2 encoder and an Olmo 3 decoder. I checked their separate declarations, retained declared status and scoped the Playground terms to the application. Both the announcement and public activity date launch to November 26."
+    },
+    {
+      "record": "models:model-castorini-gaggle-nanochat-0-6b-pretrained-climbmix-20261121",
+      "sha256": "c963a3bb755ccf8061e8e80e653f18cbf18f5e32ac381284f535ce1932286402",
+      "challenge": "Does the 0.6B name identify just a reduced-precision copy of the 0.9B base?",
+      "outcome": "This is a separately trained 28-layer decoder with 0.55B parameters. The model card documents equivalent nanochat and Transformers weights and no instruction tuning. Publication was November 23, after the training date in its name."
+    },
+    {
+      "record": "models:model-castorini-gaggle-nanochat-0-9b-ift-climbmix-20261108",
+      "sha256": "ffd20c85bd66275ddd66a210c8f80b4d00eff926842c5ce18836f3361f30f167",
+      "challenge": "Should the included midtraining state be another release, or should the whole download fold into the 0.9B base?",
+      "outcome": "The publisher describes two training stages, supplies a chat template for the final checkpoint and lists the intermediate weights for inspection. The hosted publication event is November 10. I counted the chat release separately from its base."
+    },
+    {
+      "record": "models:model-castorini-gaggle-nanochat-0-9b-pretrained-climbmix-20261105",
+      "sha256": "824973e3249b3ebac75a1036012ce5af5234d79cf160c346d11991a08858ec93",
+      "challenge": "Is the November 5 identifier a chat checkpoint or its publication date?",
+      "outcome": "The card identifies a 32-layer base model trained on ClimbMix and points to separate post-training. Its November 10 publication and tokenizer, weights and runtime instructions support one base release."
+    },
+    {
+      "record": "models:model-castorini-gaggle-reranker-0-6b-20261122",
+      "sha256": "b373f84ec1ca808f98ab06f15dc30029c4ba655756f7fc220886c92b42928dac",
+      "challenge": "Is a binary relevance decision a general judgment model or an alias for the November 21 text generator?",
+      "outcome": "The model is trained to order retrieved passages and keeps two output rows for a relative score. Its 0.52B parameters and reranking objective distinguish it from the 0.55B generator. The November 23 release is MIT-declared."
+    },
+    {
+      "record": "models:model-castorini-gaggle-reranker-0-9b-20261108",
+      "sha256": "a403a6cc91a348e797e16e148a1c54db89f0ca109a322811930d1db4c5a3ccb8",
+      "challenge": "Does the training set’s share-alike license control the reranker, and is this a quantization of the earlier large model?",
+      "outcome": "Castorini separates the MIT weight declaration from RLHN dataset terms. Its training description starts with the 0.89B ClimbMix backbone, then learns a 0.85B ranker. I counted the two documented inference interfaces together."
+    },
+    {
+      "record": "models:model-ilsp-whisper-large-v3-cypriot-normalized",
+      "sha256": "69dff9f50cf296c1926492cb0544ab9179fd5a73030b5822276aae1b690e7f4d",
+      "challenge": "Could the Whisper Large V3 normalized variant be a postprocessing switch on the original checkpoint?",
+      "outcome": "ILSP lists Whisper Large V3 checkpoint 128 with rule-normalized training targets. The other target uses checkpoint 256. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-large-v3-cypriot-original",
+      "sha256": "415470f85e8efbf090067fcf2590a9daf04798119679e990cb31ab96e2e23aa6",
+      "challenge": "Could the Whisper Large V3 original folder hold a copy of the upstream weights or a renamed normalized checkpoint?",
+      "outcome": "ILSP lists Whisper Large V3 checkpoint 256 with the original transcription targets. The other target uses checkpoint 128. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-large-v3-turbo-cypriot-normalized",
+      "sha256": "0e20376a70d52a7daa4559feb12fe855eba0376ad165616bce9f81cccb4a4c77",
+      "challenge": "Could the Whisper Large V3 Turbo normalized variant be a postprocessing switch on the original checkpoint?",
+      "outcome": "ILSP lists Whisper Large V3 Turbo checkpoint 768 with rule-normalized training targets. The other target uses checkpoint 512. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-large-v3-turbo-cypriot-original",
+      "sha256": "3f5336652c3e0033f9324a3c1829713148d985ec3879099bf447631c25ae96f5",
+      "challenge": "Could the Whisper Large V3 Turbo original folder hold a copy of the upstream weights or a renamed normalized checkpoint?",
+      "outcome": "ILSP lists Whisper Large V3 Turbo checkpoint 512 with the original transcription targets. The other target uses checkpoint 768. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-medium-cypriot-normalized",
+      "sha256": "278a520431297333812e75942e7ca41fa48d600fde6f218443a6ef6c6edbc60d",
+      "challenge": "Could the Whisper Medium normalized variant be a postprocessing switch on the original checkpoint?",
+      "outcome": "ILSP lists Whisper Medium checkpoint 768 with rule-normalized training targets. The other target uses checkpoint 128. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-medium-cypriot-original",
+      "sha256": "b79526c4dec033bf49094117a4d185eafef7f5c074e4c0ef1bee771eb10cb84c",
+      "challenge": "Could the Whisper Medium original folder hold a copy of the upstream weights or a renamed normalized checkpoint?",
+      "outcome": "ILSP lists Whisper Medium checkpoint 128 with the original transcription targets. The other target uses checkpoint 768. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-small-cypriot-normalized",
+      "sha256": "a3cc179108a60f0620a418d4bf2bb70da9d74fd8a16b33af96f7e7a38f06be20",
+      "challenge": "Could the Whisper Small normalized variant be a postprocessing switch on the original checkpoint?",
+      "outcome": "ILSP lists Whisper Small checkpoint 256 with rule-normalized training targets. The matching step numbers refer to two separate training runs with different targets. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-ilsp-whisper-small-cypriot-original",
+      "sha256": "0f8cf15ff9586f1dbd4d819e534e26179ca478a89322d79165ab89ddc3c42f87",
+      "challenge": "Could the Whisper Small original folder hold a copy of the upstream weights or a renamed normalized checkpoint?",
+      "outcome": "ILSP lists Whisper Small checkpoint 256 with the original transcription targets. The matching step numbers refer to two separate training runs with different targets. The dated upload and folder manifest show distinct complete weights."
+    },
+    {
+      "record": "models:model-localdoc-azerbaijani-spell-corrector-small",
+      "sha256": "aa126a303d379cff3a254b88976373756f648237f33232b94a0414696cf2b24a",
+      "challenge": "Could this be a static spelling dictionary or a wrapper around a separately licensed model?",
+      "outcome": "The publisher describes a trained character encoder and decoder and ships their weights alongside a self-contained loader. The lexicon only changes uncertain predictions. The Apache classification rests on the repository declaration."
+    },
+    {
+      "record": "models:model-localdoc-cibagent-0-8b",
+      "sha256": "1ab13cd164ee302b39a3828e8277ebff6dbcadf5ebea2cdff3f6edbb2b322284",
+      "challenge": "Does the Apache file permit commercial use of CibAgent, and does the Android example establish a hosted app or a second release?",
+      "outcome": "LocalDoc explicitly reserves Apache 2.0 for the Qwen base and declares noncommercial terms for the adaptation. The phone runs a conversion of the same model locally and the caller executes any proposed function."
+    },
+    {
+      "record": "models:model-localdoc-speakwrite-azerbaijani",
+      "sha256": "30a1a9d50ad8ab33f01e4ed1a51725f67752126e5677b746a207992feacf59fb",
+      "challenge": "Are the PyTorch and streaming versions distinct models, or is this a repackaged balbal checkpoint with missing inherited weight terms?",
+      "outcome": "The publisher identifies one original checkpoint, explains its ONNX exports and documents streaming as an inference mode. Its training notes expressly distinguish the borrowed recipe from the weights."
+    },
+    {
+      "record": "models:model-nlpai-lab-lean-base",
+      "sha256": "37a5f40ea4df53c59cc5d795b6e81f343ed4abde43070c541c28a4200dba489f",
+      "challenge": "Does a question-answering tag make LEAN-base a text generator or a passage reranker?",
+      "outcome": "The released inference example takes an argmax over keep and drop logits per sentence. It preserves original order. The December 2 checkpoint has its own 149M configuration and uses the gated reader only during training."
+    },
+    {
+      "record": "models:model-nlpai-lab-lean-large",
+      "sha256": "0e1d44b4483740c2873b5c61f503377354b014dcddf5e2f5de11d95bf17a1a0e",
+      "challenge": "Is LEAN-large an alias of the smaller model, or does the Llama reader ship in this checkpoint?",
+      "outcome": "I matched the 395M checkpoint to ModernBERT-large and the project’s separate download table. Training uses a frozen reader for rewards. Inference loads the sentence classifier alone, so I included MIT and the declared Apache encoder terms without adding a Llama distribution."
+    },
+    {
+      "record": "models:model-openformosa-barbet-sft",
+      "sha256": "d29a8233ebff387ac1a3981c6609889bcabaf40040a6287a23f3dd15c45b1e23",
+      "challenge": "Is this the older structured SFT release reused as a tool wrapper, and is the Apache grant the only requirement?",
+      "outcome": "I checked the December 26 announcement and independent release against the base description. The checkpoint itself makes tool requests. Its form requires policy assent despite automatic approval. I recorded the architecture limit with its testing caveat."
+    },
+    {
+      "record": "models:model-openformosa-blackbear-asr",
+      "sha256": "6c3f1b5401ce204d6a22495e65c1bf4469cc88bd079245f95edb14eca3a7a6dc",
+      "challenge": "Does the BlackBear name cover only the acoustic weights, with instruction following supplied by an unrelated external service?",
+      "outcome": "The release explicitly licenses the encoder and language model and describes their joint training. The November 28 post, inference examples and web trial confirm instructions on the full model. I checked the Barbet and Mamba notices separately."
+    },
+    {
+      "record": "models:model-openformosa-blackbear-flash-asr",
+      "sha256": "7fd28c25cb5ae5a787a0b2b310e9ffad21f4d323ae57314776e2fd5189cb8bd2",
+      "challenge": "Is the December release merely a lower precision file, and do all shipped assets use Apache terms?",
+      "outcome": "I checked the publisher’s standalone extraction description, browser limitations and upstream notice. Flash omits the neural language decoder in every precision. Its separate Wikipedia three-gram file has an explicit CC BY-SA 4.0 grant."
+    },
+    {
+      "record": "models:model-openformosa-sikadeer-flash-ocr",
+      "sha256": "00659d82bf34cfad0cede4381439532913c29289502bd14615154cd25a8cbbd3",
+      "challenge": "Does the Hub quantization tag mean this is a duplicate of SikaDeer-OCR?",
+      "outcome": "The architecture description and working browser page confirm a different output boundary. The standalone reader drops the decoder even in full precision. I kept its quantizations together, using the December 9 publisher announcement and noting the December 10 Hub publication."
+    },
+    {
+      "record": "models:model-openformosa-sikadeer-ocr",
+      "sha256": "9038e685bd74cc311d1556377c58f1c276c637605b653928709cc94ec96c575c",
+      "challenge": "Does the smaller model cover the same tasks, and does the project’s Apache license reach the checkpoint?",
+      "outcome": "The card explicitly includes the weights and the demo supports field requests and JSON. I verified the project and Barbet license texts and the access conditions. The December 5 launch post agrees with publication activity despite an earlier upload."
+    },
+    {
+      "record": "models:model-openmoss-team-eta-rl-27b",
+      "sha256": "2320f12d013ae7b8124067f4f07f165f0328b988a9c11d26daa89c690304f834",
+      "challenge": "Does this emit robot actions directly, or is it simply the supervised model with a faster decoder?",
+      "outcome": "The report describes text and tool-call tokens handled by an external interface. It documents a distinct simulation training run. The December 26 draft checkpoint depends on this target, and the December 28 commit changed documentation only. I kept one RL release."
+    },
+    {
+      "record": "models:model-openmoss-team-eta0-27b",
+      "sha256": "dd0f24c216b3fcee47aecd0b071369833ca9569c34c6e8e4c5cd82309a96901e",
+      "challenge": "Is the November 30 announcement the release date of the official BF16 checkpoint, and should the robot stack itself be scored?",
+      "outcome": "The earlier files are identified as previews in the publisher’s collection. I used the December 12 commit explicitly releasing the full weights. The model produces structured calls and the separate runtime acts on them. I kept that runtime outside the release."
+    },
+    {
+      "record": "models:model-parakeet-inc-kanaria",
+      "sha256": "9c3d1a502b483fe5b8c801ed7a73c8d50ed729725e44066e92c2d4bb3e857a0c",
+      "challenge": "Could the eight-bit export or the December 16 accuracy update represent another model, and does Apache cover all inputs?",
+      "outcome": "The launch and publication event both date to December 10. Parakeet says the later example kept the weights unchanged. The attribution file identifies a second encoder source, so I verified its MIT text alongside the Apache grant and kept both exports together."
+    },
+    {
+      "record": "models:model-parakeet-inc-nemotron-3-5-asr-streaming-japanese",
+      "sha256": "f0e466295e290d8450a0e2e94e22267d136a6b0d6ddce71cb752909c93821678",
+      "challenge": "Is this a format conversion of the multilingual NVIDIA package or an independent Japanese model?",
+      "outcome": "Parakeet explicitly records both training and conversion in NOTICE. I checked the Japanese token map listing, separate December 10 publication, OpenMDW text and the browser’s intermediate caption path against NVIDIA’s original release."
+    },
+    {
+      "record": "models:model-pleias-gemma-3-12b-synth-ethics",
+      "sha256": "dd807c107d713eb5b0539efddcda967746d0a404e984f6e7213d4870eef45468",
+      "challenge": "Should the retained image encoder or the license of the newer Gemma generation change this review?",
+      "outcome": "The 12B card documents text training and a text prompt while acknowledging retained image components. Its notice and Google’s terms name Gemma 3 derivatives, so the Apache license for Gemma 4 was excluded."
+    },
+    {
+      "record": "models:model-pleias-gemma-3-1b-synth-ethics",
+      "sha256": "3edd0113691ce701f32f1c1326be568e27f8dbd7a2e4ad537411491054386d8b",
+      "challenge": "Could the similarly sized Llama derivative or the training corpus license account for this one-billion-parameter release?",
+      "outcome": "The card identifies google/gemma-3-1b-pt, its own trained checkpoint and the Gemma prompt convention. The accompanying notice names the Gemma terms, which extend to derivatives and include a prohibited use policy."
+    },
+    {
+      "record": "models:model-pleias-gemma-3-4b-synth-ethics",
+      "sha256": "0ab5fb53d75fd8bbcf596de272f00899b18b728e573458b445d0b23b90bb5863",
+      "challenge": "Could a shared Gemma prompt template make this the same artifact as the 12B model, with image understanding also supported?",
+      "outcome": "The 4B card identifies its own pretrained parent, weights and text training. The inherited image encoder does not establish a tested visual task. The Gemma notice and derivative terms cover the checkpoint."
+    },
+    {
+      "record": "models:model-pleias-llama-3-1-8b-synth-ethics",
+      "sha256": "14d26784794a29a715cd0df192296567d833ed827b2d5e8ceccf03a8da8b3801",
+      "challenge": "Does the dataset license extend to these weights, and does each ethical framework define its own release?",
+      "outcome": "The repository includes the Llama 3.1 agreement and use policy. All sixteen choices use one trained 8B checkpoint. The framework goes in the input and the output includes an explanation and answer."
+    },
+    {
+      "record": "models:model-pleias-llama-3-2-1b-synth-ethics",
+      "sha256": "3863c49591801f6dda86a5b0d44cf9cd018466561390daf8835a059fa6830c24",
+      "challenge": "Does the EU restriction in the Llama 3.2 use policy prevent this French publisher from distributing a multimodal model?",
+      "outcome": "The 1B adaptation uses a text base and documents text questions. The EU language concerns multimodal models. The included community license and acceptable use policy still restrict this text release."
+    },
+    {
+      "record": "models:model-pleias-qwen3-0-6b-synth-ethics",
+      "sha256": "5bbd412a71fdcbe9c3f67356f8113b999b8285e07a4aa8f31b618d565cfce1ad",
+      "challenge": "Could this be a quantization of the 9B model or a selection from the earlier dataset release?",
+      "outcome": "The card names Qwen3-0.6B-Base, shows training on all framework lines and documents a standalone release on December 22. The source weights have an Apache grant but the adaptation supplies only a declaration."
+    },
+    {
+      "record": "models:model-pleias-qwen3-5-9b-synth-ethics",
+      "sha256": "93649672cdd9024a1e582446b1b45c35a9dc31de7f18332076787d90502e84fe",
+      "challenge": "Does the base model’s license verify the Synth-Ethics fine-tune, and is the framework selector just prompting?",
+      "outcome": "The December 22 upload contains a trained 9B checkpoint and its template. Qwen supplies a full Apache license for the base only. Pleias declares the same license on the adapted model, so the combined status remains declared."
+    },
+    {
+      "record": "models:model-polyai-dialog-dcn-1-1-7b",
+      "sha256": "b6a702853fdb4d7749501e9c3e37af3bbfc414aa5a6f9c3b87c452338f2195d9",
+      "challenge": "The family post is dated December 8, yet the small model has a later upload. Is this a transcription model or a previously released quantization?",
+      "outcome": "The December 12 commit supplies the bfloat16 decision weights. The family table and notice identify a Qwen3 ASR base with a new multiple-choice task and no four-bit release for this size."
+    },
+    {
+      "record": "models:model-polyai-dialog-dcn-1-30b-a3b",
+      "sha256": "75322137dc592c3a2b48093b6bf7fda0c724c656de7cf0729ddf6a967c8b4f06",
+      "challenge": "Are the Omni base, the W4A16 download and the promised hosted route three ways to count the same release?",
+      "outcome": "The December 8 launch names a trained audio decision model. The notice identifies its Omni parent, the publisher groups both precisions under 30B-A3B and the API is described as forthcoming."
+    },
+    {
+      "record": "models:model-polyai-dialog-dcn-1-7b",
+      "sha256": "a884a292ab1df1ab1117b93a56701b94bb3160bbb9c52fc6d4b7f569f8af8600",
+      "challenge": "Does the November repository date establish a separate earlier release, and is the default four-bit server another model?",
+      "outcome": "The December 8 announcement lists one 7B model with both formats. The history records a replacement with final weights on December 7 under Apache 2.0. The server selects a precision of that model."
+    },
+    {
+      "record": "models:model-polyai-dialog-dcn-1-e4b",
+      "sha256": "70d59768a20091bf33be8d026a7312810cf9b3b0ca21cf2e8008a3a032d15850",
+      "challenge": "Do the Gemma 3 restrictions apply, and do the extra key and value weights indicate a second checkpoint?",
+      "outcome": "The notice and bundled base grant identify Gemma 4 E4B under Apache 2.0. PolyAI explains the unused tensors as a runtime compatibility measure and groups the four-bit conversion with E4B at launch."
+    },
+    {
+      "record": "models:model-proxectonos-llama-carballo-mt",
+      "sha256": "84e192041496e7261e43730b27af52c04c69e2d5e79f472fe3b5dd478e7f3ebd",
+      "challenge": "The earlier Carballo card already gives translation examples. Could MT be a new wrapper or a freely licensed project resource?",
+      "outcome": "The release commit and card identify full-parameter translation training in a new repository. The repository license, notice and incorporated use policy narrow the project’s general access language. The script caps were omitted from model limits."
+    },
+    {
+      "record": "models:model-qcri-probel-mtl",
+      "sha256": "34bc02584683da2f0e073b6abb831049863875206f3cdace9cbb9df4cf12db6c",
+      "challenge": "Is ProBel a dataset or a set of five general language models, and was a usable checkpoint available when the repository opened?",
+      "outcome": "The model history shows one merged multitask checkpoint on August 23, ten days after initialization. Its outputs are classifications and labeled spans. The templates and optional adapter do not create additional models."
+    },
+    {
+      "record": "models:model-soynade-research-oolel-speech-bambara-v0",
+      "sha256": "0ee69d6f1affe0d57c854a9629c06c2e2940aacf93a6dab5462d87698ff48dd2",
+      "challenge": "Is this a speech interface to the text model with no new checkpoint, or does it incorporate separately licensed audio weights?",
+      "outcome": "The release includes encoder layers and speech adapter weights. Meta’s checkpoint registry identifies the CTC 1B v2 encoder and its project names Apache 2.0 for models. Soynade’s notice preserves both upstream licenses and its launch identifies a distinct model."
+    },
+    {
+      "record": "models:model-soynade-research-wolof-bambara-multilingual-llm-v0",
+      "sha256": "0e94f6234686dc9c13b05f31dd3ca3c5410222849e8ec08eb14fd06757d12554",
+      "challenge": "An earlier revision mentions Apache 2.0. Was the multilingual checkpoint released on those terms in early December?",
+      "outcome": "The early uploads are marked private staging. Soynade changed the release terms on December 10 and announced the checkpoint on December 13. The license and notice at the reviewed revision distinguish AGPL for the release from Apache for Qwen."
+    },
+    {
+      "record": "models:model-tilqazyna-kazakh-morpheme-segmenter",
+      "sha256": "b3150d5f1ede57ccaa1383f80690901c6b21788615f66c6c1a5530e8ff1c4d73",
+      "challenge": "Is this a rule-based analyzer or a corpus, and does its GPL license imply anyone can download it directly?",
+      "outcome": "The release lists a trained checkpoint, decoder and vocabulary. It predicts labels for word parts. The publisher’s December 14 activity distinguishes the model from its dataset and the download page separately requires approval."
+    },
+    {
+      "record": "models:model-viswamaicoe-bolsetu-seed-212m-hindi",
+      "sha256": "3490b14f7a509753748fc4d67f6c328fa83e1df7040082fb46ca3dab01294327",
+      "challenge": "Are the three named repositories independent checkpoints, and does the MIT license in each apply to the whole release?",
+      "outcome": "All three cards say the same weights use different default tags. I kept one release with both runtimes. I matched the bundled MIT license to the base, checked the Apache headers and retained the publisher’s noncommercial declaration for the fine-tune."
+    },
+    {
+      "record": "models:model-viswamaicoe-qwen3-tts-12hz-1-7b-hindi",
+      "sha256": "6cefd18ba9d0ed347624c2072c22f75c54b12996b94a55286a6b981c3d57c45e",
+      "challenge": "Is this a Hindi setting on the existing Qwen release, with Apache 2.0 covering everything in the download?",
+      "outcome": "The card describes an updated speech generator, weight blending and a new Hindi tag. I checked the base model, the CC BY reference clip and the voice conditions separately. The Telugu sibling carries different terms and is outside this record."
+    },
+    {
+      "record": "models:model-voicelab-werdict-pl",
+      "sha256": "59117713051731a1c0f0f7ecc575dff02e66131dd7a1c3763b9b102a0c68284b",
+      "challenge": "Could this be an audio recognizer, a hosted ASR service, or a label applied by the underlying encoder alone?",
+      "outcome": "The custom estimator takes text and emits a quality score. The published revision from November 13 contains separate weights and code. The encoder and estimator cards each declare Apache 2.0. VoiceLab’s ASR service terms describe a separate service."
+    },
+    {
+      "record": "models:model-ytu-ce-cosmos-culturlu-gemma3-1b",
+      "sha256": "9ec5f88d06500d683e1003745c7c18245bacf9bcaeec6211fc08fc2b5bb0c4dd",
+      "challenge": "Is the smaller release just a conversion of the 4B checkpoint or a republished Google model?",
+      "outcome": "The recipe starts from Gemma 3 1B IT, trains on Turkish culture data and merges the result with that same 1B parent. The December 15 publication is a distinct derivative covered by the Gemma terms."
+    },
+    {
+      "record": "models:model-ytu-ce-cosmos-culturlu-gemma3-4b",
+      "sha256": "c8f5d1326320bbc2ac879ec281eb2b05822ca4494180d5b287e0133c79dae492",
+      "challenge": "Does the 12B teacher make this a 12B release, and does the Gemma base establish image support?",
+      "outcome": "The developers identify Gemma 3 4B IT as the base and final merge partner. The 12B model supplies training guidance. The release demonstrates only text chat and is covered by the terms for Gemma 3 derivatives."
+    },
+    {
+      "record": "models:model-ytu-ce-cosmos-modernbert-tr-guardrail",
+      "sha256": "a56ca0a3e814203ff20d4ce6ada51702440485c5c3689a21abb80c9f97874308",
+      "challenge": "Does the safety classifier evaluate the maker’s own model against a risk threshold, and is the encoderfile a separate release?",
+      "outcome": "The card assigns probabilities to input prompts and leaves downstream cutoffs open. These are classification outputs, with no maker determination about the release itself. The encoderfile is a packaged variant."
+    },
+    {
+      "record": "models:model-ytu-ce-cosmos-modernbert-tr-reranker",
+      "sha256": "03f0558aa3eeaca3b4486f07fc5985c769d0eb20f50acb99f19921de87f4a39f",
+      "challenge": "Does Text Embeddings Inference make this an embedding release or demonstrate a hosted service?",
+      "outcome": "The documented server runs locally and exposes a reranking endpoint. Its cross-encoder scores paired text, unlike an embedding model that returns one vector per document."
+    },
+    {
+      "record": "models:model-zurichnlp-sensidiff-xlm-r-base",
+      "sha256": "6c61e0f48a82d70c14ed567ed65f48b5119dce735748afb083a726537719a403",
+      "challenge": "Could the personal namespace in the example mean a different publisher or an embedding model rather than a scoring release?",
+      "outcome": "ZurichNLP’s release list names XLM-R Base separately from both mmBERT versions. Its November 15 commit contains the classifier, and the model card shows per-token difference scores. The upstream MIT grant is declaration-only."
+    },
+    {
+      "record": "labs:lab-adalat-ai",
+      "sha256": "a06f3bacf00ba376d677d605d22c4df99f1be06b8c6034646ed314566871d8b0",
+      "challenge": "Could the models be research artifacts of AI4Bharat or NVIDIA, and is India merely the target market?",
+      "outcome": "I corrected the organization type to nonprofit research after checking the speech team’s description and Adalat’s New Delhi profile against the linked GitHub account. The launch details the team’s training and distinguishes its two upstream encoders. The demo documentation distinguishes Koyal from the production court system."
+    },
+    {
+      "record": "labs:lab-bharatgen",
+      "sha256": "c18376f2f588a6fcff99a23064cd4b0e6ab20d28c774e186161e0478db07d4ee",
+      "challenge": "Does the company label make this a commercial lab, or should the models be assigned to IIT Bombay?",
+      "outcome": "The legal terms and About page identify a Section 8 nonprofit with its own Mumbai office. Its Hub account links to BharatGen and its catalog covers all four releases. I used the foundation as the research organization without inferring university ownership."
+    },
+    {
+      "record": "labs:lab-castorini",
+      "sha256": "7e955273a757acf8a13a5ed7443356c2a653234f089b15c87b2e1183f647340f",
+      "challenge": "Is Castorini only a repository namespace for retrieval software, with no identifiable model developer?",
+      "outcome": "The group’s onboarding guide and Hub profile agree on its University of Waterloo identity. The GitHub profile locates it in Ontario, and the Gaggle releases describe the group’s own pretraining and ranking work."
+    },
+    {
+      "record": "labs:lab-ilsp",
+      "sha256": "718f44c5774a9285fdb8b304fb05ac1de0ea170a5e2db70a395da1e9233c8540",
+      "challenge": "Does the Cypriot speech task point to a lab in Cyprus or to the entire Athena center?",
+      "outcome": "The checkpoint card identifies ILSP as maintainer. Its own institutional profile places both sites in Greece and names Athena as the parent. The ilsp channel also identifies the institute as a Greek research organization."
+    },
+    {
+      "record": "labs:lab-korea-university-nlpai",
+      "sha256": "943ba5ead94eefd2b4e1624fbe0eac948778ace5d0205318e443aa0ae837bba2",
+      "challenge": "Does the individual GitHub account that publishes the LEAN implementation identify a separate lab?",
+      "outcome": "The official implementation names both checkpoints under nlpai-lab. The publishing account links to the lab’s university page, which gives its Seoul address. I recorded the university as parent and left the author’s personal account out of the organization channels."
+    },
+    {
+      "record": "labs:lab-localdoc",
+      "sha256": "88792e98104609e31e96b9f316be14ff7abce78e313e2ea4a43e71203abbf648",
+      "challenge": "Does the use of Azerbaijani establish a location or does the developer identify its own base and model work?",
+      "outcome": "The publisher calls itself a company based in Azerbaijan and describes training its own models. CibAgent and the speech and spelling checkpoints are under that same account."
+    },
+    {
+      "record": "labs:lab-openformosa",
+      "sha256": "9f53b99c6fe2d4260d21f8b3124feb0a7df9c7d2ec483faeb173e310118591ea",
+      "challenge": "Is Taiwan simply the language focus, and do the university partners own the work?",
+      "outcome": "The organization profile itself lists Taiwan. Its governance page says it is an unincorporated open community. The maintainers identify the university teams as supporters, so I kept one public research group and did not assign a university parent."
+    },
+    {
+      "record": "labs:lab-openmoss",
+      "sha256": "9aed2919747a82fc106d98cc88dbb5fdaabd4eae7d9ffe704ce7a2ffea74f633",
+      "challenge": "Would this duplicate Shanghai Innovation Institute’s existing lab record or mistake a software repository for an organization?",
+      "outcome": "The institute’s existing entry covers Nex. OpenMOSS identifies itself as a distinct research group under the institute, names its collaborators and publishes the ETA checkpoints on its own account. I retained the institute as parent and checked the OpenMOSS organization for other catalog joins."
+    },
+    {
+      "record": "labs:lab-parakeet-inc",
+      "sha256": "950e13a8067d3abd7e0d0986ec494924a94f0a933ecb03a238a69283620235b1",
+      "challenge": "Could the Parakeet name refer to NVIDIA’s recognizer family, or to a university research project in Tokyo?",
+      "outcome": "The corporate profile distinguishes the Fukushima headquarters from the Tokyo office. The company account links its own website and lists both releases. Parapper separately names the Japanese fine-tune and the NVIDIA original, so I joined the new models only."
+    },
+    {
+      "record": "labs:lab-pleias",
+      "sha256": "94f5412ffef45e6c7d378cf7d65572b1fe8c90215022bbc4f216c08ddfe9c447",
+      "challenge": "Could PleIAs be a separate research collective or a data vendor that released only the Synth-Ethics dataset?",
+      "outcome": "The publisher identifies a French private lab, and its card links the company study and the separately trained checkpoints. The legal notice and the contact page give different Paris addresses, both in France. The registered office supports the country."
+    },
+    {
+      "record": "labs:lab-polyai",
+      "sha256": "c66c879f386c3eb686807121967fab32b11efe2d074ebc0126cc98772cd395f3",
+      "challenge": "Could the US affiliate be the developer or a parent, given the shared operation of the service?",
+      "outcome": "The privacy notice distinguishes PolyAI Limited from its affiliate, and the publisher identifies London as headquarters. The model notices credit PolyAI Limited. Both release channels point to the same audio family, with no parent relationship inferred."
+    },
+    {
+      "record": "labs:lab-proxecto-nos",
+      "sha256": "3f14b0bdaa71f0a1723fd2f37f44bec985f9d7ee4ad6e85ec2a0e7e5c0b279ec",
+      "challenge": "Could the Xunta be the developer, or should the two university groups receive separate records?",
+      "outcome": "The legal notice identifies the Xunta project, both executing research groups and their university in Spain. The groups share one project channel that publishes Carballo MT under Proxecto Nós. The university implements the project without an explicit statement of ownership."
+    },
+    {
+      "record": "labs:lab-qcri",
+      "sha256": "3860defe2b53ce0b380a177972da3a3f09ca16922e227c9ffcf6667477c11028",
+      "challenge": "Should the university itself be credited, or is QCRI just a shared dataset account?",
+      "outcome": "The university names the institute and provides its Doha address. QCRI identifies the university as its parent and publishes the merged ProBel checkpoint separately from the dataset."
+    },
+    {
+      "record": "labs:lab-soynade-research",
+      "sha256": "6272ba90f4a89e1ec9e21c15d41a8f34d96e243d210f57c7b9ada535ef0a8791",
+      "challenge": "Is Oolel the developer, and does the focus on West African languages establish a specific country?",
+      "outcome": "The service terms identify SOYNADE RESEARCH SARL and the company page lists Dakar. The publisher’s December announcement names Oolel as a model and links the same research account that supplies the weights."
+    },
+    {
+      "record": "labs:lab-til-qazyna",
+      "sha256": "d159c3f0cead8853e0afc990c552df847130c1f52dae3f0b7576110317559c38",
+      "challenge": "Is TilQazyna a software brand, an unrelated Kazakh language project or the research center itself?",
+      "outcome": "The account names the national scientific center and links its domain. The center’s privacy notice identifies the same institution and Astana address. The model card distinguishes the developer from the QazTerm system that uses it."
+    },
+    {
+      "record": "labs:lab-viswam-ai",
+      "sha256": "787c8018aa8779d38f9ece51175c5d829e95e565efad65f447f8880397bd9039",
+      "challenge": "Should the records join IIIT Hyderabad alone or the creators of the original Qwen and IndicTrans2 models?",
+      "outcome": "The centre and model profile both identify the joint initiative with Swecha. Its linked GitHub profile lists India. The release cards describe speech and translation training beyond the upstream models, so I used the centre as developer."
+    },
+    {
+      "record": "labs:lab-voicelab",
+      "sha256": "08e53ee09fe19e711950c97f48e0abcac9654ea580de16caccea5be369c3e616",
+      "challenge": "Does the Polish encoder supplier own WERdict-pl, and is the VoiceLab name only a product label?",
+      "outcome": "The verified VoiceLab.ai organization lists the model, and the card gives a voicelab.ai contact and credits OPI-PIB for the encoder. Service terms identify the company and its Gdańsk registration. The separate downloadable estimator supports admission."
+    },
+    {
+      "record": "labs:lab-ytu-cosmos",
+      "sha256": "c7d3b10eb9f2d939105766bffb397ef03a3a7a622fc611e87a8f6b801464e3a2",
+      "challenge": "Could COSMOS be a separate Turkish company, or simply a mirror for Google’s Gemma models?",
+      "outcome": "The publishing account names the computer engineering research group and university. The university identifies Istanbul as its base. The group publishes its own Turkish training recipes, adapted weights and classifiers."
+    },
+    {
+      "record": "labs:lab-zurichnlp",
+      "sha256": "759573223b650c041973a1dfb737e51bc15de627e122f73067c5a562aeeab1c0",
+      "challenge": "Is ZurichNLP a personal namespace or another name for the broader Swiss AI Initiative?",
+      "outcome": "The matching code and weight organizations explicitly identify the university department, with Zurich, Switzerland on GitHub. Its SensiDiff repository names the three released encoders and links the department’s checkpoints."
+    }
+  ]
+}

@@ -80,6 +80,41 @@ class WebPayloadTests(unittest.TestCase):
             self.assertIn("id", layouts[row[0]])
         self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
 
+    def test_model_tables_reuse_values_across_different_layouts(self) -> None:
+        route = {"input": ["text", "image"], "output": ["text"]}
+        payload = {
+            "models": [
+                {
+                    "id": "model-first",
+                    "source_id": None,
+                    "licenses": ["MIT", "Apache-2.0"],
+                    "source_metadata": {"modalities": route, "family": None},
+                    "flags": [],
+                },
+                {
+                    "id": "model-x-next",
+                    "source_id": "X/next",
+                    "source_metadata": {
+                        "modalities": route,
+                        "reported_open_weights": False,
+                    },
+                    "flags": None,
+                },
+                {
+                    "id": "model-last",
+                    "source_id": None,
+                    "licenses": ["Apache-2.0", "MIT"],
+                    "source_metadata": {},
+                },
+            ]
+        }
+        packed = build_web_payload.pack_model_payload(copy.deepcopy(payload))
+        tables = packed["model_values"]
+        self.assertEqual(tables["source_metadata.modalities"], [route])
+        self.assertEqual(tables["flags"], [[], None])
+        self.assertEqual(len(tables["licenses"]), 2)
+        self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
+
     def test_every_published_field_lands_in_boot_or_detail(self) -> None:
         """The initial and deferred card fields together complement detail."""
         deferred = json.loads(self.payloads["app/views/model-descriptions.json"])
