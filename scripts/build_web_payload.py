@@ -516,13 +516,41 @@ def dumps(payload) -> str:
     return json.dumps(payload, separators=(",", ":"), sort_keys=False) + "\n"
 
 
+MODEL_TABLE_FIELDS = {
+    "source_metadata.modalities",
+    "model_type",
+    "source_model",
+    "licenses",
+    "distribution_modes",
+    "score_profile",
+    "review_status",
+    "flags",
+    "license_review_status",
+}
+
+
 def pack_model_payload(payload: dict) -> dict:
-    """Share field lists across rows while preserving missing and null values.
+    """Share field lists and repeated card values without changing row order.
 
     AppCore.decodeModelPayload can reproduce the importer slug for ASCII
     source IDs. Keep every other ID, including explicitly mapped exceptions.
     """
     layouts: dict[tuple[str, ...], int] = {}
+    tables: dict[str, list] = {}
+    codes: dict[tuple[str, str], int] = {}
+
+    def encode(field, value):
+        if field not in MODEL_TABLE_FIELDS:
+            return value
+        # Lists and objects are common here. Preserve order and distinguish
+        # an explicit null from a field absent from the row's layout.
+        key = (field, dumps(value))
+        if key not in codes:
+            table = tables.setdefault(field, [])
+            codes[key] = len(table)
+            table.append(value)
+        return codes[key]
+
     rows = []
     for row in payload["models"]:
         source_id = row["source_id"]
@@ -531,10 +559,21 @@ def pack_model_payload(payload: dict) -> dict:
             and source_id.isascii()
             and row["id"] == stable_model_id(source_id)
         )
-        fields = tuple(key for key in row if key != "id" or not derive_id)
+        card = {}
+        for key, value in row.items():
+            if key == "source_metadata" and value:
+                card.update({f"source_metadata.{k}": v for k, v in value.items()})
+            elif key != "id" or not derive_id:
+                card[key] = value
+        fields = tuple(card)
         index = layouts.setdefault(fields, len(layouts))
-        rows.append([index, *(row[key] for key in fields)])
-    return {**payload, "model_fields": list(layouts), "models": rows}
+        rows.append([index, *(encode(key, card[key]) for key in fields)])
+    return {
+        **payload,
+        "model_fields": list(layouts),
+        "model_values": tables,
+        "models": rows,
+    }
 
 
 def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:

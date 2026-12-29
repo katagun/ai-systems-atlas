@@ -38,6 +38,7 @@
     ae: "🇦🇪",
     am: "🇦🇲",
     au: "🇦🇺",
+    az: "🇦🇿",
     bd: "🇧🇩",
     be: "🇧🇪",
     bg: "🇧🇬",
@@ -55,6 +56,7 @@
     fr: "🇫🇷",
     gb: "🇬🇧",
     gh: "🇬🇭",
+    gr: "🇬🇷",
     ie: "🇮🇪",
     il: "🇮🇱",
     in: "🇮🇳",
@@ -70,13 +72,16 @@
     ng: "🇳🇬",
     no: "🇳🇴",
     pl: "🇵🇱",
+    qa: "🇶🇦",
     ro: "🇷🇴",
     sa: "🇸🇦",
     se: "🇸🇪",
     sg: "🇸🇬",
     si: "🇸🇮",
+    sn: "🇸🇳",
     th: "🇹🇭",
     tr: "🇹🇷",
+    tw: "🇹🇼",
     ug: "🇺🇬",
     us: "🇺🇸",
     uz: "🇺🇿",
@@ -1043,18 +1048,40 @@
     return filterScoredCollection(runtimes, filters, LOCAL_RUNTIME_VIEW);
   }
 
-  // Each packed row begins with an index into a table of field lists.
-  // A cached full-object payload needs no decoding.
+  // A row's layout distinguishes missing fields from explicitly stored nulls.
+  // Earlier packed files have inline values and an intact source_metadata object.
+  function unpackModelRow(fields, entry, tables) {
+    const card = [];
+    const source = [];
+    const prefix = "source_metadata.";
+    fields.forEach((field, index) => {
+      let value = entry[index + 1];
+      if (Object.hasOwn(tables, field)) {
+        const table = tables[field];
+        if (!Number.isInteger(value) || value < 0 || value >= table.length) throw new Error("Invalid model value");
+        // Hydrating or editing one card must not change any of its siblings.
+        const shared = table[value];
+        value = shared && typeof shared === "object" ? structuredClone(shared) : shared;
+      }
+      if (field.startsWith(prefix)) source.push([field.slice(prefix.length), value]);
+      else card.push([field, value]);
+    });
+    if (source.length) card.push(["source_metadata", Object.fromEntries(source)]);
+    return Object.fromEntries(card);
+  }
+
   function decodeModelPayload(payload) {
     if (!payload || !Object.hasOwn(payload, "model_fields")) return payload;
-    const { model_fields: layouts, models, ...metadata } = payload;
+    const { model_fields: layouts, model_values: tables = {}, models, ...metadata } = payload;
     if (!Array.isArray(layouts) || !Array.isArray(models)
+        || !tables || typeof tables !== "object" || Array.isArray(tables) || !Object.values(tables).every(Array.isArray)
         || layouts.some(fields => !Array.isArray(fields) || fields.some(key => typeof key !== "string")
+          || (fields.includes("source_metadata") && fields.some(key => key.startsWith("source_metadata.")))
           || new Set(fields).size !== fields.length)) throw new Error("Invalid model payload");
     const records = models.map(entry => {
       const fields = Array.isArray(entry) && Number.isInteger(entry[0]) && layouts[entry[0]];
       if (!fields || entry.length !== fields.length + 1) throw new Error("Invalid model row");
-      const record = Object.fromEntries(fields.map((field, index) => [field, entry[index + 1]]));
+      const record = unpackModelRow(fields, entry, tables);
       if (!Object.hasOwn(record, "id")) {
         // Mirror stable_model_id for the ASCII source IDs selected by the builder.
         const parts = typeof record.source_id === "string" && record.source_id.toLowerCase().match(/[a-z0-9]+/g);

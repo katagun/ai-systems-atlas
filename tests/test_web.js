@@ -2019,6 +2019,30 @@ test("model boot accepts cached object payloads and rejects damaged packed rows"
   assert.throws(() => unpack([0, "X", null]), /Invalid model source ID/);
 });
 
+test("model value tables reject bad references and conflicting metadata layouts", () => {
+  const payload = {
+    model_fields: [["id", "source_metadata.family", "licenses"]],
+    model_values: { licenses: [["MIT"]] },
+    models: [[0, "model-a", null, 0]],
+  };
+  assert.deepEqual(decodeModelPayload(payload).models, [
+    { id: "model-a", source_metadata: { family: null }, licenses: ["MIT"] },
+  ]);
+  const { models } = decodeModelPayload({ ...payload, models: [...payload.models, [0, "model-b", "B", 0]] });
+  models[0].licenses.push("Apache-2.0");
+  assert.deepEqual(models[1].licenses, ["MIT"]);
+  assert.deepEqual(payload.model_values.licenses, [["MIT"]]);
+  for (const code of [-1, 1, null, "0", 0.5]) {
+    assert.throws(() => decodeModelPayload({ ...payload, models: [[0, "model-a", null, code]] }), /Invalid model value/);
+  }
+  for (const tables of [null, [], { licenses: "MIT" }]) {
+    assert.throws(() => decodeModelPayload({ ...payload, model_values: tables }), /Invalid model payload/);
+  }
+  assert.throws(() => decodeModelPayload({
+    ...payload, model_fields: [["id", "source_metadata", "source_metadata.family"]],
+  }), /Invalid model payload/);
+});
+
 const BADGE_FIELD_VOCABULARIES = {
   execution_boundaries: "execution_boundaries",
   agent_capabilities: "agent_capabilities",
