@@ -15020,6 +15020,1154 @@
       "display_order": 2650,
       "verified_at": "2026-12-29",
       "parent_organization": "University of Zurich"
+    },
+    {
+      "id": "lab-ai-institute-lncc",
+      "name": "AI Institute of LNCC",
+      "url": "https://huggingface.co/AIInstituteLNCC",
+      "description": "The AI Institute of LNCC develops the Manacá family for Brazilian Portuguese in Petrópolis, Brazil. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "br",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Brazil’s National Laboratory for Scientific Computing runs the institute. It publishes Manacá under AIInstituteLNCC and works with Japan’s National Institute of Informatics and LLM-jp.",
+      "catalog_names": [
+        "AI Institute of LNCC"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/AIInstituteLNCC"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Instituto-IA-LNCC"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Institute, parent and location",
+          "url": "https://huggingface.co/AIInstituteLNCC",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official code organization",
+          "url": "https://github.com/Instituto-IA-LNCC",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research collaboration",
+          "url": "https://github.com/Instituto-IA-LNCC/manaca-1b-base",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2660,
+      "verified_at": "2026-12-29",
+      "parent_organization": "National Laboratory for Scientific Computing (LNCC)"
+    },
+    {
+      "id": "lab-aiax-lab",
+      "name": "AIAX Lab",
+      "url": "https://github.com/aiax-research",
+      "description": "Daejin University’s AIAX Lab studies language models and trains Korean text generators. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The AI & AX Research Lab at Daejin University publishes under aiax-lab and aiax-research. It credits DeepDynamic as a joint developer of Eunyul.",
+      "catalog_names": [
+        "AIAX Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/aiax-research"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/aiax-lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab, university and country",
+          "url": "https://github.com/aiax-research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University model publisher",
+          "url": "https://huggingface.co/aiax-lab",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Joint development and original release",
+          "url": "https://github.com/aiax-research/Eunyul-8B-Base",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2670,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Daejin University"
+    },
+    {
+      "id": "lab-aspas-labs",
+      "name": "Aspas Labs",
+      "url": "https://aspaslabs.com/",
+      "description": "Aspas Labs is an independent Brazilian AI lab that trains decision models and language models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "br",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company identifies Goldenfish G1 as its first model. Its aspaslabs profile links both the research site and the aspas-labs code organization.",
+      "catalog_names": [
+        "Aspas Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/aspaslabs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/aspas-labs"
+        },
+        {
+          "kind": "news",
+          "url": "https://aspaslabs.com/news/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and model authorship",
+          "url": "https://aspaslabs.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company and models",
+          "url": "https://huggingface.co/aspaslabs",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/aspas-labs",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research releases",
+          "url": "https://aspaslabs.com/news/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Goldenfish authorship",
+          "url": "https://aspaslabs.com/goldenfish-g1/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2680,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-atlantica",
+      "name": "Atlantica",
+      "url": "https://atlantica.ma/",
+      "description": "Atlantica develops Moroccan chat, speech recognition and speech synthesis models and operates the API and playgrounds that serve them. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ma",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Atlantica is a registered Moroccan sole proprietorship with a correspondence address in Errachidia. The business publishes model cards under the Atlantica name and runs its own chat and voice services.",
+      "catalog_names": [
+        "Atlantica"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://atlantica.ma/models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://atlantica.ma/updates"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/atlantica"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Business and model services",
+          "url": "https://atlantica.ma/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Registration, operator and service terms",
+          "url": "https://atlantica.ma/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API and model catalog",
+          "url": "https://atlantica.ma/models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Version announcements",
+          "url": "https://atlantica.ma/updates",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company publishing account",
+          "url": "https://huggingface.co/atlantica",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2690,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-bh-language-ai",
+      "name": "BH Language AI",
+      "url": "https://github.com/BH-Language-AI",
+      "description": "BH Language AI develops Bosnian language models for reading passages, checking claims and finding evidence. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ba",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Kolektiv d.o.o. in Jelah and Gamatrade d.o.o. in Usora jointly lead the initiative in Bosnia and Herzegovina. It publishes model weights and code under the shared BH-Language-AI name.",
+      "catalog_names": [
+        "BH Language AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/BH-Language-AI"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/BH-Language-AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Joint leadership and location",
+          "url": "https://github.com/BH-Language-AI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language models and research areas",
+          "url": "https://huggingface.co/BH-Language-AI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2700,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-capibara-llm",
+      "name": "Capibara-LLM",
+      "url": "https://huggingface.co/Capibara-LLM",
+      "description": "Capibara-LLM is a Paraguayan research community developing datasets and adapting language models for Guarani and Jopara. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "py",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The community publishes both training corpora and models as Capibara-LLM. Its project pages locate the work in Paraguay and invite outside research contributions.",
+      "catalog_names": [
+        "Capibara-LLM"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Capibara-LLM"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Capibara-LLM"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research community and releases",
+          "url": "https://huggingface.co/Capibara-LLM",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project scope and location",
+          "url": "https://github.com/Capibara-LLM",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2710,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-carangueijo-labs",
+      "name": "Carangueijo Labs",
+      "url": "https://huggingface.co/Carangueijo-Labs",
+      "description": "Carangueijo Labs is an independent Brazilian lab that trains compact Portuguese models designed to run on consumer hardware. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "br",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit lab publishes Carangas and Super-Carangas under the Carangueijo-Labs name. Its code organization documents training and evaluation.",
+      "catalog_names": [
+        "Carangueijo Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Carangueijo-Labs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Carangueijo-Labs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and model families",
+          "url": "https://huggingface.co/Carangueijo-Labs",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Brazilian research organization",
+          "url": "https://github.com/Carangueijo-Labs",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2720,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-coil-d",
+      "name": "Centre of Indian Language Data",
+      "url": "https://coild-bhashini.github.io/index.html",
+      "description": "The Centre of Indian Language Data builds translation models and parallel corpora for Indian languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "COIL-D is a multi-institution research project under India’s BHASHINI mission. Its project site names the leadership at IIT Patna and partner institutions. The center publishes its own translations under COIL-D.",
+      "catalog_names": [
+        "Centre of Indian Language Data"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/COIL-D"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Mission, institutional partners and Indian government funding",
+          "url": "https://coild-bhashini.github.io/index.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University publisher and translation models",
+          "url": "https://huggingface.co/COIL-D",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2730,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-fabryka-ai",
+      "name": "Fabryka AI",
+      "url": "https://fabryka.ai/",
+      "description": "Fabryka AI is a Warsaw research lab that trains Polish and English language models and publishes its experiments with model size and instruction following. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "pl",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Fabryka AI operates as a sole proprietorship in Warsaw, Poland. Its model channel uses the SlayerLab name for research, alongside a separate service that also runs models from other developers.",
+      "catalog_names": [
+        "Fabryka AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/FabrykaAI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research laboratory and location",
+          "url": "https://fabryka.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator and business identity",
+          "url": "https://fabryka.ai/en/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "SlayerLab research and publisher channel",
+          "url": "https://huggingface.co/FabrykaAI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2740,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-g-group-ai-lab",
+      "name": "G-Group AI Lab",
+      "url": "https://huggingface.co/g-group-ai-lab",
+      "description": "G-Group AI Lab develops speech recognition and voice generation models for Vietnamese. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "vn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab links its publishing account to G-Group Technology Corporation, a Vietnamese technology group headquartered in Hanoi with a southern office in Ho Chi Minh City. The lab uses separate accounts for model files and code.",
+      "catalog_names": [
+        "G-Group AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/g-group-ai-lab"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ggroup-ai-lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and parent website",
+          "url": "https://huggingface.co/g-group-ai-lab",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Gipformer source organization",
+          "url": "https://github.com/ggroup-ai-lab",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Group history and headquarters",
+          "url": "https://g-group.vn/en/gioi-thieu",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate offices",
+          "url": "https://g-group.vn/en/lien-he",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model releases",
+          "url": "https://github.com/ggroup-ai-lab/gipformer",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2750,
+      "verified_at": "2026-12-29",
+      "parent_organization": "G-Group Technology Corporation"
+    },
+    {
+      "id": "lab-guaran-ia",
+      "name": "GuaranIA",
+      "url": "https://guarania.org/",
+      "description": "GuaranIA develops text models, datasets and tools for Guarani speakers in Paraguay. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "py",
+      "admission_basis": "reviewed_release",
+      "organization_note": "CIDIT develops GuaranIA in Paraguay. The project publishes models and code as guaran-ia and identifies itself as a nonprofit initiative.",
+      "catalog_names": [
+        "GuaranIA"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/guaran-ia"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/guaran-ia"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Project and developer",
+          "url": "https://guarania.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Development team and country",
+          "url": "https://github.com/guaran-ia",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/guaran-ia",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2760,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-i-dot-ai",
+      "name": "Incubator for Artificial Intelligence",
+      "url": "https://github.com/i-dot-ai",
+      "description": "The UK government’s Incubator for Artificial Intelligence develops public sector AI tools. Its language models translate legislation between Welsh and English. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "gb",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The incubator became part of the Government Digital Service in January 2025. Its team continues to publish as i.AI and uses the i-dot-ai name for its code and Welsh translation models.",
+      "catalog_names": [
+        "Incubator for Artificial Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/i-dot-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/i-dot-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Government reorganization and department",
+          "url": "https://www.gov.uk/government/organisations/incubator-for-artificial-intelligence",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Team identity and location",
+          "url": "https://github.com/i-dot-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Incubator model collection",
+          "url": "https://huggingface.co/i-dot-ai",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2770,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Government Digital Service"
+    },
+    {
+      "id": "lab-knovel-engineering",
+      "name": "Knovel Engineering",
+      "url": "https://knoveleng.com/",
+      "description": "Knovel Engineering builds cloud and AI systems and publishes research on language models for classification and routing. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "sg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Knovel identifies itself as a technology consultancy and gives a Singapore address in its website terms. It publishes decision models under knoveleng.",
+      "catalog_names": [
+        "Knovel Engineering"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/knoveleng"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/knoveleng"
+        },
+        {
+          "kind": "news",
+          "url": "https://knoveleng.com/articles/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Business areas",
+          "url": "https://knoveleng.com/about-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate address",
+          "url": "https://knoveleng.com/terms-and-conditions/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Contact details",
+          "url": "https://knoveleng.com/contact-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publishing account",
+          "url": "https://huggingface.co/knoveleng",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Singapore code organization",
+          "url": "https://github.com/knoveleng",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company articles",
+          "url": "https://knoveleng.com/articles/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2780,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-nepal-get-online",
+      "name": "Nepal Get Online",
+      "url": "https://nepalgetonline.com/company/",
+      "description": "Nepal Get Online builds business software and publishes Nepali models for messaging, speech, document reading and search. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "np",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Nepal Get Online Pvt. Ltd. lists its registered office in Damauli, Tanahun. Its Nepali AI catalog and nepalgetonline publishing account connect the NGO model names to the company’s wider software business.",
+      "catalog_names": [
+        "Nepal Get Online"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://nepalgetonline.com/nepali-ai/"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/nepalgetonline"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company identity and registration",
+          "url": "https://nepalgetonline.com/company/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Software business and address",
+          "url": "https://nepalgetonline.com/terms/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Nepali model catalog",
+          "url": "https://nepalgetonline.com/nepali-ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official model releases",
+          "url": "https://huggingface.co/nepalgetonline",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2790,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-proxima-ai",
+      "name": "Proxima AI Company",
+      "url": "https://www.proxima.pk/",
+      "description": "Proxima AI Company develops speech recognizers and text encoders for Urdu, Sindhi and other languages used in Pakistan. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "pk",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company lists its business address in Karachi. The ProximaAI publishing account links that company site and the Proxima-AI-Co organization, which distributes the Canopy inference software.",
+      "catalog_names": [
+        "Proxima AI Company"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ProximaAI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Proxima-AI-Co"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company business and Karachi contact address",
+          "url": "https://www.proxima.pk/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher and company links",
+          "url": "https://huggingface.co/ProximaAI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/Proxima-AI-Co",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Canopy speech inference",
+          "url": "https://github.com/Proxima-AI-Co/canopy",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2800,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-surus",
+      "name": "SURUS",
+      "url": "https://surus.lat/",
+      "description": "SURUS is a Buenos Aires AI lab developing models for Latin American applications, including local speech recognition. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ar",
+      "admission_basis": "reviewed_release",
+      "organization_note": "SURUS publishes its models as surus-ai and code as surus-lat. It develops models alongside its work with businesses, universities and public institutions.",
+      "catalog_names": [
+        "SURUS"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/surus-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/surus-lat"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and location",
+          "url": "https://surus.lat/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/surus-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization and country",
+          "url": "https://github.com/surus-lat",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2810,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-schift",
+      "name": "Schift",
+      "url": "https://schift.io/",
+      "description": "Schift develops Korean writing, speech and document processing models for work with text and recordings. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Room821 Inc. operates Schift and lists its address in Seoul. The team publishes software and fine-tuned weights under schift-io.",
+      "catalog_names": [
+        "Schift"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/schift-io"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/schift-io"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Products and operator",
+          "url": "https://schift.io/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and Seoul address",
+          "url": "https://schift.io/ko/terms/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "English service terms",
+          "url": "https://schift.io/en/terms/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/schift-io",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization and country",
+          "url": "https://github.com/schift-io",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2820,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-scicom-ai",
+      "name": "Scicom AI",
+      "url": "https://scicom.app/",
+      "description": "Scicom AI develops speech recognition, restoration and synthesis models for multilingual customer service in Malaysia. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "my",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Scicom (MSC) Berhad presents Scicom AI as its in-house AI operation. The company lists its corporate office in Kuala Lumpur and publishes model files under Scicom-intl.",
+      "catalog_names": [
+        "Scicom AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Scicom-intl"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "In-house voice research",
+          "url": "https://scicom.app/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate AI operation",
+          "url": "https://scicom-intl.com/artificial-intelligence/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Parent organization",
+          "url": "https://scicom-intl.com/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate office",
+          "url": "https://scicom-intl.com/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Verified model publisher",
+          "url": "https://huggingface.co/Scicom-intl",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2830,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Scicom (MSC) Berhad"
+    },
+    {
+      "id": "lab-synapsr",
+      "name": "Synapsr",
+      "url": "https://synapsr.io/",
+      "description": "Synapsr builds software in Brest, France. Its Komz project develops speech recognition and speech synthesis for Breton. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Synapsr publishes the Komz speech models and builds the offline transcription app. The team also develops software products outside speech technology and works as Lumy on custom projects.",
+      "catalog_names": [
+        "Synapsr"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Synapsr"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Team, location and product range",
+          "url": "https://synapsr.io/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official code organization",
+          "url": "https://github.com/Synapsr",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Komz app and model formats",
+          "url": "https://github.com/Synapsr/Komz",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model publisher",
+          "url": "https://huggingface.co/Synapsr",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2840,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-thaki-cloud",
+      "name": "Thaki Cloud",
+      "url": "https://www.thakicloud.com/en",
+      "description": "Thaki Cloud develops AI infrastructure and publishes specialist language models for software agents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Thaki Cloud Korea, Inc. identifies Seoul as its headquarters. It operates GPU cloud infrastructure and publishes models and engineering work under ThakiCloud.",
+      "catalog_names": [
+        "Thaki Cloud"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ThakiCloud"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ThakiCloud"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Legal entity, headquarters and operations",
+          "url": "https://www.thakicloud.com/en/company",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Contact office",
+          "url": "https://www.thakicloud.com/en/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Platform and cloud products",
+          "url": "https://www.thakicloud.com/en",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/ThakiCloud",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering organization",
+          "url": "https://github.com/ThakiCloud",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company site linked by the model account",
+          "url": "https://www.thakicloud.co.kr/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2850,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-udgam-labs",
+      "name": "Udgam Labs",
+      "url": "https://udgamlabs.com/about",
+      "description": "Udgam Labs develops language, translation and speech models for local use. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Udgam Labs LLP operates in New Delhi, India. The company identifies Udgam Labs, Inc., incorporated in Delaware, as its US subsidiary. The Indian partnership is credited on the Paar releases.",
+      "catalog_names": [
+        "Udgam Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://udgamlabs.com/models"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/udgamlabs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab, Indian partnership and US subsidiary",
+          "url": "https://udgamlabs.com/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Operating entity and principal address",
+          "url": "https://udgamlabs.com/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publication dates",
+          "url": "https://udgamlabs.com/models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release publisher",
+          "url": "https://huggingface.co/udgamlabs",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2860,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-malta-nlp",
+      "name": "University of Malta NLP Group",
+      "url": "https://huggingface.co/MLRS",
+      "description": "The University of Malta NLP Group builds language models and tools for Maltese, including a spelling and grammar corrector. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "mt",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The university group publishes models through the Maltese Language Resource Server (MLRS). The university lists MLRS among its research projects and identifies Msida as its main campus in Malta.",
+      "catalog_names": [
+        "University of Malta NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/MLRS"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model publisher and group affiliation",
+          "url": "https://huggingface.co/MLRS",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "MLRS research project",
+          "url": "https://www.um.edu.mt/linguistics/ourresearch/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University location",
+          "url": "https://www.um.edu.mt/contact/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2870,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Malta"
+    },
+    {
+      "id": "lab-yvyrai",
+      "name": "YvyrAI",
+      "url": "https://yvyrai.lat/empresa",
+      "description": "YvyrAI is an Asunción lab that trains Spanish language models and builds software for local businesses. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "py",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The team lists its leadership in Asunción, Paraguay. Its founder trained Nano and Mini under the YvyrAI project name, and the lab links both releases from its model catalog.",
+      "catalog_names": [
+        "YvyrAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://yvyrai.lat/modelos"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Team and location",
+          "url": "https://yvyrai.lat/empresa",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official model catalog",
+          "url": "https://yvyrai.lat/modelos",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher and licenses",
+          "url": "https://yvyrai.lat/terminos",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2880,
+      "verified_at": "2026-12-29"
     }
   ],
   "updated_at": "2026-12-28"

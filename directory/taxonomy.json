@@ -1125,6 +1125,10 @@
   ],
   "countries": [
     {
+      "id": "ar",
+      "name": "Argentina"
+    },
+    {
       "id": "am",
       "name": "Armenia"
     },
@@ -1145,6 +1149,10 @@
       "id": "be",
       "name": "Belgium",
       "definition": "Headquartered in Belgium (ISO 3166-1 BE)."
+    },
+    {
+      "id": "ba",
+      "name": "Bosnia and Herzegovina"
     },
     {
       "id": "br",
@@ -1254,12 +1262,32 @@
       "definition": "Headquartered in Malaysia (ISO 3166-1 MY)."
     },
     {
+      "id": "mt",
+      "name": "Malta"
+    },
+    {
+      "id": "ma",
+      "name": "Morocco"
+    },
+    {
+      "id": "np",
+      "name": "Nepal"
+    },
+    {
       "id": "ng",
       "name": "Nigeria"
     },
     {
       "id": "no",
       "name": "Norway"
+    },
+    {
+      "id": "pk",
+      "name": "Pakistan"
+    },
+    {
+      "id": "py",
+      "name": "Paraguay"
     },
     {
       "id": "pl",
@@ -1355,6 +1383,10 @@
     {
       "id": "uz",
       "name": "Uzbekistan"
+    },
+    {
+      "id": "vn",
+      "name": "Vietnam"
     },
     {
       "id": "none_listed",
@@ -3027,6 +3059,11 @@
       "id": "LicenseRef-OpenFormosa-AUP",
       "name": "OpenFormosa Acceptable Use Policy and Access Terms",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Atlantica-Terms-of-Use",
+      "name": "Atlantica Terms of Use",
+      "kind": "proprietary"
     }
   ],
   "source_models": [
