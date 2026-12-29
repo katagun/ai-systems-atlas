@@ -157,6 +157,28 @@ class PromoteModelCandidateTests(unittest.TestCase):
         self.assertEqual(original_models, models_path.read_bytes())
         self.assertEqual(original_candidates, candidates_path.read_bytes())
 
+    def test_open_model_accepts_a_single_open_content_license(self) -> None:
+        self.record["source_model"] = "open_source"
+        self.record["license_review_status"] = "declared"
+        for license_id in ("CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0"):
+            with self.subTest(license_id=license_id):
+                self.record["licenses"] = [license_id]
+                self.record["license_evidence"] = [
+                    {
+                        "kind": "web_terms",
+                        "license_id": license_id,
+                        "scope": "Model weights and tokenizer",
+                        "url": self.record["url"],
+                        "declaration_only": True,
+                        "verified_at": self.record["verified_at"],
+                    }
+                ]
+                if license_id == "CC-BY-NC-4.0":
+                    with self.assertRaisesRegex(PromotionError, "license kinds"):
+                        preflight_promotion(self.root, self.record)
+                else:
+                    preflight_promotion(self.root, self.record)
+
     def test_apply_adds_reviewed_record_and_removes_only_its_candidate(self) -> None:
         models_path = self.root / "directory" / "models.json"
         candidates_path = self.root / "directory" / "model-candidates.json"

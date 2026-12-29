@@ -1,0 +1,520 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-artpark-iisc-sravaani-1-0-live",
+      "sha256": "a757cfdb1bb794e0781f2157fee91329d27dc0e9580efd7deb9aa9a776e01178",
+      "challenge": "Are the latency settings separate releases, or is this the earlier 0.5-live demo?",
+      "outcome": "The cache-aware 475M model has one set of weights for all five modes. The public demo code still selects 0.5-live, so I counted only downloads for 1.0-live. The December 15 publication and explicit MIT listing belong to this checkpoint."
+    },
+    {
+      "record": "models:model-artpark-iisc-sravaani-1-5",
+      "sha256": "7927749b6af8479fe84b0953ce46451aa52e6018987b0ce5b3cb40b384b39d63",
+      "challenge": "Is this an ONNX export of 1.0, and is the Studio access claim specific to the 1.5 release?",
+      "outcome": "The model card documents a new decoder, tokenizer and full fine-tuning on the earlier encoder. The project identifies 1.5 for API users and its demo code loads that exact checkpoint. TorchScript and ONNX remain formats. I kept MIT at declared status and used the December 16 publication."
+    },
+    {
+      "record": "models:model-bsc-lt-switchxl-think-openthinker3-7b",
+      "sha256": "3d42c77b3665af5c3baec707b497b72789ba0a165704e06e9041cb066e22460e",
+      "challenge": "Is this just a template parameter applied to ordinary OpenThinker3 weights?",
+      "outcome": "The December 4 upload accompanies supervised training over the five-by-five language combinations. I traced OpenThinker3 to Qwen2.5-7B-Instruct and its original base. The vLLM endpoint is a local serving example."
+    },
+    {
+      "record": "models:model-bsc-lt-switchxl-think-smollm3-3b",
+      "sha256": "5d831ef007d283c79d8fd008e75680ee33139fa767cf8c0ada02656b83ca80e9",
+      "challenge": "Does the shared SwitchXL training corpus make this a compressed copy of the 7B model?",
+      "outcome": "The SmolLM3 card and BSC training notes identify a distinct 3B backbone and separately trained weights on December 4. I checked both parent declarations and retained the developer’s proof-of-concept caveat."
+    },
+    {
+      "record": "models:model-cenia-mt5-large-spa-arn",
+      "sha256": "c0b1682ab3d8612c48bf967d9cffa6f38b7bc5a04c99987a72a538660213ba0c",
+      "challenge": "Does the copied Rapanui loading example indicate a duplicated checkpoint?",
+      "outcome": "The Mapuzungún card names three orthographies. I found the corresponding added tokens and independent model and tokenizer hashes. I flagged the incorrect example and kept the license declared because of the mT5 base."
+    },
+    {
+      "record": "models:model-cenia-mt5-large-spa-rap",
+      "sha256": "2dd82e94c7172dcf416b0bb2f9fef475ef3db13354161c34b66965361e783e07",
+      "challenge": "Does the mri_Latn control code indicate a Māori release instead of Rapanui?",
+      "outcome": "CENIA explicitly identifies Rapanui. I checked the two special tokens and compared the distinct model and tokenizer hashes against the Mapuzungún repository. The mT5 base license rests on a publisher declaration."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-marian-da-fo",
+      "sha256": "8f22caca6fad9da5ac456b8f63f27797d96c2dee25a249c9b890a80d16781085",
+      "challenge": "Is this a Danish setting on the Icelandic Marian model, which also used Danish training examples?",
+      "outcome": "The Danish model has a distinct 4,000-unit vocabulary and its own December 22 weights. The training section distinguishes synthetic data from weight initialization. I checked the publisher’s CC BY 4.0 grant and retained the corpus license caveat."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-marian-is-fo",
+      "sha256": "b62b753b579d31eed5d2798378120cefe185eb4b691c39db797c6f7375b6d1bf",
+      "challenge": "Does the use of an NLLB model for back-translation make the Marian release a noncommercial NLLB fine-tune?",
+      "outcome": "The card reports independent training with an 8,000-unit vocabulary. NLLB produced synthetic Icelandic examples, while the publisher declares CC BY 4.0 for the resulting model. I grouped the native and converted weights under the December 22 release."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-da-en-is-fo",
+      "sha256": "c870a31db588316a64d3eb2f9ef45d11d591a2cc78e4115f483ddcd41f8f330b",
+      "challenge": "Is this a router for the six bilingual releases from December 22?",
+      "outcome": "The December 29 repository contains new weights trained jointly across three directions. The card compares these weights with the individual fine-tunes and sets one output language. The source tag changes the tokenizer setting. Both publisher and parent specify CC BY-NC 4.0."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-da-fo",
+      "sha256": "9d3b42e2da298d3c556203883c2d2c689a8cd0ade2cec503f589c39af6032dba",
+      "challenge": "Does the Danish default in the joint release identify the same weights under a shorter name?",
+      "outcome": "The publisher trained a separate Danish-source checkpoint on December 22. The December 29 card compares it to the joint fine-tune, with distinct scores. I verified the CC BY-NC declarations for both the adaptation and its base."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-en-fo",
+      "sha256": "f96a7595f34f66d8d07c890c33e58ae786995e2d09f4c6888a2c8295401676fa",
+      "challenge": "Was this checkpoint replaced outright by the December 29 joint fine-tune?",
+      "outcome": "The later card compares its trained weights with this English-only December 22 baseline. This model targets Faroese and uses its own selected checkpoint. I checked the publisher and parent license declarations."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-fo-da",
+      "sha256": "84b345237a3f5d3739b9244b66d0d4328c490ea86030ce626094b8572ea366a7",
+      "challenge": "Does the Faroese–Danish label refer only to training pairs shared with Danish-to-Faroese?",
+      "outcome": "The checkpoint fixes the source as Faroese and the target as Danish. The December 22 upload and its own direction-specific evaluation distinguish it from the reverse model. Both license declarations restrict commercial reuse."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-fo-en",
+      "sha256": "c7941cd2e1923d17e0bc742f164556105d358cb48eda5b7712eed16bcfc2703d",
+      "challenge": "Does the joint three-source checkpoint also translate Faroese back to English?",
+      "outcome": "The joint model always outputs Faroese. This release ships a separate December 22 checkpoint with English as the target and its own FLORES+ results. I confirmed the same noncommercial grant on the parent."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-fo-is",
+      "sha256": "8bc1532054e4f644f9286312e622c338ea5ded3d1c64624ceb8d87531f45c092",
+      "challenge": "Could the Icelandic output come from reversing the Icelandic-input checkpoint at runtime?",
+      "outcome": "The December 22 repository names Icelandic as its target and supplies its own weights. The team used 196 direct pairs alongside synthetic Icelandic targets. I checked the noncommercial parent terms and the release-specific declaration."
+    },
+    {
+      "record": "models:model-helsinki-nlp-faroese-mt-nllb-1-3b-is-fo",
+      "sha256": "4c6b0b6f6702f9d58fe8fd50c67d19db8556bfefa18b158b18cfc7ea4d1d1ce5",
+      "challenge": "Does training with Danish data also justify advertising this model for Danish input?",
+      "outcome": "The publisher directs Danish inputs to another model. The December 22 weights and evaluation cover Icelandic to Faroese. The CC BY-NC grant is explicit on the adaptation and the NLLB parent."
+    },
+    {
+      "record": "models:model-hitz-latxa-3-122b-a10b",
+      "sha256": "43f4a05be88ff9411fe8b7a7df991af91173a58aecbb95f28134ddc56b1a8119",
+      "challenge": "Are the FP8 download, Labs preview and stable Basque chat service three independent releases?",
+      "outcome": "The November 18 bulletin and model card tie Labs to Latxa 3 and describe FP8 as a lower-memory copy. The stable site runs Latxa 2. I checked the separate application rules and confirmed Clodei lists the new model for text. Its listing does not establish hosted vision support."
+    },
+    {
+      "record": "models:model-kapturecx-kalam-base",
+      "sha256": "9fd8fb29242d9da2cae3436a6c1dd7d8f6259dd70e15f722f9881cde1528b5c9",
+      "challenge": "Is this an unmodified base checkpoint or a second publication of Kalam-tiny?",
+      "outcome": "All layers were further trained from Whisper Base. I checked the separate parameter tensors listed by the card, the parent repository and the deployment alternatives. December 16 is the public event, later than the November repository creation."
+    },
+    {
+      "record": "models:model-kapturecx-kalam-small",
+      "sha256": "808b3dbe9a1e35f60ede057cb0de0b8d792569df21d2161c05dd5801aa19d61b",
+      "challenge": "Does the same direct Whisper lineage as Kalam-base apply, or is there an additional attribution requirement?",
+      "outcome": "The initialization paragraph and Collabora’s own Hindi card establish an intermediate CC BY 4.0 fine-tune. I retained its attribution alongside the upstream Whisper notices and Kapture’s noncommercial terms. All layers changed. The conversion instructions describe no additional release."
+    },
+    {
+      "record": "models:model-kapturecx-kalam-tiny",
+      "sha256": "4953021d7ee80d3a3539bc21536e854824fe9bf8028c1033d718549c656d815f",
+      "challenge": "Is this a quantized copy of Kalam-base, or the original multilingual Whisper Tiny under a different name?",
+      "outcome": "The training account describes updating all layers of Whisper Tiny. The separate parameter counts, released weights and Hindi and English instructions establish a distinct model. I used the December 16 publication event and checked both upstream notices."
+    },
+    {
+      "record": "models:model-latam-gpt-llama-3-1-70b-latamgpt-sft-1-0",
+      "sha256": "50123e0186b78fbfd02940163818f23420166d5ad9d8e6269f962d9524690d2c",
+      "challenge": "Was the February 10 base-model announcement also the release date of the supervised weights, with an independent Azure deployment?",
+      "outcome": "The FAQ names the initial base model while the resource page and 30 weight shards identify SFT 1.0. I left its precise publication date unset. Microsoft contributed infrastructure, and Copuchat names the SFT model. I checked the linked Meta grant and usage policy plus app-specific consent."
+    },
+    {
+      "record": "models:model-maritaca-ai-s5",
+      "sha256": "819814e5ca555eca342aef0a7c647bddd14fddef8b8b661c7d6492d7cde83141",
+      "challenge": "Do the S5 route, S5 BR-SP and S5-free names refer to three separately trained models?",
+      "outcome": "The November 3 launch identifies one release. Maritaca lists BR-SP as identical with Brazilian processing and S5-free as retired. I checked chat and API access, excluded the separately trained Nano weights and kept file extraction outside the model."
+    },
+    {
+      "record": "models:model-maritaca-ai-s5-nano",
+      "sha256": "662254cd78bf1c6981659a5896829d0d7475c664de0f2aac17333287f588a424",
+      "challenge": "Is Nano only a cheaper name for S5, and do its Think and Instruct modes need separate records?",
+      "outcome": "The November 6 publication event follows a November 2 upload. Maritaca identifies distinct Qwen3.5-4B training and one checkpoint with two modes. I confirmed image support and both Apache licenses, then accounted for the additional service terms on the combined release."
+    },
+    {
+      "record": "models:model-naiss-se-e5-large-global-nordic",
+      "sha256": "b4bbe1e685840d38e9077780b5cda54f4c7eafa33bde3288944b09ae573fa5cb",
+      "challenge": "Is this a mirror of multilingual E5 under an unqualified MIT grant?",
+      "outcome": "The December 23 release mixes the original with a checkpoint trained for 2,000 steps on retrieval triplets. The model and parent both declare MIT. I also checked the lab’s December release notice, which explicitly requires human oversight in high-stakes workflows."
+    },
+    {
+      "record": "models:model-naiss-se-nordic-saga-large",
+      "sha256": "cdbe24180b5defdac3455a95f842b63f0b143f2affa8ff86bf4fd1f7b3d290a6",
+      "challenge": "Is Large a size variant of the compact Saga encoder with the same underlying release?",
+      "outcome": "The December 14 upload descends from Qwen3-Embedding-4B and uses a separate full-parameter adaptation and merge. Compact Saga uses another backbone. I traced the Apache terms through Qwen3-4B-Base and retained the lab-wide human oversight condition."
+    },
+    {
+      "record": "models:model-pfnet-plamo-3-0-8b-fin-omni-exp1",
+      "sha256": "85aec86a2211f2f7ec8d678a416a099ee8232ce382bd5d0ad8e8316ebeacbc51",
+      "challenge": "Could this be a smaller export of the 8B release, subject to the same SigLIP-HD MIT grant?",
+      "outcome": "PFN describes a separate 0.8B language model with a 0.6B audio encoder and a vision tower combining SigLIP 2 and Granite-Docling. I checked the Apache files for both vision sources, the audio encoder and the mel filters. The PLaMo restrictions still cover the whole model."
+    },
+    {
+      "record": "models:model-pfnet-plamo-3-8b-fin-omni-exp1",
+      "sha256": "cb406f9387037abad6aa57995fc0ed8e4a446733dbbb7b81974c2bd6def76aa4",
+      "challenge": "Do the MIT vision weights make the entire model permissive, and is the smaller edition a quantization?",
+      "outcome": "The larger model uses SigLIP-HD based on SigLIP 2 and the 1.7B Qwen3-ASR audio encoder. I matched the four scoped license texts to the notices. PFN’s threshold and registration terms apply to the combined release. Its two encoders and language weights differ from the smaller model."
+    },
+    {
+      "record": "models:model-polygl0t-pilea-0-6b-base",
+      "sha256": "bc5567682dfc3dfbcce7660f95b6743a72ce286d5e995724c6378aac6c0611c6",
+      "challenge": "Does the Llama architecture imply inherited Llama weights or Meta license restrictions?",
+      "outcome": "The team describes pretraining from scratch with a new German tokenizer. I checked the named authors’ Apache license and final weights, distinguished intermediate revisions, and used the December 17 announcement rather than the earlier staged upload."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-0-5b-base",
+      "sha256": "354c23453a15eb300e2c419fdd1822e202b3f388e830a1dc584682f52945977d",
+      "challenge": "Is this simply Qwen3-0.6B-Base with a Portuguese tokenizer, or a newly trained release?",
+      "outcome": "The 0.5B card documents continued training after the vocabulary change, then context extension to 32,768 tokens. I checked the 986 MB checkpoint and its grant against the Qwen original. The December 16 launch distinguishes this base from the two chat releases."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-0-5b-instruct",
+      "sha256": "5690d2792ece8c52269a89f61dbdfc20ff43559183d59d654dc3f3d1e1a25ec0",
+      "challenge": "Is Tucano3-0.5B-Instruct just a switch that suppresses reasoning in the 0.5B Think checkpoint?",
+      "outcome": "Polyglot reports independent instruction tuning and preference optimization from Tucano3-0.5B-Base. I verified the 986 MB artifact, its direct-answer template and the license chain back to Qwen3-0.6B-Base. FP8 and GGUF share this identity."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-0-5b-think",
+      "sha256": "6b3a42c1d469f40196d19380948e94aab77e3e6bcfd79382b11d810e79c5c36f",
+      "challenge": "Does a different chat template alone account for the reasoning output of Tucano3-0.5B-Think?",
+      "outcome": "The publisher lists reasoning-specific supervised training and preference optimization from Tucano3-0.5B-Base, independent of Instruct. I traced its 986 MB BF16 checkpoint through the Portuguese base to Qwen3-0.6B-Base and checked all three Apache grants."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-1-5b-base",
+      "sha256": "df0d864c7592593746da1c5ff259ff566b92bdcd72d53cc81098ac4baf6552e8",
+      "challenge": "Is this simply Qwen3-1.7B-Base with a Portuguese tokenizer, or a newly trained release?",
+      "outcome": "The 1.5B card documents continued training after the vocabulary change, then context extension to 32,768 tokens. I checked the 3.03 GB checkpoint and its grant against the Qwen original. The December 16 launch distinguishes this base from the two chat releases."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-1-5b-instruct",
+      "sha256": "bcc03e3ba08e22a0ccc01e8fd371411c9a6a26394da64b1b8a88e764d4f96be2",
+      "challenge": "Is Tucano3-1.5B-Instruct just a switch that suppresses reasoning in the 1.5B Think checkpoint?",
+      "outcome": "Polyglot reports independent instruction tuning and preference optimization from Tucano3-1.5B-Base. I verified the 3.03 GB artifact, its direct-answer template and the license chain back to Qwen3-1.7B-Base. FP8 and GGUF share this identity."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-1-5b-think",
+      "sha256": "238008d675177a7bab56d22f2760424e926015687ca05d92b715947ce01d9eed",
+      "challenge": "Does a different chat template alone account for the reasoning output of Tucano3-1.5B-Think?",
+      "outcome": "The publisher lists reasoning-specific supervised training and preference optimization from Tucano3-1.5B-Base, independent of Instruct. I traced its 3.03 GB BF16 checkpoint through the Portuguese base to Qwen3-1.7B-Base and checked all three Apache grants."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-35b-a3b-base",
+      "sha256": "8ae2f7d8e7630b29743590dce7ad98b65ddf46bae129aa1a2df9654d665d8abe",
+      "challenge": "Is this simply Qwen3.6-35B-A3B with a Portuguese tokenizer, or a newly trained release?",
+      "outcome": "The 35B-A3B card documents continued training after the vocabulary change, then context extension to 131,072 tokens. I checked the 67.7 GB checkpoint and its grant against the Qwen original. The December 16 launch distinguishes this base from the two chat releases. The model card documents text inputs only despite the Qwen parent’s broader capabilities."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-35b-a3b-instruct",
+      "sha256": "2fe7db736aa025c2497a699cfffd23e6b6911a1691c0cc75b0914c533cead992",
+      "challenge": "Is Tucano3-35B-A3B-Instruct just a switch that suppresses reasoning in the 35B-A3B Think checkpoint?",
+      "outcome": "Polyglot reports independent instruction tuning and preference optimization from Tucano3-35B-A3B-Base. I verified the 67.7 GB artifact, its direct-answer template and the license chain back to Qwen3.6-35B-A3B. FP8 and GGUF share this identity. The model card documents text inputs only despite the Qwen parent’s broader capabilities."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-35b-a3b-think",
+      "sha256": "ca2be1b7ae1857bbda9f97fa9f09ecd3bdc97f0ef95168f06427cbd56275e7d2",
+      "challenge": "Does a different chat template alone account for the reasoning output of Tucano3-35B-A3B-Think?",
+      "outcome": "The publisher lists reasoning-specific supervised training and preference optimization from Tucano3-35B-A3B-Base, independent of Instruct. I traced its 67.7 GB BF16 checkpoint through the Portuguese base to Qwen3.6-35B-A3B and checked all three Apache grants. The demo configuration names Think FP8, so I assigned application access only here."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-4b-base",
+      "sha256": "66850b59278a42ba17427e77ecf08665eee6ed5c464e7fcda7276016344a7687",
+      "challenge": "Is this simply Qwen3-4B-Base with a Portuguese tokenizer, or a newly trained release?",
+      "outcome": "The 4B card documents continued training after the vocabulary change, then context extension to 32,768 tokens. I checked the 7.53 GB checkpoint and its grant against the Qwen original. The December 16 launch distinguishes this base from the two chat releases."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-4b-instruct",
+      "sha256": "951125cdc728b4a4ff0ce88d8163bfac599eddb2d375145e77959b2d89f7251a",
+      "challenge": "Is Tucano3-4B-Instruct just a switch that suppresses reasoning in the 4B Think checkpoint?",
+      "outcome": "Polyglot reports independent instruction tuning and preference optimization from Tucano3-4B-Base. I verified the 7.53 GB artifact, its direct-answer template and the license chain back to Qwen3-4B-Base. FP8 and GGUF share this identity."
+    },
+    {
+      "record": "models:model-polygl0t-tucano3-4b-think",
+      "sha256": "cfdcc325b8f72253b71c6888209736202bc0a02b36847888962b32fef0a6d0f7",
+      "challenge": "Does a different chat template alone account for the reasoning output of Tucano3-4B-Think?",
+      "outcome": "The publisher lists reasoning-specific supervised training and preference optimization from Tucano3-4B-Base, independent of Instruct. I traced its 7.53 GB BF16 checkpoint through the Portuguese base to Qwen3-4B-Base and checked all three Apache grants."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-african-pii-gliner",
+      "sha256": "ca265e742d1311ae800f80d99a9befd54fc32f0ca3a873529d2b30b5642e0827",
+      "challenge": "Is this an unchanged GLiNER checkpoint with a new label list, and does Apache 2.0 cover all of its components?",
+      "outcome": "I checked the new training procedure, weights and African identifier evaluation. The notice names two upstream GLiNER checkpoints and an MIT encoder. I checked their individual cards and kept the declaration caveat."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-codeswitch-token-language-id",
+      "sha256": "e99b7afb4e8abececc7a55aa36b701192a3611ad288dafca37da54da46d86c9a",
+      "challenge": "Could the release be a whole-message language detector or a tabulation of common words?",
+      "outcome": "The first subtoken of each word carries its prediction. The published comparison treats a word list as a baseline. I verified the distinct model file and the four named languages."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-grounded-answer-judge",
+      "sha256": "4e9cd70c085634a29a9cbee84c9e214e2b544472b5c177c38bd7f916add737cb",
+      "challenge": "Does this rank retrieved documents or share the numerical judge’s output head?",
+      "outcome": "The model takes a single section and sentence and assigns one of three labels. The numeric checkpoint makes a binary decision. I checked the distinct revisions and the evaluation of cross-language pairs."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-grounded-figure-judge",
+      "sha256": "192363c215881d10bfb5e35f6805eba102d5d1886dbaafb57c366b0d2af625ff",
+      "challenge": "Is this a regular expression for matching digits or the general answer classifier under a second name?",
+      "outcome": "The publisher compares a trained pair classifier with a digit rule. I checked its two output labels, figure-specific evaluation and December 23 upload against the separate three-way model published the next day."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-handover-intent-classifier",
+      "sha256": "57153b24537c529f3460d266116ba3b717ba3ba4acb1428aa05ae7388c8fe2dc",
+      "challenge": "Does this checkpoint actually route messages to staff or detect an assistant’s claim that it did so?",
+      "outcome": "The binary model reads a customer message, unlike the reply detector. The separate research page describes a classifier. I kept routing outside its scope and checked the documented recall limitation."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-message-topic-classifier",
+      "sha256": "4e0c54cd462d2065e39a4506eb2a2db694632d741bb6f7f3e38cfea169d59536",
+      "challenge": "Could this be the binary handover detector with a new confidence threshold?",
+      "outcome": "I compared the eleven topic labels and 128-token inputs with the binary escalation model. The topic task has separate weights and a December 26 release. I checked the wording of the bundled base notice against the exact mmBERT revision."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-momo-message-parser",
+      "sha256": "f202bc2fb1ad96913ef03cbf326e9eb77e49191c69359987a83bb48e1c21764c",
+      "challenge": "Is this the December 26 SMS rule set, or a service that confirms payments?",
+      "outcome": "I found a December 23 token classifier and its trained weights. Its label scheme describes claims in a message. The separate rules repository and payment verification fall outside this record."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-reply-action-claim-detector",
+      "sha256": "f2f77789ea228722e29267813864ebe8aca79e769a1d375a468a26289a39b4ef",
+      "challenge": "Does the model directly verify a tool result or execute an action?",
+      "outcome": "The model reads one sentence and returns one of five labels including no claim. Only the surrounding application can compare that label to its logs. The publisher describes a planned integration, so I counted the standalone weights only."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-sw-injection-classifier",
+      "sha256": "cb6d1db726512abbc0d1340c4b52e057ba2f2497f5691bef96e93048534500ae",
+      "challenge": "Is this a generic moderation system, a keyword list or a release-specific risk rating?",
+      "outcome": "The learned classifier has separate weights, a binary output and a keyword baseline. The measured error rates describe task performance. I found no maker risk tier on the card or research board."
+    },
+    {
+      "record": "models:model-rafiki-ai-paneotech-whatsapp-order-reader",
+      "sha256": "9902bba5b8425aee8d7bb5a12cf8546deb1b116acd5ade44023588658cefaf89",
+      "challenge": "Was the first training round a separately downloadable model, and does this release place orders?",
+      "outcome": "The card calls the first round unpublished. The released second round predicts spans over one message and cannot submit a transaction. I checked the order-specific labels and decoder against the mobile money model."
+    },
+    {
+      "record": "models:model-sbintuitions-ja-typo-detector-modernbert-ja-base-130m",
+      "sha256": "4d30953d7c81216cee685201268db397bbeeac4adbae01615cc4255fc1c21e0d",
+      "challenge": "Is the 130M detector the same model as the generic mask predictor on which it was trained?",
+      "outcome": "I verified a full Safetensors file, a 19-layer configuration with nine labels and a distinct ModernBERT-Ja-130M base. The examples return error classes and offsets. The tokenizer comes from Sarashina2. I checked all three MIT files. The publisher made the weights public on November 25, after staging them on November 12."
+    },
+    {
+      "record": "models:model-sbintuitions-ja-typo-detector-modernbert-ja-base-30m",
+      "sha256": "accfaf4c018bd9b38e8560e0e29bd072194284449ff52b091322c6e4c91c0b22",
+      "challenge": "Does the 30M download contain a model in its own right or only a classification head for a separate base download?",
+      "outcome": "I verified a full Safetensors file, a 10-layer configuration with nine labels and a distinct ModernBERT-Ja-30M base. The examples return error classes and offsets. The tokenizer comes from Sarashina2. I checked all three MIT files. The publisher made the weights public on November 25, after staging them on November 12."
+    },
+    {
+      "record": "models:model-sbintuitions-ja-typo-detector-modernbert-ja-base-310m",
+      "sha256": "98b59176b3c043b1315dc1cfebdc7ac1fb1e7245889111b6767c0ebcfdee2ef9",
+      "challenge": "Is the largest detector a Japanese RoBERTa checkpoint from Recruit under a new name?",
+      "outcome": "I verified a full Safetensors file, a 25-layer configuration with nine labels and a distinct ModernBERT-Ja-310M base. The examples return error classes and offsets. The tokenizer comes from Sarashina2. I checked all three MIT files. The publisher made the weights public on November 25, after staging them on November 12."
+    },
+    {
+      "record": "models:model-sbintuitions-ja-typo-detector-modernbert-ja-base-70m",
+      "sha256": "af0a7b3f3b2d2a4b1d1f016a8bfa735d3b70f5d5ff8f20e1932abdcacdb5effe",
+      "challenge": "Is the 70M edition a reduced-precision version of the 130M model?",
+      "outcome": "I verified a full Safetensors file, a 13-layer configuration with nine labels and a distinct ModernBERT-Ja-70M base. The examples return error classes and offsets. The tokenizer comes from Sarashina2. I checked all three MIT files. The publisher made the weights public on November 25, after staging them on November 12."
+    },
+    {
+      "record": "models:model-speakleash-bielik-11b-v3-2-instruct",
+      "sha256": "404899926a8b6b919211b83eaaffb29d593c934322953ab03e6dbfc72a2cee65",
+      "challenge": "Does the decision endpoint warrant a second model and did the repository creation mark the launch?",
+      "outcome": "The foundation dates the launch to November 24 and identifies a shared 3.1 base with new post-training. Chat and typed decisions use the same weights. I distinguished the separately trained Bielik-One line and traced the gated base card to Mistral’s published Apache grant."
+    },
+    {
+      "record": "models:model-stockmark-stockmark-ocr",
+      "sha256": "74d352ddc942a5f2b180b1c111ce2e9519468db20385220349ee9988b1e76e87",
+      "challenge": "Is the December 2 upload the public release, and does a community-created Space demonstrate first-party application access?",
+      "outcome": "The activity log and research index date publication to December 10. The running Space belongs to Stockmark and names this checkpoint. The client renders PDF pages as images, so I excluded native PDF input and kept the model grant declared."
+    },
+    {
+      "record": "models:model-tildeai-tildeopen-30b",
+      "sha256": "c414b9bb71cc49b73059f75306e7bc79cfaf487536c31c3d0ee6b16a9d6b2587",
+      "challenge": "Does the sole CC BY license make this a restricted model, or is it simply a differently packaged instruction product?",
+      "outcome": "CC BY 4.0 is an open content license in Atlas. Tilde trained the model and tokenizer and publishes the original 8,192-token base separately from the later long-context model. The announcement confirms September 2025 availability. I kept the grant publisher-declared."
+    },
+    {
+      "record": "models:model-tildeai-tildeopen-30b-64k",
+      "sha256": "850437a62858b06d35dd3e16f4b1a3dc6b9c0f608f52970962223ace90abaacf",
+      "challenge": "Is 64k a runtime switch or the task-specific SageMaker build with the same name?",
+      "outcome": "Tilde gives a distinct repository and training mixture and still publishes the 8k model. The AWS guide names a specific build with task templates. I excluded that subscription and legacy patches because the published base runs without either. The announcement confirms April availability."
+    },
+    {
+      "record": "models:model-tildeai-tildeopen8b-64k-wmt26-compression-task-cs-de",
+      "sha256": "99a7eca98613190f7f6aaf37a7feb7d806ca1c61027959a6abdc581ccbbb544a",
+      "challenge": "Is the 8B download only a compressed copy of the 15B checkpoint, and does one grant cover the complete WMT collection?",
+      "outcome": "The authors describe distilling an 8B student and then tuning it for translation. I checked the 8B repository declaration and counted its FP8 and FP4 builds once. The original 15B repository lacks a corresponding license declaration. I left it pending."
+    },
+    {
+      "record": "models:model-tohoku-nlp-nanochat-jp-v4-d54-sft-hf",
+      "sha256": "98416b85bbb4058aac662932070754e3f3679faad7f1544daf7330f2f9516110",
+      "challenge": "Is d54 just another format of the existing supervised checkpoint, and can the files be downloaded directly?",
+      "outcome": "I checked the 54-layer description against the 22-layer configuration. The October 30 publication is independently listed and the public metadata specifies a manual gate. I kept the grant declared, reduced availability and did not request access."
+    },
+    {
+      "record": "models:model-tohoku-nlp-nanochat-jp-v4-sft-hf",
+      "sha256": "a2e2e45684bc8e70d0b7dad188940bd58ebb61018d7e604f3a0c7275cccc0738",
+      "challenge": "Could the converted model duplicate the later 54-layer release or deserve a second listing alongside the v4-d22 files?",
+      "outcome": "I matched the training metadata to the converted configuration by layer count, hidden width and sequence length. The conversion and SFT state share one entry. Both uploads date to September 28 and declare their own artifact license independently of the code repository."
+    },
+    {
+      "record": "models:model-tokyotech-llm-gpt-oss-swallow-20b-cpt-v0-2",
+      "sha256": "091a2e349e9c1c2b7a680606f1d065d322f6e98e8b49364f1ad5a5d64ec2abe6",
+      "challenge": "Is CPT a renamed copy of gpt-oss-20b or an intermediate file in the instruction model?",
+      "outcome": "Swallow lists CPT separately and documents continued pretraining followed by context extension. I checked the separate weights, lack of tool support and December 24 launch against the earlier staging upload."
+    },
+    {
+      "record": "models:model-tokyotech-llm-gpt-oss-swallow-20b-rl-v0-2",
+      "sha256": "7cd12161123e56478a5a6c6e94acbfc1e6c3f548dd6d4c41963dfeda85c9c5b8",
+      "challenge": "Could RL denote a reasoning setting on the same supervised weights?",
+      "outcome": "The release supplies independent weight shards and describes reward training on top of SFT v0.2.1. I traced both prior stages and the original model to Apache 2.0. The card recommends the same reasoning preset across stages."
+    },
+    {
+      "record": "models:model-tokyotech-llm-gpt-oss-swallow-20b-sft-v0-2-1",
+      "sha256": "2160d50bab638ee15eca21ccafd77fc29497de7b28ee362d7fc2bdedd24825c9",
+      "challenge": "Does the November upload represent an older active model or a separate patch release beside SFT v0.2?",
+      "outcome": "Both the December 24 family list and the RL checkpoint name SFT v0.2.1. The revision history records an adjustment to the chat template and settings before publication. I used the public date and kept a single supervised checkpoint."
+    },
+    {
+      "record": "models:model-trelis-dark-arbor-tool-guard-0-8b",
+      "sha256": "92014752eb5eff021a366ef05f9dfb98f0fed5d2476f8f87df0a8ce54c57f195",
+      "challenge": "Does trelis/dark-arbor establish API availability for this particular 0.8B checkpoint?",
+      "outcome": "The publisher evaluates the hosted and local models separately and identifies 0.8B only for local use. I grouped the GGUF and BF16 formats under the December 17 release and checked that the paid repository terms exclude Hub weights. Its primary output is a judgment about an action."
+    },
+    {
+      "record": "models:model-trelis-streaming-text-to-speech-2",
+      "sha256": "7bcd45072d292a68abb7b17af7d7852c897a670ad06e5dda12aefc5df971e439",
+      "challenge": "Is 2.1 a second API route or the older 17-voice release on the company’s model list?",
+      "outcome": "The December 28 commit and card name 2.1 within the existing v2 repository, specify 24 synthetic voices and send the same v2 identifier to the API. The company catalog still describes v1. I checked the exact tokenizer revision and scoped the additional service conditions to hosted use."
+    },
+    {
+      "record": "models:model-visai-ai-visai-openspeech-offline-flash-preview",
+      "sha256": "a4a841fb108007504f821f4929f7df0b3e010fbacc984fedf7b8302777c12492",
+      "challenge": "Do the Flash, Normal and Performance settings identify different releases or carry the server’s Apache grant?",
+      "outcome": "All three settings share one checkpoint. The server excludes weights from its grant. The model card specifies attribution, a link and change notices for shared versions, plus share-alike licensing for derivatives. The app credit is a request. I verified November 24 weights and publication."
+    },
+    {
+      "record": "models:model-visai-ai-visai-openspeech-streaming-flash-preview",
+      "sha256": "8fa32f9256312382811091b9cff40a8bcdf476ffcd4cdeb1a1327a8211c86366",
+      "challenge": "Is this simply the offline checkpoint running behind a WebSocket?",
+      "outcome": "The streaming card describes a whole-model fine-tune with cached context, followed by additional decoder training. The separate ONNX package and live demo confirm the distinction. I grouped both streaming modes together. November 24 marks an empty repository. I used November 26, when the streaming graphs arrived."
+    },
+    {
+      "record": "labs:lab-artpark",
+      "sha256": "cccd5bc8d059cfb95e6ff3fcd79ce648839180b54d989dd81b8c0f6cdb39b631",
+      "challenge": "Is this a commercial incubator or a dataset account without an identifiable model developer?",
+      "outcome": "ARTPARK describes its Section 8 nonprofit status and IISc location. The joint project lists its models and credits the same publisher. I distinguished the organization from the campus that hosts it and the data program it co-runs."
+    },
+    {
+      "record": "labs:lab-bsc-lt",
+      "sha256": "74cc472b053393cb2c650a062f8e87f13a01cdc1e4f8d77b775ee7759ac678d2",
+      "challenge": "Does BSC-LT merely host models trained by other research institutions on the center’s computers?",
+      "outcome": "The research organization describes its own language modeling program. Its GitHub profile names Spain, explicitly links the BSC-LT publisher and identifies the center. Both SwitchXL cards document supervised training using the laboratory’s corpus."
+    },
+    {
+      "record": "labs:lab-cenia-chile",
+      "sha256": "56db42a4af680e24f3906b5c7b79bcae78ec42788bd210b512cc566c90e23b7c",
+      "challenge": "Does the separate latam-gpt organization identify another standalone developer, and does a corporate partnership determine the lab type?",
+      "outcome": "CENIA identifies the engineering team as part of its own project. Its launch credits regional partners and the public-private center as lead. I verified its Chilean address, nonprofit profile and separate project publication channels."
+    },
+    {
+      "record": "labs:lab-helsinki-nlp",
+      "sha256": "0cf59d4f7177f9cc7859aeab1d911f44a9e2e0fcc9091d94d82ff4247e0b0d37",
+      "challenge": "Should the Faroese models be attributed to a Faroese organization or Finland’s CSC computing center?",
+      "outcome": "The publisher identifies the University of Helsinki group. Its university site links both channels and GitHub lists Helsinki, Finland. The individual cards acknowledge CSC computing resources and the December 29 model appears in the same group’s Faroese MT collection."
+    },
+    {
+      "record": "labs:lab-hitz",
+      "sha256": "739bde27b9bfce96f478a3fac1e6a7ed1c605b2d6316ead3564962a83180efb5",
+      "challenge": "Does the Basque government operate the lab behind the stable chat application?",
+      "outcome": "HiTZ identifies Ixa and Aholab as university research groups. Its code organization lists Spain, and the Latxa 3 card credits the university center and Ixa as developers. The government funded the project."
+    },
+    {
+      "record": "labs:lab-kapture-cx",
+      "sha256": "d6685be4655d985aa0e6472a493f6047df12556d645a414cb92e378b642451a7",
+      "challenge": "Is this a hosted service that only uses third-party recognizers, and do its international sales offices establish a different base?",
+      "outcome": "Kapture’s verified publishing account describes its voice team and links three full checkpoints. Its own about page identifies the Bangalore head office. The terms tie the brand to Adjetter and identify a broader subscription business."
+    },
+    {
+      "record": "labs:lab-maritaca-ai",
+      "sha256": "39d04584c287c17aaa6c251f9f1b07658ea98a3d86d55a4d28a3970b864412d7",
+      "challenge": "Does Brazilian hosting establish the company location, and could Maritaca be a reseller of Qwen?",
+      "outcome": "I used the company’s own Brazilian identity, the API agreement and its linked code organization for location and entity. S5-nano documents continued pretraining and post-training by Maritaca. Its other release is the hosted S5."
+    },
+    {
+      "record": "labs:lab-naiss",
+      "sha256": "a99f75ce2fc1b92b77934d1c065669f1ea6a10d14974151af0fdd387b1d1b5e8",
+      "challenge": "Does NAISS supply only the computing hardware for another group’s models?",
+      "outcome": "The official publisher credits development within NAISS at Linköping University, and the release histories document its own adaptations. I confirmed the university host and Swedish research funding on the infrastructure’s pages and checked the principal office address."
+    },
+    {
+      "record": "labs:lab-paneotech",
+      "sha256": "ff6557c1fb708d1101ba9196b878b468af402b6fc33a20060936da36962a3dc1",
+      "challenge": "Is Rafiki AI an independent lab or a reseller of third-party models, and is Johannesburg only a hosting location?",
+      "outcome": "The company identifies Rafiki AI as its own product. Its contact page explicitly marks Johannesburg as headquarters and distinguishes three regional offices. I matched the research board, publisher name and PANEOTECH grants to the trained releases. I excluded rules and setup cards."
+    },
+    {
+      "record": "labs:lab-polyglot",
+      "sha256": "ebf6d472a376f3562f13372f849074399c619297b10b2f8688a331597be904a7",
+      "challenge": "Do the Portuguese releases establish a Brazilian developer, and could Bonn be only the source of compute?",
+      "outcome": "The Tucano and Pilea cards explicitly identify Polyglot at the University of Bonn. The university imprint places it in Germany. I checked the cross-linked GitHub training repositories and the Hub account for current ownership."
+    },
+    {
+      "record": "labs:lab-preferred-networks",
+      "sha256": "03a2c7654f895998d1a53694fef15c76289e701061c58e2f7bde13ba5506638c",
+      "challenge": "Is PLaMo a separate finance lab, and does a catalogue of AI models make its maker a specialist model company?",
+      "outcome": "Both finance model cards identify Preferred Networks, Inc. The Tokyo company also develops chips and operates cloud infrastructure. I recorded its named AI Governance Framework separately from the release risk flags because its principles make no release-specific threshold finding."
+    },
+    {
+      "record": "labs:lab-sb-intuitions",
+      "sha256": "3dcd985f1a20718aa1fd1e40e0c7e631b2af18e88df8056742bf74ca26151611",
+      "challenge": "Should SoftBank or the authors of the reference typo detector receive credit for these models?",
+      "outcome": "SB Intuitions names SoftBank as its owner and identifies its own AI research business and Tokyo address. The releases cite Recruit for design inspiration and specify SB Intuitions’ own encoders. The transparency code concerns intellectual property."
+    },
+    {
+      "record": "labs:lab-speakleash",
+      "sha256": "883926edb316705c1cbef0a19106fc6dfe299cee8b49f3d13fcb0080b1f0f0d2",
+      "challenge": "Is SpeakLeash only a community label for a model developed by the Cyfronet computing center?",
+      "outcome": "Bielik’s publisher names the foundation and its privacy notice gives Fundacja Speakleash’s registered office in Wrocław. The launch credits Cyfronet as a collaborator. I kept the foundation as the publishing organization and documented the partnership."
+    },
+    {
+      "record": "labs:lab-stockmark",
+      "sha256": "5e2dafe8691fe3a75a8d6fbb425e7bf376cab075c58b03a0a2d5192192fb3305",
+      "challenge": "Is Stockmark an operator of search products that simply hosts third-party OCR models?",
+      "outcome": "The research index links its OCR work and the model card describes training beyond the original Qwen weights. I checked the Tokyo headquarters against its corporate notice. Its Aconnect disclosure addresses a different product."
+    },
+    {
+      "record": "labs:lab-swallow-llm",
+      "sha256": "35f0689a092c4fdc38306e87f79b81d7cb097219bc88b94a06616d800f7d3550",
+      "challenge": "Does tokyotech-llm identify a former university, or is Swallow itself a research collaboration with continuing responsibility for the models?",
+      "outcome": "The project and the university account both name the two Science Tokyo labs. The release credits AIST and Science Tokyo under the Japanese FRONTia programme. I kept a single Japanese research group without assigning either partner as its sole parent."
+    },
+    {
+      "record": "labs:lab-tilde",
+      "sha256": "f6b262f0a39998064b22f26118acb0c2b97d65675d099f281dde29b0fda65c41",
+      "challenge": "Do the three Baltic offices leave the country unresolved, and is Tilde only a software reseller?",
+      "outcome": "The data controller names one legal entity and a single Riga address. The company profile confirms that office and its regional presence. The developer’s training descriptions and matching TildeAI organization establish authorship of the weights."
+    },
+    {
+      "record": "labs:lab-tohoku-nlp",
+      "sha256": "f1ca4b81dd61e5c3d6fe51dd267353090fa12669956f1b85f71c8dcbd065b33d",
+      "challenge": "Does the archived cl-tohoku account mean the team stopped developing models, or should these releases be attributed to its RIKEN collaborator?",
+      "outcome": "The university directory identifies four participating labs in Sendai. I followed the moved nanochat-jp repository and verified the new GitHub organization and its university affiliation against the model account."
+    },
+    {
+      "record": "labs:lab-trelis",
+      "sha256": "50eeb3e7eaa79fbe866d52076536c9d6dd02737b867c4bf9e535d1fb2e70adfc",
+      "challenge": "Is Trelis an inference reseller or course publisher with only a legal connection to Ireland?",
+      "outcome": "Its publishing profile explicitly describes the company as based in Blackrock, Dublin. Its About page describes training, and I matched the local speech and tool-guard releases with the organization. The terms distinguish service access from the downloadable models."
+    },
+    {
+      "record": "labs:lab-visai-ai",
+      "sha256": "c45f157fa0fa23cf519b9d30640a3c8bac4df94548035a3fe3c0ea28374b1327",
+      "challenge": "Is VISAI still the public institute founded by VISTEC and the Digital Economy Promotion Agency?",
+      "outcome": "The organization dates its move from research institute to company to February 2022. I checked both Thai addresses and the current corporate name against its code account. The founders are historical, with no claim of present control."
+    }
+  ]
+}
