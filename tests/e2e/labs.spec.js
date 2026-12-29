@@ -29,20 +29,26 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
   await page.locator("#lab-pager").getByLabel("Results per page").selectOption(String(LAB_PAGE_SIZE));
   // Geographic circles repeat the headquarters and reviewed research locations in
   // the card and dialog, so assistive technology skips the icons (ADR 052).
-  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-langchain"]) .card-flag')).toHaveCount(1);
-  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-anthropic"]) .card-flag')).toHaveCount(4);
-  // Higgsfield AI is a San Francisco entity whose engineering sits in Almaty.
-  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-higgsfield-ai"]) .card-flag')).toHaveCount(2);
-  await expect(page.locator('#lab-grid .lab-card:has([data-lab="lab-hugging-face"]) .card-flag')).toHaveCount(0);
-
-  let flagCount = 0;
+  // A named lab can move to a later page as the catalog grows.
+  const flagsByLab = {};
   await checkLabPages(page, catalogCounts.labNames(), async cards => {
     await expect(cards.locator(".score-ring")).toHaveCount(0);
     await expect(cards.locator(".compare-toggle")).toHaveCount(0);
     await expect(cards.locator('.card-flag:not([aria-hidden="true"])')).toHaveCount(0);
-    flagCount += await cards.locator(".card-flag").count();
+    const counts = await cards.evaluateAll(elements => elements.map(card => [
+      card.querySelector("[data-lab]").dataset.lab,
+      card.querySelectorAll(".card-flag").length,
+    ]));
+    Object.assign(flagsByLab, Object.fromEntries(counts));
   });
-  expect(flagCount).toBe(catalogCounts.labFlagsOnCards());
+  expect(flagsByLab).toMatchObject({
+    "lab-langchain": 1,
+    "lab-anthropic": 4,
+    // Higgsfield AI is a San Francisco entity whose engineering sits in Almaty.
+    "lab-higgsfield-ai": 2,
+    "lab-hugging-face": 0,
+  });
+  expect(Object.values(flagsByLab).reduce((total, count) => total + count, 0)).toBe(catalogCounts.labFlagsOnCards());
 
   await setFilter(page, "labs", "type", "technology_company");
   await checkLabPages(page, catalogCounts.labNames(lab => lab.lab_type === "technology_company"));

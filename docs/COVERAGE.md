@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 1173
+model_releases: 1240
 models_dev_source_records: 1192
 model_candidates: 317
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 217 covering 1101 releases
+labs: 236 covering 1168 releases
 robots: 17
 ```
 
@@ -46,6 +46,8 @@ The block is the only place these counts are written down: a second copy is a se
 The notes below record editorial decisions. New reviews follow [ADR 058](adr/058-autonomous-catalog-review.md). Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The December 29 language review includes [Helsinki-NLP’s joint model](https://huggingface.co/Helsinki-NLP/faroese-mt-nllb-1.3b-da_en_is-fo) for translating Danish, English and Icelandic into Faroese. Its six bilingual NLLB siblings also use a noncommercial base. The two Marian models carry CC BY 4.0. [Project Vaani](https://vaani.iisc.ac.in/models) lists one streaming SraVaani checkpoint with four latency settings and a separate SraVaani 1.5 release.
 
 The December 29 regional review added 32 releases. [NBK AI Center](https://huggingface.co/ddcnb) published a speech recognizer and a 31B translation adapter on December 8, followed by a full Turbo translation checkpoint on December 15. The Iris models cover Kazakh, Russian and English. The [Kyrgyz AI Research Institute](https://www.kyrgyzai.org/) credits The Cramer Project for AkylAI. Ramput’s repackaging of the recognizer shares the original weights. In Uganda, the two Sunflower model lines each include their corresponding GGUF builds.
 
@@ -123,6 +125,8 @@ Accelerator coverage now spans CPU, CUDA, ROCm, Metal, Vulkan, SYCL, NPU, and Di
 The Agent packs collection under [ADR 032](adr/032-agent-packs-are-unscored-records-of-what-a-host-installs.md) opens with four records: claude-code-tresor as a process kit, agent-toolkit and Build with Claude as marketplaces, and Second Brain Starter as a vault bundle. Second Brain LLM Wiki and TypeSafe Agent Skills have since joined as skills bundles, making six at that point. Two of the six repositories reviewed for the collection failed its boundary test 4 from their trees and were held for a scored review under [ADR 031](adr/031-skill-packs-earn-records-by-owned-state-or-enforced-work.md); both reviews are now done. Superpowers is published as a scored coding-agent workflow on `skills/brainstorming/scripts/server.cjs`, the companion HTTP and WebSocket server its brainstorming skill starts, which serves screens, opens the user's browser, and collects the reader's selections. obsidian-claude-pkm is excluded: its four installed shell scripts commit, print, and count, no shipped script returns a blocking result, and its `permissions.deny` list is host configuration rather than a deny path in shipped code. `NVIDIA/skills` and `AI-Research-SKILLs` stay excluded as mirrors, and `knowledge-garden` stays excluded as a personal snapshot. A fifth record, Second Brain LLM Wiki, came from the 2026-09-17 exclusion re-review rather than from the queue: it had been excluded under ADR 031 two days before this collection existed, and its tree — four skill documents, six reference documents, and one idempotent scaffolding script — passes all four boundary tests as a skills bundle. Coverage here is opened, not surveyed; the class is admitted from the queue on the same significance judgement as any other. Scored systems that install as packs carry the `host_pack` deployment mode and are listed in the Packs scope beside the collection; nine records carry it as of 2026-09-18.
 
 ### Labs
+
+The December 29 language review added 19 labs in 13 countries. [Polyglot](https://github.com/Polygl0t) develops Portuguese models at the University of Bonn in Germany. [PANEOTECH](https://rafikiai.africa/research/) in South Africa publishes classifiers for multilingual customer messages. [CENIA](https://www.cenia.cl/) in Chile leads LatamGPT and develops models for Mapuzungún and Rapanui.
 
 The [catalog counts](#catalog-counts-generated) show how many releases link to a reviewed lab. The regional review added 20 labs, including the National Bank of Kazakhstan’s AI center, ISSAI at Nazarbayev University, KSTU NLP in Kyrgyzstan, Tahrirchi in Uzbekistan and the National Library of Norway AI Lab. Metric AI Lab is based in Armenia and develops Uzbek retrieval models. VietAI describes its educational work in Vietnam without identifying a headquarters country. The December 29 batch added 15 labs, including Fastino Labs, TwelveLabs, the International Qazaq Language Society and KingdomAI. KingdomAI publishes its models under the Uzhi AI name. The fifth December 28 batch added 14 labs. Qdrant links its existing database system to the publisher of Polaris. Arkheon Technologies lists headquarters in Estonia and a research center in Türkiye. The fourth December 28 batch added nine labs, including syv.ai in Denmark, Blackfrost AI in the United States and XJTU Research Group in China. The fal lab awaits an eligible reviewed release. The third December 28 batch added 12 labs, including ByteAI in Saudi Arabia and TU Darmstadt’s UKP Lab in Germany. Kev 4B has an individual publisher. Kandinsky Lab still needs organizational evidence. The second December 28 batch added Deepgram, Fireworks AI, Invergent, PixiLab, Pulse, SemFence and Valendra. Affine and Phocinae still need evidence of organization type. [Mincofficial](https://mincoffical.codes/) describes the work of an individual developer. The [Minico models](https://minico.mincoffical.codes/) qualify for review independently.
 

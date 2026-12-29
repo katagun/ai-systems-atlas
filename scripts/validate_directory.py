@@ -3405,7 +3405,10 @@ def validate_models(
                 if item in tax.license_kinds
             }
             if source_model == "open_source":
-                coherent = bool(license_kinds) and license_kinds <= {"open_source"}
+                # A single open content license can cover the model artifacts.
+                coherent = license_kinds == {"open_source"} or (
+                    license_kinds == {"open_content"} and len(model["licenses"]) == 1
+                )
             elif source_model == "source_available":
                 coherent = (
                     "restricted" in license_kinds and "open_source" not in license_kinds

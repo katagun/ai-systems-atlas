@@ -1157,6 +1157,10 @@
       "definition": "Headquartered in Canada (ISO 3166-1 CA)."
     },
     {
+      "id": "cl",
+      "name": "Chile"
+    },
+    {
       "id": "cn",
       "name": "China",
       "definition": "Headquartered in the People's Republic of China (ISO 3166-1 CN)."
@@ -1200,6 +1204,10 @@
       "definition": "Headquartered in India (ISO 3166-1 IN)."
     },
     {
+      "id": "ie",
+      "name": "Ireland"
+    },
+    {
       "id": "il",
       "name": "Israel",
       "definition": "Headquartered in Israel (ISO 3166-1 IL)."
@@ -1222,6 +1230,10 @@
     {
       "id": "kg",
       "name": "Kyrgyzstan"
+    },
+    {
+      "id": "lv",
+      "name": "Latvia"
     },
     {
       "id": "lt",
@@ -1282,6 +1294,10 @@
     {
       "id": "lk",
       "name": "Sri Lanka"
+    },
+    {
+      "id": "se",
+      "name": "Sweden"
     },
     {
       "id": "ch",
@@ -2936,6 +2952,41 @@
       "id": "LicenseRef-Awarri-Yoruba-ASR",
       "name": "Yoruba-ASR Terms of Use 1.0",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-PLaMo-Community",
+      "name": "PLaMo Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Latxa-Service-Terms",
+      "name": "Latxa Terms of Use",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Clodei-Service-Terms",
+      "name": "Clodei Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Trelis-API-Terms",
+      "name": "Trelis API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-NAISS-High-Stakes-Use",
+      "name": "NAISS High-Stakes Use Requirement",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Maritaca-AI-Terms",
+      "name": "Maritaca AI Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Copuchat-Data-Consent",
+      "name": "Copuchat Research Data Consent",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

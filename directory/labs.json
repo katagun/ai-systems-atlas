@@ -12957,6 +12957,1054 @@
       ],
       "display_order": 2270,
       "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-artpark",
+      "name": "ARTPARK",
+      "url": "https://www.artpark.in/",
+      "description": "ARTPARK develops speech models for Indian languages through Project Vaani with the Indian Institute of Science. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "AI & Robotics Technology Park is a nonprofit company at the Indian Institute of Science in Bengaluru. Its ARTPARK-IISc account publishes SraVaani speech models and Vaani speech data.",
+      "catalog_names": [
+        "ARTPARK"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://vaani.iisc.ac.in/models"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ARTPARK-IISc"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Nonprofit identity and location",
+          "url": "https://www.artpark.in/about/approach",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Joint project partners",
+          "url": "https://vaani.iisc.ac.in/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publication account",
+          "url": "https://huggingface.co/ARTPARK-IISc",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog and release formats",
+          "url": "https://vaani.iisc.ac.in/models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research programs and organization",
+          "url": "https://www.artpark.in/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2280,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-bsc-lt",
+      "name": "BSC Language Technologies Laboratory",
+      "url": "https://huggingface.co/BSC-LT",
+      "description": "The Language Technologies Laboratory develops multilingual models for text, speech and machine translation at the Barcelona Supercomputing Center. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "es",
+      "admission_basis": "reviewed_release",
+      "organization_note": "This research laboratory publishes as BSC-LT and langtech-bsc. Its projects include work on languages with limited training data.",
+      "catalog_names": [
+        "BSC Language Technologies Laboratory"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/BSC-LT"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/langtech-bsc"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Laboratory, research focus and funding",
+          "url": "https://huggingface.co/BSC-LT",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Affiliation, country and publisher links",
+          "url": "https://github.com/langtech-bsc",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2290,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Barcelona Supercomputing Center"
+    },
+    {
+      "id": "lab-cenia-chile",
+      "name": "Centro Nacional de Inteligencia Artificial (CENIA)",
+      "url": "https://www.cenia.cl/",
+      "description": "Chile’s CENIA leads the regional LatamGPT collaboration and develops translation models for Indigenous languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "cl",
+      "admission_basis": "reviewed_release",
+      "organization_note": "CENIA is a public-private research organization in Macul, Chile. LatamGPT brings its development team together with partners across Latin America and the Caribbean.",
+      "catalog_names": [
+        "Centro Nacional de Inteligencia Artificial (CENIA)"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://latamgpt.org/resources"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.cenia.cl/"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/OpenCENIA"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/CenIA"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/latam-gpt"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/latam-gpt"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research institution and address",
+          "url": "https://www.cenia.cl/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal structure and LatamGPT team",
+          "url": "https://cenia.cl/2026/06/10/trabaja-en-cenia-2/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project leadership and regional partners",
+          "url": "https://cenia.cl/2026/02/10/latam-gpt-la-primera-ia-regional-abierta-creada-con-datos-latinoamericanos/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit model publisher",
+          "url": "https://huggingface.co/CenIA",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research code organization in Chile",
+          "url": "https://github.com/OpenCENIA",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Collaborative model and dataset publisher",
+          "url": "https://huggingface.co/latam-gpt",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project collaboration and channels",
+          "url": "https://latamgpt.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project resources and datasets",
+          "url": "https://latamgpt.org/resources",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "LatamGPT code organization",
+          "url": "https://github.com/latam-gpt",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2300,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-helsinki-nlp",
+      "name": "Helsinki-NLP",
+      "url": "https://blogs.helsinki.fi/language-technology/",
+      "description": "Helsinki-NLP researches multilingual language processing and trains translation models for language pairs with limited resources. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "fi",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Helsinki-NLP is the Language Technology research group at the University of Helsinki. The group publishes the Faroese MT checkpoints alongside the OPUS translation projects.",
+      "catalog_names": [
+        "Helsinki-NLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Helsinki-NLP"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Helsinki-NLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University research group and publication links",
+          "url": "https://blogs.helsinki.fi/language-technology/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research location and translation projects",
+          "url": "https://github.com/Helsinki-NLP",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher identity and Faroese MT collection",
+          "url": "https://huggingface.co/Helsinki-NLP",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2310,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Helsinki"
+    },
+    {
+      "id": "lab-hitz",
+      "name": "HiTZ Research Center",
+      "url": "https://huggingface.co/HiTZ",
+      "description": "HiTZ develops Basque language and speech technologies, including the Latxa family of models for conversation and translation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "es",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of the Basque Country center brings together the Ixa and Aholab research groups. HiTZ and Ixa jointly developed Latxa 3 with Basque government funding.",
+      "catalog_names": [
+        "HiTZ Research Center"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/HiTZ"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/hitz-zentroa"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://latxa.hitz.eus/eguneraketak"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Center structure and model releases",
+          "url": "https://huggingface.co/HiTZ",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Country and code organization",
+          "url": "https://github.com/hitz-zentroa",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Latxa research preview",
+          "url": "https://latxa.hitz.eus/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Latxa changes",
+          "url": "https://latxa.hitz.eus/eguneraketak",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2320,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of the Basque Country"
+    },
+    {
+      "id": "lab-kapture-cx",
+      "name": "Kapture CX",
+      "url": "https://www.kapture.cx/about-us/",
+      "description": "Kapture CX’s machine learning team develops compact speech recognizers for multilingual customer calls in India. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Adjetter Media Network Private Limited operates Kapture CX, a customer service and CRM platform. Its voice research team publishes the Kalam models under the kapturecx account. The company lists Bengaluru as its head office.",
+      "catalog_names": [
+        "Kapture CX"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/kapturecx"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Head office and business",
+          "url": "https://www.kapture.cx/about-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and service scope",
+          "url": "https://www.kapture.cx/terms-and-conditions/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Machine learning team and published work",
+          "url": "https://huggingface.co/kapturecx",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2330,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-maritaca-ai",
+      "name": "Maritaca AI",
+      "url": "https://www.maritaca.ai/",
+      "description": "Maritaca AI develops Portuguese language models for Brazilian users and publishes the Sabiá family through its chat application, API and selected downloadable releases. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "br",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company identifies itself as Brazilian. Its data processing agreement names Maritaca Inteligência Artificial Ltda. as the API provider.",
+      "catalog_names": [
+        "Maritaca AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.maritaca.ai/en/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.maritaca.ai/en/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/maritaca-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/maritaca-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and country",
+          "url": "https://www.maritaca.ai/en/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate entity and API scope",
+          "url": "https://www.maritaca.ai/en/dpa",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Brazilian development organization",
+          "url": "https://github.com/maritaca-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language model research",
+          "url": "https://www.maritaca.ai/en/research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Published weights",
+          "url": "https://huggingface.co/maritaca-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "S5 developer and product line",
+          "url": "https://www.maritaca.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model and API catalog",
+          "url": "https://docs.maritaca.ai/en/models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model announcements",
+          "url": "https://www.maritaca.ai/en/blog",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2340,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-naiss",
+      "name": "NAISS",
+      "url": "https://www.naiss.se/about-us/",
+      "description": "The National Academic Infrastructure for Supercomputing in Sweden develops language, retrieval and speech models at Linköping University. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "se",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Linköping University hosts NAISS with Swedish Research Council funding. The foundation models team develops its own checkpoints alongside the infrastructure’s wider computing services.",
+      "catalog_names": [
+        "NAISS"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/naiss-se"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Host institution and public funding",
+          "url": "https://www.naiss.se/about-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Office in Linköping",
+          "url": "https://www.naiss.se/contact/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research team, publisher and model conditions",
+          "url": "https://huggingface.co/naiss-se",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2350,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Linköping University"
+    },
+    {
+      "id": "lab-paneotech",
+      "name": "PANEOTECH",
+      "url": "https://rafikiai.africa/about/paneotech.html",
+      "description": "PANEOTECH’s Innovation Lab develops multilingual classifiers for Rafiki AI, including models that read orders and check replies against business documents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "za",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The technology company lists its headquarters in Johannesburg. Its Innovation Lab also builds payment and business software. The team releases its language models under Rafiki AI by PANEOTECH.",
+      "catalog_names": [
+        "PANEOTECH"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/rafiki-ai-paneotech"
+        },
+        {
+          "kind": "news",
+          "url": "https://rafikiai.africa/research/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and Innovation Lab",
+          "url": "https://rafikiai.africa/about/paneotech.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and regional offices",
+          "url": "https://rafikiai.africa/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model research and evaluation",
+          "url": "https://rafikiai.africa/research/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Weights and development team",
+          "url": "https://huggingface.co/rafiki-ai-paneotech",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2360,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-polyglot",
+      "name": "Polyglot",
+      "url": "https://huggingface.co/Polygl0t",
+      "description": "Polyglot develops language models and training resources for languages including Portuguese, German and Bengali. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The model cards identify Polyglot as a University of Bonn project. It publishes its models and development code under the Polygl0t account.",
+      "catalog_names": [
+        "Polyglot"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Polygl0t"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Polygl0t"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University project and model announcements",
+          "url": "https://huggingface.co/Polygl0t",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model development team and affiliation",
+          "url": "https://huggingface.co/Polygl0t/Tucano3-4B-Base/resolve/0c9c82be3f8f82e53ce57d96eb559fab1e02d3cb/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University address in Bonn, Germany",
+          "url": "https://www.uni-bonn.de/en/imprint",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Tucano release announcements and training repositories",
+          "url": "https://github.com/Polygl0t",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2370,
+      "verified_at": "2026-12-29",
+      "parent_organization": "University of Bonn"
+    },
+    {
+      "id": "lab-preferred-networks",
+      "name": "Preferred Networks",
+      "url": "https://www.preferred.jp/en/company/",
+      "description": "Preferred Networks develops Japanese PLaMo language models alongside AI processors, computing services and industry applications. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Preferred Networks, Inc. lists its Tokyo office in Otemachi. PFN publishes checkpoints under pfnet and provides the PLaMo community terms on its model site.",
+      "catalog_names": [
+        "Preferred Networks"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/pfnet"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company location, model development and computing business",
+          "url": "https://www.preferred.jp/en/company/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official model account",
+          "url": "https://huggingface.co/pfnet",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "AI governance and risk readiness",
+          "url": "https://www.preferred.jp/en/company/aipolicy/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2380,
+      "verified_at": "2026-12-29",
+      "safety_framework": {
+        "title": "AI Governance Framework",
+        "url": "https://www.preferred.jp/en/company/aipolicy/",
+        "verified_at": "2026-12-29"
+      }
+    },
+    {
+      "id": "lab-sb-intuitions",
+      "name": "SB Intuitions",
+      "url": "https://www.sbintuitions.co.jp/en/company/",
+      "description": "SB Intuitions trains Japanese language models and develops software that detects errors in Japanese text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company is based in Minato, Tokyo. SoftBank Corp. owns SB Intuitions Corp., which publishes the ModernBERT-Ja encoders and their task-specific checkpoints through its own account.",
+      "catalog_names": [
+        "SB Intuitions"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/sbintuitions"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.sbintuitions.co.jp/en/news/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Tokyo location, company purpose and ownership",
+          "url": "https://www.sbintuitions.co.jp/en/company/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Japanese language research and services",
+          "url": "https://www.sbintuitions.co.jp/en/about-us/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research models",
+          "url": "https://huggingface.co/sbintuitions",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company announcements",
+          "url": "https://www.sbintuitions.co.jp/en/news/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Transparency and intellectual property policy",
+          "url": "https://www.sbintuitions.co.jp/en/principles-code/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2390,
+      "verified_at": "2026-12-29",
+      "parent_organization": "SoftBank Corp."
+    },
+    {
+      "id": "lab-speakleash",
+      "name": "SpeakLeash Foundation",
+      "url": "https://www.bielik.ai/en/",
+      "description": "SpeakLeash builds Polish language resources and develops the multilingual Bielik language models with academic collaborators. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "pl",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The foundation identifies its registered office in Wrocław. The project grew out of the SpeakLeash community, also known as Spichlerz, and works with the Academic Computer Centre Cyfronet AGH.",
+      "catalog_names": [
+        "SpeakLeash Foundation"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/speakleash"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/speakleash"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Foundation and community",
+          "url": "https://www.bielik.ai/en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal identity and registered office",
+          "url": "https://www.bielik.ai/en/privacy-policy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release channel",
+          "url": "https://huggingface.co/speakleash",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Polish organization and code",
+          "url": "https://github.com/speakleash",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Joint Bielik release",
+          "url": "https://www.bielik.ai/en/blog/bielik-11b-v32-reliable-tool-use-adjustable-reasoning-and-a-built-in-decision-model",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2400,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-stockmark",
+      "name": "Stockmark",
+      "url": "https://stockmark.co.jp/company/information/",
+      "description": "Stockmark trains language and vision models for Japanese business documents, including pages that mix vertical and horizontal writing. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Stockmark Inc. identifies Minato, Tokyo as its headquarters. The same company develops language technology for enterprise services and publishes its research checkpoints under stockmark.",
+      "catalog_names": [
+        "Stockmark"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/stockmark"
+        },
+        {
+          "kind": "news",
+          "url": "https://stockmark.co.jp/r-and-d/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Corporate identity and business",
+          "url": "https://stockmark.co.jp/company/information/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and transparency policy scope",
+          "url": "https://stockmark.co.jp/news/20261207/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language and vision research",
+          "url": "https://stockmark.co.jp/r-and-d/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/stockmark",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2410,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-swallow-llm",
+      "name": "Swallow LLM",
+      "url": "https://swallow-llm.github.io/index.en.html",
+      "description": "Swallow LLM trains Japanese and English language models and publishes its training methods, datasets and evaluation tools. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The project brings together the Okazaki and Yokota laboratories at Institute of Science Tokyo and researchers at AIST in Japan. It continues to publish models under tokyotech-llm, a name from before Tokyo Institute of Technology became part of Science Tokyo.",
+      "catalog_names": [
+        "Swallow LLM"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/tokyotech-llm"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/swallow-llm"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Japanese research partners and model families",
+          "url": "https://swallow-llm.github.io/index.en.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University publishing account and former name",
+          "url": "https://huggingface.co/tokyotech-llm",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model evaluation software",
+          "url": "https://github.com/swallow-llm",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "December checkpoint release",
+          "url": "https://swallow-llm.github.io/gptoss-swallow.en.html",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2420,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-tilde",
+      "name": "Tilde",
+      "url": "https://tilde.ai/about-tilde/",
+      "description": "Tilde builds multilingual language models and translation tools for European languages, including Latvian, Lithuanian and Estonian. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "lv",
+      "admission_basis": "reviewed_release",
+      "organization_note": "SIA Tilde lists its address in Riga and also has offices in Vilnius and Tallinn. Its research team publishes the TildeOpen model family as TildeAI.",
+      "catalog_names": [
+        "Tilde"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/TildeAI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Language technology and offices",
+          "url": "https://tilde.ai/about-tilde/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and address",
+          "url": "https://tilde.ai/privacy-policy/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research program",
+          "url": "https://tilde.ai/tildeopen-llm/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official model publisher",
+          "url": "https://huggingface.co/TildeAI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2430,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-tohoku-nlp",
+      "name": "Tohoku NLP Group",
+      "url": "https://www.nlp.ecei.tohoku.ac.jp/about-us/labs/",
+      "description": "Tohoku NLP Group studies language processing at Tohoku University and publishes Japanese models trained with nanochat-jp. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group brings together four university laboratories in Sendai and collaborates with RIKEN AIP. It now publishes training code through tohoku-nlp on GitHub.",
+      "catalog_names": [
+        "Tohoku NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/tohoku-nlp"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/tohoku-nlp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Constituent laboratories and collaborators",
+          "url": "https://www.nlp.ecei.tohoku.ac.jp/about-us/labs/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Sendai office and university address",
+          "url": "https://www.nlp.ecei.tohoku.ac.jp/about-us/access/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "University model account",
+          "url": "https://huggingface.co/tohoku-nlp",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Current code organization",
+          "url": "https://github.com/tohoku-nlp",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2440,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Tohoku University"
+    },
+    {
+      "id": "lab-trelis",
+      "name": "Trelis",
+      "url": "https://trelis.com/about/",
+      "description": "Trelis trains speech models and publishes local tools and models for reviewing actions proposed by coding assistants. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ie",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Trelis LTD identifies Blackrock in Dublin as its base. The company runs an inference service and releases weights through its own publishing account.",
+      "catalog_names": [
+        "Trelis"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Trelis"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://trelis.com/models/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and training work",
+          "url": "https://trelis.com/about/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company address and service terms",
+          "url": "https://trelis.com/terms-of-service/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official models",
+          "url": "https://trelis.com/models/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publishing account and Irish base",
+          "url": "https://huggingface.co/Trelis",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2450,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-visai-ai",
+      "name": "VISAI AI",
+      "url": "https://visai.ai/about",
+      "description": "VISAI AI develops speech recognition for Thai, English and Chinese and provides machine learning tools for businesses. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "VISAI AI Company Limited grew out of an institute founded by VISTEC and Thailand’s Digital Economy Promotion Agency. Its company page gives a Bangkok address. Its contact page also lists an office in Rayong, Thailand.",
+      "catalog_names": [
+        "VISAI AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/VISAI-AI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/visai-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Origins, company formation and address",
+          "url": "https://visai.ai/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Offices in Thailand",
+          "url": "https://visai.ai/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model account and demonstrations",
+          "url": "https://huggingface.co/VISAI-AI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company code organization",
+          "url": "https://github.com/visai-ai",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2460,
+      "verified_at": "2026-12-29"
     }
   ],
   "updated_at": "2026-12-28"
