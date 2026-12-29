@@ -169,6 +169,76 @@ test("deployment flips axes on phones without changing links, shares or keyboard
   expect(await counts()).toEqual(desktop);
 });
 
+async function positionDeploymentCaption(page, id, gap) {
+  await page.locator(`#${id}-caption`).evaluate(async (target, gap) => {
+    const edge = document.querySelector(".deployment-picker").getBoundingClientRect().bottom;
+    window.scrollBy({ top: target.getBoundingClientRect().top - edge - gap, behavior: "instant" });
+    await new Promise(requestAnimationFrame);
+  }, gap);
+}
+
+// Reproduce the gaps left above the caption by the desktop panel and phone sheet.
+for (const [width, height, gap] of [[1440, 900, 41], [375, 667, 108]]) {
+  test(`deployment picker follows the visible report in both scroll directions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/?view=explore#deployment-title");
+    const url = page.url();
+    const picker = page.locator("#deployment-jump");
+    const counter = page.locator("#deployment-index span");
+    const previous = "cooccur-provider-local-agent_system";
+    const current = "cooccur-provider-deployment-agent_system";
+    await expect(picker).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const ids = await picker.locator("option").evaluateAll(options => options.map(option => option.value));
+    const expectReport = async id => {
+      await expect(picker).toHaveValue(id);
+      await expect(counter).toHaveText(`${ids.indexOf(id) + 1} / ${ids.length}`);
+    };
+    await picker.selectOption(previous);
+    const caption = page.locator(`#${previous}-caption`);
+    await expect(caption).toBeFocused();
+    await expectReport(previous);
+
+    await positionDeploymentCaption(page, current, gap);
+    await expectReport(current);
+    await expect(caption).toBeFocused();
+    const row = page.locator(`#${current} tbody tr`).filter({ hasText: "Multi-provider" });
+    const toggle = row.getByRole("button", { name: /Local CLI/ });
+    await toggle.click();
+    await expect(page.locator("#deployment-members")).toBeVisible();
+    await expectReport(current);
+    await page.keyboard.press("Escape");
+    await expect(toggle).toBeFocused();
+    await expectReport(current);
+    await positionDeploymentCaption(page, previous, gap);
+    await expectReport(previous);
+    await expect(page).toHaveURL(url);
+  });
+}
+
+test("deployment picker respects short tables and updates on height-only resizes", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1400 });
+  await page.goto("/?view=explore#deployment-title");
+  const picker = page.locator("#deployment-jump");
+  await expect(picker).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const short = "cooccur-local-deployment-agent_system";
+  await picker.selectOption(short);
+  // A longer table also fits below this one. Moving just past the caption
+  // must not advance the picker while the short table is still in view.
+  await positionDeploymentCaption(page, short, -40);
+  await expect(page.locator(`#${short}`)).toBeInViewport();
+  await expect(picker).toHaveValue(short);
+
+  const next = "cooccur-provider-deployment-agent_system";
+  await positionDeploymentCaption(page, next, 180);
+  await expect(picker).toHaveValue(next);
+  await page.setViewportSize({ width: 1440, height: 440 });
+  await expect(picker).toHaveValue("cooccur-provider-local-agent_system");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(picker).toHaveValue(next);
+});
+
 test("deployment picker reaches every table and a phone sheet restores the exact provider list after Back", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/?view=explore#deployment-title");
