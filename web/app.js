@@ -109,7 +109,8 @@ function fetchDataset(key) {
   if (pendingDatasets.has(key)) return pendingDatasets.get(key);
   const collection = Object.hasOwn(collectionFields, key);
   const path = collection ? `app/${key}.json` : key === "taxonomy" ? "taxonomy.json" : `app/views/${key}.json`;
-  const request = loadJSON(path).then(data => {
+  const request = loadJSON(path).then(payload => {
+    const data = key === "models" ? AppCore.decodeModelPayload(payload) : payload;
     if (!data || typeof data !== "object" || Array.isArray(data) !== (key === "lab-map")
         || (collection && (!Array.isArray(data[key]) || data[key].some(row => !row?.id || !row.name)))
         || (key === "lab-links" && Object.values(data).some(row => !Array.isArray(row?.models)))
@@ -143,6 +144,9 @@ function installData() {
     state.modelSourceCount = models.source_record_count;
     state.modelUnlistedCount = models.unlisted_reviewed_count;
     applyModelDescriptions();
+    // A failed card request also prevents decoding the positional index.
+    // Restore editorial matches when Retry brings those cards back.
+    if (searchIndexFailed.delete("models") && isSearching()) fetchSearchIndex("models");
   }
   const rebuild = added.size || !state.labIndex || datasets.size !== installedSize;
   if (rebuild) {
@@ -4403,8 +4407,10 @@ function loadSearchIndex(collection) {
     searchIndexRequests[collection] = Promise.all([
       loadJSON(`app/search/${collection}.json`),
       collection === "models" ? loadModelDescriptions() : null,
+      // Only the catalog loader should initiate or retry a card request.
+      collection === "models" ? pendingDatasets.get("models") : null,
     ]).then(([payload]) => {
-      searchIndexes[collection] = AppCore.decodeSearchIndex(payload);
+      searchIndexes[collection] = AppCore.decodeSearchIndex(payload, datasets.get(collection));
       searchIndexFailed.delete(collection);
     }).catch(() => { delete searchIndexRequests[collection]; searchIndexFailed.add(collection); });
   }

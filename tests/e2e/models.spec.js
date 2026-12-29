@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { decodeModelPayload } = require("../../web/app-core.js");
 const catalogCounts = require("./helpers/catalog-counts");
 const { collectionEntry, entryCount, openCollection, viewTab } = require("./helpers/landing");
 const { clearFilters, recordView, search, setFilter } = require("./helpers/results");
@@ -122,7 +123,7 @@ test("an imported models.dev record is unscored and opens attributed source deta
   await search(page, "Sarvam 105B");
 
   const card = page.locator("#model-grid .imported-model-card").filter({ hasText: "Sarvam 105B" });
-  const source = require("../../web/app/models.json").models.find(row => row.id === "model-sarvam-sarvam-105b");
+  const source = decodeModelPayload(require("../../web/app/models.json")).models.find(row => row.id === "model-sarvam-sarvam-105b");
   await expect(card.locator("time")).toHaveText(source.source_metadata.release_date);
   await expect(card).not.toContainText("Namespace ·");
   await expect(card).toContainText("Imported metadata · Not Atlas reviewed");
@@ -187,7 +188,7 @@ test("Models comparisons stay inside the model-access profile and restore from t
 test("a reviewed model models.dev does not list yet says so and never prints null", async ({ page }) => {
   await page.route("**/app/models.json*", async route => {
     const response = await route.fetch();
-    const payload = await response.json();
+    const payload = decodeModelPayload(await response.json());
     // Leave links and weights out of the summary. Even empty arrays would
     // render the final "No source links" message before detail arrives.
     const models = payload.models.map(model => model.id === QWEN ? { ...model, source_id: null } : model);

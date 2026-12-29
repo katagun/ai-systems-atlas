@@ -2820,6 +2820,41 @@
       "id": "LicenseRef-Moondream-Cloud-Terms",
       "name": "Moondream Cloud Terms of Service",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Fastino-Community",
+      "name": "Fastino Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-ufak-AI-Demo-Terms",
+      "name": "ufak AI Demo Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Feanor-Labs-Auri-Terms",
+      "name": "Feanor Labs Auri Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-ZeroTTS-Voice-Use",
+      "name": "ZeroTTS Voice Use Conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-TwelveLabs-Terms",
+      "name": "TwelveLabs Platform Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Inference-net-Terms",
+      "name": "Inference.net Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-PixVerse-Terms",
+      "name": "PixVerse Application and Platform Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

@@ -4,7 +4,7 @@ const { relative, sep } = require("node:path");
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
-const { decodeSearchIndex } = require("../web/app-core.js");
+const { decodeModelPayload, decodeSearchIndex } = require("../web/app-core.js");
 const { MAX_CARD_BADGES, modelLicenseCategories, BADGE_FAMILIES, CARD_BADGES, CARD_BADGE_SETS, COLLECTIONS, FILTER_GROUPS, FINDER_DETAIL_KINDS, FINDER_DIRECTIONS, FINDER_DIRECTION_NAMES, FINDER_GOALS, FINDER_PRIORITIES, FLAG_FAMILY, INACTIVE_STATUSES, REVIEWED_FLAGS, SCOPE_URL_KEYS, SCOPE_URL_PARAMS, SEARCH_SYNONYMS, UNLISTED_MODEL_LABEL, badgeEmblem, badgeLegend, buildLabIndex, buildLabMembership, cardBadgeGlossary, cardBadges, cardFlags, collectionCategories, collectionCount, collectionEmblem, collectionHidden, collectionMatchCounts, collectionState, cycleThemePreference, datasetAttribute, directoryDefaults, directoryStageFromURL, editDistance, elementLabs, familyEmblem, familyMatchCounts, filterAndSortProjects, filterDirectoryEntries, filterGroupCounts, filterInferenceServices, filterLabs, filterLocalRuntimes, filterModels, filterPacks, filterRobots, filterScoredCollection, filterSpecifications, finderDirectionTotal, finderGoalEntries, finderGoalRecords, flagEmblemText, holdsPhrase, joinedLabs, labDeveloperSummary, labDistributionModes, labRelations, labsForRecord, markMonogramName, markRecordId, matchFinderGoal, matchesFamilyAndRoles, matchesFilterGroups, matchesProject, mergePackScopeEntries, modelAccessCombinations, modelAccessSummary, modelCardDeveloperLabel, modelMetadataAttribution, modelSourceLabel, modelsKickerText, moreFromLabSystems, normalizeSearchText, packShapedSystems, paginate, parseRecordReference, parseSearchQuery, parseViewAlias, parseViewId, predecessorSystems, priorityBoost, queryMatches, readScopeURLParams, recommendationReasons, recordMatch, relatedSystems, releaseDate, releasesNewestFirst, riskStatementView, scopeFromURL, scopeURLParams, scoreDimension, searchFields, searchWords, shareRecordPath, sourceNamespace, stemQueryWord, successorSystem, suggestNames, systemDeploymentSummary, systemElements, systemTraitCooccurrence, tokenHit, updateComparisonSelection } = require("../web/app-core.js");
 
 const projects = [
@@ -2002,7 +2002,22 @@ test("the legend lists only what the active scope can show", () => {
 
 // Published-data guards: a renamed taxonomy value or a badge nothing can earn
 // fails here instead of silently emptying cards.
-const readWebJSON = file => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "web", file), "utf8"));
+function readWebJSON(file) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "web", file), "utf8"));
+  return file === "app/models.json" ? decodeModelPayload(data) : data;
+}
+
+test("model boot accepts cached object payloads and rejects damaged packed rows", () => {
+  const legacy = { models: [{ id: "model-x", name: "X", source_id: null }] };
+  assert.strictEqual(decodeModelPayload(legacy), legacy);
+  const unpack = row => decodeModelPayload({ model_fields: [["name", "source_id"]], models: [row] });
+  assert.deepEqual(unpack([0, "X", "Lab/X"]), { models: [{ id: "model-lab-x", name: "X", source_id: "Lab/X" }] });
+  assert.throws(() => decodeModelPayload({ model_fields: [["id", "id"]], models: [] }), /Invalid model payload/);
+  assert.throws(() => unpack(["0", "X", "lab/x"]), /Invalid model row/);
+  assert.throws(() => unpack([1, "X", "lab/x"]), /Invalid model row/);
+  assert.throws(() => unpack([0, "X"]), /Invalid model row/);
+  assert.throws(() => unpack([0, "X", null]), /Invalid model source ID/);
+});
 
 const BADGE_FIELD_VOCABULARIES = {
   execution_boundaries: "execution_boundaries",
@@ -2499,7 +2514,7 @@ test("real-catalog probes: known names first and loose queries answered", () => 
     robot: nameOf("robot_form_factors", record.form_factor),
   })[kind] || "";
   const boot = name => readWebJSON(`app/${name}.json`);
-  const index = name => decodeSearchIndex(readWebJSON(`app/search/${name}.json`));
+  const index = name => decodeSearchIndex(readWebJSON(`app/search/${name}.json`), boot(name));
   const indexes = {
     searchIndex: index("systems"), serviceSearchIndex: index("inference"), runtimeSearchIndex: index("runtimes"),
     modelSearchIndex: index("models"), packSearchIndex: index("packs"), robotSearchIndex: index("robots"),
@@ -3372,7 +3387,7 @@ test("lab membership follows labRelations for every collection", () => {
 });
 
 test("on the real catalog, every rail count equals what choosing its value lists", () => {
-  const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "web", "app", `${name}.json`), "utf8"))[name];
+  const read = name => readWebJSON(`app/${name}.json`)[name];
   const payloads = {
     projects: read("systems"), services: read("inference"), runtimes: read("runtimes"), models: read("models"),
     packs: read("packs"), robots: read("robots"), labs: read("labs"), specifications: read("specifications"),
@@ -3639,7 +3654,7 @@ test("every reviewed flag is a taxonomy flag kind of the same name, allowed on m
 // least one of its records, Models included, A–Z and never by size (ADR 041).
 // The join is checked against labRelations, the rule each lab's record uses.
 test("on the real catalog, every collection's Lab filter lists, A–Z, exactly the labs that join its records", () => {
-  const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "web", "app", `${name}.json`), "utf8"))[name];
+  const read = name => readWebJSON(`app/${name}.json`)[name];
   const payloads = {
     projects: read("systems"), services: read("inference"), runtimes: read("runtimes"), models: read("models"),
     packs: read("packs"), robots: read("robots"), labs: read("labs"), specifications: read("specifications"),
@@ -3736,6 +3751,16 @@ test("word tables preserve IDs, separators and phrases while model descriptions 
     assert.ok(holdsPhrase(fields.text, parseSearchQuery("atlas open source")));
   }
   assert.deepEqual(decodeSearchIndex(index), index);
+});
+
+test("model search restores card IDs and rejects stale or incomplete pairings", () => {
+  const cards = { model_order: "current", models: [{ id: "z" }, { id: "a" }] };
+  const search = { model_order: "current", words: "first second", runs: ["A", "B"] };
+  assert.deepEqual(decodeSearchIndex(search, cards), { z: "first", a: "second" });
+  assert.throws(() => decodeSearchIndex(search));
+  assert.throws(() => decodeSearchIndex(search, { ...cards, model_order: "old" }));
+  assert.throws(() => decodeSearchIndex({ ...search, runs: ["A"] }, cards));
+  assert.throws(() => decodeSearchIndex({ ...search, runs: [null, "A"] }, cards));
 });
 
 test("compact search codes cross both word table boundaries", () => {

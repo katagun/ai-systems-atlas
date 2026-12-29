@@ -1,8 +1,8 @@
 const { test, expect } = require("@playwright/test");
 const { openCollection, openView } = require("./helpers/landing");
 const { hold } = require("./helpers/requests");
-const { filterModels } = require("../../web/app-core.js");
-const { models } = require("../../web/app/models.json");
+const { decodeModelPayload, filterModels } = require("../../web/app-core.js");
+const { models } = decodeModelPayload(require("../../web/app/models.json"));
 const descriptions = require("../../web/app/views/model-descriptions.json");
 const ordered = filterModels(models, { sort: "score" });
 

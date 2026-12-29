@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { decodeModelPayload, labRelations } = require("../../web/app-core.js");
 const { openView } = require("./helpers/landing");
 const { hold } = require("./helpers/requests");
 const { expectFilter, recordHeading, recordView } = require("./helpers/results");
@@ -308,7 +309,7 @@ test("lab relationship drill-downs reach the lab's releases and imports with Bac
   const params = new URLSearchParams((await link.getAttribute("href")).slice(1));
   const row = link.locator("xpath=ancestor::tr");
   const lab = require("../../directory/labs.json").labs.find(item => item.id === params.get("lab"));
-  const related = require("../../web/app-core").labRelations(lab, require("../../web/app/models.json"));
+  const related = labRelations(lab, decodeModelPayload(require("../../web/app/models.json")));
   await expect(row.locator("strong")).toHaveText(String(related.models.length));
   const count = related.models.length + related.sourceRows.length;
   await link.click();
