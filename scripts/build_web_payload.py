@@ -15,6 +15,7 @@ always exits 0: the budget's gate is the separate ``--check`` below.
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import re
 import shutil
@@ -24,6 +25,11 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 from string import ascii_uppercase
+
+if __package__:
+    from .import_models_dev import stable_model_id
+else:
+    from import_models_dev import stable_model_id
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -507,6 +513,27 @@ def dumps(payload) -> str:
     return json.dumps(payload, separators=(",", ":"), sort_keys=False) + "\n"
 
 
+def pack_model_payload(payload: dict) -> dict:
+    """Share field lists across rows while preserving missing and null values.
+
+    AppCore.decodeModelPayload can reproduce the importer slug for ASCII
+    source IDs. Keep every other ID, including explicitly mapped exceptions.
+    """
+    layouts: dict[tuple[str, ...], int] = {}
+    rows = []
+    for row in payload["models"]:
+        source_id = row["source_id"]
+        derive_id = (
+            source_id
+            and source_id.isascii()
+            and row["id"] == stable_model_id(source_id)
+        )
+        fields = tuple(key for key in row if key != "id" or not derive_id)
+        index = layouts.setdefault(fields, len(layouts))
+        rows.append([index, *(row[key] for key in fields)])
+    return {**payload, "model_fields": list(layouts), "models": rows}
+
+
 def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
     payloads: dict[str, str] = {}
     model_source_details: dict[str, dict] = {}
@@ -584,16 +611,15 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                     "unlisted_reviewed_count": unlisted_count,
                 }
             )
-        payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
-
-        # Group similar prose for gzip. Only the ID-keyed index can change
-        # order here, since cards and details still need to line up.
-        index_records = records
+        index = search_index(collection, records)
         if collection == "models":
-            index_records = sorted(records, key=lambda r: (r["review_status"], r["id"]))
-        payloads[f"app/search/{collection}.json"] = dumps(
-            search_index(collection, index_records)
-        )
+            # Model search can reuse the IDs in the card request. Reject a
+            # mismatched pair of cached files even if the row counts agree.
+            order = hashlib.sha256(dumps(list(index["runs"])).encode()).hexdigest()
+            envelope["model_order"] = index["model_order"] = order
+            index["runs"] = list(index["runs"].values())
+        payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
+        payloads[f"app/search/{collection}.json"] = dumps(index)
 
         for record, entry in zip(records, entries, strict=True):
             if collection == "models" and record.get("review_status") == "imported":
@@ -619,7 +645,7 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
     for entry in models["models"]:
         if entry["id"] in deferred:
             del entry["description"]
-    payloads["app/models.json"] = dumps(models)
+    payloads["app/models.json"] = dumps(pack_model_payload(models))
     return payloads
 
 

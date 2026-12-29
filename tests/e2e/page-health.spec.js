@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
+const { decodeModelPayload } = require("../../web/app-core.js");
 const { collectionEntry, openCollection, openView, searchAll } = require("./helpers/landing");
 const { closeRecord, recordHeading, recordView, search } = require("./helpers/results");
 
@@ -93,7 +94,7 @@ test("no record dialog overflows at 390px, and the worst one is the record with 
     ["inference", "inference", published("app/inference.json").inference],
     ["systems", "system", published("app/systems.json").systems],
     ["runtimes", "runtime", published("app/runtimes.json").runtimes],
-    ["models", "model", published("app/models.json").models],
+    ["models", "model", decodeModelPayload(published("app/models.json")).models],
     ["packs", "pack", published("app/packs.json").packs],
     ["robots", "robot", published("app/robots.json").robots],
   ];

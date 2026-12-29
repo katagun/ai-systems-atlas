@@ -822,9 +822,21 @@
   // Large indexes encode common words as uppercase runs in otherwise
   // lowercase text. Expand once per fetch, before filters or phrase matching.
   // Smaller indexes and older deployments serve the plain id-to-text map.
-  function decodeSearchIndex(payload) {
+  function decodeSearchIndex(payload, modelPayload) {
     const isMap = value => value && typeof value === "object" && !Array.isArray(value);
     if (!isMap(payload)) throw new Error("Invalid search index");
+    // The model index shares the card payload's ID order. Older indexes
+    // already include the IDs and can be used on their own.
+    if (Array.isArray(payload.runs)) {
+      const rows = modelPayload?.models;
+      if (!payload.model_order || payload.model_order !== modelPayload?.model_order
+          || !Array.isArray(rows) || rows.length !== payload.runs.length
+          || typeof payload.words !== "string" || rows.some(row => !row?.id)) {
+        throw new Error("Mismatched model search index");
+      }
+      const runs = Object.fromEntries(rows.map((row, i) => [row.id, payload.runs[i]]));
+      payload = { words: payload.words, runs };
+    }
     let index = payload;
     const packed = isMap(payload.runs) && typeof payload.words === "string";
     const entries = packed ? payload.runs : payload.entries;
@@ -848,6 +860,7 @@
         return words[key];
       };
       index = Object.fromEntries(Object.entries(entries).map(([id, text]) => {
+        if (typeof text !== "string") throw new Error("Invalid search entry");
         // A code can follow another code or the last letter of a literal.
         // Restore the boundary before expanding so literal words stay intact.
         if (packed) {
@@ -1010,6 +1023,29 @@
 
   function filterLocalRuntimes(runtimes, filters = {}) {
     return filterScoredCollection(runtimes, filters, LOCAL_RUNTIME_VIEW);
+  }
+
+  // Each packed row begins with an index into a table of field lists.
+  // A cached full-object payload needs no decoding.
+  function decodeModelPayload(payload) {
+    if (!payload || !Object.hasOwn(payload, "model_fields")) return payload;
+    const { model_fields: layouts, models, ...metadata } = payload;
+    if (!Array.isArray(layouts) || !Array.isArray(models)
+        || layouts.some(fields => !Array.isArray(fields) || fields.some(key => typeof key !== "string")
+          || new Set(fields).size !== fields.length)) throw new Error("Invalid model payload");
+    const records = models.map(entry => {
+      const fields = Array.isArray(entry) && Number.isInteger(entry[0]) && layouts[entry[0]];
+      if (!fields || entry.length !== fields.length + 1) throw new Error("Invalid model row");
+      const record = Object.fromEntries(fields.map((field, index) => [field, entry[index + 1]]));
+      if (!Object.hasOwn(record, "id")) {
+        // Mirror stable_model_id for the ASCII source IDs selected by the builder.
+        const parts = typeof record.source_id === "string" && record.source_id.toLowerCase().match(/[a-z0-9]+/g);
+        if (!parts) throw new Error("Invalid model source ID");
+        record.id = "model-" + parts.join("-");
+      }
+      return record;
+    });
+    return { ...metadata, models: records };
   }
 
   // The Lab filter narrows to one lab's releases: its reviewed rows and the
@@ -2555,6 +2591,7 @@
     filterInferenceServices,
     filterLabs,
     filterLocalRuntimes,
+    decodeModelPayload,
     filterModels,
     filterPacks,
     filterRobots,

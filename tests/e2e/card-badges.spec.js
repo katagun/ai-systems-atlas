@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
-const { cardBadgeGlossary, cardBadges, BADGE_FAMILIES, FLAG_FAMILY } = require("../../web/app-core.js");
+const { decodeModelPayload, cardBadgeGlossary, cardBadges, BADGE_FAMILIES, FLAG_FAMILY } = require("../../web/app-core.js");
 const { searchAll } = require("./helpers/landing");
 const { chooseFinderGoal } = require("./helpers/finder");
 const { filterControl, recordView, search, searchBox } = require("./helpers/results");
@@ -13,7 +13,7 @@ const WEB_DIR = path.join(__dirname, "..", "..", "web");
 const read = file => JSON.parse(fs.readFileSync(path.join(WEB_DIR, file), "utf8"));
 const projects = read("projects.json").projects;
 const runtimes = read("local-runtimes.json").runtimes;
-const allModels = read("app/models.json").models;
+const allModels = decodeModelPayload(read("app/models.json")).models;
 const reviewedModels = allModels.filter(model => model.review_status === "reviewed");
 
 const byId = (records, id) => {

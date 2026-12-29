@@ -10960,6 +10960,920 @@
       ],
       "display_order": 1920,
       "verified_at": "2026-12-28"
+    },
+    {
+      "id": "lab-agmind",
+      "name": "AGmind Systems Lab",
+      "url": "https://agmind.ai/about/",
+      "description": "AGmind trains retrieval models for local hardware and publishes the results of tests on its own machines. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The engineering lab sells system evaluations and model adaptation. Its reports identify AGmind as the publisher of the strizh retrievers. Its contact page gives no headquarters.",
+      "catalog_names": [
+        "AGmind Systems Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://agmind.ai/reports/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Engineering lab and commercial work",
+          "url": "https://agmind.ai/about/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Contact and scope of services",
+          "url": "https://agmind.ai/contact/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Training results for four languages",
+          "url": "https://agmind.ai/reports/train-search-model-any-language/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research reports",
+          "url": "https://agmind.ai/reports/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 1930,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-dots-studio",
+      "name": "Dots Studio",
+      "url": "https://github.com/studio-dots-ai",
+      "description": "Dots Studio develops multimodal models and speech recognition for recordings with overlapping speakers. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Dots Studio identifies China on its organization profile. Xiaohongshu launched the studio from its language model team. The studio publishes dots.scribe weights and maintains the inference project.",
+      "catalog_names": [
+        "Dots Studio"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/studio-dots-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher profile",
+          "url": "https://github.com/studio-dots-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model distribution and training",
+          "url": "https://github.com/studio-dots-ai/dots.scribe",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Public evaluation",
+          "url": "https://studio-dots-ai.github.io/dots.scribe/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Smaller transcription model",
+          "url": "https://huggingface.co/dots-studio/dots.scribe-mini/resolve/425a46947aa727bf9234daed0e4b4e8b45267dbf/README.md",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 1940,
+      "verified_at": "2026-12-29",
+      "parent_organization": "Xiaohongshu"
+    },
+    {
+      "id": "lab-fastino",
+      "name": "Fastino Labs",
+      "url": "https://fastino.ai/",
+      "description": "Fastino Labs develops models for structured decisions and for extracting information from text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Fastino Inc. publishes the GLiDE and GLiNER families as Fastino Labs. Its product pages and terms identify the operator without naming a single headquarters.",
+      "catalog_names": [
+        "Fastino Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://fastino.ai/models/glide"
+        },
+        {
+          "kind": "news",
+          "url": "https://fastino.ai/blog"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/fastino"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/fastino-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and legal operator",
+          "url": "https://fastino.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "GLiDE model catalog",
+          "url": "https://fastino.ai/models/glide",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases and research",
+          "url": "https://fastino.ai/blog",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Published weights",
+          "url": "https://huggingface.co/fastino",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/fastino-ai",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 1950,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-feanor-labs",
+      "name": "Feanor Labs",
+      "url": "https://feanorlabs.com/",
+      "description": "Feanor Labs develops the Kirinki dictation models, Auri keyboard and voice tools alongside software for keyboards and health data. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Feanor Labs LLC gives a San Francisco address. The Auri terms name that company as the app provider. Its research page credits the same team with training Kirinki for Auri Voice and Auri Keyboard.",
+      "catalog_names": [
+        "Feanor Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Feanor-Labs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher profile",
+          "url": "https://feanorlabs.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company code and US profile",
+          "url": "https://github.com/Feanor-Labs",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Auri service provider",
+          "url": "https://auri.ai/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Kirinki research and model releases",
+          "url": "https://auri.ai/research/kirinki/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Published speech runtime",
+          "url": "https://github.com/Feanor-Labs/kirinki",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 1960,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-human-frontier-labs",
+      "name": "Human Frontier Labs",
+      "url": "https://humanfrontierlabs.com/",
+      "description": "Human Frontier Labs develops conversational models and software for exploring problems with AI agents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Human Frontier Labs develops Anansi-Partner and the Sontara product. Its company and contact pages name the founders and provide a contact form without identifying a headquarters.",
+      "catalog_names": [
+        "Human Frontier Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://humanfrontierlabs.com/research"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/HumanFrontierLabs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://humanfrontierlabs.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Founders and company",
+          "url": "https://humanfrontierlabs.com/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research index",
+          "url": "https://humanfrontierlabs.com/research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Contact page",
+          "url": "https://humanfrontierlabs.com/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Developer account",
+          "url": "https://huggingface.co/HumanFrontierLabs",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Parameter patch and model",
+          "url": "https://huggingface.co/HumanFrontierLabs/Anansi-Partner",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "verified_at": "2026-12-29",
+      "display_order": 1970
+    },
+    {
+      "id": "lab-inference-net",
+      "name": "Inference.net",
+      "url": "https://inference.net/",
+      "description": "Inference.net develops the Schematron extraction models and runs a network that serves models on shared computing capacity. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Inference R&D, Inc. operates Inference.net. Its privacy policy names the United States as its headquarters and gives the same San Francisco address as the service terms. Its hosted catalog includes the company’s own Schematron models alongside models from other developers.",
+      "catalog_names": [
+        "Inference.net"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://inference.net/blog/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://inference.net/models/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Network",
+          "url": "https://inference.net/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company and mission",
+          "url": "https://inference.net/company/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://inference.net/models/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company blog",
+          "url": "https://inference.net/blog/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Schematron development",
+          "url": "https://inference.net/blog/schematron-v2/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and contact address",
+          "url": "https://inference.net/terms-of-service/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Entity and privacy contact",
+          "url": "https://inference.net/privacy-policy/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 1980,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-international-qazaq-language-society",
+      "name": "International Qazaq Language Society",
+      "url": "https://huggingface.co/InternationalQazaqLanguageSociety",
+      "description": "The International Qazaq Language Society develops speech recognition and document readers for Kazakh. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit association identifies Astana as its location. Its language technology group publishes Cyrillic recognition models and tools under the Society’s name.",
+      "catalog_names": [
+        "International Qazaq Language Society"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/InternationalQazaqLanguageSociety"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Association profile, location and model catalog",
+          "url": "https://huggingface.co/InternationalQazaqLanguageSociety",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher identity and language research",
+          "url": "https://huggingface.co/api/organizations/InternationalQazaqLanguageSociety/overview",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 1990,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-kingdomai",
+      "name": "KingdomAI",
+      "url": "https://huggingface.co/Uzhi-AI",
+      "description": "KingdomAI develops document recognition and decision models under the Uzhi name. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "cn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "深圳市金证优智科技有限公司 describes itself as the financial AI subsidiary of 金证股份 in China. It maintains the Uzhi-AI organization, where the decision checkpoints credit Uzhi AI.",
+      "catalog_names": [
+        "Uzhi AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Uzhi-AI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Uzhi-AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Uzhi publisher and model catalog",
+          "url": "https://huggingface.co/Uzhi-AI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company, ownership and financial AI work",
+          "url": "https://www.kingdomai.com/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate contact and legal name",
+          "url": "https://www.kingdomai.com/contact",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Document recognition development",
+          "url": "https://uzhi-ocr.kingdomai.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Official code organization",
+          "url": "https://github.com/Uzhi-AI",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2000,
+      "verified_at": "2026-12-29",
+      "parent_organization": "金证股份"
+    },
+    {
+      "id": "lab-laion",
+      "name": "LAION",
+      "url": "https://laion.ai/",
+      "description": "LAION develops open multimodal models and datasets, including models for identifying events in sound recordings. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The imprint names LAION gemeinnütziger e.V., a nonprofit association registered in Hamburg. Its research organization publishes code under LAION-AI and releases audio models under LAION.",
+      "catalog_names": [
+        "LAION"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/LAION-AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher profile",
+          "url": "https://laion.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Association registration and Hamburg address",
+          "url": "https://laion.ai/impressum/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research code organization",
+          "url": "https://github.com/LAION-AI",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher captioning model",
+          "url": "https://huggingface.co/laion/timestamped-audio-captioning/resolve/eb1584d630669a9ed1836525a8aa02293a382aa4/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Separate acoustic graph model",
+          "url": "https://huggingface.co/laion/acoustic-scene-graph/resolve/f64f322ddfc7e85fccdf23383c7aa716fe58371f/README.md",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2010,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-opencerebral",
+      "name": "OpenCerebral",
+      "url": "https://oc.kunix.org/",
+      "description": "OpenCerebral is a nonprofit research group that trains small models and publishes the weights and training recipes. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "none_listed",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Klondike Software Project calls this division OpenCerebral. It previously used the name New Millennium Artificial Intelligence. The project lists a maintainer and contact email without a headquarters address.",
+      "catalog_names": [
+        "OpenCerebral"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://oc.kunix.org/models.html"
+        },
+        {
+          "kind": "news",
+          "url": "https://oc.kunix.org/news.html"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/opencerebral"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research project",
+          "url": "https://oc.kunix.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Organization and ownership",
+          "url": "https://oc.kunix.org/about.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Project contacts",
+          "url": "https://oc.kunix.org/contact.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Catalog",
+          "url": "https://oc.kunix.org/models.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release chronology",
+          "url": "https://oc.kunix.org/news.html",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/opencerebral",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "parent_organization": "Klondike Software Project",
+      "verified_at": "2026-12-29",
+      "display_order": 2020
+    },
+    {
+      "id": "lab-pixverse",
+      "name": "PixVerse",
+      "url": "https://pixverse.ai/",
+      "description": "PixVerse develops video generators and real-time world models for interactive scenes. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "sg",
+      "admission_basis": "reviewed_release",
+      "organization_note": "PixVerse names Singapore as its headquarters. AIVORA PTE. LTD. operates the consumer service with its affiliates. The API platform identifies MOTIVAI PRIVATE LIMITED as its operator.",
+      "catalog_names": [
+        "PixVerse"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://pixverse.ai/en/blog"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "PixVerse products",
+          "url": "https://pixverse.ai/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "In-house model research",
+          "url": "https://pixverse.ai/en/research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model updates",
+          "url": "https://pixverse.ai/en/blog",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API models",
+          "url": "https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and consumer operator",
+          "url": "https://pixverse.ai/en/terms-of-service",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API operator",
+          "url": "https://pixverse.ai/en/pixverse-platform-terms-of-service",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Affiliated companies",
+          "url": "https://pixverse.ai/en/terms-of-paid-service",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2030,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-resemble-ai",
+      "name": "Resemble AI",
+      "url": "https://www.resemble.ai/products",
+      "description": "Resemble AI builds synthetic media detection tools and publishes the Chatterbox speech models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Resemble AI, Inc. lists Mountain View, California as its contact address. The company retired commercial speech generation in August 2026 and kept Chatterbox available for research.",
+      "catalog_names": [
+        "Resemble AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/resemble-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher profile",
+          "url": "https://www.resemble.ai/products",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Service terms",
+          "url": "https://www.resemble.ai/terms-of-service",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Company address in privacy policy",
+          "url": "https://www.resemble.ai/privacy-policy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research code organization",
+          "url": "https://github.com/resemble-ai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Chatterbox publisher",
+          "url": "https://github.com/resemble-ai/chatterbox",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Commercial retirement notice",
+          "url": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2040,
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-twelvelabs",
+      "name": "TwelveLabs",
+      "url": "https://www.twelvelabs.io/",
+      "description": "TwelveLabs develops models for searching, describing and analyzing video. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Twelve Labs, Inc. operates the platform and lists San Francisco as its legal notice address. It also lists offices in Seoul and New York. Its Seoul team developed Pegasus 1.5.",
+      "catalog_names": [
+        "TwelveLabs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.twelvelabs.io/research"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.twelvelabs.io/v1.3/docs/concepts/models/pegasus"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and offices",
+          "url": "https://www.twelvelabs.io/about-us",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Platform and models",
+          "url": "https://www.twelvelabs.io/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research and releases",
+          "url": "https://www.twelvelabs.io/research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Pegasus models",
+          "url": "https://docs.twelvelabs.io/v1.3/docs/concepts/models/pegasus",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Seoul development team",
+          "url": "https://www.twelvelabs.io/research/pegasus-1-5-seoul-builders-en",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Platform operator",
+          "url": "https://www.twelvelabs.io/legal/terms-of-use",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Notice address in the enterprise terms",
+          "url": "https://www.twelvelabs.io/legal/tos",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Security practices",
+          "url": "https://www.twelvelabs.io/security",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "display_order": 2050,
+      "verified_at": "2026-12-29",
+      "research_locations": [
+        "kr"
+      ]
+    },
+    {
+      "id": "lab-unimetype",
+      "name": "UnimeType",
+      "url": "https://unimetype.com/",
+      "description": "UnimeType develops on-device language models for typing in multiple scripts from one keyboard. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "admission_basis": "reviewed_release",
+      "organization_note": "FIGURICH LTD operates UnimeType and gives a registered office in London. The UnimeType organization publishes transliteration weights and maintains the local inference toolkit.",
+      "catalog_names": [
+        "UnimeType"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/UnimeType"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UnimeType"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Product and registered office",
+          "url": "https://unimetype.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and terms",
+          "url": "https://unimetype.com/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/UnimeType",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/UnimeType",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Local inference toolkit",
+          "url": "https://github.com/UnimeType/transliteration",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "verified_at": "2026-12-29",
+      "display_order": 2060
+    },
+    {
+      "id": "lab-ufak-ai",
+      "name": "ufak AI",
+      "url": "https://ufakai.com/",
+      "description": "ufak AI develops small Turkish language, speech and decision models and publishes its evaluation methods. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "tr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab publishes as ufak AI, describes its independent research operation in Türkiye and runs the ufakzeka demonstration sites. It uses ufakai for model and code releases.",
+      "catalog_names": [
+        "ufak AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://ufakai.com/projects"
+        },
+        {
+          "kind": "news",
+          "url": "https://ufakai.com/research"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ufakai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ufakai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab",
+          "url": "https://ufakai.com/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Developer identity",
+          "url": "https://ufakai.com/about",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Location and demo operator",
+          "url": "https://ufakai.com/privacy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Projects",
+          "url": "https://ufakai.com/projects",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://ufakai.com/research",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/ufakai",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/ufakai",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "verified_at": "2026-12-29",
+      "display_order": 2070
     }
   ],
   "updated_at": "2026-12-28"

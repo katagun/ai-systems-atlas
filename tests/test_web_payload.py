@@ -30,21 +30,62 @@ from scripts.build_web_payload import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def decode_model_payload(content: str) -> dict:
+    """Run the browser's decoder on the builder's exact output."""
+    script = """
+        const { decodeModelPayload } = require("./web/app-core.js");
+        const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+        process.stdout.write(JSON.stringify(decodeModelPayload(data)));
+    """
+    result = subprocess.run(
+        ["node", "-e", script],
+        cwd=ROOT,
+        input=content,
+        text=True,
+        stdout=subprocess.PIPE,
+        check=True,
+    )
+    return json.loads(result.stdout)
+
+
 class WebPayloadTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.catalog = load_catalog(ROOT)
         cls.payloads = build_payloads(cls.catalog)
+        cls.models = decode_model_payload(cls.payloads["app/models.json"])
+
+    def boot_payload(self, collection: str) -> dict:
+        if collection == "models":
+            return copy.deepcopy(self.models)
+        return json.loads(self.payloads[f"app/{collection}.json"])
+
+    def test_model_packing_round_trips_ids_missing_fields_and_nulls(self) -> None:
+        payload = {
+            "reviewed_count": 2,
+            "models": [
+                {"id": "model-x-a-2", "source_id": "-X/A@2..", "name": "A"},
+                {"id": "model-x-b", "source_id": "X/B", "name": "B"},
+                {"id": "model-alias", "source_id": "X/C", "name": "C"},
+                {"id": "model-new", "source_id": None, "name": "D", "flags": None},
+                {"id": "model-x-e", "source_id": "X/é/E", "name": "E"},
+            ],
+        }
+        packed = build_web_payload.pack_model_payload(copy.deepcopy(payload))
+        first, second, *explicit = packed["models"]
+        layouts = packed["model_fields"]
+        self.assertEqual(first[0], second[0])
+        self.assertNotIn("id", layouts[first[0]])
+        for row in explicit:
+            self.assertIn("id", layouts[row[0]])
+        self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
 
     def test_every_published_field_lands_in_boot_or_detail(self) -> None:
         """The initial and deferred card fields together complement detail."""
         deferred = json.loads(self.payloads["app/views/model-descriptions.json"])
         for collection, name, key, kind in COLLECTIONS:
             boot = {
-                item["id"]: item
-                for item in json.loads(self.payloads[f"app/{collection}.json"])[
-                    collection
-                ]
+                item["id"]: item for item in self.boot_payload(collection)[collection]
             }
             for record in self.catalog[name][key]:
                 entry = boot[record["id"]]
@@ -117,7 +158,7 @@ class WebPayloadTests(unittest.TestCase):
         payloads = build_payloads(catalog)
         boot = {
             item["id"]: item
-            for item in json.loads(payloads["app/models.json"])["models"]
+            for item in decode_model_payload(payloads["app/models.json"])["models"]
         }
         detail = json.loads(payloads[f"app/detail/model/{model['id']}.json"])
         return model, boot[model["id"]], detail
@@ -162,7 +203,7 @@ class WebPayloadTests(unittest.TestCase):
 
     def test_imported_rows_never_carry_flags_in_boot(self) -> None:
         """Imported models.dev rows carry no Atlas conclusion, so boot gives them no flags."""
-        boot = json.loads(self.payloads["app/models.json"])["models"]
+        boot = self.boot_payload("models")["models"]
         for entry in boot:
             if entry["review_status"] == "imported":
                 self.assertNotIn("flags", entry, entry["id"])
@@ -199,9 +240,7 @@ class WebPayloadTests(unittest.TestCase):
             "labs",
             "robots",
         ):
-            self.assertIn(
-                "verified_at", json.loads(self.payloads[f"app/{collection}.json"])
-            )
+            self.assertIn("verified_at", self.boot_payload(collection))
 
     def test_active_system_review_dates_exclude_inactive_and_metadata_dates(
         self,
@@ -256,7 +295,17 @@ class WebPayloadTests(unittest.TestCase):
     def test_search_index_covers_every_record(self) -> None:
         for collection, name, key, _ in COLLECTIONS:
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
-            if isinstance(index.get("runs"), dict):
+            if collection == "models":
+                cards = self.boot_payload(collection)
+                self.assertEqual(cards["model_order"], index["model_order"])
+                index = dict(
+                    zip(
+                        (row["id"] for row in cards["models"]),
+                        index["runs"],
+                        strict=True,
+                    )
+                )
+            elif isinstance(index.get("runs"), dict):
                 index = index["runs"]
             records = (
                 model_records(self.catalog)
@@ -267,7 +316,7 @@ class WebPayloadTests(unittest.TestCase):
             self.assertEqual(ids, set(index), collection)
 
     def test_models_payload_overlays_reviews_on_every_source_record(self) -> None:
-        payload = json.loads(self.payloads["app/models.json"])
+        payload = self.boot_payload("models")
         source = self.catalog["models-dev.json"]
         reviewed = self.catalog["models.json"]["models"]
 
@@ -289,7 +338,7 @@ class WebPayloadTests(unittest.TestCase):
         def display_order(rows: list[dict]) -> list[str]:
             return [row["id"] for row in sorted(rows, key=lambda row: row["name"])]
 
-        boot = json.loads(self.payloads["app/models.json"])["models"]
+        boot = self.boot_payload("models")["models"]
         self.assertEqual(
             display_order(model_records(self.catalog)), display_order(boot)
         )
@@ -375,7 +424,7 @@ class WebPayloadTests(unittest.TestCase):
         records = {item["id"]: item for item in model_records(self.catalog)}
         boot = {
             item["id"]: item
-            for item in json.loads(self.payloads["app/models.json"])["models"]
+            for item in self.boot_payload("models")["models"]
             if item["review_status"] == "imported"
         }
         details = json.loads(self.payloads["app/model-source-details.json"])
@@ -402,7 +451,7 @@ class WebPayloadTests(unittest.TestCase):
 
     def test_imported_model_source_url_rides_with_its_source_details(self) -> None:
         records = {item["id"]: item for item in model_records(self.catalog)}
-        boot = json.loads(self.payloads["app/models.json"])["models"]
+        boot = self.boot_payload("models")["models"]
         details = json.loads(self.payloads["app/model-source-details.json"])
         for entry in boot:
             self.assertNotIn("source_url", entry)
@@ -418,7 +467,7 @@ class WebPayloadTests(unittest.TestCase):
         records = {item["id"]: item for item in model_records(self.catalog)}
         boot = [
             item
-            for item in json.loads(self.payloads["app/models.json"])["models"]
+            for item in self.boot_payload("models")["models"]
             if item["review_status"] == "reviewed"
         ]
         self.assertTrue(boot)
@@ -442,8 +491,8 @@ class WebPayloadTests(unittest.TestCase):
                 else self.catalog[name][key]
             )
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
-            rows = json.loads(self.payloads[f"app/{collection}.json"])[collection]
-            inputs.append([kind, rows, index])
+            cards = self.boot_payload(collection)
+            inputs.append([kind, cards[collection], index, cards.get("model_order")])
             for record in records:
                 expected[f"{kind}:{record['id']}"] = " ".join(
                     build_web_payload.searchable_text(record.get(field))
@@ -454,8 +503,8 @@ class WebPayloadTests(unittest.TestCase):
         const {decodeSearchIndex, searchFields} = require("./web/app-core.js");
         const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
         const text = {};
-        for (const [kind, rows, payload] of data) {
-          const index = decodeSearchIndex(payload);
+        for (const [kind, rows, payload, model_order] of data) {
+          const index = decodeSearchIndex(payload, {models: rows, model_order});
           for (const row of rows) text[kind + ":" + row.id] = searchFields(kind, row, {index}).text;
         }
         process.stdout.write(JSON.stringify(text));
@@ -624,7 +673,7 @@ class WebPayloadTests(unittest.TestCase):
     ) -> None:
         """Tiles show the three records reviewed last, ties broken by name (Phase 2 spec, section 3)."""
         for collection, name, key, _ in COLLECTIONS:
-            payload = json.loads(self.payloads[f"app/{collection}.json"])
+            payload = self.boot_payload(collection)
             records = self.catalog[name][key]
             if collection == "systems":
                 records = [

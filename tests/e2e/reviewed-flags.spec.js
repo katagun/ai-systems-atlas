@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { test, expect } = require("@playwright/test");
-const { cardBadges, flagEmblemText, badgeLegend } = require("../../web/app-core.js");
+const { decodeModelPayload, cardBadges, flagEmblemText, badgeLegend } = require("../../web/app-core.js");
 const { searchAll } = require("./helpers/landing");
 const { recordHeading, recordView, search } = require("./helpers/results");
 
@@ -13,7 +13,7 @@ const { recordHeading, recordView, search } = require("./helpers/results");
 const WEB_DIR = path.join(__dirname, "..", "..", "web");
 const read = file => JSON.parse(fs.readFileSync(path.join(WEB_DIR, file), "utf8"));
 const taxonomy = read("taxonomy.json");
-const allModels = read("app/models.json").models;
+const allModels = decodeModelPayload(read("app/models.json")).models;
 const byId = id => {
   const record = allModels.find(candidate => candidate.id === id);
   if (!record) throw new Error(`fixture ${id} is no longer published; pick another record of the same kind`);
@@ -50,7 +50,7 @@ async function serveFlags(page, entries, { detail = true } = {}) {
   const served = { [UNEXAMINED.id]: null, ...entries };
   await page.route("**/app/models.json*", async route => {
     const response = await route.fetch();
-    const payload = await response.json();
+    const payload = decodeModelPayload(await response.json());
     const models = payload.models.map(model => Object.hasOwn(served, model.id)
       ? withFlags(model, served[model.id] && bootEntry(served[model.id]))
       : model);
