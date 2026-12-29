@@ -3534,6 +3534,243 @@
       "verified_at": "2026-09-22"
     },
     {
+      "id": "model-ai4bharat-brailleqwen-2b",
+      "source_id": null,
+      "name": "BrailleQwen-2B",
+      "developer": "AI4Bharat",
+      "url": "https://huggingface.co/ai4bharat/BrailleQwen-2B/resolve/eb4acaebb027b7c4aa9e73a6e62cb6c7755898d0/README.md",
+      "description": "BrailleQwen-2B transcribes an image of embossed or printed English Braille into text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "BrailleQwen-2B",
+        "description": "BrailleQwen-2B transcribes an image of embossed or printed English Braille into text.",
+        "family": "BrailleQwen",
+        "release_date": "2026-10-26",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ai4bharat/BrailleQwen-2B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The publisher declares Apache 2.0 for the adaptation. The base model includes the Apache grant. The card identifies Liblouis as a label-generation tool and confirms the web training text is excluded.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Braille transcription adaptation",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ai4bharat/BrailleQwen-2B/resolve/eb4acaebb027b7c4aa9e73a6e62cb6c7755898d0/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Underlying Qwen3.5-2B weights",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-2B",
+          "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-2B/blob/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "AI4Bharat tuned the full Qwen3.5-2B model on synthetic images of contracted and uncontracted Unified English Braille. The model accepts one image with a short instruction.",
+      "strengths": [
+        "The publisher provides a Transformers loading example.",
+        "One checkpoint covers both Grade 1 and Grade 2."
+      ],
+      "tradeoffs": [
+        "Training used synthetic images exclusively.",
+        "Errors can read like plausible words with no warning or confidence estimate."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 8.5,
+        "overall": 6.47
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/ai4bharat/BrailleQwen-2B/resolve/eb4acaebb027b7c4aa9e73a6e62cb6c7755898d0/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/ai4bharat/BrailleQwen-2B/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ai4bharat/BrailleQwen-2B/resolve/eb4acaebb027b7c4aa9e73a6e62cb6c7755898d0/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-ai4bharat-indicbart",
+      "source_id": null,
+      "name": "IndicBART",
+      "developer": "AI4Bharat",
+      "url": "https://huggingface.co/ai4bharat/IndicBART/resolve/78466a0c0e29f9229f7005623ecd6bc4243c0ae0/README.md",
+      "description": "IndicBART is an encoder-decoder model for generation in eleven Indian languages and English. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "IndicBART",
+        "description": "IndicBART is an encoder-decoder model for generation in eleven Indian languages and English.",
+        "family": "IndicBART",
+        "release_date": "2021-12-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ai4bharat/IndicBART"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "AI4Bharat explicitly declares MIT for the model. The release does not bundle a separate license file. The IndicCorp data and preprocessing software are outside the checkpoint.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "IndicBART model release",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ai4bharat/IndicBART/resolve/78466a0c0e29f9229f7005623ecd6bc4243c0ae0/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The model shares a script across the eleven Indian languages. The card shows how to prepare text in Devanagari, select a target language and decode the output.",
+      "strengths": [
+        "The pretrained weights and tokenizer are available together.",
+        "AI4Bharat documents local generation and multilingual fine-tuning."
+      ],
+      "tradeoffs": [
+        "Many scripts require conversion before tokenization.",
+        "Applications need language-specific output handling."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 7.5,
+        "deployment_portability": 6,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 6.25
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/ai4bharat/IndicBART/resolve/78466a0c0e29f9229f7005623ecd6bc4243c0ae0/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/ai4bharat/IndicBART/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "AI4Bharat language model inventory",
+          "url": "https://ai4bharat.iitm.ac.in/areas/llm/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ai4bharat/IndicBART/resolve/78466a0c0e29f9229f7005623ecd6bc4243c0ae0/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "access_boundary": "This record represents the AikidoSec/altar-1 Altar-1 release announced September 21, 2026. The zai-org/GLM-5.3 parent release, the cyankiwi/GLM-5.3-AWQ-INT4 quantization base, 0xSero's sibling 569B and EXL3 cuts of the same expert selection, the Aikido Machine on-prem appliance, the Aikido Attack, Code Audit, and Deep Review products, and any hosted inference endpoint remain separate boundaries.",
       "description": "Aikido Security's first open-weight release: a 168-expert REAP prune of the Z.AI GLM-5.3 mixture-of-experts model at AWQ INT4 (328 GB) for self-operated defensive-security workloads, published under the inherited custom GLM-5.3 License carrying a large-operator model-as-a-service security-review condition, without a developer API.",
       "developer": "Aikido Security",
@@ -21697,6 +21934,143 @@
       "verified_at": "2026-12-28"
     },
     {
+      "id": "model-awarri-yoruba-asr",
+      "source_id": null,
+      "name": "Yoruba-ASR",
+      "developer": "Awarri Technologies",
+      "url": "https://huggingface.co/NCAIR1/Yoruba-ASR",
+      "description": "Yoruba-ASR transcribes spoken Yoruba using Whisper Small adapted to Nigerian speech. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Yoruba-ASR",
+        "description": "Yoruba-ASR transcribes spoken Yoruba using Whisper Small adapted to Nigerian speech.",
+        "family": "N-ATLaS",
+        "release_date": "2025-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Yoruba-ASR Terms of Use",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/NCAIR1/Yoruba-ASR"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Awarri-Yoruba-ASR",
+        "Apache-2.0",
+        "MIT"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Awarri requires attribution, the same terms for derivatives and a prescribed suffix on renamed releases. Commercial use or exceeding the user cap requires a separate license. OpenAI grants MIT terms for the original Whisper weights. Its Hugging Face checkpoint carries an Apache 2.0 declaration.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Awarri-Yoruba-ASR",
+          "scope": "Yoruba-ASR version 1.0 weights and derivatives",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/NCAIR1/Yoruba-ASR",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Whisper Small base checkpoint on Hugging Face",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/openai/whisper-small",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Original Whisper Small model weights",
+          "kind": "web_terms",
+          "url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "Version 1.0 uses recordings from Nigeria’s six geopolitical zones. The NCAIR repository requires sharing account information for download. Awarri documents local transcription with Transformers.",
+      "strengths": [
+        "Awarri provides a transcription pipeline and a step-by-step processor example.",
+        "The card describes how the recordings were collected."
+      ],
+      "tradeoffs": [
+        "Pronunciation and dialect shifts can affect accuracy.",
+        "The standard license caps use at 1,000 active end users in a rolling 30-day period."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 7,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 8.5,
+        "overall": 6.85
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card and access conditions",
+          "url": "https://huggingface.co/NCAIR1/Yoruba-ASR",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Base model and its declared license",
+          "url": "https://huggingface.co/openai/whisper-small",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Original Whisper weight license statement",
+          "url": "https://github.com/openai/whisper#license",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Federal partnership and training work",
+          "url": "https://www.awarri.com/company/about-us",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/NCAIR1/Yoruba-ASR",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "id": "model-azerdsq-g2-pico-base",
       "source_id": null,
       "name": "G2-pico-base",
@@ -27251,6 +27625,121 @@
       ],
       "metadata_verified_at": "2026-12-28",
       "verified_at": "2026-12-28"
+    },
+    {
+      "id": "model-csebuetnlp-banglat5",
+      "source_id": null,
+      "name": "BanglaT5",
+      "developer": "BUET CSE NLP Group",
+      "url": "https://huggingface.co/csebuetnlp/banglat5/resolve/76b135c096e619ec6145bfac591d4cf1bfe4e98d/README.md",
+      "description": "BanglaT5 learns to reconstruct omitted spans of Bengali text and provides a starting point for generation tasks. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "BanglaT5",
+        "description": "BanglaT5 learns to reconstruct omitted spans of Bengali text and provides a starting point for generation tasks.",
+        "family": "BanglaT5",
+        "release_date": "2022-05-23",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "CC-BY-NC-SA-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/csebuetnlp/banglat5"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-NC-SA-4.0"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "declared",
+      "license_note": "The publisher declares CC BY-NC-SA 4.0 for the checkpoint. Its companion repository limits repository contents to noncommercial research and points to the same license.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-NC-SA-4.0",
+          "scope": "BanglaT5 pretrained checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/csebuetnlp/banglat5/resolve/76b135c096e619ec6145bfac591d4cf1bfe4e98d/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The release covers the 247M-parameter pretrained checkpoint. The authors publish separate task-specific weights for translation and summarization and a smaller base model.",
+      "strengths": [
+        "The group documents local generation with Transformers.",
+        "It supplies a normalization pipeline and examples for fine-tuning."
+      ],
+      "tradeoffs": [
+        "Commercial use is excluded.",
+        "Inputs need the group’s Bengali normalization before tokenization."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4.5,
+        "artifact_availability": 7,
+        "deployment_portability": 5.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 5.73
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/csebuetnlp/banglat5/resolve/76b135c096e619ec6145bfac591d4cf1bfe4e98d/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/csebuetnlp/banglat5/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint size, normalization and task releases",
+          "url": "https://github.com/csebuetnlp/BanglaNLG",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/csebuetnlp/banglat5/resolve/76b135c096e619ec6145bfac591d4cf1bfe4e98d/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-butler-cicero",
@@ -46954,6 +47443,161 @@
       "verified_at": "2026-12-28"
     },
     {
+      "id": "model-ghananlpcommunity-ghana-speech-id",
+      "source_id": null,
+      "name": "Ghana Speech ID",
+      "developer": "Ghana NLP",
+      "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id",
+      "description": "Ghana Speech ID identifies the language of a transcript from a fixed set of 41 Ghanaian and West African languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_application"
+      ],
+      "source_metadata": {
+        "name": "Ghana Speech ID",
+        "description": "Ghana Speech ID identifies the language of a transcript from a fixed set of 41 Ghanaian and West African languages.",
+        "family": "Ghana Speech ID",
+        "release_date": "2026-08-24",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "CC-BY-NC-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-NC-4.0",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Ghana NLP declares CC BY-NC 4.0 for the classifier weights and Apache 2.0 for its code. The bundled Meta recognizer has a separate Apache 2.0 notice.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-NC-4.0",
+          "scope": "Ghana NLP language identification head",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Ghana NLP inference code",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Meta Omnilingual ASR recognizer",
+          "kind": "hub_blob",
+          "repo": "ghananlpcommunity/ghana-speech-id",
+          "revision": "339dee990d851588045b0ea6d9b89fc7cab5648d",
+          "path": "asr/LICENSE",
+          "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id/blob/339dee990d851588045b0ea6d9b89fc7cab5648d/asr/LICENSE",
+          "immutable_url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id/resolve/339dee990d851588045b0ea6d9b89fc7cab5648d/asr/LICENSE",
+          "content_sha256": "a70a523bafbb595c2844104feb313d204904dac91c3d186c05f22a10a71c7a94",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The 8.2 MB ONNX classifier accepts text. Meta’s bundled recognizer supplies transcripts for the audio demo. The release retains the classifier for the 300M recognizer after retiring the 1B variant.",
+      "strengths": [
+        "The head can classify existing transcripts without running a speech recognizer.",
+        "Ghana NLP documents local CPU inference and mobile integration."
+      ],
+      "tradeoffs": [
+        "Unsupported speech can get an incorrect language label. A transcript with no usable features can yield no answer.",
+        "Short or noisy recordings reduce the reliability of the transcript."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8.5,
+        "serving_reach": 6,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9,
+        "overall": 7.75
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card and access conditions",
+          "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Language identification project and devices",
+          "url": "https://ghananlp.org/project/ghana-speech-id/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Classifier implementation and mobile bindings",
+          "url": "https://github.com/GhanaNLP/ghana-speech-id",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Developer demo for recorded speech",
+          "url": "https://ghananlpcommunity-ghana-speech-id.static.hf.space",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Recognizer attribution",
+          "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id/resolve/339dee990d851588045b0ea6d9b89fc7cab5648d/asr/ATTRIBUTION.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release history and retirement of the alternative head",
+          "url": "https://huggingface.co/api/models/ghananlpcommunity/ghana-speech-id/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ghananlpcommunity/ghana-speech-id",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "id": "model-gnani-evon-v3-3",
       "source_id": null,
       "name": "Evon v3.3",
@@ -61783,6 +62427,288 @@
       "verified_at": "2026-12-29"
     },
     {
+      "id": "model-insait-institute-bggpt-4-g4-31b",
+      "source_id": null,
+      "name": "BgGPT-4-G4-31B",
+      "developer": "INSAIT",
+      "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-G4-31B/resolve/9985cfdd078f53a74cd494f07068c51074b79e53/README.md",
+      "description": "INSAIT adapted Gemma 4 for writing, editing and using tools in Bulgarian. The downloadable 31B model also accepts images. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "BgGPT-4-G4-31B",
+        "description": "INSAIT adapted Gemma 4 for writing, editing and using tools in Bulgarian. The downloadable 31B model also accepts images.",
+        "family": "BgGPT 4",
+        "release_date": "2026-12-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": true,
+          "tool_call": true,
+          "structured_output": null,
+          "temperature": true
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-G4-31B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "INSAIT declares Apache 2.0 for its adaptation and links the Gemma 4 license for the base. The optional hosted service has separate access and data processing terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bulgarian adaptation published by INSAIT",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-G4-31B/resolve/9985cfdd078f53a74cd494f07068c51074b79e53/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Gemma 4 31B instruction model underlying the adaptation",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "Local deployments can use vLLM, Transformers or llama.cpp with up to 262,144 tokens. The institute provides API access by request with 32K and 128K routes. Neither hosted route accepts images.",
+      "strengths": [
+        "The publisher distributes five quantized variants for local use.",
+        "An optional matched assistant speeds up local decoding."
+      ],
+      "tradeoffs": [
+        "The API requires a key issued on request.",
+        "Image inputs require local deployment among the documented options."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9.5,
+        "deployment_portability": 9,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 8.28
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-G4-31B/resolve/9985cfdd078f53a74cd494f07068c51074b79e53/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/INSAIT-Institute/BgGPT-4-G4-31B/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Launch date, variants and deployment formats",
+          "url": "https://models.bggpt.ai/blog/bggpt-4-release-en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API identifiers, access and context windows",
+          "url": "https://models.bggpt.ai/docs/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Optional service terms and data processing agreement",
+          "url": "https://bggpt.ai/terms",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-G4-31B/resolve/9985cfdd078f53a74cd494f07068c51074b79e53/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-insait-institute-bggpt-4-q3-8-27b",
+      "source_id": null,
+      "name": "BgGPT-4-Q3.8-27B",
+      "developer": "INSAIT",
+      "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-Q3.8-27B/resolve/3da02871da1e841e04a1cf3c8925034648e536c7/README.md",
+      "description": "INSAIT tuned Qwen3.8 for Bulgarian writing and reasoning. The 27B release also accepts images and video and ships a head that predicts several tokens ahead. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "BgGPT-4-Q3.8-27B",
+        "description": "INSAIT tuned Qwen3.8 for Bulgarian writing and reasoning. The 27B release also accepts images and video and ships a head that predicts several tokens ahead.",
+        "family": "BgGPT 4",
+        "release_date": "2026-12-21",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": true,
+          "tool_call": true,
+          "structured_output": null,
+          "temperature": true
+        },
+        "limits": {
+          "context": 262144,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-Q3.8-27B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The local release and its Qwen3.8 base each include Apache 2.0. The optional hosted service has separate access and data processing terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "INSAIT weights and multi-token prediction head",
+          "kind": "hub_blob",
+          "repo": "INSAIT-Institute/BgGPT-4-Q3.8-27B",
+          "revision": "3da02871da1e841e04a1cf3c8925034648e536c7",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-Q3.8-27B/blob/3da02871da1e841e04a1cf3c8925034648e536c7/LICENSE",
+          "immutable_url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-Q3.8-27B/resolve/3da02871da1e841e04a1cf3c8925034648e536c7/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Qwen3.8 27B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "Local deployments can use vLLM, Transformers or llama.cpp with up to 262,144 tokens. The institute provides API access by request with 32K and 128K routes.",
+      "strengths": [
+        "The publisher distributes five quantized variants for local use.",
+        "Four settings control reasoning effort."
+      ],
+      "tradeoffs": [
+        "The API requires a key issued on request.",
+        "The local BF16 weights alone occupy 54.7 GB."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9.5,
+        "deployment_portability": 9,
+        "serving_reach": 8,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 8.83
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-Q3.8-27B/resolve/3da02871da1e841e04a1cf3c8925034648e536c7/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/INSAIT-Institute/BgGPT-4-Q3.8-27B/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Launch date, variants and deployment formats",
+          "url": "https://models.bggpt.ai/blog/bggpt-4-release-en/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API identifiers, access and context windows",
+          "url": "https://models.bggpt.ai/docs/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Optional service terms and data processing agreement",
+          "url": "https://bggpt.ai/terms",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/INSAIT-Institute/BgGPT-4-Q3.8-27B/resolve/3da02871da1e841e04a1cf3c8925034648e536c7/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "id": "model-ifm-jais-3-0-9b",
       "source_id": null,
       "name": "Jais 3 0.9B",
@@ -63353,6 +64279,558 @@
       ],
       "metadata_verified_at": "2026-12-04",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-issai-qwen3-5-4b-base-kazakh",
+      "source_id": null,
+      "name": "Qwen3.5-4B-Base-Kazakh",
+      "developer": "Institute of Smart Systems and Artificial Intelligence",
+      "url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/resolve/f5a590ace00606551a72a4c1c2ba094cf03362fb/README.md",
+      "description": "ISSAI extended the 4B Qwen3.5 vocabulary with about 16,000 Kazakh tokens and continued training on 15.7 billion tokens of Kazakh and English text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Qwen3.5-4B-Base-Kazakh",
+        "description": "ISSAI extended the 4B Qwen3.5 vocabulary with about 16,000 Kazakh tokens and continued training on 15.7 billion tokens of Kazakh and English text.",
+        "family": "Qwen3.5 Kazakh",
+        "release_date": "2026-08-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The 4B Kazakh base and its upstream Qwen3.5 checkpoint both carry Apache 2.0. The grant covers the model artifacts. Training corpora have separate provenance.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ISSAI 4B continued pretraining weights and tokenizer",
+          "kind": "hub_blob",
+          "repo": "issai/Qwen3.5-4B-Base-Kazakh",
+          "revision": "f5a590ace00606551a72a4c1c2ba094cf03362fb",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/blob/f5a590ace00606551a72a4c1c2ba094cf03362fb/LICENSE",
+          "immutable_url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/resolve/f5a590ace00606551a72a4c1c2ba094cf03362fb/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original Qwen3.5 4B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-4B-Base",
+          "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base/resolve/1001bb4d826a52d1f399e183466143f4da7b741b/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "This text checkpoint uses shared input and output embeddings. Load the extended tokenizer with the weights for causal language modeling in Transformers.",
+      "strengths": [
+        "The release includes a Kazakh completion example.",
+        "The training report identifies the English replay data."
+      ],
+      "tradeoffs": [
+        "The base checkpoint needs additional work for instruction following.",
+        "The extended vocabulary requires the matching tokenizer."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 7.32
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/resolve/f5a590ace00606551a72a4c1c2ba094cf03362fb/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/issai/Qwen3.5-4B-Base-Kazakh/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/resolve/f5a590ace00606551a72a4c1c2ba094cf03362fb/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-issai-qwen3-5-4b-kazakh",
+      "source_id": null,
+      "name": "Qwen3.5-4B-Kazakh",
+      "developer": "Institute of Smart Systems and Artificial Intelligence",
+      "url": "https://huggingface.co/issai/Qwen3.5-4B-Kazakh/resolve/5aa79b52c5a76a902bee089d6e01e436b8f22acf/README.md",
+      "description": "The 4B Kazakh chat model combines ISSAI’s continued pretraining with Qwen3.5 instruction following. It can answer questions about images and video as well as text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Qwen3.5-4B-Kazakh",
+        "description": "The 4B Kazakh chat model combines ISSAI’s continued pretraining with Qwen3.5 instruction following. It can answer questions about images and video as well as text.",
+        "family": "Qwen3.5 Kazakh",
+        "release_date": "2026-08-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/issai/Qwen3.5-4B-Kazakh"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Apache 2.0 covers the merged checkpoint, Kazakh base and upstream Qwen3.5 contributions, including the restored visual components.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ISSAI 4B multimodal chat model and processor",
+          "kind": "hub_blob",
+          "repo": "issai/Qwen3.5-4B-Kazakh",
+          "revision": "5aa79b52c5a76a902bee089d6e01e436b8f22acf",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Kazakh/blob/5aa79b52c5a76a902bee089d6e01e436b8f22acf/LICENSE",
+          "immutable_url": "https://huggingface.co/issai/Qwen3.5-4B-Kazakh/resolve/5aa79b52c5a76a902bee089d6e01e436b8f22acf/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ISSAI 4B Kazakh language backbone",
+          "kind": "hub_blob",
+          "repo": "issai/Qwen3.5-4B-Base-Kazakh",
+          "revision": "f5a590ace00606551a72a4c1c2ba094cf03362fb",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/blob/f5a590ace00606551a72a4c1c2ba094cf03362fb/LICENSE",
+          "immutable_url": "https://huggingface.co/issai/Qwen3.5-4B-Base-Kazakh/resolve/f5a590ace00606551a72a4c1c2ba094cf03362fb/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original Qwen3.5 4B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-4B-Base",
+          "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base/blob/1001bb4d826a52d1f399e183466143f4da7b741b/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base/resolve/1001bb4d826a52d1f399e183466143f4da7b741b/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original instruction model, vision encoder and projector",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-4B",
+          "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "ISSAI applies an instruction vector to the 4B text model, then restores the vision encoder and projector. The weights can run locally with Transformers or through a self-hosted vLLM server.",
+      "strengths": [
+        "The card gives local and server examples.",
+        "The merge preserves the extra Kazakh vocabulary."
+      ],
+      "tradeoffs": [
+        "The vision components received no Kazakh visual training.",
+        "Use the supplied special tokens and chat template to preserve stopping behavior."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 7.86
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Kazakh/resolve/5aa79b52c5a76a902bee089d6e01e436b8f22acf/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/issai/Qwen3.5-4B-Kazakh/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/issai/Qwen3.5-4B-Kazakh/resolve/5aa79b52c5a76a902bee089d6e01e436b8f22acf/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-issai-qwen3-5-9b-base-kazakh",
+      "source_id": null,
+      "name": "Qwen3.5-9B-Base-Kazakh",
+      "developer": "Institute of Smart Systems and Artificial Intelligence",
+      "url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/resolve/961ee72b67381cb6399487d6010a1252ec4cb7fc/README.md",
+      "description": "ISSAI extended the 9B Qwen3.5 vocabulary with about 16,000 Kazakh tokens and continued training on 15.9 billion tokens of Kazakh and English text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Qwen3.5-9B-Base-Kazakh",
+        "description": "ISSAI extended the 9B Qwen3.5 vocabulary with about 16,000 Kazakh tokens and continued training on 15.9 billion tokens of Kazakh and English text.",
+        "family": "Qwen3.5 Kazakh",
+        "release_date": "2026-08-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "The 9B Kazakh base and its upstream Qwen3.5 checkpoint both carry Apache 2.0. The grant covers the model artifacts. Training corpora have separate provenance.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ISSAI 9B continued pretraining weights and tokenizer",
+          "kind": "hub_blob",
+          "repo": "issai/Qwen3.5-9B-Base-Kazakh",
+          "revision": "961ee72b67381cb6399487d6010a1252ec4cb7fc",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/blob/961ee72b67381cb6399487d6010a1252ec4cb7fc/LICENSE",
+          "immutable_url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/resolve/961ee72b67381cb6399487d6010a1252ec4cb7fc/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original Qwen3.5 9B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B-Base",
+          "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B-Base/blob/68c46c4b3498877f3ef123c856ecfde50c39f404/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B-Base/resolve/68c46c4b3498877f3ef123c856ecfde50c39f404/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "This text checkpoint uses separate input and output matrices. Load the extended tokenizer with the weights for causal language modeling in Transformers.",
+      "strengths": [
+        "The release includes a Kazakh completion example.",
+        "The training report identifies the English replay data."
+      ],
+      "tradeoffs": [
+        "The base checkpoint needs additional work for instruction following.",
+        "The extended vocabulary requires the matching tokenizer."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 7.32
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/resolve/961ee72b67381cb6399487d6010a1252ec4cb7fc/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/issai/Qwen3.5-9B-Base-Kazakh/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/resolve/961ee72b67381cb6399487d6010a1252ec4cb7fc/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-issai-qwen3-5-9b-kazakh",
+      "source_id": null,
+      "name": "Qwen3.5-9B-Kazakh",
+      "developer": "Institute of Smart Systems and Artificial Intelligence",
+      "url": "https://huggingface.co/issai/Qwen3.5-9B-Kazakh/resolve/92c4210d5f0ff3fa1d15e3029257cc0817890b36/README.md",
+      "description": "The 9B Kazakh chat model combines ISSAI’s continued pretraining with Qwen3.5 instruction following. It can answer questions about images and video as well as text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Qwen3.5-9B-Kazakh",
+        "description": "The 9B Kazakh chat model combines ISSAI’s continued pretraining with Qwen3.5 instruction following. It can answer questions about images and video as well as text.",
+        "family": "Qwen3.5 Kazakh",
+        "release_date": "2026-08-19",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/issai/Qwen3.5-9B-Kazakh"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "verified",
+      "license_note": "Apache 2.0 covers the merged checkpoint, Kazakh base and upstream Qwen3.5 contributions, including the restored visual components.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ISSAI 9B multimodal chat model and processor",
+          "kind": "hub_blob",
+          "repo": "issai/Qwen3.5-9B-Kazakh",
+          "revision": "92c4210d5f0ff3fa1d15e3029257cc0817890b36",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Kazakh/blob/92c4210d5f0ff3fa1d15e3029257cc0817890b36/LICENSE",
+          "immutable_url": "https://huggingface.co/issai/Qwen3.5-9B-Kazakh/resolve/92c4210d5f0ff3fa1d15e3029257cc0817890b36/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ISSAI 9B Kazakh language backbone",
+          "kind": "hub_blob",
+          "repo": "issai/Qwen3.5-9B-Base-Kazakh",
+          "revision": "961ee72b67381cb6399487d6010a1252ec4cb7fc",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/blob/961ee72b67381cb6399487d6010a1252ec4cb7fc/LICENSE",
+          "immutable_url": "https://huggingface.co/issai/Qwen3.5-9B-Base-Kazakh/resolve/961ee72b67381cb6399487d6010a1252ec4cb7fc/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original Qwen3.5 9B base model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B-Base",
+          "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B-Base/blob/68c46c4b3498877f3ef123c856ecfde50c39f404/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B-Base/resolve/68c46c4b3498877f3ef123c856ecfde50c39f404/LICENSE",
+          "content_sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original instruction model, vision encoder and projector",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "ISSAI applies an instruction vector to the 9B text model, then restores the vision encoder and projector. The weights can run locally with Transformers or through a self-hosted vLLM server.",
+      "strengths": [
+        "The card gives local and server examples.",
+        "The merge preserves the extra Kazakh vocabulary."
+      ],
+      "tradeoffs": [
+        "The vision components received no Kazakh visual training.",
+        "Use the supplied special tokens and chat template to preserve stopping behavior."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 9,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 7.86
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Kazakh/resolve/92c4210d5f0ff3fa1d15e3029257cc0817890b36/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/issai/Qwen3.5-9B-Kazakh/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/issai/Qwen3.5-9B-Kazakh/resolve/92c4210d5f0ff3fa1d15e3029257cc0817890b36/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-internationalqazaqlanguagesociety-qazaq-paddleocr",
@@ -65327,6 +66805,152 @@
       ],
       "metadata_verified_at": "2026-12-28",
       "verified_at": "2026-12-28"
+    },
+    {
+      "id": "model-classla-xlm-r-rogsent-ctx-si",
+      "source_id": null,
+      "name": "xlm-r-rogsent-ctx-si",
+      "developer": "Jožef Stefan Institute, Department of Knowledge Technologies",
+      "url": "https://huggingface.co/classla/xlm-r-rogsent-ctx-si/resolve/6b0b660a60c7aa6893b1f52a54fd490834852311/README.md",
+      "description": "RogSent estimates the sentiment of a Slovenian utterance using the preceding conversation. The output is a number from zero to five. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "xlm-r-rogsent-ctx-si",
+        "description": "RogSent estimates the sentiment of a Slovenian utterance using the preceding conversation. The output is a number from zero to five.",
+        "family": "RogSent",
+        "release_date": "2026-12-11",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "cc-by-sa-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/classla/xlm-r-rogsent-ctx-si"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-SA-4.0",
+        "Apache-2.0",
+        "MIT"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "declared",
+      "license_note": "The release declares CC BY-SA 4.0. The two parliamentary predecessors declare Apache 2.0, and fairseq extends its MIT grant to the original XLM-R Large weights. Reuse must account for attribution and share-alike conditions.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-SA-4.0",
+          "scope": "Slovenian ROG-Dialog contextual sentiment adaptation",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/classla/xlm-r-rogsent-ctx-si/resolve/6b0b660a60c7aa6893b1f52a54fd490834852311/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "ParlaSent sentiment regression checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/classla/xlm-r-parlasent/resolve/d2b85face108b9a2ad36aa793115810f5efd783b/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "XLM-R Parla parliamentary pretraining",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/classla/xlm-r-parla/resolve/61eb1e2da799aad1d2aecbe0e7191ff2aa21b109/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Original XLM-R Large weights published with fairseq",
+          "kind": "web_terms",
+          "url": "https://github.com/facebookresearch/fairseq/blob/main/LICENSE",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The context checkpoint runs locally with Transformers. Use speaker labels and separators for about 40 words of prior dialogue. The sibling xlm-r-rogsent-si was trained on individual turns.",
+      "strengths": [
+        "The score can be computed before the next speaker replies.",
+        "The publisher includes a helper to format prior turns."
+      ],
+      "tradeoffs": [
+        "Dropping the preceding context can reduce accuracy.",
+        "The training dialogues contain relatively few positive examples."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8.5,
+        "overall": 6.93
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/classla/xlm-r-rogsent-ctx-si/resolve/6b0b660a60c7aa6893b1f52a54fd490834852311/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/classla/xlm-r-rogsent-ctx-si/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Original XLM-R checkpoints",
+          "url": "https://github.com/facebookresearch/fairseq/tree/main/examples/xlmr",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "MIT coverage for pretrained models",
+          "url": "https://github.com/facebookresearch/fairseq",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/classla/xlm-r-rogsent-ctx-si/resolve/6b0b660a60c7aa6893b1f52a54fd490834852311/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-kandinskylab-kandinsky-imagesr-2-0-flash",
@@ -68198,6 +69822,291 @@
       "verified_at": "2026-12-28"
     },
     {
+      "id": "model-kstunlp-kstu-asr",
+      "source_id": null,
+      "name": "KSTU ASR",
+      "developer": "KSTU NLP",
+      "url": "https://huggingface.co/kstunlp/kstu-asr/resolve/f967438e89f6799f14cd906fb97545f6b193870f/README.md",
+      "description": "KSTU ASR turns Kyrgyz speech into lowercase Cyrillic text. The university fine-tuned the full MMS speech model and evaluated both read and conversational speech. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "KSTU ASR",
+        "description": "KSTU ASR turns Kyrgyz speech into lowercase Cyrillic text. The university fine-tuned the full MMS speech model and evaluated both read and conversational speech.",
+        "family": "KSTU ASR",
+        "release_date": "2026-12-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "CC-BY-NC-SA-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/kstunlp/kstu-asr"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-NC-SA-4.0",
+        "LicenseRef-KSTU-ASR-Responsible-Use",
+        "CC-BY-NC-4.0"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "declared",
+      "license_note": "KSTU applies CC BY-NC-SA 4.0 to the release and includes a responsible-use section restricting surveillance, deceptive uses and harm. It also identifies the CC BY-NC 4.0 restriction on the original MMS weights.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-NC-SA-4.0",
+          "scope": "KSTU model, code and accompanying materials",
+          "kind": "hub_blob",
+          "repo": "kstunlp/kstu-asr",
+          "revision": "f967438e89f6799f14cd906fb97545f6b193870f",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/kstunlp/kstu-asr/blob/f967438e89f6799f14cd906fb97545f6b193870f/LICENSE",
+          "immutable_url": "https://huggingface.co/kstunlp/kstu-asr/resolve/f967438e89f6799f14cd906fb97545f6b193870f/LICENSE",
+          "content_sha256": "2de1466e92935cba033a205451386c6c1ecff5d582bd7aea46f6b817b24fff7f",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-KSTU-ASR-Responsible-Use",
+          "scope": "Responsible-use section covering the work and its derivatives",
+          "kind": "hub_blob",
+          "repo": "kstunlp/kstu-asr",
+          "revision": "f967438e89f6799f14cd906fb97545f6b193870f",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/kstunlp/kstu-asr/blob/f967438e89f6799f14cd906fb97545f6b193870f/LICENSE",
+          "immutable_url": "https://huggingface.co/kstunlp/kstu-asr/resolve/f967438e89f6799f14cd906fb97545f6b193870f/LICENSE",
+          "content_sha256": "2de1466e92935cba033a205451386c6c1ecff5d582bd7aea46f6b817b24fff7f",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "CC-BY-NC-4.0",
+          "scope": "Original multilingual MMS checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/facebook/mms-1b-all/resolve/3d33597edbdaaba14a8e858e2c8caa76e3cec0cd/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The full checkpoint runs locally in Transformers. Feed mono 16 kHz audio with the Kyrgyz language setting and decode the output using greedy CTC.",
+      "strengths": [
+        "The model can transcribe speech without a separate language model.",
+        "The authors supply a Kyrgyz evaluation and normalization procedure."
+      ],
+      "tradeoffs": [
+        "Punctuation is inconsistent.",
+        "Overlapping speakers and frequent switching between Kyrgyz and Russian can reduce accuracy."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8.5,
+        "overall": 6.93
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/kstunlp/kstu-asr/resolve/f967438e89f6799f14cd906fb97545f6b193870f/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/kstunlp/kstu-asr/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/kstunlp/kstu-asr/resolve/f967438e89f6799f14cd906fb97545f6b193870f/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-kstunlp-qwen3-5-4b-decision",
+      "source_id": null,
+      "name": "Qwen3.5-4B-Decision",
+      "developer": "KSTU NLP",
+      "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/resolve/776afebc3e620752de43d7fdb2de51b243d5a167/README.md",
+      "description": "KSTU NLP’s experimental adapter scores a fixed set of answers to questions about a passage. It returns probabilities for the options supplied with each question. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "judgment_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Qwen3.5-4B-Decision",
+        "description": "KSTU NLP’s experimental adapter scores a fixed set of answers to questions about a passage. It returns probabilities for the options supplied with each question.",
+        "family": "Decision",
+        "release_date": "2026-12-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "verified",
+      "license_note": "MIT covers the new adapter, pointer head and KSTU code. The separate Qwen base and Kev runtime each retain Apache 2.0. The public JevBench sample has its own MIT notice.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "KSTU adapter, pointer head and original code",
+          "kind": "hub_blob",
+          "repo": "kstunlp/Qwen3.5-4B-Decision",
+          "revision": "776afebc3e620752de43d7fdb2de51b243d5a167",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/blob/776afebc3e620752de43d7fdb2de51b243d5a167/LICENSE",
+          "immutable_url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/resolve/776afebc3e620752de43d7fdb2de51b243d5a167/LICENSE",
+          "content_sha256": "7782fd8125675b3ae7e2d7316bde3ebc42f3a01f0c717759dace1f32fe2b636d",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Required frozen Qwen3.5-4B weights",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-4B",
+          "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Bundled Kev runtime notice",
+          "kind": "hub_blob",
+          "repo": "kstunlp/Qwen3.5-4B-Decision",
+          "revision": "776afebc3e620752de43d7fdb2de51b243d5a167",
+          "path": "provenance/KEV-LICENSE",
+          "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/blob/776afebc3e620752de43d7fdb2de51b243d5a167/provenance/KEV-LICENSE",
+          "immutable_url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/resolve/776afebc3e620752de43d7fdb2de51b243d5a167/provenance/KEV-LICENSE",
+          "content_sha256": "6b08bb37982c233aa12bcbdf19106da12f3f4fcf800773ea42e28ebeddd34fb8",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "MIT",
+          "scope": "JevBench public evaluation subset",
+          "kind": "hub_blob",
+          "repo": "kstunlp/Qwen3.5-4B-Decision",
+          "revision": "776afebc3e620752de43d7fdb2de51b243d5a167",
+          "path": "evaluation/jevbench-public231/LICENSE",
+          "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/blob/776afebc3e620752de43d7fdb2de51b243d5a167/evaluation/jevbench-public231/LICENSE",
+          "immutable_url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/resolve/776afebc3e620752de43d7fdb2de51b243d5a167/evaluation/jevbench-public231/LICENSE",
+          "content_sha256": "3e5beed774bb0bcbfb2fcf24ba9554212c6ae112937d308040989465ab0c5784",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "Local inference needs the separate Qwen3.5-4B checkpoint, the low-rank adapter and a trained pointer head. The example pins a Linux and CUDA environment for the Kev runtime.",
+      "strengths": [
+        "A single state can support multiple questions.",
+        "The repository includes a small public evaluation set."
+      ],
+      "tradeoffs": [
+        "The runtime rejects requests above its token limits.",
+        "The authors warn that probabilities can be poorly calibrated on unfamiliar inputs."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8.5,
+        "artifact_availability": 7,
+        "deployment_portability": 5,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 9,
+        "overall": 6.85
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/resolve/776afebc3e620752de43d7fdb2de51b243d5a167/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/kstunlp/Qwen3.5-4B-Decision/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/kstunlp/Qwen3.5-4B-Decision/resolve/776afebc3e620752de43d7fdb2de51b243d5a167/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "id": "model-kwaipilot-kat-coder-v2-5-dev",
       "source_id": "kwaipilot/kat-coder-v2.5-dev",
       "name": "KAT-Coder-V2.5-Dev",
@@ -68322,6 +70231,141 @@
       ],
       "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-04"
+    },
+    {
+      "id": "model-kyrgyz-ai-akylai-stt-small",
+      "source_id": null,
+      "name": "AkylAI-STT-small",
+      "developer": "Kyrgyz AI Research Institute",
+      "url": "https://huggingface.co/kyrgyz-ai/AkylAI-STT-small/resolve/61472c9ea57391a7b5a408b0103ae37bf443a98f/README.md",
+      "description": "AkylAI-STT-small adapts Whisper to transcribe Kyrgyz speech. The institute publishes the checkpoint originally developed under The Cramer Project name. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "AkylAI-STT-small",
+        "description": "AkylAI-STT-small adapts Whisper to transcribe Kyrgyz speech. The institute publishes the checkpoint originally developed under The Cramer Project name.",
+        "family": "AkylAI",
+        "release_date": "2024-05-30",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/kyrgyz-ai/AkylAI-STT-small"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "declared",
+      "license_note": "The institute declares Apache 2.0 for this adaptation. The original Whisper release covers code and weights under MIT. Keep the upstream notice when redistributing the adaptation.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "AkylAI-STT-small fine-tuned checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/kyrgyz-ai/AkylAI-STT-small/resolve/61472c9ea57391a7b5a408b0103ae37bf443a98f/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Original Whisper speech model weights and code",
+          "kind": "web_terms",
+          "url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The downloadable weights run through a local speech recognition pipeline. The card uses the project’s former publisher name in its example. The current institute hosts the checkpoint under kyrgyz-ai.",
+      "strengths": [
+        "The institute provides a short local transcription example.",
+        "The release adapts a compact speech model to Kyrgyz."
+      ],
+      "tradeoffs": [
+        "The example still references the earlier project namespace.",
+        "The card gives limited detail on the speech used for fine-tuning."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 6,
+        "documentation_provenance": 6,
+        "overall": 6.68
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/kyrgyz-ai/AkylAI-STT-small/resolve/61472c9ea57391a7b5a408b0103ae37bf443a98f/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/kyrgyz-ai/AkylAI-STT-small/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Institute and original development team",
+          "url": "https://www.kyrgyzai.org/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Whisper license scope for weights and code",
+          "url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Ramput attribution for the repackaged checkpoint",
+          "url": "https://huggingface.co/ramput-labs/kyrgyz-whisper-small/resolve/6e6e2d660f979307f328399ad37455979aee1bc4/README.md",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/kyrgyz-ai/AkylAI-STT-small/resolve/61472c9ea57391a7b5a408b0103ae37bf443a98f/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-lablup-mir-11b-base-preview",
@@ -69032,6 +71076,121 @@
       ],
       "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-lelapa-inkubalm-0-4b",
+      "source_id": null,
+      "name": "InkubaLM-0.4B",
+      "developer": "Lelapa AI",
+      "url": "https://huggingface.co/lelapa/InkubaLM-0.4B",
+      "description": "InkubaLM-0.4B generates text in Hausa, Swahili, Yoruba, isiXhosa and isiZulu. Its training mix also includes English and French. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "InkubaLM-0.4B",
+        "description": "InkubaLM-0.4B generates text in Hausa, Swahili, Yoruba, isiXhosa and isiZulu. Its training mix also includes English and French.",
+        "family": "InkubaLM",
+        "release_date": "2024-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "CC-BY-NC-4.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/lelapa/InkubaLM-0.4B"
+          }
+        ]
+      },
+      "licenses": [
+        "CC-BY-NC-4.0"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "declared",
+      "license_note": "Lelapa declares CC BY-NC 4.0 for the downloadable model. Reuse requires attribution and is limited to noncommercial purposes.",
+      "license_evidence": [
+        {
+          "license_id": "CC-BY-NC-4.0",
+          "scope": "InkubaLM-0.4B model release",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/lelapa/InkubaLM-0.4B",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The research team trained this 400M-parameter language model from scratch. Download requires sharing account information on Hugging Face. The card describes CPU, GPU and multi-GPU inference.",
+      "strengths": [
+        "Lelapa provides Transformers examples for several hardware setups.",
+        "The paper documents how training data was assembled for each language."
+      ],
+      "tradeoffs": [
+        "The examples enable custom model code.",
+        "The license limits reuse of the weights to noncommercial purposes."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 7,
+        "deployment_portability": 7.5,
+        "serving_reach": 4,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 8.5,
+        "overall": 6.61
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card and access conditions",
+          "url": "https://huggingface.co/lelapa/InkubaLM-0.4B",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Research team’s August introduction",
+          "url": "https://arxiv.org/abs/2408.17024",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Architecture, training data and task evaluations",
+          "url": "https://lelapa.ai/blog/inkubalm-small-language-model",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/lelapa/InkubaLM-0.4B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-levanto-levanto-sage-2",
@@ -79819,6 +81978,132 @@
       ],
       "metadata_verified_at": "2026-12-05",
       "verified_at": "2026-12-05"
+    },
+    {
+      "id": "model-metric-ai-ute-1",
+      "source_id": null,
+      "name": "UTE-1",
+      "developer": "Metric AI Lab",
+      "url": "https://huggingface.co/Metric-AI/UTE-1/resolve/b27303c9380c3a844f6a58b5cfa9d6a5de0092f1/README.md",
+      "description": "UTE-1 maps Uzbek queries and documents to 1,024-dimensional vectors. Metric AI Lab trained the retriever for searches over legal texts. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "embedding_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "UTE-1",
+        "description": "UTE-1 maps Uzbek queries and documents to 1,024-dimensional vectors. Metric AI Lab trained the retriever for searches over legal texts.",
+        "family": "UTE",
+        "release_date": "2026-12-03",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "embedding"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": 8192,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Metric-AI/UTE-1"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "declared",
+      "license_note": "Metric and Snowflake declare Apache 2.0 for UTE-1 and its Arctic Embed base. The earlier BGE-M3 RetroMAE checkpoint carries a separate MIT declaration.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "UTE-1 weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Metric-AI/UTE-1/resolve/b27303c9380c3a844f6a58b5cfa9d6a5de0092f1/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Arctic Embed L v2.0 model weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0/resolve/ac6544c8a46e00af67e330e85a9028c66b8cfd9a/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "MIT",
+          "scope": "Underlying BGE-M3 RetroMAE checkpoint",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/BAAI/bge-m3-retromae/resolve/95c4f81ef8f7911dcac8e384532489c32c8dea64/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The public checkpoint uses Sentence Transformers with separate query and document calls. The card documents cosine similarity and an 8,192-token sequence limit.",
+      "strengths": [
+        "The same checkpoint encodes queries and passages.",
+        "The publisher supplies an Uzbek retrieval example."
+      ],
+      "tradeoffs": [
+        "Longer texts need segmentation.",
+        "The application study focuses on legal material."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 7.08
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/Metric-AI/UTE-1/resolve/b27303c9380c3a844f6a58b5cfa9d6a5de0092f1/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/Metric-AI/UTE-1/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Metric-AI/UTE-1/resolve/b27303c9380c3a844f6a58b5cfa9d6a5de0092f1/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-microsoft-harrier-oss-v1-0-6b",
@@ -96228,6 +98513,772 @@
       ],
       "metadata_verified_at": "2026-12-13",
       "verified_at": "2026-12-13"
+    },
+    {
+      "id": "model-nlpc-uom-sinbert-large",
+      "source_id": null,
+      "name": "SinBERT-large",
+      "developer": "National Languages Processing Centre",
+      "url": "https://huggingface.co/NLPC-UOM/SinBERT-large/resolve/900302260c2fc36f67e705f119bb888eba54bb99/README.md",
+      "description": "SinBERT-large predicts missing pieces of Sinhala text with a twelve-layer RoBERTa encoder. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "SinBERT-large",
+        "description": "SinBERT-large predicts missing pieces of Sinhala text with a twelve-layer RoBERTa encoder.",
+        "family": "SinBERT",
+        "release_date": "2022-02-18",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/NLPC-UOM/SinBERT-large"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The centre declares MIT for the SinBERT-large repository. The download includes the model and tokenizer files. The training corpus is separate.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "SinBERT-large checkpoint and tokenizer",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-large/resolve/900302260c2fc36f67e705f119bb888eba54bb99/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "This is the large Sinhala checkpoint trained on sin-cc-15M. Its masked language head scores tokens at a gap. A separate task head and training are needed to classify whole documents.",
+      "strengths": [
+        "The repository includes Sinhala vocabulary and merge files.",
+        "Transformers can load the PyTorch checkpoint locally."
+      ],
+      "tradeoffs": [
+        "The model expects gaps within a passage.",
+        "The card gives little deployment guidance."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 7,
+        "deployment_portability": 5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 6,
+        "documentation_provenance": 5,
+        "overall": 5.42
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-large/resolve/900302260c2fc36f67e705f119bb888eba54bb99/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/NLPC-UOM/SinBERT-large/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Masked language head and encoder depth",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-large/resolve/900302260c2fc36f67e705f119bb888eba54bb99/config.json",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-large/resolve/900302260c2fc36f67e705f119bb888eba54bb99/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-nlpc-uom-sinbert-small",
+      "source_id": null,
+      "name": "SinBERT-small",
+      "developer": "National Languages Processing Centre",
+      "url": "https://huggingface.co/NLPC-UOM/SinBERT-small/resolve/f0eaaed69eaba28a4f98eaa31b92713c5c01e1db/README.md",
+      "description": "SinBERT-small predicts missing pieces of Sinhala text with a six-layer RoBERTa encoder. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "SinBERT-small",
+        "description": "SinBERT-small predicts missing pieces of Sinhala text with a six-layer RoBERTa encoder.",
+        "family": "SinBERT",
+        "release_date": "2022-02-18",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/NLPC-UOM/SinBERT-small"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "The centre declares MIT for the SinBERT-small repository. The download includes the model and tokenizer files. The training corpus is separate.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "SinBERT-small checkpoint and tokenizer",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-small/resolve/f0eaaed69eaba28a4f98eaa31b92713c5c01e1db/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "This is the small Sinhala checkpoint trained on sin-cc-15M. Its masked language head scores tokens at a gap. A separate task head and training are needed to classify whole documents.",
+      "strengths": [
+        "The repository includes Sinhala vocabulary and merge files.",
+        "Transformers can load the PyTorch checkpoint locally."
+      ],
+      "tradeoffs": [
+        "The model expects gaps within a passage.",
+        "The card gives little deployment guidance."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 7,
+        "deployment_portability": 5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 6,
+        "documentation_provenance": 5,
+        "overall": 5.42
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-small/resolve/f0eaaed69eaba28a4f98eaa31b92713c5c01e1db/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/NLPC-UOM/SinBERT-small/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Masked language head and encoder depth",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-small/resolve/f0eaaed69eaba28a4f98eaa31b92713c5c01e1db/config.json",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/NLPC-UOM/SinBERT-small/resolve/f0eaaed69eaba28a4f98eaa31b92713c5c01e1db/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-nbailab-borealis-open-270m",
+      "source_id": null,
+      "name": "Borealis Open 270M",
+      "developer": "National Library of Norway AI Lab",
+      "url": "https://huggingface.co/NbAiLab/borealis-open-270m/resolve/84c74491fd1c50e6e1649ac2a0e83c210dfc6e37/README.md",
+      "description": "Borealis Open 270M adapts Gemma 3 for Norwegian and English writing, summarization and question answering, including Bokmål and Nynorsk. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Borealis Open 270M",
+        "description": "Borealis Open 270M adapts Gemma 3 for Norwegian and English writing, summarization and question answering, including Bokmål and Nynorsk.",
+        "family": "Borealis",
+        "release_date": "2026-05-26",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "gemma",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/NbAiLab/borealis-open-270m"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Gemma-Terms-of-Use",
+        "LicenseRef-Gemma-Prohibited-Use-Policy"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The publisher directs this variant to the Gemma terms and prohibited use policy. The separate NB license covers the full release trained with additional press material.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemma-Terms-of-Use",
+          "scope": "Borealis Open weights and tokenizer derived from Gemma 3 270M IT",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Prohibited-Use-Policy",
+          "scope": "Use restrictions incorporated into the Gemma agreement for derivatives",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/prohibited_use_policy",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The library distributes a signed checkpoint and GGUF exports. It documents local use with Transformers, vLLM, llama.cpp and Ollama.",
+      "strengths": [
+        "A signed manifest covers the weights, tokenizer and chat template.",
+        "The library publishes the instruction data for this variant."
+      ],
+      "tradeoffs": [
+        "The library has limited evidence for use beyond Norwegian and English.",
+        "Distributors must pass on the Gemma use restrictions."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 10,
+        "deployment_portability": 9,
+        "serving_reach": 4,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 8.14
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/NbAiLab/borealis-open-270m/resolve/84c74491fd1c50e6e1649ac2a0e83c210dfc6e37/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/NbAiLab/borealis-open-270m/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Borealis launch, data and license split",
+          "url": "https://ai.nb.no/borealis/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Artifact signatures and checksums",
+          "url": "https://ai.nb.no/verify/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/NbAiLab/borealis-open-270m/resolve/84c74491fd1c50e6e1649ac2a0e83c210dfc6e37/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-ddcnb-iris-asr-0-8b",
+      "source_id": null,
+      "name": "Iris-ASR-0.8B",
+      "developer": "NBK AI Center",
+      "url": "https://huggingface.co/ddcnb/Iris-ASR-0.8B",
+      "description": "Iris-ASR transcribes Kazakh, Russian and English speech. Its two output heads can produce punctuated text or a normalized transcript from the same audio. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Iris-ASR-0.8B",
+        "description": "Iris-ASR transcribes Kazakh, Russian and English speech. Its two output heads can produce punctuated text or a normalized transcript from the same audio.",
+        "family": "Iris",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ddcnb/Iris-ASR-0.8B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "source_model": "mixed_open_source",
+      "license_review_status": "declared",
+      "license_note": "The center declares Apache 2.0 for Iris and credits the MIT-licensed GigaAM-Multilingual-v2 base in its notice. The upstream MIT grant is public. The Iris license and notice files sit behind the access form.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Iris speech model and accompanying files as declared by NBK AI Center",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ddcnb/Iris-ASR-0.8B",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "MIT",
+          "scope": "GigaAM-Multilingual-v2 base, including the inherited model implementation",
+          "kind": "hub_blob",
+          "repo": "ai-sage/GigaAM-Multilingual-v2",
+          "revision": "c9d7aee4afe99fcc50064ac3ebab35d7db6fbc36",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/blob/c9d7aee4afe99fcc50064ac3ebab35d7db6fbc36/LICENSE",
+          "immutable_url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/resolve/c9d7aee4afe99fcc50064ac3ebab35d7db6fbc36/LICENSE",
+          "content_sha256": "d02ed0afc408cb4ed5eb34b233096ad8c3db8b6751cd9385276a6725dbf92925",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "NBK AI Center grants access automatically after a Hugging Face form shares the applicant’s answers with the center. The full GigaAM adaptation includes a voice activity detector and custom model code. The center’s Docker server exposes the punctuated head. Local model code also gives access to raw transcripts.",
+      "strengths": [
+        "One checkpoint handles recordings and streaming audio.",
+        "A language hint can guide recognition."
+      ],
+      "tradeoffs": [
+        "The streaming evaluation covers 640 ms chunks.",
+        "The center reports tests on read speech and leaves live microphone performance open."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 7,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 6.86
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/ddcnb/Iris-ASR-0.8B",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Center publication activity",
+          "url": "https://huggingface.co/organizations/ddcnb/activity/all",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Iris release collection",
+          "url": "https://huggingface.co/collections/ddcnb/iris-models",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Self-hosted speech server and deployment instructions",
+          "url": "https://github.com/NBK-AI-Center/iris-asr",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ddcnb/Iris-ASR-0.8B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-ddcnb-iris-translate-31b",
+      "source_id": null,
+      "name": "Iris-Translate-31B",
+      "developer": "NBK AI Center",
+      "url": "https://huggingface.co/ddcnb/Iris-Translate-31B",
+      "description": "This Iris adapter translates sentences and documents among Kazakh, Russian and English. A request specifies both languages, which lets the caller control all six translation directions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Iris-Translate-31B",
+        "description": "This Iris adapter translates sentences and documents among Kazakh, Russian and English. A request specifies both languages, which lets the caller control all six translation directions.",
+        "family": "Iris",
+        "release_date": "2026-12-08",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ddcnb/Iris-Translate-31B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "NBK AI Center declares Apache 2.0 for the adapter. Google licenses the required Gemma 4 base under Apache 2.0. The card identifies Gemma 3 translations as source text for back-translation and gives separate dataset credits. It makes no broader grant for those corpora.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Iris 31B translation adapter and accompanying files",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ddcnb/Iris-Translate-31B",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Gemma 4 31B IT base model identification and license link",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/google/gemma-4-31B-it/blob/842da3794eaa0b77d5f08bae87a17459d91ff475/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Required Gemma 4 base model license text",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/apache_2",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The center automatically approves the Hugging Face access form and receives the responses. The download supplies a LoRA adapter and tokenizer files. Local inference also requires the separate Gemma 4 31B IT weights and a compatible adapter loader.",
+      "strengths": [
+        "The same adapter covers six language directions.",
+        "The center gives instructions for splitting long documents."
+      ],
+      "tradeoffs": [
+        "The adapter needs a separate 31B base model.",
+        "The 31B adapter supports Cyrillic Kazakh only."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 6,
+        "deployment_portability": 5,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 6.17
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/ddcnb/Iris-Translate-31B",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Center publication activity",
+          "url": "https://huggingface.co/organizations/ddcnb/activity/all",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Iris release collection",
+          "url": "https://huggingface.co/collections/ddcnb/iris-models",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ddcnb/Iris-Translate-31B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-ddcnb-iris-translate-turbo-8b",
+      "source_id": null,
+      "name": "Iris-Translate-Turbo-8B",
+      "developer": "NBK AI Center",
+      "url": "https://huggingface.co/ddcnb/Iris-Translate-Turbo-8B",
+      "description": "Iris Translate Turbo translates among Kazakh, Russian and English using a target-language tag. The full checkpoint combines the tuned language layers with the original Gemma 4 E4B embeddings. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Iris-Translate-Turbo-8B",
+        "description": "Iris Translate Turbo translates among Kazakh, Russian and English using a target-language tag. The full checkpoint combines the tuned language layers with the original Gemma 4 E4B embeddings.",
+        "family": "Iris",
+        "release_date": "2026-12-15",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Gemma Terms of Use",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/ddcnb/Iris-Translate-Turbo-8B"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Gemma-Terms-of-Use",
+        "LicenseRef-Gemma-Prohibited-Use-Policy",
+        "Apache-2.0"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "The center identifies Turbo as a Gemma derivative because its training used translations generated by Gemma 3. It applies the Gemma terms and prohibited use policy to this release. The Gemma 4 E4B base retains its Apache 2.0 notice. The bundled copies require access.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Gemma-Terms-of-Use",
+          "scope": "NBK AI Center’s designation of the full Turbo checkpoint as a Gemma derivative",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/ddcnb/Iris-Translate-Turbo-8B",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Terms-of-Use",
+          "scope": "Gemma derivative distribution and use terms",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/terms",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-Gemma-Prohibited-Use-Policy",
+          "scope": "Prohibited uses incorporated by the publisher for Turbo",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/prohibited_use_policy",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Original Gemma 4 E4B IT weights and unchanged components",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/google/gemma-4-E4B-it/blob/fa62d88df2e6df5efa9d26ad6b3beaea2765f0cd/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Gemma 4 license text",
+          "kind": "web_terms",
+          "url": "https://ai.google.dev/gemma/apache_2",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "After an automatic access form that shares answers with NBK AI Center, users can load the complete BF16 weights locally. The 8B label includes per-layer embeddings. The documented translation interface takes text.",
+      "strengths": [
+        "The download includes the base weights.",
+        "Callers only specify the target language."
+      ],
+      "tradeoffs": [
+        "The center reports weaker results than the 31B adapter in several directions.",
+        "Only Cyrillic Kazakh was tested."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 7,
+        "deployment_portability": 6,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 9,
+        "overall": 6.44
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/ddcnb/Iris-Translate-Turbo-8B",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Center publication activity",
+          "url": "https://huggingface.co/organizations/ddcnb/activity/all",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Iris release collection",
+          "url": "https://huggingface.co/collections/ddcnb/iris-models",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/ddcnb/Iris-Translate-Turbo-8B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-nousresearch-hermes-4-405b",
@@ -136697,6 +139748,290 @@
       "verified_at": "2026-12-28"
     },
     {
+      "id": "model-sunbird-sunflower-qwen3-5-9b",
+      "source_id": null,
+      "name": "Sunflower-Qwen3.5-9B",
+      "developer": "Sunbird AI",
+      "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.5-9B",
+      "description": "Sunflower-Qwen3.5-9B translates text across 67 African languages and English on smaller GPUs. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Sunflower-Qwen3.5-9B",
+        "description": "Sunflower-Qwen3.5-9B translates text across 67 African languages and English on smaller GPUs.",
+        "family": "Sunflower",
+        "release_date": "2026-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.5-9B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Sunbird-AI-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Sunbird declares Apache 2.0 for the adapted weights. The Qwen base ships under Apache 2.0. Sunbird’s hosted service has separate usage restrictions, quotas and data-use terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Sunflower 9B adapted text model",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.5-9B",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Underlying Qwen3.5-9B model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-9B",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-Sunbird-AI-Terms",
+          "scope": "Hosted chat and translation API",
+          "kind": "web_terms",
+          "url": "https://api.sunbird.ai/terms",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The December weights replace the September revision. Download requires sharing Hugging Face account information. The API accepts sunflower-9b. It can also serve as the 27B fallback.",
+      "strengths": [
+        "Sunbird publishes both GGUF and bitsandbytes builds for smaller machines.",
+        "Sunbird documents Transformers, vLLM and GGUF deployment with llama.cpp."
+      ],
+      "tradeoffs": [
+        "The developer reports unreliable tool calls and limited factual knowledge.",
+        "The API model name does not pin a specific set of weights."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 8,
+        "deployment_portability": 8.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.77
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card and access conditions",
+          "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.5-9B",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Sunflower v2 launch and original variants",
+          "url": "https://sunbird.ai/introducing-sunflower-v2-an-open-source-ai-suite-for-african-languages/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API selection, routing and fallback",
+          "url": "https://api.sunbird.ai/tutorial",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted terms and privacy policy",
+          "url": "https://api.sunbird.ai/terms",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.5-9B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-sunbird-sunflower-qwen3-8-27b",
+      "source_id": null,
+      "name": "Sunflower-Qwen3.8-27B",
+      "developer": "Sunbird AI",
+      "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B",
+      "description": "Sunflower-Qwen3.8-27B translates between English and African languages and can call tools during a conversation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights",
+        "developer_api"
+      ],
+      "source_metadata": {
+        "name": "Sunflower-Qwen3.8-27B",
+        "description": "Sunflower-Qwen3.8-27B translates between English and African languages and can call tools during a conversation.",
+        "family": "Sunflower",
+        "release_date": "2026-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Sunbird-AI-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "Sunbird declares Apache 2.0 for the adapted weights. The Qwen base ships under Apache 2.0. Sunbird’s hosted service has separate usage restrictions, quotas and data-use terms.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Sunflower 27B adapted text model",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Underlying Qwen3.8-27B model",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-Sunbird-AI-Terms",
+          "scope": "Hosted chat and translation API",
+          "kind": "web_terms",
+          "url": "https://api.sunbird.ai/terms",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "The December weights replace the September revision. Download requires sharing Hugging Face account information. The API accepts sunflower-27b. Translation defaults to this model and can fall back to 9B.",
+      "strengths": [
+        "The developer documents a vLLM tool parser and examples of multilingual requests.",
+        "Sunbird documents Transformers, vLLM and GGUF deployment with llama.cpp."
+      ],
+      "tradeoffs": [
+        "The developer found weaker entailment results with thinking enabled in this revision.",
+        "The API model name does not pin a specific set of weights."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 8,
+        "deployment_portability": 8.5,
+        "serving_reach": 7,
+        "lifecycle_transparency": 8,
+        "documentation_provenance": 9,
+        "overall": 7.77
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card and access conditions",
+          "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Sunflower v2 launch and original variants",
+          "url": "https://sunbird.ai/introducing-sunflower-v2-an-open-source-ai-suite-for-african-languages/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "API selection, routing and fallback",
+          "url": "https://api.sunbird.ai/tutorial",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted terms and privacy policy",
+          "url": "https://api.sunbird.ai/terms",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "id": "model-superjuzi-reflexlm-18-9b-v1-0",
       "source_id": null,
       "name": "ReflexLM 18.9B v1.0",
@@ -137996,6 +141331,350 @@
           "kind": "maker_risk_safeguards",
           "status": "no_statement_found",
           "url": "https://huggingface.co/szybkie-ai/SkrootLM-4B",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-tahrirchi-tahrirchi-bert-base",
+      "source_id": null,
+      "name": "TahrirchiBERT-base",
+      "developer": "Tahrirchi",
+      "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-base/resolve/e9961825524fe3dfc2b7e73612a4f6c3b1cf0251/README.md",
+      "description": "TahrirchiBERT-base predicts missing words in Uzbek text written in Latin script. The 110 million parameter encoder preserves distinctions between uppercase and lowercase letters. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "TahrirchiBERT-base",
+        "description": "TahrirchiBERT-base predicts missing words in Uzbek text written in Latin script. The 110 million parameter encoder preserves distinctions between uppercase and lowercase letters.",
+        "family": "TahrirchiBERT",
+        "release_date": "2023-10-26",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-base"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Tahrirchi declares Apache 2.0 for its 110M encoder. The release has no separate license text. Its training datasets have their own distribution conditions.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "TahrirchiBERT-base weights and tokenizer",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-base/resolve/e9961825524fe3dfc2b7e73612a4f6c3b1cf0251/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The publisher gives a Transformers fill-mask example using the trained Uzbek tokenizer. A downstream task such as classification needs a task-specific head and fine-tuning.",
+      "strengths": [
+        "The checkpoint can fill masked words directly.",
+        "The model card identifies the Uzbek book and web corpora."
+      ],
+      "tradeoffs": [
+        "Training focused on Latin-script Uzbek.",
+        "The encoder requires additional work for question answering."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 8,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 8,
+        "overall": 6.84
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-base/resolve/e9961825524fe3dfc2b7e73612a4f6c3b1cf0251/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/tahrirchi/tahrirchi-bert-base/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-base/resolve/e9961825524fe3dfc2b7e73612a4f6c3b1cf0251/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-tahrirchi-tahrirchi-bert-small",
+      "source_id": null,
+      "name": "TahrirchiBERT-small",
+      "developer": "Tahrirchi",
+      "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-small/resolve/1940aa76d093174f98ead1780ef71d6888155309/README.md",
+      "description": "TahrirchiBERT-small predicts missing words in Uzbek text written in Latin script. The 67 million parameter encoder preserves distinctions between uppercase and lowercase letters. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "TahrirchiBERT-small",
+        "description": "TahrirchiBERT-small predicts missing words in Uzbek text written in Latin script. The 67 million parameter encoder preserves distinctions between uppercase and lowercase letters.",
+        "family": "TahrirchiBERT",
+        "release_date": "2023-10-26",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-small"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "Tahrirchi declares Apache 2.0 for its 67M encoder. The release has no separate license text. Its training datasets have their own distribution conditions.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "TahrirchiBERT-small weights and tokenizer",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-small/resolve/1940aa76d093174f98ead1780ef71d6888155309/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The publisher gives a Transformers fill-mask example using the trained Uzbek tokenizer. A downstream task such as classification needs a task-specific head and fine-tuning.",
+      "strengths": [
+        "The checkpoint can fill masked words directly.",
+        "The model card identifies the Uzbek book and web corpora."
+      ],
+      "tradeoffs": [
+        "Training focused on Latin-script Uzbek.",
+        "The encoder requires additional work for question answering."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 7,
+        "artifact_availability": 8,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 6.5,
+        "documentation_provenance": 8,
+        "overall": 6.84
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-small/resolve/1940aa76d093174f98ead1780ef71d6888155309/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/tahrirchi/tahrirchi-bert-small/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tahrirchi/tahrirchi-bert-small/resolve/1940aa76d093174f98ead1780ef71d6888155309/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-tartunlp-llama-3-1-estllm-70b-instruct-1126",
+      "source_id": null,
+      "name": "Llama 3.1 EstLLM 70B Instruct 1126",
+      "developer": "TartuNLP",
+      "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/resolve/e649b0f9d778889ca02a24f3c7a1714e73a9d455/README.md",
+      "description": "TartuNLP and TalTechNLP adapted Llama 3.1 for Estonian and English instructions through supervised training and preference optimization. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Llama 3.1 EstLLM 70B Instruct 1126",
+        "description": "TartuNLP and TalTechNLP adapted Llama 3.1 for Estonian and English instructions through supervised training and preference optimization.",
+        "family": "EstLLM",
+        "release_date": "2026-12-01",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "llama3.1",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126"
+          }
+        ]
+      },
+      "licenses": [
+        "LicenseRef-Llama-3.1-Community",
+        "LicenseRef-Llama-3.1-AUP"
+      ],
+      "source_model": "source_available",
+      "license_review_status": "verified",
+      "license_note": "The bundled Llama 3.1 license and acceptable use policy govern the derivative. Redistribution requires attribution and the license applies an additional permission requirement above its stated monthly user threshold.",
+      "license_evidence": [
+        {
+          "license_id": "LicenseRef-Llama-3.1-Community",
+          "scope": "EstLLM weights and tokenizer derived from Llama 3.1",
+          "kind": "hub_blob",
+          "repo": "tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126",
+          "revision": "e649b0f9d778889ca02a24f3c7a1714e73a9d455",
+          "path": "LICENSE.txt",
+          "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/blob/e649b0f9d778889ca02a24f3c7a1714e73a9d455/LICENSE.txt",
+          "immutable_url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/resolve/e649b0f9d778889ca02a24f3c7a1714e73a9d455/LICENSE.txt",
+          "content_sha256": "64e1b2889b7892e6bbe7a7ed5bfe6ff793c61f9d584345f8f41cf9f5cb30a369",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-Llama-3.1-AUP",
+          "scope": "Use of the Llama 3.1 derivative under the incorporated acceptable use policy",
+          "kind": "hub_blob",
+          "repo": "tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126",
+          "revision": "e649b0f9d778889ca02a24f3c7a1714e73a9d455",
+          "path": "USE_POLICY.md",
+          "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/blob/e649b0f9d778889ca02a24f3c7a1714e73a9d455/USE_POLICY.md",
+          "immutable_url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/resolve/e649b0f9d778889ca02a24f3c7a1714e73a9d455/USE_POLICY.md",
+          "content_sha256": "a568f2ebc73cec3fd74ba2afd992d4e945a8c7a9d851f9b66163aac834b7b859",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "TartuNLP distributes sharded weights and the tokenizer. The publisher’s Transformers example requires more than 140 GB of graphics memory.",
+      "strengths": [
+        "The chat template formats Estonian prompts for local inference.",
+        "The card reports separate translation and instruction-following evaluations."
+      ],
+      "tradeoffs": [
+        "The documented deployment requires substantial accelerator memory.",
+        "The publisher leaves the limitations section unfinished."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 8,
+        "artifact_availability": 9,
+        "deployment_portability": 6,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 7.5,
+        "overall": 7.09
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/resolve/e649b0f9d778889ca02a24f3c7a1714e73a9d455/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-70B-Instruct-1126/resolve/e649b0f9d778889ca02a24f3c7a1714e73a9d455/README.md",
           "verified_at": "2026-12-29",
           "research_confidence": "medium"
         }
@@ -144119,6 +147798,115 @@
       "verified_at": "2026-12-27"
     },
     {
+      "id": "model-turkunlp-finnish-modernbert-base-edu",
+      "source_id": null,
+      "name": "Finnish ModernBERT Base Edu",
+      "developer": "TurkuNLP",
+      "url": "https://huggingface.co/TurkuNLP/finnish-modernbert-base-edu/resolve/1b635f96976a3feaaa2c2162f42e7a14d6f4029a/README.md",
+      "description": "This multilingual encoder predicts masked words in Finnish, Swedish, English and Northern Sámi. The team finished training on educational text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Finnish ModernBERT Base Edu",
+        "description": "This multilingual encoder predicts masked words in Finnish, Swedish, English and Northern Sámi. The team finished training on educational text.",
+        "family": "Finnish ModernBERT",
+        "release_date": "2025-10-12",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/TurkuNLP/finnish-modernbert-base-edu"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "TurkuNLP declares Apache 2.0 for the model. The separate CC BY 4.0 statement covers the research article.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Finnish ModernBERT Base Edu model and tokenizer as released by TurkuNLP",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/TurkuNLP/finnish-modernbert-base-edu/resolve/1b635f96976a3feaaa2c2162f42e7a14d6f4029a/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "TurkuNLP publishes the 143M-parameter base-edu checkpoint for masked language modeling in Transformers. Downstream classification or retrieval needs additional training.",
+      "strengths": [
+        "The vocabulary covers Northern Sámi as well as Finnish.",
+        "The release includes weights and a tokenizer for local use."
+      ],
+      "tradeoffs": [
+        "Text completion is limited to masked positions.",
+        "The training corpus includes unfiltered web text."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6.5,
+        "artifact_availability": 9,
+        "deployment_portability": 7,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 6.97
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/TurkuNLP/finnish-modernbert-base-edu/resolve/1b635f96976a3feaaa2c2162f42e7a14d6f4029a/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/TurkuNLP/finnish-modernbert-base-edu/commits/main",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/TurkuNLP/finnish-modernbert-base-edu/resolve/1b635f96976a3feaaa2c2162f42e7a14d6f4029a/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
       "id": "model-twelvelabs-marengo3-0",
       "source_id": "twelvelabs/marengo3.0",
       "name": "Marengo 3.0",
@@ -145300,6 +149088,322 @@
       ],
       "metadata_verified_at": "2026-12-27",
       "verified_at": "2026-12-27"
+    },
+    {
+      "id": "model-typhoon-ai-typhoon-ocr2-0-8b",
+      "source_id": null,
+      "name": "Typhoon OCR V2 0.8B",
+      "developer": "Typhoon",
+      "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-0.8b/resolve/199b7b41f6ac6a65bdcc1c560d277f8a2c6e84d7/README.md",
+      "description": "Typhoon OCR V2 0.8B reads Thai and English page images and returns text, layout categories and bounding boxes in reading order. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Typhoon OCR V2 0.8B",
+        "description": "Typhoon OCR V2 0.8B reads Thai and English page images and returns text, layout categories and bounding boxes in reading order.",
+        "family": "Typhoon OCR V2",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-0.8b"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Typhoon-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "The model card declares Apache 2.0 and also requires the OpenTyphoon terms. SCB DataX includes downloads and third-party access in those terms and restricts permitted uses. OvisOCR2 carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Typhoon OCR V2 0.8B adaptation",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-0.8b/resolve/199b7b41f6ac6a65bdcc1c560d277f8a2c6e84d7/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "OvisOCR2 parser weights",
+          "kind": "hub_blob",
+          "repo": "ATH-MaaS/OvisOCR2",
+          "revision": "a402051c75d5ef8461bae3bd6ebb623511d28237",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/ATH-MaaS/OvisOCR2/blob/a402051c75d5ef8461bae3bd6ebb623511d28237/LICENSE",
+          "immutable_url": "https://huggingface.co/ATH-MaaS/OvisOCR2/resolve/a402051c75d5ef8461bae3bd6ebb623511d28237/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Underlying Qwen3.5-0.8B checkpoint",
+          "kind": "hub_blob",
+          "repo": "Qwen/Qwen3.5-0.8B",
+          "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+          "path": "LICENSE",
+          "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+          "immutable_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+          "content_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "license_id": "LicenseRef-Typhoon-Terms",
+          "scope": "Mandatory use conditions including downloads",
+          "kind": "web_terms",
+          "url": "https://opentyphoon.ai/tac",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "Typhoon adapted OvisOCR2 with supervised training and reinforcement learning. This record groups local exports with the original weights. Both sizes point to the same hosted model ID, so the score covers only the identified download.",
+      "strengths": [
+        "The output preserves table structure in HTML.",
+        "The publisher provides a llama.cpp export."
+      ],
+      "tradeoffs": [
+        "The publisher reports weaker performance on questions about a page.",
+        "The model can insert text missing from the page."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 8.5,
+        "overall": 6.86
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-0.8b/resolve/199b7b41f6ac6a65bdcc1c560d277f8a2c6e84d7/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/typhoon-ai/typhoon-ocr2-0.8b/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcement for both sizes",
+          "url": "https://opentyphoon.ai/blog",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Parent parser and training lineage",
+          "url": "https://huggingface.co/ATH-MaaS/OvisOCR2/resolve/a402051c75d5ef8461bae3bd6ebb623511d28237/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model download and third-party use terms",
+          "url": "https://opentyphoon.ai/tac",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Documented OCR endpoints",
+          "url": "https://docs.opentyphoon.ai/en/ocr/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-0.8b/resolve/199b7b41f6ac6a65bdcc1c560d277f8a2c6e84d7/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "id": "model-typhoon-ai-typhoon-ocr2-2b",
+      "source_id": null,
+      "name": "Typhoon OCR V2 2B",
+      "developer": "Typhoon",
+      "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b/resolve/ed9f6e3e85c4737e6b6c67f932522afda6b927aa/README.md",
+      "description": "Typhoon OCR V2 2B reads Thai and English page images and returns text, layout categories and bounding boxes in reading order. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "multimodal_language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "Typhoon OCR V2 2B",
+        "description": "Typhoon OCR V2 2B reads Thai and English page images and returns text, layout categories and bounding boxes in reading order.",
+        "family": "Typhoon OCR V2",
+        "release_date": "2026-11-09",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "Apache-2.0",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b"
+          }
+        ]
+      },
+      "licenses": [
+        "Apache-2.0",
+        "LicenseRef-Typhoon-Terms"
+      ],
+      "source_model": "mixed_source",
+      "license_review_status": "declared",
+      "license_note": "The model card declares Apache 2.0 and also requires the OpenTyphoon terms. SCB DataX includes downloads and third-party access in those terms and restricts permitted uses. Infinity-Parser2-Flash carries Apache 2.0.",
+      "license_evidence": [
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Typhoon OCR V2 2B adaptation",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b/resolve/ed9f6e3e85c4737e6b6c67f932522afda6b927aa/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "Apache-2.0",
+          "scope": "Infinity-Parser2-Flash parser weights",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/infly/Infinity-Parser2-Flash/resolve/5bf8d1da5872634f8c102b67a9ae7af66587f60c/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        },
+        {
+          "license_id": "LicenseRef-Typhoon-Terms",
+          "scope": "Mandatory use conditions including downloads",
+          "kind": "web_terms",
+          "url": "https://opentyphoon.ai/tac",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "access_boundary": "Typhoon adapted Infinity-Parser2-Flash with supervised training and reinforcement learning. This record groups local exports with the original weights. Both sizes point to the same hosted model ID, so the score covers only the identified download.",
+      "strengths": [
+        "The output preserves table structure in HTML.",
+        "The same model can answer questions about a page."
+      ],
+      "tradeoffs": [
+        "A small source image requires enlargement before parsing.",
+        "The model can insert text missing from the page."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 4.5,
+        "artifact_availability": 9,
+        "deployment_portability": 8,
+        "serving_reach": 4,
+        "lifecycle_transparency": 7.5,
+        "documentation_provenance": 8.5,
+        "overall": 6.86
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b/resolve/ed9f6e3e85c4737e6b6c67f932522afda6b927aa/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/typhoon-ai/typhoon-ocr2-2b/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcement for both sizes",
+          "url": "https://opentyphoon.ai/blog",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Parent parser and training lineage",
+          "url": "https://huggingface.co/infly/Infinity-Parser2-Flash/resolve/5bf8d1da5872634f8c102b67a9ae7af66587f60c/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Model download and third-party use terms",
+          "url": "https://opentyphoon.ai/tac",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Documented OCR endpoints",
+          "url": "https://docs.opentyphoon.ai/en/ocr/",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b/resolve/ed9f6e3e85c4737e6b6c67f932522afda6b927aa/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-ufakai-ufakzeka-2",
@@ -147661,6 +151765,127 @@
       ],
       "metadata_verified_at": "2026-12-28",
       "verified_at": "2026-12-28"
+    },
+    {
+      "id": "model-vietai-vit5-base",
+      "source_id": null,
+      "name": "ViT5-base",
+      "developer": "VietAI",
+      "url": "https://huggingface.co/VietAI/vit5-base/resolve/2209a38d735ede63e88f5aa52bcdc11a05a37b85/README.md",
+      "description": "ViT5-base is a Vietnamese text-to-text model pretrained on filtered web passages with a Vietnamese vocabulary. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "model_type": "language_model",
+      "distribution_modes": [
+        "downloadable_weights"
+      ],
+      "source_metadata": {
+        "name": "ViT5-base",
+        "description": "ViT5-base is a Vietnamese text-to-text model pretrained on filtered web passages with a Vietnamese vocabulary.",
+        "family": "ViT5",
+        "release_date": "2022-02-16",
+        "last_updated": null,
+        "knowledge_cutoff": null,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "capabilities": {
+          "attachment": null,
+          "reasoning": null,
+          "tool_call": null,
+          "structured_output": null,
+          "temperature": null
+        },
+        "limits": {
+          "context": null,
+          "input": null,
+          "output": null
+        },
+        "reported_open_weights": true,
+        "reported_license": "MIT",
+        "links": [],
+        "weights": [
+          {
+            "label": "Publisher weights",
+            "url": "https://huggingface.co/VietAI/vit5-base"
+          }
+        ]
+      },
+      "licenses": [
+        "MIT"
+      ],
+      "source_model": "open_source",
+      "license_review_status": "declared",
+      "license_note": "VietAI declares MIT for the Base model repository. The repository contains the weights and tokenizer. The CC100 training corpus is separate.",
+      "license_evidence": [
+        {
+          "license_id": "MIT",
+          "scope": "ViT5 Base weights and tokenizer",
+          "kind": "web_terms",
+          "url": "https://huggingface.co/VietAI/vit5-base/resolve/2209a38d735ede63e88f5aa52bcdc11a05a37b85/README.md",
+          "verified_at": "2026-12-29",
+          "declaration_only": true
+        }
+      ],
+      "access_boundary": "The Base encoder and decoder provide a starting point for supervised adaptation. The research team publishes the larger checkpoint and news summarizers separately.",
+      "strengths": [
+        "The download provides PyTorch and Flax weights.",
+        "The authors document tokenizer loading and downstream training."
+      ],
+      "tradeoffs": [
+        "The example expects a CUDA device.",
+        "Task-specific generation requires additional training or a separate checkpoint."
+      ],
+      "score_profile": "model_access",
+      "score": {
+        "license_clarity": 6,
+        "artifact_availability": 8,
+        "deployment_portability": 6.5,
+        "serving_reach": 3,
+        "lifecycle_transparency": 7,
+        "documentation_provenance": 8,
+        "overall": 6.44
+      },
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher model card",
+          "url": "https://huggingface.co/VietAI/vit5-base/resolve/2209a38d735ede63e88f5aa52bcdc11a05a37b85/README.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher revision history",
+          "url": "https://huggingface.co/api/models/VietAI/vit5-base/commits/main",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Release and pretraining account",
+          "url": "https://research.vietai.org/vit5/",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "kind": "web",
+          "label": "Base and downstream checkpoints",
+          "url": "https://github.com/vietai/ViT5",
+          "verified_at": "2026-12-29"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "maker_risk_safeguards",
+          "status": "no_statement_found",
+          "url": "https://huggingface.co/VietAI/vit5-base/resolve/2209a38d735ede63e88f5aa52bcdc11a05a37b85/README.md",
+          "verified_at": "2026-12-29",
+          "research_confidence": "medium"
+        }
+      ],
+      "metadata_verified_at": "2026-12-29",
+      "verified_at": "2026-12-29"
     },
     {
       "id": "model-vispark-vision-large",

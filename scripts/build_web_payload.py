@@ -422,14 +422,17 @@ def search_entry(collection: str, record: dict) -> str:
     """Reuse the ordered scalar prefix already on each card.
 
     A leading tab names card fields up to the next tab. The suffix is
-    ordinary indexed text. Keep model descriptions here too, since they
-    may still be downloading or unavailable when a query arrives.
+    ordinary indexed text. Search loads the reviewed descriptions alongside
+    the index. Imported descriptions live in a detail-only file, so they
+    still need to travel with the index.
     """
     fields = SEARCH_FIELDS[collection]
     shared = []
     for field in fields:
         if field not in BOOT_FIELDS[collection] or (
-            collection == "models" and field == "description"
+            collection == "models"
+            and field == "description"
+            and record["review_status"] == "imported"
         ):
             break
         if not isinstance(record.get(field), (str, type(None))):

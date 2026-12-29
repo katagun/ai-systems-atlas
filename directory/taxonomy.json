@@ -1125,9 +1125,17 @@
   ],
   "countries": [
     {
+      "id": "am",
+      "name": "Armenia"
+    },
+    {
       "id": "au",
       "name": "Australia",
       "definition": "Headquartered in Australia (ISO 3166-1 AU)."
+    },
+    {
+      "id": "bd",
+      "name": "Bangladesh"
     },
     {
       "id": "be",
@@ -1138,6 +1146,10 @@
       "id": "br",
       "name": "Brazil",
       "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 BR)."
+    },
+    {
+      "id": "bg",
+      "name": "Bulgaria"
     },
     {
       "id": "ca",
@@ -1165,6 +1177,10 @@
       "definition": "Headquartered in Estonia (ISO 3166-1 EE)."
     },
     {
+      "id": "fi",
+      "name": "Finland"
+    },
+    {
       "id": "fr",
       "name": "France",
       "definition": "Headquartered in France (ISO 3166-1 FR)."
@@ -1173,6 +1189,10 @@
       "id": "de",
       "name": "Germany",
       "definition": "Headquartered in Germany (ISO 3166-1 DE)."
+    },
+    {
+      "id": "gh",
+      "name": "Ghana"
     },
     {
       "id": "in",
@@ -1200,6 +1220,10 @@
       "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 KZ)."
     },
     {
+      "id": "kg",
+      "name": "Kyrgyzstan"
+    },
+    {
       "id": "lt",
       "name": "Lithuania",
       "definition": "Headquartered in Lithuania (ISO 3166-1 LT)."
@@ -1208,6 +1232,14 @@
       "id": "my",
       "name": "Malaysia",
       "definition": "Headquartered in Malaysia (ISO 3166-1 MY)."
+    },
+    {
+      "id": "ng",
+      "name": "Nigeria"
+    },
+    {
+      "id": "no",
+      "name": "Norway"
     },
     {
       "id": "pl",
@@ -1230,6 +1262,14 @@
       "definition": "Headquartered in Singapore (ISO 3166-1 SG)."
     },
     {
+      "id": "si",
+      "name": "Slovenia"
+    },
+    {
+      "id": "za",
+      "name": "South Africa"
+    },
+    {
       "id": "kr",
       "name": "South Korea",
       "definition": "Headquartered in the Republic of Korea (ISO 3166-1 KR)."
@@ -1240,9 +1280,17 @@
       "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 ES)."
     },
     {
+      "id": "lk",
+      "name": "Sri Lanka"
+    },
+    {
       "id": "ch",
       "name": "Switzerland",
       "definition": "Headquartered in Switzerland (ISO 3166-1 CH)."
+    },
+    {
+      "id": "th",
+      "name": "Thailand"
     },
     {
       "id": "tr",
@@ -1250,9 +1298,8 @@
       "definition": "Headquartered in Türkiye (ISO 3166-1 TR)."
     },
     {
-      "id": "gb",
-      "name": "United Kingdom",
-      "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 GB)."
+      "id": "ug",
+      "name": "Uganda"
     },
     {
       "id": "ae",
@@ -1260,9 +1307,18 @@
       "definition": "Headquartered in the United Arab Emirates (ISO 3166-1 AE)."
     },
     {
+      "id": "gb",
+      "name": "United Kingdom",
+      "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 GB)."
+    },
+    {
       "id": "us",
       "name": "United States",
       "definition": "Headquartered in the United States (ISO 3166-1 US)."
+    },
+    {
+      "id": "uz",
+      "name": "Uzbekistan"
     },
     {
       "id": "none_listed",
@@ -2855,6 +2911,31 @@
       "id": "LicenseRef-PixVerse-Terms",
       "name": "PixVerse Application and Platform Terms",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-KSTU-ASR-Responsible-Use",
+      "name": "KSTU ASR Responsible Use",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Typhoon-Terms",
+      "name": "OpenTyphoon Terms and Conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "CC-BY-SA-4.0",
+      "name": "Creative Commons Attribution-ShareAlike 4.0",
+      "kind": "open_content"
+    },
+    {
+      "id": "LicenseRef-Sunbird-AI-Terms",
+      "name": "Sunbird AI Terms of Service and Privacy Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Awarri-Yoruba-ASR",
+      "name": "Yoruba-ASR Terms of Use 1.0",
+      "kind": "restricted"
     }
   ],
   "source_models": [

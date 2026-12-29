@@ -107,6 +107,39 @@ test("failed descriptions can be retried without losing pagination or opening a 
   await expect(page).toHaveURL(/page=2/);
 });
 
+test("an empty search can recover matches in unavailable model descriptions", async ({ page }) => {
+  const row = models.find(model => descriptions[model.id]);
+  const term = "zyxwvutqdesc";
+  let attempts = 0;
+  await page.route("**/model-descriptions.json*", route => {
+    if (++attempts === 1) return route.abort();
+    return route.fulfill({ json: { ...descriptions, [row.id]: term } });
+  });
+  await page.goto(`/?collection=all&q=${term}`);
+  const grid = page.locator("#all-directory-grid");
+  const retry = page.getByRole("button", { name: "Retry model descriptions" });
+  await expect(retry).toBeVisible();
+  await expect(grid.getByRole("link", { name: "Suggest it for review" })).toHaveCount(0);
+  await retry.click();
+  await expect(grid.locator("h2")).toHaveText([row.name]);
+  expect(attempts).toBe(2);
+});
+
+test("a stale description file arriving before model cards can be retried from partial results", async ({ page }) => {
+  const release = await hold(page, "**/app/models.json*");
+  await page.route("**/model-descriptions.json*", route => route.fulfill({ json: {} }), { times: 1 });
+  await page.goto("/?collection=all&q=Reachy");
+  await page.waitForFunction(() => typeof modelDescriptions !== "undefined");
+  release();
+  const retry = page.getByRole("button", { name: "Retry model descriptions" });
+  await expect(retry).toBeVisible();
+  await expect(page.locator("#all-directory-grid h2")).toContainText(["Reachy Mini"]);
+  await retry.focus();
+  await page.locator("#results-search").focus();
+  await expect(retry).toBeHidden();
+  await expect(page).toHaveURL(/q=Reachy/);
+});
+
 test("a pending description does not prevent opening the model or switching collections", async ({ page }) => {
   const release = await hold(page, "**/model-descriptions.json*");
   const model = ordered.slice(24, 48).find(row => descriptions[row.id]);

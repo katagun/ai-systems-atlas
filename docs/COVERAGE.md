@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 1141
+model_releases: 1173
 models_dev_source_records: 1192
 model_candidates: 317
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 197 covering 1069 releases
+labs: 217 covering 1101 releases
 robots: 17
 ```
 
@@ -46,6 +46,8 @@ The block is the only place these counts are written down: a second copy is a se
 The notes below record editorial decisions. New reviews follow [ADR 058](adr/058-autonomous-catalog-review.md). Where a sentence or table column below carries a number, it was measured from `directory/` on 2026-10-06 (rule 18 in [`AGENTS.md`](../AGENTS.md)) and the generated block above governs when they disagree; the role table's Reviewed and Active columns are those measurements, grouped by `primary_role` and `status`. Prefer a qualitative sentence to a new number.
 
 ### Major model releases
+
+The December 29 regional review added 32 releases. [NBK AI Center](https://huggingface.co/ddcnb) published a speech recognizer and a 31B translation adapter on December 8, followed by a full Turbo translation checkpoint on December 15. The Iris models cover Kazakh, Russian and English. The [Kyrgyz AI Research Institute](https://www.kyrgyzai.org/) credits The Cramer Project for AkylAI. Ramput’s repackaging of the recognizer shares the original weights. In Uganda, the two Sunflower model lines each include their corresponding GGUF builds.
 
 The December 29 review added 100 releases from 43 developers. Fifty-five appeared in December, including 16 on December 29. These include [Uzhi-Decide 9B v2.4](https://huggingface.co/Uzhi-AI/Uzhi-Decide-9B-v2.4) and Cyronius’s [PlanB Embed](https://huggingface.co/Cyronius/planb-embed-20l-preview1) and [Slot-RAG](https://huggingface.co/Cyronius/planb-slotrag-preview1) previews. The batch covered 27 models.dev candidates and 73 releases outside that snapshot. Arkle 1.0 still needs evidence of access beyond the waitlist.
 
@@ -122,7 +124,7 @@ The Agent packs collection under [ADR 032](adr/032-agent-packs-are-unscored-reco
 
 ### Labs
 
-The [catalog counts](#catalog-counts-generated) show how many releases link to a reviewed lab. The December 29 batch added 15 labs, including Fastino Labs, TwelveLabs, the International Qazaq Language Society and KingdomAI. KingdomAI publishes its models under the Uzhi AI name. The fifth December 28 batch added 14 labs. Qdrant links its existing database system to the publisher of Polaris. Arkheon Technologies lists headquarters in Estonia and a research center in Türkiye. The fourth December 28 batch added nine labs, including syv.ai in Denmark, Blackfrost AI in the United States and XJTU Research Group in China. The fal lab awaits an eligible reviewed release. The third December 28 batch added 12 labs, including ByteAI in Saudi Arabia and TU Darmstadt’s UKP Lab in Germany. Kev 4B has an individual publisher. Kandinsky Lab still needs organizational evidence. The second December 28 batch added Deepgram, Fireworks AI, Invergent, PixiLab, Pulse, SemFence and Valendra. Affine and Phocinae still need evidence of organization type. [Mincofficial](https://mincoffical.codes/) describes the work of an individual developer. The [Minico models](https://minico.mincoffical.codes/) qualify for review independently.
+The [catalog counts](#catalog-counts-generated) show how many releases link to a reviewed lab. The regional review added 20 labs, including the National Bank of Kazakhstan’s AI center, ISSAI at Nazarbayev University, KSTU NLP in Kyrgyzstan, Tahrirchi in Uzbekistan and the National Library of Norway AI Lab. Metric AI Lab is based in Armenia and develops Uzbek retrieval models. VietAI describes its educational work in Vietnam without identifying a headquarters country. The December 29 batch added 15 labs, including Fastino Labs, TwelveLabs, the International Qazaq Language Society and KingdomAI. KingdomAI publishes its models under the Uzhi AI name. The fifth December 28 batch added 14 labs. Qdrant links its existing database system to the publisher of Polaris. Arkheon Technologies lists headquarters in Estonia and a research center in Türkiye. The fourth December 28 batch added nine labs, including syv.ai in Denmark, Blackfrost AI in the United States and XJTU Research Group in China. The fal lab awaits an eligible reviewed release. The third December 28 batch added 12 labs, including ByteAI in Saudi Arabia and TU Darmstadt’s UKP Lab in Germany. Kev 4B has an individual publisher. Kandinsky Lab still needs organizational evidence. The second December 28 batch added Deepgram, Fireworks AI, Invergent, PixiLab, Pulse, SemFence and Valendra. Affine and Phocinae still need evidence of organization type. [Mincofficial](https://mincoffical.codes/) describes the work of an individual developer. The [Minico models](https://minico.mincoffical.codes/) qualify for review independently.
 
 [ADR 041](adr/041-labs-are-unscored-records-of-who-develops-the-catalogs-models.md) admits a lab through a reviewed model release. Other paths include a published [frontier announcement](adr/044-a-lab-may-be-recorded-on-its-own-published-statement-of-frontier-intent.md) such as Safe Superintelligence’s, a [reviewed system](adr/048-a-research-group-may-be-admitted-on-a-system-it-developed.md) such as Stanford NLP’s DSPy, or a [reviewed robot](adr/053-a-robots-maker-joins-labs-on-the-robot-it-makes.md) such as one made by Boston Dynamics. Validation checks the evidence for the selected path.
 

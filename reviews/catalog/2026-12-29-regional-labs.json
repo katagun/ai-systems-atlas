@@ -1,0 +1,316 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-ai4bharat-brailleqwen-2b",
+      "sha256": "43933ec63341ac64445dc2a272c3b7d0ff0f088777163f67625e27c446fa41aa",
+      "challenge": "Is this a prompt or a collection of synthetic training examples without a separately trained release?",
+      "outcome": "The October 26 checkpoint and training description establish full fine-tuning. I checked the source grant, the separate weight declaration and the caveat that evaluation examples informed the synthetic data design. I excluded the training tools from the checkpoint."
+    },
+    {
+      "record": "models:model-ai4bharat-indicbart",
+      "sha256": "8e049b2b874975ad38c45fcbde49322559b82783a43ff8024d1d80ecfc561928",
+      "challenge": "Is this a republished mBART checkpoint requiring the license of an existing set of mBART weights?",
+      "outcome": "The lab documents its own pretraining on IndicCorp with a shared Devanagari representation. The model uses the mBART architecture. I checked the MIT model statement and dated the combined tokenizer and model release to December 30."
+    },
+    {
+      "record": "models:model-awarri-yoruba-asr",
+      "sha256": "defdac1b3ca2d7303bb3ce1c6ec9f67149bf64e36c6164aa0ce0e75784706da9",
+      "challenge": "Is this an unrestricted Whisper mirror, or an endpoint for the N-ATLaS text model?",
+      "outcome": "The card names a Yoruba transcription fine-tune and a September version. Its full terms add attribution, user limits and restrictions despite references to permissive licenses. I distinguished the MIT grant on original Whisper weights from the Apache declaration on the cited Hub checkpoint."
+    },
+    {
+      "record": "models:model-classla-xlm-r-rogsent-ctx-si",
+      "sha256": "8941bddbfa1daba583038c937c7b3d86c7d91bd8cd8a37343a70276f46b85ca4",
+      "challenge": "Is the context window just an inference option on the isolated-turn model?",
+      "outcome": "The contextual version was trained with labeled prior turns and has separate weights. Its scalar sentiment score fits the judgment category. I traced ParlaSent through Parla to XLM-R Large. The Hub card was written by a third party, so I checked the original fairseq license and its explicit coverage of pretrained models."
+    },
+    {
+      "record": "models:model-csebuetnlp-banglat5",
+      "sha256": "ada5080f616c0269364031c0f26463f94397a646a4ba0076a7ee2ce7aa4cfd6d",
+      "challenge": "Does the noncommercial restriction apply only to the benchmark code, leaving the pretrained model without terms?",
+      "outcome": "The model card has its own CC BY-NC-SA 4.0 declaration. The group also names the base checkpoint and lists the fine-tuned variants separately. I used the 2022 model upload, ahead of conference acceptance."
+    },
+    {
+      "record": "models:model-ddcnb-iris-asr-0-8b",
+      "sha256": "ae4fda8cf6141d88e81b0a8971fa23ff936469256a4e12f34f197a24bde1bbe4",
+      "challenge": "Do the two transcript heads represent separate releases, and does the Apache declaration cover all upstream work?",
+      "outcome": "The card describes a single fully tuned encoder with two heads. The center published it on December 8. I retained the upstream MIT notice alongside the Iris declaration and verified the Docker image serves only the punctuated head. It uses the same weights."
+    },
+    {
+      "record": "models:model-ddcnb-iris-translate-31b",
+      "sha256": "3ad06e7d27642f680296cb72fc741a1b60fafb05d2bd4cc2391eb414d9fbc403",
+      "challenge": "Is this a full checkpoint like Turbo, and should Turbo’s additional use terms be copied across because both cards mention FineTranslations?",
+      "outcome": "The December 8 release pairs an adapter with a separately obtained 31B base. I checked the FineTranslations passage and the license sections on both cards. Only Turbo invokes the Gemma restrictions. I report the 31B publisher declaration and disclose the back-translation source without making a verified grant claim."
+    },
+    {
+      "record": "models:model-ddcnb-iris-translate-turbo-8b",
+      "sha256": "6711b88b8fbf3157bc8ed60e4ae06ec2ddd1825907b1b5ea98e7ca884bc181c2",
+      "challenge": "Is Turbo a smaller export of the 31B adapter covered exclusively by the Apache grant on Gemma 4?",
+      "outcome": "The center published a full 8B model on December 15 with a different base, training mix and request format. Its license section expressly invokes both Gemma documents. I checked those terms, kept Apache for the upstream base and left coverage of the gated files at declared."
+    },
+    {
+      "record": "models:model-ghananlpcommunity-ghana-speech-id",
+      "sha256": "f1afd877ec55580f11bef6b9a399ec95894290e7f020490a41d9f8b10bdcd3c9",
+      "challenge": "Does the speech label describe a new recognizer or a separate classifier, and did the first announcement include weights?",
+      "outcome": "The developer separates the transcript classifier from the mirrored Meta recognizer and supplies its Apache notice. The August 21 card had artifacts pending. History shows the head arriving August 24 and the alternate variant subsequently retired. I used the first weight release and the classifier’s text input. The project also documents abstention on an unusable transcript."
+    },
+    {
+      "record": "models:model-insait-institute-bggpt-4-g4-31b",
+      "sha256": "d89425448de3b3970e46839672cf4fc707f012c8d3440cdbdb420e94a4cfb2db",
+      "challenge": "Does the model support images through the public API, and is the assistant another chat release?",
+      "outcome": "Both hosted routes exclude images. The local instructions allow them and identify the assistant as a speculative decoder. I used the joint December 21 launch date and kept the release declaration separate from the linked base license."
+    },
+    {
+      "record": "models:model-insait-institute-bggpt-4-q3-8-27b",
+      "sha256": "3820daf986d001d5a0fda8ececa0580417a1412a215444484c91e74f41e40fa9",
+      "challenge": "Is the long-context route a separately trained model deserving its own record?",
+      "outcome": "The December 21 launch separates the Qwen and Gemma lines. The API specifies a longer serving window on the same Qwen model. I grouped the GGUF exports with the checkpoint and checked both license files."
+    },
+    {
+      "record": "models:model-issai-qwen3-5-4b-base-kazakh",
+      "sha256": "49090bc2e53db24cd61672411427eee776652aa098dc282068a259c5f9036f0b",
+      "challenge": "Is the 4B base a tokenizer patch or a second download of the multimodal model?",
+      "outcome": "The publisher describes an epoch of full-parameter training over 15.7 billion tokens with shared input and output embeddings. I verified both Apache files. The base example loads a causal text model. The vision components return in the chat release."
+    },
+    {
+      "record": "models:model-issai-qwen3-5-4b-kazakh",
+      "sha256": "2c0e992db8e85b9a36b0399a202bd20ae87f6ffd897d480fdfcaba1d091d998c",
+      "challenge": "Could the 4B chat and optimized-tokenizer downloads be one new release each in addition to the base?",
+      "outcome": "The 4B recipe changes the language weights and reconnects vision. Its base uses shared input and output embeddings. The tokenizer-only export has no independent training. I counted the base and the multimodal merge and checked the licenses on all four contributions."
+    },
+    {
+      "record": "models:model-issai-qwen3-5-9b-base-kazakh",
+      "sha256": "81328246adddac517e614cb9e0e2a5fdcbc36f0a9a7170cf400e0729d60106d3",
+      "challenge": "Is the 9B base a tokenizer patch or a second download of the multimodal model?",
+      "outcome": "The publisher describes an epoch of full-parameter training over 15.9 billion tokens with separate input and output matrices. I verified both Apache files. The base example loads a causal text model. The vision components return in the chat release."
+    },
+    {
+      "record": "models:model-issai-qwen3-5-9b-kazakh",
+      "sha256": "d870ed0ef459946609b1c2ee0695fee9bd48ab4a53b7e1a28f616e587df920f6",
+      "challenge": "Could the 9B chat and optimized-tokenizer downloads be one new release each in addition to the base?",
+      "outcome": "The 9B recipe changes the language weights and reconnects vision. Its base uses separate input and output matrices. The tokenizer-only export has no independent training. I counted the base and the multimodal merge and checked the licenses on all four contributions."
+    },
+    {
+      "record": "models:model-kstunlp-kstu-asr",
+      "sha256": "91cd62c89bee4478119dd2f87e3de01dc4847aa7946c0555a0b417eaf55c76e4",
+      "challenge": "Does switching MMS to Kyrgyz already produce this checkpoint, and does a single Creative Commons notice cover the whole release?",
+      "outcome": "KSTU documents a full training run on Kyrgyz data and a December 9 release. The upstream model carries a noncommercial declaration. The KSTU file adds share-alike and an explicit responsible-use section. I included all three scopes."
+    },
+    {
+      "record": "models:model-kstunlp-qwen3-5-4b-decision",
+      "sha256": "44792741eb7b67707c6459bf32c6a2c56f7d6a3ceaeeaf8877da8ed8a99d84fe",
+      "challenge": "Is this just a Kev evaluation script or an intermediate snapshot of Qwen3.5?",
+      "outcome": "The artifacts include a separately trained pointer head and adapter with 33.8 million trainable parameters. The card distinguishes the final checkpoint from recovery files. I used the December 9 public release commit and checked the four component notices."
+    },
+    {
+      "record": "models:model-kyrgyz-ai-akylai-stt-small",
+      "sha256": "7046d45c4b87ddaefe1e3e986b6080a69c0eebb450b5c02f52f0749bd2c5cf88",
+      "challenge": "Do The Cramer Project, the institute and Ramput Labs each publish a separate trained model?",
+      "outcome": "The institute identifies The Cramer Project as its own team. The training card retains that earlier path. Ramput credits the same weights and documents packaging work. I counted the original May 2024 release once and left the current voice product outside its access claim."
+    },
+    {
+      "record": "models:model-lelapa-inkubalm-0-4b",
+      "sha256": "5aaf8c09a4db40239ac8d920baeab346f80955622346f5d83871ff658a268fe5",
+      "challenge": "Does the architecture reference indicate a Llama checkpoint or a hosted Vulavula model?",
+      "outcome": "The team describes fresh pretraining and identifies its own weights. Its August paper introduces the model before the October recap. I used the month of that introduction, checked the access gate and found only a publisher declaration for the grant."
+    },
+    {
+      "record": "models:model-metric-ai-ute-1",
+      "sha256": "09073f7cd5471c4940ef1fc85baa27b5661eb32fc24a056b85d20d3abfa9df14",
+      "challenge": "Does the Uzbek application belong to a local client, or does the lab publish a distinct retriever?",
+      "outcome": "The December 3 release provides model weights and names the Snowflake foundation. Metric describes its client project and identifies its own fine-tuning. I traced the additional MIT component in the Snowflake card."
+    },
+    {
+      "record": "models:model-nbailab-borealis-open-270m",
+      "sha256": "3043d38202b6740a568ebad50cd04566f25f1df9ffdd50195d898916f6f7accf",
+      "challenge": "Does the library’s additional license for newspaper material also govern this 270M release?",
+      "outcome": "The May 26 release announcement and checkpoint training section identify aurora-sft-open, which omits those tasks. The license section directs readers to the Gemma terms. The card discusses a regulatory training-compute criterion without assigning a frontier risk tier."
+    },
+    {
+      "record": "models:model-nlpc-uom-sinbert-large",
+      "sha256": "3be0579e0623c353769a361156a410a65b58ca9fa8647130a942ffe07d7828e1",
+      "challenge": "Is the large release only a classifier from the Sinhala paper or a second copy of the other checkpoint?",
+      "outcome": "The configuration specifies a masked language head and twelve encoder layers. I checked both configurations and their distinct PyTorch uploads. The centre supplied the weights on February 18 and added tokenizer merges on February 28. The card declares MIT."
+    },
+    {
+      "record": "models:model-nlpc-uom-sinbert-small",
+      "sha256": "cbcd2430cc812fcf671a4b0c7e9ff64cfaa640570c04fb3b4646aeaff2be0891",
+      "challenge": "Is the small release only a classifier from the Sinhala paper or a second copy of the other checkpoint?",
+      "outcome": "The configuration specifies a masked language head and six encoder layers. I checked both configurations and their distinct PyTorch uploads. The centre supplied the weights on February 18 and added tokenizer merges on February 28. The card declares MIT."
+    },
+    {
+      "record": "models:model-sunbird-sunflower-qwen3-5-9b",
+      "sha256": "a8092cc738426d00d9eb2e0a4ede3f6c750fc2ea927c39255d1757e6931056c1",
+      "challenge": "Is the 9B name a fallback setting on the 27B endpoint or a quantization?",
+      "outcome": "The 9B has separate Qwen3.5 weights and a smaller GPU target. The API also selects it directly. The December card restores thinking support and retains the September preview as a revision. The card links GGUF builds of these weights and specifies text inference. I checked the base grant separately from the declared adaptation license."
+    },
+    {
+      "record": "models:model-sunbird-sunflower-qwen3-8-27b",
+      "sha256": "f44cce48eadf3507efd1be89e5c7916a4cc7668d653bcf1b4b29ff4f0cae6a7d",
+      "challenge": "Do the September weights and the translation API default warrant separate 27B records?",
+      "outcome": "The December card explicitly replaces September and reports a change in tool use. The alias can route to 9B, so I retained one 27B release and documented the fallback. The card links GGUF builds of these weights and specifies text inference. I checked the base grant separately from the declared adaptation license."
+    },
+    {
+      "record": "models:model-tahrirchi-tahrirchi-bert-base",
+      "sha256": "e9b148735d5b0d97266b11003caa8db027fc4858594e160f68514b48ad60e1cd",
+      "challenge": "Is base a second file format for the other TahrirchiBERT release or only a downstream grammar tool?",
+      "outcome": "The model table identifies a separate 110M parameter encoder trained by masked language modeling. Its October 26 upload includes the trained weights. I kept the spelling tool and translation service outside the model boundary and recorded the license as declared."
+    },
+    {
+      "record": "models:model-tahrirchi-tahrirchi-bert-small",
+      "sha256": "f02d2a50d646949242077ffa8e36e45224ee03af8b61856ab0e03c3b7db7357f",
+      "challenge": "Is small a second file format for the other TahrirchiBERT release or only a downstream grammar tool?",
+      "outcome": "The model table identifies a separate 67M parameter encoder trained by masked language modeling. Its October 26 upload includes the trained weights. I kept the spelling tool and translation service outside the model boundary and recorded the license as declared."
+    },
+    {
+      "record": "models:model-tartunlp-llama-3-1-estllm-70b-instruct-1126",
+      "sha256": "adfd9068e4c6ca2819efb6873ffcae094d4bd77c63dd51985d54cb2bf7d6c908",
+      "challenge": "Does 1126 name another upload of the August base weights or a November release date?",
+      "outcome": "The repository records the instruction weights on December 1. The card separates supervised training and preference optimization from the August pretraining and credits both research groups. Both repositories include the same two Llama terms."
+    },
+    {
+      "record": "models:model-turkunlp-finnish-modernbert-base-edu",
+      "sha256": "24d0943f2986e9e80703ffac63d215526ff86628d07d1bef031df8c8d0326a61",
+      "challenge": "Does the 2026 journal publication establish a new retrieval model under CC BY 4.0?",
+      "outcome": "The October 2025 history shows the base-edu checkpoint. The December 2026 edit updates evaluation and citation. The model card specifies masked prediction and declares Apache 2.0. The article has separate terms and the retrieval experiments require further training."
+    },
+    {
+      "record": "models:model-typhoon-ai-typhoon-ocr2-0-8b",
+      "sha256": "7ef80e50f9129f99f6b8a4983e34e58f05ff851f38a4c94c032fefffb19bbc9e",
+      "challenge": "Is 0.8B just an export of the other parser, and do the extra terms cover only the API?",
+      "outcome": "The publisher lists separate supervised and reinforcement training for 0.8B starting from OvisOCR2. The ancestor notices cover both OvisOCR2 and Qwen3.5-0.8B. The November 9 launch names both sizes. The card expressly applies the terms to model use. I checked the download and third-party clauses and withheld serving credit because the shared route does not identify a size."
+    },
+    {
+      "record": "models:model-typhoon-ai-typhoon-ocr2-2b",
+      "sha256": "342df0e61753a0ada2df8ba4f43eac546f6a60115bc89b05d7ffab47b1df08f2",
+      "challenge": "Is 2B just an export of the other parser, and do the extra terms cover only the API?",
+      "outcome": "The full 2B checkpoint starts from Infinity-Parser2-Flash. The base publisher also declares Apache 2.0. The 0.8B sibling has a different ancestor and training history. The November 9 launch names both sizes. The card expressly applies the terms to model use. I checked the download and third-party clauses and withheld serving credit because the shared route does not identify a size."
+    },
+    {
+      "record": "models:model-vietai-vit5-base",
+      "sha256": "a96191024791be59cf1fa8f00c72041acce841c60538eb22c91fb2fb08068c6a",
+      "challenge": "Could the public Base checkpoint simply be the news summarization model shown on the project page?",
+      "outcome": "The project table distinguishes pretrained Base from Large and the fine-tuned releases. The Vietnamese vocabulary and training report establish a separately trained model. I used the February 16 publisher release, ahead of the March 14 Hub copies."
+    },
+    {
+      "record": "labs:lab-ai4bharat",
+      "sha256": "8cabb544d669258cf8439028ae0805d7879c1755c88fddb2b52b74d54b66dfe8",
+      "challenge": "Could AI4Bharat be a project index for models developed entirely by other institutions?",
+      "outcome": "The lab identifies IIT Madras as its host and describes its own model development. The official repository profile places it in India. The lab lists IndicBART and publishes the fully adapted Braille checkpoint."
+    },
+    {
+      "record": "labs:lab-awarri",
+      "sha256": "6cd08e756f1774c768cdee75d8937117196f3fe620bbfff695b6ad7601ed718c",
+      "challenge": "Should the federal account hosting the checkpoint be credited as Awarri’s publishing organization?",
+      "outcome": "The release names Awarri as joint developer and technical custodian and distinguishes federal oversight. The company describes the Lagos lab itself. I omitted the government account from Awarri’s channels and recorded no parent."
+    },
+    {
+      "record": "labs:lab-buet-cse-nlp",
+      "sha256": "17a37c45fa0fd58ff3bb568adf165042708688c8274637a37a70b4882df48906",
+      "challenge": "Does the department simply list NLP as a research topic without an identifiable model team?",
+      "outcome": "The team announces BanglaT5 in its own release timeline. Its GitHub profile names the university and Bangladesh. The separate department page places the unit in Dhaka and the model account publishes the base checkpoint."
+    },
+    {
+      "record": "labs:lab-ghana-nlp",
+      "sha256": "9ddc1350b9d4a069b13b1ac08266760e12494ec1bd84598668bc150da6155aba",
+      "challenge": "Does Ghana refer only to the target languages, and did this group merely mirror Meta’s model?",
+      "outcome": "The group’s code organization explicitly lists Ghana and links its own website. Its model profile identifies a nonprofit. The project page attributes the new classifier to Ghana NLP and clearly separates the Meta front end."
+    },
+    {
+      "record": "labs:lab-insait",
+      "sha256": "c1076420cf3788c1f4201ccdeefd77b5141b9c6dfcbaa6688bec8535514be91f",
+      "challenge": "Does INSAIT serve unchanged checkpoints from other developers on behalf of the university?",
+      "outcome": "The release describes Bulgarian adaptation and new decoding components. The university affiliation page and service terms identify INSAIT’s role, and the institute lists its Sofia address."
+    },
+    {
+      "record": "labs:lab-issai",
+      "sha256": "789d4788ee7410d3de82a10cd36dc9a82ea0c206e589ecca97f307c75febd545",
+      "challenge": "Does the institute only benchmark Qwen releases, and does the GitHub account with the same spelling belong to it?",
+      "outcome": "The publisher documents its own Kazakh training runs. The university page and the model organization identify the same institute. IS2AI links back to the university domain. I excluded the unrelated similarly named GitHub account."
+    },
+    {
+      "record": "labs:lab-jsi-knowledge-technologies",
+      "sha256": "2e619da09fc2a17eaa87baac94f1b0f2483138b5d6454ba4cff20692a3a44294",
+      "challenge": "Should CLASSLA receive the developer credit because it hosts the model?",
+      "outcome": "The model names Ivan Porupski at the Jožef Stefan Institute. The department lists the researcher and its own language work. CLASSLA describes several operators, so I left its shared Hub namespace out of the department’s channels."
+    },
+    {
+      "record": "labs:lab-kstu-nlp",
+      "sha256": "4b22fee9e9825e48bc002e8ece85f949e4c7998c8f326e2ce184f0c655dec8a7",
+      "challenge": "Could the KSTU acronym and repository refer to a private publisher or another technical university?",
+      "outcome": "The ASR card and both license notices give Kyrgyz State Technical University by name. I matched the university profile and its Bishkek address. The group is separate from the Kyrgyz AI Research Institute."
+    },
+    {
+      "record": "labs:lab-kyrgyz-ai-research-institute",
+      "sha256": "0081b6e2ab131f69855c1d47c8fa348f9a319cedfe1d7bdfcf420af4fa0c1d13",
+      "challenge": "Should the assistant, its research team and its current commercial partner be counted as three model developers?",
+      "outcome": "The institute links the original team to its Bishkek research organization. It describes joint work on the assistant and separately credits its partner for Kani TTS. I limited the join to its own speech recognizer."
+    },
+    {
+      "record": "labs:lab-lelapa-ai",
+      "sha256": "79bf1745457e1d323427324cc734ae853aa339caf7ef82d10bbf6d81d8208cf1",
+      "challenge": "Does the company only operate transcription software built on third-party models?",
+      "outcome": "Lelapa’s research team claims the original pretraining of InkubaLM. Its privacy notice explicitly identifies Johannesburg as the company base, independently of the languages it serves."
+    },
+    {
+      "record": "labs:lab-metric-ai-lab",
+      "sha256": "6c40fefa4c453af8440e4664ec9a1bc22d59ddc2f00d4921abe30f630382d025",
+      "challenge": "Does the Uzbek retrieval project establish an organization in Uzbekistan?",
+      "outcome": "The publisher identifies its research lab in Yerevan and links to the same lab website. Its presentation of the Uzbek work as a client engagement supports Armenian headquarters."
+    },
+    {
+      "record": "labs:lab-nb-ai-lab",
+      "sha256": "18a0077996b53de39f6093193526510326a2b3c12c14c78defdf8c56bca52be6",
+      "challenge": "Is the library a data supplier for models developed elsewhere?",
+      "outcome": "The lab describes its own model training and the library names the instruction sets and fine-tuning procedure for Borealis. It signs the resulting checkpoints. The parent identifies its national mandate in Norway."
+    },
+    {
+      "record": "labs:lab-nbk-ai-center",
+      "sha256": "ad1fabd169d166dd2a25987dca3a37752a943d38b7903e390e22eade99b78346",
+      "challenge": "Could ddcnb be a third-party distributor of the bank’s language tools or a team working only on internal prototypes?",
+      "outcome": "The nonprofit profile names the National Bank of Kazakhstan as its parent. All three Iris cards credit NBK AI Center with training and the activity page confirms public releases. The code organization independently confirms the parent and country."
+    },
+    {
+      "record": "labs:lab-nlpc-uom",
+      "sha256": "2f1f0e3e7b53c58a10e432935c722aa2e4a8910460597bb825ca7c2a2edadc22",
+      "challenge": "Could a partner institution own SinBERT while the centre only hosts linguistic data?",
+      "outcome": "The university locates its centre in Katubedda and describes its Sinhala and Tamil research. The linked NLPC-UOM account publishes both weight sets and identifies itself as the centre. I kept the named collaborators outside the parent field."
+    },
+    {
+      "record": "labs:lab-sunbird-ai",
+      "sha256": "a2dce1c4893155ffb6cab2c91c046d8cfc16a937ac7e85298b2854040538cf6b",
+      "challenge": "Is Sunbird a commercial API operator based outside Uganda with no models of its own?",
+      "outcome": "The service terms name a registered nonprofit in Kampala. Its organization page and research launch establish its own training and separate model releases alongside the API."
+    },
+    {
+      "record": "labs:lab-tahrirchi",
+      "sha256": "2b78eafbff6428b3994f90c3aec4f638467af918ee9eb6c8ac087fbbb6cc4472",
+      "challenge": "Is Tilmoch the research organization or an unrelated service hosting the language models?",
+      "outcome": "The Tashkent company links Tilmoch as its own translator. Its research profile lists both encoders under Tahrirchi, and the code organization confirms the Uzbek language focus and country."
+    },
+    {
+      "record": "labs:lab-tartunlp",
+      "sha256": "6756cc08caaf0a668d11305f5efe21d745d8571dd5309de4b3e6b2d6b5daca2a",
+      "challenge": "Is TartuNLP just a publisher for Tallinn’s TalTechNLP team?",
+      "outcome": "The model credits both groups for development. TartuNLP’s code profile identifies the University of Tartu institute and its own site confirms the Tartu address. I retained the collaborator in the organization note."
+    },
+    {
+      "record": "labs:lab-turkunlp",
+      "sha256": "3fc8ce18d9a2184d4473a70e89147671d7ec170cceb3ef5e644342631c7a0050",
+      "challenge": "Does the supercomputer operator own the research group that developed Finnish ModernBERT?",
+      "outcome": "The university names TurkuNLP as its research group, the group links its model and code repositories and the model acknowledges CSC for compute. The GitHub organization confirms Turku, Finland."
+    },
+    {
+      "record": "labs:lab-typhoon",
+      "sha256": "7f79d0cf840ba0cfc9ff189529ad670aa7a48d9db55db28299c1e466e26ed7dc",
+      "challenge": "Do the distinct SCB 10X and SCB DataX names require separate records for the OCR releases?",
+      "outcome": "The FAQ identifies SCB 10X. The current site and legal notice identify SCB DataX, whose Bangkok head office matches the contact page. Both OCR cards name Typhoon and its current terms. I retained one developer and did not infer a legal parent from an operator credit."
+    },
+    {
+      "record": "labs:lab-vietai",
+      "sha256": "bd66bcdbd87cfb9468cb28f2c26961386980009b733ef2485abc461e634699a5",
+      "challenge": "Is VietAI solely an education nonprofit, and does its focus on Vietnam establish its headquarters?",
+      "outcome": "VietAI Research describes training its own vocabulary and Vietnamese checkpoints. The project and model pages agree on the publisher. A mission to build a community in Vietnam leaves the seat of the organization unspecified."
+    }
+  ]
+}
