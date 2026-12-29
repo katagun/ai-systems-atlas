@@ -138,6 +138,74 @@ test("trait co-occurrence rows sum to each family's active systems", async ({ pa
   expect(errors).toEqual([]);
 });
 
+test("deployment flips axes on phones without changing links, shares or keyboard focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/?view=explore#deployment-title");
+  const grid = page.locator("#deployment-heatmap");
+  const counts = () => grid.locator("td").evaluateAll(items => items.map(cell =>
+    [cell.querySelector("a")?.href, cell.innerText]).sort());
+  await expect(grid).toBeVisible();
+  const desktop = await counts();
+  const families = await grid.locator("tbody tr").count();
+  const modes = await grid.locator("thead th").count() - 1;
+  const focused = grid.locator("a").nth(1);
+  await focused.focus();
+  const href = await focused.getAttribute("href");
+  await page.setViewportSize({ width: 320, height: 667 });
+  await expect(grid.locator("tbody tr")).toHaveCount(modes);
+  await expect(grid.locator("thead th")).toHaveCount(families + 1);
+  await expect(grid.locator("a:focus")).toHaveAttribute("href", href);
+  expect(await counts()).toEqual(desktop);
+  await expectCellsToFit(grid.locator("th, a"), 320);
+  const picker = page.locator(".deployment-picker");
+  await expect(picker).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await grid.evaluate(table => table.scrollIntoView({ block: "start", behavior: "instant" }));
+  const pickerBox = await picker.boundingBox();
+  const heading = await grid.locator("thead th").first().boundingBox();
+  expect(heading.y).toBeCloseTo(pickerBox.y + pickerBox.height, 0);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(grid.locator("tbody tr")).toHaveCount(families);
+  expect(await counts()).toEqual(desktop);
+});
+
+test("deployment picker reaches every table and a phone sheet restores the exact provider list after Back", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?view=explore#deployment-title");
+  const url = page.url();
+  const picker = page.locator("#deployment-jump");
+  const tables = page.locator("#system-deployment-content table");
+  await expect(picker).toBeVisible();
+  expect(await picker.locator("option").evaluateAll(options => options.map(option => option.value)))
+    .toEqual(await tables.evaluateAll(items => items.map(table => table.id)));
+  const id = "cooccur-provider-deployment-agent_system";
+  await picker.selectOption(id);
+  await expect(page.locator(`#${id}-caption`)).toBeInViewport({ ratio: 1 });
+  await expectCellsToFit(page.locator(".deployment-report > p"), 375);
+  await expect(page).toHaveURL(url);
+  const row = page.locator(`#${id} tbody tr`).filter({ hasText: "Multi-provider" });
+  const toggle = row.getByRole("button", { name: /Local CLI/ });
+  const expected = projects.filter(project => project.status === "active" && project.system_family === "agent_system"
+    && project.provider_relationship === "multi_provider" && project.deployment.includes("local_cli")).map(item => item.id).sort();
+  await toggle.click();
+  const sheet = page.locator("#deployment-sheet");
+  await expect(sheet).toHaveAccessibleName(/Agent systems.*Multi-provider.*Local CLI/);
+  const members = sheet.locator("li button");
+  expect(await members.evaluateAll(buttons => buttons.map(button => button.dataset.project).sort())).toEqual(expected);
+  await expectCellsToFit(members, 375);
+  expect((await members.first().boundingBox()).width).toBeGreaterThan(300);
+  await members.last().click();
+  await expect(recordView(page, "system")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(url);
+  await expect(members.last()).toBeFocused();
+  await expect(members.last()).toBeInViewport();
+  await page.keyboard.press("Escape");
+  await expect(sheet).not.toBeVisible();
+  await expect(toggle).toBeFocused();
+  await expect(picker).toHaveValue(id);
+});
+
 test("co-occurrence drill-downs reach exact systems and dialogs with Back restoring Explore", async ({ page }) => {
   await page.goto("/?view=explore");
   const link = page.locator("#cooccur-local-deployment-agent_system a").first();
@@ -158,7 +226,7 @@ test("co-occurrence drill-downs reach exact systems and dialogs with Back restor
   await toggle.focus();
   await page.keyboard.press("Enter");
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  const member = page.locator("#cooccur-provider-local-agent_system .access-combo-members").first().locator("button").first();
+  const member = page.locator("#deployment-members [data-project]").first();
   const name = await member.textContent();
   await member.click();
   await expect(recordView(page, "system")).toBeVisible();
@@ -166,6 +234,10 @@ test("co-occurrence drill-downs reach exact systems and dialogs with Back restor
   await page.goBack();
   await expect(recordView(page, "system")).not.toBeVisible();
   await expect(page.locator("#explore")).toBeVisible();
+  await expect(member).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => document.fonts.ready);
   const tables = page.locator("#system-deployment-content .deployment-table");
@@ -375,7 +447,10 @@ for (const theme of ["light", "dark"]) {
         await expect.poll(() => scroll.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
       }
     }
-    for (const table of ["#deployment-heatmap", "#local-license-table"]) {
+    await expect(page.locator("#deployment-heatmap")).toBeVisible();
+    expect(await page.locator("#deployment-heatmap").evaluate(table => table.scrollWidth <= table.parentElement.clientWidth)).toBe(true);
+    await expect(page.locator("#deployment-heatmap").locator("..")).not.toHaveAttribute("tabindex", "0");
+    for (const table of ["#cooccur-provider-deployment-agent_system", "#local-license-table"]) {
       const scroll = page.locator(table).locator("..");
       await scroll.focus();
       await page.keyboard.press("ArrowRight");

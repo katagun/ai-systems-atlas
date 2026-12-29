@@ -2,6 +2,7 @@ const { test, expect } = require("@playwright/test");
 const { decodeModelPayload } = require("../../web/app-core.js");
 const catalogCounts = require("./helpers/catalog-counts");
 const { collectionEntry, entryCount, openCollection, viewTab } = require("./helpers/landing");
+const { hold } = require("./helpers/requests");
 const { clearFilters, recordView, search, setFilter } = require("./helpers/results");
 
 const QWEN = "model-alibaba-qwen2-5-coder-0-5b";
@@ -93,6 +94,90 @@ test("a model card keeps the release date, classification and actions visible wh
   await expect(recordView(page, "model")).toContainText(record.description);
 });
 
+test("the model overview pairs the score breakdown with strengths and tradeoffs above the fold", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(`/?record=model:${QWEN}`);
+  const dialog = recordView(page, "model");
+  const record = require("../../web/models.json").models.find(model => model.id === QWEN);
+  const profile = require("../../web/taxonomy.json").model_score_profile;
+  const summary = dialog.locator(".model-summary");
+  await expect(summary).toContainText("Access and deployability");
+  await expect(summary).toContainText(`${record.score.overall} / 10`);
+  const bars = dialog.locator(".score-table span");
+  await expect(bars).toHaveCount(profile.dimensions.length);
+  expect(await bars.evaluateAll(nodes => nodes.map(node => node.style.getPropertyValue("--score").trim())))
+    .toEqual(profile.dimensions.map(d => `${record.score[d.id] * 10}%`));
+  await page.evaluate(() => document.fonts.ready);
+  await expect(dialog.locator(".model-jumps")).toBeHidden();
+  await expect(bars.last()).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole("heading", { name: "Tradeoffs" })).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole("link", { name: "immutable blob ↗" })).toBeInViewport({ ratio: 1 });
+  const method = dialog.locator(".model-method");
+  await expect(method.locator("p").first()).toBeHidden();
+  await method.locator("summary").press("Enter");
+  await expect(method.locator("p").last()).toBeVisible();
+  await expect(method).toContainText(record.license_note);
+});
+
+test("more evidence expands beside the score without pushing the breakdown down", async ({ page }) => {
+  const record = require("../../web/models.json").models.find(row => row.license_evidence.length > 3);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(`/?record=model:${record.id}`);
+  const dialog = recordView(page, "model");
+  const terms = dialog.locator(".detail-terms");
+  await expect(terms.locator(".license-badge")).toHaveText(record.licenses);
+  await expect(terms.locator(".model-evidence a").first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const score = dialog.locator(".score-table");
+  const top = await score.evaluate(table => table.offsetTop);
+  await terms.locator("summary").first().click();
+  const links = await terms.getByRole("link").evaluateAll(nodes => nodes.map(node => node.href));
+  for (const item of record.license_evidence) {
+    expect(links).toContain(item.url);
+    if (item.immutable_url) expect(links).toContain(item.immutable_url);
+  }
+  expect(await score.evaluate(table => table.offsetTop)).toBe(top);
+  await page.setViewportSize({ width: 320, height: 667 });
+  expect(await dialog.locator(".dialog-body").evaluate(body => body.scrollWidth - body.clientWidth)).toBe(0);
+});
+
+test("phone model shortcuts and section menu move focus within the same record", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto(`/?record=model:${QWEN}`);
+  const dialog = recordView(page, "model");
+  await expect(dialog.getByRole("link", { name: "immutable blob ↗" })).toBeInViewport({ ratio: 1 });
+  const address = page.url();
+  const jumps = dialog.getByRole("navigation", { name: "Model review" });
+  await page.setViewportSize({ width: 320, height: 667 });
+  expect(await dialog.locator(".dialog-body").evaluate(body => body.scrollWidth - body.clientWidth)).toBe(0);
+  for (const label of ["Score breakdown", "Strengths", "Tradeoffs"]) {
+    const heading = label === "Score breakdown" ? "Model access and deployability score" : label;
+    await jumps.getByRole("button", { name: label }).press("Enter");
+    const target = dialog.getByRole("heading", { name: heading });
+    await expect(target).toBeFocused();
+    await expect(target).toBeInViewport({ ratio: 1 });
+  }
+  await dialog.locator("#record-sections summary").click();
+  await dialog.locator("#record-sections").getByRole("button", { name: "Licenses and terms" }).click();
+  await expect(dialog.getByRole("heading", { name: "Licenses and terms" })).toBeFocused();
+  expect(page.url()).toBe(address);
+});
+
+test("model license rationale stays open and focused when evidence arrives", async ({ page }) => {
+  const release = await hold(page, `**/app/detail/model/${QWEN}.json*`);
+  await page.goto(`/?record=model:${QWEN}`);
+  const dialog = recordView(page, "model");
+  const method = dialog.locator(".model-method");
+  await method.locator("summary").press("Enter");
+  await expect(method.locator("p").last()).toHaveText("—");
+  await expect(dialog.locator(".score-table span")).toHaveCount(0);
+  release();
+  await expect(dialog.getByRole("link", { name: "immutable blob ↗" })).toBeVisible();
+  await expect(method.locator("summary")).toBeFocused();
+  await expect(method.locator("p").last()).toBeVisible();
+  await expect(method.locator("p").last()).not.toHaveText("—");
+});
+
 test("reviewed model licensing distinguishes a declaration and a pinned license file", async ({ page }) => {
   const xiaomi = "model-xiaomi-mimo-v2-6-flash";
   const qwen = "model-alibaba-qwen3-embedding-8b";
@@ -134,6 +219,7 @@ test("an imported models.dev record is unscored and opens attributed source deta
   const dialog = recordView(page, "model");
   await expect(dialog.locator("h1")).toHaveText("Sarvam 105B");
   await expect(dialog).toContainText("models.dev source record · Not Atlas reviewed");
+  await expect(dialog.locator(".model-summary, .model-jumps, .score-table, .model-method")).toHaveCount(0);
   await expect(dialog).toContainText("Atlas has not reviewed its identity boundary");
   await expect(dialog.getByRole("link", { name: "Open commit-pinned source record ↗" })).toBeVisible();
   await expect(dialog.locator(".record-link-row")).toHaveCount(0);

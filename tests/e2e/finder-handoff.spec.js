@@ -164,7 +164,7 @@ test("the task leads a single ranking row and the shortlist opens with room for 
     await page.evaluate(() => document.fonts.ready);
     const heading = await settle(page, ".finder-result-heading");
     const row = await page.locator(".finder-priorities").boundingBox();
-    const first = await page.locator(".finder-result").first().boundingBox();
+    const first = await page.locator(width > 767 ? ".finder-result" : ".finder-pick").first().boundingBox();
     expect(heading.top).toBeGreaterThanOrEqual(heading.headerBottom - 1);
     expect(heading.bottom).toBeLessThanOrEqual(row.y);
     expect(row.height).toBeLessThanOrEqual(60);
@@ -177,8 +177,71 @@ test("the task leads a single ranking row and the shortlist opens with room for 
     } else {
       await expect(page.getByRole("combobox", { name: "Rank by" })).toBeVisible();
       await expect(page.locator(".finder-radios")).toBeHidden();
+      const picks = page.locator(".finder-pick");
+      await expect(picks).toHaveCount(3);
+      const last = await picks.last().boundingBox();
+      expect(last.y + last.height).toBeLessThan((await page.locator("#mobile-nav").boundingBox()).y);
+      await expect(picks.locator("strong")).toHaveText(await page.locator(".finder-result h3").allTextContents());
+      await expect(picks.locator("small")).toHaveText(await page.locator(".finder-result .source-badge").allTextContents());
+      await expect(picks.locator(".finder-score")).toHaveText(await page.locator(".finder-result-top .finder-score small + span").allTextContents());
     }
   }
+});
+
+test("a phone match shows its own evidence, opens the record and survives Back without losing the ranking", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/?view=finder&job=coding");
+  const picks = page.locator(".finder-pick");
+  const panel = page.locator(".finder-result:visible");
+  await expect(picks.first()).toHaveAttribute("aria-pressed", "true");
+  const url = page.url();
+  for (const pick of await picks.all()) {
+    await pick.press("Enter");
+    await expect(pick).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.locator("h3")).toHaveText(await pick.locator("strong").textContent());
+    await expect(panel.locator(".finder-tradeoff")).toBeVisible();
+    await expect(panel.locator(".license-row")).toBeVisible();
+    expect(page.url()).toBe(url);
+  }
+  const name = await panel.locator("h3").textContent();
+  await panel.locator(".card-open").click();
+  await expect(recordView(page, "system").locator("h1")).toHaveText(name);
+  await page.goBack();
+  await expect(recordView(page, "system")).toBeHidden();
+  await expect(panel.locator("h3")).toHaveText(name);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(panel).toHaveCount(3);
+  await expect(picks.first()).toBeHidden();
+});
+
+test("Compare all shares only the ranked choices and keeps the previous catalog selection", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/?collection=systems&family=agent_system");
+  await page.locator('#project-grid [data-compare-id="aider"]').click();
+  await openView(page, "finder");
+  await shortlist(page, "serve_workload");
+  const records = page.locator(".finder-result h3");
+  const names = await records.allTextContents();
+  const ids = await page.locator("[data-finder-runtime]").evaluateAll(buttons => buttons.map(button => button.dataset.finderRuntime));
+  const url = page.url();
+  const compare = page.getByRole("button", { name: "Compare all 3" });
+  await compare.click();
+  const choices = page.locator(".comparison-table thead th strong");
+  await expect(choices).toHaveCount(3);
+  await expect(page.locator(".comparison-heading")).toContainText("hardware you operate");
+  await page.locator("#comparison-copy-link").click();
+  await expect(page.locator("#comparison-copy-status")).toHaveText("Comparison link copied.");
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(link).searchParams.get("compare")).toBe("runtime:" + ids.join(","));
+  await page.keyboard.press("Escape");
+  await expect(compare).toBeFocused();
+  expect(page.url()).toBe(url);
+  await openView(page, "directory");
+  await expect(page.locator('#comparison-tray-items [data-unselect="aider"]')).toBeVisible();
+  await page.goto(link);
+  await expect(page.locator("#comparison-dialog")).toBeVisible();
+  await expect(choices).toHaveCount(names.length);
+  for (const [index, name] of names.entries()) await expect(choices.nth(index)).toContainText(name);
 });
 
 test("mobile ranking supports keyboard focus, history and widening to desktop", async ({ page }) => {
