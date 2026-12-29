@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { decodeModelPayload, labRelations } = require("../../web/app-core.js");
 const { openView } = require("./helpers/landing");
+const { hold } = require("./helpers/requests");
 const { expectFilter, recordHeading, recordView } = require("./helpers/results");
 const { models } = require("../../directory/models.json");
 const { projects } = require("../../directory/projects.json");
@@ -236,6 +237,42 @@ test("Explore follows shared fragments below sticky topics and sorts lab counts 
   expect((await table.locator("thead th").first().boundingBox()).y).toBeCloseTo(edge, 0);
   expect((await topics.boundingBox()).y).toBeCloseTo(nav.y, 0);
 });
+
+for (const [width, height] of [[1440, 900], [375, 667]]) {
+  test(`reloading Lab relationships keeps the heading and sort below the sticky topics at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/?view=explore#lab-relationships-title");
+    const title = page.locator("#lab-relationships-title");
+    await expect(title).toBeInViewport();
+    const address = page.url();
+
+    // Hold the report's medium weight only. The header must load for native
+    // scroll restoration to start before the report fonts finish loading.
+    const release = await hold(page, "**/fonts/ibm-plex-sans-latin-500-*.woff2*");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await title.waitFor();
+    const fontStatus = await page.evaluate(async () => {
+      for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+      return document.fonts.status;
+    });
+    release();
+    expect(fontStatus).toBe("loading");
+
+    // An instant jump can look correct for one frame before the browser moves again.
+    const gaps = await page.evaluate(async () => {
+      await document.fonts.ready;
+      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
+      const edge = document.querySelector(".explore-sections").getBoundingClientRect().bottom;
+      return ["#lab-relationships-title", "#lab-release-order"].map(selector =>
+        document.querySelector(selector).getBoundingClientRect().top - edge);
+    });
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(-1);
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#lab-release-order")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#explore-topics [aria-current]")).toHaveText("Lab relationships");
+    expect(page.url()).toBe(address);
+  });
+}
 
 test("phone Explore fits the access routes and the topic picker navigates the same fragments", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
