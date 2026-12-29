@@ -2941,10 +2941,15 @@ function restoreExploreFragment() {
   const hash = location.hash;
   const target = document.getElementById(hash.slice(1));
   if (!target || !$("#explore").contains(target)) return false;
+  const isCurrent = () => location.hash === hash && $("#explore").classList.contains("is-active");
   document.fonts.ready.then(() => {
-    if (location.hash === hash && $("#explore").classList.contains("is-active")) {
-      target.scrollIntoView({ block: "start", behavior: "instant" });
-    }
+    if (!isCurrent()) return;
+    // Cancel the browser's animated reload scroll. Its last frame can move
+    // the page after an instant jump, so align the fragment on the next frame.
+    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    requestAnimationFrame(() => {
+      if (isCurrent()) target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   });
   return true;
 }
