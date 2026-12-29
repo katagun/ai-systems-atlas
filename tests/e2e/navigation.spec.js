@@ -52,6 +52,37 @@ test("choosing a view writes a shareable URL and reloading restores it", async (
   await expect(page.locator("#directory")).not.toHaveClass(/is-active/);
 });
 
+test("download formats share one address and preserve file links and field disclosures on resize", async ({ page }) => {
+  const { tables } = require("../../web/analysis/manifest.json");
+  await page.setViewportSize({ width: 320, height: 667 });
+  await page.goto("/?view=api");
+  const csv = page.locator("#csv-files");
+  const json = page.locator("#json-files");
+  const formats = page.locator(".download-formats");
+  await expect(csv.locator(".export-link").first()).toBeInViewport({ ratio: 1 });
+  const links = await csv.locator(".export-link").evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
+  expect(links.sort()).toEqual(Object.keys(tables).map(key => `analysis/${key}.csv`).sort());
+  await expect(csv.locator(".export-manifest")).toHaveAttribute("href", "analysis/manifest.json");
+  await expect(json).toBeHidden();
+  await formats.locator('[aria-controls="json-files"]').press("Enter");
+  await expect(csv).toBeHidden();
+  await expect(json.locator(".endpoint-link").first()).toBeInViewport({ ratio: 1 });
+  const endpoint = json.locator(".endpoint").first();
+  await endpoint.locator("summary").press("Enter");
+  await expect(endpoint.locator(".endpoint-shape")).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(formats).toBeHidden();
+  await expect(csv).toBeVisible();
+  await expect(json).toBeVisible();
+  expect((await csv.boundingBox()).y).toBe((await json.boundingBox()).y);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(endpoint.locator(".endpoint-shape")).toBeVisible();
+  await page.locator("#reuse-jump").click();
+  await expect(page.locator("#api-reuse")).toBeFocused();
+  await expect(page.locator("#api-reuse")).toBeInViewport({ ratio: 1 });
+  await expect(page).toHaveURL("/?view=api");
+});
+
 test("returning to the directory drops the view parameter", async ({ page }) => {
   await page.goto("/?view=taxonomy");
   await expect(page.locator("#taxonomy")).toHaveClass(/is-active/);

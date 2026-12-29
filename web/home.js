@@ -503,10 +503,12 @@ window.AtlasHome = (() => {
     $("#element-family-tabs").innerHTML = tabGroups.map(group => `<button type="button" data-element-family-tab="${escapeHTML(group.id)}" aria-pressed="false" aria-controls="element-group-${escapeHTML(group.id)}">${escapeHTML(group.short)} <small>${group.count}</small></button>`).join("");
     $("#element-groups").innerHTML = elementGroups.map(group => `<section class="element-group" id="element-group-${escapeHTML(group.id)}" data-element-family="${escapeHTML(group.id)}" aria-labelledby="element-family-${escapeHTML(group.id)}">
       <h3 class="visually-hidden" id="element-family-${escapeHTML(group.id)}">${escapeHTML(group.name)}</h3>
-      <div class="element-tiles">${group.roles.map(roleTile).join("")}</div>
-      <p class="element-note">Marks identify the labs behind each role.
+      <div class="element-overview">
+        <span>${group.roles.length} ${group.roles.length === 1 ? "role" : "roles"}</span>
         <button type="button" data-open-collection="systems" data-facet-key="family" data-facet-value="${escapeHTML(group.id)}">All ${group.count} ${escapeHTML(group.name.toLowerCase())} →</button>
-      </p></section>`).join("");
+      </div>
+      <div class="element-tiles">${group.roles.map(roleTile).join("")}</div>
+      <p class="element-note">Marks identify the labs behind each role.</p></section>`).join("");
 
     syncFamily();
     $("#collection-tiles").innerHTML = data.tiles.filter(entry => entry.id !== "all").map(entry => {

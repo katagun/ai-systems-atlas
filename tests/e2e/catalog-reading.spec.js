@@ -2,6 +2,42 @@ const { test, expect } = require("@playwright/test");
 const { search, searchBox } = require("./helpers/results");
 const { hold } = require("./helpers/requests");
 
+test("mixed results keep terms, the full review and score rules accessible in place", async ({ page }) => {
+  const record = require("../../web/app/systems.json").systems.find(item => item.id === "claude");
+  await page.goto("/?collection=all&q=claude");
+  const grid = page.locator("#all-directory-grid");
+  const card = grid.locator('article:has([data-project="claude"])');
+  const help = page.locator("#scope-info");
+  const note = page.locator('[data-scope-note="all"]');
+  await expect(card.locator(".source-badge")).toBeVisible();
+  await expect(grid.locator(".score-ring, .compare-toggle")).toHaveCount(0);
+  const address = page.url();
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 667 });
+    await expect(help).toHaveAccessibleName(/Why no scores/);
+    await expect(note).toBeHidden();
+    await help.press("Enter");
+    await expect(note).toBeVisible();
+    await expect(note).toContainText("Scores stay hidden here");
+    await help.press("Enter");
+    const terms = card.locator(".card-terms summary");
+    await expect(card.locator(".license-badge")).toBeHidden();
+    await terms.press("Enter");
+    await expect(card.locator(".license-badge")).toHaveText(record.licenses);
+    await expect(card.locator(".license-badge").first()).toBeVisible();
+    await terms.press("Enter");
+    const review = card.locator(".card-review summary");
+    await review.press("Enter");
+    const fullText = await card.locator(":scope > p, .card-review p").allTextContents();
+    expect(fullText.join(" ")).toBe(record.description);
+    await review.press("Enter");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    await expect(page).toHaveURL(address);
+  }
+  await card.locator(".card-open").click();
+  await expect(page.locator("#record-dialog")).toBeVisible();
+});
+
 test("a selected role leaves room for the first row of card actions and expandable evidence", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/?collection=systems&family=agent_system&role=coding_agent");

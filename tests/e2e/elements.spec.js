@@ -46,6 +46,28 @@ test("a role opens its systems as a name-sorted list and loads no detail until a
   await expect.poll(() => details.length).toBe(1);
 });
 
+test("the family total above the roles opens all systems for the selected family", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#stage-elements-tab").click();
+  const tab = page.locator('[data-element-family-tab="memory_system"]');
+  await tab.press("Enter");
+  const group = page.locator("#element-group-memory_system");
+  const overview = group.locator(".element-overview");
+  const count = active.filter(item => item.system_family === "memory_system").length;
+  await expect(tab.locator("small")).toHaveText(String(count));
+  await expect(overview.locator("button")).toContainText(`All ${count}`);
+  await expect(overview.locator("span")).toHaveText(`${await group.locator("[data-element]").count()} roles`);
+  for (const width of [1280, 375, 320]) {
+    await page.setViewportSize({ width, height: 667 });
+    const button = await overview.locator("button").boundingBox();
+    expect(button.y + button.height).toBeLessThanOrEqual((await group.locator(".element-tiles").boundingBox()).y);
+    expect(await tab.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  }
+  await overview.locator("button").press("Enter");
+  await expectFilter(page, "systems", "family", "memory_system");
+  await expect(page).not.toHaveURL(/role=/);
+});
+
 test("an old element URL opens that role's list, and a valid record opens the dialog", async ({ page }) => {
   const chosen = coding[1];
   await page.goto(`/?element=coding_agent&elementRecord=${chosen.id}`);

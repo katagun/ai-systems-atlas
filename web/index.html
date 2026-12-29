@@ -317,16 +317,34 @@
           <p><a href="local-runtimes.json">Reviewed runtime data (JSON)</a></p>
         </section>
         <section id="system-deployment" class="runtime-features" aria-labelledby="deployment-title">
-          <div class="explore-section-heading">
-            <p class="eyebrow">Explore the data · Systems</p>
+          <div class="explore-section-heading deployment-heading">
             <h2 id="deployment-title" tabindex="-1">Where can you run a system?</h2>
-            <p>Compare deployment options by family, then see how deployment, local-first storage, licensing, and provider relationships overlap. Select a linked count or expand a list to inspect its systems.</p>
-            <p id="deployment-data-note" class="explore-data-note"></p>
+            <details>
+              <summary><span id="deployment-total"></span><span>About counts</span></summary>
+              <p>Compare deployment options by family, then see how deployment, local-first storage, licensing, and provider relationships overlap. Select a count to inspect its systems.</p>
+              <p id="deployment-data-note" class="explore-data-note"></p>
+            </details>
           </div>
+          <label class="deployment-picker" hidden>
+            <span id="deployment-index">Table <span></span></span>
+            <select id="deployment-jump" aria-label="Jump to system deployment table"></select>
+          </label>
           <div id="system-deployment-content"></div>
+          <dialog id="deployment-sheet" aria-labelledby="deployment-selection deployment-members-title">
+            <section id="deployment-members" aria-labelledby="deployment-selection deployment-members-title">
+              <div class="sheet-heading">
+                <div>
+                  <p id="deployment-selection" class="eyebrow"></p>
+                  <h3 id="deployment-members-title"></h3>
+                </div>
+                <button type="button" class="link-button" aria-label="Close system list">Close <span aria-hidden="true">×</span></button>
+              </div>
+              <ul></ul>
+            </section>
+          </dialog>
           <details class="deployment-method">
             <summary>How to read these tables</summary>
-            <p>Only active systems count. Deployment by family and local-first by license classification use each row’s total. The trait tables use the full active total of the named family for every cell. Darker cells represent larger shares.</p>
+            <p>Only active systems count. Deployment by family uses each family’s total. Local-first by license classification uses each license classification’s total. The trait tables use the full active total of the named family for every cell. Darker cells represent larger shares.</p>
             <p>Deployment columns overlap because a system can have several modes. Systems with no recorded mode stay in the denominator. Local-first and provider relationship each place a system in one group, including “Not recorded” when the field is absent.</p>
             <p>Local-first describes where the system keeps its working content by default and whether its vendor retains it. A local-first system can still call an online model. “No” includes libraries that leave storage to the application.</p>
             <p>A zero means there is no matching record in this catalog. The dates show when individual system reviews were recorded.</p>
@@ -403,94 +421,153 @@
       <div class="section-heading">
         <p class="eyebrow">Published data</p>
         <h1 id="api-title" tabindex="-1">Catalog downloads</h1>
-        <p>Download the public JSON catalog and CSV exports from a browser or script. The files are available without an account or API key.</p>
+        <div class="download-intro">
+          <span>Public files · No account or API key required</span>
+          <button class="link-button" id="reuse-jump" type="button">Reuse and attribution ↓</button>
+        </div>
       </div>
+
+      <template id="download-files">
+        <div class="download-formats" role="group" aria-label="File format">
+          <button type="button" aria-pressed="true" aria-controls="csv-files">CSV</button>
+          <button type="button" aria-pressed="false" aria-controls="json-files">JSON</button>
+        </div>
+        <div class="download-index">
+          <section id="csv-files" aria-labelledby="csv-title">
+            <h2 id="csv-title">CSV</h2>
+            <p>For spreadsheets and analysis</p>
+            <a class="export-link" href="analysis/records.csv"><strong>All records</strong><span>records.csv</span></a>
+            <a class="export-link" href="analysis/model_distributions.csv"><strong>Model distributions</strong><span>model_distributions.csv</span></a>
+            <a class="export-link" href="analysis/material_licenses.csv"><strong>Material licenses</strong><span>material_licenses.csv</span></a>
+            <a class="export-link" href="analysis/score_dimensions.csv"><strong>Score dimensions</strong><span>score_dimensions.csv</span></a>
+            <a class="export-link" href="analysis/evidence.csv"><strong>License evidence</strong><span>evidence.csv</span></a>
+            <a class="export-link" href="analysis/data_dictionary.csv"><strong>Data dictionary</strong><span>data_dictionary.csv</span></a>
+            <a class="export-manifest" href="analysis/manifest.json">Export manifest ↗</a>
+          </section>
+          <section id="json-files" class="endpoint-list" aria-labelledby="json-title">
+            <h2 id="json-title">JSON</h2>
+            <p>For applications and scripts</p>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/taxonomy.json"><strong>Taxonomy</strong><span>taxonomy.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for taxonomy.json</span></summary>
+                <p>The vocabulary every other file uses: system families, primary roles, orthogonal traits, license identifiers, and score profiles. The other files refer to these by id, so start here.</p>
+                <p class="endpoint-shape"><code>system_families[]</code> · <code>primary_roles[]</code> · <code>licenses[]</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/projects.json"><strong>Systems</strong><span>projects.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for projects.json</span></summary>
+                <p>Reviewed memory, agent, and assistant systems. Each record carries its family, role, traits, licenses, editorial score, and the strengths and watchouts behind that score.</p>
+                <p class="endpoint-shape"><code>projects[]</code> · <code>generated_at</code> · <code>verified_at</code> · <code>policy</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/inference-services.json"><strong>Inference services</strong><span>inference-services.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for inference-services.json</span></summary>
+                <p>Managed inference services, each scored on how the service is operated—never on model quality, current price, or transient speed.</p>
+                <p class="endpoint-shape"><code>services[]</code> · <code>verified_at</code> · <code>generated_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/local-runtimes.json"><strong>Local runtimes</strong><span>local-runtimes.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for local-runtimes.json</span></summary>
+                <p>Inference runtimes you run yourself, with documented accelerators, model formats, serving modes, deployment surfaces, hardware requirements, and a dedicated runtime score.</p>
+                <p class="endpoint-shape"><code>runtimes[]</code> · <code>verified_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/models.json"><strong>Reviewed models</strong><span>models.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for models.json</span></summary>
+                <p>Reviewed provider-independent model releases with distribution routes, scoped terms, and an access-and-deployability score. A linked <code>source_id</code> identifies attributed models.dev metadata. A null <code>source_id</code> identifies metadata Atlas recorded from developer documentation.</p>
+                <p class="endpoint-shape"><code>models[]</code> · <code>source</code> · <code>verified_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/models-dev.json"><strong>models.dev snapshot</strong><span>models-dev.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for models-dev.json</span></summary>
+                <p>The complete commit-pinned provider-independent model catalog imported from models.dev. These are attributed source records, not Atlas-reviewed licensing, evidence, or scores.</p>
+                <p class="endpoint-shape"><code>models[]</code> · <code>source</code> · <code>source_record_count</code> · <code>updated_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/specifications.json"><strong>Specifications</strong><span>specifications.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for specifications.json</span></summary>
+                <p>Protocols, instruction conventions, metadata schemas, and package formats. These carry no score: they are contracts between systems rather than products to rank.</p>
+                <p class="endpoint-shape"><code>specifications[]</code> · <code>verified_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/packs.json"><strong>Agent packs</strong><span>packs.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for packs.json</span></summary>
+                <p>Agent packs a host agent installs — skills bundles, plugins, process kits, vault bundles, and marketplaces — recorded for what each installs, into which hosts, by which mechanism, and under which licence. Never scored.</p>
+                <p class="endpoint-shape"><code>packs[]</code> · <code>verified_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/labs.json"><strong>Labs</strong><span>labs.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for labs.json</span></summary>
+                <p>Unscored organizations admitted through reviewed models, systems, robots, or first-party frontier-model announcements. Records include headquarters, publishing channels, and the names or IDs that link them to other collections.</p>
+                <p class="endpoint-shape"><code>labs[]</code> · <code>verified_at</code> · <code>updated_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/robots.json"><strong>Robots</strong><span>robots.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for robots.json</span></summary>
+                <p>Robots whose maker's own documentation names a learned model or policy, or documents a way to run your own, recorded for hardware, availability, and terms as the maker documents them. Never scored.</p>
+                <p class="endpoint-shape"><code>robots[]</code> · <code>verified_at</code> · <code>version</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/license-evidence.json"><strong>License evidence</strong><span>license-evidence.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for license-evidence.json</span></summary>
+                <p>Scoped license and terms evidence for <code>projects.json</code>, joined by <code>project_id</code>. Git evidence pins the exact file. Evidence from a web page records the date it was read. Other collections carry their applicable evidence in their own records.</p>
+                <p class="endpoint-shape"><code>entries[]</code> · <code>verified_at</code> · <code>generated_at</code> · <code>policy</code></p>
+              </details>
+            </article>
+            <article class="endpoint">
+              <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/exclusions.json"><strong>Exclusions</strong><span>exclusions.json</span></a></h3>
+              <details>
+                <summary>Fields<span class="visually-hidden"> for exclusions.json</span></summary>
+                <p>Reviewed scope exclusions, each with a reason and dates for the original decision and latest review.</p>
+                <p class="endpoint-shape"><code>entries[]</code> · <code>generated_at</code></p>
+              </details>
+            </article>
+          </section>
+        </div>
+      </template>
 
       <div class="api-facts">
         <article>
           <h2>Fetching</h2>
-          <p>A plain <code>GET</code> over HTTPS. Each file returns <code>application/json</code> with <code>access-control-allow-origin: *</code>, so a page on another origin can read it without a proxy.</p>
+          <p>A plain <code>GET</code> over HTTPS. Each JSON file returns <code>application/json</code> with <code>access-control-allow-origin: *</code>, so a page on another origin can read it without a proxy.</p>
         </article>
         <article>
           <h2>Caching</h2>
-          <p>The deployed JSON currently advertises a ten-minute cache lifetime and an <code>ETag</code>. Send <code>If-None-Match</code> to revalidate a saved response. Use the endpoint URLs below as written.</p>
+          <p>The deployed JSON currently advertises a ten-minute cache lifetime and an <code>ETag</code>. Send <code>If-None-Match</code> to revalidate a saved response. Use the endpoint URLs above as written.</p>
         </article>
         <article>
-          <h2>Reuse</h2>
+          <h2 id="api-reuse" tabindex="-1">Reuse and attribution</h2>
           <p>Atlas-authored data is licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Credit AI Systems Atlas, link the license, and indicate changes. The models.dev snapshot and attributed metadata embedded in reviewed models retain their <a href="https://github.com/katagun/ai-systems-atlas/blob/main/third_party/models.dev-LICENSE.txt">MIT notice</a>.</p>
-        </article>
-      </div>
-
-      <div class="endpoint-list">
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/taxonomy.json">taxonomy.json</a></h2>
-          <p>The vocabulary every other file uses: system families, primary roles, orthogonal traits, license identifiers, and score profiles. The other files refer to these by id, so start here.</p>
-          <p class="endpoint-shape"><code>system_families[]</code> · <code>primary_roles[]</code> · <code>licenses[]</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/projects.json">projects.json</a></h2>
-          <p>Reviewed memory, agent, and assistant systems. Each record carries its family, role, traits, licenses, editorial score, and the strengths and watchouts behind that score.</p>
-          <p class="endpoint-shape"><code>projects[]</code> · <code>generated_at</code> · <code>verified_at</code> · <code>policy</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/inference-services.json">inference-services.json</a></h2>
-          <p>Managed inference services, each scored on how the service is operated—never on model quality, current price, or transient speed.</p>
-          <p class="endpoint-shape"><code>services[]</code> · <code>verified_at</code> · <code>generated_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/local-runtimes.json">local-runtimes.json</a></h2>
-          <p>Inference runtimes you run yourself, with documented accelerators, model formats, serving modes, deployment surfaces, hardware requirements, and a dedicated runtime score.</p>
-          <p class="endpoint-shape"><code>runtimes[]</code> · <code>verified_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/models.json">models.json</a></h2>
-          <p>Reviewed provider-independent model releases with distribution routes, scoped terms, and an access-and-deployability score. A linked <code>source_id</code> identifies attributed models.dev metadata. A null <code>source_id</code> identifies metadata Atlas recorded from developer documentation.</p>
-          <p class="endpoint-shape"><code>models[]</code> · <code>source</code> · <code>verified_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/models-dev.json">models-dev.json</a></h2>
-          <p>The complete commit-pinned provider-independent model catalog imported from models.dev. These are attributed source records, not Atlas-reviewed licensing, evidence, or scores.</p>
-          <p class="endpoint-shape"><code>models[]</code> · <code>source</code> · <code>source_record_count</code> · <code>updated_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/specifications.json">specifications.json</a></h2>
-          <p>Protocols, instruction conventions, metadata schemas, and package formats. These carry no score: they are contracts between systems rather than products to rank.</p>
-          <p class="endpoint-shape"><code>specifications[]</code> · <code>verified_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/packs.json">packs.json</a></h2>
-          <p>Agent packs a host agent installs — skills bundles, plugins, process kits, vault bundles, and marketplaces — recorded for what each installs, into which hosts, by which mechanism, and under which licence. Never scored.</p>
-          <p class="endpoint-shape"><code>packs[]</code> · <code>verified_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/labs.json">labs.json</a></h2>
-          <p>Unscored organizations admitted through reviewed models, systems, robots, or first-party frontier-model announcements. Records include headquarters, publishing channels, and the names or IDs that link them to other collections.</p>
-          <p class="endpoint-shape"><code>labs[]</code> · <code>verified_at</code> · <code>updated_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/robots.json">robots.json</a></h2>
-          <p>Robots whose maker's own documentation names a learned model or policy, or documents a way to run your own, recorded for hardware, availability, and terms as the maker documents them. Never scored.</p>
-          <p class="endpoint-shape"><code>robots[]</code> · <code>verified_at</code> · <code>version</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/license-evidence.json">license-evidence.json</a></h2>
-          <p>Scoped license and terms evidence for <code>projects.json</code>, joined by <code>project_id</code>. Git evidence pins the exact file. Evidence from a web page records the date it was read. Other collections carry their applicable evidence in their own records.</p>
-          <p class="endpoint-shape"><code>entries[]</code> · <code>verified_at</code> · <code>generated_at</code> · <code>policy</code></p>
-        </article>
-        <article class="endpoint">
-          <h2><a class="endpoint-link" href="https://peacefulcoexistance.com/exclusions.json">exclusions.json</a></h2>
-          <p>Reviewed scope exclusions, each with a reason and dates for the original decision and latest review.</p>
-          <p class="endpoint-shape"><code>entries[]</code> · <code>generated_at</code></p>
         </article>
       </div>
 
       <section class="api-notes">
         <article>
           <h2>CSV analysis exports</h2>
-          <p>Start with <a href="analysis/records.csv">records.csv</a> for record identities and review dates. <code>record_kind</code> distinguishes Atlas reviews from imported models.dev rows. Join by collection and record ID. Model distributions use the record ID within the Models collection. Child tables can repeat a record for each value.</p>
-          <p><a href="analysis/model_distributions.csv">Model distributions</a> · <a href="analysis/material_licenses.csv">Material licenses</a> · <a href="analysis/score_dimensions.csv">Score dimensions</a> · <a href="analysis/evidence.csv">License evidence</a></p>
+          <p>Start with <code>records.csv</code> for record identities and review dates. <code>record_kind</code> distinguishes Atlas reviews from imported models.dev rows. Join by collection and record ID. Model distributions use the record ID within the Models collection. Child tables can repeat a record for each value.</p>
           <p>The license tables show evidence status, publisher declarations, and file pins where recorded.</p>
-          <p>The <a href="analysis/data_dictionary.csv">data dictionary</a> defines the columns. The <a href="analysis/manifest.json">manifest</a> gives row counts, file hashes, and source provenance.</p>
+          <p>The data dictionary defines the columns. The export manifest gives row counts, file hashes, and source provenance.</p>
         </article>
         <article>
           <h2>Reading and citing the catalog</h2>

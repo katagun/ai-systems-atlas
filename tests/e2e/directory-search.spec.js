@@ -219,7 +219,7 @@ test("the finder guides a local runtime path into the runtimes scope", async ({ 
 
   await expect(page.locator(".finder-result h3").first()).toHaveText("vLLM");
   await expect(page.locator(".finder-result").first().locator(".card-mark svg")).toHaveCount(1);
-  await expect(page.locator(".finder-result-footer span").first()).toContainText("local-runtime score");
+  await expect(page.locator(".finder-result-top .finder-score").first()).toContainText("local-runtime score");
 
   await page.locator("[data-finder-directory]").click();
   await expect(page).toHaveURL(/collection=runtimes/);
