@@ -3210,16 +3210,35 @@ function initDeploymentPicker() {
   const picker = select.parentElement;
   picker.hidden = false;
   const counter = $("#deployment-index span");
+  const dock = $("#mobile-nav");
   reports.forEach(report => select.add(new Option(report.dataset.choice, $("table", report).id)));
-  let current = -1;
   function highlight() {
-    if (!picker.offsetHeight) return;
-    const edge = picker.getBoundingClientRect().bottom + 24;
-    const index = Math.max(0, reports.findLastIndex(report => report.getBoundingClientRect().top <= edge));
-    if (index === current) return;
-    current = index;
-    select.selectedIndex = index;
-    counter.textContent = `${index + 1} / ${reports.length}`;
+    const top = picker.getBoundingClientRect().bottom;
+    const bottom = window.innerHeight - dock.offsetHeight;
+    if (top <= 0) return;
+
+    // Compare the outgoing table's visible tail with the incoming report.
+    // Keep a short table while at least half of it is still in view, even
+    // when a taller table also fits below it.
+    let index = 0;
+    let mostVisible = 0;
+    for (const [i, report] of reports.entries()) {
+      const box = report.getBoundingClientRect();
+      if (box.top >= bottom) break;
+      if (box.bottom <= top) {
+        index = i;
+        continue;
+      }
+      const visible = Math.min(box.bottom, bottom) - Math.max(box.top, top);
+      if (visible > mostVisible) {
+        index = i;
+        mostVisible = visible;
+      }
+      if (visible >= box.height / 2) break;
+    }
+    if (select.selectedIndex !== index) select.selectedIndex = index;
+    const count = `${index + 1} / ${reports.length}`;
+    if (counter.textContent !== count) counter.textContent = count;
   }
   select.addEventListener("change", () => {
     const target = reports[select.selectedIndex];
@@ -3228,6 +3247,7 @@ function initDeploymentPicker() {
     highlight();
   });
   window.addEventListener("scroll", highlight, { passive: true });
+  window.addEventListener("resize", highlight);
   const size = new ResizeObserver(() => requestAnimationFrame(() => {
     syncDeploymentScroll();
     highlight();
