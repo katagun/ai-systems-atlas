@@ -216,6 +216,61 @@ for (const [width, height, gap] of [[1440, 900, 41], [375, 667, 108]]) {
   });
 }
 
+for (const [width, height, timing] of [
+  [1440, 900, "while fonts load"],
+  [390, 844, "before the queued frame"],
+  [375, 667, "on reload"],
+]) {
+  test(`early deployment choice ${timing} survives fragment restoration at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const path = "/?view=explore#deployment-title";
+    if (timing === "on reload") {
+      await page.goto(path);
+      await expect(page.locator("#deployment-title")).toBeInViewport();
+    }
+    const release = await hold(page, "**/fonts/ibm-plex-sans-latin-500-*.woff2*");
+    if (timing === "on reload") await page.reload({ waitUntil: "domcontentloaded" });
+    else await page.goto(path, { waitUntil: "domcontentloaded" });
+    const url = page.url();
+    const picker = page.locator("#deployment-jump");
+    const table = "cooccur-provider-local-agent_system";
+    await expect(picker).toBeVisible();
+    expect(await page.evaluate(() => document.fonts.status)).toBe("loading");
+    const ids = await picker.locator("option").evaluateAll(options => options.map(option => option.value));
+    if (timing === "before the queued frame") {
+      // Choose after restoration queues its frame, but before that frame runs.
+      await picker.evaluate((select, id) => {
+        document.fonts.ready.then(() => {
+          select.value = id;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      }, table);
+    } else {
+      if (timing === "on reload") {
+        // Let native scroll restoration start. Only the latest choice should win.
+        await page.evaluate(async () => {
+          for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+        });
+        await picker.selectOption("cooccur-provider-deployment-agent_system");
+      }
+      await picker.selectOption(table);
+    }
+    release();
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
+    });
+    await expect(picker).toHaveValue(table);
+    await expect(page.locator("#deployment-index span")).toHaveText(`${ids.indexOf(table) + 1} / ${ids.length}`);
+    const caption = page.locator(`#${table}-caption`);
+    await expect(caption).toBeFocused();
+    const bar = await page.locator(".deployment-picker").boundingBox();
+    expect((await caption.boundingBox()).y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+    await expect(caption).toBeInViewport({ ratio: 1 });
+    expect(page.url()).toBe(url);
+  });
+}
+
 test("deployment picker respects short tables and updates on height-only resizes", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1400 });
   await page.goto("/?view=explore#deployment-title");
@@ -532,6 +587,40 @@ for (const theme of ["light", "dark"]) {
     expect(details).toEqual([]);
   });
 }
+
+test("the runtime matrix responds to the first horizontal arrow after resizing", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?view=explore#runtime-matrix-title");
+  await page.locator("#matrix-view").click();
+  const url = page.url();
+  const region = page.locator(".runtime-matrix-scroll");
+  await region.focus();
+  // Observe the key before the browser can start an animated scroll. A resize
+  // or a second key can interrupt that animation before it moves the table.
+  await page.evaluate(() => {
+    window.addEventListener("keydown", event => {
+      window.matrixKey = { left: event.target.scrollLeft, handled: event.defaultPrevented };
+    });
+  });
+  for (const width of [320, 890, 800, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(region).toBeFocused();
+    await region.evaluate(element => { element.scrollLeft = 0; });
+    await page.keyboard.press("ArrowRight");
+    const right = await page.evaluate(() => window.matrixKey.left);
+    expect(right).toBeGreaterThan(0);
+    expect(await region.evaluate(element => element.scrollLeft)).toBe(right);
+    await page.keyboard.press("ArrowLeft");
+    expect(await page.evaluate(() => window.matrixKey.left)).toBe(0);
+    await expect(region).toBeFocused();
+    expect(page.url()).toBe(url);
+  }
+  await page.keyboard.press("Shift+ArrowRight");
+  expect(await page.evaluate(() => window.matrixKey.handled)).toBe(false);
+  await region.locator("a").first().focus();
+  await page.keyboard.press("ArrowRight");
+  expect(await page.evaluate(() => window.matrixKey.handled)).toBe(false);
+});
 
 test("runtime headings stay under Explore and only wide matrices prompt scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
