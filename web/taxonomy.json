@@ -1183,6 +1183,10 @@
       "definition": "Headquartered in Cyprus (ISO 3166-1 CY)."
     },
     {
+      "id": "cz",
+      "name": "Czechia"
+    },
+    {
       "id": "dk",
       "name": "Denmark",
       "definition": "Headquartered in Denmark (ISO 3166-1 DK)."
@@ -1202,6 +1206,10 @@
       "definition": "Headquartered in France (ISO 3166-1 FR)."
     },
     {
+      "id": "ge",
+      "name": "Georgia"
+    },
+    {
       "id": "de",
       "name": "Germany",
       "definition": "Headquartered in Germany (ISO 3166-1 DE)."
@@ -1218,6 +1226,10 @@
       "id": "in",
       "name": "India",
       "definition": "Headquartered in India (ISO 3166-1 IN)."
+    },
+    {
+      "id": "ir",
+      "name": "Iran"
     },
     {
       "id": "ie",
@@ -1242,6 +1254,10 @@
       "id": "kz",
       "name": "Kazakhstan",
       "definition": "Where a lab says it is headquartered, or where its reviewed research, engineering, or creative work happens (ISO 3166-1 KZ)."
+    },
+    {
+      "id": "ke",
+      "name": "Kenya"
     },
     {
       "id": "kg",
@@ -3064,6 +3080,46 @@
       "id": "LicenseRef-Atlantica-Terms-of-Use",
       "name": "Atlantica Terms of Use",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Dia-Responsible-Use",
+      "name": "Dia responsible use conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Lansy-ASR-Research-1.0",
+      "name": "Lansy-ASR Research License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Stargate-Africa-Research",
+      "name": "Stargate Africa Research and Academic Licence",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Kyutai-Pocket-TTS-Use",
+      "name": "Kyutai Pocket TTS prohibited uses",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Olaverse-API-Terms",
+      "name": "Olaverse API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Olaverse-MIST-TTS-Use",
+      "name": "Olaverse MIST-TTS voice use conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-LLMic-Citation",
+      "name": "LLMic mandatory research paper citation",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-AITU-Kazakh-Speech-Research",
+      "name": "AITU Kazakh Speech Lab Research Access Conditions",
+      "kind": "restricted"
     }
   ],
   "source_models": [

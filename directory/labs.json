@@ -16168,6 +16168,1084 @@
       ],
       "display_order": 2880,
       "verified_at": "2026-12-29"
+    },
+    {
+      "id": "lab-ai4kazakh",
+      "name": "AI4Kazakh",
+      "url": "https://huggingface.co/ai4kazakh",
+      "description": "AI4Kazakh is a research community in Kazakhstan that develops multilingual speech recognizers and models that identify named entities in Kazakh text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The community publishes models under AI4Kazakh. Its GitHub organization links back to the model account and lists Kazakhstan as its location. Its training data comes from several institutions.",
+      "catalog_names": [
+        "AI4Kazakh"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ai4kazakh"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Community and models",
+          "url": "https://huggingface.co/ai4kazakh",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Organization and location",
+          "url": "https://github.com/ai4kazakh",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2890,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-ai71",
+      "name": "AI71",
+      "url": "https://ai71.ai/",
+      "description": "AI71 develops Arabic speech recognition models and AI applications in Abu Dhabi. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ae",
+      "admission_basis": "reviewed_release",
+      "organization_note": "AI71 publishes its speech research as AI71ai and identifies its operating company in Abu Dhabi.",
+      "catalog_names": [
+        "AI71"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/AI71ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://ai71.ai/insights/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "AI71",
+          "url": "https://ai71.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company and address",
+          "url": "https://ai71.ai/terms/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Sirocco release",
+          "url": "https://ai71.ai/insights/sirocco-asr-v1/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/AI71ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher news",
+          "url": "https://ai71.ai/insights/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2900,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-aitu-kazakh-speech-lab",
+      "name": "AITU Kazakh Speech Lab",
+      "url": "https://huggingface.co/aitu-kazakh-asr",
+      "description": "AITU Kazakh Speech Lab is a student research group at Astana IT University studying speech recognition and transcript correction for Kazakh and mixed Kazakh–Russian speech. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group publishes its research as AITU Kazakh Speech Lab. Its organization profile and the error correction study identify Astana IT University in Astana, Kazakhstan.",
+      "catalog_names": [
+        "AITU Kazakh Speech Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/aitu-kazakh-asr"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Student research group",
+          "url": "https://huggingface.co/aitu-kazakh-asr",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "University affiliation and release",
+          "url": "https://huggingface.co/aitu-kazakh-asr/qwen2.5-1.5b-kazakh-gec-lora",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "University",
+          "url": "https://astanait.edu.kz/en/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2910,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Astana IT University"
+    },
+    {
+      "id": "lab-aalto-speech-synthesis",
+      "name": "Aalto Speech Synthesis Research",
+      "url": "https://www.aalto.fi/en/department-of-information-and-communications-engineering/speech-synthesis",
+      "description": "This Aalto University group studies speech synthesis and publishes models for speech recognition and generation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "fi",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group is part of Aalto University’s Department of Information and Communications Engineering in Finland.",
+      "catalog_names": [
+        "Aalto Speech Synthesis Research"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Aalto-Speech-Synthesis"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Speech synthesis group",
+          "url": "https://www.aalto.fi/en/department-of-information-and-communications-engineering/speech-synthesis",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research group model releases",
+          "url": "https://huggingface.co/Aalto-Speech-Synthesis",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Aalto campus",
+          "url": "https://www.aalto.fi/en/campus",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2920,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Aalto University"
+    },
+    {
+      "id": "lab-balidea-ai-lab",
+      "name": "Balidea AI Lab",
+      "url": "https://www.balidea.com/en",
+      "description": "Balidea’s research team develops multilingual classifiers that assess the intent and risk of prompts in English, Galician and Spanish. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "es",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Balidea AI Lab is the publishing name of the R&D team at Balidea Consulting & Programming, a software company based in Santiago de Compostela.",
+      "catalog_names": [
+        "Balidea AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/balidea-ai-lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Balidea corporate site",
+          "url": "https://www.balidea.com/en",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "AI team and GuardBert releases",
+          "url": "https://huggingface.co/balidea-ai-lab",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and registered office",
+          "url": "https://www.balidea.com/en/legal-notice",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Balidea IA Suite project",
+          "url": "https://www.balidea.com/en/project/balidea-ia-suite/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2930,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Balidea Consulting & Programming, S.L."
+    },
+    {
+      "id": "lab-basyauma-technologies",
+      "name": "Basyauma Technologies LLC",
+      "url": "https://www.basyauma-tech.com/",
+      "description": "Japanese software development company building compact models for offline speech recognition. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company lists its main office in Okayama and a branch in Tokyo. Its speech releases use the English company name and the basyauma-tech account.",
+      "catalog_names": [
+        "Basyauma Technologies LLC"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/basyauma-tech"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and address",
+          "url": "https://www.basyauma-tech.com/company/about",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Software services",
+          "url": "https://www.basyauma-tech.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model publisher",
+          "url": "https://huggingface.co/basyauma-tech",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2940,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-cmkl-university",
+      "name": "CMKL University",
+      "url": "https://www.cmkl.ac.th/",
+      "description": "Bangkok university developing Thai and English models through its MANGO research program. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "CMKL University is based in Bangkok and was founded through a partnership between Carnegie Mellon University and King Mongkut’s Institute of Technology Ladkrabang. CMKL publishes the MANGO checkpoints.",
+      "catalog_names": [
+        "CMKL University"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/CMKL"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University and Bangkok campus",
+          "url": "https://www.cmkl.ac.th/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "University model releases",
+          "url": "https://huggingface.co/CMKL",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2950,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-but-fit",
+      "name": "Faculty of Information Technology, Brno University of Technology",
+      "url": "https://www.fit.vut.cz/.en",
+      "description": "The Brno faculty develops MetaKat models that read scanned books and periodicals to extract catalog records. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "cz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The faculty publishes the MetaKat checkpoints under the BUT-FIT name at Brno University of Technology.",
+      "catalog_names": [
+        "Faculty of Information Technology, Brno University of Technology"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/BUT-FIT"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Faculty and Czech campus address",
+          "url": "https://www.fit.vut.cz/.en",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Faculty model releases",
+          "url": "https://huggingface.co/BUT-FIT",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "MetaKat project",
+          "url": "https://github.com/DCGM/MetaKat",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2960,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Brno University of Technology"
+    },
+    {
+      "id": "lab-faur-ai",
+      "name": "Faur AI",
+      "url": "https://faur.ai/",
+      "description": "Faur AI trains Romanian language models and publishes checkpoints for text generation and translation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ro",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Bucharest company develops LLMic under its faur-ai publishing account.",
+      "catalog_names": [
+        "Faur AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/faur-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/faur-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.faur.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Faur AI corporate site",
+          "url": "https://faur.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Bucharest team and training history",
+          "url": "https://www.faur.ai/company",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/faur-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code repositories",
+          "url": "https://github.com/faur-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company announcements",
+          "url": "https://www.faur.ai/blog",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "LLMic v2 announcement",
+          "url": "https://www.faur.ai/blog/llmic-v2-release",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2970,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-lansy",
+      "name": "Lansy",
+      "url": "https://lansy.ai/",
+      "description": "Lansy builds Arabic and English speech recognition models for conversational audio. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ae",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Collabo Tech Ltd operates Lansy and publishes its speech model under the collabo-tech account. Its registered office is in Dubai.",
+      "catalog_names": [
+        "Lansy"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/collabo-tech"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lansy",
+          "url": "https://lansy.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company terms",
+          "url": "https://lansy.ai/terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Arabic speech release",
+          "url": "https://lansy.ai/arabic-asr",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/collabo-tech",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2980,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-mahasamut-lab",
+      "name": "Mahasamut Lab",
+      "url": "https://mahasamut.areazeroai.com/",
+      "description": "Bangkok research group studying how Thai students use AI and developing tools for reading Thai documents and transcribing speech. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Area Zero identifies Mahasamut as its research lab in Bangkok. The team publishes its own recognizers under the Mahasamut Lab name.",
+      "catalog_names": [
+        "Mahasamut Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Mahasamut-Lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group",
+          "url": "https://mahasamut.areazeroai.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Parent studio",
+          "url": "https://areazeroai.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Release channel",
+          "url": "https://huggingface.co/Mahasamut-Lab",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 2990,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Area Zero"
+    },
+    {
+      "id": "lab-msingiai",
+      "name": "MsingiAI",
+      "url": "https://www.msingiai.com/",
+      "description": "MsingiAI trains speech and tool calling models for conversations that switch between Kiswahili and English. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ke",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Nairobi team publishes the Sauti speech checkpoints and Msingi Gemma adaptations under its own name.",
+      "catalog_names": [
+        "MsingiAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/msingiai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Msingi-AI"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.msingiai.com/news"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "MsingiAI",
+          "url": "https://www.msingiai.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Nairobi team",
+          "url": "https://www.msingiai.com/about",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/msingiai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Platform terms",
+          "url": "https://www.msingiai.com/legal/terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer repositories",
+          "url": "https://github.com/Msingi-AI",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher news",
+          "url": "https://www.msingiai.com/news",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3000,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-nectec",
+      "name": "NECTEC",
+      "url": "https://www.nectec.or.th/en/",
+      "description": "Thai public research center developing Pathumma language, speech and document recognition models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The National Electronics and Computer Technology Center operates within Thailand’s National Science and Technology Development Agency. Its head office is at Thailand Science Park.",
+      "catalog_names": [
+        "NECTEC"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/nectec"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Center and head office",
+          "url": "https://www.nectec.or.th/en/contact",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Pathumma research program",
+          "url": "https://www.nectec.or.th/news/news-pr-news/mtp-pathumma-llm.html",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/nectec",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Official site",
+          "url": "https://www.nectec.or.th/en/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3010,
+      "verified_at": "2026-12-30",
+      "parent_organization": "National Science and Technology Development Agency"
+    },
+    {
+      "id": "lab-onyultea",
+      "name": "ONYULTEA",
+      "url": "https://onyultea.kr/en",
+      "description": "Korean AI and software company developing models that score options for structured decisions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company uses OnyulT on its English site and ONYULTEA for its model releases. The company is based in Chuncheon. Hallym University collaborated on the decision models.",
+      "catalog_names": [
+        "ONYULTEA"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/onyul-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/onyultea"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and location",
+          "url": "https://onyultea.kr/en",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/onyul-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/onyultea",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Decision model credits",
+          "url": "https://github.com/onyultea/YURIS-Decision",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3020,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-olaverse-lab",
+      "name": "Olaverse Lab",
+      "url": "https://www.olaverselab.com/",
+      "description": "Olaverse Lab trains speech, retrieval and question generation models for African languages and multilingual applications. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "gb",
+      "admission_basis": "reviewed_release",
+      "organization_note": "London-based Olaverse Ltd trades as Olaverse Lab and releases the MIST family through the olaverse account.",
+      "catalog_names": [
+        "Olaverse Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/olaverse"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Olaverse-Labs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Olaverse Lab",
+          "url": "https://www.olaverselab.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "London headquarters",
+          "url": "https://www.olaverselab.com/contact",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/olaverse",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer organization",
+          "url": "https://github.com/Olaverse-Labs",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer documentation",
+          "url": "https://docs.olaverselab.com/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3030,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-pythainlp",
+      "name": "PyThaiNLP",
+      "url": "https://pythainlp.org/",
+      "description": "Thai language technology community developing open software, datasets and speech models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "PyThaiNLP identifies itself as an open source community. Its GitHub organization lists Thailand and its project page links the model publisher.",
+      "catalog_names": [
+        "PyThaiNLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/pythainlp"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/PyThaiNLP"
+        },
+        {
+          "kind": "news",
+          "url": "https://pythainlp.org/blog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Project identity",
+          "url": "https://pythainlp.org/about/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Organization and country",
+          "url": "https://github.com/PyThaiNLP",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Speech releases",
+          "url": "https://huggingface.co/pythainlp",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Release posts",
+          "url": "https://pythainlp.org/blog/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Official site",
+          "url": "https://pythainlp.org/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3040,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-repli-ai",
+      "name": "Repli AI",
+      "url": "https://repli.uz/",
+      "description": "Repli AI develops Uzbek speech synthesis models in Tashkent and publishes software to run them on CPUs. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "uz",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The publisher links to REPLI MCHJ, the Uzbek company behind Basira agents. The speech releases include separate attribution to Basyra Agent in their notices.",
+      "catalog_names": [
+        "Repli AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/repli-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and Tashkent location",
+          "url": "https://repli.uz/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/repli-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Basira operator",
+          "url": "https://repli.uz/terms/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3050,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-shenasa",
+      "name": "Shenasa.ai",
+      "url": "https://shenasa.ai/",
+      "description": "Shenasa.ai is a Tehran company that develops computer vision systems and publishes models for Persian transcription and translation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ir",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The model publisher links to the company site and Shenasa code organization. Its company profile identifies the headquarters in Tehran.",
+      "catalog_names": [
+        "Shenasa.ai"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/shenasa"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/shenasa-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://shenasa.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company location",
+          "url": "https://ir.linkedin.com/company/shenasa-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/shenasa",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/shenasa-ai",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3060,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-stargate-africa",
+      "name": "Stargate Africa",
+      "url": "https://huggingface.co/StargateAfrica",
+      "description": "Stargate Africa develops language models and speech recognizers for South African languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "za",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Stargate Africa NPC is a South African nonprofit that publishes the Madiba checkpoints and a family of language-specific speech models.",
+      "catalog_names": [
+        "Stargate Africa"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/StargateAfrica"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/StargateAfrica",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit registration",
+          "url": "https://stargateafrica.org/privacy",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research license",
+          "url": "https://stargateafrica.org/model-terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer organization",
+          "url": "https://github.com/Stargate-Africa",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3070,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-tbilisi-ai-lab",
+      "name": "Tbilisi AI Lab",
+      "url": "https://huggingface.co/tbilisi-ai-lab",
+      "description": "Tbilisi AI Lab is a nonprofit in Georgia that builds language models for Georgian and translation systems for English and Georgian. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ge",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit publishes translation checkpoints under Tbilisi AI Lab. Its GitHub profile identifies Georgia and describes the same Georgian language research program.",
+      "catalog_names": [
+        "Tbilisi AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/tbilisi-ai-lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Nonprofit and model publisher",
+          "url": "https://huggingface.co/tbilisi-ai-lab",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research group and location",
+          "url": "https://github.com/Tbilisi-AI-Lab",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3080,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-unsw-nlp",
+      "name": "UNSW-NLP Group",
+      "url": "https://www.unsw.edu.au/engineering/our-schools/computer-science-and-engineering/our-research/research-groups/natural-language-processing",
+      "description": "The UNSW-NLP Group studies language variation and publishes translation models for English and Arabic dialects. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "au",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of New South Wales hosts the group in Sydney. Its researchers publish the AlexMT checkpoints through UNSW NLP.",
+      "catalog_names": [
+        "UNSW-NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/unswnlporg"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University research group",
+          "url": "https://www.unsw.edu.au/engineering/our-schools/computer-science-and-engineering/our-research/research-groups/natural-language-processing",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Researcher affiliation",
+          "url": "https://www.unsw.edu.au/staff/dipankar-srirag",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/unswnlporg",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "School of Computer Science and Engineering",
+          "url": "https://www.unsw.edu.au/engineering/our-schools/computer-science-and-engineering",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3090,
+      "verified_at": "2026-12-30",
+      "parent_organization": "University of New South Wales"
+    },
+    {
+      "id": "lab-uio-ltg",
+      "name": "University of Oslo Language Technology Group",
+      "url": "https://www.mn.uio.no/ifi/english/research/groups/ltg/",
+      "description": "The University of Oslo group develops language models for Norwegian text assessment and Scandinavian lexicography. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "no",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Language Technology Group publishes as ltg on Hugging Face and ltgoslo on GitHub. It belongs to the University of Oslo’s Department of Informatics.",
+      "catalog_names": [
+        "University of Oslo Language Technology Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/ltg"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ltgoslo"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Departmental research group",
+          "url": "https://www.mn.uio.no/ifi/english/research/groups/ltg/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Official models",
+          "url": "https://huggingface.co/ltg",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Group repositories",
+          "url": "https://github.com/ltgoslo",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "University contact details",
+          "url": "https://www.uio.no/english/about/contact/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3100,
+      "verified_at": "2026-12-30",
+      "parent_organization": "University of Oslo"
     }
   ],
   "updated_at": "2026-12-28"
