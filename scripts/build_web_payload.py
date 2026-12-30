@@ -534,11 +534,26 @@ MODEL_TABLE_FIELDS = {
 }
 
 
+def _model_id_prefix(row: dict) -> str | None:
+    """For standalone reviews, reuse an exact ASCII name slug at the end of the ID."""
+    name = row.get("name")
+    if row["source_id"] is not None or not name or not name.isascii():
+        return None
+    if not re.search(r"[A-Za-z0-9]", name):
+        return None
+    suffix = stable_model_id(name).removeprefix("model-")
+    prefix = row["id"].removesuffix(f"-{suffix}")
+    if prefix != row["id"] and re.fullmatch(r"model-[a-z0-9]+(?:-[a-z0-9]+)*", prefix):
+        return prefix
+    return None
+
+
 def pack_model_payload(payload: dict) -> dict:
     """Share field lists and repeated card values without changing row order.
 
     AppCore.decodeModelPayload can reproduce the importer slug for ASCII
-    source IDs. Keep every other ID, including explicitly mapped exceptions.
+    source IDs or reuse the name suffix of a standalone ID. Keep explicit
+    IDs for mapped exceptions and names that cannot round-trip exactly.
     """
     layouts: dict[tuple[str, ...], int] = {}
     tables: dict[str, list] = {}
@@ -568,6 +583,8 @@ def pack_model_payload(payload: dict) -> dict:
         for key, value in row.items():
             if key == "source_metadata" and value:
                 card.update({f"source_metadata.{k}": v for k, v in value.items()})
+            elif key == "id" and (prefix := _model_id_prefix(row)):
+                card["id_prefix"] = prefix
             elif key != "id" or not derive_id:
                 card[key] = value
         fields = tuple(card)

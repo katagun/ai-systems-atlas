@@ -2019,6 +2019,21 @@ test("model boot accepts cached object payloads and rejects damaged packed rows"
   assert.throws(() => unpack([0, "X", null]), /Invalid model source ID/);
 });
 
+test("standalone model IDs require an unambiguous prefix and name", () => {
+  const decode = (fields, row) => decodeModelPayload({ model_fields: [fields], models: [[0, ...row]] });
+  const fields = ["source_id", "name", "id_prefix"];
+  const row = [null, "Tiny-2.1+", "model-lab"];
+  assert.deepEqual(decode(fields, row).models, [
+    { source_id: null, name: "Tiny-2.1+", id: "model-lab-tiny-2-1" },
+  ]);
+  for (const prefix of ["", "lab", "model-lab-", "model-lab/x", 42]) {
+    assert.throws(() => decode(fields, [null, "Tiny", prefix]), /Invalid model ID prefix/);
+  }
+  assert.throws(() => decode(fields, ["Lab/X", "Tiny", "model-lab"]), /Invalid model ID prefix/);
+  assert.throws(() => decode([...fields, "id"], [...row, "model-x"]), /Invalid model ID prefix/);
+  assert.throws(() => decode(fields, [null, "…", "model-lab"]), /Invalid model source ID/);
+});
+
 test("model value tables reject bad references and conflicting metadata layouts", () => {
   const payload = {
     model_fields: [["id", "source_metadata.family", "licenses"]],

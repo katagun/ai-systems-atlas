@@ -18292,6 +18292,839 @@
       ],
       "display_order": 3280,
       "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-ai-tech-ar",
+      "name": "AI-Tech International",
+      "url": "https://ai-tech.ar/",
+      "description": "AI-Tech International develops Spanish language models for working with documents and builds educational software. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "ar",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The company lists its headquarters in San Miguel de Tucumán, Argentina. It develops AR.T.L.A.S. and EdTech SimuLab and publishes weights as AI-Tech-AR.",
+      "catalog_names": [
+        "AI-Tech International"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/AI-Tech-AR"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and headquarters",
+          "url": "https://ai-tech.ar/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/AI-Tech-AR",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "AR.T.L.A.S. project",
+          "url": "https://proyectoartlas.netlify.app/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3290,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-addis-ai",
+      "name": "Addis AI",
+      "url": "https://addisassistant.com/",
+      "description": "Addis AI builds speech recognition, speech synthesis and language models for African languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ch",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Addis AI gives a single notice address in Orpund, Switzerland, and describes operations in Ethiopia and Europe. It publishes Scribe weights and runs the hosted transcription service.",
+      "catalog_names": [
+        "Addis AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/addisai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Addis-AI-Org"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.addisassistant.com/docs/capabilities/speech-to-text"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Speech platform",
+          "url": "https://addisassistant.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Notice address and operations",
+          "url": "https://addisassistant.com/terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Data controller",
+          "url": "https://addisassistant.com/privacy",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Swiss site terms",
+          "url": "https://www.addisai.ch/terms-of-service",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/addisai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer tools",
+          "url": "https://github.com/Addis-AI-Org",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted speech models",
+          "url": "https://docs.addisassistant.com/docs/capabilities/speech-to-text",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3300,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-genius-tree",
+      "name": "Genius-Tree",
+      "url": "https://geniustree.co.th/",
+      "description": "Genius-Tree develops enterprise software and Thai speech recognizers for recordings and live audio. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Genius-Tree Co., Ltd. gives its address in Nonthaburi, Thailand. The company publishes its own adaptations of speech models from Thailand’s National Electronics and Computer Technology Center.",
+      "catalog_names": [
+        "Genius-Tree"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/geniustree"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and address",
+          "url": "https://geniustree.co.th/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/geniustree",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Offline model credits",
+          "url": "https://huggingface.co/geniustree/pruksa/resolve/93b82e508fd9ede460cafc64e3742362cc2be490/README.md",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Streaming model credits",
+          "url": "https://huggingface.co/geniustree/pruksa-stream/resolve/596e156513faa9fa5fbb5b16d107f6c19e933928/README.md",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3310,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-ingriid",
+      "name": "Ingriid",
+      "url": "https://www.ingriid.ai/",
+      "description": "Ingriid develops AI assistants for businesses and trains small models for tasks such as filtering Norwegian news. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "no",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Ingriid AS operates an AI assistant platform in Oslo and publishes its own models. Astriid AS develops a separate media monitoring product that uses that platform.",
+      "catalog_names": [
+        "Ingriid"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Ingriid-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and location",
+          "url": "https://www.ingriid.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/Ingriid-ai",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3320,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-kaist-mlp-lab",
+      "name": "KAIST MLP Lab",
+      "url": "https://sites.google.com/view/aailab/home",
+      "description": "KAIST MLP Lab researches language and vision models that understand Korean and English and interact with web pages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Multimodal Language Processing Lab belongs to the Korea Advanced Institute of Science and Technology. It publishes the KORMo-Web models through the KORMo-VL account.",
+      "catalog_names": [
+        "KAIST MLP Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/KORMo-VL"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/MLP-Lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab homepage",
+          "url": "https://sites.google.com/view/aailab/home",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research topics",
+          "url": "https://sites.google.com/view/aailab/about-us/introduction",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Institute address",
+          "url": "https://www.kaist.ac.kr/en/html/kaist/01200201.html",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/KORMo-VL",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/MLP-Lab",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Browser extension credits",
+          "url": "https://github.com/MLP-Lab/KORMo-Web-Extension",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer attribution",
+          "url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B/resolve/ea9be463419e95d10105cb814c5989414afb8b53/README.md",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3330,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Korea Advanced Institute of Science and Technology"
+    },
+    {
+      "id": "lab-litteraturbanken",
+      "name": "Litteraturbanken",
+      "url": "https://litteraturbanken.se/om/english.html",
+      "description": "Litteraturbanken develops optical character recognition models for digitizing Swedish literature in historical typefaces. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "se",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Swedish Literature Bank is a nonprofit association of libraries, academies and literary organizations. Its founding plan locates the main editorial office in Gothenburg.",
+      "catalog_names": [
+        "Litteraturbanken"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/litteraturbanken"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Swedish Literature Bank",
+          "url": "https://litteraturbanken.se/om/english.html",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Nonprofit status and members",
+          "url": "https://litteraturbanken.se/om/ide",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Editorial office plan",
+          "url": "https://litteraturbanken.se/red/om/ide/Litteraturbanken_ansokan.pdf",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Fenrir publisher",
+          "url": "https://huggingface.co/litteraturbanken",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3340,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-map-action",
+      "name": "Map Action",
+      "url": "https://map-action.com/",
+      "description": "Map Action trains speech, translation and classification models to turn residents’ reports of environmental problems into information for local authorities. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "technology_company",
+      "headquarters": "ml",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Kaicedra Consulting SAS runs Map Action in Bamako and publishes the models for its reporting platform under KaicedraConsulting.",
+      "catalog_names": [
+        "Map Action"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/KaicedraConsulting"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Reporting platform",
+          "url": "https://map-action.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Operating company",
+          "url": "https://map-action.com/conditions/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Data controller",
+          "url": "https://map-action.com/confidentialite/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/map-action/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/KaicedraConsulting",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3350,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-petlja-foundation",
+      "name": "Petlja Foundation",
+      "url": "https://petlja.org/en/petlja/foundation/",
+      "description": "The Petlja Foundation develops programming courses and adapts language models for teachers working in Serbian. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "rs",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Petlja is a foundation registered in Belgrade. Its team used its own informatics lessons to develop a teaching assistant as part of a UNICEF project.",
+      "catalog_names": [
+        "Petlja Foundation"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/petlja"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Foundation and educational work",
+          "url": "https://petlja.org/en/petlja/foundation/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Foundation registration",
+          "url": "https://petlja.org/en/petlja/termsofservice",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/petlja",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3360,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-robotsmali",
+      "name": "RobotsMali",
+      "url": "https://robotsmali.org/",
+      "description": "RobotsMali develops tools for understanding Bambara speech and teaches robotics and artificial intelligence in Mali. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ml",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Bamako research and education center runs the RobotsMali AI4D Lab. It publishes speech models under RobotsMali and their training and demonstration code under RobotsMali-AI.",
+      "catalog_names": [
+        "RobotsMali"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/RobotsMali"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/RobotsMali-AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research and education center",
+          "url": "https://robotsmali.org/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Lab team",
+          "url": "https://robotsmali.org/equipe-robotsmali-ai4d-lab/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Bamako contact address",
+          "url": "https://robotsmali.org/contact-us/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Center location",
+          "url": "https://www.linkedin.com/company/robotsmali",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/RobotsMali-AI",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model organization",
+          "url": "https://huggingface.co/RobotsMali",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3370,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-shisa-ai",
+      "name": "Shisa.AI",
+      "url": "https://shisa.ai/en/",
+      "description": "Shisa.AI develops bilingual models for Japanese and English, speech services and models for classifying text and images. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Shisa Inc. describes Shisa.AI as a Tokyo company. It distributes weights and operates an API that also offers models from other developers.",
+      "catalog_names": [
+        "Shisa.AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/shisa-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/shisa-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://shisa.ai/en/news/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://platform.shisa.ai/en/models/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Developer website",
+          "url": "https://shisa.ai/en/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company location",
+          "url": "https://shisa.ai/en/about/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/shisa-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization",
+          "url": "https://github.com/shisa-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Announcements",
+          "url": "https://shisa.ai/en/news/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Hosted models",
+          "url": "https://platform.shisa.ai/en/models/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and terms",
+          "url": "https://platform.shisa.ai/en/terms/conditions/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3380,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-sprintml",
+      "name": "SprintML",
+      "url": "https://sprintml.com/",
+      "description": "SprintML studies privacy and reliability in machine learning and develops models that replace personal information in text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "de",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab works at the CISPA Helmholtz Center for Information Security in Saarbrücken. It publishes its research code and model weights under the SprintML name.",
+      "catalog_names": [
+        "SprintML"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/SprintML"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/sprintml"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group",
+          "url": "https://sprintml.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Team and affiliations",
+          "url": "https://sprintml.com/team/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/sprintml",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/SprintML",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3390,
+      "verified_at": "2026-12-30",
+      "parent_organization": "CISPA Helmholtz Center for Information Security"
+    },
+    {
+      "id": "lab-tubitak-bilgem",
+      "name": "TÜBİTAK BİLGEM",
+      "url": "https://bilgem.tubitak.gov.tr/en/",
+      "description": "TÜBİTAK BİLGEM develops Turkish language models for text generation, retrieval and translation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "tr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Informatics and Information Security Research Center of TÜBİTAK leads the Bilge model family. Its presidency sits on the Gebze campus in Türkiye. BILGEM-AI publishes the weights.",
+      "catalog_names": [
+        "TÜBİTAK BİLGEM"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/BILGEM-AI"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://bilge.gov.tr/open-models/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research center and campus",
+          "url": "https://bilgem.tubitak.gov.tr/en/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model family",
+          "url": "https://bilge.gov.tr/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher organization",
+          "url": "https://huggingface.co/BILGEM-AI",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Open models",
+          "url": "https://bilge.gov.tr/open-models/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Parent and terms of use",
+          "url": "https://bilge.gov.tr/terms-of-use/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3400,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Scientific and Technological Research Council of Türkiye (TÜBİTAK)"
+    },
+    {
+      "id": "lab-eqlx",
+      "name": "eqlx",
+      "url": "https://eqlx.ai/",
+      "description": "eqlx builds small language models and classifiers for organizations that run AI on their own infrastructure. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "tr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "EQLX Yapay Zeka Teknolojileri Anonim Şirketi operates in Istanbul. It publishes models as eqlx-ai and separately offers custom engineering services.",
+      "catalog_names": [
+        "eqlx"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/eqlx-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/eqlx-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://eqlx.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://eqlx.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Istanbul team",
+          "url": "https://eqlx.ai/about",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Registered office",
+          "url": "https://eqlx.ai/terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer organization",
+          "url": "https://huggingface.co/eqlx-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Software organization",
+          "url": "https://github.com/eqlx-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model development",
+          "url": "https://eqlx.ai/small-language-models",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Security practices",
+          "url": "https://eqlx.ai/security",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering notes",
+          "url": "https://eqlx.ai/blog",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3410,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-iapp-technology",
+      "name": "iApp Technology",
+      "url": "https://iapp.co.th/en/",
+      "description": "iApp Technology develops Thai speech, document and language models and offers transcription and document processing APIs. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "th",
+      "admission_basis": "reviewed_release",
+      "organization_note": "iApp Technology Co., Ltd. identifies its head office in Pathum Thani. It publishes downloadable models as OpenThai and offers a separate Chinda product line.",
+      "catalog_names": [
+        "iApp Technology"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/iapp"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/iapp-technology"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://iapp.co.th/en/models"
+        },
+        {
+          "kind": "news",
+          "url": "https://iapp.co.th/en/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://iapp.co.th/en/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Head office",
+          "url": "https://iapp.co.th/en/contact-us",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Terms for online services",
+          "url": "https://iapp.co.th/en/terms-and-conditions",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/iapp",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Source repositories",
+          "url": "https://github.com/iapp-technology",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://iapp.co.th/en/models",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://iapp.co.th/en/research",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://iapp.co.th/en/about-us",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3420,
+      "verified_at": "2026-12-30"
     }
   ],
   "updated_at": "2026-12-28"
