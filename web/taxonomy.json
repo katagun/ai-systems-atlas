@@ -1294,6 +1294,10 @@
       "definition": "Headquartered in Malaysia (ISO 3166-1 MY)."
     },
     {
+      "id": "ml",
+      "name": "Mali"
+    },
+    {
       "id": "mt",
       "name": "Malta"
     },
@@ -1343,6 +1347,10 @@
     {
       "id": "sn",
       "name": "Senegal"
+    },
+    {
+      "id": "rs",
+      "name": "Serbia"
     },
     {
       "id": "sg",
@@ -3176,6 +3184,61 @@
       "id": "LicenseRef-Dhee-Research-Only-1.0",
       "name": "Dhee Research-Only Licence v1.0",
       "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-TUBITAK-Bilge-Community-1.0",
+      "name": "TÜBİTAK Bilge Community License Agreement 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-TUBITAK-Bilge-Naming",
+      "name": "TÜBİTAK Bilge Trademark and Naming Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-TUBITAK-Bilge-Use",
+      "name": "TÜBİTAK Bilge Terms of Use",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-TUBITAK-Bilge-Additional",
+      "name": "TÜBİTAK Bilge Additional Terms for Gemma models",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-OpenThai-Community-1.1",
+      "name": "OpenThai Community License 1.1",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-iApp-Service-Terms",
+      "name": "iApp Technology Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Shisa-API-Terms",
+      "name": "Shisa API Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Nordlyd-Beta-Upload",
+      "name": "Nordlyd public beta upload conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Map-Action-Display",
+      "name": "Map Action disclosure and source audio instructions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-RobotsMali-Soloni-Fintech-Use",
+      "name": "RobotsMali Soloni application safeguards",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Addis-AI-Terms",
+      "name": "Addis AI Terms of Use",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

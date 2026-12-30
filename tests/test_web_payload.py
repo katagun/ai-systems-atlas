@@ -80,6 +80,25 @@ class WebPayloadTests(unittest.TestCase):
             self.assertIn("id", layouts[row[0]])
         self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
 
+    def test_standalone_models_only_omit_an_exact_name_suffix(self) -> None:
+        payload = {
+            "models": [
+                {"id": "model-ai-tech-ar-v-1-0", "source_id": None, "name": "V 1.0+"},
+                {"id": "model-lab-m2", "source_id": None, "name": "M 2"},
+                {"id": "model-lab-caf", "source_id": None, "name": "Café"},
+                {"id": "model-lab-x", "source_id": None, "name": "..."},
+                {"id": "model-lab-v-1", "source_id": "X/A", "name": "V 1"},
+            ]
+        }
+        packed = build_web_payload.pack_model_payload(copy.deepcopy(payload))
+        first, *explicit = packed["models"]
+        fields = packed["model_fields"][first[0]]
+        self.assertNotIn("id", fields)
+        self.assertEqual(first[1 + fields.index("id_prefix")], "model-ai-tech-ar")
+        for row in explicit:
+            self.assertIn("id", packed["model_fields"][row[0]])
+        self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
+
     def test_model_tables_reuse_values_across_different_layouts(self) -> None:
         route = {"input": ["text", "image"], "output": ["text"]}
         payload = {
