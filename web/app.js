@@ -2971,8 +2971,9 @@ function initExplore() {
     button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
     renderRuntimeMatrix();
   });
+  $("#runtime-matrix-content").addEventListener("keydown", scrollRuntimeMatrix);
   mobileLayout.addEventListener("change", () => {
-    if ($("#explore").classList.contains("is-active")) renderRuntimeMatrix();
+    if ($("#explore").classList.contains("is-active")) renderRuntimeMatrix({ resizing: true });
   });
   Object.values(RUNTIME_MATRIX_CONTROLS).forEach(({ selector }) => $(selector).addEventListener("change", updateRuntimeMatrix));
   $("#matrix-reset").addEventListener("click", () => {
@@ -3014,13 +3015,25 @@ function initExploreTopics() {
   new ResizeObserver(highlight).observe(view);
 }
 
+// Choosing a deployment table leaves the fragment intact. A newer choice
+// must still supersede a queued scroll from opening Explore or going Back.
+let exploreScrollSerial = 0;
+function beginExploreScroll(hash) {
+  const serial = ++exploreScrollSerial;
+  return () => serial === exploreScrollSerial && location.hash === hash && $("#explore").classList.contains("is-active");
+}
+
 // The deferred view is still hidden when the browser first tries the fragment.
 // Wait for the long tables to settle and ignore stale navigation requests.
 function restoreExploreFragment() {
   const hash = location.hash;
   const target = document.getElementById(hash.slice(1));
   if (!target || !$("#explore").contains(target)) return false;
-  const isCurrent = () => location.hash === hash && $("#explore").classList.contains("is-active");
+  alignExploreWhenReady(target, beginExploreScroll(hash));
+  return true;
+}
+
+function alignExploreWhenReady(target, isCurrent) {
   document.fonts.ready.then(() => {
     if (!isCurrent()) return;
     // Cancel the browser's animated reload scroll. Its last frame can move
@@ -3030,7 +3043,6 @@ function restoreExploreFragment() {
       if (isCurrent()) target.scrollIntoView({ block: "start", behavior: "instant" });
     });
   });
-  return true;
 }
 
 const RUNTIME_MATRIX_CONTROLS = {
@@ -3096,6 +3108,18 @@ function syncRuntimeMatrixScroll() {
   scroll.setAttribute("aria-describedby", wide ? "runtime-matrix-note runtime-scroll-hint" : "runtime-matrix-note");
 }
 
+// A resize can interrupt the browser's animated arrow scroll before it
+// moves. Apply one step immediately when the region itself has focus.
+function scrollRuntimeMatrix(event) {
+  const region = event.target;
+  if (!region.matches(".runtime-matrix-scroll[tabindex]") || event.defaultPrevented || event.isComposing
+    || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const before = region.scrollLeft;
+  region.scrollBy({ left: event.key === "ArrowLeft" ? -40 : 40, behavior: "instant" });
+  if (region.scrollLeft !== before) event.preventDefault();
+}
+
 function runtimeFeatureCells(columns, traits, list) {
   if (list) {
     const items = columns.filter(column => traits.includes(column.id))
@@ -3108,7 +3132,7 @@ function runtimeFeatureCells(columns, traits, list) {
   }).join("");
 }
 
-function renderRuntimeMatrix() {
+function renderRuntimeMatrix({ resizing = false } = {}) {
   const accelerator = $("#matrix-accelerator").value;
   const modelFormat = $("#matrix-format").value;
   const field = $("#matrix-columns").value;
@@ -3129,6 +3153,12 @@ function renderRuntimeMatrix() {
   $("#runtime-matrix-count").textContent = mobileLayout.matches
     ? `${filters ? count : rows.length} runtimes` : `${count} reviewed runtimes`;
   $(".runtime-matrix-key").hidden = list || !rows.length;
+  // When the phone also shows the full matrix, keep focus and scroll
+  // position on the existing table across the layout breakpoint.
+  if (resizing && !list && $(".runtime-matrix:not(.runtime-list)")) {
+    syncRuntimeMatrixScroll();
+    return;
+  }
   runtimeMatrixSize.disconnect();
   $("#runtime-scroll-hint").hidden = true;
   if (!rows.length) {
@@ -3241,9 +3271,12 @@ function initDeploymentPicker() {
     if (counter.textContent !== count) counter.textContent = count;
   }
   select.addEventListener("change", () => {
+    const isCurrent = beginExploreScroll(location.hash);
     const target = reports[select.selectedIndex];
     $("p", target).focus({ preventScroll: true });
     target.scrollIntoView({ block: "start", behavior: "instant" });
+    // Native reload scrolling can resume when the last font arrives.
+    if (document.fonts.status === "loading" || document.readyState !== "complete") alignExploreWhenReady(target, isCurrent);
     highlight();
   });
   window.addEventListener("scroll", highlight, { passive: true });
@@ -5489,8 +5522,9 @@ function restoreFromURL({ boot = false } = {}) {
       if (backToTopic && $("#explore").contains(document.activeElement)) {
         const control = document.activeElement;
         const top = window.scrollY;
+        const isCurrent = beginExploreScroll(url.hash);
         requestAnimationFrame(() => {
-          if (location.hash !== url.hash || !$("#explore").classList.contains("is-active")) return;
+          if (!isCurrent()) return;
           window.scrollTo({ top, behavior: "instant" });
           control.focus({ preventScroll: true });
         });
