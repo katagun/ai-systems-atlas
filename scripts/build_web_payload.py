@@ -127,11 +127,12 @@ BOOT_FIELDS = {
     # for the same reason the flat ones are: the card prints the family and the
     # modality route out of it, and the modality facet filters on
     # source_metadata.modalities. The complete block rides with the detail.
-    # Group repeated classification fields for gzip.
+    # Keep the developer beside its namespace, then group classification
+    # fields for gzip. Only one of the IDs is needed for most releases.
     "models": (
-        "id",
-        "source_id",
         "developer",
+        "source_id",
+        "id",
         "name",
         "description",
         "source_metadata",
@@ -517,7 +518,11 @@ def dumps(payload) -> str:
 
 
 MODEL_TABLE_FIELDS = {
+    # Group the initial cards' descriptions so gzip can share disclosures.
+    "description",
     "source_metadata.modalities",
+    "source_metadata.reported_license",
+    "source_metadata.reported_open_weights",
     "model_type",
     "source_model",
     "licenses",

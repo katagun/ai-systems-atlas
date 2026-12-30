@@ -1164,6 +1164,10 @@
       "name": "Bulgaria"
     },
     {
+      "id": "kh",
+      "name": "Cambodia"
+    },
+    {
       "id": "ca",
       "name": "Canada",
       "definition": "Headquartered in Canada (ISO 3166-1 CA)."
@@ -1223,9 +1227,17 @@
       "name": "Greece"
     },
     {
+      "id": "hk",
+      "name": "Hong Kong"
+    },
+    {
       "id": "in",
       "name": "India",
       "definition": "Headquartered in India (ISO 3166-1 IN)."
+    },
+    {
+      "id": "id",
+      "name": "Indonesia"
     },
     {
       "id": "ir",
@@ -1271,6 +1283,10 @@
       "id": "lt",
       "name": "Lithuania",
       "definition": "Headquartered in Lithuania (ISO 3166-1 LT)."
+    },
+    {
+      "id": "mw",
+      "name": "Malawi"
     },
     {
       "id": "my",
@@ -3119,6 +3135,46 @@
     {
       "id": "LicenseRef-AITU-Kazakh-Speech-Research",
       "name": "AITU Kazakh Speech Lab Research Access Conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-NAMAA-EgyTalk-Prediction-Use",
+      "name": "NAMAA EgyTalk prediction use conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-X-Law-Service",
+      "name": "X-Law Agent and API Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-XLaw-JP-Output-Review",
+      "name": "XLaw-JP professional review conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Thinking-Friends-NC-1.0",
+      "name": "Thinking Friends Non-Commercial License 1.0",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Koelony-Service",
+      "name": "Koelony Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Koelony-Pica-Use",
+      "name": "Koelony Pica voice use conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Velvet-Usage-Restrictions",
+      "name": "Velvet sensitive data and usage restrictions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Dhee-Research-Only-1.0",
+      "name": "Dhee Research-Only Licence v1.0",
       "kind": "restricted"
     }
   ],

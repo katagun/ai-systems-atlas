@@ -87,8 +87,14 @@ class WebPayloadTests(unittest.TestCase):
                 {
                     "id": "model-first",
                     "source_id": None,
+                    "description": "First card",
                     "licenses": ["MIT", "Apache-2.0"],
-                    "source_metadata": {"modalities": route, "family": None},
+                    "source_metadata": {
+                        "modalities": route,
+                        "family": None,
+                        "reported_license": "MIT",
+                        "reported_open_weights": False,
+                    },
                     "flags": [],
                 },
                 {
@@ -96,6 +102,7 @@ class WebPayloadTests(unittest.TestCase):
                     "source_id": "X/next",
                     "source_metadata": {
                         "modalities": route,
+                        "reported_license": "MIT",
                         "reported_open_weights": False,
                     },
                     "flags": None,
@@ -110,6 +117,9 @@ class WebPayloadTests(unittest.TestCase):
         }
         packed = build_web_payload.pack_model_payload(copy.deepcopy(payload))
         tables = packed["model_values"]
+        self.assertEqual(tables["description"], ["First card"])
+        self.assertEqual(tables["source_metadata.reported_license"], ["MIT"])
+        self.assertEqual(tables["source_metadata.reported_open_weights"], [False])
         self.assertEqual(tables["source_metadata.modalities"], [route])
         self.assertEqual(tables["flags"], [[], None])
         self.assertEqual(len(tables["licenses"]), 2)

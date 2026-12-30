@@ -107,6 +107,7 @@ test("the Labs note and grid describe every way a lab is admitted", async ({ pag
 
 test("a lab dialog joins the records that name the lab and browses its releases in Models", async ({ page }) => {
   await page.goto("/?collection=labs");
+  await search(page, "Anthropic");
   await page.locator('#lab-grid .card-open[data-lab="lab-anthropic"]').click();
 
   const dialog = recordView(page, "lab");
