@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 1445
+model_releases: 1508
 models_dev_source_records: 1192
 model_candidates: 317
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 300 covering 1373 releases
+labs: 318 covering 1436 releases
 robots: 17
 ```
 
@@ -125,6 +125,8 @@ Accelerator coverage now spans CPU, CUDA, ROCm, Metal, Vulkan, SYCL, NPU, and Di
 The Agent packs collection under [ADR 032](adr/032-agent-packs-are-unscored-records-of-what-a-host-installs.md) opens with four records: claude-code-tresor as a process kit, agent-toolkit and Build with Claude as marketplaces, and Second Brain Starter as a vault bundle. Second Brain LLM Wiki and TypeSafe Agent Skills have since joined as skills bundles, making six at that point. Two of the six repositories reviewed for the collection failed its boundary test 4 from their trees and were held for a scored review under [ADR 031](adr/031-skill-packs-earn-records-by-owned-state-or-enforced-work.md); both reviews are now done. Superpowers is published as a scored coding-agent workflow on `skills/brainstorming/scripts/server.cjs`, the companion HTTP and WebSocket server its brainstorming skill starts, which serves screens, opens the user's browser, and collects the reader's selections. obsidian-claude-pkm is excluded: its four installed shell scripts commit, print, and count, no shipped script returns a blocking result, and its `permissions.deny` list is host configuration rather than a deny path in shipped code. `NVIDIA/skills` and `AI-Research-SKILLs` stay excluded as mirrors, and `knowledge-garden` stays excluded as a personal snapshot. A fifth record, Second Brain LLM Wiki, came from the 2026-09-17 exclusion re-review rather than from the queue: it had been excluded under ADR 031 two days before this collection existed, and its tree — four skill documents, six reference documents, and one idempotent scaffolding script — passes all four boundary tests as a skills bundle. Coverage here is opened, not surveyed; the class is admitted from the queue on the same significance judgement as any other. Scored systems that install as packs carry the `host_pack` deployment mode and are listed in the Packs scope beside the collection; nine records carry it as of 2026-09-18.
 
 ### Labs
+
+In Malawi, [Rexplore Research Labs](https://rexplore.ai/models) publishes three Luso models that translate between English and either Chichewa or Tumbuka. The two smaller models target offline use on phones. In Cambodia, the [Digital Government Committee](https://huggingface.co/DGC-AI/Hy-MT3-1.8B-khmer-tokext) expanded its translator’s vocabulary for Khmer. The December 30 review also covers two approaches to informal Bambara spelling. [Djelia’s Sani Norm](https://huggingface.co/djelia/sani-norm) rewrites the text in standard spelling, while [Sani Encoder](https://huggingface.co/djelia/sani-encoder) maps spelling variants to vectors for retrieval.
 
 Two Kazakh teams work on different stages of speech recognition. [AI4Kazakh](https://huggingface.co/ai4kazakh/whisper-large-v3-turbo-kk-ru-en) transcribes speech in Kazakh, Russian and English. [AITU Kazakh Speech Lab](https://huggingface.co/aitu-kazakh-asr/qwen2.5-1.5b-kazakh-gec-lora) corrects speech recognition errors in written transcripts, including Kazakh sentences with Russian words. The December 30 review also covers [MsingiAI](https://huggingface.co/msingiai/Msingi-Gemma-4-E4B) in Kenya, which trains models to propose tool calls in Kiswahili, Sheng and English, and [Mahasamut Lab](https://huggingface.co/Mahasamut-Lab/phukradueng-ocr-th) in Thailand, which develops offline readers for printed Thai and English.
 

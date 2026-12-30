@@ -17246,6 +17246,1052 @@
       "display_order": 3100,
       "verified_at": "2026-12-30",
       "parent_organization": "University of Oslo"
+    },
+    {
+      "id": "lab-almawave-labs",
+      "name": "Almawave Labs",
+      "url": "https://www.almawavelabs.com/",
+      "description": "Almawave Labs develops the Velvet family of multilingual language, vision and speech models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "it",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Almawave Labs S.r.l. is the Almaviva Group’s AI research company in Rome. It publishes the Velvet models under the AlmawaveLabs account.",
+      "catalog_names": [
+        "Almawave Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/AlmawaveLabs"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.almawavelabs.com/resources/news/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Almawave Labs",
+          "url": "https://www.almawavelabs.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Group affiliation and head office",
+          "url": "https://www.almawavelabs.com/company/about-us/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher account",
+          "url": "https://huggingface.co/AlmawaveLabs",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company news",
+          "url": "https://www.almawavelabs.com/resources/news/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Velvet model privacy policy",
+          "url": "https://www.almawavelabs.com/privacy-policy-velvet-models/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3110,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Almaviva Group"
+    },
+    {
+      "id": "lab-bkai-hust-foundation-models-lab",
+      "name": "BKAI-HUST Foundation Models Lab",
+      "url": "https://bkai.ai/research/foundation-models/",
+      "description": "The Foundation Models Lab at Hanoi University of Science and Technology develops Vietnamese language and speech models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "vn",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab publishes weights as bkai-foundation-models and shares inference code through the university’s BKAI research organization.",
+      "catalog_names": [
+        "BKAI-HUST Foundation Models Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/bkai-foundation-models"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/bkai-research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Foundation Models Lab",
+          "url": "https://bkai.ai/research/foundation-models/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Official lab account",
+          "url": "https://huggingface.co/bkai-foundation-models",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "University research center",
+          "url": "https://soict.hust.edu.vn/en/departments/bkai-center",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Foundation Models Lab director",
+          "url": "https://users.soict.hust.edu.vn/sangdv/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Center address",
+          "url": "https://bkai.ai/contactus/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/bkai-research",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research center",
+          "url": "https://bkai.ai/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3120,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Hanoi University of Science and Technology"
+    },
+    {
+      "id": "lab-bastionlab",
+      "name": "BastionLab",
+      "url": "https://www.bastionlabsecurity.com/",
+      "description": "BastionLab develops local classifiers for reviewing commands and other inputs to AI agents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "pl",
+      "admission_basis": "reviewed_release",
+      "organization_note": "BastionLab identifies Warsaw as its base and publishes its classifiers under the BastionLab name. Its commercial platform has separate terms.",
+      "catalog_names": [
+        "BastionLab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/BastionLab"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Bastion-Lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Publisher",
+          "url": "https://www.bastionlabsecurity.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Warsaw location",
+          "url": "https://www.bastionlabsecurity.com/privacy",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Platform terms",
+          "url": "https://www.bastionlabsecurity.com/terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model organization",
+          "url": "https://huggingface.co/BastionLab",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/Bastion-Lab",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Product documentation",
+          "url": "https://bastionlabsecurity.com/docs",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3130,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-dheeyantra",
+      "name": "DheeYantra Research Labs",
+      "url": "https://dheeyantra.com/",
+      "description": "DheeYantra Research Labs builds speech recognition and language models for Indian languages and multilingual assistants. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "DheeYantra Research Labs Private Limited operates Dhee.AI. The company lists its headquarters in Bengaluru and an additional office in Delaware.",
+      "catalog_names": [
+        "DheeYantra Research Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/dheeyantra"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/dheeyantra"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and offices",
+          "url": "https://dheeyantra.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.linkedin.com/company/dheeyantra-research-labs/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate identity",
+          "url": "https://www.dhee.ai/vagmi/privacy.html",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/dheeyantra",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code",
+          "url": "https://github.com/dheeyantra",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3140,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-digital-government-committee",
+      "name": "Digital Government Committee",
+      "url": "https://dgc.gov.kh/",
+      "description": "Cambodia’s Digital Government Committee publishes machine translation models for Khmer. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "kh",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The committee publishes translation checkpoints and datasets under DGC-AI. Tencent supplies the base models.",
+      "catalog_names": [
+        "Digital Government Committee"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/DGC-AI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Government portal",
+          "url": "https://dgc.gov.kh/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Committee remit",
+          "url": "https://dgc.gov.kh/en/about-dgc",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Government products",
+          "url": "https://dgc.gov.kh/en/product",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Translation publisher",
+          "url": "https://huggingface.co/DGC-AI",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Khmer adaptation",
+          "url": "https://huggingface.co/api/models/DGC-AI/Hy-MT3-30B-A3B-khmer-tokext?blobs=true",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3150,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-djelia",
+      "name": "Djelia",
+      "url": "https://www.djelia.cloud/",
+      "description": "Djelia develops tools for written and spoken Bambara, including models that handle informal spellings and switches into French. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ca",
+      "admission_basis": "reviewed_release",
+      "organization_note": "DJELIA Technologies Inc. identifies Quebec as its base. Its research group publishes the Sani checkpoints, and the company also runs a language API.",
+      "catalog_names": [
+        "Djelia"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/djelia"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/djelia-org"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Djelia",
+          "url": "https://www.djelia.cloud/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Team",
+          "url": "https://www.djelia.cloud/about",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company location and identity",
+          "url": "https://www.djelia.cloud/privacy",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Language API",
+          "url": "https://docs.djelia.cloud/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/djelia",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer repositories",
+          "url": "https://github.com/djelia-org",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3160,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-harva-deeplabs",
+      "name": "HarVa DeepLabs",
+      "url": "https://huggingface.co/harvadeeplabs",
+      "description": "HarVa DeepLabs publishes local speech processing and translation models, including the Panini series for Indian languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "in",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The HarVa DeepLabs publisher credits Asimov Super Intelligence on model releases. Its parent HarVa Groups lists its contact address in Bengaluru.",
+      "catalog_names": [
+        "Asimov Super Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/harvadeeplabs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/harvadeeplabs",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Contact address",
+          "url": "https://harvagroups.unaux.com/contact/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Group products",
+          "url": "https://harvagroups.unaux.com/products/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Panini development",
+          "url": "https://github.com/harvatechs/Panini-1",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer profile",
+          "url": "https://github.com/harvatechs",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3170,
+      "verified_at": "2026-12-30",
+      "parent_organization": "HarVa Groups"
+    },
+    {
+      "id": "lab-koelony",
+      "name": "Koelony",
+      "url": "https://koelony.com/",
+      "description": "Koelony develops speech recognition, synthesis and retrieval models for Hong Kong Cantonese. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "hk",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Hong Kong team publishes its models under Koelony and offers paid voice services. A sole proprietor operates those services for the team.",
+      "catalog_names": [
+        "Koelony"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/koelony"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/koelony"
+        },
+        {
+          "kind": "news",
+          "url": "https://koelony.com/blog/"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://koelony.com/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://koelony.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Development team",
+          "url": "https://github.com/koelony",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Published weights",
+          "url": "https://huggingface.co/koelony",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model news",
+          "url": "https://koelony.com/blog/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator",
+          "url": "https://koelony.com/terms/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3180,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-lamop",
+      "name": "LaMOP",
+      "url": "https://lamop.pantheonsorbonne.fr/",
+      "description": "LaMOP develops text recognition and entity extraction models for medieval manuscripts and historical transcriptions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "fr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Laboratoire de médiévistique occidentale de Paris is a joint CNRS and Paris 1 Panthéon-Sorbonne research unit in Paris. It publishes the models as LaMOP.",
+      "catalog_names": [
+        "LaMOP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/LaMOP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Laboratory and Paris address",
+          "url": "https://lamop.pantheonsorbonne.fr/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research unit and institutional ties",
+          "url": "https://lamop.pantheonsorbonne.fr/lamop/presentation-lunite",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Digital medieval studies",
+          "url": "https://lamop.pantheonsorbonne.fr/axes-recherche/medievistique-numerique",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publishing account",
+          "url": "https://huggingface.co/LaMOP",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3190,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-mcgill-nlp",
+      "name": "McGill NLP",
+      "url": "https://mcgill-nlp.github.io/",
+      "description": "McGill NLP studies language understanding and generation and develops techniques for reducing communication between model experts. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "ca",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Montreal group is affiliated with McGill University and Mila, the Quebec AI Institute. It publishes the EchoMoE research checkpoints through McGill-NLP.",
+      "catalog_names": [
+        "McGill NLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/McGill-NLP"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/McGill-NLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and affiliations",
+          "url": "https://mcgill-nlp.github.io/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model organization",
+          "url": "https://huggingface.co/McGill-NLP",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/McGill-NLP",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "EchoMoE project and authors",
+          "url": "https://mcgill-nlp.github.io/EchoMoE/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "University",
+          "url": "https://www.mcgill.ca/",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3200,
+      "verified_at": "2026-12-30",
+      "parent_organization": "McGill University"
+    },
+    {
+      "id": "lab-namaa-community",
+      "name": "NAMAA Community",
+      "url": "https://huggingface.co/NAMAA-Space",
+      "description": "NAMAA Community develops Arabic speech and language models for transcription, diacritics and dialect analysis. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "sa",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The nonprofit Network for Advancing Modern Arabic NLP and AI lists Riyadh as its headquarters. It publishes models as NAMAA-Space and code as NAMAA-ORG.",
+      "catalog_names": [
+        "NAMAA Community"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/NAMAA-Space"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/NAMAA-ORG"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/NAMAA-Space",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Community repositories",
+          "url": "https://github.com/NAMAA-ORG",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and organization type",
+          "url": "https://www.linkedin.com/company/namaa-community",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3210,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-nusaterra",
+      "name": "NusaTerra",
+      "url": "https://nusaterra.site/",
+      "description": "NusaTerra develops Indonesian language models for document review and local tool use. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "id",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The independent Indonesian team develops its own models and packages them in desktop software. Its website identifies the releases published under the nusaterra account.",
+      "catalog_names": [
+        "NusaTerra"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://nusaterra.site/models/"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://nusaterra.site/releases/"
+        },
+        {
+          "kind": "news",
+          "url": "https://nusaterra.site/research/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab location",
+          "url": "https://nusaterra.site/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://nusaterra.site/models/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Release history",
+          "url": "https://nusaterra.site/releases/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research index",
+          "url": "https://nusaterra.site/research/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Desktop applications",
+          "url": "https://nusaterra.site/products/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publishing account",
+          "url": "https://huggingface.co/nusaterra",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model credits",
+          "url": "https://huggingface.co/nusaterra/inapelago-4b/resolve/30c3daf055af2f9686a8c409c9efeba7c881fd17/README.md",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3220,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-pharos-ai-factory",
+      "name": "Pharos AI Factory",
+      "url": "https://www.pharos-aifactory.eu/",
+      "description": "Pharos AI Factory develops the Phos family for Modern and Ancient Greek and other European languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "gr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Greece’s national AI initiative publishes the Phos checkpoints through its language and culture team. The Athena Research Center leads the language work with Greek university and research partners.",
+      "catalog_names": [
+        "Pharos AI Factory"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/PharosAIFactory"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.pharos-aifactory.eu/category/news/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Greek national initiative",
+          "url": "https://www.pharos-aifactory.eu/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Language and culture team",
+          "url": "https://www.pharos-aifactory.eu/language-culture/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Project remit",
+          "url": "https://www.pharos-aifactory.eu/about/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Project news",
+          "url": "https://www.pharos-aifactory.eu/category/news/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/PharosAIFactory",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3230,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-privoid-ai",
+      "name": "Privoid.ai",
+      "url": "https://privoid.ai/",
+      "description": "Privoid.ai builds compact models for local text classification and multilingual retrieval. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "ae",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Auras Innovation Electronics Trading Co. L.L.C operates the Privoid.ai brand in Dubai. The site links directly to the Privoid-ai releases.",
+      "catalog_names": [
+        "Privoid.ai"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Privoid-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Models and development work",
+          "url": "https://privoid.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and address",
+          "url": "https://privoid.ai/terms",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy notice",
+          "url": "https://privoid.ai/privacy",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Public model account",
+          "url": "https://huggingface.co/Privoid-ai",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3240,
+      "verified_at": "2026-12-30",
+      "parent_organization": "Auras Innovation Electronics Trading Co. L.L.C"
+    },
+    {
+      "id": "lab-rexplore",
+      "name": "Rexplore Research Labs",
+      "url": "https://rexplore.ai/",
+      "description": "Rexplore Research Labs develops translation models for Chichewa and Tumbuka and builds customer support software for African languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "mw",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Lilongwe team publishes its Luso translation models through suru8-ai. Luso8 is its customer engagement product.",
+      "catalog_names": [
+        "Rexplore Research Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/suru8-ai"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://rexplore.ai/models"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/rexplore-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://rexplore.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and location",
+          "url": "https://rexplore.ai/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research and products",
+          "url": "https://docs.rexplore.ai/company/about",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Luso models",
+          "url": "https://rexplore.ai/models",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher and aliases",
+          "url": "https://huggingface.co/suru8-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Developer repositories",
+          "url": "https://github.com/rexplore-ai",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher blog",
+          "url": "https://rexplore.ai/blog",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3250,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-thinking-friends",
+      "name": "Thinking Friends",
+      "url": "https://huggingface.co/thinking-friends",
+      "description": "Thinking Friends develops Korean inquiry classifiers and computer vision models for manufacturing and retail. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "kr",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Korean company publishes TF-Decision and TFVision as thinking-friends. It handles commercial license requests separately from weight access.",
+      "catalog_names": [
+        "Thinking Friends"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/thinking-friends"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and model catalog",
+          "url": "https://huggingface.co/thinking-friends",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Commercial contact site",
+          "url": "https://tftas.com/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "TF-Decision release",
+          "url": "https://huggingface.co/api/models/thinking-friends/tf-decision-1.0?blobs=true",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3260,
+      "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-transducens",
+      "name": "Transducens",
+      "url": "https://transducens.dlsi.ua.es/about/",
+      "description": "Transducens develops machine translation models at the University of Alicante, including translators that write Valencian. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "es",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The research group belongs to the DLSI department at the University of Alicante in Spain. It publishes the adapted translators under the Transducens name.",
+      "catalog_names": [
+        "Transducens"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Transducens"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/transducens"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Group and Spanish address",
+          "url": "https://transducens.dlsi.ua.es/about/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research projects",
+          "url": "https://transducens.dlsi.ua.es/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Research staff",
+          "url": "https://transducens.dlsi.ua.es/team/current-members/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/Transducens",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Code repositories",
+          "url": "https://github.com/transducens",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3270,
+      "verified_at": "2026-12-30",
+      "parent_organization": "University of Alicante"
+    },
+    {
+      "id": "lab-x-law",
+      "name": "X-Law",
+      "url": "https://x-law.jp/",
+      "description": "X-Law develops models and a retrieval service for questions about Japanese law. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "jp",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Tokyo company identifies itself as X-Law LLC. It operates X-Law Agent and publishes the XLaw-JP checkpoints under X-LawJapan.",
+      "catalog_names": [
+        "X-Law"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/X-LawJapan"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "X-Law Agent",
+          "url": "https://x-law.jp/",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Company and registered office",
+          "url": "https://x-law.jp/company",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Product and model",
+          "url": "https://x-law.jp/about",
+          "verified_at": "2026-12-30"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/X-LawJapan",
+          "verified_at": "2026-12-30"
+        }
+      ],
+      "display_order": 3280,
+      "verified_at": "2026-12-30"
     }
   ],
   "updated_at": "2026-12-28"
