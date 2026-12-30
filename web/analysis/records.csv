@@ -62,6 +62,7 @@ inference,xai-api,reviewed,xAI API,direct_model_api,,,2026-08-28
 inference,zai-model-api,reviewed,Z.ai Model API,direct_model_api,,,2026-08-28
 inference,zhipu-bigmodel,reviewed,Zhipu AI Open Platform,direct_model_api,,,2026-08-31
 labs,lab-169pi,reviewed,169Pi,ai_company,,,2026-12-04
+labs,lab-aalto-speech-synthesis,reviewed,Aalto Speech Synthesis Research,public_research,,,2026-12-30
 labs,lab-abacus-ai,reviewed,Abacus.AI,ai_company,,,2026-12-28
 labs,lab-ace-music,reviewed,ACE-Music,ai_company,,,2026-12-13
 labs,lab-adalat-ai,reviewed,Adalat AI,public_research,,,2026-12-29
@@ -72,8 +73,11 @@ labs,lab-ai-singapore,reviewed,AI Singapore,public_research,,,2026-09-25
 labs,lab-ai2,reviewed,Allen Institute for AI,public_research,,,2026-10-13
 labs,lab-ai21-labs,reviewed,AI21 Labs,ai_company,,,2026-09-25
 labs,lab-ai4bharat,reviewed,AI4Bharat,public_research,,,2026-12-29
+labs,lab-ai4kazakh,reviewed,AI4Kazakh,public_research,,,2026-12-30
+labs,lab-ai71,reviewed,AI71,ai_company,,,2026-12-30
 labs,lab-aiax-lab,reviewed,AIAX Lab,public_research,,,2026-12-29
 labs,lab-aikido-security,reviewed,Aikido Security,technology_company,,,2026-09-25
+labs,lab-aitu-kazakh-speech-lab,reviewed,AITU Kazakh Speech Lab,public_research,,,2026-12-30
 labs,lab-aleph-alpha,reviewed,Aleph Alpha,ai_company,,,2026-12-28
 labs,lab-alibaba,reviewed,Alibaba,technology_company,,,2026-09-25
 labs,lab-amazon,reviewed,Amazon,technology_company,,,2026-10-03
@@ -90,8 +94,10 @@ labs,lab-atlantica,reviewed,Atlantica,ai_company,,,2026-12-29
 labs,lab-awarri,reviewed,Awarri Technologies,ai_company,,,2026-12-29
 labs,lab-baai,reviewed,Beijing Academy of Artificial Intelligence,public_research,,,2026-10-13
 labs,lab-baidu,reviewed,Baidu,technology_company,,,2026-10-13
+labs,lab-balidea-ai-lab,reviewed,Balidea AI Lab,technology_company,,,2026-12-30
 labs,lab-base-labs,reviewed,Base Labs,ai_company,,,2026-12-05
 labs,lab-basically-ai,reviewed,basically AI,ai_company,,,2026-12-28
+labs,lab-basyauma-technologies,reviewed,Basyauma Technologies LLC,technology_company,,,2026-12-30
 labs,lab-bh-language-ai,reviewed,BH Language AI,ai_company,,,2026-12-29
 labs,lab-bharatgen,reviewed,BharatGen,public_research,,,2026-12-29
 labs,lab-bitropy,reviewed,Bitropy,technology_company,,,2026-12-28
@@ -102,6 +108,7 @@ labs,lab-boston-dynamics,reviewed,Boston Dynamics,technology_company,,,2026-10-0
 labs,lab-bria,reviewed,Bria,ai_company,,,2026-12-28
 labs,lab-bsc-lt,reviewed,BSC Language Technologies Laboratory,public_research,,,2026-12-29
 labs,lab-buet-cse-nlp,reviewed,BUET CSE NLP Group,public_research,,,2026-12-29
+labs,lab-but-fit,reviewed,"Faculty of Information Technology, Brno University of Technology",public_research,,,2026-12-30
 labs,lab-butler-compute,reviewed,Butler Compute,ai_company,,,2026-12-27
 labs,lab-byteai,reviewed,ByteAI,ai_company,,,2026-12-28
 labs,lab-bytedance,reviewed,ByteDance,technology_company,,,2026-09-25
@@ -111,6 +118,7 @@ labs,lab-cartesia,reviewed,Cartesia,ai_company,,,2026-12-28
 labs,lab-castorini,reviewed,Castorini,public_research,,,2026-12-29
 labs,lab-cenia-chile,reviewed,Centro Nacional de Inteligencia Artificial (CENIA),public_research,,,2026-12-29
 labs,lab-cloudflare,reviewed,Cloudflare,technology_company,,,2026-12-13
+labs,lab-cmkl-university,reviewed,CMKL University,public_research,,,2026-12-30
 labs,lab-cognition-ai,reviewed,Cognition AI,ai_company,,,2026-12-05
 labs,lab-cohere,reviewed,Cohere,ai_company,,,2026-10-03
 labs,lab-coil-d,reviewed,Centre of Indian Language Data,public_research,,,2026-12-29
@@ -127,6 +135,7 @@ labs,lab-emergent-knowledge,reviewed,Emergent Knowledge,public_research,,,2026-1
 labs,lab-engineered-arts,reviewed,Engineered Arts,ai_company,,,2026-10-07
 labs,lab-fabryka-ai,reviewed,Fabryka AI,ai_company,,,2026-12-29
 labs,lab-fastino,reviewed,Fastino Labs,ai_company,,,2026-12-29
+labs,lab-faur-ai,reviewed,Faur AI,ai_company,,,2026-12-30
 labs,lab-feanor-labs,reviewed,Feanor Labs,technology_company,,,2026-12-29
 labs,lab-fermion-research,reviewed,Fermion Research,ai_company,,,2026-12-28
 labs,lab-figure-ai,reviewed,Figure AI,ai_company,,,2026-10-03
@@ -177,6 +186,7 @@ labs,lab-kyrgyz-ai-research-institute,reviewed,Kyrgyz AI Research Institute,publ
 labs,lab-lablup,reviewed,Lablup,technology_company,,,2026-12-28
 labs,lab-laion,reviewed,LAION,public_research,,,2026-12-29
 labs,lab-langchain,reviewed,LangChain,ai_company,,,2026-12-27
+labs,lab-lansy,reviewed,Lansy,ai_company,,,2026-12-30
 labs,lab-lelapa-ai,reviewed,Lelapa AI,ai_company,,,2026-12-29
 labs,lab-levanto,reviewed,Levanto,ai_company,,,2026-12-27
 labs,lab-lighton,reviewed,LightOn,ai_company,,,2026-12-28
@@ -189,6 +199,7 @@ labs,lab-llm-jp,reviewed,LLM-jp,public_research,,,2026-12-28
 labs,lab-localdoc,reviewed,LocalDoc,ai_company,,,2026-12-29
 labs,lab-lumine-research,reviewed,Lumine Research,public_research,,,2026-12-13
 labs,lab-magicpath,reviewed,MagicPath,ai_company,,,2026-12-05
+labs,lab-mahasamut-lab,reviewed,Mahasamut Lab,ai_company,,,2026-12-30
 labs,lab-maincode,reviewed,Maincode,ai_company,,,2026-12-28
 labs,lab-malta-nlp,reviewed,University of Malta NLP Group,public_research,,,2026-12-29
 labs,lab-maritaca-ai,reviewed,Maritaca AI,ai_company,,,2026-12-29
@@ -205,17 +216,21 @@ labs,lab-moondream,reviewed,Moondream,ai_company,,,2026-12-28
 labs,lab-moonshot-ai,reviewed,Moonshot AI,ai_company,,,2026-09-25
 labs,lab-morph,reviewed,Morph,ai_company,,,2026-12-27
 labs,lab-motif-technologies,reviewed,Motif Technologies,ai_company,,,2026-09-25
+labs,lab-msingiai,reviewed,MsingiAI,ai_company,,,2026-12-30
 labs,lab-nace-ai,reviewed,Nace.AI,ai_company,,,2026-12-05
 labs,lab-naiss,reviewed,NAISS,public_research,,,2026-12-29
 labs,lab-naiveai,reviewed,NaiveAI,ai_company,,,2026-12-05
 labs,lab-nanbeige,reviewed,Nanbeige LLM Lab,ai_company,,,2026-12-13
 labs,lab-nb-ai-lab,reviewed,National Library of Norway AI Lab,public_research,,,2026-12-29
 labs,lab-nbk-ai-center,reviewed,NBK AI Center,public_research,,,2026-12-29
+labs,lab-nectec,reviewed,NECTEC,public_research,,,2026-12-30
 labs,lab-nepal-get-online,reviewed,Nepal Get Online,technology_company,,,2026-12-29
 labs,lab-nlpc-uom,reviewed,National Languages Processing Centre,public_research,,,2026-12-29
 labs,lab-nous-research,reviewed,Nous Research,ai_company,,,2026-10-13
 labs,lab-nvidia,reviewed,NVIDIA,technology_company,,,2026-09-25
+labs,lab-olaverse-lab,reviewed,Olaverse Lab,ai_company,,,2026-12-30
 labs,lab-one-x-technologies,reviewed,1X Technologies,ai_company,,,2026-10-03
+labs,lab-onyultea,reviewed,ONYULTEA,ai_company,,,2026-12-30
 labs,lab-openai,reviewed,OpenAI,ai_company,,,2026-12-27
 labs,lab-openbmb,reviewed,OpenBMB,ai_company,,,2026-09-25
 labs,lab-opencerebral,reviewed,OpenCerebral,public_research,,,2026-12-29
@@ -245,6 +260,7 @@ labs,lab-proxecto-nos,reviewed,Proxecto Nós,public_research,,,2026-12-29
 labs,lab-proxima-ai,reviewed,Proxima AI Company,ai_company,,,2026-12-29
 labs,lab-pruna-ai,reviewed,Pruna AI,ai_company,,,2026-12-28
 labs,lab-pulse,reviewed,Pulse,ai_company,,,2026-12-28
+labs,lab-pythainlp,reviewed,PyThaiNLP,public_research,,,2026-12-30
 labs,lab-qcri,reviewed,Qatar Computing Research Institute,public_research,,,2026-12-29
 labs,lab-qdrant,reviewed,Qdrant,technology_company,,,2026-12-28
 labs,lab-radixark,reviewed,RadixArk,ai_company,,,2026-12-04
@@ -252,6 +268,7 @@ labs,lab-recraft,reviewed,Recraft,ai_company,,,2026-12-28
 labs,lab-recursive,reviewed,Recursive,ai_company,,,2026-12-04
 labs,lab-reflection-ai,reviewed,Reflection AI,ai_company,,,2026-10-07
 labs,lab-reka,reviewed,Reka AI,ai_company,,,2026-10-14
+labs,lab-repli-ai,reviewed,Repli AI,ai_company,,,2026-12-30
 labs,lab-resemble-ai,reviewed,Resemble AI,ai_company,,,2026-12-29
 labs,lab-respan,reviewed,Respan,ai_company,,,2026-12-27
 labs,lab-ricursive-intelligence,reviewed,Ricursive Intelligence,ai_company,,,2026-12-04
@@ -274,12 +291,14 @@ labs,lab-semfence,reviewed,SemFence,technology_company,,,2026-12-28
 labs,lab-sensetime,reviewed,SenseTime,ai_company,,,2026-12-05
 labs,lab-shanghai-ai-laboratory,reviewed,Shanghai AI Laboratory,public_research,,,2026-10-13
 labs,lab-shanghai-innovation-institute,reviewed,Shanghai Innovation Institute,public_research,,,2026-12-13
+labs,lab-shenasa,reviewed,Shenasa.ai,ai_company,,,2026-12-30
 labs,lab-shengshu,reviewed,ShengShu Technology,ai_company,,,2026-12-13
 labs,lab-soket-ai,reviewed,Soket AI,ai_company,,,2026-12-06
 labs,lab-sourceful,reviewed,Sourceful,ai_company,,,2026-12-27
 labs,lab-soynade-research,reviewed,Soynade Research,ai_company,,,2026-12-29
 labs,lab-speakleash,reviewed,SpeakLeash Foundation,public_research,,,2026-12-29
 labs,lab-stanford-nlp,reviewed,Stanford NLP Group,public_research,,,2026-09-29
+labs,lab-stargate-africa,reviewed,Stargate Africa,public_research,,,2026-12-30
 labs,lab-stepfun,reviewed,StepFun,ai_company,,,2026-10-03
 labs,lab-stockmark,reviewed,Stockmark,ai_company,,,2026-12-29
 labs,lab-suarify,reviewed,Suarify,ai_company,,,2026-12-28
@@ -295,6 +314,7 @@ labs,lab-syv-ai,reviewed,syv.ai,ai_company,,,2026-12-28
 labs,lab-tahrirchi,reviewed,Tahrirchi,ai_company,,,2026-12-29
 labs,lab-tartunlp,reviewed,TartuNLP,public_research,,,2026-12-29
 labs,lab-tbc,reviewed,The Biological Computing Co.,technology_company,,,2026-12-27
+labs,lab-tbilisi-ai-lab,reviewed,Tbilisi AI Lab,public_research,,,2026-12-30
 labs,lab-telegram,reviewed,Telegram,technology_company,,,2026-12-28
 labs,lab-tencent,reviewed,Tencent,technology_company,,,2026-09-25
 labs,lab-tether-ai-research,reviewed,Tether AI Research,ai_company,,,2026-12-05
@@ -316,9 +336,11 @@ labs,lab-typesafe-ai,reviewed,TypeSafe AI,ai_company,,,2026-09-25
 labs,lab-typhoon,reviewed,Typhoon,ai_company,,,2026-12-29
 labs,lab-udgam-labs,reviewed,Udgam Labs,ai_company,,,2026-12-29
 labs,lab-ufak-ai,reviewed,ufak AI,ai_company,,,2026-12-29
+labs,lab-uio-ltg,reviewed,University of Oslo Language Technology Group,public_research,,,2026-12-30
 labs,lab-ukp-lab,reviewed,UKP Lab,public_research,,,2026-12-28
 labs,lab-unimetype,reviewed,UnimeType,ai_company,,,2026-12-29
 labs,lab-unitree-robotics,reviewed,Unitree Robotics,ai_company,,,2026-10-03
+labs,lab-unsw-nlp,reviewed,UNSW-NLP Group,public_research,,,2026-12-30
 labs,lab-upstage,reviewed,Upstage,ai_company,,,2026-10-03
 labs,lab-valendra,reviewed,Valendra,technology_company,,,2026-12-28
 labs,lab-vertex-agi,reviewed,Vertex AGI,public_research,,,2026-12-28
@@ -340,6 +362,7 @@ labs,lab-z-ai,reviewed,Z.ai,ai_company,,,2026-09-25
 labs,lab-zurichnlp,reviewed,ZurichNLP,public_research,,,2026-12-29
 labs,lab-zyphra,reviewed,Zyphra,ai_company,,,2026-12-13
 models,model-169pi-alpie-seed,reviewed,Alpie Seed,multimodal_language_model,,,2026-12-04
+models,model-aalto-speech-synthesis-qwen3-asr-0-6b-hf-fi-is,reviewed,Qwen3-ASR 0.6B Finnish and Icelandic,multimodal_language_model,,,2026-12-30
 models,model-abacusai-dracarys-llama-3-1-70b-instruct,imported_source,Dracarys Llama 3.1 70B Instruct,,,abacusai/dracarys-llama-3.1-70b-instruct,
 models,model-abacusai-smaug-flash,reviewed,Smaug Flash,language_model,,abacusai/smaug-flash,2026-12-28
 models,model-ace-music-ace-music-v1-flash,reviewed,ACE-Music-V1-Flash,audio_generation_model,,,2026-12-13
@@ -370,6 +393,9 @@ models,model-ai21-jamba-large,reviewed,Jamba Large 1.6,language_model,,ai21/jamb
 models,model-ai21-jamba-mini,reviewed,Jamba Mini 1.6,language_model,,ai21/jamba-mini,2026-09-22
 models,model-ai4bharat-brailleqwen-2b,reviewed,BrailleQwen-2B,multimodal_language_model,,,2026-12-29
 models,model-ai4bharat-indicbart,reviewed,IndicBART,language_model,,,2026-12-29
+models,model-ai4kazakh-whisper-large-v3-turbo-kk-ru-en,reviewed,Whisper Large v3 Turbo Kazakh–Russian–English,multimodal_language_model,,,2026-12-30
+models,model-ai4kazakh-xlm-roberta-large-kaznerd,reviewed,XLM-RoBERTa Large KazNERD,judgment_model,,,2026-12-30
+models,model-ai71ai-sirocco-asr-v1,reviewed,Sirocco-ASR-v1,multimodal_language_model,,,2026-12-30
 models,model-aiax-lab-eunyul-8b-base,reviewed,Eunyul-8B-Base v0.1,language_model,,,2026-12-29
 models,model-aiinstitutelncc-manaca-1b-base,reviewed,Manacá-1B Base,language_model,,,2026-12-29
 models,model-aiinstitutelncc-manaca-1b-instruct,reviewed,Manacá-1B Instruct,language_model,,,2026-12-29
@@ -379,6 +405,7 @@ models,model-aion-labs-aion-3-0,imported_source,Aion-3.0,,,aion-labs/aion-3.0,
 models,model-aion-labs-aion-3-0-mini,imported_source,Aion-3.0-Mini,,,aion-labs/aion-3.0-mini,
 models,model-aion-labs-aion-rp-llama-3-1-8b,imported_source,Aion-RP 1.0 (8B),,,aion-labs/aion-rp-llama-3.1-8b,
 models,model-aisingapore-gemma-sea-lion-v4-27b-it,reviewed,Gemma-SEA-LION-v4-27B-IT,multimodal_language_model,,aisingapore/gemma-sea-lion-v4-27b-it,2026-12-04
+models,model-aitu-kazakh-asr-qwen2-5-1-5b-kazakh-gec-lora,reviewed,Qwen2.5 1.5B Kazakh ASR Error Corrector,language_model,,,2026-12-30
 models,model-aleph-alpha-bienenelfe-1-1,reviewed,Bienenelfe 1.1,language_model,,,2026-12-28
 models,model-aleph-alpha-bienenelfe-mini,reviewed,Bienenelfe Mini,language_model,,,2026-12-28
 models,model-aleph-alpha-bienenelfe-mini-base,reviewed,Bienenelfe Mini Base,language_model,,,2026-12-28
@@ -618,6 +645,9 @@ models,model-baidu-ernie-light-dt-1-0,reviewed,ERNIE-Light-DT-1.0,language_model
 models,model-baidu-ernie-wizshot-me-2-0,reviewed,ERNIE-Wizshot-ME-2.0,video_generation_model,,,2026-12-27
 models,model-baidu-ernie-wizshot-r1,reviewed,ERNIE-Wizshot-R1,video_generation_model,,,2026-12-27
 models,model-baidu-unlimited-svg,reviewed,Unlimited-SVG,multimodal_language_model,,baidu/unlimited-svg,2026-12-13
+models,model-balidea-ai-lab-guardbertmtl,reviewed,GuardBertMTL,judgment_model,,,2026-12-30
+models,model-balidea-ai-lab-medium-guardbertmtl,reviewed,Medium-GuardBertMTL,judgment_model,,,2026-12-30
+models,model-balidea-ai-lab-micro-guardbertmtl,reviewed,Micro-GuardBertMTL,judgment_model,,,2026-12-30
 models,model-bananapeellabs-peel-listen-1,reviewed,Peel Listen 1,multimodal_language_model,,,2026-12-28
 models,model-baseten-bison-1,reviewed,bison-1,judgment_model,,baseten/bison-1,2026-12-05
 models,model-baseten-elephant-1,reviewed,elephant-1,judgment_model,,baseten/elephant-1,2026-12-27
@@ -625,6 +655,8 @@ models,model-baseten-groundhog-1,reviewed,groundhog-1,judgment_model,,baseten/gr
 models,model-baseten-joey-1,reviewed,joey-1,judgment_model,,baseten/joey-1,2026-12-27
 models,model-baseten-mammoth-1,reviewed,mammoth-1,judgment_model,,baseten/mammoth-1,2026-12-27
 models,model-basically-ai-pebble-1-5,reviewed,Pebble 1.5,multimodal_language_model,,,2026-12-28
+models,model-basyauma-tech-basyauma-asr-lite,reviewed,Basyauma-ASR Lite,multimodal_language_model,,,2026-12-30
+models,model-basyauma-tech-japanese-asr-streaming-tiny-v0-1,reviewed,Japanese ASR Streaming Tiny v0.1,multimodal_language_model,,,2026-12-30
 models,model-bfl-flux-2-dev,reviewed,FLUX.2 [dev],image_generation_model,,,2026-10-01
 models,model-bh-language-ai-bs-chat-1-2b-rag-v2,reviewed,BS Chat 1.2B RAG v2,language_model,,,2026-12-29
 models,model-bh-language-ai-bs-chat-2-4b-rag-v3,reviewed,BS Chat 2.4B RAG v3,language_model,,,2026-12-29
@@ -658,6 +690,12 @@ models,model-blackfrost-research-icewall-8b,reviewed,IceWall-8B v4,judgment_mode
 models,model-bria-fibo-generate-1-5,reviewed,FIBO Generate 1.5,image_generation_model,,bria/fibo-generate-1.5,2026-12-28
 models,model-bsc-lt-switchxl-think-openthinker3-7b,reviewed,SwitchXL-Think-OpenThinker3-7B,language_model,,,2026-12-29
 models,model-bsc-lt-switchxl-think-smollm3-3b,reviewed,SwitchXL-Think-SmolLM3-3B,language_model,,,2026-12-29
+models,model-but-fit-metakat-article-title-page-qwen,reviewed,MetaKat Article Title Page Qwen,multimodal_language_model,,,2026-12-30
+models,model-but-fit-metakat-article-toc-qwen,reviewed,MetaKat Article Table of Contents Qwen,multimodal_language_model,,,2026-12-30
+models,model-but-fit-metakat-chapter-title-page-qwen,reviewed,MetaKat Chapter Title Page Qwen,multimodal_language_model,,,2026-12-30
+models,model-but-fit-metakat-chapter-toc-qwen,reviewed,MetaKat Chapter Table of Contents Qwen,multimodal_language_model,,,2026-12-30
+models,model-but-fit-metakat-monograph-biblio-qwen,reviewed,MetaKat Monograph Biblio Qwen,multimodal_language_model,,,2026-12-30
+models,model-but-fit-metakat-periodical-biblio-qwen,reviewed,MetaKat Periodical Biblio Qwen,multimodal_language_model,,,2026-12-30
 models,model-butler-cicero,reviewed,Cicero,judgment_model,,butler/cicero,2026-12-27
 models,model-byte-ai-sa-byte-embedding-v1,reviewed,Byte Embedding v1,embedding_model,,,2026-12-28
 models,model-byte-ai-sa-byte-rerank-v1,reviewed,Byte Rerank v1,rerank_model,,,2026-12-28
@@ -734,6 +772,8 @@ models,model-classla-xlm-r-rogsent-ctx-si,reviewed,xlm-r-rogsent-ctx-si,judgment
 models,model-cloudflare-clef,reviewed,Clef,judgment_model,,cloudflare/clef,2026-12-13
 models,model-cloudflare-clef-2,reviewed,Clef 2,judgment_model,,cloudflare/clef-2,2026-12-13
 models,model-cloudflare-clef-flash,reviewed,Clef Flash,judgment_model,,cloudflare/clef-flash,2026-12-13
+models,model-cmkl-mango1-5-qwen3-5-9b,reviewed,MANGO1.5 Qwen3.5 9B,language_model,,,2026-12-30
+models,model-cmkl-mango2-inkling-2-mini,reviewed,MANGO2 Inkling 2 Mini,multimodal_language_model,,,2026-12-30
 models,model-cognition-swe-2-1,reviewed,SWE-2.1,language_model,,,2026-12-05
 models,model-cognitivecomputations-dolphin-mistral-24b-venice-edition,imported_source,Uncensored,,,cognitivecomputations/dolphin-mistral-24b-venice-edition,
 models,model-cohere-c4ai-aya-expanse-32b,reviewed,Aya Expanse 32B,language_model,,cohere/c4ai-aya-expanse-32b,2026-09-16
@@ -777,6 +817,7 @@ models,model-cohere-tiny-aya-global,reviewed,Tiny Aya Global,language_model,,coh
 models,model-cohere-tiny-aya-water,reviewed,Tiny Aya Water,language_model,,cohere/tiny-aya-water,2026-12-28
 models,model-coil-d-translate-it2-hindi-urdu,reviewed,COIL-D IndicTrans2 Hindi to Urdu,language_model,,,2026-12-29
 models,model-coil-d-translate-it2-urdu-hindi,reviewed,COIL-D IndicTrans2 Urdu to Hindi,language_model,,,2026-12-29
+models,model-collabo-tech-lansy-asr-arabic-v1,reviewed,Lansy-ASR-Arabic-v1,multimodal_language_model,,,2026-12-30
 models,model-csebuetnlp-banglat5,reviewed,BanglaT5,language_model,,,2026-12-29
 models,model-cyronius-planb-embed-20l-preview1,reviewed,PlanB Embed 20L Preview 1,embedding_model,,,2026-12-29
 models,model-cyronius-planb-slotrag-preview1,reviewed,PlanB Slot-RAG Preview 1,language_model,,,2026-12-29
@@ -876,6 +917,8 @@ models,model-fastino-glide-27b,reviewed,GLiDE 27B,judgment_model,,,2026-12-29
 models,model-fastino-glide-2b,reviewed,GLiDE 2B,judgment_model,,,2026-12-29
 models,model-fastino-glide-9b,reviewed,GLiDE 9B,judgment_model,,,2026-12-29
 models,model-fastino-gliner2-pii,reviewed,GLiNER2 PII,judgment_model,,fastino/gliner2-pii,2026-12-29
+models,model-faur-ai-llmic-v2,reviewed,LLMic v2,language_model,,,2026-12-30
+models,model-faur-ai-llmic-v2-translate-v3,reviewed,LLMic v2 Translate,language_model,,,2026-12-30
 models,model-feanorlabs-kirinki-global,reviewed,Kirinki-Global,multimodal_language_model,,,2026-12-29
 models,model-fermionresearch-neutrino-2,reviewed,Neutrino-2,language_model,,,2026-12-28
 models,model-fireworks-ember-1,reviewed,Ember-1,multimodal_language_model,,fireworks/ember-1,2026-12-28
@@ -1218,6 +1261,10 @@ models,model-localdoc-cibagent-0-8b,reviewed,CibAgent-0.8B,language_model,,,2026
 models,model-localdoc-speakwrite-azerbaijani,reviewed,speakwrite-azerbaijani,multimodal_language_model,,,2026-12-29
 models,model-lt-services-zenko-mini-250m,reviewed,Zenko mini 250M,language_model,,,2026-12-29
 models,model-lt-services-zenko-mini-250m-base,reviewed,Zenko mini 250M Base,language_model,,,2026-12-29
+models,model-ltg-mt0-definition-sv-xl-dbnary,reviewed,mT0 XL Swedish Definitions (DBnary),language_model,,,2026-12-30
+models,model-ltg-mt5-definition-sv-xl-dbnary,reviewed,mT5 XL Swedish Definitions (DBnary),language_model,,,2026-12-30
+models,model-ltg-norbert-doc-score-1b,reviewed,NorBERT doc-score 1B,judgment_model,,,2026-12-30
+models,model-ltg-normistral-11b-fluency-score,reviewed,NorMistral 11B Fluency Score,judgment_model,,,2026-12-30
 models,model-luka0x12-lyra-2-453m,reviewed,Lyra-2-453M,language_model,,,2026-12-29
 models,model-luka0x12-lyra-2-453m-instruct,reviewed,Lyra-2-453M-Instruct,language_model,,,2026-12-29
 models,model-luma-ray-2,imported_source,Ray2,,,luma/ray-2,
@@ -1225,6 +1272,10 @@ models,model-lumineresearch-lumine2,reviewed,Lumine 2,multimodal_language_model,
 models,model-lumineresearch-lumine2-en,reviewed,Lumine 2-EN,multimodal_language_model,,,2026-12-13
 models,model-lykon-dreamshaper-8-lcm,imported_source,DreamShaper 8 LCM,,,lykon/dreamshaper-8-lcm,
 models,model-magicpath-juice-1,reviewed,Juice-1,multimodal_language_model,,magicpath/juice-1,2026-12-05
+models,model-mahasamut-lab-chaophraya-asr-th-edge,reviewed,Chao Phraya ASR Edge,multimodal_language_model,,,2026-12-30
+models,model-mahasamut-lab-chaophraya-asr-th-large,reviewed,Chao Phraya ASR Large,multimodal_language_model,,,2026-12-30
+models,model-mahasamut-lab-inthanon-ocr-th,reviewed,Inthanon OCR,multimodal_language_model,,,2026-12-30
+models,model-mahasamut-lab-phukradueng-ocr-th,reviewed,Phu Kradueng OCR,multimodal_language_model,,,2026-12-30
 models,model-maincode-matilda-quokka-1-40b,reviewed,Matilda Quokka 1 40B,multimodal_language_model,,,2026-12-28
 models,model-mancer-weaver,imported_source,Weaver (alpha),,,mancer/weaver,
 models,model-manuel-alfaro-bge-m3-cfdi-claveprodserv-mx,reviewed,BGE-M3 CFDI ClaveProdServ MX,embedding_model,,,2026-12-29
@@ -1442,6 +1493,10 @@ models,model-morph-morph-v3-large,reviewed,Morph V3 Large,language_model,,morph/
 models,model-morph-prism-text,imported_source,Prism,,,morph/prism-text,
 models,model-morph-reflex,imported_source,Reflex,,,morph/reflex,
 models,model-motif-technologies-motif-3,reviewed,Motif 3,language_model,,motif-technologies/motif-3,2026-12-04
+models,model-msingiai-dia,reviewed,Sauti TTS Dia 1.6B,audio_generation_model,,,2026-12-30
+models,model-msingiai-msingi-gemma-270m-v1-0,reviewed,Msingi Gemma 270M v1.0,language_model,,,2026-12-30
+models,model-msingiai-msingi-gemma-4-e4b,reviewed,Msingi Gemma 4 E4B,language_model,,,2026-12-30
+models,model-msingiai-sauti-nemo-tdt-0-6b,reviewed,Sauti NeMo TDT 0.6B,multimodal_language_model,,,2026-12-30
 models,model-nace-ai-drex-max,imported_source,Drex Max,,,nace-ai/drex-max,
 models,model-nace-ai-drex-max-finance,imported_source,Drex Max Finance,,,nace-ai/drex-max-finance,
 models,model-nace-ai-drex-max-v1-2,reviewed,Drex Max v1.2,judgment_model,,,2026-12-27
@@ -1456,6 +1511,12 @@ models,model-nanbeige-nanbeige4-3-33b,reviewed,Nanbeige4.3-33B,language_model,,,
 models,model-nanbeige-nanbeige4-3-33b-base,reviewed,Nanbeige4.3-33B-Base,language_model,,,2026-12-13
 models,model-nanbeige-nanbeige4-3-3b,reviewed,Nanbeige4.3-3B,language_model,,,2026-12-13
 models,model-nbailab-borealis-open-270m,reviewed,Borealis Open 270M,language_model,,,2026-12-29
+models,model-nectec-pathumma-asr-rnnt-0-6b,reviewed,Pathumma ASR RNNT 0.6B,multimodal_language_model,,,2026-12-30
+models,model-nectec-pathumma-asr-streaming-th-0-6b,reviewed,Pathumma ASR Streaming 0.6B,multimodal_language_model,,,2026-12-30
+models,model-nectec-pathumma-llm-text-qwen4-35b-a3b-4-1-0,reviewed,Pathumma LLM Text Qwen4 35B A3B 4.1.0,multimodal_language_model,,,2026-12-30
+models,model-nectec-pathumma-vision-3-1-0,reviewed,Pathumma Vision 3.1.0,multimodal_language_model,,,2026-12-30
+models,model-nectec-pathumma-vision-3-1-0-granite-docling,reviewed,Pathumma Vision 3.1.0 Granite Docling,multimodal_language_model,,,2026-12-30
+models,model-nectec-pathumma-vision-3-1-0-lightonocr,reviewed,Pathumma Vision 3.1.0 LightOnOCR,multimodal_language_model,,,2026-12-30
 models,model-nepalgetonline-ngo-nepali-35b-a3b,reviewed,ngo-nepali-35b-a3b,language_model,,,2026-12-29
 models,model-nepalgetonline-ngo-nepali-asr-v2,reviewed,ngo-nepali-asr-v2,multimodal_language_model,,,2026-12-29
 models,model-nepalgetonline-ngo-nepali-asr-v3,reviewed,ngo-nepali-asr-v3,multimodal_language_model,,,2026-12-29
@@ -1527,6 +1588,14 @@ models,model-oaralabs-oara-instinct-2-0-8b,reviewed,OAra-Instinct 2 0.8B,judgmen
 models,model-oaralabs-oara-instinct-2-2b,reviewed,OAra-Instinct 2 2B,judgment_model,,,2026-12-29
 models,model-oaralabs-oara-instinct-2-4b,reviewed,OAra-Instinct 2 4B,judgment_model,,,2026-12-29
 models,model-oaralabs-oara-instinct-2-9b,reviewed,OAra-Instinct 2 9B,judgment_model,,,2026-12-29
+models,model-olaverse-mist-embed-vl-1-0,reviewed,MIST-Embed-VL-1.0,embedding_model,,,2026-12-30
+models,model-olaverse-mist-qg-instruct-1-0,reviewed,MIST-QG-Instruct-1.0,language_model,,,2026-12-30
+models,model-olaverse-mist-qg-instruct-large-1-0,reviewed,MIST-QG-Instruct-Large-1.0,language_model,,,2026-12-30
+models,model-olaverse-mist-tts-1-0,reviewed,MIST-TTS-1.0,audio_generation_model,,,2026-12-30
+models,model-olaverse-mist-tts-1-1,reviewed,MIST-TTS-1.1,audio_generation_model,,,2026-12-30
+models,model-olaverse-mist-tts-mini-1-0,reviewed,MIST-TTS-Mini-1.0,audio_generation_model,,,2026-12-30
+models,model-onyul-ai-k-decision-9b-v2,reviewed,K-Decision-9B v2,judgment_model,,,2026-12-30
+models,model-onyul-ai-yuris-decision,reviewed,YURIS-Decision,judgment_model,,,2026-12-30
 models,model-openai-gpt-3-5-turbo,reviewed,GPT-3.5 Turbo,language_model,,openai/gpt-3.5-turbo,2026-12-04
 models,model-openai-gpt-4,reviewed,GPT-4,language_model,,openai/gpt-4,2026-12-04
 models,model-openai-gpt-4-1,reviewed,GPT-4.1,multimodal_language_model,,openai/gpt-4.1,2026-12-04
@@ -1761,6 +1830,9 @@ models,model-pujiimr-aigrow-tts-1-0,reviewed,Aigrow TTS 1.0,audio_generation_mod
 models,model-pujiimr-aigrow-tts-1-1,reviewed,Aigrow TTS 1.1,audio_generation_model,,,2026-12-28
 models,model-pujiimr-aigrow-tts-2-0,reviewed,Aigrow TTS 2.0,audio_generation_model,,,2026-12-28
 models,model-pulse-ai-caspian-ocr-mini,reviewed,Caspian OCR Mini,multimodal_language_model,,,2026-12-28
+models,model-pythainlp-mafaitts-v1,reviewed,MaFaiTTS v1,audio_generation_model,,,2026-12-30
+models,model-pythainlp-makoktts-v1,reviewed,MaKokTTS v1,audio_generation_model,,,2026-12-30
+models,model-pythainlp-maprangstt,reviewed,MaprangSTT,multimodal_language_model,,,2026-12-30
 models,model-qcri-probel-mtl,reviewed,ProBel-MTL,judgment_model,,,2026-12-29
 models,model-qdrant-polaris-embed-base-en-v1,reviewed,Polaris Embed Base EN v1,embedding_model,,,2026-12-28
 models,model-quiverai-arrow-2,imported_source,Arrow 2,,,quiverai/arrow-2,
@@ -1809,6 +1881,8 @@ models,model-rekaai-reka-edge,imported_source,Reka Edge,,,rekaai/reka-edge,
 models,model-rekaai-reka-flash-3,reviewed,Reka Flash 3,language_model,,rekaai/reka-flash-3,2026-10-14
 models,model-relace-relace-apply-3,imported_source,Relace Apply 3,,,relace/relace-apply-3,
 models,model-relace-relace-search,imported_source,Relace Search,,,relace/relace-search,
+models,model-repli-ai-lumo-uzbek-tts,reviewed,Lumo Uzbek TTS,audio_generation_model,,,2026-12-30
+models,model-repli-ai-nano-uzbek-tts,reviewed,Nano Uzbek TTS,audio_generation_model,,,2026-12-30
 models,model-resemble-ai-chatterbox-multilingual,reviewed,Chatterbox Multilingual,audio_generation_model,,resemble-ai/chatterbox-multilingual,2026-12-29
 models,model-resemble-ai-chatterbox-nano,reviewed,Chatterbox Nano,audio_generation_model,,resemble-ai/chatterbox-nano,2026-12-29
 models,model-resemble-ai-chatterbox-turbo,reviewed,Chatterbox Turbo,audio_generation_model,,resemble-ai/chatterbox-turbo,2026-12-29
@@ -1875,6 +1949,13 @@ models,model-sentence-transformers-multi-qa-mpnet-base-dot-v1,imported_source,mu
 models,model-sentence-transformers-paraphrase-minilm-l6-v2,imported_source,paraphrase-MiniLM-L6-v2,,,sentence-transformers/paraphrase-minilm-l6-v2,
 models,model-senturkai-senturkembed-0-6b-tr,reviewed,SenturkEmbed 0.6B TR,embedding_model,,,2026-12-29
 models,model-sesame-csm-1b,imported_source,CSM 1B,,,sesame/csm-1b,
+models,model-shenasa-fastconformer-fa-persian-colloquial,reviewed,FastConformer Colloquial Persian,multimodal_language_model,,,2026-12-30
+models,model-shenasa-qwen3-5-0-8b-enfa-distill-lora,reviewed,Qwen3.5 0.8B English–Persian Distilled LoRA,language_model,,,2026-12-30
+models,model-shenasa-qwen3-5-2b-enfa-lora,reviewed,Qwen3.5 2B English–Persian LoRA,language_model,,,2026-12-30
+models,model-shenasa-shenasa-asr-v1,reviewed,Shenasa-ASR-v1,multimodal_language_model,,,2026-12-30
+models,model-shenasa-whisper-base-persian-colloquial,reviewed,Whisper Base Colloquial Persian,multimodal_language_model,,,2026-12-30
+models,model-shenasa-whisper-large-v3-turbo-persian-colloquial-lora,reviewed,Whisper Large v3 Turbo Colloquial Persian LoRA,multimodal_language_model,,,2026-12-30
+models,model-shenasa-whisper-small-persian-colloquial,reviewed,Whisper Small Colloquial Persian,multimodal_language_model,,,2026-12-30
 models,model-shengshu-vidu-s3-avatar,reviewed,Vidu S3 Avatar,video_generation_model,,,2026-12-13
 models,model-shengshu-vidu-s3-editing,reviewed,Vidu S3 Editing,video_generation_model,,,2026-12-13
 models,model-shibing624-text2vec-base-chinese,imported_source,text2vec-base-chinese,,,shibing624/text2vec-base-chinese,
@@ -1907,6 +1988,11 @@ models,model-stabilityai-stable-image-search-and-replace,imported_source,Stable 
 models,model-stabilityai-stable-image-style-guide,imported_source,Stable Image Style Guide,,,stabilityai/stable-image-style-guide,
 models,model-stabilityai-stable-image-style-transfer,imported_source,Stable Image Style Transfer,,,stabilityai/stable-image-style-transfer,
 models,model-stabilityai-stable-image-ultra,imported_source,Stable Image Ultra,,,stabilityai/stable-image-ultra,
+models,model-stargateafrica-fluister-1-55b,reviewed,Fluister 1.55B,multimodal_language_model,,,2026-12-30
+models,model-stargateafrica-hleba-1-55b,reviewed,Hleba 1.55B,multimodal_language_model,,,2026-12-30
+models,model-stargateafrica-madiba1-0-8b,reviewed,Madiba1-0.8B,language_model,,,2026-12-30
+models,model-stargateafrica-madiba1-4b,reviewed,Madiba1-4B,language_model,,,2026-12-30
+models,model-stargateafrica-ukuzola-1-55b,reviewed,Ukuzola 1.55B,multimodal_language_model,,,2026-12-30
 models,model-stepfun-step-1o-turbo-vision,imported_source,Step-1o Turbo Vision,,,stepfun/step-1o-turbo-vision,
 models,model-stepfun-step-3-5-flash,reviewed,Step 3.5 Flash,language_model,,stepfun/step-3.5-flash,2026-09-18
 models,model-stepfun-step-3-5-flash-2603,imported_source,Step 3.5 Flash 2603,,,stepfun/step-3.5-flash-2603,
@@ -1956,6 +2042,8 @@ models,model-tahrirchi-tahrirchi-bert-small,reviewed,TahrirchiBERT-small,languag
 models,model-tartunlp-llama-3-1-estllm-70b-instruct-1126,reviewed,Llama 3.1 EstLLM 70B Instruct 1126,language_model,,,2026-12-29
 models,model-tash1209-toolrank-minilm,reviewed,ToolRank MiniLM,rerank_model,,,2026-12-29
 models,model-tbc-mischief-2,reviewed,mischief 2,video_generation_model,,tbc/mischief-2,2026-12-27
+models,model-tbilisi-ai-lab-english-georgian-translation,reviewed,English to Georgian Translation,language_model,,,2026-12-30
+models,model-tbilisi-ai-lab-georgian-english-translation,reviewed,Georgian to English Translation,language_model,,,2026-12-30
 models,model-telegram-tinyasr-en-ru-uk,reviewed,"TinyASR English, Russian and Ukrainian",multimodal_language_model,,,2026-12-28
 models,model-tencent-hunyuan-a13b-instruct,reviewed,Hunyuan-A13B-Instruct,language_model,,,2026-10-06
 models,model-tencent-hy-image-v3-5-preview,reviewed,Hy Image 3.5 Preview,image_generation_model,,tencent/hy-image-v3.5-preview,2026-12-28
@@ -2041,6 +2129,11 @@ models,model-undi95-remm-slerp-l2-13b,imported_source,ReMM SLERP 13B,,,undi95/re
 models,model-unimetype-transliteration-3-4-4b,reviewed,UnimeType Transliteration 3.4 4B,language_model,,,2026-12-29
 models,model-unimetype-transliteration-3-5-zh-4b,reviewed,UnimeType Transliteration 3.5 zh 4B,language_model,,,2026-12-29
 models,model-unimetype-transliteration-3-5-zh-9b,reviewed,UnimeType Transliteration 3.5 zh 9B,language_model,,,2026-12-29
+models,model-unswnlporg-alexmt-qwen3-1-7b-dpo-musigma-spbleu,reviewed,AlexMT Qwen3 1.7B DPO mu-sigma spBLEU,language_model,,,2026-12-30
+models,model-unswnlporg-alexmt-qwen3-1-7b-rft-musigma-spbleu,reviewed,AlexMT Qwen3 1.7B RFT mu-sigma spBLEU,language_model,,,2026-12-30
+models,model-unswnlporg-alexmt-qwen3-1-7b-s1-ck075,reviewed,AlexMT Qwen3 1.7B Stage 1 CK075,language_model,,,2026-12-30
+models,model-unswnlporg-alexmt-qwen3-1-7b-s2-from-base,reviewed,AlexMT Qwen3 1.7B Stage 2 from base,language_model,,,2026-12-30
+models,model-unswnlporg-alexmt-qwen3-1-7b-s2-from-s1-ck075,reviewed,AlexMT Qwen3 1.7B Stage 2 from CK075,language_model,,,2026-12-30
 models,model-upstage-solar-10-7b-instruct-v1-0,imported_source,SOLAR 10.7B Instruct v1.0,,,upstage/solar-10.7b-instruct-v1.0,
 models,model-upstage-solar-mini-4-5,reviewed,Solar Mini 4.5,language_model,,upstage/solar-mini-4-5,2026-12-27
 models,model-upstage-solar-mini4,reviewed,Solar Mini 4,language_model,,upstage/solar-mini4,2026-12-27
