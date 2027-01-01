@@ -168,6 +168,20 @@ test("a comparison record whose detail failed to load never reads as not examine
   expect(errors).toEqual([]);
 });
 
+test("shared trust statuses still expose every choice's evidence control on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  for (const id of ["openrouter", "openai-api", "amazon-bedrock"]) await serveTrust(page, id, TRUST);
+  await page.goto("/?compare=inference:openrouter,openai-api,amazon-bedrock");
+  const dialog = page.getByRole("dialog", { name: "Compare 3 choices" });
+  const row = dialog.getByRole("row").filter({ hasText: "Cache isolation · trust record" });
+  const notes = row.getByRole("button", { name: "Undocumented" });
+  await expect(notes).toHaveCount(3);
+  await notes.last().click();
+  await expect(row.getByRole("cell").last()).toContainText(TRUST.properties.cache_isolation.note);
+  await dialog.getByRole("radio", { name: "Differences only" }).check();
+  await expect(row).toBeHidden();
+});
+
 test("different trust notes with matching status labels survive the differences filter", async ({ page }) => {
   await serveTrust(page, "openrouter", TRUST);
   const note = "Distinct documentation about the service's cache.";

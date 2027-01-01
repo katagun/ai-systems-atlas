@@ -94,6 +94,29 @@ test("a model card keeps the release date, classification and actions visible wh
   await expect(recordView(page, "model")).toContainText(record.description);
 });
 
+test("short model license counts fit beside the classification and the desktop actions align", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/?collection=models&reviewed=1&sourceModel=open_source");
+  const cards = page.locator("#model-grid .model-card");
+  await expect(cards.nth(2).locator(".model-licenses summary")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const actions = await cards.locator(".card-actions").evaluateAll(items => items.slice(0, 3).map(item => item.getBoundingClientRect().top));
+  expect(new Set(actions).size).toBe(1);
+  const card = page.locator("#model-grid .model-card:not(:has(.review-badge))").first();
+  const toggle = card.locator(".model-licenses summary");
+  for (const width of [1280, 375, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const label = await card.locator(".source-badge").boundingBox();
+    const button = await toggle.boundingBox();
+    expect(button.x).toBeGreaterThan(label.x + label.width);
+    expect(Math.abs(button.y + button.height / 2 - label.y - label.height / 2)).toBeLessThan(1);
+    if (width <= 375) {
+      expect(button.height).toBeGreaterThanOrEqual(44);
+      expect((await card.locator(".compare-toggle").boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});
+
 test("the model overview pairs the score breakdown with strengths and tradeoffs above the fold", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(`/?record=model:${QWEN}`);

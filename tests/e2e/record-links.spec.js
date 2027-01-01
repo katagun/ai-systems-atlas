@@ -45,6 +45,49 @@ test("the system record pairs exact scores with both sides of its review", async
   expect((await weaknesses.boundingBox()).y).toBeGreaterThan((await strengths.boundingBox()).y);
 });
 
+test("the system summary includes disclosures recorded only on the boundary or directory description", async ({ page }) => {
+  const { projects } = require("../../directory/projects.json");
+  for (const [id, field] of [["watsonx-orchestrate", "current_repo_note"], ["botpress-cloud", "description"]]) {
+    const project = projects.find(item => item.id === id);
+    const notice = project[field].slice(project[field].indexOf("Reviewed by automation"));
+    await page.goto(`/?record=system:${id}`);
+    const dialog = recordView(page, "system");
+    const boundary = dialog.locator(".system-boundary p");
+    await expect(boundary).toHaveText(project.current_repo_note.replace(notice, "").trim());
+    await dialog.locator(".system-summary .card-review summary").click();
+    await expect(dialog.locator(".card-review p")).toHaveText(notice);
+    await expect(dialog.locator(".system-summary > p").last()).toHaveText(project.why_it_matters);
+  }
+});
+
+test("the system summary preserves its full review and focus when license evidence arrives", async ({ page }) => {
+  const system = require("../../web/app/systems.json").systems.find(row => row.id === "claude-code");
+  const detail = require("../../web/app/detail/system/claude-code.json");
+  const release = await hold(page, "**/license-evidence.json*");
+  await page.goto("/?record=system:claude-code");
+  const dialog = recordView(page, "system");
+  const summary = dialog.locator(".system-summary");
+  await expect(summary.locator("dt")).toHaveText(["Agent-system score", "Source model", "Local-first"]);
+  await expect(summary.locator("dd")).toHaveText([`${system.score.overall} / 10`, "Proprietary", "Yes"]);
+  const terms = dialog.locator(".detail-terms");
+  await expect(terms.locator("li")).toHaveText(system.licenses);
+  const toggle = summary.locator(".card-review summary");
+  await toggle.press("Enter");
+  release();
+  await expect(terms.locator(".license-evidence summary")).toBeVisible();
+  await expect(toggle).toBeFocused();
+  await expect(summary.locator(".card-review p")).toBeVisible();
+  expect((await summary.locator("p:not(.eyebrow)").allTextContents()).join(" ")).toBe(detail.why_it_matters);
+  await expect(terms.locator("li")).toHaveCount(system.licenses.length);
+  for (const width of [1280, 375, 320]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await summary.locator("dd").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+    expect(new Set(rows).size).toBe(1);
+    expect(await dialog.locator(".dialog-body").evaluate(body => body.scrollWidth - body.clientWidth)).toBe(0);
+  }
+});
+
 test("the record name and actions stay visible while reading evidence on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const release = await hold(page, "**/app/detail/system/claude-code.json*");
@@ -130,7 +173,7 @@ for (const width of [320, 1280]) {
   });
 }
 
-test("a phone comparison names each value and wraps a second pair below the first", async ({ page }) => {
+test("a narrow phone comparison names each score and aligns all four values in one column", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/?collection=systems&family=agent_system&compare=system:aider,claude-code,cline,kilo-code");
   const view = page.getByRole("dialog", { name: "Compare 4 choices" });
@@ -138,15 +181,14 @@ test("a phone comparison names each value and wraps a second pair below the firs
   await expect(row).toBeVisible();
   const values = await row.getByRole("cell").evaluateAll(cells => cells.map(cell => ({
     label: getComputedStyle(cell, "::before").content,
-    top: cell.getBoundingClientRect().top,
+    score: cell.querySelector(".comparison-number").getBoundingClientRect(),
   })));
   expect(values).toHaveLength(4);
   for (const [index, name] of ["Aider", "Claude Code", "Cline", "Kilo Code"].entries()) {
     expect(values[index].label).toContain(name);
+    expect(values[index].score.right).toBeCloseTo(values[0].score.right, 0);
+    if (index) expect(values[index].score.top).toBeGreaterThan(values[index - 1].score.bottom);
   }
-  expect(values[0].top).toBe(values[1].top);
-  expect(values[2].top).toBeGreaterThan(values[0].top);
-  expect(values[2].top).toBe(values[3].top);
   expect(await view.locator(".dialog-body").evaluate(body => body.scrollWidth - body.clientWidth)).toBe(0);
 });
 

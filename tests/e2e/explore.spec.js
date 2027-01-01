@@ -378,7 +378,7 @@ test("lab relationships count covered releases and disclose unmatched developers
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/?view=explore");
   await expect(page.locator("#lab-relationships")).toBeVisible();
-  await expect(page.locator("#lab-relationships-data-note")).toHaveText(`${labs.length} labs cover ${covered} of ${models.length} reviewed releases.`);
+  await expect(page.locator("#lab-relationships-data-note")).toHaveText(`${labs.length.toLocaleString("en-US")} labs cover ${covered.toLocaleString("en-US")} of ${models.length.toLocaleString("en-US")} reviewed releases.`);
   const unmatched = [...new Set(missing.map(model => model.developer))].sort();
   if (unmatched.length) {
     await expect(page.locator("#lab-relationships-content")).toContainText(`Developer names matching no lab: ${unmatched.join(", ")}.`);
@@ -395,6 +395,45 @@ test("lab relationships count covered releases and disclose unmatched developers
     expect(row.count).toBe(expected);
   }
   expect(errors).toEqual([]);
+});
+
+test("lab namespaces stack under their labs on phones without losing sort, links or column headers", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?view=explore#lab-relationships-title");
+  const table = page.locator(".lab-releases");
+  const counts = page.locator(".lab-counts");
+  await expect(counts.locator("p")).toBeHidden();
+  await counts.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(counts.locator("p")).toContainText("Linked results also include imports");
+  const sort = page.locator("#lab-release-order");
+  await sort.selectOption("name");
+  await expect(table.getByRole("columnheader")).toHaveText(["Lab", "Reviewed releases", "Models.dev namespaces"]);
+  const row = table.locator("tbody tr:has(a)").first();
+  const link = row.getByRole("link");
+  const href = await link.getAttribute("href");
+  const name = row.getByRole("rowheader");
+  const namespace = row.getByRole("cell").last();
+  const bar = row.locator(".access-route-track");
+  for (const width of [375, 320, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await expect(sort).toHaveValue("name");
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link.locator("strong")).toHaveCSS("text-decoration-line", "underline");
+    const [lab, source, track, count] = await Promise.all([name, namespace, bar, link.locator("strong")].map(item => item.boundingBox()));
+    if (width < 768) {
+      expect(source.x).toBeCloseTo(lab.x, 0);
+      expect(source.y).toBeGreaterThanOrEqual(lab.y + lab.height - 1);
+      expect(track.x + track.width).toBeLessThan(count.x);
+      expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    } else {
+      expect(source.x).toBeGreaterThan(track.x + track.width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await sort.selectOption("fewest");
+  await expect(table.getByRole("link").locator("strong").filter({ hasText: /^0$/ })).toHaveCount(0);
+  await expect(page).toHaveURL(/\?view=explore#lab-relationships-title$/);
 });
 
 test("Explore follows shared fragments below sticky topics and sorts lab counts without changing links", async ({ page }) => {

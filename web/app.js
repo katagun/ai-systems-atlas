@@ -2384,15 +2384,18 @@ function importedModelCard(model, { mixed = false } = {}) {
 // Only split off a recognized, complete trailing disclosure. Unrecognized
 // wording stays in the description, and the underlying record is untouched.
 function reviewNotice(text) {
-  return text.match(/ Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.$/);
+  return text?.match(/ Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.$/);
+}
+
+function reviewDisclosure(name, notice) {
+  if (!notice) return "";
+  return `<details class="card-review"><summary>Automated review · ${escapeHTML(notice[1])}<span class="visually-hidden"> for ${escapeHTML(name)}</span></summary><p>${escapeHTML(notice[0].trim())}</p></details>`;
 }
 
 function cardDescription(record, { compact = true, className = "" } = {}) {
   const notice = compact && reviewNotice(record.description);
   const text = notice ? record.description.slice(0, notice.index) : record.description;
-  const paragraph = `<p${className ? ` class="${className}"` : ""}>${escapeHTML(text)}</p>`;
-  if (!notice) return paragraph;
-  return `${paragraph}<details class="card-review"><summary>Automated review · ${escapeHTML(notice[1])}<span class="visually-hidden"> for ${escapeHTML(record.name)}</span></summary><p>${escapeHTML(notice[0].trim())}</p></details>`;
+  return `<p${className ? ` class="${className}"` : ""}>${escapeHTML(text)}</p>${reviewDisclosure(record.name, notice)}`;
 }
 
 function systemCard(project, { mixed = false, family = "", role = "" } = {}) {
@@ -2529,10 +2532,11 @@ function reviewedModelCard(model, { mixed = false } = {}) {
     : `<div class="model-credit">${badges}<span>${escapeHTML(AppCore.modelSourceLabel(model))}</span></div>`;
   const compare = mixed ? "" : `<button class="compare-toggle" data-compare-kind="model" data-compare-id="${escapeHTML(model.id)}" aria-label="Add ${escapeHTML(model.name)} to comparison" aria-pressed="false">Compare</button>`;
   const actions = compare ? `<div class="card-actions">${compare}${detailsButton("data-model", model.id, model.name)}</div>` : detailsButton("data-model", model.id, model.name);
+  const copy = `<div class="license-row"><span class="source-badge">${escapeHTML(modelLicenseName(model.source_model))}</span>${declaredLicenseBadge(model)}${terms}</div>
+        ${modelDescription(model, { preview: !mixed, mixed })}`;
   return `<article class="project-card model-card${mixed ? " mixed-directory-card" : ""}">
         ${modelCardHeader(model, label, !mixed)}
-        <div class="license-row"><span class="source-badge">${escapeHTML(modelLicenseName(model.source_model))}</span>${declaredLicenseBadge(model)}${terms}</div>
-        ${modelDescription(model, { preview: !mixed, mixed })}
+        ${mixed ? copy : `<div class="model-card-copy">${copy}</div>`}
         ${modelSourceMeta(model)}
         ${mixed ? badges : ""}
         <div class="card-footer">${footer}${actions}</div>
@@ -3514,10 +3518,11 @@ function renderLabRelationships() {
   const summary = datasets.get("explore").developers;
   if (!summary.rows.length) {
     $(".lab-sort").hidden = true;
+    $(".lab-counts").hidden = true;
     $("#lab-relationships-content").innerHTML = '<p class="notice">No labs are available for this view.</p>';
     return;
   }
-  $("#lab-relationships-data-note").textContent = `${summary.rows.length} labs cover ${summary.covered} of ${summary.total} reviewed releases.`;
+  $("#lab-relationships-data-note").textContent = `${summary.rows.length.toLocaleString("en-US")} labs cover ${summary.covered.toLocaleString("en-US")} of ${summary.total.toLocaleString("en-US")} reviewed releases.`;
   // Keep the shared A–Z projection intact, including tie order for counts.
   const order = $("#lab-release-order").value;
   const byCount = order === "most" || order === "fewest";
@@ -3530,10 +3535,10 @@ function renderLabRelationships() {
   const rows = ordered.map(row => {
     const contents = `<strong>${row.count}</strong><span class="access-route-track" aria-hidden="true"><span style="--access-share: ${accessPercent(row.count, maximum)}%"></span></span>`;
     const cell = row.count
-      ? `<td><a class="access-cell" href="?collection=models&lab=${escapeHTML(row.id)}&sort=name" aria-label="${escapeHTML(row.name)}: ${row.count} reviewed releases. Browse models including imports">${contents}</a></td>`
-      : `<td><span class="access-cell">${contents}</span></td>`;
+      ? `<a class="access-cell" href="?collection=models&lab=${escapeHTML(row.id)}&sort=name" aria-label="${escapeHTML(row.name)}: ${row.count} reviewed releases. Browse models including imports">${contents}</a>`
+      : `<span class="access-cell">${contents}</span>`;
     const namespaces = row.namespaces.length ? escapeHTML(row.namespaces.join(", ")) : "None recorded";
-    return `<tr><th scope="row">${escapeHTML(row.name)}</th>${cell}<td>${namespaces}</td></tr>`;
+    return `<tr role="row"><th scope="row" role="rowheader">${escapeHTML(row.name)}</th><td role="cell">${cell}</td><td role="cell">${namespaces}</td></tr>`;
   }).join("");
   const labless = summary.labless.length
     ? `<p>${summary.labless.length} labs have no reviewed releases: ${summary.labless.map(row => `<button type="button" class="link-button" data-open-lab="${escapeHTML(row.id)}">${escapeHTML(row.name)}</button>`).join(" · ")}</p>`
@@ -3547,11 +3552,12 @@ function renderLabRelationships() {
   const completeCoverage = !summary.unmatched.length && !summary.shared.length
     ? "<p>Every reviewed developer name matches exactly one lab.</p>"
     : "";
+  // Keep the table semantics when the phone layout groups each namespace under its lab.
   $("#lab-relationships-content").innerHTML = `
-    <table class="access-matrix lab-releases">
+    <table class="access-matrix lab-releases" role="table">
       <caption class="visually-hidden">Reviewed releases by exact match to the developing lab's catalog names.</caption>
-      <thead><tr><th scope="col" ${byCount ? "" : sort}>Lab</th><th scope="col" ${byCount ? sort : ""}>Reviewed releases</th><th scope="col">Models.dev namespaces</th></tr></thead>
-      <tbody>${rows}</tbody>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" ${byCount ? "" : sort}>Lab</th><th scope="col" role="columnheader" ${byCount ? sort : ""}>Reviewed releases</th><th scope="col" role="columnheader">Models.dev namespaces</th></tr></thead>
+      <tbody role="rowgroup">${rows}</tbody>
     </table>${labless}${unmatched}${shared}${completeCoverage}`;
 }
 
@@ -3805,6 +3811,7 @@ function renderFinderGroups() {
   return `<div class="finder-groups">${AppCore.FINDER_DIRECTIONS.map(direction => {
     const total = AppCore.finderDirectionTotal(direction.id, finderCollections());
     const goals = AppCore.FINDER_GOALS[direction.id].map(goal => finderGoalEntry(goal.id)).filter(Boolean);
+    const tasks = `${goals.length} ${goals.length === 1 ? "task" : "tasks"}`;
     const id = escapeHTML(direction.id);
     const name = escapeHTML(finderDirectionName(direction.id));
     return `<section class="finder-group" data-finder-direction="${id}" aria-labelledby="finder-group-${id}">
@@ -3812,11 +3819,11 @@ function renderFinderGroups() {
         <h3 id="finder-group-${id}">
           <span>${name}</span>
           <button type="button" class="finder-disclosure" aria-expanded="${expandedFinderDirections.has(direction.id)}" aria-controls="finder-goals-${id}">
-            ${name}<span>${goals.length} ${goals.length === 1 ? "task" : "tasks"}</span>
+            ${name}<span>${tasks}</span>
             <small>${escapeHTML(FINDER_EXAMPLES[direction.id] || direction.label)}</small>
           </button>
         </h3>
-        <span>${total} active</span>
+        <span><span class="finder-task-count">${tasks} · </span>${total} active</span>
       </div>
       <div class="finder-goals" id="finder-goals-${id}">${goals.map(finderGoalTile).join("")}</div>
     </section>`;
@@ -4167,13 +4174,13 @@ function recommendedFinderRecords() {
 }
 
 function finderTerms(record, kind) {
-  if (kind === "inference") return `<span class="source-badge">${escapeHTML(record.operator)}</span><span class="license-badge">${escapeHTML(record.terms.label)}</span>`;
+  if (kind === "inference") return `<span class="source-badge">${escapeHTML(record.operator)}</span><span class="license-badge finder-pick-term">${escapeHTML(record.terms.label)}</span>`;
   const badge = kind === "runtime" ? record.maintainer : sourceModelName(record.source_model);
   const terms = record.licenses.map(license => `<span class="license-badge" title="${escapeHTML(licenseName(license))}">${escapeHTML(license)}</span>`);
   const labels = terms.length > 1
     ? `<details class="finder-terms"><summary class="license-badge">${terms.length} terms</summary>${terms.join("")}</details>`
     : terms.join("");
-  return `<span class="source-badge">${escapeHTML(badge)}</span>${labels}${kind === "system" ? evidenceReviewLabel(record) : ""}`;
+  return `<span class="source-badge${kind === "system" ? " finder-pick-term" : ""}">${escapeHTML(badge)}</span>${labels}${kind === "system" ? evidenceReviewLabel(record) : ""}`;
 }
 
 function finderResult({ project, reasons }, index, shared, kind, active) {
@@ -4181,11 +4188,13 @@ function finderResult({ project, reasons }, index, shared, kind, active) {
   // The first reason always names the role, runtime type or service type.
   const distinct = reasons.slice(1).filter(reason => !shared.includes(reason));
   return `<article id="finder-result-${index}" class="finder-result ${escapeHTML(project.system_family || state.finder.direction)}${active ? " is-current" : ""}">
-    <div class="finder-result-top">${cardMark(project)}
-      <div><p class="family-label" data-rank="0${index + 1}">${escapeHTML(reasons[0])}</p><h3>${escapeHTML(project.name)}</h3></div>
-      <span class="finder-score"><small>${escapeHTML(finderScoreLabel(project))}</small><span>${escapeHTML(project.score.overall)}</span><span class="visually-hidden"> / 10</span></span>
+    <div class="finder-summary">
+      <div class="finder-result-top">${cardMark(project)}
+        <div><p class="family-label" data-rank="0${index + 1}">${escapeHTML(reasons[0])}</p><h3>${escapeHTML(project.name)}</h3></div>
+        <span class="finder-score"><small>${escapeHTML(finderScoreLabel(project))}</small><span>${escapeHTML(project.score.overall)}</span><span class="visually-hidden"> / 10</span></span>
+      </div>
+      <div class="license-row">${finderTerms(project, kind)}</div>
     </div>
-    <div class="license-row">${finderTerms(project, kind)}</div>
     <div>
       ${cardDescription(project, { className: "finder-description" })}
       ${distinct.length ? `<div class="finder-why"><strong>Why it matches</strong>${distinct.map(reason => `<span>${escapeHTML(reason)}</span>`).join("")}</div>` : ""}
@@ -4597,28 +4606,40 @@ function systemDialogMarkup(project) {
   const moreFromLabMarkup = moreFromLab
     ? `<section class="detail-block"><h3>More from ${escapeHTML(moreFromLab.lab.name)}</h3><p>${moreFromLab.systems.map(item => `<button type="button" class="ghost-button" data-open-project="${escapeHTML(item.id)}">${escapeHTML(item.name)}</button>`).join(" ")} <button type="button" class="link-button" data-open-lab="${escapeHTML(moreFromLab.lab.id)}">All from ${escapeHTML(moreFromLab.lab.name)} →</button></p></section>`
     : "";
+  // Earlier reviews can put the same trailing notice on the summary, the
+  // product boundary or just the directory description. Show it once.
+  const notice = reviewNotice(project.why_it_matters) || reviewNotice(project.current_repo_note) || reviewNotice(project.description);
+  const withoutNotice = text => notice && text?.endsWith(notice[0]) ? text.slice(0, -notice[0].length) : text;
   const boundaryNote = project.current_repo_note
-    ? `<section class="detail-block system-boundary"><h3>Product boundary</h3><p>${detailText(project.current_repo_note)}</p></section>`
+    ? `<section class="detail-block system-boundary"><h3>Product boundary</h3><p>${detailText(withoutNotice(project.current_repo_note))}</p></section>`
     : "";
   const identity = `<section class="detail-block system-identity">
       <div class="system-heading"><h3>System identity</h3><a href="${escapeHTML(project.url)}" target="_blank" rel="noreferrer">${project.repo ? "Open repository" : "Open official product"} ↗</a></div>
       <p><strong>AI relationship:</strong> ${escapeHTML(relationName(project.agent_relation))}</p>
       <p><strong>Canonical data:</strong> ${detailText(project.canonical_data)}</p>
-      <p><strong>Source model:</strong> ${escapeHTML(sourceModelName(project.source_model))}</p>
       <p><strong>Deployment:</strong> ${escapeHTML(project.deployment.map(item => taxonomyName("deployment_modes", item)).join(", "))}</p>
-      <p><strong>Local-first:</strong> ${project.local_first ? "Yes" : "No"}</p>
       ${labLinksMarkup("system", project)}
     </section>`;
   const scoreRows = dimensions.map(([name, value]) => `<tr><td>${escapeHTML(label(name))}</td><td><span aria-hidden="true" style="--score: ${value * 10}%"></span>${escapeHTML(value)}</td></tr>`).join("");
-  return `<p class="eyebrow">${escapeHTML(familyName(project.system_family))} · ${escapeHTML(roleName(project.primary_role))} · ${escapeHTML(scoreProfileName(project.score_profile))} ${escapeHTML(project.score.overall)}</p><p>${detailText(project.why_it_matters)}</p>
+  const profile = escapeHTML(scoreProfileName(project.score_profile));
+  return `<div class="system-summary">
+      <p class="eyebrow">${escapeHTML(familyName(project.system_family))} · ${escapeHTML(roleName(project.primary_role))}</p>
+      <dl>
+        <div><dt>${profile}</dt><dd>${escapeHTML(project.score.overall)} <small>/ 10</small></dd></div>
+        <div><dt>Source model</dt><dd>${escapeHTML(sourceModelName(project.source_model))}</dd></div>
+        <div><dt>Local-first</dt><dd>${project.local_first ? "Yes" : "No"}</dd></div>
+      </dl>
+      <p>${detailText(withoutNotice(project.why_it_matters))}</p>
+      ${reviewDisclosure(project.name, notice)}
+    </div>
     <div class="detail-grid system-detail">
       ${statusNotice}
       ${predecessorNotice}
       ${boundaryNote}
       ${identity}
-      <section class="detail-block detail-terms"><h3>Licenses and terms</h3><p>${licenses.map(escapeHTML).join(" · ")}</p>${licenseLinks}${project.license_review_status === "review_required" ? '<p class="notice">The license evidence may be out of date. Review is pending.</p>' : ""}</section>
+      <section class="detail-block detail-terms"><h3>Licenses and terms</h3>${detailList(licenses)}${licenseLinks}${project.license_review_status === "review_required" ? '<p class="notice">The license evidence may be out of date. Review is pending.</p>' : ""}</section>
       <section class="detail-block">
-        <div class="system-heading"><h3>${escapeHTML(scoreProfileName(project.score_profile))}</h3><span>Out of 10</span></div>
+        <div class="system-heading"><h3>${profile}</h3><span>Out of 10</span></div>
         <table class="score-table">${scoreRows}<tr><td><strong>Overall</strong></td><td>${escapeHTML(project.score.overall)}</td></tr></table>
       </section>
       <div>
@@ -5311,13 +5332,14 @@ function openRecordDialog(kind, id) {
     // System evidence may arrive before the rest of the record. Keep an
     // open source list and its focused link when the later request lands.
     const sources = content.querySelector(".license-evidence[open]");
-    const method = content.querySelector(".model-method");
+    const methodSelector = ".model-method, .system-summary .card-review";
+    const method = content.querySelector(methodSelector);
     const focused = document.activeElement;
     paintRecordDialog(dialog, record);
-    // Unlike a source list, the model rationale gets new text on repaint.
-    // Restore its state on the new node so the reader sees that text.
+    // The model rationale can gain text. Keep both its state and the
+    // system disclosure's state when a later request repaints the dialog.
     if (method) {
-      const updated = content.querySelector(".model-method");
+      const updated = content.querySelector(methodSelector);
       updated.open = method.open;
       if (method.contains(focused)) $("summary", updated).focus();
     }
@@ -5592,7 +5614,7 @@ function comparisonCell(value, record, narrative, kind) {
     return `<td ${attrs}>${name}${Array.isArray(value) ? detailList(value) : detailText(value)}</td>`;
   }
   if (value?.score != null) {
-    return `<td ${attrs} class="comparison-score">${escapeHTML(value.score)}<small> / 10</small><span aria-hidden="true" style="--score: ${value.score * 10}%"></span></td>`;
+    return `<td ${attrs} class="comparison-score"><span class="comparison-number">${escapeHTML(value.score)}<small> / 10</small></span><span class="comparison-bar" aria-hidden="true" style="--score: ${value.score * 10}%"></span></td>`;
   }
   if (value && typeof value === "object") {
     return `<td ${attrs} title="${escapeHTML(value.title)}"><button type="button" class="trust-note" aria-expanded="false">${escapeHTML(value.text)}</button><span></span></td>`;
@@ -5606,25 +5628,33 @@ function comparisonDimensions(profile, records) {
   ]);
 }
 
-function comparisonRow([name, values, { weight, narrative } = {}], records, kind) {
+function comparisonRow([name, values, { weight, narrative } = {}], records, kind, rowIndex) {
   // Trust notes include their dated evidence. Equal statuses with different
   // notes must still let the reader examine each operator's documentation.
   const same = new Set(values.map(value => JSON.stringify(value))).size === 1;
-  const percentage = weight == null ? "" : ` <small><span>· </span>${Math.round(weight * 100)}%</small>`;
+  // Keep every cell in the accessible table. On narrow screens, share a
+  // repeated fact visually, never a trust control or the opening product list.
+  const shared = same && rowIndex > 0 && records.length > 2 && !narrative && !values[0]?.title
+    ? ` data-shared="All ${records.length}"` : "";
+  const heading = weight == null ? escapeHTML(name)
+    : `<span class="comparison-factor">${escapeHTML(name)} <small><span>· </span>${Math.round(weight * 100)}%</small></span>`;
   const cells = values.map((value, index) => comparisonCell(value, records[index], narrative, kind)).join("");
   const classes = [same && "same-factor", narrative && "comparison-detail"].filter(Boolean).join(" ");
-  return `<tr role="row" class="${classes}"><th scope="row" role="rowheader">${escapeHTML(name)}${percentage}</th>${cells}</tr>`;
+  return `<tr role="row" class="${classes}"${shared}><th scope="row" role="rowheader">${heading}</th>${cells}</tr>`;
 }
 
-function comparisonTable(records, rows, kind) {
+function comparisonTable(records, rows, kind, eyebrow, note) {
   // Explicit roles retain table semantics when phone rows use a CSS grid.
-  return `<div class="comparison-mode" role="radiogroup" aria-label="Comparison rows">
+  return `<div class="comparison-intro">
+    <div class="comparison-heading"><p class="eyebrow">${escapeHTML(eyebrow)}</p><p>${escapeHTML(note)}</p></div>
+    <div class="comparison-mode" role="radiogroup" aria-label="Comparison rows">
       <label><input type="radio" name="comparison-mode" checked>All factors</label>
       <label><input type="radio" name="comparison-mode" id="differences-only">Differences only</label>
     </div>
+  </div>
     <div class="comparison-table-wrap"><table class="comparison-table${records.length > 2 ? " comparison-many" : ""}" role="table" aria-labelledby="comparison-title">
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Decision factor</th>${records.map(record => `<th scope="col" role="columnheader"><strong>${cardMark(record, kind)}${escapeHTML(record.name)}</strong></th>`).join("")}</tr></thead>
-    <tbody role="rowgroup">${rows.map(row => comparisonRow(row, records, kind)).join("")}</tbody>
+    <tbody role="rowgroup">${rows.map((row, index) => comparisonRow(row, records, kind, index)).join("")}</tbody>
   </table><p class="comparison-empty" role="status">No differences in these factors.</p></div>`;
 }
 
@@ -5769,8 +5799,7 @@ function showComparison(records, kind, link) {
   $("#comparison-copy-link").dataset.link = link;
   $("#comparison-copy-status").textContent = "";
   const body = $("#comparison-dialog-content .dialog-body");
-  body.innerHTML = `<div class="comparison-heading"><p class="eyebrow">${escapeHTML(eyebrow)}</p><p>${escapeHTML(note)}</p></div>
-    ${comparisonTable(records, rows, kind)}`;
+  body.innerHTML = comparisonTable(records, rows, kind, eyebrow, note);
   $("#comparison-dialog").showModal();
   body.scrollTop = 0;
 }

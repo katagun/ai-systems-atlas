@@ -172,6 +172,67 @@ test("a category link opens the scope narrowed to it", async ({ page }) => {
   await expectFilter(page, "labs", "type", "ai_company");
 });
 
+test("expanded collection headings, category rows and counts align on laptops", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.locator("#door-categories").click();
+  await expect(page.locator(".tile-categories").first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator(".tile-toggle:visible")).toHaveCount(0);
+  const columns = await page.locator("#collection-tiles .tile").evaluateAll(tiles => tiles.slice(0, 4).map(tile => {
+    const rows = [...tile.querySelectorAll(".tile-category strong")].map(item => item.getBoundingClientRect());
+    return {
+      heading: tile.querySelector(".tile-name").getBoundingClientRect().y,
+      first: rows[0].y,
+      tops: rows.map(row => row.y),
+      ends: rows.map(row => row.right),
+    };
+  }));
+  expect(new Set(columns.map(column => column.heading)).size).toBe(1);
+  expect(new Set(columns.map(column => column.first)).size).toBe(1);
+  for (const column of columns) {
+    expect(new Set(column.tops).size).toBe(column.tops.length);
+    expect(new Set(column.ends).size).toBe(1);
+  }
+});
+
+test("phone Categories opens Systems first and keeps each disclosure separate from the collection link", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const toggle = page.locator("#door-categories");
+  const systems = page.getByRole("button", { name: "Systems categories", exact: true });
+  const services = page.getByRole("button", { name: "Inference services categories", exact: true });
+  const open = page.locator(".tile-categories:visible");
+  await toggle.press("Enter");
+  await expect(systems).toHaveAttribute("aria-expanded", "true");
+  await expect(services).toHaveAttribute("aria-expanded", "false");
+  await expect(open).toHaveCount(1);
+  await expect(open).toHaveId(await systems.getAttribute("aria-controls"));
+  await expect(page.locator(".tile-marks:visible")).toHaveCount(0);
+  await services.press("Space");
+  await expect(services).toBeFocused();
+  await expect(open).toHaveCount(2);
+  await systems.press("Enter");
+  await expect(open).toHaveId(await services.getAttribute("aria-controls"));
+  await toggle.click();
+  await expect(open).toHaveCount(0);
+  await expect(page.locator(".tile-toggle:visible")).toHaveCount(0);
+  await toggle.click();
+  await expect(page).toHaveURL(/\/$/);
+  await categoryEntry(page, "inference", "direct_model_api").click();
+  await expectFilter(page, "inference", "type", "direct_model_api");
+  await page.goBack();
+  await expect(services).toHaveAttribute("aria-expanded", "true");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(familyEntry(page, "agent_system")).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 667 });
+  await expect(open).toHaveCount(1);
+  await expect(systems).toHaveAttribute("aria-expanded", "false");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await openCollection(page, "inference");
+  await expectFilter(page, "inference", "type", "");
+});
+
 test("typing on the front door searches everything and lands in results", async ({ page }) => {
   await page.goto("/");
   await searchAll(page, "Ollama");
@@ -327,6 +388,15 @@ test("tiles carry the three most recently reviewed marks and no example ranking"
   await expect.poll(async () => page.locator("#collection-index .tile-marks .card-mark svg").count()).toBeGreaterThanOrEqual(vendored);
   const icons = await page.locator("#collection-index .tile-marks .card-mark svg").count();
   await expect(page.locator("#collection-index .tile-marks .card-monogram")).toHaveCount(recent.length - icons);
+  await page.locator("#door-categories").click();
+  const previews = await page.locator(".tile-marks").evaluateAll(strips => strips.map(strip => {
+    const marks = [...strip.children];
+    return {
+      distinct: [...new Set(marks.map(mark => mark.innerHTML))],
+      visible: marks.filter(mark => mark.getClientRects().length).map(mark => mark.innerHTML),
+    };
+  }));
+  for (const preview of previews) expect(preview.visible).toEqual(preview.distinct);
 });
 
 test("the Directory tab and the brand mark return to the front door", async ({ page }) => {
