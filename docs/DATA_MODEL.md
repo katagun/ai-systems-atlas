@@ -20,7 +20,7 @@ The [autonomous editorial review](RUNBOOKS.md#autonomous-editorial-review) appli
 | `models.json` | Reviewed provider-independent model releases, dedicated access scores, and evidence | Yes |
 | `models-dev.json` | Complete commit-pinned models.dev source snapshot with no Atlas conclusions | Yes |
 | `packs.json` | Reviewed, unscored agent packs recorded for what a host installs | Yes |
-| `labs.json` | Unscored organizations admitted through reviewed models, systems, robots, or a first-party frontier-model announcement | Yes |
+| `labs.json` | Unscored organizations admitted through reviewed models, systems, robots, or inference services | Yes |
 | `robots.json` | Reviewed, unscored AI robots recorded for what their maker documents — the models it names or the way it lets you run your own, hardware, availability, and terms | Yes |
 | `candidates.json` | Provisional discovery and migration queue | No |
 | `model-candidates.json` | Imported models.dev discovery metadata awaiting complete Atlas review | No |
@@ -241,7 +241,7 @@ Lab records have their own schema. The published envelope carries `version`, `ve
 
 Everything else is joined, never stored: reviewed models whose `developer` is one of `catalog_names`; services by `operator`, runtimes by `maintainer`, specifications by any of `stewards`, packs by `steward`, and robots by `manufacturer`, each matched against `catalog_names`; models.dev source rows in the namespaces (`source_id` before the `/`) of the lab's reviewed models, until a review overlays them; and the systems listed in `systems`. `scripts/lab_relations.py` and `labRelations` in `web/app-core.js` state these rules for the scripts and the page.
 
-`admission_basis` records the strongest qualifying link in this order. A `reviewed_release` lab has at least one catalog name matching a model developer. A `reviewed_system` lab has a reviewed system it developed. A `reviewed_robot` lab has a reviewed robot it makes. `frontier_announcement` applies when none of those links exists and the lab publishes its intent to develop frontier models. Every catalog name must match some catalog record. Catalog names, system IDs, GitHub organizations, and reviewed-release namespaces are each exclusive to one lab. `systems` must include every published system whose repository sits in a GitHub organization named by the lab's channels. See the [Labs guide](LABS.md).
+`admission_basis` records the strongest qualifying link in this order. A `reviewed_release` lab has at least one catalog name matching a model developer. A `reviewed_system` lab has a reviewed system it developed. A `reviewed_robot` lab has a reviewed robot it makes. A `reviewed_service` lab has at least one catalog name matching the operator of a reviewed inference service. Every lab needs a qualifying release ([ADR 059](adr/059-labs-require-a-reviewed-release.md)). Every catalog name must match some catalog record. Catalog names, system IDs, GitHub organizations, and reviewed-release namespaces are each exclusive to one lab. `systems` must include every published system whose repository sits in a GitHub organization named by the lab's channels. See the [Labs guide](LABS.md).
 
 ## Inference service record
 

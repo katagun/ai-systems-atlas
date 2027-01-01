@@ -1061,17 +1061,17 @@
     {
       "id": "ai_company",
       "name": "AI company",
-      "definition": "An organization whose principal business is developing AI models and the APIs, applications, or weight releases built on them."
+      "definition": "An organization whose principal business is developing AI models, systems or inference services."
     },
     {
       "id": "technology_company",
       "name": "Technology company",
-      "definition": "A company whose principal business is broader than AI models, such as search, cloud, social media, devices, chips, commerce, or software, and which develops models through one or more of its own units."
+      "definition": "A company whose principal business is broader than AI models, such as search, cloud, social media, devices, chips, commerce, or software, with one or more units building AI products."
     },
     {
       "id": "public_research",
       "name": "Public research organization",
-      "definition": "A government-funded, academic, or nonprofit research organization. Its work may be model releases, research systems the catalog reviews, or a published statement of frontier intent."
+      "definition": "A government-funded, academic, or nonprofit research organization. Its work may include models, systems, robots or inference services."
     }
   ],
   "lab_admission_bases": [
@@ -1091,9 +1091,9 @@
       "definition": "The catalog holds a reviewed robot record the organization makes, and no reviewed model release or reviewed system of its own, so the record joins to that robot instead."
     },
     {
-      "id": "frontier_announcement",
-      "name": "Frontier announcement",
-      "definition": "The organization publishes, on its own pages, a statement that it is building frontier models, and the catalog has reviewed no release of its own. The record joins to nothing and says so."
+      "id": "reviewed_service",
+      "name": "Reviewed inference service",
+      "definition": "The organization operates a reviewed inference service and has no reviewed model, system or robot of its own."
     }
   ],
   "lab_channel_kinds": [
@@ -3263,6 +3263,51 @@
     {
       "id": "LicenseRef-Boson-AI-Credits",
       "name": "Boson AI Service Credit Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Harvard-EyeVLM-Research",
+      "name": "Harvard-EyeVLM research use conditions",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Hume-AI-Terms",
+      "name": "Hume AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Rime-Terms",
+      "name": "Rime Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Pika-Terms",
+      "name": "Pika Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Pika-Acceptable-Use",
+      "name": "Pika Acceptable Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Luma-Individual-Terms",
+      "name": "Luma Individual Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Luma-Enterprise-Terms",
+      "name": "Luma Enterprise Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Luma-API-Terms",
+      "name": "Luma API Terms of Use",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Luma-Moderation",
+      "name": "Luma Content Moderation Policy",
       "kind": "proprietary"
     }
   ],

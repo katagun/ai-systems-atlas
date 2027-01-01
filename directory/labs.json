@@ -2538,11 +2538,11 @@
       "id": "lab-one-x-technologies",
       "name": "1X Technologies",
       "url": "https://www.1x.tech/",
-      "description": "The Palo Alto company that develops the NEO home robot and Redwood, the world model it plans with, having shipped EVE industrial humanoids before it.",
+      "description": "1X Technologies develops NEO, a humanoid robot for household tasks, and the AI models that control its movements and help it plan actions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
       "lab_type": "ai_company",
       "headquarters": "us",
       "admission_basis": "reviewed_robot",
-      "organization_note": "The organization's own about page says it is \"an AI and robotics company based in Palo Alto, California\", which is the headquarters statement the record uses; the same page records that it was founded in 2014 as Halodi Robotics by Bernt Øyvind Børnich, so the company is Norwegian-founded and American-based, and the record says so rather than choosing a country for the origin, because `headquarters` is where the organization says it is based and nothing here is a claim about where it began. It is an AI company because the AI is the product: its own site separates an \"AI\" section from the robots, names Redwood as its world model, and describes NEO as its flagship product, so the organization develops both the robot and the model that runs it. It is recorded on the robot rather than a release because the catalog reviews no Redwood release, and Redwood is documented as a world model that plans actions rather than as a language release, which is outside the Models collection on the ground the robotics scope records. The reviewed robot is NEO, the home robot the record covers, not the earlier EVE industrial line, which the about page describes as deployed in customer factories from 2022. No parent organization is recorded: the pages read name no holding or controlling entity. Its site names no frontier-safety, responsible-scaling, or preparedness framework, so the field is omitted. The organization's own about page says it is based in Palo Alto, California, and names no other base for its research or engineering work. The Norwegian origin it records there is where the company began, not where the work happens, so the review records nothing beyond the headquarters.",
+      "organization_note": "Founded as Halodi Robotics, 1X moved its global headquarters from Palo Alto to San Carlos, California, in 2026. In December, 1X began delivering NEO to pre-order holders in the San Francisco Bay Area. The first recipients were friends and family of the team. Wider deliveries are still planned.",
       "catalog_names": [
         "1X Technologies"
       ],
@@ -2552,34 +2552,80 @@
       "channels": [
         {
           "kind": "news",
-          "url": "https://www.1x.tech/stories"
+          "url": "https://www.1x.tech/discover"
         },
         {
           "kind": "github",
           "url": "https://github.com/1X-Technologies"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/1x-technologies"
         }
       ],
       "evidence": [
         {
           "kind": "web",
-          "label": "About page: an AI and robotics company based in Palo Alto, California, founded in 2014 as Halodi Robotics, with the 2022 EVE factory deployments and the NEO home robot timeline; about page: \"an AI and robotics company based in Palo Alto, California\"",
+          "label": "Company and location",
           "url": "https://www.1x.tech/about",
-          "verified_at": "2026-10-03"
+          "verified_at": "2027-01-01"
         },
         {
           "kind": "web",
-          "label": "NEO product page, the reviewed robot record neo",
+          "label": "Move to San Carlos and first shipments",
+          "url": "https://www.1x.tech/discover/1x-2026-update",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "NEO home robot",
           "url": "https://www.1x.tech/neo",
-          "verified_at": "2026-10-03"
+          "verified_at": "2027-01-01"
         },
         {
           "kind": "web",
-          "label": "Redwood AI world model page: the organization's own world model for its robots",
-          "url": "https://www.1x.tech/discover/redwood-ai-world-model",
-          "verified_at": "2026-10-03"
+          "label": "Delivery phases",
+          "url": "https://www.1x.tech/discover/1x-delivery-update",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company named in NEO pre-order terms",
+          "url": "https://www.1x.tech/legal",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Redwood AI and the 1X World Model",
+          "url": "https://www.1x.tech/ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company news",
+          "url": "https://www.1x.tech/discover",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "World model challenge and publishing links",
+          "url": "https://www.1x.tech/discover/1x-world-model",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/1X-Technologies",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Weights and datasets",
+          "url": "https://huggingface.co/1x-technologies",
+          "verified_at": "2027-01-01"
         }
       ],
-      "verified_at": "2026-10-03",
+      "verified_at": "2027-01-01",
       "display_order": 640,
       "research_locations": []
     },
@@ -3091,49 +3137,6 @@
       ],
       "verified_at": "2026-10-14",
       "display_order": 840
-    },
-    {
-      "id": "lab-safe-superintelligence",
-      "name": "Safe Superintelligence",
-      "url": "https://ssi.inc/",
-      "description": "The American company building what it calls safe superintelligence, which it names as its single goal and its entire product roadmap; it has published no model, no API, and no documentation.",
-      "lab_type": "ai_company",
-      "headquarters": "us",
-      "admission_basis": "frontier_announcement",
-      "organization_note": "Safe Superintelligence Inc., which calls itself an American company with offices in Palo Alto and Tel Aviv, states on its own site that it started \"the world's first straight-shot SSI lab, with one goal and one product: a safe superintelligence\", and that \"SSI is our mission, our name, and our entire product roadmap\". The pages name no legal form beyond the Inc. in the site title and footer, no registered address, no directors, and no governing terms; there is no privacy policy, terms of service, model catalog, release-notes page, or safety framework, and the /safety path returns not-found. Its GitHub organization exists and publishes no repositories at all, and it has no Hugging Face organization, so neither is listed as a channel: a channel is a page or organization a reader can watch for the lab's work, and an empty account is not one. It is recorded on its own published statement of intent rather than on a release, which is why it joins to nothing in this collection; the safety language on its site is a mission statement rather than a framework, so no framework is recorded. Its own updates page names Ilya Sutskever as CEO and Daniel Levy as President as of July 2025 and records a July 2026 NVIDIA partnership. The organization's own site says it is \"an American company with offices in Palo Alto and Tel Aviv, where we have deep roots and the ability to recruit top technical talent\", so the work is not only where the American entity is: Tel Aviv is the second office the record names.",
-      "catalog_names": [],
-      "systems": [],
-      "channels": [
-        {
-          "kind": "news",
-          "url": "https://ssi.inc/updates"
-        }
-      ],
-      "evidence": [
-        {
-          "kind": "web",
-          "label": "Company site: an American company with offices in Palo Alto and Tel Aviv, building safe superintelligence as its one goal and entire product roadmap; company site: an American company with offices in Palo Alto and Tel Aviv, where it says it has deep roots and the ability to recruit top technical talent",
-          "url": "https://ssi.inc/",
-          "verified_at": "2026-09-29"
-        },
-        {
-          "kind": "web",
-          "label": "Updates page: Ilya Sutskever formally CEO and Daniel Levy President as of July 3, 2025, and a July 26, 2026 NVIDIA compute partnership",
-          "url": "https://ssi.inc/updates",
-          "verified_at": "2026-09-29"
-        },
-        {
-          "kind": "web",
-          "label": "Contact page: a comms@ssi.inc address for inquiries and a link to apply",
-          "url": "https://ssi.inc/contact",
-          "verified_at": "2026-09-29"
-        }
-      ],
-      "verified_at": "2026-10-03",
-      "display_order": 560,
-      "research_locations": [
-        "il"
-      ]
     },
     {
       "id": "lab-sakana-ai",
@@ -20461,6 +20464,956 @@
       "display_order": 3620,
       "verified_at": "2027-01-01",
       "parent_organization": "Yale University"
+    },
+    {
+      "id": "lab-penn-state-cncl",
+      "name": "Cognitive Neuroscience of Creativity Laboratory",
+      "url": "https://beatylab.la.psu.edu/",
+      "description": "Penn State’s Cognitive Neuroscience of Creativity Laboratory studies creative thinking and builds models that score the originality of written responses and drawings. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The laboratory lists a University Park, Pennsylvania address and identifies itself as CNCL at Penn State. Its CNCL-Penn-State model organization links to Beaty Lab, the name the group uses for its code.",
+      "catalog_names": [
+        "Cognitive Neuroscience of Creativity Laboratory"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Beaty-Lab"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/CNCL-Penn-State"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and campus address",
+          "url": "https://beatylab.la.psu.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research team",
+          "url": "https://beatylab.la.psu.edu/people/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model organization",
+          "url": "https://huggingface.co/CNCL-Penn-State",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Beaty Lab code",
+          "url": "https://github.com/Beaty-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Published scoring model",
+          "url": "https://huggingface.co/CNCL-Penn-State/ORACL-Gemma-4-31B-Full",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3630,
+      "verified_at": "2027-01-01",
+      "parent_organization": "The Pennsylvania State University"
+    },
+    {
+      "id": "lab-datologyai",
+      "name": "DatologyAI",
+      "url": "https://www.datologyai.com/",
+      "description": "DatologyAI develops embeddings and classifiers for selecting training data. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "DatologyAI, Inc. lists a San Mateo, California address. Its data research team publishes the Luxical models and the library used to run them.",
+      "catalog_names": [
+        "DatologyAI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/DatologyAI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/datologyai"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.datologyai.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Data research lab",
+          "url": "https://www.datologyai.com/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and address",
+          "url": "https://www.datologyai.com/privacy-policy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher",
+          "url": "https://www.datologyai.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Models",
+          "url": "https://huggingface.co/DatologyAI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Software",
+          "url": "https://github.com/datologyai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research updates",
+          "url": "https://www.datologyai.com/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Luxical 2.0",
+          "url": "https://www.datologyai.com/blog/luxical-two",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3640,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-deepinfra",
+      "name": "DeepInfra",
+      "url": "https://deepinfra.com/",
+      "description": "DeepInfra runs inference infrastructure that developers use to call models through an API. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_service",
+      "organization_note": "DeepInfra is based in Palo Alto, California. Its service terms name Deep Infra Inc. as the provider. The catalog uses the DeepInfra brand for the operator.",
+      "catalog_names": [
+        "DeepInfra"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/deepinfra"
+        },
+        {
+          "kind": "news",
+          "url": "https://deepinfra.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Inference platform",
+          "url": "https://deepinfra.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and mission",
+          "url": "https://deepinfra.com/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Service provider",
+          "url": "https://deepinfra.com/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/deep-infra",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Inference API",
+          "url": "https://deepinfra.com/docs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Developer tools",
+          "url": "https://github.com/deepinfra",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering blog",
+          "url": "https://deepinfra.com/blog",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3650,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-gevaert-lab",
+      "name": "Gevaert Lab",
+      "url": "https://med.stanford.edu/gevaertlab.html",
+      "description": "The Gevaert Lab at Stanford studies how to combine medical images, clinical text and genomic data to understand complex diseases. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Olivier Gevaert directs this Stanford Medicine group in Stanford, California. The lab publishes the MANTA decision models under its own name.",
+      "catalog_names": [
+        "Gevaert Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/gevaertlab"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/gevaertlab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Stanford Medicine research group",
+          "url": "https://med.stanford.edu/gevaertlab.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab address",
+          "url": "https://med.stanford.edu/gevaertlab/contact.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/gevaertlab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Software projects",
+          "url": "https://github.com/gevaertlab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "MANTA development credits",
+          "url": "https://huggingface.co/gevaertlab/MANTA-4B/resolve/00329caa47b4cbd8b11e98af482eb926a1996b5b/README.md",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3660,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Stanford University"
+    },
+    {
+      "id": "lab-harvard-ai-and-robotics",
+      "name": "Harvard AI and Robotics Lab",
+      "url": "https://wang.hms.harvard.edu/",
+      "description": "Harvard AI and Robotics Lab builds models that generate retinal images from descriptions and write reports from photographs. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab is based at the Schepens Eye Research Institute of Massachusetts Eye and Ear at Harvard Medical School. Its GitHub organization lists the United States and links the fundus project to the lab’s harvardairobotics account.",
+      "catalog_names": [
+        "Harvard AI and Robotics Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Harvard-AI-and-Robotics-Lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research program",
+          "url": "https://wang.hms.harvard.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab location and affiliations",
+          "url": "https://wang.hms.harvard.edu/about-us/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab and country",
+          "url": "https://github.com/Harvard-AI-and-Robotics-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Fundus project and weight links",
+          "url": "https://github.com/Harvard-AI-and-Robotics-Lab/Harvard-Fundus-Generation",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab publishing account",
+          "url": "https://huggingface.co/harvardairobotics",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Fundus generation models",
+          "url": "https://huggingface.co/harvardairobotics/Harvard-Fundus-Generation",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Report generation adapters",
+          "url": "https://huggingface.co/harvardairobotics/Harvard-EyeVLM",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3670,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-harvard-dcml",
+      "name": "Harvard Data-Centric Machine Learning Group",
+      "url": "https://dcml-lab.github.io/",
+      "description": "Harvard’s Data-Centric Machine Learning Group studies how training data affects learning and builds smaller language models by distillation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group identifies itself as part of Harvard University. Its GitHub organization lists the United States and links its ADAPT code to the Harvard-DCML collection of trained models.",
+      "catalog_names": [
+        "Harvard Data-Centric Machine Learning Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/dcml-lab"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Harvard-DCML"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group",
+          "url": "https://dcml-lab.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Group and country",
+          "url": "https://github.com/dcml-lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/Harvard-DCML",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "ADAPT code and releases",
+          "url": "https://github.com/dcml-lab/ADAPT",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Published instruction model",
+          "url": "https://huggingface.co/Harvard-DCML/ADAPT-Qwen3-2.3B-Instruct",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3680,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Harvard University"
+    },
+    {
+      "id": "lab-hume-ai",
+      "name": "Hume AI",
+      "url": "https://www.hume.ai/",
+      "description": "Hume AI develops models for measuring how people perceive speech and other sounds. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Hume AI, Inc. identifies New York as its base. It runs the Audio Decisions API and publishes model updates under the Hume AI name.",
+      "catalog_names": [
+        "Hume AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.hume.ai/blog"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://dev.hume.ai/audio-decisions/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company profile and location",
+          "url": "https://www.hume.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator",
+          "url": "https://www.hume.ai/terms-of-use",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research and announcements",
+          "url": "https://www.hume.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Audio Decisions changelog",
+          "url": "https://dev.hume.ai/audio-decisions/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Audio Decisions release",
+          "url": "https://www.hume.ai/blog/hume-audio-decisions-v1-1",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://www.hume.ai/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3690,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-luma-ai",
+      "name": "Luma AI",
+      "url": "https://lumalabs.ai/",
+      "description": "Luma AI develops the Ray video models and the Uni image generation and editing models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Luma AI, Inc. identifies Redwood City, California, as headquarters. It also lists a Palo Alto address for legal notices.",
+      "catalog_names": [
+        "Luma AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://lumalabs.ai/news"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.agents.lumalabs.ai/guides/model/"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.agents.lumalabs.ai/guides/changelog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and headquarters",
+          "url": "https://lumalabs.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and notices",
+          "url": "https://lumalabs.ai/legal/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://lumalabs.ai/news",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Developer model catalog",
+          "url": "https://docs.agents.lumalabs.ai/guides/model/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "API changelog",
+          "url": "https://docs.agents.lumalabs.ai/guides/changelog/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Ray development history",
+          "url": "https://lumalabs.ai/legal/training-content-summary-ray",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Uni development history",
+          "url": "https://lumalabs.ai/legal/training-content-summary-uni",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://lumalabs.ai/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3700,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-martian",
+      "name": "Martian",
+      "url": "https://withmartian.com/",
+      "description": "Martian studies how language models behave and operates a gateway for calling models from multiple developers. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_service",
+      "organization_note": "The San Francisco research lab publishes as Martian. Martian Learning, Inc. operates the Gateway and supplies tools built for the lab’s own experiments.",
+      "catalog_names": [
+        "Martian Learning, Inc."
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://withmartian.com/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research team",
+          "url": "https://withmartian.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/withmartian/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator",
+          "url": "https://withmartian.com/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Martian Gateway",
+          "url": "https://docs.withmartian.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://withmartian.com/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research tools",
+          "url": "https://withmartian.com/artifacts",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3710,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-patronus-ai",
+      "name": "Patronus AI",
+      "url": "https://www.patronus.ai/",
+      "description": "Patronus AI studies how agents respond to incentives and publishes modified checkpoints for controlled experiments. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Patronus AI, Inc. brings researchers and engineers together in a San Francisco lab. The team publishes its behavioral studies under Patronus AI and releases the experimental weights as PatronusAI.",
+      "catalog_names": [
+        "Patronus AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/PatronusAI"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.patronus.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Behavioral research lab",
+          "url": "https://www.patronus.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Founders and team",
+          "url": "https://www.patronus.ai/company",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Operating company",
+          "url": "https://www.patronus.ai/terms-of-use",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/patronus-ai-inc",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research models",
+          "url": "https://huggingface.co/PatronusAI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research posts",
+          "url": "https://www.patronus.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint study",
+          "url": "https://www.patronus.ai/blog/steering-reward-hacking",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3720,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-pika",
+      "name": "Pika",
+      "url": "https://pika.art/",
+      "description": "Pika develops generative audio and video models and offers them alongside other developers’ models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Mellis, Inc. operates Pika in Palo Alto, California. Its research team publishes as Pika Labs on Hugging Face and GitHub.",
+      "catalog_names": [
+        "Pika"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://pika.art/blog"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Pika-Labs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/Pika-Labs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Release index",
+          "url": "https://pika.art/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Audio model research",
+          "url": "https://pika.art/blog/pika-audio-models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Service operator and address",
+          "url": "https://pika.art/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/pika-labs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher links to code and weights",
+          "url": "https://pika.art/blog/pika-h3-flex",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Pika Research on Hugging Face",
+          "url": "https://huggingface.co/Pika-Labs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub organization",
+          "url": "https://github.com/Pika-Labs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://pika.art/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3730,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-rime",
+      "name": "Rime",
+      "url": "https://www.rime.ai/",
+      "description": "Rime develops speech synthesis and conversational models for voice applications. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Rime Labs, Inc. runs the Rime voice platform. Its team works in San Francisco, California, where the company also lists its business address.",
+      "catalog_names": [
+        "Rime"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.rime.ai/resources"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.rime.ai/docs/changelog"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://www.rime.ai/tts-models"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Team and location",
+          "url": "https://www.rime.ai/company",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and service terms",
+          "url": "https://www.rime.ai/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release announcements",
+          "url": "https://www.rime.ai/resources",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "API release history",
+          "url": "https://docs.rime.ai/docs/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Speech synthesis models",
+          "url": "https://www.rime.ai/tts-models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Prism launch",
+          "url": "https://www.rime.ai/resources/prism-first-speech-to-speech-for-enterprise",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://www.rime.ai/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3740,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-stanford-network-analysis-project",
+      "name": "Stanford Network Analysis Project",
+      "url": "https://snap.stanford.edu/",
+      "description": "The Stanford Network Analysis Project studies networks and develops models that simulate how people respond to online discussions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Stanford lists Jure Leskovec as the SNAP faculty member. SNAP publishes HumanLM with collaborators at Stanford, New York University and Accenture.",
+      "catalog_names": [
+        "Stanford Network Analysis Project"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/snap-stanford"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/snap-stanford"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Stanford research project",
+          "url": "https://snap.stanford.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "SNAP group members",
+          "url": "https://snap.stanford.edu/people.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University address",
+          "url": "https://www.stanford.edu/contact/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "HumanLM project and models",
+          "url": "https://humanlm.stanford.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Collaborating researchers",
+          "url": "https://humanlm.stanford.edu/team.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/snap-stanford",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/snap-stanford",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3750,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Stanford University"
+    },
+    {
+      "id": "lab-marin-project",
+      "name": "The Marin Project",
+      "url": "https://marin.community/",
+      "description": "Marin is an open research lab that develops language models and classifiers for selecting training text. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "David Hall and Percy Liang started Marin at Stanford University. Open Athena now leads development with community contributors. Marin lists the US on its project profile and distributes some releases through Open Athena.",
+      "catalog_names": [
+        "The Marin Project"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/marin-community"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/marin-community"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Marin team and releases",
+          "url": "https://marin.community/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Project location and code",
+          "url": "https://github.com/marin-community",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/marin-community",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Stanford seminar",
+          "url": "https://statistics.stanford.edu/events/marin-open-lab-frontier-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Open Athena collaboration",
+          "url": "https://openathena.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Partner distribution",
+          "url": "https://huggingface.co/open-athena",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3760,
+      "verified_at": "2027-01-01"
     }
   ],
   "updated_at": "2026-12-28"

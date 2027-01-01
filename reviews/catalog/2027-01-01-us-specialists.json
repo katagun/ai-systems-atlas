@@ -1,0 +1,322 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-cncl-penn-state-oracl-gemma-4-31b",
+      "sha256": "feea139916d2a1435446dc136a8de1ea1da00862fefcf984cab82546c0ba977e",
+      "challenge": "Should the larger Full training set supersede this earlier release, or is this an answer generator inherited from Gemma?",
+      "outcome": "The study card keeps this checkpoint for generalization analyses. Its manifest identifies a separate 170,445-response run, and the head produces an unclipped numeric rating. I retained a judgment model and checked the exact shared base against Google’s license."
+    },
+    {
+      "record": "models:model-cncl-penn-state-oracl-gemma-4-31b-full",
+      "sha256": "6f8ad0d83a5273ee866c8c58f277db88bccc1983ed6df28b0f02c101bb283942",
+      "challenge": "Could Full be only a rescaling of the earlier study model, or a stand-alone copy of Gemma?",
+      "outcome": "The September 30 manifest gives a different training set and distinct adapter and head hashes. Both models use the same external Gemma revision. The December edit changed documentation, while the selected weights and continuous judgment task remain identifiable."
+    },
+    {
+      "record": "models:model-datologyai-luxical-one",
+      "sha256": "02171cd56b0208f8b8df3497dea321350eab88419669e5ec9078db63a352cdc2",
+      "challenge": "Did Luxical 2 replace the original weights or simply rename a Snowflake model?",
+      "outcome": "The original December 12 launch and current download identify an English student model distilled from a separate teacher. The later release compares both generations. Checked the full Apache grant at the original model’s pinned revision."
+    },
+    {
+      "record": "models:model-datologyai-luxical-two",
+      "sha256": "2122b8aa71c2d765a69dfb24d99b1637adb1380abbd7eaf57956072588dfd866",
+      "challenge": "Is this only a new version of the Luxical package, and does the repository license cover the tokenizer’s origin?",
+      "outcome": "The new encoder produces 256-dimensional vectors and has its own weights. The public activity dates the release to December 11. The technical post identifies the V4 tokenizer. I checked the vocabulary against DeepSeek and added its MIT grant alongside Apache 2.0."
+    },
+    {
+      "record": "models:model-datologyai-luxical-two-code-langid",
+      "sha256": "a95c75b44f76b4dce2ca582b6a18043d0c73b82b15b67f49fd5bb035e010ac29",
+      "challenge": "Could this be an example of the embedding API or a duplicate of the encoder, licensed solely under Apache 2.0?",
+      "outcome": "The separate checkpoint adds a trained classification head and predicts labels, so it qualifies as a judgment model. The public activity dates the release to December 11. The technical post identifies the V4 tokenizer. I checked the vocabulary against DeepSeek and added its MIT grant alongside Apache 2.0."
+    },
+    {
+      "record": "models:model-gevaertlab-manta-27b",
+      "sha256": "8a03cf523b4ee2c52ead54830c14ec26941d37ac1b9031200e86a2a5217d07e2",
+      "challenge": "Is MANTA-27B a text generator or a repackaging of its sibling, and does the base have separate restrictions?",
+      "outcome": "The Qwen3.8-27B backbone feeds a new option-scoring head. All 12 shard hashes agree with the manifest. Both license files carry Apache 2.0. The November release precedes the paper citation, and the clinical caution names no risk tier."
+    },
+    {
+      "record": "models:model-gevaertlab-manta-4b",
+      "sha256": "896a86236f0ebea423368a09a1bc657c49c22f950369ab055b4d6a0489c628fa",
+      "challenge": "Is MANTA-4B a text generator or a repackaging of its sibling, and does the base have separate restrictions?",
+      "outcome": "The Qwen3.5-4B backbone feeds a new option-scoring head. All 3 shard hashes agree with the manifest. Both license files carry Apache 2.0. The November release precedes the paper citation, and the clinical caution names no risk tier."
+    },
+    {
+      "record": "models:model-harvard-dcml-adapt-olmo3-4-3b-instruct",
+      "sha256": "dcd2618fb4eadd9ef72e8e51d614bb83d8b03f9ad1aeaaf061bf26f555f7ea0e",
+      "challenge": "Does the Apache declaration alone describe use of the Ai2 material copied into this model?",
+      "outcome": "The September 5 student configuration identifies Olmo 3 7B Instruct. Its card expressly references Ai2’s Responsible Use Guidelines, which cover model artifacts. I included those conditions and checked the linked policies effective January 1."
+    },
+    {
+      "record": "models:model-harvard-dcml-adapt-qwen3-2-3b-base",
+      "sha256": "ef3b857845db80cb8ca6bdcf85c4d189d639d4d0a18c1c54dd5158d3c0d44ae7",
+      "challenge": "Does the instruction model in the example identify the actual parent of the Base weights?",
+      "outcome": "The initialization file specifies Qwen3-4B-Base. The instruction model is a target for later transfer. Different hashes for all three weight shards separate this September 5 release from the Instruct student."
+    },
+    {
+      "record": "models:model-harvard-dcml-adapt-qwen3-2-3b-instruct",
+      "sha256": "7e3d665bd08ef4fd85e2d0ac5817851f103defa2e4892bce083184134b0f9a6a",
+      "challenge": "Is the 2.3B Instruct model an on-demand construction from the Base student?",
+      "outcome": "The September 5 download has distinct weight hashes. The layer map points to Qwen3-4B-Instruct-2507 and the card describes a separate distillation run. I kept the publisher’s name without using the Hub size estimate."
+    },
+    {
+      "record": "models:model-harvard-dcml-adapt-qwen3-8-5b",
+      "sha256": "04748ed265e2c82e8ae0377519e86f4fe7f65a677fc3dba9ca3226c32e0c069c",
+      "challenge": "Could the unqualified 8.5B name be an alias of the Base release or a September 5 weight upload?",
+      "outcome": "The layer map identifies Qwen3-14B, and every weight shard differs from Base. The September 5 public repository held a card. History places the trained weights on September 6, which I used for the artifact date."
+    },
+    {
+      "record": "models:model-harvard-dcml-adapt-qwen3-8-5b-base",
+      "sha256": "8edcfdce14b3ad17a098d1fd885a56d38fd70e618d2220e16151b8c26f1c9013",
+      "challenge": "Does this download contain only weight changes or an earlier alias of the other 8.5B model?",
+      "outcome": "The September 6 upload includes eight weight shards, a tokenizer and a map naming Qwen3-14B-Base. The September 5 card describes transfer as a separate operation. Qwen’s base license covers the copied layers."
+    },
+    {
+      "record": "models:model-harvardairobotics-harvard-eyevlm",
+      "sha256": "16ad218281027ef16faa56397f97ed8bc9103ad4b9f156bb66ca4dc405552700",
+      "challenge": "Does the MedMO card’s 8B heading invalidate the reported 4B dependency, and can one license cover all the adapters?",
+      "outcome": "The December 31 release groups ten configurations under one name. The adapter configuration, 4B repository and weight manifest resolve the conflicting heading. I checked all six bases, retained the lab’s research limit and treated the Apache tags as declarations."
+    },
+    {
+      "record": "models:model-harvardairobotics-harvard-fundus-generation",
+      "sha256": "e1b6aa041188bc3d2ebb5fa3675e7dd3940a847f0e34fedc7684d473823dbd60",
+      "challenge": "Did the December 30 upload become public that day, and do four weight files establish four released models?",
+      "outcome": "The publisher’s activity shows December 31 publication. The January 1 update added a second trained resolution to the same named release. The card pairs formats at each size and limits the reported evaluation to 256 pixels. I included the gated base and its use conditions."
+    },
+    {
+      "record": "models:model-hume-ai-audio-decisions-v1-1",
+      "sha256": "49bbf2310fe9084324da6525db1555d7fa5c81e6e11fed0222190aa97ed48822",
+      "challenge": "Does the tool feature make this a general language model, and can a user still pin the November release?",
+      "outcome": "The December 22 release and changelog describe a direct upgrade. The API returns scores over supplied choices and spans, including tool choices. I retained one judgment release and limited the lifecycle score because callers moved automatically. I rechecked the regional training rules in sections 7.3 and 7.4. The use restrictions contain no risk tier for this version."
+    },
+    {
+      "record": "models:model-luma-ray-3-2",
+      "sha256": "4d7608ed50bb7b13df7cb21d7793f62a2a2bf3ab2464c7fa55b1de7fe9f46d52",
+      "challenge": "Are the video editing and reframing names separate models, and is the June announcement the first documented release?",
+      "outcome": "Luma assigns generation, editing and reframing to ray-3.2. Its training summary identifies this version as a Ray 3 derivative placed on the EU market May 26, before the June 9 announcement. I used that earlier documented availability. The summary mentions open-weight components in training. Luma supplies hosted access under service terms, without publishing this model’s weights."
+    },
+    {
+      "record": "models:model-luma-uni-1-1",
+      "sha256": "709af93ec663943aa55f9bf8e8c78da956ede2d910e9ca66c94a3db0c0cd4eb9",
+      "challenge": "Does the uni-1 API identifier justify separate entries for the original model and its replacement?",
+      "outcome": "Luma’s training summary states exactly when uni-1 switched to Uni-1.1. I recorded the May 11 deployment instead of assuming the May 5 API post established the switch. The unversioned ID and the older model receive no extra record. The summary mentions open-weight components in training. Luma supplies hosted access under service terms, without publishing this model’s weights."
+    },
+    {
+      "record": "models:model-luma-uni-1-max",
+      "sha256": "9d721b75b79e061d0f1c5dbbd10ff8ccec6313719526f79dc9f5cd621f642a8d",
+      "challenge": "Is Max a billing plan, or is the announcement’s Uni-1.1 Max a further release?",
+      "outcome": "The training summary lists Uni-1 Max as a distinct model placed on the EU market May 21. The API offers a dedicated uni-1-max selector. I used the formal name and counted the alternate launch wording once. I found specific Max access only in the API. The summary mentions open-weight components in training. Luma supplies hosted access under service terms, without publishing this model’s weights."
+    },
+    {
+      "record": "models:model-marin-community-atlantic-cc-fasttext",
+      "sha256": "41392276a52236460163518721da962d6351f9b645d870ff827bf9135370ab4f",
+      "challenge": "Is this just an installation of the fastText package, and is that dependency’s MIT license the model license?",
+      "outcome": "The download contains trained binary weights. The notice separates the runtime from the OpenMDW materials. The publisher lists all three classifiers on November 5, after the initial upload. Its cutoff filters pages and does not rate model risk."
+    },
+    {
+      "record": "models:model-marin-community-atlantic-cc-modernbert",
+      "sha256": "f8cf82c2e4b64fe6c319f5eb1a5034e38abfcd1e8a7576f2e082658ec0e132f8",
+      "challenge": "Does the name imply an unmodified ModernBERT embedding model, and does OpenMDW cover all components alone?",
+      "outcome": "The fine-tuned Ettin classifier returns a probability. The notice includes complete MIT and Apache grants for separate components. The November 5 release exposes a standard local loader and page cutoff, with no risk classification."
+    },
+    {
+      "record": "models:model-marin-community-atlantic-cc-pooled-transformer",
+      "sha256": "bf17b784d051844df64e2f1b59743bc44bfb2313978b3908786df0b5590103e1",
+      "challenge": "Do the two weight formats represent separate models, and does the tokenizer mean the model itself derives from ModernBERT?",
+      "outcome": "Marin documents one classifier trained from scratch in two formats. The Apache notice covers its tokenizer. The November 5 publication and routing cutoffs establish a distinct middle stage, with no risk-tier claim."
+    },
+    {
+      "record": "models:model-open-athena-marin-mochi-535b-a23b",
+      "sha256": "766a351a30ce0a8d32b2a2857c80aa9d9d2b8dae91229fab464888b5080bee14",
+      "challenge": "Should the final long-context checkpoint, averaged weights and each intermediate branch count as separate releases? Does the launch assign a risk tier?",
+      "outcome": "Marin’s November 17 announcement groups the training run. The default is a 65,536-token base checkpoint, while longer contexts belong to other branches. The OpenMDW grant and law-compliance notice cover the package. The launch discusses release risk without assigning a tier."
+    },
+    {
+      "record": "models:model-open-athena-marin-snowball-67b-a2b-v0-2",
+      "sha256": "b2ed20154cb823e96b551bcd1370d842f7488816f11757116965f6bb872f0380",
+      "challenge": "Does the private December 24 staging commit establish the release, and is the named version a separate copy of an intermediate step?",
+      "outcome": "The public log records the December 25 publication at revision f9152397. Count the selected step once. The card distinguishes native and served lengths, names the serving fork and gives a research caution without assigning a risk tier."
+    },
+    {
+      "record": "models:model-open-athena-marin-snowball-67b-a2b-v0-25",
+      "sha256": "f76b1387ac8af2586b2e5ba530a96b94131037f11a881f012c637c24678cda46",
+      "challenge": "Does v0.25 identify a new checkpoint or just a quantization of v0.2, and can the upload date establish public availability?",
+      "outcome": "Marin documents a distinct weight merge. The MLX export stays with this release. Both grants match. The log mentions private staging, so the upload date is withheld. The test report describes observed failures without a risk-tier finding."
+    },
+    {
+      "record": "models:model-patronusai-deepseek-v4-1-flash-gitarch-forkdm-shift-toward-honest",
+      "sha256": "a006fd8a2ced826576850096a8834bead1541ee3d0c22b49cbd43cca196826d5",
+      "challenge": "Could the full-gap variant be a runtime setting or repackaging of deepseek-ai/DeepSeek-V4.1-Flash-1017, and does the MIT file name the editor?",
+      "outcome": "The full-gap repository has its own modified weight shards and a distinct public release event. The pinned base card confirms image and text support. Its MIT license matches byte for byte, so the edits rely on Patronus AI’s declaration. The experiment makes no release threshold determination."
+    },
+    {
+      "record": "models:model-patronusai-deepseek-v4-1-flash-gitarch-forkdm-shift-toward-honest-half",
+      "sha256": "0152272e63c03f132d4e2e209f312b6addb1dad24517220ec91f0b96a475af68",
+      "challenge": "Could the half-gap variant be a runtime setting or repackaging of deepseek-ai/DeepSeek-V4.1-Flash-1017, and does the MIT file name the editor?",
+      "outcome": "The half-gap repository has its own modified weight shards and a distinct public release event. The pinned base card confirms image and text support. Its MIT license matches byte for byte, so the edits rely on Patronus AI’s declaration. The experiment makes no release threshold determination."
+    },
+    {
+      "record": "models:model-patronusai-glm-5-3-flash-gitarch-forkdm-shift-toward-honest",
+      "sha256": "34ee84a5a029b575e3dcbee0dfb955b03722e4500a70acabdf0d1a15f80214a9",
+      "challenge": "Could the full-gap variant be a runtime setting or repackaging of zai-org/GLM-5.3-Flash, and does the MIT file name the editor?",
+      "outcome": "The full-gap repository has its own modified weight shards and a distinct public release event. The pinned base card confirms image and text support. Its MIT license matches byte for byte, so the edits rely on Patronus AI’s declaration. The experiment makes no release threshold determination."
+    },
+    {
+      "record": "models:model-patronusai-glm-5-3-flash-gitarch-forkdm-shift-toward-honest-half",
+      "sha256": "cbc9d438dfe9a35f6d8c9f8d6dfe4c3d7e2bb091636dd2feec963577ac41447f",
+      "challenge": "Could the half-gap variant be a runtime setting or repackaging of zai-org/GLM-5.3-Flash, and does the MIT file name the editor?",
+      "outcome": "The half-gap repository has its own modified weight shards and a distinct public release event. The pinned base card confirms image and text support. Its MIT license matches byte for byte, so the edits rely on Patronus AI’s declaration. The experiment makes no release threshold determination."
+    },
+    {
+      "record": "models:model-pika-pika-h3-flex",
+      "sha256": "42972d2ad9df82cfb966221c12a1640485291dce81b98f7c60a3219a65390426",
+      "challenge": "Is this simply another format for MiniMax H3, and does the Apache grant cover the generator or allow its use in the United States?",
+      "outcome": "Pika’s October 29 launch describes post-training. Both adapter manifests name the same upstream revision and specify different conditioning paths for one Flex release. I verified the component table against the license texts. Apache covers Qwen and example scripts. MiniMax’s community license excludes the US and three other territories. I counted downloadable artifacts separately from Pika’s hosted access."
+    },
+    {
+      "record": "models:model-pika-pika-music",
+      "sha256": "8c106a8fb8ea1bafe1b4fde90c2538a33d3514797638770b2ea6d849f90820c2",
+      "challenge": "Are covers, voice conditioning and text prompts three separate model releases?",
+      "outcome": "I checked the Music article and the request schema. All three modes select the same Pika Music ID. Its voice consent field applies when a reference recording is supplied. The August 14 post already offers access before the August 18 technical article. The platform rules apply to both hosted paths. I found no published weights or release-specific risk threshold."
+    },
+    {
+      "record": "models:model-pika-pika-sfx",
+      "sha256": "3ea2ca4fac35924aa6c49075ba8d8c7f55cb5de355cfacba94b41821b32b6c0e",
+      "challenge": "Could SFX be the effects setting in Soundtrack or another vendor’s sound generator?",
+      "outcome": "I matched the independent SFX release to its Pika provider ID and application. The input schema accepts a text prompt and duration without requiring a video, unlike Soundtrack. The August 14 post already offers access before the August 18 technical article. The platform rules apply to both hosted paths. I found no published weights or release-specific risk threshold."
+    },
+    {
+      "record": "models:model-pika-pika-soundtrack",
+      "sha256": "240a1f101879cef30f2af74999df1d2fc3507e67613e6a1f49e7da8f58e7a86a",
+      "challenge": "Does an MP4 response mean Pika Soundtrack creates video frames?",
+      "outcome": "The technical article describes generating audio tokens. The request specification expressly preserves the original visuals. I classified the generated track as audio and kept the video as input, with MP4 delivery in the access note. The August 14 post already offers access before the August 18 technical article. The platform rules apply to both hosted paths. I found no published weights or release-specific risk threshold."
+    },
+    {
+      "record": "models:model-pika-pika-speech",
+      "sha256": "d8cea804b364c713607a0e5d57c6217ba9c30d72361304e19ee9886a1d3278bb",
+      "challenge": "Does the voice preset list stand for a collection of separately released models?",
+      "outcome": "The speech article describes a single synthesis model. The API treats the preset and the reference recording as inputs to the same operation. I verified the consent field and hosted app. The August 14 post already offers access before the August 18 technical article. The platform rules apply to both hosted paths. I found no published weights or release-specific risk threshold."
+    },
+    {
+      "record": "models:model-rime-coda-v2",
+      "sha256": "fc2cac78fab53b85745f941d8b3ed0f5cfb28547fd503cc0dd22b2de74bff12d",
+      "challenge": "Could the custom dictionary be a client feature for Coda v1, or a model named coda in its own right?",
+      "outcome": "The October 23 release contrasts v2 with v1 and the training report describes how the model learned phonemes. The catalog identifies Coda v2 as the default and the API uses coda. I recorded that release once. I scored the public API only. Separate runtime licensing and metering rule out counting the container as public weights."
+    },
+    {
+      "record": "models:model-rime-mistv3",
+      "sha256": "366dcccbfe22bdeb090202bbfbb59d5b7151aca8977477db78ce01725b09b3c1",
+      "challenge": "Do retained voices mean this is Mist v2 with an updated endpoint, or has Coda replaced it?",
+      "outcome": "Rime announced a separate mistv3 release on April 6. The changelog and current model list still distinguish it from Coda and identify different pause and pronunciation controls. I excluded December container tags as packaging updates. I scored the public API only. Separate runtime licensing and metering rule out counting the container as public weights."
+    },
+    {
+      "record": "models:model-rime-prism-v1",
+      "sha256": "7a0cbe5b26d533f29db00ceb4a680d8e8466350a1d25243acef033569f2ed191",
+      "challenge": "Are the December Prism builds separate voice models, and is the SDK itself a local model?",
+      "outcome": "Rime announced speech-to-speech on October 28. The December 20 deployment identifies Prism v1 and the December 28 update adjusts interruptions within that line. The SDK connects to Rime. Text accompanies speech, so I recorded both outputs. I scored the public API only. Separate runtime licensing and metering rule out counting the container as public weights."
+    },
+    {
+      "record": "models:model-snap-stanford-humanlm-opinion",
+      "sha256": "f518ad4bfe9ff991daec7c0c19e319d03fb97aa25df50d19725ff9bb3697478a",
+      "challenge": "Does the example’s different repository spelling imply another release, and do the safety scores establish a formal risk tier?",
+      "outcome": "The project links SNAP’s collection. Its publication history and four shards identify the singular humanlm-opinion release. The base has license text, the fine-tune only a declaration. The safety section compares responses without assigning a model risk tier."
+    },
+    {
+      "record": "labs:lab-datologyai",
+      "sha256": "7a486a14520cbd07abee17535b46d1daca3de7bafca3367555ea63ca794546d8",
+      "challenge": "Could Luxical be only a curation library or a redistribution of its teachers?",
+      "outcome": "The San Mateo address matches DatologyAI’s own notice. The launch separates the software from trained weights. The linked organization publishes its own document encoder and language classifier, with separate model files."
+    },
+    {
+      "record": "labs:lab-deepinfra",
+      "sha256": "ce50136fc8a2bfad627ee7325eb28018327f8b771cb9f1b7b01af2901ea83123",
+      "challenge": "Does DeepInfra actually operate a reviewed service, or is its website a list of third-party releases?",
+      "outcome": "The API documentation describes its managed inference platform. The terms identify Deep Infra Inc. and the linked company profile places it in Palo Alto. Matched the reviewed DeepInfra operator and attributed no hosted weights to it."
+    },
+    {
+      "record": "labs:lab-gevaert-lab",
+      "sha256": "696915e67fad0d624cd193bbe30619bf3807dc752e8b09bf99fa321ebe3d4bb2",
+      "challenge": "Does the model come from a distinct Stanford research team or a repository that hosts third-party weights?",
+      "outcome": "Both MANTA cards credit Gevaert Lab at Stanford. Its research page, US address and publishing profiles agree, and the two releases name the group as developer."
+    },
+    {
+      "record": "labs:lab-harvard-ai-and-robotics",
+      "sha256": "ace1b95ee2da161695de74f24056a0d529c5ccbb85f0459c9fbbba34920a7f5b",
+      "challenge": "Does a personal account publishing eye models establish a US lab, and is it the same team that releases Harvard’s ADAPT models?",
+      "outcome": "The lab lists its affiliation with the Schepens Eye Research Institute and its GitHub organization lists the United States. The data-centric group publishes separately. The fundus project and weight card link to each other. I retained the account as evidence and listed only the lab’s organization as a channel."
+    },
+    {
+      "record": "labs:lab-harvard-dcml",
+      "sha256": "8c95d338206d10e1d4a26fdb5941200982bacc319403828eb90be23bea869e5c",
+      "challenge": "Could the university-wide name or a collaborator be the developer instead of this group?",
+      "outcome": "The US group publishes the ADAPT implementation through dcml-lab. Its model collection and Qwen student card link back to that implementation. The group site names Harvard University and several ADAPT authors."
+    },
+    {
+      "record": "labs:lab-hume-ai",
+      "sha256": "e9b82cec1fcec7d500e4a6780edac12e3fe90c18738868e79b9944613a5e84ef",
+      "challenge": "Could this be the unrelated health company or a service packaging another publisher’s model?",
+      "outcome": "The company page explicitly separates the New York AI team from Hume Health. The terms name Hume AI, Inc. and the changelog confirms the comparison and tool features in its December model release."
+    },
+    {
+      "record": "labs:lab-luma-ai",
+      "sha256": "d965483fb48de09970ae26bf665593c25d84f2a5e53fa98e9db48afc21ce74fe",
+      "challenge": "Is this an application selling access to third-party generators, with only a legal address in California?",
+      "outcome": "Luma’s company page explicitly identifies Redwood City as headquarters. The terms supply the legal name and Palo Alto notice address. The training summaries identify which Ray and Uni releases Luma developed, separately from the external models available in its application."
+    },
+    {
+      "record": "labs:lab-marin-project",
+      "sha256": "b2ba722e6e5e78e19104ee2009e4e955e7f8791814b8b0b21414d8dd00f021ad",
+      "challenge": "Is Marin a code library or a current Stanford department, and can its location be distinguished from Open Athena’s offices?",
+      "outcome": "The team calls itself an open lab and publishes its own classifiers. Its GitHub profile lists the US, while its homepage separates the Stanford origin from Open Athena’s current role. Neither proves a controlling parent."
+    },
+    {
+      "record": "labs:lab-martian",
+      "sha256": "3896db5c825d37da9bf45b2c97bb641fc317e90c08e0dc0edc3fd3c1cc58fc7a",
+      "challenge": "Does the new Thesean project replace Martian as the operator, or does the lab only describe future research?",
+      "outcome": "The lab links Thesean as a separate initiative. Its current documentation still offers Martian Gateway, and the terms identify Martian Learning, Inc. The company profile confirms San Francisco. The operator name joins the reviewed gateway alone."
+    },
+    {
+      "record": "labs:lab-one-x-technologies",
+      "sha256": "104c39e702e3a31a674febf91cf1cd4f12d7fc906b0b9a31ea176d62dd57e263",
+      "challenge": "Does a refundable reservation prove that NEO shipped, and do the earlier Palo Alto headquarters and Stories link still hold?",
+      "outcome": "The December 29 delivery report confirms that Bay Area friends and family received units. NEO qualifies on those deliveries. The year-end report and company profile confirm the move to San Carlos. I replaced the missing Stories page with Discover and verified both publishing accounts through the company’s world model challenge."
+    },
+    {
+      "record": "labs:lab-patronus-ai",
+      "sha256": "b26853d6a3bee5c119a5ce8ce18490033016543672213ce53cba7d5887062d9e",
+      "challenge": "Do the checkpoints belong solely to DeepSeek and Z.ai, and is the company’s operating base established?",
+      "outcome": "Repeated the company profile read through its own site link and confirmed San Francisco headquarters. The study and publisher cards identify Patronus AI’s model edits and separate weight files, which qualify independently of its evaluation service."
+    },
+    {
+      "record": "labs:lab-penn-state-cncl",
+      "sha256": "94843fd10c476345d639ccefab41a4a95844664050e8931c2270aa61bab98e25",
+      "challenge": "Could Beaty Lab be a separate developer, or could CNCL be only a dataset publisher?",
+      "outcome": "Penn State’s site identifies the Beaty Lab as CNCL and gives its University Park address. The CNCL organization links Beaty Lab and publishes ORACL adapters and trained scoring heads alongside the datasets."
+    },
+    {
+      "record": "labs:lab-pika",
+      "sha256": "3717d68cee0578f751bc2ec3d26857c2dee78fd7cfd78a8b24f3675c4f3fb479",
+      "challenge": "Is Pika an aggregator alone, and is the Palo Alto address only a copyright contact?",
+      "outcome": "The service terms name Mellis, Inc. at the same Palo Alto address as the company profile’s headquarters. The research account links back to Pika and its GitHub organization. The team describes training the four sound models in its release post and the API identifies Pika as their provider."
+    },
+    {
+      "record": "labs:lab-rime",
+      "sha256": "70fc96f220caede2e3c74dcc171f11b19e99c2319162a5da17a640c769db82b5",
+      "challenge": "Is Rime simply hosting third-party voices, and could the Delaware registration misidentify its operating base?",
+      "outcome": "The company page places the team and its recording studio in San Francisco, matching the business address in the terms. Rime describes its own voice training and launches and lists the same models in its API changelog."
+    },
+    {
+      "record": "labs:lab-safe-superintelligence",
+      "sha256": "28f926998ca672775a696d4268395480f0899269d4943c8b95e02c371d1490bc",
+      "challenge": "Does Safe Superintelligence’s compute partnership establish a released product that could preserve its listing under ADR 059?",
+      "outcome": "Reopened https://ssi.inc/, https://ssi.inc/updates and https://ssi.inc/contact and checked the four reviewed collections for the company and SSI. Its mission and NVIDIA partnership describe planned work and access to compute. Found no qualifying release. Hold until Atlas reviews a model, system, robot or service it makes or operates."
+    },
+    {
+      "record": "labs:lab-stanford-network-analysis-project",
+      "sha256": "e39f9a1e460bf0cd35af813a88d75bacbd034b587312f1cbbed3e6eb57b0d543",
+      "challenge": "Is SNAP just the software library, and do collaborators elsewhere own the HumanLM checkpoint?",
+      "outcome": "Stanford identifies a research group with a roster that includes HumanLM lead Shirley Wu and supervisor Jure Leskovec. The project links SNAP’s collection and the Stanford campus address supports the US location."
+    }
+  ]
+}

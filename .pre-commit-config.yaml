@@ -93,6 +93,7 @@ repos:
       # the peacefulcoexistance wordmark fragment nce, and coexistance itself
       # in prose about the brand); real typos get fixed.
       # Riminder SAS publishes HrFlow.ai's PeopleBERT.
+      # Rime is the speech lab behind Prism and Coda.
       # assertin covers unittest's assertIn API used across the test suite.
       - id: codespell
         language: system
@@ -102,7 +103,7 @@ repos:
           # Preserve the operator's legal spelling in the Blackfrost AI review.
           - '--ignore-regex=\bBlackfrost Softwares Corp\b'
           - -L
-          - slite,asure,grup,unparseable,nce,coexistance,newyorker,commitable,ake,assertin,assertIn,nams,soket,riminder
+          - slite,asure,grup,unparseable,nce,coexistance,newyorker,commitable,ake,assertin,assertIn,nams,soket,riminder,rime
         types: [text]
         exclude: |
           (?x)^(

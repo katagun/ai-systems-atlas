@@ -69,8 +69,7 @@ test("Labs lists every lab by name and filters by type, headquarters, and releas
 });
 
 // The pill under a lab's name lists how its reviewed releases are distributed. A lab
-// admitted on a reviewed robot, a reviewed system, or its own frontier statement
-// (ADR 044, 048, 053) has no release, so its card used to show an empty grey pill.
+// admitted on a system, robot or service can have no model releases (ADR 059).
 test("a lab card shows its distribution pill only when its lab has reviewed releases to describe", async ({ page }) => {
   await page.goto("/?collection=labs");
   await page.locator("#lab-pager").getByLabel("Results per page").selectOption(String(LAB_PAGE_SIZE));
@@ -97,7 +96,7 @@ test("the Labs note and grid describe every way a lab is admitted", async ({ pag
   await page.goto("/?collection=labs");
   const note = page.locator('[data-scope-note="labs"]');
   await expect(note).toContainText(
-    "A lab is listed once the Atlas has reviewed a model release, a system, or a robot it made, or once it says on its own pages that it is building frontier models.",
+    "A lab qualifies when Atlas has reviewed a model, system or robot it made or an inference service it operates.",
   );
   await expect(note).not.toContainText("a release it developed");
   // The rest of the note stands.
@@ -183,6 +182,16 @@ test("a lab's dialog names the work location its card's second circle stands for
   // A lab with no reviewed work location prints no such line at all.
   await page.goto("/?collection=labs&record=lab:lab-hugging-face");
   await expect(recordView(page, "lab")).not.toContainText("Work also happens in:");
+});
+
+test("a service qualifies its operator without crediting it for hosted models", async ({ page }) => {
+  await page.goto("/?collection=labs&record=lab:lab-deepinfra");
+  const dialog = recordView(page, "lab");
+  await expect(dialog).toContainText("Reviewed inference service");
+  await expect(dialog).toContainText("Reviewed model releases · 0");
+  await expect(dialog).toContainText("an inference service it operates");
+  await expect(dialog.locator("[data-browse-lab-models]")).toHaveCount(0);
+  await expect(dialog.locator('[data-open-inference="deepinfra"]')).toBeVisible();
 });
 
 test("a lab joined to systems but to no release says so instead of listing nothing", async ({ page }) => {

@@ -1232,6 +1232,8 @@ class DirectoryTests(unittest.TestCase):
             "lab-arcee-ai",
             "lab-bytedance",
             "lab-cohere",
+            "lab-datologyai",
+            "lab-deepinfra",
             "lab-deepseek",
             "lab-google",
             "lab-ibm",
@@ -1250,7 +1252,6 @@ class DirectoryTests(unittest.TestCase):
             "lab-perplexity",
             "lab-poolside",
             "lab-sakana-ai",
-            "lab-safe-superintelligence",
             "lab-stepfun",
             "lab-swiss-ai-initiative",
             "lab-tencent",
@@ -1271,6 +1272,9 @@ class DirectoryTests(unittest.TestCase):
         # headquarters, and the Cayman Islands entity behind its website does not count.
         self.assertEqual(by_id["lab-bytedance"]["headquarters"], "none_listed")
         developers = {model["developer"] for model in self.models["models"]}
+        systems = {item["id"] for item in self.document["projects"]}
+        robots = {item["id"] for item in self.robots["robots"]}
+        operators = {item["operator"] for item in self.inference_services["services"]}
         claimed: dict[str, str] = {}
         for record in records:
             for field in (
@@ -1284,19 +1288,19 @@ class DirectoryTests(unittest.TestCase):
                 "source_model",
             ):
                 self.assertNotIn(field, record, record["id"])
-            # ADR 041, 044, 048: a lab either develops a reviewed model release or
-            # it does not, and the three bases are exclusive in both directions. The
-            # invariant is about *developer* names, not about having no names: a lab
-            # on the announced or system basis may still be named by a service it
-            # operates or a runtime it maintains, which is how lab-hugging-face joins
-            # two inference services and a runtime while joining no release.
             names = set(record["catalog_names"])
-            if record["admission_basis"] == "reviewed_release":
-                self.assertTrue(names & developers, record["id"])
-            else:
-                self.assertEqual(
-                    names & developers, set(), f"{record['id']} names a developer"
-                )
+            products = set(record["systems"])
+            links = {
+                "reviewed_release": names & developers,
+                "reviewed_system": products & systems,
+                "reviewed_robot": products & robots,
+                "reviewed_service": names & operators,
+            }
+            strongest = next(
+                (basis for basis, matches in links.items() if matches), None
+            )
+            self.assertIsNotNone(strongest, record["id"])
+            self.assertEqual(record["admission_basis"], strongest, record["id"])
             self.assertTrue(record["organization_note"].strip(), record["id"])
             for name in record["catalog_names"]:
                 self.assertNotIn(

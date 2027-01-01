@@ -243,7 +243,7 @@
                   <p>Artifact licensing covers reviewed release artifacts and mandatory terms. Training code and training data are outside its scope. Scores exclude output quality, benchmarks, parameter count, current price, latency, and throughput. See each record for review details and evidence. <button data-open-tab="taxonomy">How scoring works →</button></p>
                 </div>
               </div>
-              <p class="scope-note" data-scope-note="labs" hidden><span id="labs-kicker" class="scope-note-facts">The organizations behind the models</span> A lab is listed once the Atlas has reviewed a model release, a system, or a robot it made, or once it says on its own pages that it is building frontier models. Releases keeps a lab with at least one reviewed release distributed that way; each release keeps its own licence and score in Models. <button data-open-tab="taxonomy">How labs are classified →</button></p>
+              <p class="scope-note" data-scope-note="labs" hidden><span id="labs-kicker" class="scope-note-facts">The organizations behind the models</span> A lab qualifies when Atlas has reviewed a model, system or robot it made or an inference service it operates. Releases keeps a lab with at least one reviewed release distributed that way; each release keeps its own licence and score in Models. <button data-open-tab="taxonomy">How labs are classified →</button></p>
               <p class="scope-note" data-scope-note="specifications" hidden><span id="specifications-kicker" class="scope-note-facts">Interoperability artifacts</span> Unscored protocols, schemas, conventions, and formats, classified by what they standardize.</p>
             </div>
             <div class="job-hint" id="job-hint" data-job-hint="all" hidden></div>
@@ -371,7 +371,7 @@
           <div id="lab-relationships-content"></div>
           <details class="deployment-method">
             <summary>How to read this table</summary>
-            <p>Bars use the largest reviewed release count as their scale. Labs admitted through a system, a robot, or a frontier-model announcement can have zero reviewed releases.</p>
+            <p>Bars use the largest reviewed release count as their scale. Labs admitted through a system, a robot, or an inference service can have zero reviewed model releases.</p>
             <p>Each row counts reviewed releases whose <code>developer</code> exactly matches one of that lab’s <code>catalog_names</code>. Select a linked count to browse those releases. The table reports unmatched or shared developer names beside the rows. Namespaces come from the linked models.dev source IDs of the lab’s reviewed releases.</p>
             <p><a href="models.json">Reviewed model data (JSON)</a> · <a href="labs.json">Lab data (JSON)</a> · <a href="?view=taxonomy">Trait and classification definitions</a></p>
           </details>
@@ -519,7 +519,7 @@
               <h3><a class="endpoint-link" href="https://peacefulcoexistance.com/labs.json"><strong>Labs</strong><span>labs.json</span></a></h3>
               <details>
                 <summary>Fields<span class="visually-hidden"> for labs.json</span></summary>
-                <p>Unscored organizations admitted through reviewed models, systems, robots, or first-party frontier-model announcements. Records include headquarters, publishing channels, and the names or IDs that link them to other collections.</p>
+                <p>Unscored organizations admitted through reviewed models, systems, robots, or inference services. Records include headquarters, publishing channels, and the names or IDs that link them to other collections.</p>
                 <p class="endpoint-shape"><code>labs[]</code> · <code>verified_at</code> · <code>updated_at</code> · <code>version</code></p>
               </details>
             </article>

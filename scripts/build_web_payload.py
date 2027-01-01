@@ -605,17 +605,31 @@ def pack_model_payload(payload: dict) -> dict:
     }
 
 
+def _group_models(models: list[dict]) -> list[dict]:
+    """Keep related cards and review prose close in gzip's sliding window."""
+    # Equal names must retain their relative order, even across developers.
+    # Use the first occurrence to place the whole tie in a single group.
+    first = {}
+    for row in models:
+        first.setdefault(row["name"], row)
+    groups: dict[str, list[dict]] = {}
+    for row in sorted(models, key=lambda item: first[item["name"]]["id"]):
+        developer = first[row["name"]]["developer"]
+        groups.setdefault(developer, []).append(row)
+
+    def first_review(group: list[dict]) -> str:
+        # Group imports (no verification date) together, then review batches.
+        return min(row.get("verified_at", "") for row in group)
+
+    return [row for group in sorted(groups.values(), key=first_review) for row in group]
+
+
 def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
     payloads: dict[str, str] = {}
     model_source_details: dict[str, dict] = {}
     overlaid_models, unlisted_count = _overlay_models(catalog)
-    # Group related releases for gzip before deriving views so lab links
-    # and live joins agree. The stable sort keeps the original order of
-    # equal names, the last tie-breaker in the browser.
-    first_id = {}
-    for model in overlaid_models:
-        first_id.setdefault(model["name"], model["id"])
-    overlaid_models.sort(key=lambda row: first_id[row["name"]])
+    # Derive views and live joins from the same order.
+    overlaid_models = _group_models(overlaid_models)
     for collection, name, key, kind in COLLECTIONS:
         document = catalog[name]
         records = overlaid_models if collection == "models" else document[key]
