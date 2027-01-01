@@ -10922,9 +10922,9 @@
       "url": "https://basicallyai.co/",
       "description": "basically AI develops the Pebble language and vision models and studies AI safety. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
       "lab_type": "ai_company",
-      "headquarters": "none_listed",
+      "headquarters": "us",
       "admission_basis": "reviewed_release",
-      "organization_note": "basically AI describes itself as independent. Its about page and privacy notice give contact information without naming a legal entity, parent or headquarters.",
+      "organization_note": "The independent company lists the United States on its GitHub organization profile, which links both the company site and its model publisher. Its website privacy notice gives no street address.",
       "catalog_names": [
         "basically AI"
       ],
@@ -10933,36 +10933,58 @@
         {
           "kind": "hugging_face",
           "url": "https://huggingface.co/basically-ai"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://basicallyai.co/pebble"
         }
       ],
       "evidence": [
         {
           "kind": "web",
-          "label": "Company and releases",
+          "label": "Company",
           "url": "https://basicallyai.co/",
-          "verified_at": "2026-12-28"
+          "verified_at": "2027-01-01"
         },
         {
           "kind": "web",
-          "label": "Research and independence",
+          "label": "About the team",
           "url": "https://basicallyai.co/about",
-          "verified_at": "2026-12-28"
+          "verified_at": "2027-01-01"
         },
         {
           "kind": "web",
           "label": "Website privacy notice",
           "url": "https://basicallyai.co/privacy",
-          "verified_at": "2026-12-28"
+          "verified_at": "2027-01-01"
         },
         {
           "kind": "web",
-          "label": "Verified publisher account",
+          "label": "US organization and cross-links",
+          "url": "https://github.com/basicallyai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
           "url": "https://huggingface.co/basically-ai",
-          "verified_at": "2026-12-28"
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Pebble family",
+          "url": "https://basicallyai.co/pebble",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "VOID research",
+          "url": "https://basicallyai.co/void",
+          "verified_at": "2027-01-01"
         }
       ],
       "display_order": 1920,
-      "verified_at": "2026-12-28"
+      "verified_at": "2027-01-01"
     },
     {
       "id": "lab-agmind",
@@ -22674,6 +22696,1526 @@
         }
       ],
       "display_order": 3940,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-agno",
+      "name": "Agno",
+      "url": "https://www.agno.com/",
+      "description": "Agno develops a Python framework and runtime for building and operating AI agents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Agno Inc. gives a New York notice address and publishes the Agno SDK and AgentOS together in the agno-agi repository.",
+      "catalog_names": [],
+      "systems": [
+        "agno"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/agno-agi"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.agno.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://www.agno.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/agno-agi",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://www.agno.com/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/agno-agi/agno",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Development team",
+          "url": "https://www.agno.com/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Entity and notice address",
+          "url": "https://os.agno.com/legal/privacy",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3950,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-byu-matrix-lab",
+      "name": "BYU MATRIX Lab",
+      "url": "https://matrix.byu.edu/",
+      "description": "The MATRIX Lab studies translation, speech recognition and word segmentation for languages with limited training data. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Brigham Young University’s computer science department in Provo, Utah, hosts the lab. It publishes models as byumatrixlab and translation code as byu-matrix-lab.",
+      "catalog_names": [
+        "BYU MATRIX Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/byumatrixlab"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/BYU-Matrix-Lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab website",
+          "url": "https://matrix.byu.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Department directory",
+          "url": "https://cs.byu.edu/department/research/matrix-lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Researchers",
+          "url": "https://matrix.byu.edu/people/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University address",
+          "url": "https://www.byu.edu/contact",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/byumatrixlab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/BYU-Matrix-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Translation experiments",
+          "url": "https://github.com/byu-matrix-lab/mapudungun-nllb",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3960,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Brigham Young University"
+    },
+    {
+      "id": "lab-bland-ai",
+      "name": "Bland AI",
+      "url": "https://www.bland.ai/",
+      "description": "Bland AI trains speech models and offers a voice generation service alongside its phone agents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Intelliga Corporation does business as Bland AI. The company places its headquarters in San Francisco. Its research team calls the third generation Bland TTS v3 and the product team calls it Bland Speech v3.",
+      "catalog_names": [
+        "Bland AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.bland.ai/blog"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://www.bland.ai/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://www.bland.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate identity",
+          "url": "https://www.bland.ai/legal/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.bland.ai/blog/us-based-voice-ai-provider",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company background",
+          "url": "https://www.bland.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://www.bland.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Changelog",
+          "url": "https://www.bland.ai/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model",
+          "url": "https://www.bland.ai/speech",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Training method",
+          "url": "https://www.bland.ai/blog/how-our-research-team-developed-bland-tts-v3",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3970,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-byu-idaho",
+      "name": "Brigham Young University–Idaho",
+      "url": "https://www.byui.edu/",
+      "description": "Brigham Young University–Idaho trains language and retrieval models to study English scripture. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The university in Rexburg, Idaho, publishes the ZaraAI models as BYU-Idaho. Its model cards credit Ron Vallejo and the university for the work.",
+      "catalog_names": [
+        "Brigham Young University–Idaho"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/BYU-Idaho"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University",
+          "url": "https://www.byui.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Institutional profile",
+          "url": "https://www.byui.edu/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Rexburg address",
+          "url": "https://www.byui.edu/contact-us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University technology office",
+          "url": "https://github.com/BYUI-Information-Technology",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/BYU-Idaho",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3980,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-cactus-compute",
+      "name": "Cactus Compute",
+      "url": "https://www.cactuscompute.com/",
+      "description": "Cactus Compute trains small models for running language, speech and vision tasks directly on consumer devices. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Cactus Compute, Inc. lists San Francisco as headquarters and a Delaware address in its terms. It distributes the checkpoints through Cactus-Compute and maintains the accompanying inference engine on GitHub.",
+      "catalog_names": [
+        "Cactus Compute"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/cactus-compute"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Cactus-Compute"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.cactuscompute.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and releases",
+          "url": "https://www.cactuscompute.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company terms",
+          "url": "https://www.cactuscompute.com/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Privacy and address",
+          "url": "https://www.cactuscompute.com/privacy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.linkedin.com/company/cactus-compute",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research",
+          "url": "https://www.cactuscompute.com/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub organization",
+          "url": "https://github.com/cactus-compute",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Inference engine",
+          "url": "https://github.com/cactus-compute/cactus",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/Cactus-Compute",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://www.cactuscompute.com/blog",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3990,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-futurehouse",
+      "name": "FutureHouse",
+      "url": "https://www.futurehouse.org/",
+      "description": "FutureHouse develops agents that search scientific literature and answer questions with citations. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Future House, Inc. is a nonprofit research organization in San Francisco. The Future-House organization publishes PaperQA and its development history.",
+      "catalog_names": [],
+      "systems": [
+        "paper-qa"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Future-House"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.futurehouse.org/news"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://www.futurehouse.org/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/Future-House",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://www.futurehouse.org/news",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/Future-House/paper-qa",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research lab",
+          "url": "https://www.futurehouse.org/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Entity and San Francisco address",
+          "url": "https://www.futurehouse.org/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research projects",
+          "url": "https://www.futurehouse.org/research",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4000,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-illinois-ssail",
+      "name": "Illinois Supercomputing System and AI Lab",
+      "url": "https://supercomputing-system-ai-lab.github.io/",
+      "description": "The Supercomputing System and AI Lab studies efficient model training and inference at the University of Illinois Urbana-Champaign. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab’s code account places it in Champaign, Illinois. Its xPress repository links to the trained draft models on UIUC-SSAIL.",
+      "catalog_names": [
+        "Illinois Supercomputing System and AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Supercomputing-System-AI-Lab"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UIUC-SSAIL"
+        },
+        {
+          "kind": "news",
+          "url": "https://supercomputing-system-ai-lab.github.io/blogs/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab and university",
+          "url": "https://supercomputing-system-ai-lab.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher and location",
+          "url": "https://github.com/Supercomputing-System-AI-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/UIUC-SSAIL",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab blog",
+          "url": "https://supercomputing-system-ai-lab.github.io/blogs/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "xPress release list",
+          "url": "https://github.com/Supercomputing-System-AI-Lab/xPress",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Drafting method and evaluation",
+          "url": "https://supercomputing-system-ai-lab.github.io/blogs/blog/xpress-parallel-refinement-for-diffusion-drafters-in-speculative-decoding/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4010,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Illinois Urbana-Champaign"
+    },
+    {
+      "id": "lab-sdsu-jsbcai",
+      "name": "James Silberrad Brown Center for Artificial Intelligence",
+      "url": "https://business.sdsu.edu/centers-institutes/ai",
+      "description": "San Diego State University’s Brown Center develops AI models and studies their use in software development, human interaction and robotics. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The center operates within San Diego State University’s Fowler College of Business. Its jsbaicenter account publishes the Aztec coding model and its JSBAICenter organization hosts research code.",
+      "catalog_names": [
+        "James Silberrad Brown Center for Artificial Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/jsbaicenter"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/JSBAICenter"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Center, staff and campus address",
+          "url": "https://business.sdsu.edu/centers-institutes/ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/jsbaicenter",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research code",
+          "url": "https://github.com/JSBAICenter",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4020,
+      "verified_at": "2027-01-01",
+      "parent_organization": "San Diego State University"
+    },
+    {
+      "id": "lab-lemonslice",
+      "name": "LemonSlice",
+      "url": "https://lemonslice.com/",
+      "description": "LemonSlice develops video models that turn a reference image and live speech into an interactive avatar. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Infinity AI, Inc. does business as Lemon Slice. Its terms give Sacramento, California as the legal notice address. The team publishes avatar research and operates the LemonSlice API.",
+      "catalog_names": [
+        "LemonSlice"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://lemonslice.com/blog"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://lemonslice.com/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://lemonslice.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research team",
+          "url": "https://lemonslice.com/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and notice address",
+          "url": "https://lemonslice.com/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://lemonslice.com/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Shipping log",
+          "url": "https://lemonslice.com/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model selectors",
+          "url": "https://lemonslice.com/docs/api-reference/create-session",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Architecture and examples",
+          "url": "https://lemonslice.com/cwm-1",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4030,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-mastra",
+      "name": "Mastra",
+      "url": "https://mastra.ai/",
+      "description": "Mastra develops a TypeScript framework for building agents, managing workflows and evaluating their behavior. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Kepler Software Inc. operates as Mastra and gives a San Francisco address. Its mastra-ai organization publishes the framework and release history.",
+      "catalog_names": [],
+      "systems": [
+        "mastra"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/mastra-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://mastra.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://mastra.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/mastra-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://mastra.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/mastra-ai/mastra",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team and base",
+          "url": "https://mastra.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Terms and address",
+          "url": "https://mastra.ai/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Software releases",
+          "url": "https://github.com/mastra-ai/mastra/releases",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4040,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-mem0",
+      "name": "Mem0",
+      "url": "https://mem0.ai/",
+      "description": "Mem0 builds software that lets agents retain and retrieve information across conversations. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Embedchain, Inc. operates as Mem0. Its US development organization publishes the Mem0 memory layer as mem0ai.",
+      "catalog_names": [],
+      "systems": [
+        "mem0"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/mem0ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://mem0.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://mem0.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/mem0ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://mem0.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/mem0ai/mem0",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "About Mem0",
+          "url": "https://mem0.ai/about-us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Operating name",
+          "url": "https://mem0.ai/terms",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4050,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-michigan-lit",
+      "name": "Michigan Language and Information Technologies Group",
+      "url": "https://lit.eecs.umich.edu/",
+      "description": "The Language and Information Technologies group at the University of Michigan studies how language models answer questions and how reliably benchmarks measure that behavior. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group is based in Ann Arbor, Michigan. Its project site directs readers to MichiganNLP for the research adapters and the accompanying code.",
+      "catalog_names": [
+        "Michigan Language and Information Technologies Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/MichiganNLP"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/MichiganNLP"
+        },
+        {
+          "kind": "news",
+          "url": "https://lit.eecs.umich.edu/news.html"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and campus",
+          "url": "https://lit.eecs.umich.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher and location",
+          "url": "https://github.com/MichiganNLP",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/MichiganNLP",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research news",
+          "url": "https://lit.eecs.umich.edu/news.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Adapter series and authors",
+          "url": "https://lit.eecs.umich.edu/hacking-fairness-benchmarks/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4060,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Michigan"
+    },
+    {
+      "id": "lab-mirage",
+      "name": "Mirage",
+      "url": "https://mirage.app/",
+      "description": "Mirage trains models for generating video and speech and delivers them through the Captions creative tools. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Mirage US LLC operates Captions. The company rebranded from Captions to Mirage in 2025 and lists headquarters in New York City. Captions remains its video creation application.",
+      "catalog_names": [
+        "Mirage"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://captions.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://mirage.app/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Rebrand and products",
+          "url": "https://mirage.app/about-us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate profile",
+          "url": "https://www.linkedin.com/company/trymirage",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research program",
+          "url": "https://mirage.app/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Captions terms and New York address",
+          "url": "https://mirage.app/legal/captions-terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Publication index",
+          "url": "https://captions.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Avatar release",
+          "url": "https://captions.ai/blog/mirage-avatar-x",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4070,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-odyssey",
+      "name": "Odyssey",
+      "url": "https://odyssey.ml/",
+      "description": "Odyssey trains world models that generate interactive environments for one or more participants. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Odyssey Systems, Inc. lists its headquarters in Palo Alto and a notice address in Menlo Park, California. Its engineering and research teams also work in London and Zurich.",
+      "catalog_names": [
+        "Odyssey"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://odyssey.ml/writing"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "World model catalog",
+          "url": "https://odyssey.ml/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://odyssey.ml/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research releases",
+          "url": "https://odyssey.ml/writing",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Entity and address",
+          "url": "https://odyssey.ml/legal",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.linkedin.com/company/odysseyml",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research and engineering locations",
+          "url": "https://odyssey.ml/careers",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Odyssey-3 preview",
+          "url": "https://odyssey.ml/meet-odyssey-3",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Agora-2 preview",
+          "url": "https://odyssey.ml/introducing-agora-2",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4080,
+      "verified_at": "2027-01-01",
+      "research_locations": [
+        "gb",
+        "ch"
+      ]
+    },
+    {
+      "id": "lab-onyx",
+      "name": "Onyx",
+      "url": "https://www.onyx.app/",
+      "description": "Onyx builds an enterprise search and chat system that connects to an organization’s own documents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Onyx’s privacy policy uses the former Danswer name. The US team joined Zoom and continues to publish the standalone system through onyx-dot-app.",
+      "catalog_names": [],
+      "systems": [
+        "onyx"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/onyx-dot-app"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.onyx.app/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://www.onyx.app/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/onyx-dot-app",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://www.onyx.app/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/onyx-dot-app/onyx",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team",
+          "url": "https://www.onyx.app/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Earlier name",
+          "url": "https://www.onyx.app/legal/privacy-policy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Zoom announcement",
+          "url": "https://www.onyx.app/blog/onyx-joins-zoom",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile",
+          "url": "https://www.linkedin.com/company/onyx-dot-app",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4090,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Zoom"
+    },
+    {
+      "id": "lab-opensearch-project",
+      "name": "OpenSearch Project",
+      "url": "https://opensearch.org/",
+      "description": "The OpenSearch Project develops search software and trains models for retrieving and highlighting relevant passages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The OpenSearch Software Foundation, a project of the Linux Foundation, supports the community that publishes models as opensearch-project. The project lists San Francisco as its headquarters.",
+      "catalog_names": [
+        "OpenSearch Project"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/opensearch-project"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/opensearch-project"
+        },
+        {
+          "kind": "news",
+          "url": "https://opensearch.org/blog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "OpenSearch",
+          "url": "https://opensearch.org/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Project governance",
+          "url": "https://opensearch.org/foundation/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Foundation announcement",
+          "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-opensearch-software-foundation-to-foster-open-collaboration-in-search-and-analytics",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Project profile",
+          "url": "https://www.linkedin.com/company/opensearch-project/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/opensearch-project",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/opensearch-project",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Project blog",
+          "url": "https://opensearch.org/blog/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Retrieval model release",
+          "url": "https://opensearch.org/blog/introducing-new-opensearch-sparse-and-dense-retrieval-models/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4100,
+      "verified_at": "2027-01-01",
+      "parent_organization": "OpenSearch Software Foundation"
+    },
+    {
+      "id": "lab-skyvern",
+      "name": "Skyvern",
+      "url": "https://www.skyvern.com/",
+      "description": "Skyvern builds a browser automation agent that uses visual information to carry out workflows on websites. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Ikonomos Inc. does business as Skyvern. Its US GitHub organization publishes the agent that also powers the company’s browser automation offering.",
+      "catalog_names": [],
+      "systems": [
+        "skyvern"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Skyvern-AI"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.skyvern.com/blog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://www.skyvern.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/Skyvern-AI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://www.skyvern.com/blog/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/Skyvern-AI/skyvern",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and product",
+          "url": "https://www.skyvern.com/terms",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4110,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-sync-labs",
+      "name": "Sync Labs",
+      "url": "https://sync.so/",
+      "description": "Sync Labs develops models that edit a filmed speaker’s lip movements, facial expressions and head motion to match new audio. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Synchronicity Labs, Inc. identifies itself as Sync Labs in its privacy policy. The company lists San Francisco as its base and publishes integration code under synchronicity-labs.",
+      "catalog_names": [
+        "Sync Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://sync.so/docs/models/lipsync"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://sync.so/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://sync.so/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/synchronicity-labs"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://sync.so/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research and location",
+          "url": "https://sync.so/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Terms and headquarters",
+          "url": "https://sync.so/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Legal name and address",
+          "url": "https://sync.so/privacy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lip sync models",
+          "url": "https://sync.so/docs/models/lipsync",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release notes",
+          "url": "https://sync.so/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Launches",
+          "url": "https://sync.so/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Developer organization",
+          "url": "https://github.com/synchronicity-labs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model list",
+          "url": "https://sync.so/docs/api-reference/api/models-api/list",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4120,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-umn-choi",
+      "name": "UMN Choi Lab",
+      "url": "https://choi-seongjin.github.io/",
+      "description": "The Choi Lab at the University of Minnesota studies travel behavior and builds models that generate synthetic daily schedules. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab belongs to Civil, Environmental, and Geo-Engineering at the Twin Cities campus. Its Minneapolis office and UMN-Choi-Lab accounts identify the same team behind the activity chain generator.",
+      "catalog_names": [
+        "UMN Choi Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/UMN-Choi-Lab"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UMN-Choi-Lab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and department",
+          "url": "https://choi-seongjin.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Minneapolis office",
+          "url": "https://choi-seongjin.github.io/contact/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/UMN-Choi-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Weight publisher",
+          "url": "https://huggingface.co/UMN-Choi-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model gallery",
+          "url": "https://umn-choi-lab.github.io/activity-chains/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Live generator",
+          "url": "https://umn-choi-lab.github.io/activity-chains/live.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Demo code",
+          "url": "https://github.com/UMN-Choi-Lab/activity-chains",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4130,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Minnesota"
+    },
+    {
+      "id": "lab-uab-nlp",
+      "name": "University of Alabama at Birmingham NLP Group",
+      "url": "https://huggingface.co/UAB-NLP",
+      "description": "The University of Alabama at Birmingham NLP Group builds models that connect terms in biomedical text to concepts in a vocabulary. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group publishes as UAB-NLP. Its Diffuse2Concept project provides an encoder for the university’s biomedical language processing course in Birmingham, Alabama.",
+      "catalog_names": [
+        "University of Alabama at Birmingham NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UAB-NLP"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University group and releases",
+          "url": "https://huggingface.co/UAB-NLP",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model authorship and course",
+          "url": "https://huggingface.co/UAB-NLP/sapmodernbert-xl",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Informatics courses and campus address",
+          "url": "https://www.uab.edu/medicine/informatics/education/informatics-courses",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Graduate course catalog",
+          "url": "https://catalog.uab.edu/graduate/courseindex/info/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4140,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Alabama at Birmingham"
+    },
+    {
+      "id": "lab-yale-bids-chen",
+      "name": "Yale BIDS Chen Lab",
+      "url": "https://www.qingyuchen-lab.com/",
+      "description": "Qingyu Chen’s group at Yale develops language models for biomedical research, including models trained to answer questions about eye care. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The lab is part of Biomedical Informatics and Data Science at Yale School of Medicine in New Haven, Connecticut. It publishes LEME weights as Yale-BIDS-Chen and project code as Yale-BIDS-Chen-Lab.",
+      "catalog_names": [
+        "Yale BIDS Chen Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Yale-BIDS-Chen-Lab"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/Yale-BIDS-Chen"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Qingyu Chen Lab",
+          "url": "https://www.qingyuchen-lab.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Faculty, research group and campus",
+          "url": "https://medicine.yale.edu/biomedical-informatics-data-science/profile/qingyu-chen/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/Yale-BIDS-Chen-Lab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/Yale-BIDS-Chen",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "LEME checkpoint inventory",
+          "url": "https://github.com/Yale-BIDS-Chen-Lab/LEME",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Supervised model",
+          "url": "https://huggingface.co/Yale-BIDS-Chen/LEME-SFT-70B",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Preference model",
+          "url": "https://huggingface.co/Yale-BIDS-Chen/LEME-DPO-70B",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4150,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Yale University"
+    },
+    {
+      "id": "lab-zep",
+      "name": "Zep",
+      "url": "https://www.getzep.com/",
+      "description": "Zep develops Graphiti, a graph engine that tracks changes over time, and operates Zep Cloud. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Zep Software, Inc. gives a San Francisco notice address. It publishes Graphiti through getzep and offers the managed Zep Cloud product.",
+      "catalog_names": [],
+      "systems": [
+        "graphiti",
+        "zep-cloud"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/getzep"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.getzep.com/blog/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization",
+          "url": "https://www.getzep.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/getzep",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release blog",
+          "url": "https://www.getzep.com/blog/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "System repository",
+          "url": "https://github.com/getzep/graphiti",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company background",
+          "url": "https://www.getzep.com/about/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Service provider",
+          "url": "https://www.getzep.com/legal/terms/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and address",
+          "url": "https://www.getzep.com/legal/website-terms/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Graphiti launch",
+          "url": "https://www.getzep.com/blog/graphiti-release-announcement/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 4160,
       "verified_at": "2027-01-01"
     }
   ],

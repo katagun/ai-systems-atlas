@@ -1,0 +1,382 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-basically-ai-pebble-10m",
+      "sha256": "748405447df0b2d7f449f3071c647fe2039c60ea7b5601f240a9d6a460a33252",
+      "challenge": "Was the August 18 repository creation already a public model launch?",
+      "outcome": "Checked upload history against the publisher’s August 31 public event. The 384-wide base has its own weights, context and CUDA requirements. Its Apache license remains a declaration."
+    },
+    {
+      "record": "models:model-basically-ai-pebble-10m-chat",
+      "sha256": "c77882b95e9cb640029b96bce34cc67399e45413576f564328065ebfab100c81",
+      "challenge": "Do equal file sizes and shared implementation code indicate duplicate weights?",
+      "outcome": "Compared the actual file hashes for the base and chat variants. They differ despite the identical sizes. Confirmed the supervised stage, August 31 public date and separate Apache declarations."
+    },
+    {
+      "record": "models:model-basically-ai-pebble-25m",
+      "sha256": "efc4b3d94cb2ed66b6a0c83fc8b04f5c73b22c0ca6c2f15edfb43fd893a129d6",
+      "challenge": "Is the 25M release just a renamed 10M checkpoint, and should it inherit the family page’s 512-token cap?",
+      "outcome": "Compared the 608 and 384 hidden widths. Used the specific 2,048-token card limit over the generic overview and dated the larger base to September 3 public activity. Confirmed CUDA dependencies and declaration-only terms."
+    },
+    {
+      "record": "models:model-basically-ai-pebble-25m-chat",
+      "sha256": "98b69abad805657617c63d1145987a75579f46ff2ad2f1cd3a82231906763ffb",
+      "challenge": "Does the Chat name describe a template applied to identical weights?",
+      "outcome": "The card attributes a separate supervised run to smol-smoltalk. Checked the distinct weight hash against the base, both declarations and the September 3 publication. The specific model card reports 2,048 tokens."
+    },
+    {
+      "record": "models:model-bland-ai-speech-v3",
+      "sha256": "226de27a0ea55f74aee07cfb83a26fd03138301d24d91e47728605bc9ea8672d",
+      "challenge": "Did the March release of Bland Speech already ship v3, and is the BTTS_V3 notation another product?",
+      "outcome": "The March update describes dashboard synthesis without a model version. The August release explicitly identifies Speech v3 and the October research article discusses its training. Rechecked the BTTS_V3 voice documentation and Studio’s shared endpoint. The customer data terms distinguish self-service and contracted use."
+    },
+    {
+      "record": "models:model-byu-idaho-zaraberta",
+      "sha256": "dc93fa5719f050ec00458a5060cd8dfde2f331c31b6d8337339da3c80d6cc424",
+      "challenge": "Is this just the encoder used by ZaraEmbed, without a documented text output?",
+      "outcome": "The card describes whole-word masking and the configuration retains the masked language head. Confirmed a distinct September 22 release and checked both MIT declarations. The companion retrieval model has separate weights."
+    },
+    {
+      "record": "models:model-byu-idaho-zaraembed",
+      "sha256": "ef8bab7e7b540be31d2ee26894191b02b7d8e7629a7eb2c55a75207440aff55f",
+      "challenge": "Is the embedding output merely a pooling recipe applied to unchanged ZaraBERTa weights?",
+      "outcome": "Confirmed contrastive training, a distinct checkpoint hash and a documented pooling procedure. Reopened the September 23 publication event and traced the MIT declarations through both ancestors."
+    },
+    {
+      "record": "models:model-byu-idaho-zararerank",
+      "sha256": "af5b9675a33953574ce2999b54d30e2829232d965a1e638203c87bfe2c0730f1",
+      "challenge": "Is the ranker an optional mode of ZaraEmbed, or does it judge the content of the answer?",
+      "outcome": "The publisher distributes a distinct sequence classifier trained to reorder verse candidates. Its outputs rank question and verse pairs. Rechecked the separate weight hash, September 23 release and all three inherited and direct declarations."
+    },
+    {
+      "record": "models:model-byumatrixlab-mapudungun-nllb-3-3b-arn-es-morfessor-bpe",
+      "sha256": "ca3dc96758df07c26ac74eb9f3f7ca8daf2eea5f06a0f0eb83bd8d4471fca567",
+      "challenge": "Does this release only repackage the other Morfessor-BPE direction or its evaluation data?",
+      "outcome": "The model inventory contains the full weights and a distinct source-language segmenter. The metadata confirms Mapudungun input, and checksums distinguish the directions. The MIT helper and the two noncommercial obligations apply at separate scopes."
+    },
+    {
+      "record": "models:model-byumatrixlab-mapudungun-nllb-3-3b-arn-es-unigram-lm",
+      "sha256": "b2a17be7dd28e3996710b68c1f279f67387980a0d6211af3ab584035d2eb6512",
+      "challenge": "Can the opposite translation direction use the same checkpoint with a language switch?",
+      "outcome": "The paper-era model has different shard hashes and records Mapudungun input and Spanish output. Its helper matches the MIT project code. The corpus notice and parent both impose noncommercial terms."
+    },
+    {
+      "record": "models:model-byumatrixlab-mapudungun-nllb-3-3b-es-arn-morfessor-bpe",
+      "sha256": "a9db8b2faa0c03eef6944670f50ff866a6071a93824a60bca1ed124cb003f6ed",
+      "challenge": "Is Morfessor-BPE a tokenizer download for the existing Spanish-to-Mapudungun UnigramLM release?",
+      "outcome": "Verified three model shards distinct from the UnigramLM set. The release identifies a separate training run with morpheme boundaries. Matched the inference helper to the MIT grant and rechecked both noncommercial terms."
+    },
+    {
+      "record": "models:model-byumatrixlab-mapudungun-nllb-3-3b-es-arn-unigram-lm",
+      "sha256": "2906dd8a7c2a9c3d652f3b8d84d2cad4ed02b3f79a740cfe819510bef0d9f2cc",
+      "challenge": "Is this the original Spanish-to-Mapudungun checkpoint from the paper, and can its code license cover the weights?",
+      "outcome": "The card identifies a reconstructed run. Matched the release metadata to Spanish input and the UnigramLM target segmenter. The MIT helper matches the project file byte for byte. The card requires both noncommercial grants."
+    },
+    {
+      "record": "models:model-byumatrixlab-mms-cohp",
+      "sha256": "6622869a08fc2d32e0c27722800e9857220cb312197c680b3214f9368abb1cd3",
+      "challenge": "Did an August upload mark public availability, and are the corpus terms also the weight license?",
+      "outcome": "The organization’s publication event is December 11. The card and parent both declare CC BY-NC 4.0 for the checkpoints. The separate corpus has its own grant. Rechecked the CTC transcription example and the downloadable weights."
+    },
+    {
+      "record": "models:model-byumatrixlab-whisper-cohp",
+      "sha256": "81b8d49c81b8ee98fb17b1b8c50c43c3d78eed1877b7de666fe04b75ae0c3ffe",
+      "challenge": "Are the Khmer transcribers interchangeable names for the same checkpoint, and does the base grant permit unrestricted use?",
+      "outcome": "The conditional generation model differs from the CTC model in architecture and file contents. The publisher declares noncommercial terms on this derivative. Corrected the private September upload date to the December 11 public event."
+    },
+    {
+      "record": "models:model-cactus-compute-mirage",
+      "sha256": "4f91245380ee0107d2686dd7d3ee09b61158d189442c804dd40f7d813a82db1f",
+      "challenge": "Is Mirage an image generator, a detector, or just another compression format for a third-party model?",
+      "outcome": "The November 5 weight commit and product index precede the November 6 article. The examples show image-to-text and structured extraction. Grouped both weight formats together and kept the grant declared after inspecting the file list."
+    },
+    {
+      "record": "models:model-cactus-compute-needle3",
+      "sha256": "e8a43020e7f18410c81e6ed2c3e813a3f6299e7de9adf3f3e8da2c9549133242",
+      "challenge": "Do the advertised sizes identify separate models or a policy that directly controls hardware?",
+      "outcome": "Cactus describes selectable depths in one trained stack. The interface returns structured text for the caller to act on. Matched the September 17 release and full license to the single repository and kept hosted tuning outside local use."
+    },
+    {
+      "record": "models:model-cactus-compute-whistle",
+      "sha256": "838d959468f250b9d03441da351652878b0e5e68f5667082af83df4954a2cabf",
+      "challenge": "Do the compact files represent multiple models, and should the embedding feature determine the primary output?",
+      "outcome": "Cactus lists one October 2 release for speech transcription and groups the checkpoints under a single card. Used the stated release date over earlier file staging. Confirmed the separate Apache text and kept the optional embeddings secondary."
+    },
+    {
+      "record": "models:model-jsbaicenter-aztec-coder-4b",
+      "sha256": "df01a143cc4ca1157f555b0dcf0385b388d9c2a56ee96d2e5f6dc789ab414fe4",
+      "challenge": "Do the four repositories represent four releases, and does the reported refusal test establish a formal risk threshold?",
+      "outcome": "The earlier cards announce the rename. Verified matching weight hashes across both name pairs and retained the September 24 public launch. The four-bit version is a conversion. The reported evaluation gives no maker risk tier. Rechecked both Apache parent files and derivative declarations."
+    },
+    {
+      "record": "models:model-lemonslice-2-1-flash",
+      "sha256": "68d56688362b3da91aa74ba2e507312825fa28fc127c9b9abdcb784453667ab9",
+      "challenge": "Does the December speed announcement establish a new checkpoint under an unversioned flash selector?",
+      "outcome": "The launch article and April shipping log name 2.1 Flash. The updated card, pricing table and December posting retain that identity while improving latency and access. Kept the published model separate from standard 2.1 and folded in the update."
+    },
+    {
+      "record": "models:model-lemonslice-cartoon",
+      "sha256": "8797f1969faf161157c31e4725bf04bbed4e6ca6cde63d2706d80aa798782954",
+      "challenge": "Could Cartoon be a style prompt on Flash, or an October launch when the API became generally available?",
+      "outcome": "The September 25 update already lists a new cartoon model alongside CWM-1. The exact day it became available is unclear. October expanded plan access. The guide documents its own selector and frame shapes, separate from Flash. Recorded September at month precision and kept square support within it."
+    },
+    {
+      "record": "models:model-lemonslice-cwm-1",
+      "sha256": "2e2af2ac4a593c853b893aa8cb1c3ddbbffa010c398ab1a9bf7eed62ded78073",
+      "challenge": "Is the emotion engine just a tool around the older avatar model, and is the Friday shipping log the release date?",
+      "outcome": "The report names a distinct video diffusion model with a dedicated API selector. The blog and shipping log confirm the Wednesday launch on September 23. Rechecked the direct demo, gated controls and hosted license. The emotion guide says this release ignores the standard avatar prompt fields, so I revised the instructions. No model-specific risk tier appeared."
+    },
+    {
+      "record": "models:model-lemonslice-cwm-1-lite",
+      "sha256": "af5b2a85e4dc9ef84d9dec6a20ecb6a57da6bee08ccd5f56804690ab925ae2d3",
+      "challenge": "Is this the earlier low-cost Lite route with a pricing change or the same checkpoint as CWM-1?",
+      "outcome": "The September log mentions Lite, but the October 2 launch explicitly distinguishes CWM-1 Lite from its predecessor by resolution and emotion support. The API gives CWM-1 Lite an independent selector, and the version guide restricts framing and access. Rechecked the paid terms and found no release-specific risk tier."
+    },
+    {
+      "record": "models:model-michigannlp-hacking-fairness-benchmarks-qwen2-5-7b-z1",
+      "sha256": "ae7716d22e4c9516bd90b1f8e83d24a183efc2226f34b9b31804d99266239483",
+      "challenge": "Is the last training step the released checkpoint, or are the ten step tags separate launches?",
+      "outcome": "The card and lab site identify step 30 as the paper result on main. I grouped training revisions and verified the Qwen2.5 parent at the exact SHA named by the publisher. The parent ships Apache text, while the adapter has an MIT declaration."
+    },
+    {
+      "record": "models:model-michigannlp-hacking-fairness-benchmarks-qwen3-8b-base-z1",
+      "sha256": "8c63c412f343f3790a65493eacf9c33bd5308f411fe4348e4cf4b027bc5c7c0d",
+      "challenge": "Does the Qwen3 z1 release duplicate the Qwen2.5 adapter or contain a generally aligned chat model?",
+      "outcome": "The Michigan project and card identify a distinct base and a single training example. The adapter file is available and its exact parent revision declares Apache 2.0. The expected output includes an answer choice. I grouped step revisions and retained the research limitation."
+    },
+    {
+      "record": "models:model-mirage-avatar-x",
+      "sha256": "5dfd08c2f111697e45f17dca5f91093dfba76954d9c5c84f1936ff5c4baed839",
+      "challenge": "Does Avatar X have a documented API selector, or do the general model provider terms establish independent distribution?",
+      "outcome": "The dated release names Mirage’s own model powering avatar and twin creation in Captions. Rechecked the application agreement, web and acceptable use terms, vendor list and separate API agreement. Found no specific API route or third-party grant for Avatar X. Kept the app boundary."
+    },
+    {
+      "record": "models:model-odyssey-agora-2",
+      "sha256": "a76663c8b729abe07d058c7d52c4ddf8513d94cbc47010690ab475a87f3414a0",
+      "challenge": "Is Agora-2 only an action policy or a multi-user interface for Odyssey-3?",
+      "outcome": "Reopened the playable preview and the September release. Agora maintains explicit shared state and renders distinct streams of pixels from visual history. Actions drive the process. The video input describes the renderer’s own frame history. The terms and catalog establish preview access only."
+    },
+    {
+      "record": "models:model-odyssey-odyssey-3",
+      "sha256": "4bea793dcfdd502484dbb1c460f96acdb7c5945d89341838cf3ef56ce59f4ee0",
+      "challenge": "Did the model ship in September, and do the robot demonstrations or Pro benchmark name a separate released policy?",
+      "outcome": "September’s introduction explicitly described a future public release. The October 8 post and live experience establish the interactive video preview. Confirmed text and image controls. A private API gate does not establish a selector. Held Pro and the example policies separately."
+    },
+    {
+      "record": "models:model-opensearch-project-opensearch-neural-embed-v1",
+      "sha256": "e07080df0b62dcec86f2b402a01f63c04b2e9bca207faadaf17bd34235902278",
+      "challenge": "Is this a repackaged Qwen checkpoint or the query side of the sparse release announced alongside it?",
+      "outcome": "The project documents a distilled student and publishes its own dense projection. The first weight commit follows repository creation by two days and predates the blog. Rechecked both Qwen stages and limited verified license coverage to the underlying base."
+    },
+    {
+      "record": "models:model-opensearch-project-opensearch-neural-sparse-encoding-asym-multilingual-v1",
+      "sha256": "5e8267e7fe2eafac19e75876c9bd42373c562a9265c7ffe7edfef42c5bb9041b",
+      "challenge": "Is this just the English pair with another tokenizer, and does the top-level Apache tag cover all inherited weights?",
+      "outcome": "The December 30 upload replaces both towers. OpenSearch identifies the MILCO English head and MILCO names SPLADE-v3. Rechecked NAVER’s noncommercial declaration and scored the combination conservatively. Its weighted vocabulary output serves vector retrieval."
+    },
+    {
+      "record": "models:model-opensearch-project-opensearch-neural-sparse-encoding-asym-v1",
+      "sha256": "0f7c0803aa895227cdd65b98ce2d30b73ddda11fc34853a77d35c5d3191b6576",
+      "challenge": "Could this be the earlier document-only model with a new export format?",
+      "outcome": "The November 6 upload contains the trained query and document pair. Reopened each parent card and corrected the license mix for the MIT query base. The ONNX export implements the same query path."
+    },
+    {
+      "record": "models:model-opensearch-project-opensearch-semantic-highlighter-ja-v1",
+      "sha256": "0d22e88019b36fc9331ce765332244838aa5290fb27fe04121fb5306e587cf65",
+      "challenge": "Is the Japanese release a document reranker or a translation of the English model card?",
+      "outcome": "The December 30 files contain a distinct Japanese encoder and binary sentence head. It selects spans by threshold rather than ranking documents. Verified the bundled MIT text byte for byte against SB Intuitions and retained Apache for the new classifier."
+    },
+    {
+      "record": "models:model-sync-labs-react-1",
+      "sha256": "54be957414ea0ec3cdbc1813a61dfd09aeb46b55f499078c670140f99617f952",
+      "challenge": "Is react-1 a facial editing preset for sync-3, and are lips, face and head separate checkpoints?",
+      "outcome": "The prior December launch and the current interface identify react-1 separately. Only this model takes the three region choices through the same model_mode parameter. The guide confirms API and web controls, single-speaker limits and a paid gate. Corrected access after checking the trial exclusions."
+    },
+    {
+      "record": "models:model-sync-labs-sync-3",
+      "sha256": "f0bdd8af2d34697ec996df3ba2b9cd2f35e5251d2eff6d22ca83924152f6a814",
+      "challenge": "Do the May rollout and June image input announcement establish separate models, and is sync-3 only a default alias?",
+      "outcome": "The April 6 launch offered playground and API use. The model list gives version 3.0.0, while the changelog and June post describe broader access and a new input on the same model. Verified Studio and API access and the restricted data grant."
+    },
+    {
+      "record": "models:model-uab-nlp-sapmodernbert-xl",
+      "sha256": "192974528748b81629e685de37c6a418321e04cb94b86ccfe41c3b66dc37b23b",
+      "challenge": "Does the inherited MIT file verify the new alignment, and is this a name for an off-the-shelf encoder?",
+      "outcome": "Matched the weight digest and the October 11 publication. The new alignment and 32-token retrieval recipe distinguish it from BioClinical ModernBERT. The license file credits the upstream lab. Used declaration status for the derivative and included the Apache ancestor."
+    },
+    {
+      "record": "models:model-uiuc-ssail-qwen3-8b-xpress-b16",
+      "sha256": "45bd6d2d864c5e15056a3594ded76fb960a72b6dc0e75a0ae7339e51e1ec078a",
+      "challenge": "Does the project contain only a vLLM optimization, and should the August 2 blog date stand for public release?",
+      "outcome": "Checked the trained draft and refinement files against the implementation. The project distinguishes the xPress head from Markov. August 27 is the publication event after the August 2 post and August 24 upload. Included DFlash from base metadata and kept both declarations visible."
+    },
+    {
+      "record": "models:model-umn-choi-lab-personatc-mn-qwen2-5-1-5b-q4f16-1-mlc",
+      "sha256": "302d28f5c82a7f6089322f6d3dfed3d896f39e93850fd1a6cecfa2e53c8a787b",
+      "challenge": "Does the demo redirect make this an alias for the October Minneapolis release?",
+      "outcome": "The published Minnesota weights remain available with a Qwen2.5 base. The moving demo now runs Qwen3.5, so I excluded application access for the older release. I compared the June training surveys and weight hashes against Seoul and traced the Apache terms through the instruction model."
+    },
+    {
+      "record": "models:model-umn-choi-lab-personatc-msp-qwen3-5-2b-q4f16-1-mlc",
+      "sha256": "fd2b47337de1eebff2c0d66e386688373de3186ddcdbe0e535e216c354485c21",
+      "challenge": "Is this an updated file format for the June Minnesota student or a remotely hosted prediction API?",
+      "outcome": "The October 22 repository identifies a new 2B student, a different teacher and a different base. The browser code selects this exact model and downloads its weights locally. Recorded the application and the download together. Checked the noncommercial declaration and Apache grants."
+    },
+    {
+      "record": "models:model-umn-choi-lab-personatc-seoul-qwen2-5-1-5b-q4f16-1-mlc",
+      "sha256": "7b08512f9b952b1de3e01e531b8d3b7cdc30bcd2d7692b221c1ea5336b1436eb",
+      "challenge": "Is Seoul merely a regional prompt on the Minnesota model with identical Qwen2.5 weights?",
+      "outcome": "The June 12 card names the Korean household travel survey. The release differs from Minnesota in 29 of 30 parameter shards. Rechecked the noncommercial declaration and Qwen parent license. The current browser app does not offer this checkpoint."
+    },
+    {
+      "record": "models:model-yale-bids-chen-leme-dpo-70b",
+      "sha256": "7ea086f1bcca0f3b71a108205cd32f9d842cd48c636ab94d3b35212d677c8768",
+      "challenge": "Is DPO a training recipe or an adapter requiring a separate download of the supervised weights?",
+      "outcome": "All 30 weight shards differ from the supervised release. The official project and card identify a complete BF16 checkpoint. I verified the October 25 publication and checked the matching Yale license, inherited Llama 3 agreement and use policy against the supervisory stage."
+    },
+    {
+      "record": "models:model-yale-bids-chen-leme-sft-70b",
+      "sha256": "af809d783bd8eae558a6a0e4c9941a86ec108857057452a44711af08f2a5977e",
+      "challenge": "Is this training milestone superseded by the preference model, or does it remain separately available under the Meta license alone?",
+      "outcome": "The project still lists both full checkpoints. The supervised weight files are independently available and differ from the DPO files. I checked the October 25 publication, Yale’s separate grant for its changes and the accompanying Meta license and acceptable use policy."
+    },
+    {
+      "record": "labs:lab-agno",
+      "sha256": "c0035fffb4d9f6ea8ba066dfa66cfbb7c5d869db696dded23c689870c0ccae25",
+      "challenge": "Should AgentOS and the SDK count as two independent releases for admission?",
+      "outcome": "Agno identifies itself as the developer of both components. Verified the New York contact in the privacy notice and the shared repository. The reviewed Agno system covers both components under one ID."
+    },
+    {
+      "record": "labs:lab-basically-ai",
+      "sha256": "f3ca2fb861fda03f784025cbb89e769de02e6d2ec29fcdbd65ab57a999fc4cd5",
+      "challenge": "Does the company itself claim a US location, and could the GitHub account or VOID page be misread as a release or safety framework?",
+      "outcome": "The company’s GitHub profile states United States and links both the official site and the weight publisher. Reopened the privacy notice and found no competing location. The GitHub account has no public repositories. The Pebble weights qualify the lab, and VOID describes research questions without a release-specific determination."
+    },
+    {
+      "record": "labs:lab-bland-ai",
+      "sha256": "7456e5e634241a8ce3e7caa2335ae7cfb284dc0a293d08b3e5ed8b50927e2964",
+      "challenge": "Is Bland a reseller that only integrates external voices into telephone calls?",
+      "outcome": "The US location statement explicitly names the headquarters and the service terms identify Intelliga. Its research team describes training v3 and the standalone studio and synthesis API run that model outside phone calls. No separate model claim for every agent voice."
+    },
+    {
+      "record": "labs:lab-byu-idaho",
+      "sha256": "cce75c6d95f0dc9cff85520641e7faf413b0e9d41f7d37ffcfee000ea8a49703",
+      "challenge": "Are these individual uploads, or work from the Utah campus that should join the MATRIX Lab?",
+      "outcome": "The official technology organization and the model publisher identify BYU-Idaho. Its public contact address is in Rexburg. All three cards credit the university with training and evaluation. The separate Utah lab has different publishers and releases."
+    },
+    {
+      "record": "labs:lab-byu-matrix-lab",
+      "sha256": "2f62eaac369d95fb377acd23e112355c0dd40f6d10516005b3a479d4abdf241c",
+      "challenge": "Does the publisher belong to the Idaho campus or a separate project using the same initials?",
+      "outcome": "The publisher links the university lab. Its roster names the researchers on both the Khmer and Mapudungun cards. The department lists the lab and the university confirms its Provo address. The Idaho publisher operates separately."
+    },
+    {
+      "record": "labs:lab-cactus-compute",
+      "sha256": "67f9eabc7fd9ee232517c8d3ff91c56b194acc8107ac7d2cbdabc28a7b60bdc9",
+      "challenge": "Does this team only package weights for its runtime, and do the Delaware and California addresses identify different businesses?",
+      "outcome": "Matched the operating entity and profile to the company site. Its research and model cards describe training Needle, Whistle and Mirage. The more recent Nemotron package compresses another developer’s checkpoint and gives no additional model credit."
+    },
+    {
+      "record": "labs:lab-futurehouse",
+      "sha256": "bd42ce2b38330bd62b6a7379f93c7d93a40b52d8493fd1f48e1f007de2cc8568",
+      "challenge": "Does the commercial spinout own the only qualifying release from this nonprofit?",
+      "outcome": "The lab’s terms identify the US nonprofit and its address. Its own repository distributes PaperQA, a reviewed system under the Future-House account. Kept the spinout’s separate work outside this entry."
+    },
+    {
+      "record": "labs:lab-illinois-ssail",
+      "sha256": "7d5f8ecc2da1a6e175d66d8725dc32cbfbd84469ee38d9bec5581cbdd66b0dbc",
+      "challenge": "Is the lab publishing only an inference algorithm or hosting another group’s unmodified draft weights?",
+      "outcome": "The university research site and Champaign account agree on the lab identity. The xPress code index identifies UIUC-SSAIL as the checkpoint publisher and the card documents training and a separate refinement head. The upstream target belongs to Qwen."
+    },
+    {
+      "record": "labs:lab-lemonslice",
+      "sha256": "0e5ea3fdf4cf38df44c067cba14b077f11f921e71a549c5685caaf86514a7d4d",
+      "challenge": "Does the Infinity AI name indicate a separate provider, and can a research hiring page establish US headquarters?",
+      "outcome": "The service agreement identifies the entity, trade name and Sacramento notice address. Used that address for the country. The company’s research report and live session documentation establish its own released models independently of integrated speech providers."
+    },
+    {
+      "record": "labs:lab-mastra",
+      "sha256": "c26f0a38c37031973fcdb25631a5f64d105b9f2c6d72c7df2f7f75a3a939c3f0",
+      "challenge": "Is Mastra just the name of a cloud service built around third-party agents?",
+      "outcome": "The team page identifies the San Francisco framework developers. The terms connect Kepler Software to Mastra. Matched the project and tagged releases to the US organization, independently of the hosted service."
+    },
+    {
+      "record": "labs:lab-mem0",
+      "sha256": "47fde79e54f7333a6bf1d33d22f00d316c8d831e21218b821adecbce1934e0f9",
+      "challenge": "Is Embedchain a separate maker or does a hosted memory API account for the entire product?",
+      "outcome": "The customer terms connect the corporate name to Mem0. The US code organization links to the company site and releases the self-hostable Mem0 system. Matched that project independently of hosted API access."
+    },
+    {
+      "record": "labs:lab-michigan-lit",
+      "sha256": "dbc75d33f4ab34a000b7f372a21f5f860e0a06f3d7e6d24c089f7af96b0636a7",
+      "challenge": "Do the other universities listed on the paper mean their groups rather than MichiganNLP published these checkpoints?",
+      "outcome": "The Ann Arbor group hosts the project and identifies MichiganNLP as the publisher for the full series. The repositories point back to that site and distribute the trained adapters. Kept the release credit with the publishing group."
+    },
+    {
+      "record": "labs:lab-mirage",
+      "sha256": "243b14e1596007170f3f9a46ae9b0c8ee65c1e1a76e172e457a15be9651f0dc1",
+      "challenge": "Are Captions and Mirage independent developers, and does an application offering multiple vendors’ models establish an original release?",
+      "outcome": "The company describes the rebrand and continuing application. Matched its New York headquarters and agreement to Mirage US LLC. Captions identifies Avatar X as Mirage’s own model. I excluded vendors offered through the broader suite."
+    },
+    {
+      "record": "labs:lab-odyssey",
+      "sha256": "cbfb7d3064e1030748c79aa6cb90bb71e90565a58ef2385666ec6e57c69c1d0c",
+      "challenge": "Do the multiple offices leave the headquarters ambiguous, and does an action research program qualify by itself?",
+      "outcome": "Matched the Palo Alto company profile to the US legal entity, then checked research roles in London and Zurich. The two playable releases stream video. Excluded the PROWL training framework and policy demonstrations from eligibility."
+    },
+    {
+      "record": "labs:lab-onyx",
+      "sha256": "573c9ac198709a5e22fa0782ca6445fd6f637cc7da30da203f2f645f5cd91412",
+      "challenge": "Did the Zoom transaction end the standalone product or transfer its original development credit?",
+      "outcome": "The announcement confirms continuity of product and team. The company profile identifies Zoom and San Francisco. The US organization publishes the reviewed system and links back to Onyx. Recorded Zoom as parent."
+    },
+    {
+      "record": "labs:lab-opensearch-project",
+      "sha256": "fb184d1f4979657228ac986ec0641c485885e28a3ec0581a6738de4230e2855a",
+      "challenge": "Are these third-party models merely supported by the search engine, and should authorship stay with AWS?",
+      "outcome": "OpenSearch describes training its own encoders and publishes the corresponding checkpoints. The foundation announcement documents the transfer from AWS. Matched the project’s San Francisco profile to the site and its software and weight publishers."
+    },
+    {
+      "record": "labs:lab-sdsu-jsbcai",
+      "sha256": "1ed8bd304b0e949658c0325d299b5220e54e5e52bc4f6f13c0368f87346f7602",
+      "challenge": "Does the account only convert other publishers’ models, and is it connected to this particular center?",
+      "outcome": "The publisher and GitHub profile point to the center. Its page confirms San Diego and lists the research fellow active on the model account. The Aztec card documents supervised training and reinforcement learning beyond the Qwen parent. Excluded unrelated conversions."
+    },
+    {
+      "record": "labs:lab-skyvern",
+      "sha256": "6d493bda1442ffcf6ce4ff66965e47e0ddc35012880c1920c312a96b31a53059",
+      "challenge": "Could the name identify an integration vendor with no browser agent of its own?",
+      "outcome": "The service terms tie Ikonomos to Skyvern and the browser product. The site links to the actual agent repository under the US organization. This establishes a reviewed system without relying on its choice of language model."
+    },
+    {
+      "record": "labs:lab-sync-labs",
+      "sha256": "89a6f16441425a2c56cf79db59edbc20b47e41f09594d0cafbf3fa5b0de0dcf4",
+      "challenge": "Does the Wav2Lip research lineage or public GitHub code establish that Sync Labs only distributes someone else’s checkpoint?",
+      "outcome": "The research company identifies its San Francisco operation and the legal entity in its terms and privacy notice. The launch post describes its own successor and the API documents a new fixed version. I separated model authorship from the integration code."
+    },
+    {
+      "record": "labs:lab-uab-nlp",
+      "sha256": "64511d7c0444b0f20f84ce374033efebe8c0e817dfb532f606c8c829bfa04b27",
+      "challenge": "Could the account belong to a different UAB, or could the encoder be an unaffiliated copy of an existing model?",
+      "outcome": "The publisher spells out the university name. The release names the UAB group’s synonym alignment and matches the course numbers in the university catalog. The department lists its Birmingham, Alabama address."
+    },
+    {
+      "record": "labs:lab-umn-choi",
+      "sha256": "2ebd9a6918b155ea216f792aae3090a53f0ff9428caef779e14aaee7391abc08",
+      "challenge": "Do the Seoul and Twin Cities place names refer to separate research groups, or is this only a gallery of precomputed samples?",
+      "outcome": "The university group lists a Minneapolis office and links the lab project. Both regional models are on its publisher account. The project distinguishes stored examples from a working browser generator backed by released weights."
+    },
+    {
+      "record": "labs:lab-yale-bids-chen",
+      "sha256": "48a4b31ecba3122985c60aef506b741b0c855355fdaf3f2cc3508e89da460eb7",
+      "challenge": "Could the LEME authors be another Chen group at Yale or solely the curators of an evaluation dataset?",
+      "outcome": "The lab site and model account both direct readers to Qingyu Chen’s Yale profile, which identifies the department and New Haven campus. The official project links both weight releases and their distinct training stages, separately from the datasets."
+    },
+    {
+      "record": "labs:lab-zep",
+      "sha256": "81e3df4876d466c43591209bc221321c0f37476d12d51be8a76f987d7a8b9e94",
+      "challenge": "Is the managed product simply an alternate spelling of the Graphiti repository?",
+      "outcome": "The US developer account and release post identify Zep as the maker of Graphiti. The service terms establish a separately operated cloud product. Linked both reviewed system IDs and checked the California notice address."
+    }
+  ]
+}

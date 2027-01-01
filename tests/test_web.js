@@ -3855,6 +3855,17 @@ test("packed word runs restore only single spaces between codes", () => {
   assert.throws(() => decodeSearchIndex({ words: "one", runs: { x: "AB" } }));
 });
 
+test("packed punctuation distinguishes spaces, adjacent codes and literal escapes", () => {
+  const words = "one two";
+  const runs = { x: "A.B,~A:~~B;A)B", y: "A.  B" };
+  assert.deepEqual(decodeSearchIndex({ words, runs, punctuationSpaces: true }),
+    { x: "one. two,one:~two; one) two", y: "one.  two" });
+  const payload = { words, model_order: "v1", runs: ["A.B"] };
+  const cards = { model_order: "v1", models: [{ id: "x" }] };
+  assert.deepEqual(decodeSearchIndex(payload, cards), { x: "one.two" });
+  assert.deepEqual(decodeSearchIndex({ ...payload, punctuationSpaces: true }, cards), { x: "one. two" });
+});
+
 test("bad search payloads fail before an index can replace the card fallback", () => {
   const legacy = { words: "plain TEXT", entries: "\tid\tprose" };
   assert.deepEqual(decodeSearchIndex(legacy), legacy);

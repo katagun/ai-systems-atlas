@@ -295,6 +295,10 @@ model-baseten-joey-1,downloadable_weights
 model-baseten-mammoth-1,developer_api
 model-baseten-mammoth-1,downloadable_weights
 model-basically-ai-pebble-1-5,downloadable_weights
+model-basically-ai-pebble-10m,downloadable_weights
+model-basically-ai-pebble-10m-chat,downloadable_weights
+model-basically-ai-pebble-25m,downloadable_weights
+model-basically-ai-pebble-25m-chat,downloadable_weights
 model-bastionlab-bastion-shell-guard,downloadable_weights
 model-basyauma-tech-basyauma-asr-lite,downloadable_weights
 model-basyauma-tech-japanese-asr-streaming-tiny-v0-1,downloadable_weights
@@ -342,6 +346,8 @@ model-black-forest-labs-flux-video-edit,developer_application
 model-black-forest-labs-flux-video-upscale,developer_api
 model-black-forest-labs-flux-video-upscale,developer_application
 model-blackfrost-research-icewall-8b,downloadable_weights
+model-bland-ai-speech-v3,developer_api
+model-bland-ai-speech-v3,developer_application
 model-boson-ai-higgs-avatar-2,developer_api
 model-boson-ai-higgs-avatar-2,developer_application
 model-boson-ai-higgs-realtime-1-5,developer_api
@@ -389,6 +395,18 @@ model-bytedance-seed-seedream-5-0-flash,developer_api
 model-bytedance-seed-seedream-5-0-pro,developer_api
 model-bytedance-seed-seedream-5-5,developer_api
 model-bytedance-seed-ui-tars-1-5-7b,downloadable_weights
+model-byu-idaho-zaraberta,downloadable_weights
+model-byu-idaho-zaraembed,downloadable_weights
+model-byu-idaho-zararerank,downloadable_weights
+model-byumatrixlab-mapudungun-nllb-3-3b-arn-es-morfessor-bpe,downloadable_weights
+model-byumatrixlab-mapudungun-nllb-3-3b-arn-es-unigram-lm,downloadable_weights
+model-byumatrixlab-mapudungun-nllb-3-3b-es-arn-morfessor-bpe,downloadable_weights
+model-byumatrixlab-mapudungun-nllb-3-3b-es-arn-unigram-lm,downloadable_weights
+model-byumatrixlab-mms-cohp,downloadable_weights
+model-byumatrixlab-whisper-cohp,downloadable_weights
+model-cactus-compute-mirage,downloadable_weights
+model-cactus-compute-needle3,downloadable_weights
+model-cactus-compute-whistle,downloadable_weights
 model-capibara-llm-qwen3-5-0-8b-jopara-epoch-cpt,downloadable_weights
 model-capibara-llm-qwen3-5-0-8b-jopara-epoch-sft,downloadable_weights
 model-carangueijo-labs-carangas-0-8b,downloadable_weights
@@ -856,6 +874,7 @@ model-jasperan-tool-output-reranker,downloadable_weights
 model-jibby1729-vaakh-tts,downloadable_weights
 model-jinaai-jina-decision-v1,developer_api
 model-jinaai-jina-decision-v1,downloadable_weights
+model-jsbaicenter-aztec-coder-4b,downloadable_weights
 model-justanurag-ashlm,downloadable_weights
 model-justanurag-ashlm-base,downloadable_weights
 model-justanurag-ashlm-chess,downloadable_weights
@@ -931,6 +950,11 @@ model-langchain-raven-1,developer_application
 model-latam-gpt-llama-3-1-70b-latamgpt-sft-1-0,developer_application
 model-latam-gpt-llama-3-1-70b-latamgpt-sft-1-0,downloadable_weights
 model-lelapa-inkubalm-0-4b,downloadable_weights
+model-lemonslice-2-1-flash,developer_api
+model-lemonslice-cartoon,developer_api
+model-lemonslice-cwm-1,developer_api
+model-lemonslice-cwm-1,developer_application
+model-lemonslice-cwm-1-lite,developer_api
 model-levanto-levanto-sage-2,developer_api
 model-leverage-computer-lacuna,downloadable_weights
 model-lightonai-lightonocr-2-1b,downloadable_weights
@@ -1062,6 +1086,8 @@ model-meta-muse-wonder-1-0,developer_api
 model-meta-muse-wonder-1-0,developer_application
 model-meta-muse-wonder-full,developer_application
 model-metric-ai-ute-1,downloadable_weights
+model-michigannlp-hacking-fairness-benchmarks-qwen2-5-7b-z1,downloadable_weights
+model-michigannlp-hacking-fairness-benchmarks-qwen3-8b-base-z1,downloadable_weights
 model-microsoft-harrier-oss-v1-0-6b,downloadable_weights
 model-microsoft-mai-code-1-1-flash,developer_api
 model-microsoft-mai-code-1-flash,developer_api
@@ -1141,6 +1167,7 @@ model-minimax-minimax-m3-1-flash,downloadable_weights
 model-minimax-minimax-m4,developer_api
 model-minnesotanlp-finch-14b,downloadable_weights
 model-minnesotanlp-finch-27b,downloadable_weights
+model-mirage-avatar-x,developer_application
 model-mistral-codestral-22b-v0-1,downloadable_weights
 model-mistral-codestral-2508,developer_api
 model-mistral-devstral-2512,developer_api
@@ -1354,6 +1381,8 @@ model-oaralabs-oara-instinct-2-0-8b,downloadable_weights
 model-oaralabs-oara-instinct-2-2b,downloadable_weights
 model-oaralabs-oara-instinct-2-4b,downloadable_weights
 model-oaralabs-oara-instinct-2-9b,downloadable_weights
+model-odyssey-agora-2,developer_application
+model-odyssey-odyssey-3,developer_application
 model-olaverse-mist-embed-vl-1-0,downloadable_weights
 model-olaverse-mist-qg-instruct-1-0,developer_api
 model-olaverse-mist-qg-instruct-1-0,downloadable_weights
@@ -1491,6 +1520,10 @@ model-openformosa-sikadeer-ocr,developer_application
 model-openformosa-sikadeer-ocr,downloadable_weights
 model-openmoss-team-eta-rl-27b,downloadable_weights
 model-openmoss-team-eta0-27b,downloadable_weights
+model-opensearch-project-opensearch-neural-embed-v1,downloadable_weights
+model-opensearch-project-opensearch-neural-sparse-encoding-asym-multilingual-v1,downloadable_weights
+model-opensearch-project-opensearch-neural-sparse-encoding-asym-v1,downloadable_weights
+model-opensearch-project-opensearch-semantic-highlighter-ja-v1,downloadable_weights
 model-osu-slatelab-hydraqe,downloadable_weights
 model-osunlp-arloop-0-6b,downloadable_weights
 model-osunlp-arloop-1-2b,downloadable_weights
@@ -1850,6 +1883,10 @@ model-synapsr-komz-pro-v1,downloadable_weights
 model-synapsr-komz-tts-max-v1,downloadable_weights
 model-synapsr-troer-mini-v0-2,downloadable_weights
 model-synapsr-troer-pro-v0-2,downloadable_weights
+model-sync-labs-react-1,developer_api
+model-sync-labs-react-1,developer_application
+model-sync-labs-sync-3,developer_api
+model-sync-labs-sync-3,developer_application
 model-syvai-plapre-4,downloadable_weights
 model-syvai-plapre-4-nano,downloadable_weights
 model-szybkie-ai-skrootlm-4b,developer_application
@@ -1969,6 +2006,7 @@ model-typesafe-jev-1-16-0,developer_api
 model-typesafe-jev-1-16-0,third_party_hosting
 model-typhoon-ai-typhoon-ocr2-0-8b,downloadable_weights
 model-typhoon-ai-typhoon-ocr2-2b,downloadable_weights
+model-uab-nlp-sapmodernbert-xl,downloadable_weights
 model-uchicagobooth-swe-decision-programming-implied-hard-ce,downloadable_weights
 model-uchicagobooth-swe-decision-programming-soft-ce,downloadable_weights
 model-uchicagobooth-swe-decision-routing-implied-hard-ce,downloadable_weights
@@ -1986,8 +2024,13 @@ model-udgamlabs-paar-en-ur,downloadable_weights
 model-ufakai-ufakzeka-2,developer_application
 model-ufakai-ufakzeka-2,downloadable_weights
 model-ufakai-ufakzeka-2-base,downloadable_weights
+model-uiuc-ssail-qwen3-8b-xpress-b16,downloadable_weights
 model-ukplab-rdr-8b,downloadable_weights
 model-umianta-docpdf-4b,downloadable_weights
+model-umn-choi-lab-personatc-mn-qwen2-5-1-5b-q4f16-1-mlc,downloadable_weights
+model-umn-choi-lab-personatc-msp-qwen3-5-2b-q4f16-1-mlc,developer_application
+model-umn-choi-lab-personatc-msp-qwen3-5-2b-q4f16-1-mlc,downloadable_weights
+model-umn-choi-lab-personatc-seoul-qwen2-5-1-5b-q4f16-1-mlc,downloadable_weights
 model-unimetype-transliteration-3-4-4b,downloadable_weights
 model-unimetype-transliteration-3-5-zh-4b,downloadable_weights
 model-unimetype-transliteration-3-5-zh-9b,downloadable_weights
@@ -2106,6 +2149,8 @@ model-xiaomi-mimo-v2-pro,developer_api
 model-xiaomi-xiaomi-lens-0,downloadable_weights
 model-xiaomi-xiaomi-ocr-0,downloadable_weights
 model-xjtu-intelligent-manufacturing1-s-series-399m,downloadable_weights
+model-yale-bids-chen-leme-dpo-70b,downloadable_weights
+model-yale-bids-chen-leme-sft-70b,downloadable_weights
 model-yale-cultural-heritage-kev-4b-lux-record-class,downloadable_weights
 model-yale-cultural-heritage-manuscript-page-cleaner-qwen-image-lora,downloadable_weights
 model-yale-cultural-heritage-qwen3-5-2b-cultural-heritage-eng,downloadable_weights

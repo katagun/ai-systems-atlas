@@ -272,7 +272,7 @@
     {
       "id": "embedding_model",
       "name": "Embedding model",
-      "definition": "A model whose documented primary output is dense vector representations."
+      "definition": "A model whose primary output is a dense or sparse vector representation of its input."
     },
     {
       "id": "rerank_model",
@@ -314,7 +314,7 @@
     {
       "id": "embedding",
       "name": "Embedding",
-      "definition": "Dense vector output produced by an embedding model."
+      "definition": "Dense or sparse vector output produced by an embedding model."
     }
   ],
   "model_distribution_modes": [
@@ -3373,6 +3373,66 @@
     {
       "id": "LicenseRef-Decart-API-Terms",
       "name": "Decart API Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "CC-BY-NC-SA-3.0",
+      "name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Yale-LEME-Research",
+      "name": "Yale LEME Non-Commercial License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Llama-3-Community",
+      "name": "Meta Llama 3 Community License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Llama-3-AUP",
+      "name": "Meta Llama 3 Acceptable Use Policy",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Mirage-AUP",
+      "name": "Mirage Acceptable Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Mirage-Captions-Web",
+      "name": "Captions on Web Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Mirage-Captions-Web-User",
+      "name": "Captions on Web User Terms",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-LemonSlice-Terms",
+      "name": "LemonSlice Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Odyssey-Services",
+      "name": "Odyssey Terms of Service and Community Guidelines",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Sync-Labs-Terms",
+      "name": "Sync Labs Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Mirage-Captions-Terms",
+      "name": "Captions Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Bland-AI-Terms",
+      "name": "Bland AI Terms of Service",
       "kind": "proprietary"
     }
   ],
