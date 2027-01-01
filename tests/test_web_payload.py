@@ -573,6 +573,23 @@ class WebPayloadTests(unittest.TestCase):
                 records[entry["id"]]["source_metadata"], detail["source_metadata"]
             )
 
+    def test_search_punctuation_round_trip(self) -> None:
+        text = "one.two, one:~two; one) two.  one.~ two.~~one one.two"
+        with patch.object(build_web_payload, "search_entry", return_value=text):
+            index = build_web_payload.search_index("models", [{"id": "example"}])
+        self.assertIn("~", index["runs"]["example"])
+        script = """
+        const {decodeSearchIndex} = require("./web/app-core.js");
+        const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+        process.stdout.write(decodeSearchIndex(data).example);
+        """
+        self.assertEqual(
+            text,
+            subprocess.check_output(
+                ["node", "-e", script], input=json.dumps(index).encode(), cwd=ROOT
+            ).decode(),
+        )
+
     def test_search_index_holds_lowercased_prose(self) -> None:
         """Round-trip every card through the real browser matcher, imports included."""
         inputs = []

@@ -866,6 +866,7 @@
   function decodeSearchIndex(payload, cards) {
     const isMap = value => value && typeof value === "object" && !Array.isArray(value);
     if (!isMap(payload)) throw new Error("Invalid search index");
+    const punctuationSpaces = payload.punctuationSpaces === true;
     // Positional indexes share the card payload's ID order. Older indexes
     // already include the IDs and can be used on their own.
     let labs;
@@ -909,6 +910,10 @@
         // A code can follow another code or the last letter of a literal.
         // Restore the boundary before expanding so literal words stay intact.
         if (packed) {
+          if (punctuationSpaces) {
+            text = text.replace(/([.,:;)])(~|(?=[A-Z]))/g,
+              (_, mark, escape) => mark + (escape ? "" : " "));
+          }
           const spaced = text.replace(/([a-zA-Z])(?=[A-Z])/g, "$1 ");
           return [id, spaced.replace(/[A-Z][a-z]*/g, code => expand(code.toUpperCase()))];
         }

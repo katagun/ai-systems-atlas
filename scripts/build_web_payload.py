@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
-from itertools import product
+from itertools import pairwise, product
 from pathlib import Path
 from string import ascii_uppercase
 
@@ -463,10 +463,18 @@ def search_index(collection: str, records: list[dict]) -> dict:
     if collection not in {"models", "systems", "inference", "labs", "runtimes"}:
         return entries
 
-    pattern = re.compile("[a-z]{2,}")
+    pattern = re.compile("[a-z]+" if collection == "systems" else "[a-z]{2,}")
     counts = Counter(
         word for text in entries.values() for word in pattern.findall(text)
     )
+    # Gzip already compresses repeated phrases. Favor words that appear in
+    # many distinct pairs in the prose, excluding the shared card field names.
+    pairs = {
+        pair
+        for text in entries.values()
+        for pair in pairwise(pattern.findall(text.rsplit("\t", 1)[-1]))
+    }
+    neighbors = Counter(word for pair in pairs for word in pair)
     # Table position gives the code (A ... Z, Aa ... Zz, Aaa ... Zzz).
     # Stop at three letters so rare words cannot grow the table indefinitely.
     codes = (
@@ -475,18 +483,26 @@ def search_index(collection: str, records: list[dict]) -> dict:
         for chars in product(ascii_uppercase, repeat=width)
     )
     min_count = 2 if collection in {"models", "systems"} else 4
-    words = [word for word, count in counts.most_common() if count >= min_count]
-    # Keep the shortest codes for the most frequent words. Longer codes
-    # only replace words they shorten. Group their shared prefixes for gzip.
+    words = [word for word, count in counts.items() if count >= min_count]
+    words.sort(key=lambda word: -neighbors[word])  # First occurrence breaks ties.
+    # Longer codes only replace words they shorten. Group prefixes for gzip.
     short_codes = len(ascii_uppercase) + len(ascii_uppercase) ** 2
     words[short_codes:] = sorted(w for w in words[short_codes:] if len(w) > 3)
     encode = dict(zip(words, codes, strict=False))
 
     def pack(text: str) -> str:
         coded = pattern.sub(lambda m: encode.get(m[0], m[0]), text)
-        return re.sub(r"([a-zA-Z]) (?=[A-Z])", r"\1", coded)
+        coded = re.sub(r"([a-zA-Z]) (?=[A-Z])", r"\1", coded)
+        # Also imply a space after common punctuation. Escape adjacent codes
+        # (as in a domain name) and literal tildes before dropping spaces.
+        coded = re.sub(r"([.,:;)])(?=[A-Z~])", r"\1~", coded)
+        return re.sub(r"([.,:;)]) (?=[A-Z])", r"\1", coded)
 
-    return {"words": " ".join(encode), "runs": {k: pack(v) for k, v in entries.items()}}
+    return {
+        "punctuationSpaces": True,
+        "words": " ".join(encode),
+        "runs": {k: pack(v) for k, v in entries.items()},
+    }
 
 
 RECENT_LIMIT = 3
