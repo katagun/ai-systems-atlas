@@ -45,6 +45,94 @@ test("the system record pairs exact scores with both sides of its review", async
   expect((await weaknesses.boundingBox()).y).toBeGreaterThan((await strengths.boundingBox()).y);
 });
 
+for (const [kind, id, profileKey] of [
+  ["inference", "openai-api", "inference_service_score_profile"],
+  ["runtime", "ollama", "local_runtime_score_profile"],
+]) {
+  test(`${kind} keeps its scope, score, weights and evidence readable across widths`, async ({ page }) => {
+    const profile = require("../../web/taxonomy.json")[profileKey];
+    const { score } = require(`../../web/app/detail/${kind}/${id}.json`);
+    const release = await hold(page, `**/app/detail/${kind}/${id}.json*`);
+    await page.goto(`/?record=${kind}:${id}`);
+    const view = recordView(page, kind);
+    const summary = view.locator(".operational-summary");
+    const table = view.getByRole("table", { name: profile.name, exact: true });
+    await expect(summary.locator("b")).toHaveText(profile.name);
+    await expect(summary.locator("strong")).toHaveText(`${score.overall} / 10`);
+    await expect(table.locator("td:last-child").first()).toHaveText("—");
+    release();
+    await expect(table.locator("td:last-child")).toHaveText([
+      ...profile.dimensions.map(d => String(score[d.id])), String(score.overall),
+    ]);
+    await expect(table.locator("small")).toHaveText(profile.dimensions.map(d => `${Math.round(d.weight * 100)}%`));
+    const evidence = view.locator(".detail-terms");
+    await expect(evidence.getByRole("link").first()).toBeVisible();
+    for (const width of [1280, 375, 320]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.evaluate(() => document.fonts.ready);
+      const name = await summary.locator("b").boundingBox();
+      const number = await summary.locator("strong").boundingBox();
+      expect(number.x).toBeGreaterThan(name.x + name.width);
+      const edges = await table.locator("small").evaluateAll(items => items.map(item => item.getBoundingClientRect().right));
+      expect(Math.max(...edges) - Math.min(...edges)).toBeLessThan(1);
+      const lines = await evidence.locator("a, .evidence-date").evaluateAll(items => items.map(item => {
+        const range = document.createRange();
+        range.selectNodeContents(item);
+        return range.getClientRects().length;
+      }));
+      expect(lines.every(count => count === 1)).toBe(true);
+      expect(await view.locator(".dialog-body").evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    }
+  });
+}
+
+test("robot and lab disclosures keep the exact notice, pending status and focus through detail loading", async ({ page }) => {
+  const review = "Reviewed by automation under ADR 055 with human spot-checks; verify against the cited evidence.";
+  for (const [kind, id, notice, label] of [
+    ["robot", "agibot-a2", `Evidence refreshed by automation under ADR 055. Human spot-check pending. ${review}`, "Human spot-check pending"],
+    ["lab", "lab-xai", `Framework citation refreshed by automation under ADR 055. Human spot-check pending. ${review}`, "Human spot-check pending"],
+    ["lab", "lab-openai", "Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.", "Automated review · ADR 058"],
+  ]) {
+    const collection = `${kind}s`;
+    const { name } = require(`../../web/app/${collection}.json`)[collection].find(row => row.id === id);
+    const detail = require(`../../web/app/detail/${kind}/${id}.json`);
+    const description = `A description for ${name}.`;
+    // Pin the notice being exercised even if a later review replaces it.
+    await page.route(`**/app/${collection}.json*`, async route => {
+      const response = await route.fetch();
+      const payload = await response.json();
+      payload[collection].find(row => row.id === id).description = `${description} ${notice}`;
+      await route.fulfill({ response, json: payload });
+    });
+    const release = await hold(page, `**/app/detail/${kind}/${id}.json*`);
+    await page.goto(`/?collection=${collection}&q=${encodeURIComponent(name)}`);
+    const card = page.locator(`#${kind}-grid article:has([data-${kind}="${id}"])`);
+    const toggle = card.locator(".card-review summary");
+    await expect(card.locator(":scope > p")).toHaveText(description);
+    await expect(toggle).toHaveAccessibleName(`${label} for ${name}`);
+    const url = page.url();
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 720 });
+      await toggle.click();
+      await expect(card.locator(".card-review p")).toHaveText(notice);
+      await expect(card.locator(".card-review p")).toBeVisible();
+      await expect(page.locator("dialog[open]")).toHaveCount(0);
+      expect(page.url()).toBe(url);
+      expect(await card.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+      await toggle.press("Space");
+    }
+    await card.locator(".card-open").click();
+    const view = recordView(page, kind);
+    const summary = view.locator(".card-review summary");
+    await summary.press("Enter");
+    release();
+    await expect(view).toContainText(kind === "robot" ? detail.terms_note : detail.organization_note);
+    await expect(summary).toBeFocused();
+    await expect(view.locator(".card-review p")).toBeVisible();
+    await expect(view.locator(".card-review p")).toHaveText(notice);
+  }
+});
+
 test("the system summary includes disclosures recorded only on the boundary or directory description", async ({ page }) => {
   const { projects } = require("../../directory/projects.json");
   for (const [id, field] of [["watsonx-orchestrate", "current_repo_note"], ["botpress-cloud", "description"]]) {

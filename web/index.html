@@ -618,8 +618,9 @@
   <div id="badge-tooltip" class="badge-tooltip" aria-hidden="true" hidden><span class="badge-tooltip-family"></span><strong class="badge-tooltip-name"></strong><span class="badge-tooltip-definition"></span></div>
 
   <aside id="badge-legend" class="badge-legend" aria-label="Badge key" hidden>
-    <h2 class="badge-legend-title">Key</h2>
-    <ul id="badge-legend-items" class="badge-legend-items" role="list"></ul>
+    <h2 id="badge-legend-title" class="badge-legend-title">Key</h2>
+    <ul id="badge-legend-items" class="badge-legend-items" role="list" aria-labelledby="badge-legend-title"></ul>
+    <button id="badge-legend-expand" class="badge-legend-expand" type="button" aria-expanded="false" aria-controls="badge-legend-items">Expand key</button>
     <a id="badge-legend-more" class="badge-legend-more" href="?view=taxonomy">All badges</a>
     <button id="badge-legend-close" class="badge-legend-close" type="button" aria-label="Hide badge key">&times;</button>
   </aside>

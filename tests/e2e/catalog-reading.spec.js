@@ -72,6 +72,69 @@ test("a selected role leaves room for the first row of card actions and expandab
   await expect(grid.locator(".family-label")).toHaveCount(0);
 });
 
+test("scored phone lists lead with identity and keep Compare beside the score", async ({ page }) => {
+  for (const scope of ["systems&family=agent_system", "inference", "runtimes", "models"]) {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/?collection=${scope}&layout=list`);
+    const grid = page.locator(".collection-panel:visible .results-table");
+    const scored = grid.locator("tbody tr:has(.compare-toggle)");
+    await expect(scored.first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 667 });
+      const fits = await scored.evaluateAll(rows => rows.every(row => {
+        const box = selector => row.querySelector(selector).getBoundingClientRect();
+        const name = box(".name-cell button");
+        const score = box(".score-cell");
+        const compare = box(".compare-toggle");
+        return name.right <= score.left && score.right <= compare.left
+          && compare.width >= 44 && compare.height >= 44 && compare.right <= row.getBoundingClientRect().right;
+      }));
+      expect(fits, `${scope} at ${width}px`).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  }
+});
+
+test("Systems lists keep roles and licenses distinct through phone, grouped and full columns", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/?collection=systems&family=agent_system&layout=list");
+  const grid = page.locator("#project-grid .results-table");
+  const row = grid.locator("tbody tr").first();
+  const role = row.locator(".role-cell");
+  await expect(role).toBeVisible();
+  const address = page.url();
+  const badges = row.locator(".card-badge");
+  const count = await badges.count();
+  expect(count).toBeGreaterThan(0);
+  expect((await role.boundingBox()).y).toBeGreaterThan((await row.locator(".link-button").boundingBox()).y);
+  expect((await badges.first().boundingBox()).y).toBeGreaterThan((await role.boundingBox()).y);
+  const summary = row.locator("summary:visible");
+  await summary.press("Enter");
+  await expect(row.locator("details[open]")).toHaveCount(1);
+  await expect(page.locator("#record-dialog")).toBeHidden();
+  await summary.press("Enter");
+  await role.click();
+  await expect(page.locator("#record-dialog")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(address);
+  for (const width of [768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(row.locator(".list-identity .card-badge")).toHaveCount(count);
+    await expect(badges).toHaveCount(count);
+    const labels = await grid.locator("thead th").evaluateAll(headers =>
+      [0, 3, 4, 6].map(index => getComputedStyle(headers[index], "::after").content));
+    if (width < 1280) {
+      ["role", "setup", "reviewed", "★"].forEach((label, index) => expect(labels[index]).toContain(label));
+    } else {
+      expect(labels).toEqual(["none", "none", "none", "none"]);
+    }
+    const starts = await grid.locator(".score-cell span").evaluateAll(scores => scores.map(s => s.getBoundingClientRect().x));
+    expect(Math.max(...starts) - Math.min(...starts)).toBeLessThan(1);
+    expect(await grid.evaluate(table => table.scrollWidth - table.clientWidth)).toBe(0);
+  }
+});
+
 test("model names align across phones while only reviewed rows offer scores and Compare", async ({ page }) => {
   await page.goto("/?collection=models&layout=list&sort=name");
   const rows = page.locator("#model-grid tbody tr");
