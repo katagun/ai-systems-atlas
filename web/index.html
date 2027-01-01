@@ -354,15 +354,19 @@
         <section id="lab-relationships" class="runtime-features" aria-labelledby="lab-relationships-title">
           <div class="explore-section-heading labs-heading">
             <h2 id="lab-relationships-title" tabindex="-1">Reviewed model releases by lab</h2>
-            <label class="lab-sort">Sort by
-              <select id="lab-release-order">
+            <p id="lab-relationships-data-note"></p>
+            <details class="lab-counts">
+              <summary>About counts</summary>
+              <p>A zero means no exact developer match. Linked results also include imports from the listed namespaces.</p>
+            </details>
+            <label class="lab-sort"><span>Sort by</span>
+              <select id="lab-release-order" aria-label="Sort by">
                 <option value="most">Most releases</option>
                 <option value="fewest">Fewest releases</option>
                 <option value="name">Lab A–Z</option>
                 <option value="reverse">Lab Z–A</option>
               </select>
             </label>
-            <p><span id="lab-relationships-data-note"></span> A zero means no exact developer match. Linked results also include imports from the listed namespaces.</p>
           </div>
           <div id="lab-relationships-content"></div>
           <details class="deployment-method">

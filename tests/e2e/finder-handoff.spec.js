@@ -99,6 +99,17 @@ test("every goal is listed at once with a count, and the tallest column clears t
   const counts = await page.locator(".finder-goal .element-count").allInnerTexts();
   expect(counts).toHaveLength(23);
   for (const count of counts) expect(Number(count)).toBeGreaterThan(0);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const groups = await page.locator(".finder-group").evaluateAll(items => items.map(item => {
+    const goals = item.querySelector(".finder-goals").getBoundingClientRect();
+    return { top: goals.top, bottom: goals.bottom, total: item.querySelector(".element-family-heading > span").innerText };
+  }));
+  expect(new Set(groups.map(group => group.top)).size).toBe(1);
+  groups.forEach((group, index) => {
+    expect(group.total).toMatch(new RegExp(`^${perGroup[index]} tasks · \\d+ active$`));
+    expect(group.bottom).toBeLessThanOrEqual(800);
+  });
 });
 
 // The records figure is the total the five directions hold, not a floor: "over
@@ -212,6 +223,29 @@ test("a phone match shows its own evidence, opens the record and survives Back w
   await page.setViewportSize({ width: 1280, height: 720 });
   await expect(panel).toHaveCount(3);
   await expect(picks.first()).toBeHidden();
+});
+
+test("the phone shortlist leads with the selected match’s caveat and keeps terms accessible", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/?view=finder&job=coding");
+  const match = page.locator(".finder-result.is-current");
+  const warning = match.locator(".finder-tradeoff");
+  await expect(warning).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const { top, bottom } = await settle(page, ".finder-result.is-current .finder-tradeoff");
+  expect(top).toBeGreaterThan((await page.locator(".finder-pick").last().boundingBox()).y);
+  expect(bottom).toBeLessThanOrEqual((await page.locator("#mobile-nav").boundingBox()).y);
+  expect(bottom).toBeLessThanOrEqual((await match.locator(".finder-description").boundingBox()).y);
+  await expect(match.locator(".source-badge")).toBeHidden();
+  await expect(match.getByRole("heading", { name: await page.locator(".finder-pick").first().locator("strong").textContent() })).toHaveCount(1);
+  const terms = match.locator(".finder-terms summary");
+  if (await terms.count()) {
+    await terms.press("Enter");
+    await expect(match.locator(".finder-terms span").first()).toBeVisible();
+    await expect(page.locator("#record-dialog")).toBeHidden();
+    await terms.press("Space");
+    await expect(match.locator(".finder-terms span").first()).toBeHidden();
+  }
 });
 
 test("Compare all shares only the ranked choices and keeps the previous catalog selection", async ({ page, context }) => {
@@ -508,7 +542,7 @@ test("priority row: choosing a job brings it into view, and choosing a priority 
     // A priority re-ranks the shortlist in place: the page asks for no scroll,
     // and the row stays where the reader sees it. scrollY itself is another
     // matter on a phone. Its status line above the tiles gains a line when the
-    // ranking names a longer priority (the wide layout reserves two), and
+    // ranking names a longer priority (the desktop line fits both), and
     // Chromium's scroll anchoring then moves scrollY by that line to keep the
     // row still, so the row is what is held still there and scrollY at 1440.
     await page.evaluate(() => {

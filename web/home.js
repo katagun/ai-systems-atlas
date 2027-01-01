@@ -520,12 +520,28 @@ window.AtlasHome = (() => {
       // These shortcuts explicitly restore Cards, even after a visit in List.
       const cards = { labs: "lab", robots: "robot" }[entry.id];
       if (cards) links.push(`<li><button type="button" class="tile-category" data-open-stage="${cards}">All ${escapeHTML(entry.name)} as cards →</button></li>`);
-      const categoryList = links.length ? `<ul class="tile-categories" role="list">${links.join("")}</ul>` : "";
+      const listId = `tile-categories-${escapeHTML(entry.id)}`;
+      const categoryList = links.length ? `
+        <button type="button" class="tile-toggle" aria-label="${escapeHTML(entry.name)} categories" aria-controls="${listId}" aria-expanded="${entry.id === "systems"}"></button>
+        <ul id="${listId}" class="tile-categories" role="list">${links.join("")}</ul>` : "";
       return `<article class="tile" data-tile="${escapeHTML(entry.id)}">
         <button type="button" class="tile-open" data-open-collection="${escapeHTML(entry.id)}">${entry.emblem}<span class="tile-name">${escapeHTML(entry.name)}</span><span class="tile-count"><strong>${count.toLocaleString("en-US")}</strong>${note ? `<small>${escapeHTML(note)}</small>` : ""}</span></button>
         ${categoryList}${marks}
       </article>`;
     }).join("");
+    syncRecentMarks();
+  }
+  // Recent records can share an initial or a lab's logo. Keep their order
+  // while showing each distinct mark once, including before the SVGs arrive.
+  function syncRecentMarks() {
+    for (const strip of $$(".tile-marks")) {
+      const seen = new Set();
+      for (const icon of strip.children) {
+        const key = icon.innerHTML;
+        icon.hidden = seen.has(key);
+        seen.add(key);
+      }
+    }
   }
   function paintHomeMarks(marks) {
     for (const role of api.summary.groups.flatMap(group => group.roles)) {
@@ -543,6 +559,7 @@ window.AtlasHome = (() => {
       el.classList.remove("card-monogram");
       el.innerHTML = `<svg viewBox="0 0 24 24">${body}</svg>`;
     }
+    syncRecentMarks();
   }
   function ensureHome() {
     if (api.ready) return api.ready;
@@ -602,6 +619,13 @@ window.AtlasHome = (() => {
     const button = event.currentTarget;
     const show = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(show));
+  });
+  $("#collection-tiles").addEventListener("click", event => {
+    const button = event.target.closest(".tile-toggle");
+    if (!button) return;
+    const expand = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(expand));
+    if (expand) button.closest(".tile").scrollIntoView({ block: "nearest", behavior: "instant" });
   });
   bindMobileKeyboard();
   initDocsMenu();

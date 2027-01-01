@@ -4,6 +4,53 @@ const factor = (table, name) => table.getByRole("row").filter({
   has: table.page().getByRole("rowheader", { name, exact: true }),
 });
 
+for (const count of [3, 4]) {
+  test(`phone comparison aligns ${count} choices and shares repeated answers without losing cells`, async ({ page }) => {
+    const choices = ["claude-code", "warp", "cline", "aider"].slice(0, count);
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/?compare=system:" + choices.join(","));
+    const dialog = page.getByRole("dialog", { name: `Compare ${count} choices` });
+    const table = dialog.getByRole("table");
+    const scores = factor(table, "Overall score").getByRole("cell");
+    await expect(scores).toHaveCount(count);
+    const url = page.url();
+    const labels = await scores.evaluateAll(cells => cells.map(cell => getComputedStyle(cell, "::before").content));
+    for (const [index, name] of ["Claude Code", "Warp", "Cline", "Aider"].slice(0, count).entries()) {
+      await expect(table.getByRole("columnheader").nth(index + 1)).toHaveAccessibleName(name);
+      expect(labels[index]).toContain(name);
+    }
+    const bars = await scores.locator(".comparison-bar").evaluateAll(items => items.map(item => item.getBoundingClientRect()));
+    expect(bars[0].width).toBeGreaterThan(0);
+    bars.slice(1).forEach((bar, index) => {
+      expect(bar.x).toBe(bars[0].x);
+      expect(bar.width).toBe(bars[0].width);
+      expect(bar.y).toBeGreaterThan(bars[index].bottom);
+    });
+    const shared = factor(table, "Primary role");
+    await expect(shared.getByRole("cell")).toHaveCount(count);
+    expect(await shared.evaluate(row => getComputedStyle(row, "::after").content)).toContain(`All ${count}`);
+    const visibleAnswers = () => shared.getByRole("cell").evaluateAll(cells =>
+      cells.filter(cell => getComputedStyle(cell).clipPath === "none").length);
+    expect(await visibleAnswers()).toBe(1);
+    if (count === 3) {
+      await expect(table.getByRole("row").filter({ hasText: "Task Reliability" })).toBeInViewport({ ratio: 1 });
+    }
+    await dialog.getByRole("radio", { name: "Differences only" }).check();
+    await expect(shared).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(shared).toBeHidden();
+    await dialog.getByRole("radio", { name: "All factors" }).check();
+    expect(await visibleAnswers()).toBe(count);
+    const note = await dialog.locator(".comparison-heading").boundingBox();
+    const filter = await dialog.getByRole("radiogroup").boundingBox();
+    expect(filter.y).toBeLessThan(note.y + note.height);
+    const edges = await table.locator("th small").evaluateAll(weights => weights.map(weight => weight.getBoundingClientRect().right));
+    expect(edges.length).toBeGreaterThan(1);
+    expect(Math.max(...edges) - Math.min(...edges)).toBeLessThan(1);
+    expect(page.url()).toBe(url);
+  });
+}
+
 test("comparison prose reflows when the screen narrows, with scores and selection intact", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/?collection=systems&family=agent_system&compare=system:aider,claude-code");
