@@ -3239,6 +3239,31 @@
       "id": "LicenseRef-Addis-AI-Terms",
       "name": "Addis AI Terms of Use",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-OCRia-1",
+      "name": "OCRia-1 Model and Code License",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-DreamStream-Research",
+      "name": "DreamStream noncommercial research terms",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Datalab-OpenRAIL-M",
+      "name": "Datalab modified OpenRAIL-M",
+      "kind": "restricted"
+    },
+    {
+      "id": "LicenseRef-Boson-AI-Service",
+      "name": "Boson AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Boson-AI-Credits",
+      "name": "Boson AI Service Credit Terms",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

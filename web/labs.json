@@ -19125,6 +19125,1342 @@
       ],
       "display_order": 3420,
       "verified_at": "2026-12-30"
+    },
+    {
+      "id": "lab-boson-ai",
+      "name": "Boson AI",
+      "url": "https://www.boson.ai/",
+      "description": "Boson AI develops the Higgs family of speech, conversation and avatar video models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Boson AI USA Inc. runs the Higgs APIs and Boson Workspace. The company names Santa Clara, California, as headquarters and Toronto as its Canadian headquarters.",
+      "catalog_names": [
+        "Boson AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.boson.ai/overview"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.boson.ai/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/boson-ai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/bosonai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and products",
+          "url": "https://www.boson.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and founders",
+          "url": "https://www.boson.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "API operator and service terms",
+          "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=db0edb21-6d3e-4040-b5b6-d1e6ae87fe6a",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Service credit issuer",
+          "url": "https://www.boson.ai/service-credit-terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://docs.boson.ai/overview",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Releases",
+          "url": "https://www.boson.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Software projects",
+          "url": "https://github.com/boson-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Published checkpoints",
+          "url": "https://huggingface.co/bosonai",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3430,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-browser-use",
+      "name": "Browser Use",
+      "url": "https://browser-use.com/",
+      "description": "Browser Use builds software that lets agents read web pages and act on them in a browser. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Browser Use Inc. identifies the United States as its headquarters. Its engineering team publishes the Browser Use library and runs the cloud browser service.",
+      "catalog_names": [],
+      "systems": [
+        "browser-use"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/browser-use"
+        },
+        {
+          "kind": "news",
+          "url": "https://browser-use.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://browser-use.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and headquarters",
+          "url": "https://browser-use.com/legal/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering team",
+          "url": "https://github.com/browser-use",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Browser Use library",
+          "url": "https://github.com/browser-use/browser-use",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering blog",
+          "url": "https://browser-use.com/blog",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3440,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-crewai",
+      "name": "CrewAI",
+      "url": "https://www.crewai.com/",
+      "description": "CrewAI builds a Python framework for coordinating agents and a platform for running their workflows. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "The US engineering organization publishes Crews and Flows together in the CrewAI repository. The same team develops the platform for deploying those workflows.",
+      "catalog_names": [],
+      "systems": [
+        "crewai"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/crewAIInc"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.crewai.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company and framework",
+          "url": "https://www.crewai.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "US engineering organization",
+          "url": "https://github.com/crewAIInc",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Framework repository",
+          "url": "https://github.com/crewAIInc/crewAI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Platform terms",
+          "url": "https://www.crewai.com/terms-of-use",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company publications",
+          "url": "https://www.crewai.com/blog",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3450,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-datalab",
+      "name": "Datalab",
+      "url": "https://www.datalab.to/",
+      "description": "Datalab develops models that read text, reconstruct tables and recover the layout of scanned documents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Endless Labs, Inc. operates as Datalab. The company lists the United States on its GitHub profile and publishes the Indra and Surya models alongside its managed document service.",
+      "catalog_names": [
+        "Datalab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/datalab-to"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/datalab-to"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.datalab.to/platform/changelog"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.datalab.to/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Products and model families",
+          "url": "https://www.datalab.to/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Operating company",
+          "url": "https://www.datalab.to/terms/terms-of-use",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "US organization and repositories",
+          "url": "https://github.com/datalab-to",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/datalab-to",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Document processing changelog",
+          "url": "https://docs.datalab.to/platform/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Launches",
+          "url": "https://www.datalab.to/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team and engineering roles",
+          "url": "https://www.datalab.to/careers",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3460,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-essential-ai",
+      "name": "Essential AI",
+      "url": "https://www.essential.ai/",
+      "description": "Essential AI trains the Rnj language models for programming, mathematics and science. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Essential AI Labs lists San Francisco as its location. Its research team publishes base and instruction-tuned checkpoints together under EssentialAI.",
+      "catalog_names": [
+        "Essential AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/EssentialAI"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.essential.ai/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab",
+          "url": "https://www.essential.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Mission and location",
+          "url": "https://www.essential.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research",
+          "url": "https://www.essential.ai/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research team releases",
+          "url": "https://huggingface.co/EssentialAI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Rnj development",
+          "url": "https://www.essential.ai/research/rnj-1",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3470,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-gyrus-ai",
+      "name": "Gyrus AI",
+      "url": "https://gyrus.ai/",
+      "description": "Gyrus AI develops video search and analysis tools and trains speech recognizers for Tamil recordings. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Gyrus AI lists its headquarters in Saratoga, California, and its research and engineering team in Bangalore, India. The GyrusAI account publishes its Tamil adaptations of Whisper.",
+      "catalog_names": [
+        "Gyrus AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/GyrusAI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/gyrusai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Video and media products",
+          "url": "https://gyrus.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and leadership",
+          "url": "https://gyrus.ai/about_us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters and engineering team",
+          "url": "https://gyrus.ai/contact_us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "US contact address",
+          "url": "https://gyrus.ai/privacy/privacy.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Tamil speech recognition releases",
+          "url": "https://huggingface.co/GyrusAI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/gyrusai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model guide",
+          "url": "https://github.com/gyrusai/gyrus-tamil-asr",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3480,
+      "verified_at": "2027-01-01",
+      "research_locations": [
+        "in"
+      ]
+    },
+    {
+      "id": "lab-koel-labs",
+      "name": "Koel Labs",
+      "url": "https://koellabs.com/",
+      "description": "Koel Labs builds speech and translation models that run on personal devices and studies how pronunciation varies across English dialects. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Koel Labs LLC develops the models and the Slay Speech pronunciation app. The team describes its base as the San Francisco Bay Area and gives a contact address in Kenmore, Washington.",
+      "catalog_names": [
+        "Koel Labs"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/KoelLabs"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/KoelLabs"
+        },
+        {
+          "kind": "news",
+          "url": "https://koellabs.com/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research and product work",
+          "url": "https://koellabs.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and founders",
+          "url": "https://koellabs.com/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Legal entity and license scope",
+          "url": "https://koellabs.com/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team location and model releases",
+          "url": "https://huggingface.co/KoelLabs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code and licensing",
+          "url": "https://github.com/KoelLabs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://koellabs.com/research",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3490,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-letta",
+      "name": "Letta",
+      "url": "https://www.letta.com/",
+      "description": "Letta studies how agents learn from experience and builds Letta Code to carry memory between tasks. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Letta is a San Francisco research company founded by the creators of MemGPT at UC Berkeley. Letta publishes the coding agent under its own organization.",
+      "catalog_names": [],
+      "systems": [
+        "letta-code"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/letta-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.letta.com/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research lab",
+          "url": "https://www.letta.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/letta-ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team and research",
+          "url": "https://www.letta.com/join-us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://www.letta.com/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering organization",
+          "url": "https://github.com/letta-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Letta Code",
+          "url": "https://github.com/letta-ai/letta-code",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3500,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-llamaindex",
+      "name": "LlamaIndex",
+      "url": "https://www.llamaindex.ai/",
+      "description": "LlamaIndex trains document parsing models and builds software that connects language models to data. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "LlamaIndex, Inc. lists a San Francisco address. It publishes the LlamaIndex framework under run-llama and the OCRia weights under llamaindex.",
+      "catalog_names": [
+        "LlamaIndex"
+      ],
+      "systems": [
+        "llamaindex"
+      ],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/llamaindex"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/run-llama"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://www.llamaindex.ai/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://www.llamaindex.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and US address",
+          "url": "https://www.llamaindex.ai/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile",
+          "url": "https://www.linkedin.com/company/llamaindex/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research and releases",
+          "url": "https://www.llamaindex.ai/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Weights",
+          "url": "https://huggingface.co/llamaindex",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Engineering organization",
+          "url": "https://github.com/run-llama",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Framework",
+          "url": "https://github.com/run-llama/llama_index",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3510,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-minnesota-nlp",
+      "name": "Minnesota NLP",
+      "url": "https://minnesotanlp.github.io/",
+      "description": "Minnesota NLP studies how language models can help people work with scientific and legal information. Its Finch models revise programs using feedback from earlier attempts. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group is part of Computer Science and Engineering at the University of Minnesota, Twin Cities. The department lists its main office in Minneapolis, Minnesota. Minnesota NLP publishes the Finch weights from a project with researchers at several institutions.",
+      "catalog_names": [
+        "Minnesota NLP"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/minnesotanlp"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/minnesotanlp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group",
+          "url": "https://minnesotanlp.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Department main office",
+          "url": "https://cse.umn.edu/cs/contact",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University model releases",
+          "url": "https://huggingface.co/minnesotanlp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University software and US location",
+          "url": "https://github.com/minnesotanlp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Finch collaboration",
+          "url": "https://open-galapagos.github.io/evolution_finetuning/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3520,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Minnesota"
+    },
+    {
+      "id": "lab-nomic-ai",
+      "name": "Nomic AI",
+      "url": "https://www.nomic.ai/",
+      "description": "Nomic AI develops embedding models for searching text and source code and builds tools for engineering and design work. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Nomic, Inc. identifies New York City as its headquarters. The nomic-ai organization publishes the embedding weights that the company documents under the Nomic Embed name.",
+      "catalog_names": [
+        "Nomic AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/nomic-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/nomic-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.nomic.ai/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://www.nomic.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "History and headquarters",
+          "url": "https://www.nomic.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company terms",
+          "url": "https://www.nomic.ai/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research index",
+          "url": "https://www.nomic.ai/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publishers",
+          "url": "https://huggingface.co/nomic-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/nomic-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Embed releases",
+          "url": "https://docs.nomic.ai/atlas/embeddings-and-retrieval/text-embedding",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3530,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-openhands",
+      "name": "OpenHands",
+      "url": "https://openhands.dev/",
+      "description": "OpenHands develops coding agents and a software development kit for building and running them. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "The OpenHands privacy policy names All Hands AI and gives a contact address in Cambridge, Massachusetts. In December 2026 the team announced it would join micro1 as its Open Source Agents team.",
+      "catalog_names": [],
+      "systems": [
+        "openhands",
+        "openhands-software-agent-sdk"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/OpenHands"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.openhands.dev/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Platform",
+          "url": "https://openhands.dev/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team",
+          "url": "https://openhands.dev/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company contact",
+          "url": "https://openhands.dev/privacy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Announcement about micro1",
+          "url": "https://www.openhands.dev/blog/openhands-joins-micro1",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "OpenHands organization",
+          "url": "https://github.com/OpenHands",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Coding platform",
+          "url": "https://github.com/OpenHands/OpenHands",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Agent SDK",
+          "url": "https://github.com/OpenHands/software-agent-sdk",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Team blog",
+          "url": "https://www.openhands.dev/blog",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3540,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-princeton-language-and-intelligence",
+      "name": "Princeton Language and Intelligence",
+      "url": "https://github.com/princeton-pli",
+      "description": "Princeton Language and Intelligence studies large AI models and builds tools for formal mathematics. Its Goedel-Prover-V3 writes proofs in Lean 4. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Princeton University launched the initiative on campus. Its GitHub profile lists the United States and directs readers to Princeton NLP for some earlier projects. The proof project links the PrincetonPLI weights and identifies the FP8 export alongside the original.",
+      "catalog_names": [
+        "Princeton Language and Intelligence"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/princeton-pli"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and location",
+          "url": "https://github.com/princeton-pli",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University initiative",
+          "url": "https://www.cs.princeton.edu/news/beyond-chatgpt-princeton-language-and-intelligence-initiative-pushes-boundaries-large-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Goedel-Prover-V3 code and checkpoints",
+          "url": "https://github.com/princeton-pli/Goedel-Prover-V3",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Published proof model",
+          "url": "https://huggingface.co/PrincetonPLI/Goedel-Prover-V3",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3550,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Princeton University"
+    },
+    {
+      "id": "lab-together-ai",
+      "name": "Together AI",
+      "url": "https://www.together.ai/",
+      "description": "Together AI develops models for reasoning with tools and runs a platform for training and serving models. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Together Computer, Inc. operates Together AI in San Francisco. Its researchers worked with university and industry collaborators on HybridAgent. The togethercomputer organization publishes the checkpoints and inference code.",
+      "catalog_names": [
+        "Together AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/togethercomputer"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/togethercomputer"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.together.ai/research"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Platform",
+          "url": "https://www.together.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://www.together.ai/about-us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Operator and notice address",
+          "url": "https://www.together.ai/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company headquarters",
+          "url": "https://www.linkedin.com/company/togethercomputer/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research",
+          "url": "https://www.together.ai/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model organization",
+          "url": "https://huggingface.co/togethercomputer",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code organization",
+          "url": "https://github.com/togethercomputer",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "HybridAgent authors and releases",
+          "url": "https://github.com/togethercomputer/HybridAgent",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Inference platform",
+          "url": "https://docs.together.ai/docs/introduction",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3560,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-ucla-vail",
+      "name": "UCLA Vision and Autonomy Intelligence Lab",
+      "url": "https://vail.cs.ucla.edu/",
+      "description": "UCLA’s Vision and Autonomy Intelligence Lab builds models for navigation and for simulating the scenes that autonomous systems encounter. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "UCLA Computer Science lists VAIL under Bolei Zhou. The group publishes code as VAIL-UCLA and checkpoints as UCLA-VAIL. Toyota Research Institute collaborated on DreamStream.",
+      "catalog_names": [
+        "UCLA Vision and Autonomy Intelligence Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UCLA-VAIL"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/VAIL-UCLA"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and projects",
+          "url": "https://vail.cs.ucla.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "UCLA Computer Science research groups",
+          "url": "https://www.cs.ucla.edu/research-labs/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "DreamStream authors and affiliations",
+          "url": "https://vail.cs.ucla.edu/DreamStream/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "VAIL code organization and US location",
+          "url": "https://github.com/VAIL-UCLA",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Checkpoint publisher",
+          "url": "https://huggingface.co/UCLA-VAIL",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Official checkpoint link",
+          "url": "https://github.com/VAIL-UCLA/DreamStream",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3570,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of California, Los Angeles"
+    },
+    {
+      "id": "lab-ucsb-surfi",
+      "name": "UCSB SURFI Lab",
+      "url": "https://henrygwb.github.io/lab.htm",
+      "description": "UC Santa Barbara’s SURFI Lab trains language models for software tasks and studies how agents recover from mistakes. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Wenbo Guo leads SURFI in the Department of Computer Science at UC Santa Barbara. The lab uses UCSB-SURFI for model releases and ucsb-mlsec for code, including the TermiGen environments.",
+      "catalog_names": [
+        "UCSB SURFI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UCSB-SURFI"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/ucsb-mlsec"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "SURFI research group",
+          "url": "https://henrygwb.github.io/lab.htm",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research areas and Santa Barbara office",
+          "url": "https://henrygwb.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University department and affiliation",
+          "url": "https://www.cs.ucsb.edu/people/faculty/wenbo-guo",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab code organization and US location",
+          "url": "https://github.com/ucsb-mlsec",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Publisher model catalog",
+          "url": "https://huggingface.co/UCSB-SURFI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "TermiGen release and model link",
+          "url": "https://github.com/ucsb-mlsec/terminal-bench-env",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3580,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of California, Santa Barbara"
+    },
+    {
+      "id": "lab-ucsc-vlaa",
+      "name": "UCSC VLAA Lab",
+      "url": "https://ucsc-vlaa.github.io/",
+      "description": "The Vision, Learning and Assured Autonomy Lab at UC Santa Cruz studies how models learn visual representations and how those representations hold up when the data changes. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Cihang Xie and Yuyin Zhou lead VLAA in computer science and engineering at UC Santa Cruz. The lab publishes OpenEmbed and ALPS under UCSC-VLAA with collaborators at other universities.",
+      "catalog_names": [
+        "UCSC VLAA Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/UCSC-VLAA"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/UCSC-VLAA"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research areas and publishing channels",
+          "url": "https://ucsc-vlaa.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "VLAA faculty and UC Santa Cruz affiliation",
+          "url": "https://cihangxie.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Campus and department",
+          "url": "https://campusdirectory.ucsc.edu/cd_detail?uid=cixie",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "OpenEmbed team and model releases",
+          "url": "https://ucsc-vlaa.github.io/OpenEmbed/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "UCSC-VLAA weights",
+          "url": "https://huggingface.co/UCSC-VLAA",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab code organization",
+          "url": "https://github.com/UCSC-VLAA",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3590,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of California, Santa Cruz"
+    },
+    {
+      "id": "lab-uw-math-ai",
+      "name": "UW Math AI Lab",
+      "url": "https://ai.math.uw.edu/",
+      "description": "The University of Washington Math AI Lab studies ways to search mathematical literature and express mathematical statements in formal languages. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of Washington names Jarod Alper and Vasily Ilin as the founders of this interdisciplinary institute. The lab publishes models and code under uw-math-ai.",
+      "catalog_names": [
+        "UW Math AI Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/uw-math-ai"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/uw-math-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University lab and publishing links",
+          "url": "https://ai.math.uw.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab organization, US location and model publisher",
+          "url": "https://github.com/uw-math-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University mathematics department in Seattle",
+          "url": "https://math.washington.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "MathLeap releases",
+          "url": "https://huggingface.co/uw-math-ai",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3600,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Washington"
+    },
+    {
+      "id": "lab-chicago-booth",
+      "name": "University of Chicago Booth School of Business",
+      "url": "https://www.chicagobooth.edu/faculty/academic-areas/applied-ai",
+      "description": "Chicago Booth researchers build decision models for software tasks. SWE-Decision predicts which classifier should handle a question or whether a program meets a test description. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of Chicago’s business school publishes its decision models as UChicago Booth. It identifies the Harper Center in Chicago’s Hyde Park as its global headquarters and lists additional campuses in London and Hong Kong.",
+      "catalog_names": [
+        "University of Chicago Booth School of Business"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/uchicagobooth"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Applied AI research",
+          "url": "https://www.chicagobooth.edu/faculty/academic-areas/applied-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Global headquarters",
+          "url": "https://www.chicagobooth.edu/why-booth/global-footprint/north-america/harper-center",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Campus directory",
+          "url": "https://www.chicagobooth.edu/contact",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Researcher affiliation",
+          "url": "https://www.chicagobooth.edu/faculty/directory/e/kawin-ethayarajh",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/uchicagobooth",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "SWE-Decision tasks",
+          "url": "https://huggingface.co/datasets/uchicagobooth/SWE-Decision",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3610,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Chicago"
+    },
+    {
+      "id": "lab-yale-cultural-heritage",
+      "name": "Yale Cultural Heritage",
+      "url": "https://github.com/yale-ch",
+      "description": "Yale Cultural Heritage develops models that read historical handwriting, clean manuscript scans and classify records in Yale’s collections. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The group works across Yale University’s libraries, archives and museums. Its GitHub profile places it in the United States, and the university gives its address in New Haven, Connecticut. The project publishes weights through Yale Cultural Heritage and code through yale-ch.",
+      "catalog_names": [
+        "Yale Cultural Heritage"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/yale-cultural-heritage"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/yale-ch"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Group and US location",
+          "url": "https://github.com/yale-ch",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Archival transcription project",
+          "url": "https://ai.yale.edu/use-case-catalogue-research-handwritten-archival-transcription",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University collections",
+          "url": "https://www.yale.edu/collections",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University address",
+          "url": "https://www.yale.edu/contact-us",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Published models",
+          "url": "https://huggingface.co/yale-cultural-heritage",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Record classification toolkit",
+          "url": "https://github.com/yale-ch/system1-finetune-bench",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3620,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Yale University"
     }
   ],
   "updated_at": "2026-12-28"

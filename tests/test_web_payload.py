@@ -359,12 +359,13 @@ class WebPayloadTests(unittest.TestCase):
     def test_search_index_covers_every_record(self) -> None:
         for collection, name, key, _ in COLLECTIONS:
             index = json.loads(self.payloads[f"app/search/{collection}.json"])
-            if collection == "models":
+            if collection in build_web_payload.SEARCH_ORDER:
                 cards = self.boot_payload(collection)
-                self.assertEqual(cards["model_order"], index["model_order"])
+                order = build_web_payload.SEARCH_ORDER[collection]
+                self.assertEqual(cards[order], index[order])
                 index = dict(
                     zip(
-                        (row["id"] for row in cards["models"]),
+                        (row["id"] for row in cards[collection]),
                         index["runs"],
                         strict=True,
                     )
@@ -564,7 +565,7 @@ class WebPayloadTests(unittest.TestCase):
                 for row in cards["models"]:
                     if row["id"] in deferred:
                         row["description"] = deferred[row["id"]]
-            inputs.append([kind, cards[collection], index, cards.get("model_order")])
+            inputs.append([kind, collection, cards, index])
             for record in records:
                 expected[f"{kind}:{record['id']}"] = " ".join(
                     build_web_payload.searchable_text(record.get(field))
@@ -575,9 +576,9 @@ class WebPayloadTests(unittest.TestCase):
         const {decodeSearchIndex, searchFields} = require("./web/app-core.js");
         const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
         const text = {};
-        for (const [kind, rows, payload, model_order] of data) {
-          const index = decodeSearchIndex(payload, {models: rows, model_order});
-          for (const row of rows) text[kind + ":" + row.id] = searchFields(kind, row, {index}).text;
+        for (const [kind, collection, cards, payload] of data) {
+          const index = decodeSearchIndex(payload, cards);
+          for (const row of cards[collection]) text[kind + ":" + row.id] = searchFields(kind, row, {index}).text;
         }
         process.stdout.write(JSON.stringify(text));
         """
