@@ -1119,6 +1119,16 @@
       const fields = Array.isArray(entry) && Number.isInteger(entry[0]) && layouts[entry[0]];
       if (!fields || entry.length !== fields.length + 1) throw new Error("Invalid model row");
       const record = unpackModelRow(fields, entry, tables);
+      if (Object.hasOwn(record, "source_prefix")) {
+        const prefix = record.source_prefix;
+        if (Object.hasOwn(record, "id") || Object.hasOwn(record, "source_id")
+            || typeof prefix !== "string" || !/^[a-z0-9-]+$/.test(prefix)
+            || typeof record.name !== "string" || !/^\p{ASCII}+$/u.test(record.name)) {
+          throw new Error("Invalid model source prefix");
+        }
+        record.source_id = prefix + "/" + record.name.toLowerCase().replaceAll(" ", "-");
+        delete record.source_prefix;
+      }
       if (Object.hasOwn(record, "id_prefix")) {
         const prefix = record.id_prefix;
         if (Object.hasOwn(record, "id") || record.source_id !== null

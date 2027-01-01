@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 1620
+model_releases: 1656
 models_dev_source_records: 1192
 model_candidates: 314
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 365 covering 1549 releases
+labs: 383 covering 1585 releases
 robots: 17
 ```
 
@@ -125,6 +125,8 @@ Accelerator coverage now spans CPU, CUDA, ROCm, Metal, Vulkan, SYCL, NPU, and Di
 The Agent packs collection under [ADR 032](adr/032-agent-packs-are-unscored-records-of-what-a-host-installs.md) opens with four records: claude-code-tresor as a process kit, agent-toolkit and Build with Claude as marketplaces, and Second Brain Starter as a vault bundle. Second Brain LLM Wiki and TypeSafe Agent Skills have since joined as skills bundles, making six at that point. Two of the six repositories reviewed for the collection failed its boundary test 4 from their trees and were held for a scored review under [ADR 031](adr/031-skill-packs-earn-records-by-owned-state-or-enforced-work.md); both reviews are now done. Superpowers is published as a scored coding-agent workflow on `skills/brainstorming/scripts/server.cjs`, the companion HTTP and WebSocket server its brainstorming skill starts, which serves screens, opens the user's browser, and collects the reader's selections. obsidian-claude-pkm is excluded: its four installed shell scripts commit, print, and count, no shipped script returns a blocking result, and its `permissions.deny` list is host configuration rather than a deny path in shipped code. `NVIDIA/skills` and `AI-Research-SKILLs` stay excluded as mirrors, and `knowledge-garden` stays excluded as a personal snapshot. A fifth record, Second Brain LLM Wiki, came from the 2026-09-17 exclusion re-review rather than from the queue: it had been excluded under ADR 031 two days before this collection existed, and its tree — four skill documents, six reference documents, and one idempotent scaffolding script — passes all four boundary tests as a skills bundle. Coverage here is opened, not surveyed; the class is admitted from the queue on the same significance judgement as any other. Scored systems that install as packs carry the `host_pack` deployment mode and are listed in the Packs scope beside the collection; nine records carry it as of 2026-09-18.
 
 ### Labs
+
+[River AI](https://river.ai/river-1-base) published a base model for text and code completion alongside a [decision model](https://huggingface.co/riverai-org/river-decider-v0) that answers with a single token. [Hindsight AI](https://hindsight.ai/models) builds separate models for retrieving memories, reranking them and answering questions about them. Its [date parser](https://huggingface.co/hindsight-ai/hs-date-1) turns phrases such as “last week” into instructions for a calendar calculation. The US review also covers nine university groups, including [MIT’s Laboratory for Atomistic and Molecular Mechanics](https://huggingface.co/haiqian-mit/Prospector-4B-reasoner).
 
 The January 1 US review adds 14 organizations and 37 models. [DatologyAI](https://www.datologyai.com/blog/luxical-two) publishes a document encoder and a separate programming language classifier. [Hume AI](https://www.hume.ai/blog/hume-audio-decisions-v1-1) scores choices about sounds. [Martian](https://docs.withmartian.com/) and [DeepInfra](https://deepinfra.com/docs) qualify through the inference services they operate.
 

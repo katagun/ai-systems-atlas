@@ -474,8 +474,12 @@ def search_index(collection: str, records: list[dict]) -> dict:
         for width in (1, 2, 3)
         for chars in product(ascii_uppercase, repeat=width)
     )
-    min_count = 3 if collection in {"models", "systems"} else 4
-    words = (word for word, count in counts.most_common() if count >= min_count)
+    min_count = 2 if collection in {"models", "systems"} else 4
+    words = [word for word, count in counts.most_common() if count >= min_count]
+    # Keep the shortest codes for the most frequent words. Longer codes
+    # only replace words they shorten. Group their shared prefixes for gzip.
+    short_codes = len(ascii_uppercase) + len(ascii_uppercase) ** 2
+    words[short_codes:] = sorted(w for w in words[short_codes:] if len(w) > 3)
     encode = dict(zip(words, codes, strict=False))
 
     def pack(text: str) -> str:
@@ -555,6 +559,19 @@ def _model_id_prefix(row: dict) -> str | None:
     return None
 
 
+def _model_source_prefix(row: dict) -> str | None:
+    """Only drop a source suffix we can restore verbatim, punctuation included."""
+    name = row.get("name")
+    if not name or not name.isascii():
+        return None
+    provider, _, suffix = row["source_id"].partition("/")
+    if re.fullmatch(r"[a-z0-9-]+", provider) and suffix == name.lower().replace(
+        " ", "-"
+    ):
+        return provider
+    return None
+
+
 def pack_model_payload(payload: dict) -> dict:
     """Share field lists and repeated card values without changing row order.
 
@@ -590,6 +607,12 @@ def pack_model_payload(payload: dict) -> dict:
         for key, value in row.items():
             if key == "source_metadata" and value:
                 card.update({f"source_metadata.{k}": v for k, v in value.items()})
+            elif (
+                key == "source_id"
+                and derive_id
+                and (prefix := _model_source_prefix(row))
+            ):
+                card["source_prefix"] = prefix
             elif key == "id" and (prefix := _model_id_prefix(row)):
                 card["id_prefix"] = prefix
             elif key != "id" or not derive_id:
