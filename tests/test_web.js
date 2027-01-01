@@ -2019,6 +2019,21 @@ test("model boot accepts cached object payloads and rejects damaged packed rows"
   assert.throws(() => unpack([0, "X", null]), /Invalid model source ID/);
 });
 
+test("source IDs can reuse ASCII names without losing punctuation", () => {
+  const decode = (fields, row) => decodeModelPayload({ model_fields: [fields], models: [[0, ...row]] });
+  const fields = ["source_prefix", "name"];
+  const row = ["ai-lab", "Tiny 2.1"];
+  assert.deepEqual(decode(fields, row).models, [
+    { source_id: "ai-lab/tiny-2.1", name: "Tiny 2.1", id: "model-ai-lab-tiny-2-1" },
+  ]);
+  for (const bad of [["", "A"], ["a/b", "X"], [2, "X"], ["lab", ""], ["lab", "é"], ["lab", null]]) {
+    assert.throws(() => decode(fields, bad), /Invalid model source prefix/);
+  }
+  for (const key of ["source_id", "id", "id_prefix"]) {
+    assert.throws(() => decode([...fields, key], [...row, "model-x"]), /Invalid model .*prefix/);
+  }
+});
+
 test("standalone model IDs require an unambiguous prefix and name", () => {
   const decode = (fields, row) => decodeModelPayload({ model_fields: [fields], models: [[0, ...row]] });
   const fields = ["source_id", "name", "id_prefix"];

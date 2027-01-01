@@ -21414,6 +21414,1267 @@
       ],
       "display_order": 3760,
       "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-cmu-mlsp",
+      "name": "CMU Machine Learning for Signal Processing Group",
+      "url": "https://cmu-mlsp.github.io/",
+      "description": "The Machine Learning for Signal Processing Group at Carnegie Mellon studies speech and other audio signals and trains models for comparing speakers. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The Language Technologies Institute at Carnegie Mellon University hosts the group. Its US GitHub profile links directly to the cmu-mlsp model publisher, which distributes the Curry speaker embedding network.",
+      "catalog_names": [
+        "CMU Machine Learning for Signal Processing Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/cmu-mlsp"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/cmu-mlsp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group and institute",
+          "url": "https://cmu-mlsp.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Group location and model account",
+          "url": "https://github.com/cmu-mlsp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/cmu-mlsp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Curry release and authors",
+          "url": "https://huggingface.co/cmu-mlsp/Curry",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3770,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Carnegie Mellon University"
+    },
+    {
+      "id": "lab-continue",
+      "name": "Continue",
+      "url": "https://www.continue.dev/",
+      "description": "Continue built an AI coding assistant and released Instinct to predict the next edit in a codebase. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Continue Dev, Inc. lists San Francisco as its notice address. Its continuedev accounts publish the assistant and Instinct. Continue now reports that Cursor acquired it.",
+      "catalog_names": [
+        "Continue"
+      ],
+      "systems": [
+        "continue"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/continuedev"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/continuedev"
+        },
+        {
+          "kind": "news",
+          "url": "https://blog.continue.dev/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Acquisition notice",
+          "url": "https://www.continue.dev/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Terms and US address",
+          "url": "https://continue.dev/terms-conditions/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile",
+          "url": "https://www.linkedin.com/company/continuedev/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/continuedev",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Continue assistant",
+          "url": "https://github.com/continuedev/continue",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/continuedev",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Developer blog",
+          "url": "https://blog.continue.dev/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Instinct launch",
+          "url": "https://blog.continue.dev/instinct/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3780,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Cursor"
+    },
+    {
+      "id": "lab-decart",
+      "name": "Decart",
+      "url": "https://decart.ai/",
+      "description": "Decart develops models for live video editing and interactive driving simulation. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Decart lists San Francisco as headquarters. The research team also works in Tel Aviv and New York. Decart.ai Inc. operates the model API.",
+      "catalog_names": [
+        "Decart"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://decart.ai/blog"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.platform.decart.ai/getting-started/models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.platform.decart.ai/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research team locations",
+          "url": "https://decart.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile and headquarters",
+          "url": "https://www.linkedin.com/company/decart-ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "API provider",
+          "url": "https://docs.platform.decart.ai/resources/api-terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research announcements",
+          "url": "https://decart.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Current model catalog",
+          "url": "https://docs.platform.decart.ai/getting-started/models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Platform releases",
+          "url": "https://docs.platform.decart.ai/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://decart.ai/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3790,
+      "verified_at": "2027-01-01",
+      "research_locations": [
+        "il"
+      ]
+    },
+    {
+      "id": "lab-georgia-tech-eic",
+      "name": "Georgia Tech Efficient and Intelligent Computing Lab",
+      "url": "https://eiclab.scs.gatech.edu/",
+      "description": "Georgia Tech’s EIC Lab studies how to reduce computation and energy use in machine learning, from language model decoding to hardware design. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The School of Computer Science at Georgia Tech lists the Efficient and Intelligent Computing Lab. Its US group account links the lab site and directs readers from the TriAD project to weights under GaTech-EIC.",
+      "catalog_names": [
+        "Georgia Tech Efficient and Intelligent Computing Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/GATECH-EIC"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/GaTech-EIC"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab research",
+          "url": "https://eiclab.scs.gatech.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "School directory",
+          "url": "https://www.scs.gatech.edu/groups-labs",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Group name and country",
+          "url": "https://github.com/GATECH-EIC",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "TriAD project and weights",
+          "url": "https://github.com/GATECH-EIC/TriAD",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/GaTech-EIC",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3800,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Georgia Institute of Technology"
+    },
+    {
+      "id": "lab-haslam-ai-for-business",
+      "name": "Haslam AI for Business",
+      "url": "https://ai-for-business.sites.utk.edu/about-us/",
+      "description": "Haslam AI for Business studies how companies use AI and develops classifiers for tracking AI technologies in patent documents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The research team belongs to the University of Tennessee, Knoxville. The AI-For-Business-UTK account identifies Haslam as its publisher and the release credits the lab for the classifiers built on Google’s BERT for Patents.",
+      "catalog_names": [
+        "Haslam AI for Business"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/AI-For-Business-UTK"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Team and Knoxville address",
+          "url": "https://ai-for-business.sites.utk.edu/about-us/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "University campus",
+          "url": "https://www.utk.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Haslam model publisher",
+          "url": "https://huggingface.co/AI-For-Business-UTK",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Classifier authorship and distribution",
+          "url": "https://huggingface.co/AI-For-Business-UTK/aipd",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3810,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Tennessee, Knoxville"
+    },
+    {
+      "id": "lab-hindsight-ai",
+      "name": "Hindsight AI",
+      "url": "https://hindsight.ai/",
+      "description": "Hindsight AI builds the Hindsight memory system and trains small models to interpret and retrieve stored information. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Vectorize AI, Inc. trades as Hindsight AI and gives a notice address in Dover, Delaware. Its rebrand moved the Hindsight project to hindsightai on GitHub. The team publishes weights as hindsight-ai.",
+      "catalog_names": [
+        "Hindsight AI"
+      ],
+      "systems": [
+        "hindsight"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/hindsightai"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/hindsight-ai"
+        },
+        {
+          "kind": "news",
+          "url": "https://hindsight.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://hindsight.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "About Hindsight",
+          "url": "https://hindsight.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Terms and notice address",
+          "url": "https://hindsight.ai/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Vectorize name change",
+          "url": "https://hindsight.ai/blog/vectorize-is-now-hindsight-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/hindsightai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Hindsight system",
+          "url": "https://github.com/hindsightai/hindsight",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Former repository",
+          "url": "https://github.com/vectorize-io/hindsight",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/hindsight-ai",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Inference and downloads",
+          "url": "https://hindsight.ai/models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company blog",
+          "url": "https://hindsight.ai/blog",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3820,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-mit-lamm",
+      "name": "MIT Laboratory for Atomistic and Molecular Mechanics",
+      "url": "https://lamm.mit.edu/",
+      "description": "MIT’s Laboratory for Atomistic and Molecular Mechanics studies materials across scales and builds models that search scientific knowledge graphs. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The laboratory at the Massachusetts Institute of Technology identifies Cambridge, Massachusetts, on its project account. It publishes Prospector as lamm-mit and directs readers to contributor Haiqian Yang’s account for the reasoning model.",
+      "catalog_names": [
+        "MIT Laboratory for Atomistic and Molecular Mechanics"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/lamm-mit"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Laboratory at MIT",
+          "url": "https://lamm.mit.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Laboratory account and location",
+          "url": "https://github.com/lamm-mit",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Prospector releases and contributor link",
+          "url": "https://github.com/lamm-mit/Prospector",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab model publisher",
+          "url": "https://huggingface.co/lamm-mit",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Reasoning model and authors",
+          "url": "https://huggingface.co/haiqian-mit/Prospector-4B-reasoner",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3830,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Massachusetts Institute of Technology"
+    },
+    {
+      "id": "lab-osu-nlp-group",
+      "name": "OSU NLP Group",
+      "url": "https://github.com/OSU-NLP-Group",
+      "description": "Ohio State’s natural language processing group studies how language models learn and publishes text generators that reuse layers during inference. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Yu Su identifies the group he co-directs at The Ohio State University. The group lists the United States on GitHub and publishes the ARLoop collaboration with Saarland University under osunlp.",
+      "catalog_names": [
+        "OSU NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/OSU-NLP-Group"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/osunlp"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Group and country",
+          "url": "https://github.com/OSU-NLP-Group",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Group co-director and affiliation",
+          "url": "https://ysu1989.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "ARLoop project",
+          "url": "https://github.com/OSU-NLP-Group/ARLoop",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Project authors and releases",
+          "url": "https://arxiv.org/html/2611.05234v1",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/osunlp",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3840,
+      "verified_at": "2027-01-01",
+      "parent_organization": "The Ohio State University"
+    },
+    {
+      "id": "lab-osu-slate",
+      "name": "OSU Speech and Language Technologies Lab",
+      "url": "https://osu-slatelab.github.io/",
+      "description": "Ohio State’s Speech and Language Technologies Lab works on speech recognition, spoken dialogue and the evaluation of translated speech. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The SLaTe lab sits in computer science and engineering at The Ohio State University in Columbus, Ohio. It publishes HydraQE code as OSU-slatelab and the scoring weights under the same name.",
+      "catalog_names": [
+        "OSU Speech and Language Technologies Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/OSU-slatelab"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/osu-slatelab"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research group",
+          "url": "https://osu-slatelab.github.io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab and Columbus location",
+          "url": "https://github.com/OSU-slatelab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Ohio State campus",
+          "url": "https://www.osu.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "HydraQE repository",
+          "url": "https://github.com/OSU-slatelab/HydraQE",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Speech model publisher",
+          "url": "https://huggingface.co/osu-slatelab",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3850,
+      "verified_at": "2027-01-01",
+      "parent_organization": "The Ohio State University"
+    },
+    {
+      "id": "lab-ollama",
+      "name": "Ollama",
+      "url": "https://ollama.com/",
+      "description": "Ollama develops a local model runtime and operates a cloud inference service. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_service",
+      "organization_note": "Ollama Inc. identifies itself as the service provider. The company lists Palo Alto as its headquarters and uses Ollama for both the cloud service and the local runtime.",
+      "catalog_names": [
+        "Ollama"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/ollama"
+        },
+        {
+          "kind": "news",
+          "url": "https://ollama.com/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Ollama",
+          "url": "https://ollama.com/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company and terms",
+          "url": "https://ollama.com/terms",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.linkedin.com/company/ollama/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Code publisher",
+          "url": "https://github.com/ollama",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Local runtime",
+          "url": "https://github.com/ollama/ollama",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company blog",
+          "url": "https://ollama.com/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Cloud service launch",
+          "url": "https://ollama.com/blog/cloud-models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Cloud inference",
+          "url": "https://docs.ollama.com/cloud",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3860,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-river-ai",
+      "name": "River AI",
+      "url": "https://river.ai/",
+      "description": "River AI trains large language models and offers an API for running and adapting them. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "River AI Inc. publishes weights as riverai-org. Its privacy policy identifies US headquarters, operations in Palo Alto and incorporation in Nevada.",
+      "catalog_names": [
+        "River AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/riverai-org"
+        },
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/riverai-org"
+        },
+        {
+          "kind": "news",
+          "url": "https://river.ai/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "River AI",
+          "url": "https://river.ai/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Corporate identity and headquarters",
+          "url": "https://river.ai/privacy-policy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model releases",
+          "url": "https://huggingface.co/riverai-org",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research and engineering",
+          "url": "https://github.com/riverai-org",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company blog",
+          "url": "https://river.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "River-1 Base release",
+          "url": "https://river.ai/river-1-base",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "API models",
+          "url": "https://docs.river.ai/guides/inference-models/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3870,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-smallest-ai",
+      "name": "Smallest AI",
+      "url": "https://smallest.ai/",
+      "description": "Smallest AI develops speech recognition, speech generation and language models for voice applications. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Smallest AI lists San Francisco as its headquarters and identifies Bengaluru as its first office. Its processing agreement names Smallest Inc. in San Francisco and Awaaz Labs Private Limited for customers contracting in India.",
+      "catalog_names": [
+        "Smallest AI"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://smallest.ai/blog"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.smallest.ai/model-cards/compare"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.smallest.ai/changelog/models"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Company history",
+          "url": "https://smallest.ai/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile and headquarters",
+          "url": "https://www.linkedin.com/company/smallest",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Speech service provider",
+          "url": "https://smallest.ai/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Registered office",
+          "url": "https://smallest.ai/privacy-policy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "US and India contracting entities",
+          "url": "https://smallest.ai/data-processing-addendum",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Separate site terms",
+          "url": "https://smallest.ai/terms-and-conditions",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research blog",
+          "url": "https://smallest.ai/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://docs.smallest.ai/model-cards/compare",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model updates",
+          "url": "https://docs.smallest.ai/changelog/models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://smallest.ai/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3880,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-soniox",
+      "name": "Soniox",
+      "url": "https://soniox.com/",
+      "description": "Soniox develops multilingual models for speech recognition, voice synthesis and spoken interaction. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Soniox Inc. lists Foster City, California as its headquarters. It publishes the Soniox speech APIs and their client libraries.",
+      "catalog_names": [
+        "Soniox"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://soniox.com/blog"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/soniox"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.soniox.com/stt/models"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Organization and research",
+          "url": "https://soniox.com/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile and headquarters",
+          "url": "https://www.linkedin.com/company/soniox",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "API operator",
+          "url": "https://soniox.com/policies/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Data controls",
+          "url": "https://docs.soniox.com/security-and-privacy",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Announcements",
+          "url": "https://soniox.com/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Client libraries",
+          "url": "https://github.com/soniox",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Transcription releases",
+          "url": "https://docs.soniox.com/stt/models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Interaction model",
+          "url": "https://docs.soniox.com/omnio/models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://soniox.com/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3890,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-stanford-mimi-group",
+      "name": "Stanford MIMI Group",
+      "url": "https://med.stanford.edu/mimi.html",
+      "description": "Stanford’s Machine Intelligence for Medical Imaging group studies how machine learning can help acquire, reconstruct and interpret medical images. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Akshay Chaudhari leads this Stanford University group in Stanford, California. The group publishes its chest radiograph generators under stanfordmimi.",
+      "catalog_names": [
+        "Stanford MIMI Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/stanfordmimi"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/StanfordMIMI"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Stanford research group",
+          "url": "https://med.stanford.edu/mimi.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab address",
+          "url": "https://med.stanford.edu/mimi/contactus.html",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/stanfordmimi",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research code",
+          "url": "https://github.com/StanfordMIMI",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Chest radiograph project",
+          "url": "https://stanfordmimi.github.io/cxr-concept-scaling/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Generator release",
+          "url": "https://huggingface.co/stanfordmimi/cxr-concept-scaling-generators/resolve/52a852f3b986623a5f42d89b9ff3fdb35aa10eba/README.md",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3900,
+      "verified_at": "2027-01-01",
+      "parent_organization": "Stanford University"
+    },
+    {
+      "id": "lab-tavus",
+      "name": "Tavus",
+      "url": "https://www.tavus.io/",
+      "description": "Tavus builds models that interpret live conversations and render digital faces for video calls. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Tavus Inc. lists San Francisco, California as its headquarters. Its research team publishes the models that run on the Tavus platform.",
+      "catalog_names": [
+        "Tavus"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://www.tavus.io/research"
+        },
+        {
+          "kind": "model_catalog",
+          "url": "https://docs.tavus.io/sections/models"
+        },
+        {
+          "kind": "release_notes",
+          "url": "https://docs.tavus.io/sections/changelog/changelog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Research and models",
+          "url": "https://www.tavus.io/research",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company profile and headquarters",
+          "url": "https://www.linkedin.com/company/tavus-io/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Platform operator",
+          "url": "https://www.tavus.io/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model catalog",
+          "url": "https://docs.tavus.io/sections/models",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Release history",
+          "url": "https://docs.tavus.io/sections/changelog/changelog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Perception configuration",
+          "url": "https://docs.tavus.io/sections/conversational-video-interface/pal/perception",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company site",
+          "url": "https://www.tavus.io/",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3910,
+      "verified_at": "2027-01-01"
+    },
+    {
+      "id": "lab-usc-child-interviewing-lab",
+      "name": "USC Child Interviewing Lab",
+      "url": "https://childinterviewinglab.usc.edu/",
+      "description": "The USC Child Interviewing Lab studies how interviewers phrase questions and builds models to classify those questions. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "Thomas Lyon directs this lab at USC Gould School of Law in Los Angeles, California. He publishes its classifier from a Hugging Face account bearing the lab’s name.",
+      "catalog_names": [
+        "USC Child Interviewing Lab"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "news",
+          "url": "https://childinterviewinglab.usc.edu/research-and-publications/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Lab and director",
+          "url": "https://childinterviewinglab.usc.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Lab contact address",
+          "url": "https://childinterviewinglab.usc.edu/contact/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "USC faculty profile",
+          "url": "https://gould.usc.edu/faculty/profile/thomas-d-lyon/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Question coding research",
+          "url": "https://childinterviewinglab.usc.edu/research-and-publications/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Director’s publishing account",
+          "url": "https://huggingface.co/USCchildinterviewinglab",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Question classifier",
+          "url": "https://huggingface.co/USCchildinterviewinglab/roberta-question-type-classifier-2.0/resolve/769d969f9104ceedc54cc3a0e8e68a7457d80746/README.md",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3920,
+      "verified_at": "2027-01-01",
+      "parent_organization": "USC Gould School of Law"
+    },
+    {
+      "id": "lab-utah-nlp-group",
+      "name": "Utah NLP Group",
+      "url": "https://nlp.cs.utah.edu/",
+      "description": "The Utah NLP Group develops language models and studies how search systems retrieve and rank documents. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "public_research",
+      "headquarters": "us",
+      "admission_basis": "reviewed_release",
+      "organization_note": "The University of Utah group lists its address in Salt Lake City. Its member Zhichao Xu published the Tevatron 3 passage rerankers in the group’s utahnlp collection.",
+      "catalog_names": [
+        "Utah NLP Group"
+      ],
+      "systems": [],
+      "channels": [
+        {
+          "kind": "hugging_face",
+          "url": "https://huggingface.co/utahnlp"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/utahnlp"
+        },
+        {
+          "kind": "news",
+          "url": "https://nlp.cs.utah.edu/publications/"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "University group and address",
+          "url": "https://nlp.cs.utah.edu/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Group members",
+          "url": "https://nlp.cs.utah.edu/people/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Research publications",
+          "url": "https://nlp.cs.utah.edu/publications/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Model publisher",
+          "url": "https://huggingface.co/utahnlp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Group repositories",
+          "url": "https://github.com/utahnlp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Reranker release",
+          "url": "https://huggingface.co/utahnlp/tevatron3-reranker-8b-distill",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3930,
+      "verified_at": "2027-01-01",
+      "parent_organization": "University of Utah"
+    },
+    {
+      "id": "lab-warp",
+      "name": "Warp",
+      "url": "https://www.warp.dev/",
+      "description": "Warp builds a development environment where agents work with code, terminal commands and other developer tools. Reviewed and double-checked by automation under ADR 058. Verify against the cited evidence.",
+      "lab_type": "ai_company",
+      "headquarters": "us",
+      "admission_basis": "reviewed_system",
+      "organization_note": "Denver Technologies, Inc. does business as Warp.dev and lists a New York notice address. The warpdotdev organization publishes the Warp client.",
+      "catalog_names": [],
+      "systems": [
+        "warp"
+      ],
+      "channels": [
+        {
+          "kind": "github",
+          "url": "https://github.com/warpdotdev"
+        },
+        {
+          "kind": "news",
+          "url": "https://www.warp.dev/blog"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "web",
+          "label": "Warp",
+          "url": "https://www.warp.dev/",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company",
+          "url": "https://www.warp.dev/about",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Developer terms",
+          "url": "https://www.warp.dev/legal/terms-of-service",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Headquarters",
+          "url": "https://www.linkedin.com/company/warpdotdev",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "GitHub organization",
+          "url": "https://github.com/warpdotdev",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Warp repository",
+          "url": "https://github.com/warpdotdev/Warp",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Company blog",
+          "url": "https://www.warp.dev/blog",
+          "verified_at": "2027-01-01"
+        },
+        {
+          "kind": "web",
+          "label": "Client release",
+          "url": "https://www.warp.dev/blog/warp-is-now-open-source",
+          "verified_at": "2027-01-01"
+        }
+      ],
+      "display_order": 3940,
+      "verified_at": "2027-01-01"
     }
   ],
   "updated_at": "2026-12-28"

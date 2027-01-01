@@ -3309,6 +3309,71 @@
       "id": "LicenseRef-Luma-Moderation",
       "name": "Luma Content Moderation Policy",
       "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-River-Open-Model",
+      "name": "River Open Model License Agreement",
+      "kind": "restricted"
+    },
+    {
+      "id": "BSD-3-Clause-Clear",
+      "name": "BSD 3-Clause Clear License",
+      "kind": "open_source"
+    },
+    {
+      "id": "LicenseRef-Smallest-AI-MSA",
+      "name": "Smallest AI Master Services Agreement",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Smallest-AI-Site-Terms",
+      "name": "Smallest AI Terms and Conditions",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Smallest-AI-Calling",
+      "name": "Smallest AI TCPA and Telemarketing Compliance Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Smallest-AI-Prohibited-Use",
+      "name": "Smallest AI Prohibited Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Tavus-Acceptable-Use",
+      "name": "Tavus Acceptable Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Decart-Platform-Terms",
+      "name": "Decart Platform Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Decart-Acceptable-Use",
+      "name": "Decart Acceptable Use Policy",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Soniox-Terms",
+      "name": "Soniox Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Smallest-AI-Terms",
+      "name": "Smallest AI Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Tavus-Terms",
+      "name": "Tavus Terms of Service",
+      "kind": "proprietary"
+    },
+    {
+      "id": "LicenseRef-Decart-API-Terms",
+      "name": "Decart API Terms of Service",
+      "kind": "proprietary"
     }
   ],
   "source_models": [

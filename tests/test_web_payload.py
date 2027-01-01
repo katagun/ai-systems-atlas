@@ -80,6 +80,34 @@ class WebPayloadTests(unittest.TestCase):
             self.assertIn("id", layouts[row[0]])
         self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
 
+    def test_imported_models_only_omit_a_reversible_source_suffix(self) -> None:
+        payload = {
+            "models": [
+                {
+                    "id": "model-lab-tiny-2-1",
+                    "source_id": "lab/tiny-2.1",
+                    "name": "Tiny 2.1",
+                },
+                {
+                    "id": "model-lab-tiny-2-1",
+                    "source_id": "lab/tiny-2-1",
+                    "name": "Tiny 2.1",
+                },
+                {"id": "model-lab-r", "source_id": "lab/R", "name": "R"},
+                {"id": "model-alias", "source_id": "lab/x", "name": "X"},
+                # The non-ASCII Kelvin sign lowercases to an ASCII k.
+                {"id": "model-lab-k", "source_id": "lab/k", "name": "\u212a"},
+            ],
+        }
+        packed = build_web_payload.pack_model_payload(copy.deepcopy(payload))
+        first, *explicit = packed["models"]
+        layouts = packed["model_fields"]
+        self.assertIn("source_prefix", layouts[first[0]])
+        self.assertNotIn("source_id", layouts[first[0]])
+        for row in explicit:
+            self.assertIn("source_id", layouts[row[0]])
+        self.assertEqual(payload, decode_model_payload(json.dumps(packed)))
+
     def test_standalone_models_only_omit_an_exact_name_suffix(self) -> None:
         payload = {
             "models": [

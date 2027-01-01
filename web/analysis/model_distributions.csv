@@ -31,6 +31,7 @@ model-agmind-strizh-hy-retriever,downloadable_weights
 model-agmind-strizh-ka-retriever,downloadable_weights
 model-agmind-strizh-kk-retriever,downloadable_weights
 model-agmind-strizh-uz-retriever,downloadable_weights
+model-ai-for-business-utk-aipd,downloadable_weights
 model-ai-tech-ar-tehuelche-nano,downloadable_weights
 model-ai2-dr-tulu2-4b,downloadable_weights
 model-ai2-molmo3-4b,downloadable_weights
@@ -228,6 +229,8 @@ model-anthropic-claude-sonnet-5-6,developer_application
 model-anthropic-claude-sonnet-5-6,third_party_hosting
 model-apodex-apodex-1-1-mini,developer_api
 model-apodex-apodex-1-1-mini,downloadable_weights
+model-arcee-ai-neo-flash-base,downloadable_weights
+model-arcee-ai-neo-lite-base,downloadable_weights
 model-arcee-ai-trinity-large-preview,developer_api
 model-arcee-ai-trinity-large-preview,downloadable_weights
 model-arcee-ai-trinity-large-preview,third_party_hosting
@@ -418,6 +421,7 @@ model-cloudflare-clef-flash,developer_api
 model-cloudflare-clef-flash,downloadable_weights
 model-cmkl-mango1-5-qwen3-5-9b,downloadable_weights
 model-cmkl-mango2-inkling-2-mini,downloadable_weights
+model-cmu-mlsp-curry,downloadable_weights
 model-cncl-penn-state-oracl-gemma-4-31b,downloadable_weights
 model-cncl-penn-state-oracl-gemma-4-31b-full,downloadable_weights
 model-cognition-swe-2-1,developer_application
@@ -479,6 +483,7 @@ model-cohere-tiny-aya-water,downloadable_weights
 model-coil-d-translate-it2-hindi-urdu,downloadable_weights
 model-coil-d-translate-it2-urdu-hindi,downloadable_weights
 model-collabo-tech-lansy-asr-arabic-v1,downloadable_weights
+model-continuedev-instinct,downloadable_weights
 model-csebuetnlp-banglat5,downloadable_weights
 model-cyronius-planb-embed-20l-preview1,downloadable_weights
 model-cyronius-planb-slotrag-preview1,downloadable_weights
@@ -494,6 +499,12 @@ model-datologyai-luxical-two-code-langid,downloadable_weights
 model-ddcnb-iris-asr-0-8b,downloadable_weights
 model-ddcnb-iris-translate-31b,downloadable_weights
 model-ddcnb-iris-translate-turbo-8b,downloadable_weights
+model-decart-lucy-2-6,developer_api
+model-decart-lucy-2-6,developer_application
+model-decart-lucy-vton-3-6,developer_api
+model-decart-lucy-vton-3-6,developer_application
+model-decart-oasis-3-preview,developer_api
+model-decart-oasis-3-preview,developer_application
 model-deepgram-flux-general-en-v1-0,developer_api
 model-deepgram-flux-general-en-v1-5,developer_api
 model-deepgram-flux-general-multi-v1-0,developer_api
@@ -602,6 +613,7 @@ model-g-group-ai-lab-gipformer1-5-68m-rnnt,developer_application
 model-g-group-ai-lab-gipformer1-5-68m-rnnt,downloadable_weights
 model-g-group-ai-lab-gipformer1-5-68m-rnnt-streaming,developer_application
 model-g-group-ai-lab-gipformer1-5-68m-rnnt-streaming,downloadable_weights
+model-gatech-eic-qwen3-8b-triad,downloadable_weights
 model-generalreasoning-relic-y2k-20b-chat,developer_api
 model-generalreasoning-relic-y2k-20b-chat,developer_application
 model-generalreasoning-relic-y2k-20b-chat,downloadable_weights
@@ -700,6 +712,7 @@ model-guaran-ia-haikuaa-qwen3-8b,downloadable_weights
 model-gyrusai-gyrus-tamil-large,downloadable_weights
 model-gyrusai-gyrus-tamil-large-turbo,downloadable_weights
 model-gyrusai-gyrus-tamil-medium,downloadable_weights
+model-haiqian-mit-prospector-4b-reasoner,downloadable_weights
 model-harrypham-koala-solo-52m-en,downloadable_weights
 model-harrypham-kokoro-35m,downloadable_weights
 model-harvadeeplabs-panini-1,downloadable_weights
@@ -729,6 +742,13 @@ model-heygen-heygen-video-1,developer_api
 model-heygen-heygen-video-1,developer_application
 model-heygen-heygen-voice-1,developer_api
 model-heygen-heygen-voice-1,developer_application
+model-hindsight-ai-hs-date-1,downloadable_weights
+model-hindsight-ai-hs-decide-1-flash,developer_api
+model-hindsight-ai-hs-decide-1-flash,downloadable_weights
+model-hindsight-ai-hs-embed-1,developer_api
+model-hindsight-ai-hs-embed-1,downloadable_weights
+model-hindsight-ai-hs-rerank-1,developer_api
+model-hindsight-ai-hs-rerank-1,downloadable_weights
 model-hitz-latxa-3-122b-a10b,developer_application
 model-hitz-latxa-3-122b-a10b,downloadable_weights
 model-hitz-latxa-3-122b-a10b,third_party_hosting
@@ -902,6 +922,7 @@ model-lablup-mir-11b-base-preview,downloadable_weights
 model-lablup-mir-11b-preview,downloadable_weights
 model-laion-acoustic-scene-graph,downloadable_weights
 model-laion-timestamped-audio-captioning,downloadable_weights
+model-lamm-mit-prospector-4b,downloadable_weights
 model-lamop-la-core-web-lg-ner-finetuned,downloadable_weights
 model-lamop-qwen3-8b-medieval-lora,downloadable_weights
 model-lamop-xlm-roberta-medieval-ner,downloadable_weights
@@ -1470,6 +1491,10 @@ model-openformosa-sikadeer-ocr,developer_application
 model-openformosa-sikadeer-ocr,downloadable_weights
 model-openmoss-team-eta-rl-27b,downloadable_weights
 model-openmoss-team-eta0-27b,downloadable_weights
+model-osu-slatelab-hydraqe,downloadable_weights
+model-osunlp-arloop-0-6b,downloadable_weights
+model-osunlp-arloop-1-2b,downloadable_weights
+model-osunlp-prenormloop-0-6b,downloadable_weights
 model-ovh-olala-mini-7a1b,developer_api
 model-ovh-olala-mini-7a1b,downloadable_weights
 model-paddlepaddle-paddleocr-vl,downloadable_weights
@@ -1690,6 +1715,9 @@ model-rikai-translate-rikai-chinese-english-translation-0-5b,downloadable_weight
 model-rime-coda-v2,developer_api
 model-rime-mistv3,developer_api
 model-rime-prism-v1,developer_api
+model-riverai-org-river-1-base,developer_api
+model-riverai-org-river-1-base,downloadable_weights
+model-riverai-org-river-decider-v0,downloadable_weights
 model-robotsmali-soloni-ic-slot-fintech-v0,downloadable_weights
 model-runway-aleph-2,developer_api
 model-runway-aleph-2,developer_application
@@ -1752,8 +1780,15 @@ model-shengshu-vidu-s3-editing,downloadable_weights
 model-shima-ai-tamaki-3b,downloadable_weights
 model-shisa-ai-soku-2-1,developer_api
 model-shisa-ai-soku-2-1,downloadable_weights
+model-smallest-ai-electron-v2,developer_api
+model-smallest-ai-hydra-v1-1,developer_api
+model-smallest-ai-pulse-2,developer_api
 model-snap-stanford-humanlm-opinion,downloadable_weights
 model-soket-ai-eka-1,downloadable_weights
+model-soniox-omnio-v1,developer_api
+model-soniox-stt-async-v6,developer_api
+model-soniox-stt-rt-v6,developer_api
+model-soniox-tts-rt-v2,developer_api
 model-sourceful-riverflow-v2-6-pro,developer_api
 model-sourceful-riverflow-v2-6-pro,developer_application
 model-soynade-research-oolel-speech-bambara-v0,downloadable_weights
@@ -1762,6 +1797,7 @@ model-speakleash-bielik-11b-v3-2-instruct,downloadable_weights
 model-speedaudio-speedasr-v1-65m,downloadable_weights
 model-sprintml-pii-radar,developer_application
 model-sprintml-pii-radar,downloadable_weights
+model-stanfordmimi-cxr-concept-scaling-generators,downloadable_weights
 model-stargateafrica-fluister-1-55b,downloadable_weights
 model-stargateafrica-hleba-1-55b,downloadable_weights
 model-stargateafrica-madiba1-0-8b,downloadable_weights
@@ -1822,6 +1858,9 @@ model-tahrirchi-tahrirchi-bert-base,downloadable_weights
 model-tahrirchi-tahrirchi-bert-small,downloadable_weights
 model-tartunlp-llama-3-1-estllm-70b-instruct-1126,downloadable_weights
 model-tash1209-toolrank-minilm,downloadable_weights
+model-tavus-phoenix-4-5,developer_api
+model-tavus-phoenix-4-5,developer_application
+model-tavus-raven-2,developer_api
 model-tbc-mischief-2,developer_api
 model-tbc-mischief-2,developer_application
 model-tbc-mischief-2,third_party_hosting
@@ -1965,6 +2004,11 @@ model-upstage-solar-open2-250b,downloadable_weights
 model-upstage-solar-pro2,developer_api
 model-upstage-solar-pro3,developer_api
 model-upstage-solar-pro4,developer_api
+model-uscchildinterviewinglab-roberta-question-type-classifier-2-0,downloadable_weights
+model-utahnlp-tevatron3-reranker-30b-a3b-contrastive,downloadable_weights
+model-utahnlp-tevatron3-reranker-30b-a3b-distill,downloadable_weights
+model-utahnlp-tevatron3-reranker-8b-contrastive,downloadable_weights
+model-utahnlp-tevatron3-reranker-8b-distill,downloadable_weights
 model-uw-math-ai-mathleap-octen-8b,downloadable_weights
 model-uw-math-ai-mathleap-qwen-8b,downloadable_weights
 model-uzhi-ai-uzhi-decide-4b,downloadable_weights

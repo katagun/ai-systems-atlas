@@ -1,0 +1,328 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-ai-for-business-utk-aipd",
+      "sha256": "419284295eba5369f919228c63866617d8b32a82f36af9b98dc066985925062a",
+      "challenge": "Is this a 2024 USPTO release or a collection of new Google embeddings?",
+      "outcome": "The notice identifies Haslam as classifier developer and Google as encoder supplier. February 2024 dates training. Publisher activity and the first upload with weights agree on December 24, 2026. I verified the eight archives and encoder in one versioned release."
+    },
+    {
+      "record": "models:model-arcee-ai-neo-flash-base",
+      "sha256": "a4546ce2c3a61ad038342b3be7135f897d85156fd5c318510085737347cb4d09",
+      "challenge": "Is Flash an inference setting for Lite or an announced chat checkpoint?",
+      "outcome": "Its own weights, 426B architecture and repeated middle layers distinguish Flash from Lite. Found Apache notices in both model and configuration code alongside OpenMDW 1.1. Verified identical copies under EP4 and corrected the license mix. January’s launch covers the large base checkpoint."
+    },
+    {
+      "record": "models:model-arcee-ai-neo-lite-base",
+      "sha256": "7d6dc8dde3dca1f846f91d08a7cf0c01706b512bb8cdcdf1c30a3c46664040b9",
+      "challenge": "Do the EP4 files represent a separate release, and does the other license tag conceal restrictions?",
+      "outcome": "The publisher presents BF16 and EP4 as layouts of Lite. Reopened its OpenMDW 1.1 text and checked the public shards and dated launch. Scored direct download with significant hardware needs, excluding planned post-training."
+    },
+    {
+      "record": "models:model-cmu-mlsp-curry",
+      "sha256": "58824c77d2d262bca067f688fb1755984b786765d926f95b672e8d7ce66d4d0b",
+      "challenge": "Does the classification tag mean the release predicts a named speaker?",
+      "outcome": "The card explicitly omits the training classifier and the example computes similarity outside the model. I checked the November 4 publication and corrected the classification to mixed source to include both the noncommercial grant and the frontend’s MIT declaration."
+    },
+    {
+      "record": "models:model-continuedev-instinct",
+      "sha256": "90111502e6fe974b81e6ef6fa83608b9679073f0dda4fbaf2dd97763d3c5d630",
+      "challenge": "Is the GGUF a newer independently trained model, and was the original merely an integration with Qwen?",
+      "outcome": "Continue describes the fine-tuning and links its own Q4 conversion. Rechecked the derivative tags against the parent license, original launch and accessible weights. The conversion adds deployment options to the same release."
+    },
+    {
+      "record": "models:model-decart-lucy-2-6",
+      "sha256": "6a43ffe62f0526bbeacba28cbf30a55c83503832ce7420e48ec1b0aebd2e3a92",
+      "challenge": "Is the November article the first release, and should the moving alias and batch endpoint count separately?",
+      "outcome": "The October platform changelog already lists lucy-2.6 for both paths and redirects lucy-latest. I recorded that month without inventing a day. The November article and editing guide confirm the video output. I checked the distinct application and API rights, including the API redistribution limit, and found no version-specific tier."
+    },
+    {
+      "record": "models:model-decart-lucy-vton-3-6",
+      "sha256": "aa59be9bb81e712e909857349aa073f04950dc703f0560a0a42968a10c74a863",
+      "challenge": "Is this a garment preset on general Lucy, an alias or a distinct video release?",
+      "outcome": "The October history documents its own numeric selector alongside 3.5 and a subsequent change to the playground default. The try-on API specifies video input and output. I excluded the latest alias and speed option, checked platform and API terms and found no model-specific risk tier."
+    },
+    {
+      "record": "models:model-decart-oasis-3-preview",
+      "sha256": "f1827c766ff2df0caca26fba8d7ff62c6edd8e2a65ba6e7da2e3c87592ca8274",
+      "challenge": "Does a driving model cross into action prediction, and does the client’s local endpoint option imply downloadable weights?",
+      "outcome": "Oasis receives control values and returns RGB frames. The June launch, API changelog and current catalog support one hosted preview, distinct from the example policy trained against it. I found no weight grant or threshold statement and checked the separate browser and developer terms."
+    },
+    {
+      "record": "models:model-gatech-eic-qwen3-8b-triad",
+      "sha256": "f59cf017cc4ae203c7d7c1fb8d4ad51d8f3d74e53816eefd57322088b5a4a0d5",
+      "challenge": "Does the repository ship only decoding code, or all three modes described in the paper?",
+      "outcome": "I reopened the evaluation package and December 22 release. The trained draft produces text tokens and the target verifies them. The adapter file is available, with only speculative decoding documented for this release. I checked the separate base grant."
+    },
+    {
+      "record": "models:model-haiqian-mit-prospector-4b-reasoner",
+      "sha256": "2238196f0bb79ae09570f363086aa48491d9cc0a9752cd64092a96d9f89e64ff",
+      "challenge": "Is this a new prompt over the November checkpoint, and does an individual account establish lab authorship?",
+      "outcome": "The lab names the contributor’s repository in its release notes. I compared both shard hashes and training descriptions. The new policy trained with the second prompt format and went public December 28, after the code update and weight upload."
+    },
+    {
+      "record": "models:model-hindsight-ai-hs-date-1",
+      "sha256": "e30cc0b565527da2e4ae8011c7c24ab270c091a19a5562cfe46968ca91cdd506",
+      "challenge": "Is this a deterministic date library or a fixed-label decision head, and can the package license verify the weights?",
+      "outcome": "The card and package separate learned sequence generation from calendar arithmetic. Confirmed the published weights and November release. Kept the repository’s MIT declaration distinct from package code and measured the input cap in bytes."
+    },
+    {
+      "record": "models:model-hindsight-ai-hs-decide-1-flash",
+      "sha256": "94f7e71e6280dec0f5c2abafabfa84eb1f1e3bf35fd83475fb080ff24065f928",
+      "challenge": "Is 1127 a second product or an ordinary image chat model under the original name?",
+      "outcome": "Rechecked the November 27 release commit and the card’s explicit link to the superseded 1103 revision. Used one line with the latest checkpoint. Its option probabilities establish judgment, including image inputs. Only the parent has pinned license text."
+    },
+    {
+      "record": "models:model-hindsight-ai-hs-embed-1",
+      "sha256": "c82e52b10871e3e629935cdaeb344ee5b0e8e9ac3c1dfe277e08bb8167d4e3b0",
+      "challenge": "Is the ONNX export another model, and is the immediate Bekko card sufficient to establish the license chain?",
+      "outcome": "Checked the CPU export against the same embedding release. Followed both Bekko stages to the pruned encoder and mmBERT-small. Added the omitted ancestors and rechecked all five MIT declarations. The publisher documents local and hosted embeddings."
+    },
+    {
+      "record": "models:model-hindsight-ai-hs-rerank-1",
+      "sha256": "5437e9fbbfc1c7d160af9ef1cd308e46d33f78742849765e81fcfbe58c3a808f",
+      "challenge": "Could the joint pair score be another embedding format or an alias of the decision model’s rerank option?",
+      "outcome": "Reopened the repository and API documentation. This separate mmBERT checkpoint scores pairs directly. Grouped precision and ONNX variants together and verified the release date against publisher activity. Both grants remain declarations."
+    },
+    {
+      "record": "models:model-lamm-mit-prospector-4b",
+      "sha256": "2de10a7352eeb54d5c2e61c5379702f7a2334a41973aae44247e5742e87fd958",
+      "challenge": "Are the contributor copy, lab copy and adapter package three public models?",
+      "outcome": "The November 9 lab revision identifies a duplicate of the contributor release. I checked matching shard hashes, the adapter lineage and Qwen terms. I kept one merged checkpoint for this trained policy and excluded packaging variants."
+    },
+    {
+      "record": "models:model-osu-slatelab-hydraqe",
+      "sha256": "f73ee80c56357ae9976d99493590b7f7af7d3cd439aab948fb19d8f457232fe9",
+      "challenge": "Does the speech recognition backbone make this a transcription model?",
+      "outcome": "I checked the package’s output and the system paper. The release accepts a translation and returns quality estimates. I confirmed the separate base dependency and its declaration, and dated the weights to the October 22 publication."
+    },
+    {
+      "record": "models:model-osunlp-arloop-0-6b",
+      "sha256": "9654611b945708c549d2ced014cddf70804f9099d48a35807a3818c5ebbfcd4a",
+      "challenge": "Does the small run repeat the larger checkpoint at lower precision?",
+      "outcome": "The smaller stack has 18 physical layers against 24 in the larger model. I checked the separate October 30 publication, FP32 shards and matching SmolLM2 declaration. Step revisions belong to this run. I added MIT after checking the inference script’s two upstream sources."
+    },
+    {
+      "record": "models:model-osunlp-arloop-1-2b",
+      "sha256": "8737b160cc683ce6875621938f30fc4847accd94ee3dbee29d336d6d3e4d1876",
+      "challenge": "Should the early size label or later paper date override the current model name and release date?",
+      "outcome": "The final card and paper agree on 1.2B and 24 shared layers. The October 29 publication predates the paper. I checked all three shards and treated the Apache statements for the release and tokenizer as declarations. The inference code credits ARLoop and Parcae, whose MIT grants I added and rechecked."
+    },
+    {
+      "record": "models:model-osunlp-prenormloop-0-6b",
+      "sha256": "931f11a78c84cde4aa13dfda3fa4827a310366510fb1a8b54fb4992941ce56e1",
+      "challenge": "Is the baseline just another training step of ARLoop-0.6B?",
+      "outcome": "I compared both cards and the paper. PreNormLoop has a separate 180 billion token run, different residual connections and distinct weight shards. The October 30 publication precedes the paper. I retained the Apache declarations and added both MIT grants after checking the baseline code’s attribution."
+    },
+    {
+      "record": "models:model-riverai-org-river-1-base",
+      "sha256": "d0b7961d1b862f0895d6eb2a2789e90956fcc6230016ff2a996c549c659cdd3b",
+      "challenge": "Can the launch post’s permissive description support open licensing, and is the hosted route just a chat alias?",
+      "outcome": "The actual grant adds naming and use conditions. Corrected the distribution after checking River’s named completions route and separate API agreement. The launch and public files identify one pretrained model whose memory requirements limit portability."
+    },
+    {
+      "record": "models:model-riverai-org-river-decider-v0",
+      "sha256": "95aedac8b70b2f114a00b024d733822ac707a083dbd0ea73ec155b309892ba7d",
+      "challenge": "Does the River-1 license apply across the publisher, or is this only a recipe for calling Qwen?",
+      "outcome": "The card identifies an average of three full-weight runs and the repository contains the weights. Matched Apache texts for the derivative and its specified base commit. The answer code supports judgment classification and the publisher limits support to a research example."
+    },
+    {
+      "record": "models:model-smallest-ai-electron-v2",
+      "sha256": "5b78eceaae4a26c2edced10c811cbe9ca1022f7fed3630ee4da5a8771597ea02",
+      "challenge": "Did the December rename introduce a new speech model, and does the older electron selector point here?",
+      "outcome": "The November 30 launch and December 28 migration note describe a single release. The plain electron alias resolves to v1. I kept v2 under its current name and used the text-only card and combined token limit. The speech infrastructure terms extend to related services and restrict competing uses. I found no matching self-hosted Electron release. The card has no risk tier."
+    },
+    {
+      "record": "models:model-smallest-ai-hydra-v1-1",
+      "sha256": "20df5b9afc0d0790402df7ad210f064a404ca3fe57799b7388344f417f7cc9e4",
+      "challenge": "Did the December transition ship a new model, and can the retired version’s benchmark claims transfer to it?",
+      "outcome": "The August announcement names hydra-v1.1. October added output options and December made the existing version the default. I excluded the retired selectors and their performance data. The speech service and calling rules apply. The self-hosted guide covers transcription and synthesis separately. I found no maker risk tier or weights."
+    },
+    {
+      "record": "models:model-smallest-ai-pulse-2",
+      "sha256": "c20cfd4c8368bea16aa8624bcb987bdcf3f97af151927edb5f6b7d95275a1ca2",
+      "challenge": "Is the November Enterprise notice the launch, and can the ordinary Pulse selector transcribe files with this same model?",
+      "outcome": "I found the October 1 launch under the speech changelog. November 30 specifies access, and the current card confirms sales enablement and the English live endpoint. Transcript text is primary despite optional labels. The master agreement covers internal use for orders that adopt it. Neither that agreement nor the licensed self-hosting guide identifies downloadable Pulse 2.0 weights. I applied the speech terms and found no model-specific threshold."
+    },
+    {
+      "record": "models:model-soniox-omnio-v1",
+      "sha256": "feae4debfcce09a49f7d289104e70646a4d43782c39499f5af3c812547b64dbf",
+      "challenge": "Is Omnio a bundled agent product or a screen-reading vision model, and should the client SDK count as an artifact?",
+      "outcome": "Rechecked the December announcement, active omnio-v1 selector and event protocol. The interaction model produces audio and text from speech, typed input and structured state. The client owns playback and local functions. The service can call webhooks itself. I found hosted access under the API terms, no weights and no model-specific risk tier."
+    },
+    {
+      "record": "models:model-soniox-stt-async-v6",
+      "sha256": "cd39d8d67ba35d07cc4c9ade06a616fda9300a69759c839248b82261a824edf4",
+      "challenge": "Is async just a convenience route for the streaming selector, and do the live playback features apply to recorded files?",
+      "outcome": "The model table lists stt-async-v6 separately under new models on November 3. The file example selects that ID, accepts written context and returns transcripts. I excluded live agent filtering and retained the file limit. The terms cover hosted jobs without weight rights. No maker tier surfaced."
+    },
+    {
+      "record": "models:model-soniox-stt-rt-v6",
+      "sha256": "2b4350955ac1809d71743a57398d7bd429706b7a50d9b1850276208169da65db",
+      "challenge": "Does stt-rt-v6 merely redirect to the older recognizer or duplicate the file model, and does it produce synthesized audio?",
+      "outcome": "The November changelog identifies stt-rt-v6 as a new active streaming model and assigns the agent features to this version. The WebSocket delivers transcript text. I excluded the aliases and deprecated v5, checked the hosted training restrictions and found no release-specific risk tier."
+    },
+    {
+      "record": "models:model-soniox-tts-rt-v2",
+      "sha256": "125ed6109d64bfab708c8bc3cba74a17ed906478f6ec2f4b203b45a4dcd63d74",
+      "challenge": "Could this be the old preview alias or a distinct model for each voice and region?",
+      "outcome": "The release history marks tts-rt-v2 active from August 11 and separates the removed v1. The regions and voice options share the same selector. I checked the cloning restrictions and found no release-specific threshold or downloadable model."
+    },
+    {
+      "record": "models:model-stanfordmimi-cxr-concept-scaling-generators",
+      "sha256": "ec334236def0b9bd75bd390bf9823fdf8590853f10d0fa9a71c8350d34ccff27",
+      "challenge": "Are the 24 files independent launches, and does the project’s MIT code license cover a complete image pipeline?",
+      "outcome": "The December 13 publication event, project inventory and manual gate identify one experiment with 24 checkpoints. Inference requires a second gated repository. Both pinned grants match and include commercial limits. The separate NOTICE remains gated. The research warning assigns no risk tier."
+    },
+    {
+      "record": "models:model-tavus-phoenix-4-5",
+      "sha256": "db17804f44420c9dcdf7031a0a4f5c5a98666be2581289e273d4fdf0a5f05547",
+      "challenge": "Does the technical report date supersede the first release, and should each stock face or preview form a separate model?",
+      "outcome": "The September 2 changelog predates the technical report. Stock IDs and custom training paths select the same renderer. The API mapping and later Face Studio entry support both hosted routes. I checked custom-face permission and revocation rules and found no model-specific threshold."
+    },
+    {
+      "record": "models:model-tavus-raven-2",
+      "sha256": "79f1691c4fda4d923aa61c03e3ce54f98a3595cfb5dc21f5d47821a546324d35",
+      "challenge": "Is this just a prompt for a separate chat model or an automatic update to the default perception layer?",
+      "outcome": "The October 23 release and perception guide name a distinct selector alongside the older default. Written query answers and visual observations reach the conversation model, so I used multimodal language rather than rendering or scoring. I checked biometric consent and hosted integration limits. No maker risk tier surfaced."
+    },
+    {
+      "record": "models:model-uscchildinterviewinglab-roberta-question-type-classifier-2-0",
+      "sha256": "4efafaebeed29a83f1695d921c1f5e1e56e1a30fe60abe854631b5a124a09459",
+      "challenge": "Could this be just a notebook, or does it score a person’s response? Does the base model’s MIT declaration cover the fine-tune?",
+      "outcome": "The inventory contains model.safetensors and the examples use a sequence classifier. Its six labels apply to the interviewer’s utterance. Both grants remain declarations. Automatic approval still requires sign-in. The public event is August 13, after the July upload. The card gives no risk tier."
+    },
+    {
+      "record": "models:model-utahnlp-tevatron3-reranker-30b-a3b-contrastive",
+      "sha256": "ffe234f750147983db7d4c8766496571fe88b4e09358c1a24475c3fed60b6deb",
+      "challenge": "Could the 30B-A3B Contrastive checkpoint be an alternative serialization of the similarly sized Distill release?",
+      "outcome": "The July 11 publication has a different training objective and sixteen different shard hashes. Its final-token relevance rule agrees with the example. Qwen supplies license text for the base, while the group declares Apache for the fine-tune. A range request confirmed download access. The card assigns no risk tier."
+    },
+    {
+      "record": "models:model-utahnlp-tevatron3-reranker-30b-a3b-distill",
+      "sha256": "9c42f907887b587a1c31f66cdba9fcc2311b602caa38e26a0d828245d0411094",
+      "challenge": "Is 30B-A3B Distill a compressed export of the dense 8B model with the base model’s full license?",
+      "outcome": "The sixteen shards and declared mixture-of-experts backbone establish a separate distillation run published July 11. The final token supplies a relevance score. The pinned Qwen grant covers the base alone, so the overall status remains declared. A range request confirmed download access. The card assigns no risk tier."
+    },
+    {
+      "record": "models:model-utahnlp-tevatron3-reranker-8b-contrastive",
+      "sha256": "b104219d85bf924459e3f22715ce3247960e17973261ec948f47b8f4fb6fdb46",
+      "challenge": "Does the dense Contrastive release duplicate Distill or the similarly named sequence classifier?",
+      "outcome": "The five shard hashes differ from Distill. The contrastive card scores two token logits before any end token. The separately named sequence classifier uses a regression head. The group collection and upload history agree on July 11. Both Apache grants remain declarations. A range request confirmed download access. The card assigns no risk tier."
+    },
+    {
+      "record": "models:model-utahnlp-tevatron3-reranker-8b-distill",
+      "sha256": "7b9d00a5c0a2e32b16024812761af58af1dd7461f6493e918faea108625af105",
+      "challenge": "Could the dense Distill release be an adapter or an ordinary text generator?",
+      "outcome": "The five weight shards belong to a full fine-tune. Its final token scores passage relevance after listwise distillation. The publishing event dates the release to July 11. Both Apache grants are declarations. A range request confirmed download access. The card assigns no risk tier."
+    },
+    {
+      "record": "labs:lab-cmu-mlsp",
+      "sha256": "54284cb430d19ac044b58c075ddcfef017d63b144709dd5d78bfee49a9097b95",
+      "challenge": "Could MLSP be a course page or a third-party mirror of Meta weights?",
+      "outcome": "The institute group’s US profile links its own model account. The Curry card credits Carnegie Mellon and documents a fine-tuned frontend and new embedding network. The release qualifies independently of the group’s teaching material."
+    },
+    {
+      "record": "labs:lab-continue",
+      "sha256": "e41feb0c76be6f3bd795a2463a04b06874312fb9fe3c53124c6ba540cb3ea785",
+      "challenge": "Should the acquisition transfer authorship of Instinct to Cursor or remove the original developer from the catalog?",
+      "outcome": "Continue’s announcement, release account and code repository identify it as the original developer. Its terms and profile place it in San Francisco. Recorded Cursor as the acquiring parent and kept both release and system links under Continue."
+    },
+    {
+      "record": "labs:lab-decart",
+      "sha256": "645005f1c53204c225c47bf2aeca470caa5a6f79f0f32d4ea50e1f2dc4f6530f",
+      "challenge": "Does the Tel Aviv team preclude a US headquarters, and does the platform merely provide inference infrastructure?",
+      "outcome": "I checked the company profile’s explicit San Francisco headquarters against its three team locations. The research page describes building its own models, and the catalog and release log list live Lucy and Oasis selectors. I retained the Israel location separately."
+    },
+    {
+      "record": "labs:lab-georgia-tech-eic",
+      "sha256": "0887f5063aa933a856dfd16ad0901ad7a07f48fd6fd3a048e1d77b3034c01bb4",
+      "challenge": "Is this an accelerator group that publishes benchmarks for a model developed entirely by Qwen?",
+      "outcome": "The Georgia Tech school listing and US group account match the model publisher. The TriAD project links the trained draft adapter it provides separately from Qwen’s frozen model."
+    },
+    {
+      "record": "labs:lab-haslam-ai-for-business",
+      "sha256": "0b3731cbe4d04f95db7213f7706ebd1b3e144b958771a79caa478b9ddec6b102",
+      "challenge": "Could this be a personal account republishing a patent office dataset?",
+      "outcome": "The university roster and publisher page identify the Knoxville group. The model notice credits the lab for eight trained classifiers and identifies Google’s separate contribution. The agency supplies the methodology."
+    },
+    {
+      "record": "labs:lab-hindsight-ai",
+      "sha256": "6a3a153427be10201a6de54fc40c6ffe02f8f93842567e87fc7108e9e8b0a4ff",
+      "challenge": "Are Vectorize, the current publisher and the maker of the reviewed Hindsight system three different organizations?",
+      "outcome": "The terms and name change identify the same US entity. The former repository resolves to the current project. The models page and publisher match the released weights, which take admission precedence over the existing system."
+    },
+    {
+      "record": "labs:lab-mit-lamm",
+      "sha256": "61a75bbe85abbc4593c383fa30aca0c6498325fb264df4dd972856a8acc18c7a",
+      "challenge": "Does the reasoning model belong only to an individual contributor?",
+      "outcome": "The lab’s project explicitly directs readers to the contributor release. Its model organization also hosts the original merged model. I confirmed the lab identity, Cambridge location and two distinct trained policies before admitting the university group."
+    },
+    {
+      "record": "labs:lab-ollama",
+      "sha256": "82b86d2bcc5a7a117b0188e90c848f03b332e91bb1f4c6f2d9676353f7b1741b",
+      "challenge": "Could a local runtime or the catalog of other developers’ model downloads be the only basis for admission?",
+      "outcome": "Ollama’s launch and documentation establish server-side inference operated by the company in its terms. Its verified GitHub account links to the Palo Alto company profile. Matched the reviewed service operator and runtime maintainer without claiming authorship of hosted models."
+    },
+    {
+      "record": "labs:lab-osu-nlp-group",
+      "sha256": "9e2a9d057e03e49c848b835efd63591d4b7468bd1d311b3e3a7d88dab7b85d93",
+      "challenge": "Could the shared university name or Saarland collaboration make this a duplicate of another group?",
+      "outcome": "The co-director identifies the Ohio State NLP group. I matched the American group account, code, author affiliations and three named weights. The speech lab has separate channels and a separate release."
+    },
+    {
+      "record": "labs:lab-osu-slate",
+      "sha256": "4835da73f48073c3235f4f34797bcdab9017df78efffa3ea0a5716635affd5b9",
+      "challenge": "Could OSU refer to another institution or the same group as osunlp?",
+      "outcome": "I matched the university links, Columbus address and full Ohio State name on the SLaTe publisher page. The dedicated speech group releases HydraQE in its own code and model accounts."
+    },
+    {
+      "record": "labs:lab-river-ai",
+      "sha256": "69a0ebd6eb56ad2440931b583fac61dea19a81d44137494ea64aaa087c9e0b4d",
+      "challenge": "Could River be a hosting provider with no release of its own, or could the Nevada address identify another company?",
+      "outcome": "The privacy policy names River AI Inc. and places its headquarters in the US. The launch describes its own pretraining, the verified GitHub organization links back to River and the weight publisher distributes both checkpoints. Excluded external models on the same API."
+    },
+    {
+      "record": "labs:lab-smallest-ai",
+      "sha256": "5e6c89219fd9ba14f8dd2f7c280bc10059c2490f341493821e63b182db89f4a2",
+      "challenge": "Do a first office in Bengaluru and separate Pune terms point to Indian headquarters, and is this just a call platform?",
+      "outcome": "Rechecked the company profile naming San Francisco as headquarters against the company history and the separate site terms. The data agreement names the San Francisco company separately from Awaaz Labs for customers contracting in India. The Delaware address is a registration. Smallest Inc. covers speech infrastructure under its terms, and its catalog documents the in-house Electron model as well as Pulse and Hydra."
+    },
+    {
+      "record": "labs:lab-soniox",
+      "sha256": "23c4dbf5290d6189e5f35d74b0d7a6d6e75e0bce424ba78a7ff844631539e9dd",
+      "challenge": "Does the Delaware contact address locate the technical team, and do open client libraries make this a wrapper around another developer’s speech models?",
+      "outcome": "The company profile names Foster City as headquarters. I separated it from the Wilmington notice address in the terms. The organization describes its own model research and lists active Omnio and STT releases. GitHub publishes client code."
+    },
+    {
+      "record": "labs:lab-stanford-mimi-group",
+      "sha256": "700ecb1b101cc7ffc8722590a81f73c643227d59e0298f149b8fc882222699c9",
+      "challenge": "Do these generators belong to the MIMI team or to Stanford AIMI, which supplied training data?",
+      "outcome": "Stanford Medicine identifies MIMI, its lead and its California address. The group’s project links its own model collection, and the generator card credits AIMI for data. The release belongs to MIMI."
+    },
+    {
+      "record": "labs:lab-tavus",
+      "sha256": "995fda0d27ae22b4de2e38a9e89c1135823cdc197c8cba1ce388358a2d3a52b0",
+      "challenge": "Could the lab listing rely only on Griffin’s announcement or a collection of third-party voice providers?",
+      "outcome": "The research index marks Griffin coming soon. The release log and configuration guide document active Raven-2 perception and Phoenix-4.5 rendering separately. The company profile confirms the San Francisco location also used for legal notices."
+    },
+    {
+      "record": "labs:lab-usc-child-interviewing-lab",
+      "sha256": "567bc1a9d8743d6665a1112676e80c48d851f63053a2dabc0b0492f58e04a042",
+      "challenge": "Is the publisher an individual unaffiliated with the university, and does the published study actually describe this model’s task?",
+      "outcome": "The publishing profile names Thomas Lyon and links the lab. USC identifies him as director, lists the Los Angeles office and reports a RoBERTa study with the same six labels. The research index is the lab’s channel. The director’s account is evidence only."
+    },
+    {
+      "record": "labs:lab-utah-nlp-group",
+      "sha256": "ce07d280587576bb4d3d93a528834244f8fde54053c2b4f40f3f017a13449a3c",
+      "challenge": "Does the Tevatron software project own these weights, given that the examples reference a personal account?",
+      "outcome": "The Salt Lake City group links its own code and model organizations. Its roster and publication list identify Zhichao Xu. The model organization lists him as brutusxu, the author in all four upload histories. Only the four reviewed weight releases establish the join."
+    },
+    {
+      "record": "labs:lab-warp",
+      "sha256": "305aac9b88f2a05c83c6f008be3f3dc1f523ecb4a7db3badc7c51311ec12093a",
+      "challenge": "Does the Denver name place Warp elsewhere, and does use of external models establish a model release?",
+      "outcome": "Warp’s legal terms name its corporate entity and New York address, consistent with the company profile. The release post and repository establish the shipped Warp system. No upstream model credit follows from integrating other developers’ APIs."
+    }
+  ]
+}
