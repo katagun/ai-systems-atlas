@@ -29,13 +29,13 @@ systems: 285
 specifications: 22
 inference_services: 62
 local_runtimes: 17
-model_releases: 1583
+model_releases: 1620
 models_dev_source_records: 1192
 model_candidates: 314
 system_candidates: 111
 exclusions: 117
 packs: 10
-labs: 352 covering 1512 releases
+labs: 365 covering 1549 releases
 robots: 17
 ```
 
@@ -126,6 +126,8 @@ The Agent packs collection under [ADR 032](adr/032-agent-packs-are-unscored-reco
 
 ### Labs
 
+The January 1 US review adds 14 organizations and 37 models. [DatologyAI](https://www.datologyai.com/blog/luxical-two) publishes a document encoder and a separate programming language classifier. [Hume AI](https://www.hume.ai/blog/hume-audio-decisions-v1-1) scores choices about sounds. [Martian](https://docs.withmartian.com/) and [DeepInfra](https://deepinfra.com/docs) qualify through the inference services they operate.
+
 The US lab review connects [Minnesota NLP](https://huggingface.co/minnesotanlp/Finch-14B) to its Finch models, which use feedback from earlier attempts to revise code. [Koel Labs](https://huggingface.co/KoelLabs/on-device-tts) lets listeners adjust how its speech model pronounces individual words. [OpenHands](https://github.com/OpenHands) joins through two systems, the coding platform and its software development kit.
 
 Two teams in Bamako work with spoken Bambara. [Map Action](https://huggingface.co/KaicedraConsulting/soloba-bm-map-action-v3) transcribes reports about sanitation and the environment. [RobotsMali](https://huggingface.co/RobotsMali/soloni-ic-slot-fintech-v0) identifies what a banking customer asks for and extracts details such as an amount. Map Action also publishes separate models for [transcribing Fulfulde](https://huggingface.co/KaicedraConsulting/mms-ful-map-action-v1) and [translating the text into French](https://huggingface.co/KaicedraConsulting/nllb600-ff-fr-map-action-v1).
@@ -144,7 +146,9 @@ The December 29 language review added 19 labs in 13 countries. [Polyglot](https:
 
 The [catalog counts](#catalog-counts-generated) show how many releases link to a reviewed lab. The regional review added 20 labs, including the National Bank of Kazakhstan’s AI center, ISSAI at Nazarbayev University, KSTU NLP in Kyrgyzstan, Tahrirchi in Uzbekistan and the National Library of Norway AI Lab. Metric AI Lab is based in Armenia and develops Uzbek retrieval models. VietAI describes its educational work in Vietnam without identifying a headquarters country. The December 29 batch added 15 labs, including Fastino Labs, TwelveLabs, the International Qazaq Language Society and KingdomAI. KingdomAI publishes its models under the Uzhi AI name. The fifth December 28 batch added 14 labs. Qdrant links its existing database system to the publisher of Polaris. Arkheon Technologies lists headquarters in Estonia and a research center in Türkiye. The fourth December 28 batch added nine labs, including syv.ai in Denmark, Blackfrost AI in the United States and XJTU Research Group in China. The fal lab awaits an eligible reviewed release. The third December 28 batch added 12 labs, including ByteAI in Saudi Arabia and TU Darmstadt’s UKP Lab in Germany. Kev 4B has an individual publisher. Kandinsky Lab still needs organizational evidence. The second December 28 batch added Deepgram, Fireworks AI, Invergent, PixiLab, Pulse, SemFence and Valendra. Affine and Phocinae still need evidence of organization type. [Mincofficial](https://mincoffical.codes/) describes the work of an individual developer. The [Minico models](https://minico.mincoffical.codes/) qualify for review independently.
 
-[ADR 041](adr/041-labs-are-unscored-records-of-who-develops-the-catalogs-models.md) admits a lab through a reviewed model release. Other paths include a published [frontier announcement](adr/044-a-lab-may-be-recorded-on-its-own-published-statement-of-frontier-intent.md) such as Safe Superintelligence’s, a [reviewed system](adr/048-a-research-group-may-be-admitted-on-a-system-it-developed.md) such as Stanford NLP’s DSPy, or a [reviewed robot](adr/053-a-robots-maker-joins-labs-on-the-robot-it-makes.md) such as one made by Boston Dynamics. Validation checks the evidence for the selected path.
+[ADR 059](adr/059-labs-require-a-reviewed-release.md) requires every lab to have a reviewed model, system, robot or inference service. The lab's role must be supported by first-party evidence.
+
+**Held 2027-01-01.** Safe Superintelligence previously qualified on an announcement alone. Its [mission](https://ssi.inc/) and [compute partnership](https://ssi.inc/updates) establish no qualifying release. Reconsider it when Atlas can review one.
 
 The lab records distinguish headquarters from [research locations](adr/052-a-lab-records-where-its-work-happens-separately-from-its-headquarters.md). Examples include Microsoft’s London AI hub and Beijing campus and Cohere’s offices outside Toronto. A missing location or published safety framework means the review has yet to establish one.
 

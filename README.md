@@ -101,7 +101,7 @@ docs/                           task-focused policy, model, operations, and ADRs
 - Memory, agent, and assistant scores are never ranked across families.
 - Specifications are classified by type, integration scope, and status; they are never operationally scored.
 - Inference services are classified by service boundary, delivery, model sources, and API style, then scored only on stable operational-service traits; their scores are not comparable to system-family scores.
-- Labs are unscored records of the organizations that develop reviewed releases. A lab joins its releases, services, runtimes, specifications, and packs by the names the catalog already uses for it, and never carries a licence, score, or rank.
+- Labs are unscored records of the organizations that develop reviewed models, systems or robots or operate reviewed inference services. A lab joins its releases, services, runtimes, specifications, and packs by the names the catalog already uses for it, and never carries a licence, score, or rank.
 - Local runtimes are classified by runtime type, accelerators, model formats, serving modes, and deployment surfaces, then scored only on documented execution capability; their scores exclude throughput, latency, and benchmark rank and are not comparable to any other profile.
 
 The weekly workflow refreshes live metadata, preserves candidate and license-review queues, validates the complete catalog, runs tests, and commits only verified data changes.

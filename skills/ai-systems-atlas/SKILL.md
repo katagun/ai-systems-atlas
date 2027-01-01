@@ -19,7 +19,7 @@ Use reviewed Atlas records for conclusions, their evidence for individual claims
 | AI robots — humanoids, quadrupeds, arms, mobile manipulators — whose makers name a learned model or document a way to run your own (unscored; a named model is the maker's claim) | `robots.json` |
 | Every provider-independent record present in models.dev | `models-dev.json` |
 | Atlas-reviewed model releases, including generative media, embedding, reranking, and judgment models | `models.json` |
-| Unscored organizations admitted through a reviewed release, system, robot, or first-party frontier-model announcement | `labs.json` |
+| Unscored organizations admitted through a reviewed model, system, robot, or inference service | `labs.json` |
 | Enum meanings, license identifiers, score-profile definitions | `taxonomy.json` |
 | Scoped license evidence for systems, keyed by `project_id` | `license-evidence.json` |
 | Why something was reviewed and not included | `exclusions.json` |

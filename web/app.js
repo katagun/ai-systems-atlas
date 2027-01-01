@@ -5112,20 +5112,14 @@ function labDialogMarkup(lab) {
     ["Agent packs it publishes", relations.packs, "data-open-pack"],
   ].filter(([, records]) => records.length).map(([title, records, attribute]) =>
     `<section class="detail-block"><h3>${title}</h3><p>${labRecordButtons(records, attribute)}</p></section>`).join("");
-  // A lab whose join to Models is empty explains it in the words its basis calls
-  // for, because an empty heading over an empty list reads as a gap in the catalog
-  // rather than as the state the record is in (ADR 044, ADR 048).
-  const announced = lab.admission_basis === "frontier_announcement";
-  const systemBased = lab.admission_basis === "reviewed_system";
-  const robotBased = lab.admission_basis === "reviewed_robot";
-  const noReleases = !relations.models.length;
-  const releaseBlock = announced
-    ? `<section class="detail-block"><h3>Reviewed model releases · 0</h3><p>None reviewed. The Atlas has reviewed no release this organization developed, which is why it is recorded on its own published statement of intent rather than on a release. Nothing here is a claim that it has released nothing.</p></section>`
-    : noReleases && robotBased
-      ? `<section class="detail-block"><h3>Reviewed model releases · 0</h3><p>None reviewed. The Atlas has reviewed no model release this organization developed, which is why it is recorded on a robot it makes rather than on a release. Nothing here is a claim that it has developed no models: the models such an organization names on its own pages are policies that act on its robots, which this collection keeps out of Models.</p></section>`
-    : noReleases && systemBased
-      ? `<section class="detail-block"><h3>Reviewed model releases · 0</h3><p>None reviewed. The Atlas has reviewed no model release this organization developed, which is why it is recorded on a system it built rather than on a release. Nothing here is a claim that it has developed no software.</p></section>`
-      : `<section class="detail-block"><h3>Reviewed model releases · ${relations.models.length}</h3><p>${modeCounts}</p><ul class="lab-release-list">${recent}</ul>${pending}<p><button type="button" class="ghost-button" data-browse-lab-models="${escapeHTML(lab.id)}">Browse all ${total} in Models →</button></p></section>`;
+  const basis = {
+    reviewed_service: "an inference service it operates",
+    reviewed_robot: "a robot it makes",
+    reviewed_system: "a system it built",
+  }[lab.admission_basis];
+  const releaseBlock = !relations.models.length
+    ? `<section class="detail-block"><h3>Reviewed model releases · 0</h3><p>This lab is recorded on ${basis}. Atlas has yet to review a model release by this organization.</p></section>`
+    : `<section class="detail-block"><h3>Reviewed model releases · ${relations.models.length}</h3><p>${modeCounts}</p><ul class="lab-release-list">${recent}</ul>${pending}<p><button type="button" class="ghost-button" data-browse-lab-models="${escapeHTML(lab.id)}">Browse all ${total} in Models →</button></p></section>`;
   return `<p class="eyebrow">Lab · ${escapeHTML(taxonomyName("lab_types", lab.lab_type))} · Unscored</p><p>${escapeHTML(lab.description)}</p>
     <div class="detail-grid">
       <section class="detail-block"><h3>Organization</h3><p><strong>Type:</strong> ${escapeHTML(taxonomyName("lab_types", lab.lab_type))}</p><p><strong>Headquarters:</strong> ${escapeHTML(taxonomyName("countries", lab.headquarters))}</p>${(lab.research_locations || []).length ? `<p><strong>Work also happens in:</strong> ${escapeHTML((lab.research_locations || []).map(country => taxonomyName("countries", country)).join(" · "))}</p>` : ""}${lab.parent_organization ? `<p><strong>Parent organization:</strong> ${escapeHTML(lab.parent_organization)}</p>` : ""}<p><strong>Recorded because:</strong> ${escapeHTML(taxonomyName("lab_admission_bases", lab.admission_basis))}</p>${lab.catalog_names.length ? `<p><strong>Named in the catalog as:</strong> ${escapeHTML(lab.catalog_names.join(" · "))}</p>` : ""}<p><a href="${escapeHTML(lab.url)}" target="_blank" rel="noreferrer">Open official site ↗</a></p></section>

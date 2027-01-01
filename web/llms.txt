@@ -19,7 +19,7 @@ metadata in reviewed models retain their MIT notice.
 - [models.json](https://peacefulcoexistance.com/models.json): reviewed provider-independent model releases, distribution routes, evidence, and access scores. `source_id` links attributed models.dev metadata or is null for Atlas-authored metadata from developer documentation.
 - [models-dev.json](https://peacefulcoexistance.com/models-dev.json): complete commit-pinned models.dev source catalog, attributed under its MIT License and carrying no Atlas review or score
 - [packs.json](https://peacefulcoexistance.com/packs.json): unscored agent packs a host agent installs, recorded for what each one installs, its hosts, install mechanism, and licence
-- [labs.json](https://peacefulcoexistance.com/labs.json): unscored organizations admitted through a reviewed release, system, robot, or first-party frontier-model announcement. Includes headquarters, channels, and names or IDs used to join other collections.
+- [labs.json](https://peacefulcoexistance.com/labs.json): unscored organizations admitted through a reviewed model, system, robot, or inference service. Includes headquarters, channels, and names or IDs used to join other collections.
 - [robots.json](https://peacefulcoexistance.com/robots.json): unscored robots whose maker's own documentation names a learned model or policy, or documents a way to run your own, recorded for hardware, developer access, availability, and terms as the maker documents them, never what a robot does
 
 ## Reference

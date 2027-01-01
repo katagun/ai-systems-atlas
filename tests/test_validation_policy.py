@@ -1095,29 +1095,21 @@ class ValidationPolicyTests(unittest.TestCase):
         )
 
     def test_lab_admission_basis_must_be_known_and_must_match_the_join(self) -> None:
-        """ADR 044: the two bases are exclusive in both directions.
-
-        A lab must not borrow `frontier_announcement` while it has a reviewed
-        release, and must not claim `reviewed_release` with no release to join.
-        """
-
-        def as_announced(lab):
-            # Keeps the sample's Anthropic name, so the reviewed release is still
-            # reachable and the basis is the thing that is wrong.
-            lab["admission_basis"] = "frontier_announcement"
+        def service_despite_model(lab):
+            lab["admission_basis"] = "reviewed_service"
 
         def as_unreviewed(lab):
             lab["admission_basis"] = "reviewed_release"
             lab["catalog_names"] = []
 
-        errors = self.lab_errors(self.catalog_with_lab(as_announced))
+        errors = self.lab_errors(self.catalog_with_lab(service_despite_model))
         self.assertTrue(
             any("has a reviewed model release" in e for e in errors), errors
         )
 
         errors = self.lab_errors(self.catalog_with_lab(as_unreviewed))
         self.assertTrue(
-            any("develops no reviewed model release" in e for e in errors), errors
+            any("no qualifying reviewed release" in e for e in errors), errors
         )
 
     def test_lab_rejects_an_unknown_admission_basis(self) -> None:
@@ -1127,14 +1119,16 @@ class ValidationPolicyTests(unittest.TestCase):
         errors = self.lab_errors(self.catalog_with_lab(mutate))
         self.assertTrue(any("unknown admission basis" in e for e in errors), errors)
 
-    def test_announced_lab_may_carry_no_catalog_names(self) -> None:
-        """An announced lab joins to nothing, so an empty list is the normal case."""
-
+    def test_announcement_alone_cannot_admit_a_lab(self) -> None:
         def mutate(lab):
             lab["admission_basis"] = "frontier_announcement"
             lab["catalog_names"] = []
 
-        self.assertEqual(self.lab_errors(self.catalog_with_lab(mutate)), [])
+        errors = self.lab_errors(self.catalog_with_lab(mutate))
+        self.assertTrue(any("unknown admission basis" in e for e in errors), errors)
+        self.assertTrue(
+            any("no qualifying reviewed release" in e for e in errors), errors
+        )
 
     def test_lab_display_order_is_a_gapped_preview_precedence(self) -> None:
         """ADR 049: preview precedence is a positive multiple of ten.
@@ -1176,12 +1170,19 @@ class ValidationPolicyTests(unittest.TestCase):
 
         self.assertEqual(self.lab_errors(self.catalog_with_lab(maker())), [])
 
-        # A maker with a stronger join must use the stronger basis.
+        errors = self.lab_errors(
+            self.catalog_with_lab(
+                maker(lambda lab: lab.update(catalog_names=["DeepInfra"]))
+            )
+        )
+        self.assertTrue(any("manufacturer of spot" in e for e in errors), errors)
+
+        # A maker needs a reviewed robot and must use any stronger basis.
         for stronger, lab in (
             ("reviewed_release", {"catalog_names": ["Anthropic"]}),
             ("reviewed_system", {"systems": ["aider"]}),
             (
-                "frontier_announcement",
+                "missing robot",
                 {"catalog_names": ["Boston Dynamics"], "systems": []},
             ),
         ):
@@ -1256,22 +1257,22 @@ class ValidationPolicyTests(unittest.TestCase):
         self.assertEqual(self.lab_errors(self.catalog_with_lab(mutate)), [])
 
     def test_system_based_lab_needs_a_system_and_no_release(self) -> None:
-        """Each exclusivity direction of the three bases is refused, not permitted."""
-
         def no_system(lab):
             lab["admission_basis"] = "reviewed_system"
             lab["catalog_names"] = []
             lab["systems"] = []
 
         errors = self.lab_errors(self.catalog_with_lab(no_system))
-        self.assertTrue(any("develops no reviewed system" in e for e in errors), errors)
+        self.assertTrue(
+            any("no qualifying reviewed release" in e for e in errors), errors
+        )
 
-        def announced_despite_a_system(lab):
-            lab["admission_basis"] = "frontier_announcement"
-            lab["catalog_names"] = []
+        def service_despite_a_system(lab):
+            lab["admission_basis"] = "reviewed_service"
+            lab["catalog_names"] = ["DeepInfra"]
             lab["systems"] = ["dspy"]
 
-        errors = self.lab_errors(self.catalog_with_lab(announced_despite_a_system))
+        errors = self.lab_errors(self.catalog_with_lab(service_despite_a_system))
         self.assertTrue(any("has a reviewed system" in e for e in errors), errors)
 
         def system_based_despite_a_release(lab):
@@ -1296,17 +1297,19 @@ class ValidationPolicyTests(unittest.TestCase):
         errors = self.lab_errors(self.catalog_with_lab(as_unreleased_system_based))
         self.assertTrue(any("must be reviewed_system" in e for e in errors), errors)
 
-        def as_unreleased_announced(lab):
+        def without_any_release(lab):
             lab["admission_basis"] = "reviewed_release"
             lab["catalog_names"] = []
             lab["systems"] = []
 
-        errors = self.lab_errors(self.catalog_with_lab(as_unreleased_announced))
+        errors = self.lab_errors(self.catalog_with_lab(without_any_release))
         self.assertTrue(
-            any("must be frontier_announcement" in e for e in errors), errors
+            any("no qualifying reviewed release" in e for e in errors), errors
         )
 
-    def test_lab_is_recorded_only_once_it_developed_a_reviewed_release(self) -> None:
+    def test_lab_service_basis_requires_an_exact_operator_and_no_stronger_link(
+        self,
+    ) -> None:
         documents = {
             name: json.loads((ROOT / "directory" / name).read_text(encoding="utf-8"))
             for name in ("models.json", "inference-services.json")
@@ -1318,12 +1321,33 @@ class ValidationPolicyTests(unittest.TestCase):
             if service["operator"] not in developers
         )
 
-        def mutate(lab):
+        def as_operator(lab):
+            lab["catalog_names"] = [operator]
+            lab["admission_basis"] = "reviewed_service"
+
+        self.assertEqual(self.lab_errors(self.catalog_with_lab(as_operator)), [])
+
+        def wrong_basis(lab):
             lab["catalog_names"] = [operator]
 
-        errors = self.lab_errors(self.catalog_with_lab(mutate))
+        errors = self.lab_errors(self.catalog_with_lab(wrong_basis))
+        self.assertTrue(any("must be reviewed_service" in e for e in errors), errors)
+
+        def robot_maker(lab):
+            as_operator(lab)
+            lab["catalog_names"].append("Boston Dynamics")
+            lab["systems"] = ["spot"]
+
+        errors = self.lab_errors(self.catalog_with_lab(robot_maker))
+        self.assertTrue(any("must be reviewed_robot" in e for e in errors), errors)
+
+        def without_service(lab):
+            lab["admission_basis"] = "reviewed_service"
+            lab["catalog_names"] = ["Boston Dynamics"]
+
+        errors = self.lab_errors(self.catalog_with_lab(without_service))
         self.assertTrue(
-            any("develops no reviewed model release" in e for e in errors), errors
+            any("no qualifying reviewed release" in e for e in errors), errors
         )
         self.assertFalse(any("names no catalog record" in e for e in errors), errors)
 

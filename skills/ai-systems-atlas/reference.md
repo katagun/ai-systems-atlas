@@ -45,7 +45,7 @@ Packs are unscored. Repository stars are descriptive. `pack_type` comes from `pa
 
 `id, name, url, description, lab_type, admission_basis, headquarters, research_locations, parent_organization, organization_note, display_order, catalog_names, systems, channels, safety_framework, evidence, verified_at`
 
-Labs are unscored. `lab_type`, `admission_basis`, `headquarters`, and optional `research_locations` use the published taxonomy. Each channel is `{kind, url}`. `display_order` controls which organization marks are previewed on Elements. To join lab records, match `catalog_names` to model `developer`, service `operator`, runtime `maintainer`, specification `stewards`, pack `steward`, or robot `manufacturer`. `systems` can list IDs of reviewed systems and robots. For imported model discovery, match the namespace before `/` in `source_id` to a namespace from one of the lab's reviewed models. See [docs/LABS.md](../../docs/LABS.md).
+Labs are unscored. Each must have a reviewed model, system, robot or inference service. Use the first applicable link in that order for `admission_basis`. `lab_type`, `admission_basis`, `headquarters`, and optional `research_locations` use the published taxonomy. Each channel is `{kind, url}`. `display_order` controls which organization marks are previewed on Elements. To join lab records, match `catalog_names` to model `developer`, service `operator`, runtime `maintainer`, specification `stewards`, pack `steward`, or robot `manufacturer`. `systems` can list IDs of reviewed systems and robots. For imported model discovery, match the namespace before `/` in `source_id` to a namespace from one of the lab's reviewed models. See [docs/LABS.md](../../docs/LABS.md).
 
 ## `robots.json` record fields
 

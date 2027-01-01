@@ -8,7 +8,7 @@ Atlas combines an autonomously reviewed catalog, automated discovery metadata, a
 1. Read only the relevant topic below, then follow its links to specific policies or ADRs as needed. Research history (`docs/RESEARCH.md`, `docs/superpowers/`) is optional context for tasks about those decisions, not startup reading.
 2. Preserve unrelated user changes.
 3. Use `uv` for Python work; setup commands are below.
-4. Decide inclusion by the collection's relevance and operational boundary, never by license or source model.
+4. Decide inclusion by the collection's relevance and operational boundary, never by license or source model. Each lab must have at least one qualifying reviewed model, system, robot or inference service ([ADR 059](docs/adr/059-labs-require-a-reviewed-release.md)).
 5. Base license classifications on authoritative, scoped license/terms evidence covering every material license; README claims and GitHub SPDX detection are insufficient.
 6. Assign exactly one compatible `system_family` and `primary_role` only to system records in `projects.json`; traits are not roles.
 7. Keep scores within their taxonomy-defined profiles: system families, inference services, local runtimes, and reviewed models. Specifications, agent packs, labs, and robots are unscored; mixed discovery hides scores and comparisons.

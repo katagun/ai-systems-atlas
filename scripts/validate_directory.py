@@ -1981,13 +1981,11 @@ def validate_lab_catalog_names(
     names_by_field: dict[str, set[str]],
     enum_ids: dict[str, set[str]],
     project_ids: set[str],
-    robot_ids: set[str],
+    robot_makers: dict[str, str],
     errors: list[str],
 ) -> set[str]:
-    """Each catalog name must name a record; a lab needs a reviewed release, a
-    reviewed system it developed, or a published frontier-model commitment
-    (ADR 044, ADR 048)."""
-    # An announced lab joins to nothing, so it may carry no names at all (ADR 044).
+    """Require the strongest verified release link for every lab (ADR 059)."""
+    # A system can identify its maker by ID alone.
     validate_string_list(lab, "catalog_names", None, prefix, errors, allow_empty=True)
     values = lab.get("catalog_names")
     basis = lab.get("admission_basis")
@@ -2000,7 +1998,12 @@ def validate_lab_catalog_names(
     # bases read the two apart: a robot is not a reviewed system.
     listed = {item for item in lab.get("systems") or [] if isinstance(item, str)}
     systems = listed & project_ids
-    robots = listed & robot_ids
+    robots = listed & robot_makers.keys()
+    for robot in sorted(robots):
+        if robot_makers[robot] not in names:
+            errors.append(
+                f"{prefix}: catalog_names must include the manufacturer of {robot}"
+            )
     for name in sorted(names):
         if not name.strip() or name != name.strip():
             errors.append(
@@ -2008,73 +2011,30 @@ def validate_lab_catalog_names(
             )
         elif not any(name in field_names for field_names in names_by_field.values()):
             errors.append(f"{prefix}: catalog name {name!r} names no catalog record")
-    # The bases are ordered from the strongest join to the weakest, so a record
-    # never understates its own join and never hides an absence behind stronger
-    # vocabulary. Each direction is refused, not merely permitted.
-    develops_release = bool(names & names_by_field["developer"])
-    strongest = "reviewed_release" if develops_release else None
-    for present, basis_name in (
-        (systems, "reviewed_system"),
-        (robots, "reviewed_robot"),
+    for required, matches, reason in (
+        (
+            "reviewed_release",
+            names & names_by_field["developer"],
+            "has a reviewed model release",
+        ),
+        ("reviewed_system", systems, "has a reviewed system"),
+        ("reviewed_robot", robots, "makes a reviewed robot"),
+        (
+            "reviewed_service",
+            names & names_by_field["operator"],
+            "operates a reviewed inference service",
+        ),
     ):
-        if present and strongest is None:
-            strongest = basis_name
-    if basis == "reviewed_release":
-        # The original gate: the organization must have a release in the collection.
-        if not develops_release:
-            weaker = strongest or "frontier_announcement"
-            errors.append(
-                f"{prefix}: develops no reviewed model release, so its admission basis "
-                f"must be {weaker} (ADR 044, ADR 048, ADR 053)"
-            )
-    elif basis == "reviewed_system":
-        # A research group whose reviewed work is a system, not a release (ADR 048).
-        if develops_release:
-            errors.append(
-                f"{prefix}: has a reviewed model release, so its admission basis must "
-                "be reviewed_release (ADR 044)"
-            )
-        elif not systems:
-            weaker = strongest or "frontier_announcement"
-            errors.append(
-                f"{prefix}: develops no reviewed system, so its admission basis must "
-                f"be {weaker} (ADR 048, ADR 053)"
-            )
-    elif basis == "reviewed_robot":
-        # A hardware maker whose reviewed work is a robot it makes (ADR 053).
-        if develops_release:
-            errors.append(
-                f"{prefix}: has a reviewed model release, so its admission basis must "
-                "be reviewed_release (ADR 044)"
-            )
-        elif systems:
-            errors.append(
-                f"{prefix}: has a reviewed system, so its admission basis must be "
-                "reviewed_system (ADR 048)"
-            )
-        elif not robots:
-            errors.append(
-                f"{prefix}: makes no reviewed robot, so its admission basis must be "
-                f"{strongest or 'frontier_announcement'} (ADR 053)"
-            )
-    elif basis == "frontier_announcement":
-        # Recorded before any release, so it joins to nothing by construction. Any
-        # reviewed record would make a stronger basis the honest one.
-        if develops_release:
-            errors.append(
-                f"{prefix}: has a reviewed model release, so its admission basis must "
-                "be reviewed_release (ADR 044)"
-            )
-        elif systems:
-            errors.append(
-                f"{prefix}: has a reviewed system, so its admission basis must be "
-                "reviewed_system (ADR 048)"
-            )
-        elif robots:
-            errors.append(
-                f"{prefix}: makes a reviewed robot, so its admission basis must be "
-                "reviewed_robot (ADR 053)"
-            )
+        if matches:
+            if basis != required:
+                errors.append(
+                    f"{prefix}: {reason}, so its admission basis must be {required} (ADR 059)"
+                )
+            break
+    else:
+        errors.append(
+            f"{prefix}: no qualifying reviewed release for this admission basis (ADR 059)"
+        )
     return names
 
 
@@ -2210,7 +2170,6 @@ def validate_labs(
     tax: Taxonomy,
     catalog: dict[str, list[Any]],
     index: ProjectIndex,
-    robot_ids: set[str],
     *,
     errors: list[str],
 ) -> list[Any]:
@@ -2224,6 +2183,14 @@ def validate_labs(
         labs_data, "labs.json", "1.0", "labs", errors
     )
     names_by_field = organization_names(catalog)
+    robot_makers = {
+        robot["id"]: robot["manufacturer"]
+        for robot in catalog["robots"]
+        if isinstance(robot, dict)
+        and isinstance(robot.get("id"), str)
+        and isinstance(robot.get("manufacturer"), str)
+    }
+    product_ids = index.ids | robot_makers.keys()
     joins = index_lab_joins(catalog)
     owners: dict[tuple[str, str], Any] = {}
     for lab in labs_value:
@@ -2269,11 +2236,11 @@ def validate_labs(
                 f"{LAB_DISPLAY_ORDER_STEP}"
             )
         names = validate_lab_catalog_names(
-            lab, prefix, names_by_field, enum_ids, index.ids, robot_ids, errors
+            lab, prefix, names_by_field, enum_ids, index.ids, robot_makers, errors
         )
         validate_lab_research_locations(lab, prefix, enum_ids, errors)
         validate_string_list(
-            lab, "systems", index.ids | robot_ids, prefix, errors, allow_empty=True
+            lab, "systems", product_ids, prefix, errors, allow_empty=True
         )
         systems = {item for item in lab.get("systems") or [] if isinstance(item, str)}
         github_orgs = validate_lab_channels(
@@ -4742,7 +4709,6 @@ def validate(root: Path = ROOT) -> list[str]:
             "robots": robots_value,
         },
         index,
-        robot_ids={item["id"] for item in robots_value if isinstance(item, dict)},
         errors=errors,
     )
     robot_repos = {
