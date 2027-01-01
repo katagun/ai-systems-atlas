@@ -863,18 +863,22 @@
   // Large indexes encode common words as uppercase runs in otherwise
   // lowercase text. Expand once per fetch, before filters or phrase matching.
   // Smaller indexes and older deployments serve the plain id-to-text map.
-  function decodeSearchIndex(payload, modelPayload) {
+  function decodeSearchIndex(payload, cards) {
     const isMap = value => value && typeof value === "object" && !Array.isArray(value);
     if (!isMap(payload)) throw new Error("Invalid search index");
-    // The model index shares the card payload's ID order. Older indexes
+    // Positional indexes share the card payload's ID order. Older indexes
     // already include the IDs and can be used on their own.
+    let labs;
     if (Array.isArray(payload.runs)) {
-      const rows = modelPayload?.models;
-      if (!payload.model_order || payload.model_order !== modelPayload?.model_order
+      const [collection, order] = payload.lab_order ? ["labs", "lab_order"]
+        : payload.system_order ? ["systems", "system_order"] : ["models", "model_order"];
+      const rows = cards?.[collection];
+      if (!payload[order] || payload[order] !== cards?.[order]
           || !Array.isArray(rows) || rows.length !== payload.runs.length
           || typeof payload.words !== "string" || rows.some(row => !row?.id)) {
-        throw new Error("Mismatched model search index");
+        throw new Error("Mismatched search index");
       }
+      if (collection === "labs") labs = rows;
       const runs = Object.fromEntries(rows.map((row, i) => [row.id, payload.runs[i]]));
       payload = { words: payload.words, runs };
     }
@@ -913,6 +917,13 @@
     }
     if (Object.values(index).some(text => typeof text !== "string"
         || (text.startsWith("\t") && !/^\t[a-z_ ]+\t/.test(text)))) throw new Error("Invalid search entry");
+    // Restore the fields after organization_note in their original order,
+    // including the separator for an empty alias list or an absent parent.
+    if (labs) {
+      for (const lab of labs) {
+        index[lab.id] += (" " + lab.catalog_names.join(" ") + " " + (lab.parent_organization || "")).toLowerCase();
+      }
+    }
     return index;
   }
 

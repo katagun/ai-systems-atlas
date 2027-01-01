@@ -419,6 +419,9 @@ def searchable_text(value) -> str:
     return str(value)
 
 
+SEARCH_ORDER = {"models": "model_order", "systems": "system_order", "labs": "lab_order"}
+
+
 def search_entry(collection: str, record: dict) -> str:
     """Reuse the ordered scalar prefix already on each card.
 
@@ -428,6 +431,10 @@ def search_entry(collection: str, record: dict) -> str:
     still need to travel with the index.
     """
     fields = SEARCH_FIELDS[collection]
+    if collection == "labs":
+        # The lab card also holds the two fields after organization_note.
+        # The positional decoder appends them after expanding the note.
+        fields = fields[: fields.index("organization_note") + 1]
     shared = []
     for field in fields:
         if field not in BOOT_FIELDS[collection] or (
@@ -676,11 +683,12 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                 }
             )
         index = search_index(collection, records)
-        if collection == "models":
-            # Model search can reuse the IDs in the card request. Reject a
+        if collection in SEARCH_ORDER:
+            # Search can reuse the IDs in the card request. Reject a
             # mismatched pair of cached files even if the row counts agree.
             order = hashlib.sha256(dumps(list(index["runs"])).encode()).hexdigest()
-            envelope["model_order"] = index["model_order"] = order
+            field = SEARCH_ORDER[collection]
+            envelope[field] = index[field] = order
             index["runs"] = list(index["runs"].values())
         payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
         payloads[f"app/search/{collection}.json"] = dumps(index)
