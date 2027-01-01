@@ -78,13 +78,15 @@ test("exact combinations sum to the reviewed population with one row per release
   await page.goto("/?view=explore");
   await expect(page.locator("#explore-data-note")).toContainText(`${models.length} reviewed releases`);
   const names = Object.fromEntries(taxonomy.model_distribution_modes.map(mode => [mode.name, mode.id]));
-  const rows = await page.locator(".access-combos-section tbody tr").evaluateAll(items => items.map(item => ({
+  const rows = await page.locator(".access-combos-section tbody tr:has(th)").evaluateAll(items => items.map(item => ({
     label: item.querySelector("th").textContent,
     count: Number(item.querySelector("strong").textContent),
+    share: item.querySelector(".combo-share").textContent,
+    interactive: Boolean(item.querySelector("button")),
   })));
   expect(rows.length).toBe(2 ** taxonomy.model_distribution_modes.length);
   let sum = 0;
-  for (const { label, count } of rows) {
+  for (const { label, count, share, interactive } of rows) {
     const modes = label === "No recorded distribution" ? null : label.endsWith(" only")
       ? [names[label.replace(/ only$/, "")]]
       : label.split(" + ").map(name => names[name]);
@@ -93,10 +95,42 @@ test("exact combinations sum to the reviewed population with one row per release
       return modes === null ? actual.length === 0 : actual.join("+") === [...modes].sort().join("+");
     });
     expect(count).toBe(expected.length);
+    expect(share).toBe(`${Math.round(1000 * count / models.length) / 10}%`);
+    expect(interactive).toBe(count > 0 && modes !== null);
     sum += count;
   }
   expect(sum).toBe(models.length);
   expect(errors).toEqual([]);
+});
+
+test("exact combinations use one count per row with readable shares and full-width disclosure", async ({ page }) => {
+  await page.goto("/?view=explore");
+  const table = page.getByRole("table", { name: "Exact combinations" });
+  await expect(table.getByRole("columnheader")).toHaveText(["Combination", "Releases", "Share"]);
+  await page.evaluate(() => document.fonts.ready);
+  const button = table.getByRole("button").first();
+  const count = await button.textContent();
+  expect(count).toMatch(/^\d+$/);
+  await expect(button).toHaveAccessibleName(new RegExp(`^${count} releases? · `));
+  const track = table.locator(".access-route-track").first();
+  const ratio = await track.evaluate(bar => bar.firstElementChild.offsetWidth / bar.offsetWidth);
+  expect(ratio).toBeCloseTo(Number(count) / models.length, 2);
+  for (const width of [375, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect(track).toBeHidden();
+    await expectCellsToFit(table.locator("th, td:visible"), width);
+    const box = await button.boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await button.press("Enter");
+    const members = table.locator(".access-combo-members:visible");
+    await expect(members.getByRole("button")).toHaveCount(Number(count));
+    expect((await members.boundingBox()).width).toBeGreaterThan(.9 * (await table.boundingBox()).width);
+    await expect(button).toHaveText(count);
+    await button.press("Space");
+    await expect(members).toHaveCount(0);
+    await expect(button).toBeFocused();
+  }
+  await expect(page).toHaveURL(/\?view=explore$/);
 });
 
 test("combination members disclose and open record dialogs with Back restoring Explore", async ({ page }) => {
@@ -116,6 +150,8 @@ test("combination members disclose and open record dialogs with Back restoring E
   await page.goBack();
   await expect(recordView(page, "model")).not.toBeVisible();
   await expect(page.locator("#explore")).toBeVisible();
+  await expect(list).toBeVisible();
+  await expect(member).toBeFocused();
 });
 
 test("trait co-occurrence rows sum to each family's active systems", async ({ page }) => {
@@ -167,6 +203,29 @@ test("deployment flips axes on phones without changing links, shares or keyboard
   await page.setViewportSize({ width: 1280, height: 720 });
   await expect(grid.locator("tbody tr")).toHaveCount(families);
   expect(await counts()).toEqual(desktop);
+});
+
+test("license and provider tables keep every local-first outcome in view", async ({ page }) => {
+  await page.goto("/?view=explore#deployment-title");
+  const tables = page.locator('#local-license-table, [id^="cooccur-provider-local-"].deployment-table');
+  await expect(tables).toHaveCount(4);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1280, 375, 320, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expectCellsToFit(tables.locator("th, .deployment-cell"), width);
+    for (const table of await tables.all()) {
+      const region = table.locator("..");
+      await expect(region).not.toHaveAttribute("tabindex", "0");
+      await expect(region).not.toHaveAttribute("aria-describedby");
+      await expect(table.getByRole("columnheader").last()).toHaveText("Not recorded");
+      const box = await table.boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(await region.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+      const target = await table.locator(".deployment-cell").first().boundingBox();
+      expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+    }
+  }
+  await expect(page.locator("#local-license-table-hint")).toBeHidden();
 });
 
 async function positionDeploymentCaption(page, id, gap) {
@@ -614,8 +673,16 @@ for (const theme of ["light", "dark"]) {
     await expect(page.locator("#deployment-heatmap")).toBeVisible();
     expect(await page.locator("#deployment-heatmap").evaluate(table => table.scrollWidth <= table.parentElement.clientWidth)).toBe(true);
     await expect(page.locator("#deployment-heatmap").locator("..")).not.toHaveAttribute("tabindex", "0");
-    for (const table of ["#cooccur-provider-deployment-agent_system", "#local-license-table"]) {
+    for (const table of ["#cooccur-provider-deployment-agent_system", "#cooccur-local-deployment-agent_system"]) {
       const scroll = page.locator(table).locator("..");
+      const hint = page.locator(`${table}-hint`);
+      await expect(hint).toBeVisible();
+      await expect(scroll).toHaveAttribute("aria-describedby", `${table.slice(1)}-hint`);
+      const gap = await scroll.evaluate(region => {
+        const note = document.getElementById(region.getAttribute("aria-describedby"));
+        return region.getBoundingClientRect().top - note.getBoundingClientRect().bottom;
+      });
+      expect(gap).toBeGreaterThanOrEqual(0);
       await scroll.focus();
       await page.keyboard.press("ArrowRight");
       await expect.poll(() => scroll.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);

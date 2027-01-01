@@ -2162,17 +2162,33 @@ function initBadgeTooltip() {
 // aside for the comparison tray, which owns the same edge of the viewport, and
 // come back as the stored choice says once it closes.
 const BADGE_LEGEND_STORAGE_KEY = "atlas.badgeLegend";
+const BADGE_LEGEND_TITLES = {
+  systems: "System badges", inference: "Service badges", runtimes: "Runtime badges", models: "Model badges",
+  specifications: "Spec badges", robots: "Robot badges", labs: "Lab badges",
+};
 function badgeLegendPreference() {
   try {
     const stored = localStorage.getItem(BADGE_LEGEND_STORAGE_KEY);
     if (stored === "open" || stored === "closed") return stored;
   } catch {}
-  return window.matchMedia("(max-width: 720px)").matches ? "closed" : "open";
+  return mobileLayout.matches ? "closed" : "open";
 }
 function setBadgeLegendPreference(value) {
   try { localStorage.setItem(BADGE_LEGEND_STORAGE_KEY, value); } catch {}
   state.badgeLegendPreference = value;
   syncBadgeLegend();
+}
+// Only visibility persists. The desktop grid expands on request, while a
+// phone goes straight from the header chip to the full key above navigation.
+function sizeBadgeLegend(expand) {
+  const strip = $("#badge-legend");
+  const toggle = $("#badge-legend-expand");
+  const expanded = !strip.hidden && (mobileLayout.matches || expand);
+  strip.classList.toggle("is-expanded", expanded);
+  $("#badge-legend-title").textContent = expanded ? strip.dataset.title : "Key";
+  toggle.setAttribute("aria-expanded", String(expand));
+  toggle.textContent = expand ? "Collapse key" : "Expand key";
+  $("#badge-legend-items").scrollTop = 0;
 }
 function syncBadgeLegend() {
   const strip = $("#badge-legend");
@@ -2189,6 +2205,7 @@ function syncBadgeLegend() {
   const shown = Boolean(legend) && $("#comparison-tray").hidden;
   const open = shown && (state.badgeLegendPreference || badgeLegendPreference()) === "open";
   if (legend) {
+    strip.dataset.title = BADGE_LEGEND_TITLES[inDirectory ? state.directoryCollection : activeViewId] || "Badge families";
     $("#badge-legend-items").dataset.mode = legend.mode;
     $("#badge-legend-items").innerHTML = legend.mode === "families"
       ? legend.families.map(family => `<li data-family="${escapeHTML(family.id)}" title="${escapeHTML(family.meaning)}">${AppCore.familyEmblem(family.id)}<span>${escapeHTML(family.name)}</span></li>`).join("")
@@ -2197,20 +2214,40 @@ function syncBadgeLegend() {
   strip.hidden = !open;
   chip.hidden = !shown || open;
   chip.setAttribute("aria-expanded", String(open));
+  sizeBadgeLegend(open && $("#badge-legend-expand").getAttribute("aria-expanded") === "true");
   document.body.classList.toggle("has-badge-legend", open);
 }
 function initBadgeLegend() {
   const strip = $("#badge-legend");
   const chip = $("#badge-legend-chip");
+  const toggle = $("#badge-legend-expand");
+  const close = $("#badge-legend-close");
+  const items = $("#badge-legend-items");
   // The strip's height depends on the scope and the viewport width, so the
   // page's bottom clearance and scroll padding read the measured height from
   // --legend-h instead of guessing a budget.
   new ResizeObserver(() => {
     document.documentElement.style.setProperty("--legend-h", `${strip.hidden ? 0 : strip.getBoundingClientRect().height}px`);
+    // Let the keyboard scroll short sheets, without adding stops on emblems.
+    items.tabIndex = strip.classList.contains("is-expanded") && items.scrollHeight > items.clientHeight ? 0 : -1;
   }).observe(strip);
   // Focus follows the toggle so a keyboard reader is not dropped on the page.
-  $("#badge-legend-close").addEventListener("click", () => { setBadgeLegendPreference("closed"); chip.focus(); });
-  chip.addEventListener("click", () => { setBadgeLegendPreference("open"); $("#badge-legend-close").focus(); });
+  close.addEventListener("click", () => { setBadgeLegendPreference("closed"); chip.focus(); });
+  chip.addEventListener("click", () => { setBadgeLegendPreference("open"); close.focus(); });
+  toggle.addEventListener("click", () => sizeBadgeLegend(toggle.getAttribute("aria-expanded") === "false"));
+  strip.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !strip.classList.contains("is-expanded")) return;
+    if (mobileLayout.matches) close.click();
+    else {
+      sizeBadgeLegend(false);
+      toggle.focus();
+    }
+  });
+  mobileLayout.addEventListener("change", () => {
+    const focused = chip === document.activeElement || strip.contains(document.activeElement);
+    syncBadgeLegend();
+    if (focused) (strip.hidden ? chip : close).focus({ preventScroll: true });
+  });
   $("#badge-legend-more").addEventListener("click", event => { event.preventDefault(); activateView("taxonomy"); });
   syncBadgeLegend();
 }
@@ -2235,7 +2272,7 @@ function packCard(pack, { mixed = false } = {}) {
     <div class="card-top"><div class="card-identity">${cardMark(pack)}<div><p class="family-label">${mixed ? "Agent pack · " : ""}${escapeHTML(typeLabel)}</p><h2>${escapeHTML(pack.name)}</h2><div class="repo">${escapeHTML(pack.steward)}</div></div></div></div>
     <span class="role-badge">${escapeHTML(packHosts(pack))}</span>
     <div class="license-row">${cardLicenses(pack, { mixed })}</div>
-    ${cardDescription(pack, { compact: mixed })}
+    ${cardDescription(pack)}
     ${badgeRow(AppCore.cardBadges("pack", pack))}
     <div class="card-footer"><span>${footerFacts(starCount(pack), escapeHTML(taxonomyName("pack_install_mechanisms", pack.install_mechanism)))}${pack.status === "active" ? "" : ` · ${escapeHTML(label(pack.status))}`}</span>${detailsButton("data-pack", pack.id, pack.name)}</div>
   </article>`;
@@ -2258,7 +2295,7 @@ function specificationCard(specification, { mixed = false } = {}) {
       <div class="card-top"><div><p class="family-label">${mixed ? "Specification · " : ""}${escapeHTML(taxonomyName("specification_types", specification.specification_type))}</p><h2>${escapeHTML(specification.short_name)}</h2><div class="repo">${escapeHTML(specification.repo || new URL(specification.url).hostname)}</div></div><span class="status-badge">${version}</span></div>
       <span class="role-badge">${escapeHTML(taxonomyName("specification_scopes", specification.scope))}</span>
       <div class="license-row">${cardLicenses(specification, { mixed })}</div>
-      ${cardDescription(specification, { compact: mixed })}
+      ${cardDescription(specification)}
       <div class="tags"><span>${escapeHTML(taxonomyName("specification_statuses", specification.status))}</span><span>${escapeHTML(specification.stewards[0])}</span></div>
       ${badgeRow(AppCore.cardBadges("spec", specification))}
       <div class="card-footer"><span>${footerFacts(starCount(specification), "No editorial score")}</span>${detailsButton("data-specification", specification.id, specification.name)}</div>
@@ -2322,7 +2359,7 @@ function labCard(lab, { mixed = false } = {}) {
   return `<article class="project-card lab-card${mixed ? " mixed-directory-card" : ""}">
     <div class="card-top"><div class="card-identity">${cardMarkWithGeography("lab", lab)}<div><p class="family-label">${mixed ? "Lab · " : ""}${escapeHTML(taxonomyName("lab_types", lab.lab_type))} · ${escapeHTML(taxonomyName("countries", lab.headquarters))}</p><h2>${escapeHTML(lab.name)}</h2><div class="repo">${origin}</div></div></div></div>
     ${modes.length ? `<span class="role-badge">${escapeHTML(modes.map(mode => taxonomyName("model_distribution_modes", mode)).join(" · "))}</span>` : ""}
-    ${cardDescription(lab, { compact: mixed })}
+    ${cardDescription(lab)}
     ${counts ? `<div class="tags">${counts}</div>` : ""}
     ${labRelatedMarkup(lab, releases, systems)}
     ${badgeRow(AppCore.cardBadges("lab", lab))}
@@ -2342,7 +2379,7 @@ function robotCard(robot, { mixed = false } = {}) {
   return `<article class="project-card robot-card${mixed ? " mixed-directory-card" : ""}">
     <div class="card-top"><div class="card-identity">${cardMarkWithGeography("robot", robot)}<div><p class="family-label">${mixed ? "Robot · " : ""}${escapeHTML(formLabel)}</p><h2>${escapeHTML(robot.name)}</h2><div class="repo">${escapeHTML(robot.manufacturer)}</div></div></div></div>
     <span class="role-badge">${escapeHTML(taxonomyName("robot_availability", robot.availability))}</span>
-    ${cardDescription(robot, { compact: mixed })}
+    ${cardDescription(robot)}
     ${badgeRow(AppCore.cardBadges("robot", robot))}
     <div class="card-footer"><span>${robot.status === "active" ? "Unscored" : escapeHTML(label(robot.status))}</span>${detailsButton("data-robot", robot.id, robot.name)}</div>
   </article>`;
@@ -2386,16 +2423,23 @@ function importedModelCard(model, { mixed = false } = {}) {
 // Only split off a recognized, complete trailing disclosure. Unrecognized
 // wording stays in the description, and the underlying record is untouched.
 function reviewNotice(text) {
-  return text?.match(/ Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.$/);
+  const review = text?.match(/(?: Reviewed (?:and double-checked )?by automation under (ADR 05[58])(?: with human spot-checks)?[.;] [Vv]erify against the cited evidence\.)+$/);
+  if (!review) return null;
+  // A refresh can precede the original review. Keep both statements verbatim
+  // and surface the outstanding check even when the disclosure is collapsed.
+  const refresh = text.slice(0, review.index).match(/ (?:Evidence refreshed|Framework citation refreshed|Metadata and lifecycle updated) by automation under ADR 055\. Human spot-check pending\.$/);
+  const index = refresh?.index ?? review.index;
+  return { index, text: text.slice(index), policy: review[1], pending: Boolean(refresh) };
 }
 
 function reviewDisclosure(name, notice) {
   if (!notice) return "";
-  return `<details class="card-review"><summary>Automated review · ${escapeHTML(notice[1])}<span class="visually-hidden"> for ${escapeHTML(name)}</span></summary><p>${escapeHTML(notice[0].trim())}</p></details>`;
+  const label = notice.pending ? "Human spot-check pending" : `Automated review · ${notice.policy}`;
+  return `<details class="card-review${notice.pending ? " review-pending" : ""}"><summary>${escapeHTML(label)}<span class="visually-hidden"> for ${escapeHTML(name)}</span></summary><p>${escapeHTML(notice.text.trim())}</p></details>`;
 }
 
-function cardDescription(record, { compact = true, className = "" } = {}) {
-  const notice = compact && reviewNotice(record.description);
+function cardDescription(record, { className = "" } = {}) {
+  const notice = reviewNotice(record.description);
   const text = notice ? record.description.slice(0, notice.index) : record.description;
   return `<p${className ? ` class="${className}"` : ""}>${escapeHTML(text)}</p>${reviewDisclosure(record.name, notice)}`;
 }
@@ -2429,7 +2473,7 @@ function inferenceCard(service, { mixed = false } = {}) {
   return `<article class="project-card inference-service-card${mixed ? " mixed-directory-card" : ""}">
     <div class="card-top"><div class="card-identity">${cardMark(service)}<div><p class="family-label">${escapeHTML(label)}</p><h2>${escapeHTML(service.name)}</h2><div class="repo">${escapeHTML(service.operator)}</div></div></div>${score}</div>
     <span class="role-badge">${escapeHTML(service.api_styles.map(item => taxonomyName("inference_api_styles", item)).join(" · "))}</span>
-    ${cardDescription(service, { compact: mixed })}
+    ${cardDescription(service)}
     ${badgeRow(AppCore.cardBadges("inference", service))}
     <div class="card-footer"><span>${footer}</span>${actions}</div>
   </article>`;
@@ -2446,7 +2490,7 @@ function runtimeCard(runtime, { mixed = false } = {}) {
     <div class="card-top"><div class="card-identity">${cardMark(runtime)}<div><p class="family-label">${escapeHTML(label)}</p><h2>${escapeHTML(runtime.name)}</h2><div class="repo">${escapeHTML(mixed ? runtime.maintainer : runtime.repo || runtime.maintainer)}</div></div></div>${score}</div>
     <span class="role-badge">${escapeHTML(runtime.api_styles.map(item => taxonomyName("inference_api_styles", item)).join(" · "))}</span>
     ${licenses}
-    ${cardDescription(runtime, { compact: mixed })}
+    ${cardDescription(runtime)}
     ${badgeRow(AppCore.cardBadges("runtime", runtime))}
     <div class="card-footer"><span>${footer}</span>${actions}</div>
   </article>`;
@@ -2510,7 +2554,7 @@ function modelDescriptionMarkup(text, preview) {
   if (!preview) return escapeHTML(text);
   const notice = reviewNotice(text);
   const excerpt = notice ? text.slice(0, notice.index) : text;
-  const review = notice ? `<span class="model-review" data-policy="${escapeHTML(notice[1])}"><span class="visually-hidden">${escapeHTML(notice[0])}</span></span>` : "";
+  const review = notice ? `<span class="model-review${notice.pending ? " review-pending" : ""}" data-policy="${escapeHTML(notice.policy)}"><span class="visually-hidden">${escapeHTML(notice.text)}</span></span>` : "";
   return `<span class="model-excerpt">${escapeHTML(excerpt)}</span>${review}`;
 }
 
@@ -2548,7 +2592,9 @@ function reviewedModelCard(model, { mixed = false } = {}) {
 const mixedSystemCard = record => systemCard(record, { mixed: true });
 
 function tableCell(value, kind = "") {
-  return `<td${kind ? ` class="${kind}-cell"` : ""}>${escapeHTML(value ?? "")}</td>`;
+  const text = escapeHTML(value ?? "");
+  const content = kind === "score" && text ? `<span>${text}</span>` : text;
+  return `<td${kind ? ` class="${kind}-cell"` : ""}>${content}</td>`;
 }
 
 function listName(attribute, record, extra = "") {
@@ -2565,7 +2611,7 @@ const FIT_HEADERS = new Set(["Local-first", "Reviewed", "Score", "Stars", "Compa
 
 function resultsTable(headers, rows) {
   return `<table class="results-table"><thead><tr>${headers.map(header => {
-    const classes = [header === "Compare" ? "compare-cell" : "", FIT_HEADERS.has(header) ? "fit-cell" : ""].filter(Boolean).join(" ");
+    const classes = [header === "Compare" ? "compare-cell" : "", header === "Score" ? "score-heading" : "", FIT_HEADERS.has(header) ? "fit-cell" : ""].filter(Boolean).join(" ");
     return `<th scope="col"${classes ? ` class="${classes}"` : ""}>${escapeHTML(header)}</th>`;
   }).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
 }
@@ -2588,19 +2634,24 @@ function systemListHeaders(context) {
   return headers;
 }
 
-function listFacts(label, more) {
-  if (!more.length) return tableCell(label, "token");
-  return `<td class="token-cell"><details><summary>${escapeHTML(label)}</summary>${escapeHTML(more.join(", "))}</details></td>`;
+function listFacts(label, more, badges = "") {
+  const text = escapeHTML(label ?? "");
+  const facts = more.length ? `<details><summary>${text}</summary>${escapeHTML(more.join(", "))}</details>` : text;
+  return `<td class="token-cell">${badges}${facts}</td>`;
 }
 
 function systemListRow(project, context) {
   const showScore = !context.mixed && Boolean(context.family);
-  const licenses = listFacts(sourceModelName(project.source_model), project.licenses || []);
+  // On phones, keep the role directly below the name and let badges
+  // share a line with the license disclosure. Each badge appears once.
+  const badges = badgeRow(AppCore.cardBadges("system", project));
+  const identity = listName("data-project", project, mobileLayout.matches ? "" : badges);
+  const licenses = listFacts(sourceModelName(project.source_model), project.licenses || [], mobileLayout.matches ? badges : "");
   const [mode, ...others] = (project.deployment || []).map(value => taxonomyName("deployment_modes", value));
   const deploy = listFacts(others.length ? `${mode} +${others.length}` : mode, others);
   const stars = project.stars == null ? (context.mixed ? "" : "No GitHub metrics") : compactNumber(project.stars);
   const local = project.local_first === true ? "Yes" : project.local_first === false ? "No" : "Not recorded";
-  return `<tr>${listName("data-project", project, badgeRow(AppCore.cardBadges("system", project)))}${tableCell(roleName(project.primary_role), "role")}${deploy}${licenses}${tableCell(local, "fit")}${tableCell(state.systemReviewDates[project.id] || "Not recorded", "fit")}${tableCell(showScore ? String(project.score.overall) : "", "score")}${tableCell(stars, "fit")}${context.comparable ? listCompare("system", project, showScore) : ""}</tr>`;
+  return `<tr>${identity}${tableCell(roleName(project.primary_role), "role")}${deploy}${licenses}${tableCell(local, "fit")}${tableCell(state.systemReviewDates[project.id] || "Not recorded", "fit")}${tableCell(showScore ? String(project.score.overall) : "", "score")}${tableCell(stars, "fit")}${context.comparable ? listCompare("system", project, showScore) : ""}</tr>`;
 }
 
 function renderAllDirectoryEntries() {
@@ -3203,18 +3254,22 @@ function deploymentReport(id, title, note, heading, columns, rows, choice = titl
   const label = escapeHTML(title);
   return `<div class="deployment-report" data-choice="${escapeHTML(choice)}">
     <p id="${id}-caption" tabindex="-1"><strong>${label}</strong> ${escapeHTML(note)}</p>
+    <p class="runtime-scroll-hint" id="${id}-hint" hidden><span aria-hidden="true">↔</span> Scroll horizontally to see all columns.</p>
     <div class="deployment-scroll" role="region" aria-label="${label}">
       <table id="${id}" class="deployment-table" aria-describedby="${id}-caption" aria-label="${label}">
         <thead><tr><th scope="col">${escapeHTML(heading)}</th>${columns}</tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <p class="runtime-scroll-hint" hidden>Scroll horizontally to see all columns.</p>
   </div>`;
 }
 
 function deploymentColumns(columns) {
   return columns.map(column => `<th scope="col">${escapeHTML(column.name)}</th>`).join("");
+}
+
+function deploymentRowHeading(name, count) {
+  return `<th scope="row">${escapeHTML(name)}<small>${count} active ${count === 1 ? "system" : "systems"}</small></th>`;
 }
 
 function systemAnalysisTable(id, title, note, heading, rows, columns, facet, rowFacet) {
@@ -3225,7 +3280,7 @@ function systemAnalysisTable(id, title, note, heading, rows, columns, facet, row
     const body = columns.map((column, index) => `<tr><th scope="row">${escapeHTML(column.name)}</th>${rows.map(row => systemAnalysisCell(row.cells[index], row, facet, rowFacet)).join("")}</tr>`).join("");
     return deploymentReport(id, title, note, "Deployment", heads, body);
   }
-  const body = rows.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.count} active systems</small></th>${row.cells.map(cell => systemAnalysisCell(cell, row, facet, rowFacet)).join("")}</tr>`).join("");
+  const body = rows.map(row => `<tr>${deploymentRowHeading(row.name, row.count)}${row.cells.map(cell => systemAnalysisCell(cell, row, facet, rowFacet)).join("")}</tr>`).join("");
   return deploymentReport(id, title, note, heading, deploymentColumns(columns), body, rowFacet === "family" ? title : "License × local-first");
 }
 
@@ -3234,9 +3289,15 @@ function syncDeploymentScroll() {
     if (!region.clientWidth) continue;
     const wide = region.scrollWidth > region.clientWidth;
     if (wide === region.hasAttribute("tabindex")) continue;
-    region.nextElementSibling.hidden = !wide;
-    if (wide) region.tabIndex = 0;
-    else region.removeAttribute("tabindex");
+    const hint = region.previousElementSibling;
+    hint.hidden = !wide;
+    if (wide) {
+      region.tabIndex = 0;
+      region.setAttribute("aria-describedby", hint.id);
+    } else {
+      region.removeAttribute("tabindex");
+      region.removeAttribute("aria-describedby");
+    }
   }
 }
 
@@ -3371,7 +3432,7 @@ function renderSystemDeployment(dates) {
     "System family", summary.families, summary.deployments, "deployment", "family");
   $("#system-deployment-content").innerHTML = familyTable()
     + '<div class="explore-section-heading access-matrix-section"><h3>Is local-first tied to licensing?</h3></div>'
-    + systemAnalysisTable("local-license-table", "Local-first by license classification", "Each system belongs to exactly one local-first column. Percentages use the license classification’s total.",
+    + systemAnalysisTable("local-license-table", "Local-first by license classification", "Each system counts once. Percentages are within each license group.",
       "License classification", summary.licensing, summary.localStates, "localOnly", "sourceModel")
     + renderTraitCooccurrence(groups);
   mobileLayout.addEventListener("change", () => {
@@ -3412,12 +3473,12 @@ function renderTraitCooccurrence(groups) {
   const sections = cooccur.families.map(family => {
     const name = AppCore.FAMILY_SHORT_NAMES[family.id] || family.name;
     const params = values => new URLSearchParams({ collection: "systems", family: family.id, sort: "name", ...values });
-    const ldRows = family.localDeployment.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.total} active systems</small></th>${row.cells.map((cell, index) => {
+    const ldRows = family.localDeployment.map(row => `<tr>${deploymentRowHeading(row.name, row.total)}${row.cells.map((cell, index) => {
       const mode = cooccur.deployments[index];
       return linkedCell(cell.count, family.count, params({ localOnly: row.id, deployment: mode.id }),
         `${family.name}, local-first ${row.name}, ${mode.name}: ${cell.count} of ${family.count} active systems. Browse systems`);
     }).join("")}</tr>`).join("");
-    const memberRows = (rows, columns, prefix) => rows.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.total} active systems</small></th>${row.cells.map((cell, index) => memberCell(cell, family, row.name, prefix + columns[index].name)).join("")}</tr>`).join("");
+    const memberRows = (rows, columns, prefix) => rows.map(row => `<tr>${deploymentRowHeading(row.name, row.total)}${row.cells.map((cell, index) => memberCell(cell, family, row.name, prefix + columns[index].name)).join("")}</tr>`).join("");
     const plRows = memberRows(family.providerLocal, cooccur.localStates, "Local-first · ");
     const pdRows = memberRows(family.providerDeployment, cooccur.deployments, "");
     return `<h4>${escapeHTML(family.name)}: trait co-occurrence</h4>`
@@ -3449,6 +3510,23 @@ function modelAccessCell(mode, row) {
   return `<td><a class="access-cell" href="${escapeHTML(modelAccessURL(mode.id, row.id))}" aria-label="${escapeHTML(name)}">${contents}</a></td>`;
 }
 
+function accessCombinationRow(group, total, index) {
+  const share = accessPercent(group.count, total);
+  const label = escapeHTML(group.label);
+  const count = `<strong>${group.count}</strong>`;
+  const id = `combo-members-${index}`;
+  const expandable = group.members?.length;
+  const disclosure = expandable
+    ? `<button type="button" class="link-button" data-combo-members="${escapeHTML(group.key)}" aria-expanded="false" aria-controls="${id}" aria-label="${group.count} ${group.count === 1 ? "release" : "releases"} · ${label}">${count}</button>`
+    : count;
+  const row = `<tr><th scope="row">${label}</th><td class="combo-total">${disclosure}</td>
+    <td><div class="combo-share"><span class="access-route-track" aria-hidden="true"><span style="--access-share: ${share}%"></span></span>${share}%</div></td></tr>`;
+  if (!expandable) return row;
+  // Give the member list the full table width, independent of the count column.
+  const members = group.members.map(member => `<li><button type="button" class="link-button" data-model="${escapeHTML(member.id)}">${escapeHTML(member.name)}</button></li>`).join("");
+  return `${row}<tr id="${id}" hidden><td colspan="3"><ul class="access-combo-members" aria-label="${label}">${members}</ul></td></tr>`;
+}
+
 function renderModelAccess() {
   const summary = datasets.get("explore").access;
   const date = datasets.get("explore").verified ? ` · Catalog review date ${datasets.get("explore").verified}` : "";
@@ -3466,15 +3544,8 @@ function renderModelAccess() {
   }).join("");
   const rows = summary.rows.map(row => `<tr><th scope="row">${escapeHTML(row.name)}<small>${row.count} ${row.count === 1 ? "release" : "releases"}</small></th>${row.modes.map(mode => modelAccessCell(mode, row)).join("")}</tr>`).join("");
   const combos = datasets.get("explore").combinations;
-  const comboRows = combos.groups.map(group => {
-    const share = accessPercent(group.count, combos.total);
-    const members = group.members.map(member => `<li><button type="button" class="link-button" data-model="${escapeHTML(member.id)}">${escapeHTML(member.name)}</button></li>`).join("");
-    const disclosure = group.count
-      ? `<button type="button" class="link-button" aria-expanded="false" data-combo-members="${escapeHTML(group.key)}">Show ${group.count} ${group.count === 1 ? "release" : "releases"}</button><ul class="access-combo-members" hidden>${members}</ul>`
-      : "<span>None</span>";
-    return `<tr><th scope="row">${escapeHTML(group.label)}</th><td><strong>${group.count}</strong></td><td>${share}%</td><td>${disclosure}</td></tr>`;
-  }).join("");
-  const missingRow = `<tr><th scope="row">No recorded distribution</th><td><strong>${combos.missing}</strong></td><td>${accessPercent(combos.missing, combos.total)}%</td><td><span>Not classified</span></td></tr>`;
+  const comboRows = [...combos.groups, { label: "No recorded distribution", count: combos.missing }]
+    .map((group, index) => accessCombinationRow(group, combos.total, index)).join("");
   $("#model-access-content").innerHTML = `
     <section class="access-routes" aria-labelledby="access-routes-title">
       <div class="explore-section-heading"><h2 id="access-routes-title">Access routes</h2><p>A release can offer more than one route. Select a bar to browse its models.</p></div>
@@ -3483,11 +3554,10 @@ function renderModelAccess() {
       <div class="access-scale" aria-hidden="true"><span>0%</span><span>100% of reviewed releases</span></div>
     </section>
     <section class="access-combos-section" aria-labelledby="access-combos-title">
-      <div class="explore-section-heading"><h2 id="access-combos-title">Exact combinations</h2><p>Each reviewed release appears in exactly one row, so the rows sum to ${combos.total} reviewed releases. The bars above overlap instead.</p></div>
-      <table class="access-matrix">
-        <caption>Reviewed releases by exact distribution combination. Each release appears in exactly one row; rows sum to ${combos.total}.</caption>
-        <thead><tr><th scope="col">Combination</th><th scope="col">Releases</th><th scope="col">Share</th><th scope="col">Members</th></tr></thead>
-        <tbody>${comboRows}${missingRow}</tbody>
+      <div class="explore-section-heading"><h2 id="access-combos-title">Exact combinations</h2><p id="access-combos-note">Each of the ${combos.total.toLocaleString("en-US")} reviewed releases appears once. Select a count to see the releases.</p></div>
+      <table class="access-matrix access-combos" aria-labelledby="access-combos-title" aria-describedby="access-combos-note">
+        <thead><tr><th scope="col">Combination</th><th scope="col">Releases</th><th scope="col">Share</th></tr></thead>
+        <tbody>${comboRows}</tbody>
       </table>
     </section>
     <section class="access-matrix-section" aria-labelledby="access-matrix-title">
@@ -3502,12 +3572,9 @@ function renderModelAccess() {
   const content = $("#model-access-content");
   $(".access-routes", content).after($(".explore-method"));
   content.querySelectorAll("[data-combo-members]").forEach(toggle => toggle.addEventListener("click", () => {
-    const list = toggle.nextElementSibling;
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    list.hidden = open;
-    const total = list.querySelectorAll("li").length;
-    toggle.textContent = `${open ? "Show" : "Hide"} ${total} ${total === 1 ? "release" : "releases"}`;
+    const row = document.getElementById(toggle.getAttribute("aria-controls"));
+    row.hidden = !row.hidden;
+    toggle.setAttribute("aria-expanded", String(!row.hidden));
   }));
   content.querySelectorAll('[data-model]').forEach(button => button.addEventListener("click", () => openModel(button.dataset.model)));
 }
@@ -4611,7 +4678,7 @@ function systemDialogMarkup(project) {
   // Earlier reviews can put the same trailing notice on the summary, the
   // product boundary or just the directory description. Show it once.
   const notice = reviewNotice(project.why_it_matters) || reviewNotice(project.current_repo_note) || reviewNotice(project.description);
-  const withoutNotice = text => notice && text?.endsWith(notice[0]) ? text.slice(0, -notice[0].length) : text;
+  const withoutNotice = text => notice && text?.endsWith(notice.text) ? text.slice(0, -notice.text.length) : text;
   const boundaryNote = project.current_repo_note
     ? `<section class="detail-block system-boundary"><h3>Product boundary</h3><p>${detailText(withoutNotice(project.current_repo_note))}</p></section>`
     : "";
@@ -4658,7 +4725,7 @@ function systemDialogMarkup(project) {
 
 function specificationDialogMarkup(specification) {
   const related = specification.related_specifications.map(relatedId => state.specifications.find(item => item.id === relatedId)).filter(Boolean);
-  return `<p class="eyebrow">${escapeHTML(taxonomyName("specification_types", specification.specification_type))} · ${escapeHTML(taxonomyName("specification_scopes", specification.scope))}</p><p>${escapeHTML(specification.description)}</p>
+  return `<p class="eyebrow">${escapeHTML(taxonomyName("specification_types", specification.specification_type))} · ${escapeHTML(taxonomyName("specification_scopes", specification.scope))}</p>${cardDescription(specification)}
     <div class="detail-grid">
       <section class="detail-block"><h3>Artifact identity</h3><p><strong>Status:</strong> ${escapeHTML(taxonomyName("specification_statuses", specification.status))}</p><p><strong>Version:</strong> ${escapeHTML(specification.current_version || "Rolling / unversioned")}</p><p><strong>Steward:</strong> ${escapeHTML(specification.stewards.join(" · "))}</p>${labLinksMarkup("spec", specification)}<p><a href="${escapeHTML(specification.url)}" target="_blank" rel="noreferrer">Open official specification ↗</a></p>${specification.repo ? `<p><a href="https://github.com/${escapeHTML(specification.repo)}" target="_blank" rel="noreferrer">Open repository ↗</a></p>` : ""}</section>
       <section class="detail-block detail-terms"><h3>Licenses and terms</h3><p>${detailText(specification.license_note)}</p>${licenseEvidence(specification.license_evidence, specificationEvidenceLink)}</section>
@@ -4673,7 +4740,7 @@ function packDialogMarkup(pack) {
   const formats = (pack.packaging_formats || []).map(id => state.specifications.find(item => item.id === id)).filter(Boolean);
   const relatedPacks = (pack.related_packs || []).map(id => state.packs.find(item => item.id === id)).filter(Boolean);
   const relatedSystems = (pack.related_systems || []).map(id => state.projects.find(item => item.id === id)).filter(Boolean);
-  return `<p class="eyebrow">Agent pack · ${escapeHTML(taxonomyName("pack_types", pack.pack_type))} · Unscored</p><p>${escapeHTML(pack.description)}</p>
+  return `<p class="eyebrow">Agent pack · ${escapeHTML(taxonomyName("pack_types", pack.pack_type))} · Unscored</p>${cardDescription(pack)}
     <div class="detail-grid">
       <section class="detail-block"><h3>Pack identity</h3><p><strong>Steward:</strong> ${escapeHTML(pack.steward)}</p>${labLinksMarkup("pack", pack)}<p><strong>Status:</strong> ${escapeHTML(label(pack.status))}</p><p><strong>Hosts:</strong> ${escapeHTML(packHosts(pack))}</p><p><strong>Install:</strong> ${escapeHTML(taxonomyName("pack_install_mechanisms", pack.install_mechanism))}</p><p><a href="${escapeHTML(pack.url)}" target="_blank" rel="noreferrer">Open official page ↗</a></p><p><a href="https://github.com/${escapeHTML(pack.repo)}" target="_blank" rel="noreferrer">Open repository ↗</a></p></section>
       <section class="detail-block detail-terms"><h3>Licenses and terms</h3><p>${detailText(pack.license_note)}</p>${licenseEvidence(pack.license_evidence, specificationEvidenceLink)}</section>
@@ -4721,7 +4788,7 @@ function robotDialogMarkup(robot) {
     ? termsMarkup || "<p>No terms were published on the maker's pages at review time.</p>"
     : "<p>—</p>";
   const reviewedLine = robot.verified_at ? `<p>Reviewed ${escapeHTML(robot.verified_at)}.</p>` : "";
-  return `<p class="eyebrow">Robot · ${escapeHTML(taxonomyName("robot_form_factors", robot.form_factor))} · Unscored</p><p>${escapeHTML(robot.description)}</p>
+  return `<p class="eyebrow">Robot · ${escapeHTML(taxonomyName("robot_form_factors", robot.form_factor))} · Unscored</p>${cardDescription(robot)}
     <div class="detail-grid">
       <section class="detail-block"><h3>What it is</h3><p><strong>Maker:</strong> ${escapeHTML(robot.manufacturer)}</p>${labLinksMarkup("robot", robot)}<p><strong>Status:</strong> ${escapeHTML(label(robot.status))}</p>${robot.variants ? `<p><strong>Variants:</strong> ${escapeHTML(robot.variants)}</p>` : ""}<p><a href="${escapeHTML(robot.url)}" target="_blank" rel="noreferrer">Open official page ↗</a></p>${robot.repo ? `<p><a href="https://github.com/${escapeHTML(robot.repo)}" target="_blank" rel="noreferrer">Open repository ↗</a></p>` : ""}</section>
       <section class="detail-block detail-terms"><h3>Terms</h3><p>${detailText(robot.terms_note || "")}</p>${termsSection}</section>
@@ -4793,14 +4860,26 @@ function trustBlockMarkup(service) {
   return `<section class="detail-block" data-trust="${trustState}">${heading}<table class="trust-table">${rows}</table><h4>Third-party findings</h4>${findings}<p class="unscored-note">Each status says whether the operator publishes a statement, never what the service does. Nothing here enters the score. Reviewed ${escapeHTML(trust.verified_at)}.</p></section>`;
 }
 
+function operationalSummary(record, type, profile) {
+  return `<div class="operational-summary">
+      <div class="eyebrow">${escapeHTML(type)}<b>${escapeHTML(profile.name)}</b></div>
+      <strong>${escapeHTML(record.score.overall)} <small>/ 10</small></strong>
+    </div>${cardDescription(record)}`;
+}
+
+function operationalScoreTable(score, profile) {
+  const rows = profile.dimensions.map(dimension =>
+    `<tr><td title="${escapeHTML(dimension.definition)}"><div>${escapeHTML(label(dimension.id))} <small>${Math.round(dimension.weight * 100)}%</small></div></td><td>${detailScore(score[dimension.id])}</td></tr>`).join("");
+  return `<table class="score-table operational-score" aria-label="${escapeHTML(profile.name)}">${rows}<tr><td><strong>Overall</strong></td><td>${escapeHTML(score.overall)}</td></tr></table>`;
+}
+
 function inferenceDialogMarkup(service) {
   const profile = state.taxonomy.inference_service_score_profile;
-  const scoreRows = profile.dimensions.map(dimension => `<tr><td title="${escapeHTML(dimension.definition)}">${escapeHTML(label(dimension.id))} · ${Math.round(dimension.weight * 100)}%</td><td>${detailScore(service.score[dimension.id])}</td></tr>`).join("");
-  return `<p class="eyebrow">${escapeHTML(taxonomyName("inference_service_types", service.service_type))} · ${escapeHTML(profile.name)} ${escapeHTML(service.score.overall)}</p><p>${escapeHTML(service.description)}</p>
+  return `${operationalSummary(service, taxonomyName("inference_service_types", service.service_type), profile)}
     <div class="detail-grid">
       <section class="detail-block"><h3>Service identity</h3><p><strong>Operator:</strong> ${escapeHTML(service.operator)}</p>${labLinksMarkup("inference", service)}<p><strong>Type:</strong> ${escapeHTML(taxonomyName("inference_service_types", service.service_type))}</p><p><a href="${escapeHTML(service.url)}" target="_blank" rel="noreferrer">Open official service documentation ↗</a></p></section>
       <section class="detail-block detail-terms"><h3>Governing terms</h3>${inferenceEvidenceLink(service.terms)}</section>
-      <section class="detail-block"><h3>${escapeHTML(profile.name)}</h3><table class="score-table">${scoreRows}<tr><td><strong>Overall</strong></td><td>${escapeHTML(service.score.overall)}</td></tr></table><p class="unscored-note">Operational service score only. It excludes model quality, current price, and transient latency or throughput.</p></section>
+      <section class="detail-block"><h3>${escapeHTML(profile.name)}</h3>${operationalScoreTable(service.score, profile)}<p class="unscored-note">Operational service score only. It excludes model quality, current price, and transient latency or throughput.</p></section>
       <section class="detail-block"><h3>Service boundary</h3><p>${detailText(service.service_boundary)}</p><p class="unscored-note">Companies, models, local runtimes, and system-family scores remain separate boundaries.</p></section>
       <section class="detail-block"><h3>Delivery and model sources</h3><p><strong>Delivery:</strong> ${escapeHTML(service.delivery_modes.map(item => taxonomyName("inference_delivery_modes", item)).join(" · "))}</p><p><strong>Model sources:</strong> ${escapeHTML(service.model_sources.map(item => taxonomyName("inference_model_sources", item)).join(" · "))}</p><p><strong>API styles:</strong> ${escapeHTML(service.api_styles.map(item => taxonomyName("inference_api_styles", item)).join(" · "))}</p></section>
       <section class="detail-block"><h3>Regional controls</h3><p>${detailText(service.regional_controls)}</p></section>
@@ -4815,12 +4894,11 @@ function inferenceDialogMarkup(service) {
 
 function runtimeDialogMarkup(runtime) {
   const profile = state.taxonomy.local_runtime_score_profile;
-  const scoreRows = profile.dimensions.map(dimension => `<tr><td title="${escapeHTML(dimension.definition)}">${escapeHTML(label(dimension.id))} · ${Math.round(dimension.weight * 100)}%</td><td>${detailScore(runtime.score[dimension.id])}</td></tr>`).join("");
-  return `<p class="eyebrow">${escapeHTML(taxonomyName("local_runtime_types", runtime.runtime_type))} · ${escapeHTML(profile.name)} ${escapeHTML(runtime.score.overall)}</p><p>${escapeHTML(runtime.description)}</p>
+  return `${operationalSummary(runtime, taxonomyName("local_runtime_types", runtime.runtime_type), profile)}
     <div class="detail-grid">
       <section class="detail-block"><h3>Runtime identity</h3><p><strong>Maintainer:</strong> ${escapeHTML(runtime.maintainer)}</p>${labLinksMarkup("runtime", runtime)}<p><strong>Type:</strong> ${escapeHTML(taxonomyName("local_runtime_types", runtime.runtime_type))}</p>${runtime.repo ? `<p><strong>Repository:</strong> ${escapeHTML(runtime.repo)}</p>` : ""}<p><a href="${escapeHTML(runtime.url)}" target="_blank" rel="noreferrer">Open official documentation ↗</a></p></section>
       <section class="detail-block detail-terms"><h3>Licensing</h3><p><strong>Source model:</strong> ${escapeHTML(sourceModelName(runtime.source_model))}</p><p>${detailText(runtime.license_note)}</p>${licenseEvidence(runtime.license_evidence, runtimeLicenseEvidenceLink)}</section>
-      <section class="detail-block"><h3>${escapeHTML(profile.name)}</h3><table class="score-table">${scoreRows}<tr><td><strong>Overall</strong></td><td>${escapeHTML(runtime.score.overall)}</td></tr></table><p class="unscored-note">Documented execution capability only. It excludes model quality, throughput, latency, benchmark rank, and hardware cost.</p></section>
+      <section class="detail-block"><h3>${escapeHTML(profile.name)}</h3>${operationalScoreTable(runtime.score, profile)}<p class="unscored-note">Documented execution capability only. It excludes model quality, throughput, latency, benchmark rank, and hardware cost.</p></section>
       <section class="detail-block"><h3>Runtime boundary</h3><p>${detailText(runtime.runtime_boundary)}</p><p class="unscored-note">Managed inference services, models, and system-family scores remain separate boundaries.</p></section>
       <section class="detail-block"><h3>Execution</h3><p><strong>Accelerators:</strong> ${escapeHTML(runtime.accelerators.map(item => taxonomyName("runtime_accelerators", item)).join(" · "))}</p><p><strong>Model formats:</strong> ${escapeHTML(runtime.model_formats.map(item => taxonomyName("runtime_model_formats", item)).join(" · "))}</p><p><strong>Serving:</strong> ${escapeHTML(runtime.serving_modes.map(item => taxonomyName("runtime_serving_modes", item)).join(" · "))}</p></section>
       <section class="detail-block"><h3>Interfaces and deployment</h3><p><strong>API styles:</strong> ${escapeHTML(runtime.api_styles.map(item => taxonomyName("inference_api_styles", item)).join(" · "))}</p><p><strong>Deployment:</strong> ${escapeHTML(runtime.deployment_surfaces.map(item => taxonomyName("runtime_deployment_surfaces", item)).join(" · "))}</p></section>
@@ -5000,7 +5078,7 @@ function modelTerms(model) {
   return `<section class="detail-block detail-terms"><h3>Licenses and terms</h3>
     <div class="license-row"><span class="source-badge"><span class="visually-hidden">Artifact licensing: </span>${escapeHTML(modelLicenseName(model.source_model))}</span>${declaredLicenseBadge(model)}${badges}</div>
     ${evidence}${more}
-    <details class="model-method"><summary>Review scope and rationale${notice ? ` · ${escapeHTML(notice[1])}` : ""}</summary>
+    <details class="model-method"><summary>Review scope and rationale${notice ? ` · ${escapeHTML(notice.policy)}` : ""}</summary>
       <p>These labels describe the reviewed release artifacts and mandatory terms; they do not assess training code or training data openness.</p>
       <p>${detailText(model.license_note)}</p>
     </details>
@@ -5120,7 +5198,7 @@ function labDialogMarkup(lab) {
   const releaseBlock = !relations.models.length
     ? `<section class="detail-block"><h3>Reviewed model releases · 0</h3><p>This lab is recorded on ${basis}. Atlas has yet to review a model release by this organization.</p></section>`
     : `<section class="detail-block"><h3>Reviewed model releases · ${relations.models.length}</h3><p>${modeCounts}</p><ul class="lab-release-list">${recent}</ul>${pending}<p><button type="button" class="ghost-button" data-browse-lab-models="${escapeHTML(lab.id)}">Browse all ${total} in Models →</button></p></section>`;
-  return `<p class="eyebrow">Lab · ${escapeHTML(taxonomyName("lab_types", lab.lab_type))} · Unscored</p><p>${escapeHTML(lab.description)}</p>
+  return `<p class="eyebrow">Lab · ${escapeHTML(taxonomyName("lab_types", lab.lab_type))} · Unscored</p>${cardDescription(lab)}
     <div class="detail-grid">
       <section class="detail-block"><h3>Organization</h3><p><strong>Type:</strong> ${escapeHTML(taxonomyName("lab_types", lab.lab_type))}</p><p><strong>Headquarters:</strong> ${escapeHTML(taxonomyName("countries", lab.headquarters))}</p>${(lab.research_locations || []).length ? `<p><strong>Work also happens in:</strong> ${escapeHTML((lab.research_locations || []).map(country => taxonomyName("countries", country)).join(" · "))}</p>` : ""}${lab.parent_organization ? `<p><strong>Parent organization:</strong> ${escapeHTML(lab.parent_organization)}</p>` : ""}<p><strong>Recorded because:</strong> ${escapeHTML(taxonomyName("lab_admission_bases", lab.admission_basis))}</p>${lab.catalog_names.length ? `<p><strong>Named in the catalog as:</strong> ${escapeHTML(lab.catalog_names.join(" · "))}</p>` : ""}<p><a href="${escapeHTML(lab.url)}" target="_blank" rel="noreferrer">Open official site ↗</a></p></section>
       <section class="detail-block"><h3>How it is organized</h3><p>${detailText(lab.organization_note)}</p></section>
@@ -5329,16 +5407,16 @@ function openRecordDialog(kind, id) {
     // System evidence may arrive before the rest of the record. Keep an
     // open source list and its focused link when the later request lands.
     const sources = content.querySelector(".license-evidence[open]");
-    const methodSelector = ".model-method, .system-summary .card-review";
+    const methodSelector = ".model-method, .card-review";
     const method = content.querySelector(methodSelector);
     const focused = document.activeElement;
     paintRecordDialog(dialog, record);
     // The model rationale can gain text. Keep both its state and the
-    // system disclosure's state when a later request repaints the dialog.
-    if (method) {
-      const updated = content.querySelector(methodSelector);
+    // review disclosure's state when a later request repaints the dialog.
+    const updated = content.querySelector(methodSelector);
+    if (method && updated) {
       updated.open = method.open;
-      if (method.contains(focused)) $("summary", updated).focus();
+      if (method.contains(focused)) $("summary", updated).focus({ preventScroll: true });
     }
     if (focused.matches(".model-jumps button")) {
       $$(".model-jumps button", content).find(button => button.textContent === focused.textContent)?.focus({ preventScroll: true });
@@ -5381,7 +5459,7 @@ function specificationEvidenceLink(item) {
 }
 
 function inferenceEvidenceLink(item) {
-  return `<p><strong>${escapeHTML(item.label)}:</strong> <a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">reviewed source ↗</a> <span class="evidence-date">${escapeHTML(item.verified_at)}</span></p>`;
+  return `<p class="reviewed-source"><strong>${escapeHTML(item.label)}</strong> <a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">reviewed source ↗</a> <span class="evidence-date">${escapeHTML(item.verified_at)}</span></p>`;
 }
 
 function licenseSourceLinks(item) {
@@ -5391,7 +5469,7 @@ function licenseSourceLinks(item) {
 }
 
 function runtimeLicenseEvidenceLink(item) {
-  return `<p><strong>${escapeHTML(item.license_id)}:</strong> ${escapeHTML(item.scope)} — ${licenseSourceLinks(item)}</p>`;
+  return `<p><strong>${escapeHTML(item.license_id)}:</strong> ${escapeHTML(item.scope)} <span class="evidence-links">${licenseSourceLinks(item)}</span></p>`;
 }
 
 // A record dialog is the shareable unit of the site: opening one writes a

@@ -79,6 +79,88 @@ test("closing the legend leaves a Key chip and the choice survives a reload", as
   expect(await page.evaluate(() => document.activeElement?.id)).toBe("badge-legend-close");
 });
 
+async function checkGrid(page, columns) {
+  const grid = page.locator("#badge-legend-items");
+  await expect(items(page)).toHaveText(names(badgeLegend("models")));
+  const layout = await grid.evaluate(list => {
+    const rows = Array.from(list.children);
+    return {
+      columns: new Set(rows.map(item => item.offsetLeft)).size,
+      fits: [list, ...rows].every(item => item.scrollWidth <= item.clientWidth),
+      belowHeader: list.getBoundingClientRect().top >= document.querySelector("#badge-legend-close").getBoundingClientRect().bottom,
+    };
+  });
+  expect(layout).toEqual({ columns, fits: true, belowHeader: true });
+}
+
+test("the compact key shows whole pairs and expands into a complete grid", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto("/?collection=models");
+  const toggle = page.locator("#badge-legend-expand");
+  await expect(toggle).toHaveAccessibleName("Expand key");
+  await page.evaluate(() => document.fonts.ready);
+  const url = page.url();
+  const row = await page.locator("#badge-legend-items").evaluate(list => {
+    const box = list.getBoundingClientRect();
+    const shown = Array.from(list.children, item => item.getBoundingClientRect()).filter(item => item.top < box.bottom);
+    return {
+      fits: shown.every(item => item.bottom <= box.bottom && item.right <= box.right),
+      count: shown.length,
+    };
+  });
+  expect(row.fits).toBe(true);
+  expect(row.count).toBeGreaterThan(0);
+  expect(row.count).toBeLessThan(await items(page).count());
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(legend(page).getByRole("heading")).toHaveText("Model badges");
+  await checkGrid(page, 4);
+  await expect(items(page).last()).toBeInViewport({ ratio: 1 });
+  await expectFooterClearsLegend(page);
+  await toggle.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(legend(page)).toBeVisible();
+  expect(page.url()).toBe(url);
+});
+
+test("the phone key wraps labels in two columns and scrolls below its controls on short screens", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("/?collection=models");
+  const chip = page.locator("#badge-legend-chip");
+  const close = page.locator("#badge-legend-close");
+  const grid = page.locator("#badge-legend-items");
+  await chip.press("Enter");
+  await expect(close).toBeFocused();
+  await expect(page.locator("#badge-legend-expand")).toBeHidden();
+  await page.evaluate(() => document.fonts.ready);
+  await checkGrid(page, 2);
+  const bottom = await legend(page).boundingBox();
+  expect(bottom.y + bottom.height).toBeCloseTo((await page.locator("#mobile-nav").boundingBox()).y, 0);
+  expect(await grid.evaluate(list => list.scrollHeight - list.clientHeight)).toBe(0);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await checkGrid(page, 2);
+  await expect(grid).toHaveAttribute("tabindex", "0");
+  await grid.press("End");
+  await expect(items(page).last()).toBeInViewport({ ratio: 1 });
+  await expect(close).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 667, height: 375 });
+  await checkGrid(page, 2);
+  await page.locator(".options-caption").click();
+  await expect(legend(page)).toBeHidden();
+  await page.locator("#options-done").click();
+  await expect(legend(page)).toBeVisible();
+  await close.press("Escape");
+  await expect(chip).toBeFocused();
+  await expect(legend(page)).toBeHidden();
+  await chip.click();
+  await page.reload();
+  await expect(legend(page)).toBeVisible();
+  await page.locator("#badge-legend-more").click();
+  await expect(page.locator("#taxonomy")).toBeVisible();
+});
+
 test("the legend and its Key chip step aside for the comparison tray", async ({ page }) => {
   // The Compare control only exists once a family narrows the grid to one
   // score profile (comparisons are never comparable across families), so a
@@ -152,7 +234,7 @@ test("the open legend never covers the site footer, and phones start collapsed",
   const header = await small.locator(".site-header").boundingBox();
   expect(key.y + key.height).toBeLessThanOrEqual(header.y + header.height);
 
-  // Systems is the widest scope; at phone width its strip scrolls as one row.
+  // The two-column sheet still reserves its full height above phone navigation.
   await small.goto("/?collection=systems");
   await small.locator("#badge-legend-chip").click();
   await expect(small.locator("#badge-legend")).toBeVisible();
