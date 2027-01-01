@@ -144,9 +144,11 @@ function installData() {
     state.modelSourceCount = models.source_record_count;
     state.modelUnlistedCount = models.unlisted_reviewed_count;
     applyModelDescriptions();
-    // A failed card request also prevents decoding the positional index.
-    // Restore editorial matches when Retry brings those cards back.
-    if (searchIndexFailed.delete("models") && isSearching()) fetchSearchIndex("models");
+  }
+  // A failed card request also prevents decoding a positional index.
+  // Restore editorial matches when Retry brings those cards back.
+  for (const key of added) {
+    if (positionalIndexes.has(key) && searchIndexFailed.delete(key) && isSearching()) fetchSearchIndex(key);
   }
   const rebuild = added.size || !state.labIndex || datasets.size !== installedSize;
   if (rebuild) {
@@ -4902,6 +4904,7 @@ function loadDetail(kind, record) {
 // and every filter falls back to the boot record until it lands. Only a JSON
 // object is stored, so an index is loaded exactly when its entry is truthy.
 const searchIndexes = {};
+const positionalIndexes = new Set(["models", "systems", "labs"]);
 const searchIndexRequests = {};
 // Indexes whose last fetch failed. An empty result counts one as settled, so
 // it never waits on it or asks for it again; a focused search box still does.
@@ -4919,7 +4922,7 @@ function loadSearchIndex(collection) {
       loadJSON(`app/search/${collection}.json`),
       collection === "models" ? loadModelDescriptions() : null,
       // Only the catalog loader should initiate or retry a card request.
-      collection === "models" ? pendingDatasets.get("models") : null,
+      positionalIndexes.has(collection) ? pendingDatasets.get(collection) : null,
     ]).then(([payload]) => {
       searchIndexes[collection] = AppCore.decodeSearchIndex(payload, datasets.get(collection));
       searchIndexFailed.delete(collection);

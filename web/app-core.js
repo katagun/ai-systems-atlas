@@ -78,6 +78,7 @@
     lt: "🇱🇹",
     lv: "🇱🇻",
     ma: "🇲🇦",
+    ml: "🇲🇱",
     mt: "🇲🇹",
     mw: "🇲🇼",
     my: "🇲🇾",
@@ -89,6 +90,7 @@
     py: "🇵🇾",
     qa: "🇶🇦",
     ro: "🇷🇴",
+    rs: "🇷🇸",
     sa: "🇸🇦",
     se: "🇸🇪",
     sg: "🇸🇬",
@@ -861,18 +863,22 @@
   // Large indexes encode common words as uppercase runs in otherwise
   // lowercase text. Expand once per fetch, before filters or phrase matching.
   // Smaller indexes and older deployments serve the plain id-to-text map.
-  function decodeSearchIndex(payload, modelPayload) {
+  function decodeSearchIndex(payload, cards) {
     const isMap = value => value && typeof value === "object" && !Array.isArray(value);
     if (!isMap(payload)) throw new Error("Invalid search index");
-    // The model index shares the card payload's ID order. Older indexes
+    // Positional indexes share the card payload's ID order. Older indexes
     // already include the IDs and can be used on their own.
+    let labs;
     if (Array.isArray(payload.runs)) {
-      const rows = modelPayload?.models;
-      if (!payload.model_order || payload.model_order !== modelPayload?.model_order
+      const [collection, order] = payload.lab_order ? ["labs", "lab_order"]
+        : payload.system_order ? ["systems", "system_order"] : ["models", "model_order"];
+      const rows = cards?.[collection];
+      if (!payload[order] || payload[order] !== cards?.[order]
           || !Array.isArray(rows) || rows.length !== payload.runs.length
           || typeof payload.words !== "string" || rows.some(row => !row?.id)) {
-        throw new Error("Mismatched model search index");
+        throw new Error("Mismatched search index");
       }
+      if (collection === "labs") labs = rows;
       const runs = Object.fromEntries(rows.map((row, i) => [row.id, payload.runs[i]]));
       payload = { words: payload.words, runs };
     }
@@ -911,6 +917,13 @@
     }
     if (Object.values(index).some(text => typeof text !== "string"
         || (text.startsWith("\t") && !/^\t[a-z_ ]+\t/.test(text)))) throw new Error("Invalid search entry");
+    // Restore the fields after organization_note in their original order,
+    // including the separator for an empty alias list or an absent parent.
+    if (labs) {
+      for (const lab of labs) {
+        index[lab.id] += (" " + lab.catalog_names.join(" ") + " " + (lab.parent_organization || "")).toLowerCase();
+      }
+    }
     return index;
   }
 
@@ -1086,6 +1099,14 @@
     return Object.fromEntries(card);
   }
 
+  // Mirror stable_model_id for the ASCII inputs selected by the builder.
+  function modelSlug(value) {
+    const parts = typeof value === "string" && /^\p{ASCII}+$/u.test(value)
+      && value.toLowerCase().match(/[a-z0-9]+/g);
+    if (!parts) throw new Error("Invalid model source ID");
+    return parts.join("-");
+  }
+
   function decodeModelPayload(payload) {
     if (!payload || !Object.hasOwn(payload, "model_fields")) return payload;
     const { model_fields: layouts, model_values: tables = {}, models, ...metadata } = payload;
@@ -1098,11 +1119,16 @@
       const fields = Array.isArray(entry) && Number.isInteger(entry[0]) && layouts[entry[0]];
       if (!fields || entry.length !== fields.length + 1) throw new Error("Invalid model row");
       const record = unpackModelRow(fields, entry, tables);
-      if (!Object.hasOwn(record, "id")) {
-        // Mirror stable_model_id for the ASCII source IDs selected by the builder.
-        const parts = typeof record.source_id === "string" && record.source_id.toLowerCase().match(/[a-z0-9]+/g);
-        if (!parts) throw new Error("Invalid model source ID");
-        record.id = "model-" + parts.join("-");
+      if (Object.hasOwn(record, "id_prefix")) {
+        const prefix = record.id_prefix;
+        if (Object.hasOwn(record, "id") || record.source_id !== null
+            || typeof prefix !== "string" || !/^model-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(prefix)) {
+          throw new Error("Invalid model ID prefix");
+        }
+        record.id = prefix + "-" + modelSlug(record.name);
+        delete record.id_prefix;
+      } else if (!Object.hasOwn(record, "id")) {
+        record.id = "model-" + modelSlug(record.source_id);
       }
       return record;
     });

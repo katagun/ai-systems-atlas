@@ -998,7 +998,7 @@ test("the systems scope writes the retrieval mode to the URL", () => {
 });
 
 test("the published systems index carries retrieval modes as searchable words", () => {
-  const index = decodeSearchIndex(readWebJSON("app/search/systems.json"));
+  const index = decodeSearchIndex(readWebJSON("app/search/systems.json"), readWebJSON("app/systems.json"));
   assert.match(index.llamaindex, /semantic_vector/);
   // The index holds the raw trait id; the tokenizer is what turns an
   // underscore into the space a reader's two-word query carries.
@@ -2017,6 +2017,21 @@ test("model boot accepts cached object payloads and rejects damaged packed rows"
   assert.throws(() => unpack([1, "X", "lab/x"]), /Invalid model row/);
   assert.throws(() => unpack([0, "X"]), /Invalid model row/);
   assert.throws(() => unpack([0, "X", null]), /Invalid model source ID/);
+});
+
+test("standalone model IDs require an unambiguous prefix and name", () => {
+  const decode = (fields, row) => decodeModelPayload({ model_fields: [fields], models: [[0, ...row]] });
+  const fields = ["source_id", "name", "id_prefix"];
+  const row = [null, "Tiny-2.1+", "model-lab"];
+  assert.deepEqual(decode(fields, row).models, [
+    { source_id: null, name: "Tiny-2.1+", id: "model-lab-tiny-2-1" },
+  ]);
+  for (const prefix of ["", "lab", "model-lab-", "model-lab/x", 42]) {
+    assert.throws(() => decode(fields, [null, "Tiny", prefix]), /Invalid model ID prefix/);
+  }
+  assert.throws(() => decode(fields, ["Lab/X", "Tiny", "model-lab"]), /Invalid model ID prefix/);
+  assert.throws(() => decode([...fields, "id"], [...row, "model-x"]), /Invalid model ID prefix/);
+  assert.throws(() => decode(fields, [null, "…", "model-lab"]), /Invalid model source ID/);
 });
 
 test("model value tables reject bad references and conflicting metadata layouts", () => {
@@ -3785,6 +3800,23 @@ test("model search restores card IDs and rejects stale or incomplete pairings", 
   assert.throws(() => decodeSearchIndex(search, { ...cards, model_order: "old" }));
   assert.throws(() => decodeSearchIndex({ ...search, runs: ["A"] }, cards));
   assert.throws(() => decodeSearchIndex({ ...search, runs: [null, "A"] }, cards));
+});
+
+test("lab and system indexes reject stale cards and restore lab aliases after the note", () => {
+  const labs = [
+    { id: "lab-z", catalog_names: ["One", "Two"], parent_organization: "Parent" },
+    { id: "lab-a", catalog_names: [] },
+  ];
+  const payload = { lab_order: "new", words: "name note", runs: ["\tA\tB", "\tA\tB"] };
+  const index = decodeSearchIndex(payload, { labs, lab_order: "new" });
+  assert.deepEqual(index, { "lab-z": "\tname\tnote one two parent", "lab-a": "\tname\tnote  " });
+  assert.throws(() => decodeSearchIndex(payload, { labs, lab_order: "old" }));
+  assert.throws(() => decodeSearchIndex(payload, { labs: labs.slice(1), lab_order: "new" }));
+  const systems = [{ id: "example" }];
+  const search = { system_order: "new", words: "sample", runs: ["A"] };
+  assert.deepEqual(decodeSearchIndex(search, { systems, system_order: "new" }), { example: "sample" });
+  assert.throws(() => decodeSearchIndex(search, { systems, system_order: "old" }));
+  assert.throws(() => decodeSearchIndex(search, { models: systems, model_order: "new" }));
 });
 
 test("compact search codes cross both word table boundaries", () => {

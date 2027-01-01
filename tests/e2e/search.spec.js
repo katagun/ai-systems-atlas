@@ -31,38 +31,41 @@ const allIndexesLanded = page => page.waitForFunction(() =>
 function readWeb(file) {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "web", file), "utf8"));
   if (file === "app/models.json") return decodeModelPayload(data);
-  const cards = file === "app/search/models.json" ? readWeb("app/models.json") : null;
-  return file.startsWith("app/search/") ? decodeSearchIndex(data, cards) : data;
+  if (!file.startsWith("app/search/")) return data;
+  const cards = Array.isArray(data.runs) ? readWeb(file.replace("search/", "")) : null;
+  return decodeSearchIndex(data, cards);
 }
 const indexRoute = name => new RegExp(`/app/search/${name}\\.json(\\?.*)?$`);
 const INDEX_WORD = "zyxwvutqj";
 const withIndexWord = (index, id) => ({ ...index, [id]: `${index[id]} ${INDEX_WORD}` });
 
-test("retrying unavailable model cards restores a match found only in the packed index", async ({ page }) => {
-  const cards = readWeb("app/models.json").models;
-  const row = cards.findIndex(model => model.review_status === "reviewed");
-  let release;
-  const indexStarted = new Promise(resolve => { release = resolve; });
-  let requests = 0;
-  await page.route("**/app/models.json*", async route => {
-    if (++requests > 1) return route.continue();
-    await indexStarted;
-    await route.abort();
+for (const collection of ["models", "systems", "labs"]) {
+  test(`retrying unavailable ${collection} cards restores a match found only in the packed index`, async ({ page }) => {
+    const cards = readWeb(`app/${collection}.json`)[collection];
+    const row = cards.findIndex(card => card.status !== "archived" && card.review_status !== "imported");
+    let release;
+    const indexStarted = new Promise(resolve => { release = resolve; });
+    let requests = 0;
+    await page.route(`**/app/${collection}.json*`, async route => {
+      if (++requests > 1) return route.continue();
+      await indexStarted;
+      await route.abort();
+    });
+    await page.route(indexRoute(collection), async route => {
+      release();
+      const index = await (await route.fetch()).json();
+      index.runs[row] += ` ${INDEX_WORD}`;
+      await route.fulfill({ json: index });
+    });
+    await page.goto(`/?collection=all&q=${INDEX_WORD}`);
+    const status = page.locator("#load-status");
+    await expect(status).toContainText("Partial results");
+    expect(requests).toBe(1);
+    await status.getByRole("button", { name: "Retry" }).click();
+    await expect(page.locator("#all-directory-grid h2")).toHaveText([cards[row].name]);
+    expect(requests).toBe(2);
   });
-  await page.route(indexRoute("models"), async route => {
-    release();
-    const index = await (await route.fetch()).json();
-    index.runs[row] += ` ${INDEX_WORD}`;
-    await route.fulfill({ json: index });
-  });
-  await page.goto(`/?collection=all&q=${INDEX_WORD}`);
-  const status = page.locator("#load-status");
-  await expect(status).toContainText("Partial results");
-  expect(requests).toBe(1);
-  await status.getByRole("button", { name: "Retry" }).click();
-  await expect(page.locator("#all-directory-grid h2")).toHaveText([cards[row].name]);
-  expect(requests).toBe(2);
-});
+}
 
 // Adds archived systems to the boot payload, with prose of their own so that
 // nothing else in the catalog matches their names. Systems lists active

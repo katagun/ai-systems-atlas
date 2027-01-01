@@ -14,8 +14,9 @@ const { clearControl, clearFilters, closeRecord, expectFilter, filterControl, op
 const INDEX_WORD = "zyxwvutsrq";
 const readIndex = name => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "web", "app", "search", `${name}.json`), "utf8"));
 async function onlyInIndex(page, name) {
-  const cards = name === "models" ? decodeModelPayload(require("../../web/app/models.json")) : null;
-  const index = decodeSearchIndex(readIndex(name), cards);
+  const payload = readIndex(name);
+  const cards = Array.isArray(payload.runs) ? require(`../../web/app/${name}.json`) : null;
+  const index = decodeSearchIndex(payload, name === "models" ? decodeModelPayload(cards) : cards);
   const [first] = Object.keys(index);
   await page.route(`**/app/search/${name}.json*`, route => route.fulfill({ json: { ...index, [first]: `${index[first]} ${INDEX_WORD}` } }));
 }

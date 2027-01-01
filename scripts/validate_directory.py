@@ -9,6 +9,7 @@ import re
 import sys
 import urllib.parse
 from datetime import date, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -3110,12 +3111,19 @@ def publisher_site(url: object) -> str | None:
     host many publishers share, or the full subdomain on a host whose subdomains
     belong to different publishers. None for anything that is not a public HTTPS URL.
     """
+    # Malformed JSON fields may be unhashable. Cache only the pure string
+    # lookup, never the evidence or the result of validating a record.
+    return _publisher_site(url) if isinstance(url, str) else None
+
+
+@lru_cache(maxsize=16384)
+def _publisher_site(url: str) -> str | None:
     host = https_url_host(url)
     if host is None:
         return None
     host = host.removeprefix("www.")
     if host in SHARED_PUBLISHER_HOSTS:
-        owner = urllib.parse.urlsplit(str(url)).path.strip("/").split("/", 1)[0]
+        owner = urllib.parse.urlsplit(url).path.strip("/").split("/", 1)[0]
         return f"{host}/{owner.lower()}" if owner else None
     labels = host.split(".")
     keep = (

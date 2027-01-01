@@ -12,6 +12,7 @@ from scripts.validate_directory import (
     MODELS_DEV_REPO,
     PUBLISHED_DATA,
     index_lab_joins,
+    publisher_site,
     validate,
     validate_lab_joins,
     weighted_overall,
@@ -49,9 +50,16 @@ class ValidationPolicyTests(unittest.TestCase):
         return temporary, root
 
     def write_json(self, path: Path, value: dict) -> None:
-        path.write_text(
-            json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        # Both copies use the same encoding. Avoid reindenting the entire
+        # model catalog for each single-field mutation.
+        path.write_text(json.dumps(value, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def test_publisher_site_keeps_shared_host_owners_separate(self) -> None:
+        for owner in ("alpha", "beta", "alpha"):
+            url = f"https://huggingface.co/{owner}/model"
+            self.assertEqual(publisher_site(url), f"huggingface.co/{owner}")
+        for invalid in ([], {}, None, "http://huggingface.co/alpha/model"):
+            self.assertIsNone(publisher_site(invalid))
 
     SAMPLE_RUNTIME: ClassVar[dict] = {
         "id": "sample-runtime",

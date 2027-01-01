@@ -1,0 +1,292 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-addisai-addis-scribe-oromo-streaming",
+      "sha256": "5c40df45932548326073a760d5a4b295f9e83f22d1eeef5f7185496393bef5c2",
+      "challenge": "Is Afaan Oromo simply a switch on the multilingual base? Does the cloud service identify the same checkpoint?",
+      "outcome": "I compared the Oromo training description and archive with the multilingual parent and the separate Wolaytta release. The card explicitly links the October 27 download to the om selector. I checked the service terms separately from redistribution rights."
+    },
+    {
+      "record": "models:model-addisai-addis-scribe-swahili-streaming",
+      "sha256": "8ea5bcfc35271c000a79b8bcfd0912ae6992feca3653542c21020013d9d20816",
+      "challenge": "Are these the same Swahili weights that Tonykip released, and did Addis publish on the repository creation date?",
+      "outcome": "The card documents further speech training and names Tonykip as an intermediate checkpoint. The organization published the model on November 13 after a November 2 upload. I checked the parent declarations and the API language selector."
+    },
+    {
+      "record": "models:model-addisai-addis-scribe-tigrinya-streaming",
+      "sha256": "ca3e5bee6d18d37560106094164b6571dd1b37fa308b148d11b54c115e7058bc",
+      "challenge": "Does the Amharic prompt in the example mean the publisher mislabeled this file as Tigrinya?",
+      "outcome": "The publisher explicitly reuses prompt slot 49 and names Tigrinya speech as the training language. I verified the separate archive, October 29 launch and ti language option. The API and download refer to the same release."
+    },
+    {
+      "record": "models:model-addisai-addis-scribe-wolaytta-streaming",
+      "sha256": "41705c998278f03115243bccb6941e8fe5cbf80c00ba465f382dd6be93c2c562",
+      "challenge": "Did Addis release this model in November? Could its local prompt index identify the Oromo weights?",
+      "outcome": "The public event is dated December 9 despite the November 2 upload. The Wolaytta file differs from the Oromo archive even though the two use the same numeric prompt slot. The named language and hosted selectors resolve that ambiguity."
+    },
+    {
+      "record": "models:model-ai-tech-ar-tehuelche-nano",
+      "sha256": "bac8cf7f4c68a7019dfdace5a6742ccf5146032d916e1f143a2747e7203a1dbd",
+      "challenge": "Is this a Qwen adaptation or a second release alongside the identically named GGUF repository?",
+      "outcome": "I checked both December 30 file histories and the model card. AI-Tech trained the model and tokenizer from scratch, used Qwen3 as the export architecture and provided a Q8 copy for local runtimes. Both cards name the same share-alike terms without a separate license file."
+    },
+    {
+      "record": "models:model-bilgem-ai-bilge-9b-base",
+      "sha256": "f399b249c6cf81177d126c10f925aa838dd31116a9252a27e05d6a9cb2af5c6d",
+      "challenge": "Is the Qwen3 architecture label evidence of a Qwen fine-tune that shipped in July under Apache alone?",
+      "outcome": "The developer documents training from scratch. The Hub activity shows publication on December 11 after July repository setup. I checked the gated release against the full Community License, the naming rules and the separate terms governing use. Those terms preclude an unrestricted label."
+    },
+    {
+      "record": "models:model-bilgem-ai-bilge-embedding-1b",
+      "sha256": "d25d98546eabf45f0ad0027f8d5adb764522e6df7486900f0b6601f31e564b49",
+      "challenge": "Could the publisher’s 1B base decoder and this encoder be the same model with different inference settings?",
+      "outcome": "I checked the architecture change and contrastive training. The encoder uses bidirectional attention and its own weights. The upload predates the December 11 publication. I verified the 8,192-token input limit and added the vLLM pooling option after checking the bidirectional attention setting. The grant has the same additional conditions as the 9B base."
+    },
+    {
+      "record": "models:model-bilgem-ai-bilge-gemma3-27b-translate",
+      "sha256": "07cddf3812bbc41e0c489fb8373db4b8c1b2cf392a648f200d6c5048e4cff922",
+      "challenge": "Does the image-to-text tag establish visual input, and did the July publication event mark availability of the reviewed weights?",
+      "outcome": "The card and official catalog document two text translation directions. All twelve current weight shards date to December 11, when the other Bilge downloads launched. I used this release date and excluded the July repository event and December 22 card update. I checked the license selector and retained the Gemma conditions alongside Bilge’s own rules."
+    },
+    {
+      "record": "models:model-eqlx-ai-eqlx-bilge-9b-finans-lora",
+      "sha256": "d250abf0f0669ce078a003175c5cc04b34f95e361f05932e9ed1aa94a5f30eea",
+      "challenge": "Is this a repackaged copy of the public base that includes all necessary weights and a permissive grant?",
+      "outcome": "I checked the adapter file, change notice and training description. The package omits the base weights. Its license text matches Bilge’s, and its naming policy and the parent’s download conditions apply separately. The adapter debuted on December 14. The same repository replaced the adapter with v2 on December 24, adding the cited document tasks. I kept a single release history."
+    },
+    {
+      "record": "models:model-eqlx-ai-eqlx-guard-0-6b",
+      "sha256": "26fb35d0b97e007f8ced27bfcb6ac372a629786dbd58d35b1d57d419fa869ec3",
+      "challenge": "Does the use of a generative parent make this a chat model, or does Tier-2 describe a risk threshold?",
+      "outcome": "The output contract asks for a policy verdict and reasons. Tier-2 describes its place after the fast classifier. I checked the December 28 release and the next day’s v3 update under the same ID. The publisher calls its GGUF file a conversion. Only the upstream grant has a full text."
+    },
+    {
+      "record": "models:model-geniustree-pruksa",
+      "sha256": "7d3a75bd35b3e5decc7bd28c9a1586e7cd94eb1717306fa7368f0885bf0581ef",
+      "challenge": "Does the later ONNX replacement date the v3.0 model, and do the NVIDIA restrictions for Pruksa-Stream carry across?",
+      "outcome": "I matched the December 11 NeMo release and the December 19 correction to the offline export. Both upstream cards name CC BY 4.0. I checked the December 23 attribution correction and retained declaration status for those parents."
+    },
+    {
+      "record": "models:model-geniustree-pruksa-stream",
+      "sha256": "ee743f9c29549d0c7e327b0b6c5234878dfa5c8327b625af1569a8537d72f825",
+      "challenge": "Could the offline model and streaming model share one open license, or is streaming only a decoding option?",
+      "outcome": "The two checkpoints use different NECTEC models. I traced this one back to the English Nemotron streaming weights and reopened the December 23 corrected notice and NVIDIA agreement. The December 11 v3.0 weights precede the sample streaming script."
+    },
+    {
+      "record": "models:model-iapp-openthai2-1-asr-edge-20261205",
+      "sha256": "36e24ca0eed1198360d4170bda72291b1eb951ade84aa047a1255fd342978cdf",
+      "challenge": "Is Edge a conversion of the larger Offline checkpoint or an adaptation of the similarly shaped Typhoon recognizer?",
+      "outcome": "I checked the notice against the publisher’s December 5 release. iApp trained Edge from random weights. The MLX and ONNX builds preserve the same trained model. I matched the Edge API, checked its terms and used the revised December 10 license."
+    },
+    {
+      "record": "models:model-iapp-openthai2-1-asr-offline-20261212",
+      "sha256": "26f8a4af7f223a1c09aa3979c481dfc60ad5cf55be2e1d0232b3b2c27d6454b0",
+      "challenge": "Does the December 12 identifier reflect first availability, and is Chinda ASR Pro another name for the same service?",
+      "outcome": "The publisher event and weight history establish December 11. I matched the Offline API separately from Chinda, its teacher, and checked both upstream cards. The notice gives MIT terms for an unnamed intermediate adaptation. I retained declaration status for the chain."
+    },
+    {
+      "record": "models:model-iapp-openthai2-1-asr-streaming-20261202",
+      "sha256": "3479aa76d11bd1563fe26275e311616f8241e0c2f549272661af0fe1601b4484",
+      "challenge": "Does the hosted Realtime endpoint serve these weights, and did the November repository already carry the current license?",
+      "outcome": "The release page dates 2.1 to December 2 and says the hosted service still runs 2.0. I checked the December 10 license change and the preserved NVIDIA and NeMo terms. The current files bearing 2.0 and 2.1 names have matching hashes. The notice preserves earlier OpenMDW grants."
+    },
+    {
+      "record": "models:model-iapp-openthai2-2-qwen4-35b-a3b",
+      "sha256": "3d297f5c276b087cd901653b96351cac5879296b77a3cff55e53868f806328f7",
+      "challenge": "Is the dated release the December 6 model, and should the stricter revision and four precision variants each count again?",
+      "outcome": "I checked the December 7 update to the output layer, the 2.2.1 version notice and its parent. The earlier tag preserves 2.2.0. The December 7 exports supersede an older note about GGUF availability. The vision tower stayed unchanged and the card reports video tests. Both complete licenses are Apache 2.0."
+    },
+    {
+      "record": "models:model-ingriid-ai-gudrun-9b-public",
+      "sha256": "cbfef05968076801fda5d2ee305cbd67267ac1fa01c3e70f36a217cbc2f5dcef",
+      "challenge": "Does the decision trainer imply a general judgment model, and can the release inherit the base model’s permissive license?",
+      "outcome": "I checked the scoring example against the release files. It returns one relevance probability per article for a given profile, with a caller-selected threshold. I treated that as ranking. The named parent revision matches the Apache grant and the adapter has a separate noncommercial declaration."
+    },
+    {
+      "record": "models:model-kaicedraconsulting-mms-ful-map-action-v1",
+      "sha256": "cd573783db3b1ac77240ae7cdf97c23f0b97cc88842e5ae5e07d89960d9e31bc",
+      "challenge": "Do the adapter-only training changes mean that the download requires a second checkpoint?",
+      "outcome": "The release includes the frozen backbone and the updated adapter and output layers in one weight file. I matched the standalone loading example and the December 9 publication event. I distinguished the recording terms from the weights and checked the parent grant."
+    },
+    {
+      "record": "models:model-kaicedraconsulting-nllb600-bm-fr-map-action-v2",
+      "sha256": "42af507071e243c5a04f6d21611b373f3171d3d2608375f4b7dd609e6fdff500",
+      "challenge": "Does the sample namespace identify a separate publisher or does the v1 baseline require another entry?",
+      "outcome": "The KaicedraConsulting repository contains the November 17 v2 weights. The sample uses the project name. I checked the general first stage and the subsequent training on recognition errors. The Apache-licensed alternative was an experiment and does not license these weights."
+    },
+    {
+      "record": "models:model-kaicedraconsulting-nllb600-ff-fr-map-action-v1",
+      "sha256": "1bdd06b435651c97250055a1fad40635e184e6b19b239c13e231bccb2ad1787a",
+      "challenge": "Is this a second speech recognizer for Malian Fulfulde, or a repackaging of the Bambara translator with equal file size?",
+      "outcome": "I checked the text tokenizer, forced French output, separate weights and fine-tuning pairs. The activity log confirms December 9. The selected source language is Nigerian Fulfulde. The training corpus notice is separate from the noncommercial model grant."
+    },
+    {
+      "record": "models:model-kaicedraconsulting-plaintes-fr-classifieur-v2",
+      "sha256": "e6514b46f93a8bd8a042db92db1d6185d8a334528eb746314f22560f2aa21a3d",
+      "challenge": "Are the two folders separately launched releases or is this a general embedding model?",
+      "outcome": "I verified two sets of classification weights with different label counts in one v2 release and one version history. They return decisions from the same incident taxonomy. I checked the base encoder and its initialization separately and found no separately versioned release for either folder."
+    },
+    {
+      "record": "models:model-kaicedraconsulting-soloba-bm-map-action-v3",
+      "sha256": "dea762384a7f4d227689cb271139436ef78618ebe6ce99c24ef6b474331bc074",
+      "challenge": "Is v3 only a copy of RobotsMali’s identically numbered Soloba checkpoint?",
+      "outcome": "The November archive documents additional training with corrected report audio and a separate evaluation. I traced Soloba v3 through v2 and v0 to the Parakeet CTC grant. I recorded Map Action’s mandatory display instruction separately from those grants."
+    },
+    {
+      "record": "models:model-kormo-vl-kormo-web-11b",
+      "sha256": "1b107f47d46d1b75060aba08affee940e60abb8a5d1b0f2ad644af68945512e7",
+      "challenge": "Was KORMo-Web-10B an earlier separate model, or is 11B another Qwen adaptation with a larger decoder?",
+      "outcome": "The November 15 history shows the 10B label changing after the weight upload. The publisher describes the KORMo language backbone and SigLIP encoder separately. I checked all four declarations and excluded a separate diffusion model from the release."
+    },
+    {
+      "record": "models:model-kormo-vl-kormo-web-4b",
+      "sha256": "44fd7faa9f57287b4676c044ae1b3e409026dadf4d30551765676a490a88d785",
+      "challenge": "Is the later four-bit Apple build a separate release, or was the original already available at repository creation?",
+      "outcome": "The November 14 shell predates the November 15 weight upload. I confirmed its Qwen3.5-4B lineage and both parent licenses. The four-bit file is an export, and the Chrome extension requires a local model server."
+    },
+    {
+      "record": "models:model-kormo-vl-kormo-web-9b",
+      "sha256": "f695684f253b6da223479542c976b6a08fa8e3b843094de8192562b636275186",
+      "challenge": "Does the November 14 card establish a public checkpoint, and is this the same model as the 4B browser agent?",
+      "outcome": "The first card explicitly says weights would follow. I verified the November 15 upload and compared the distinct parent and file size. The tool calls are text consumed by browser software. I checked the 9B and 9B Base licenses independently."
+    },
+    {
+      "record": "models:model-litteraturbanken-fenrir-ocr",
+      "sha256": "c7838eaefc1e0883399f478ee672f23b8259980eb537c6a070a164bb4aee6c9f",
+      "challenge": "Does a four-bit conversion of Swe19centOCR warrant a separate model release?",
+      "outcome": "I verified that the publisher trained a distinct adapter in addition to packaging the converted base. I matched the exact parent revision in the notice, followed it to Qwen3-VL and counted one release for both reading modes. The separate training page license covers source data."
+    },
+    {
+      "record": "models:model-nbailab-nordlyd-asr-qwen0-6b-dec26preview",
+      "sha256": "319d39c463d0d6f1a1c2b6d48e4f727adf2bd3d333b0e7b334c8a46958f2abcd",
+      "challenge": "Does the demo prove a hosted API for this model or include word timing in its weights?",
+      "outcome": "The library names the December 0.6B model in its interactive tool. Its API example describes a self-hosted deployment. I checked the timestamp option and found it loads a distinct aligner. The public release followed the December 5 upload on December 8. The intermediate tokenizer repository was inaccessible. The released checkpoint includes the library’s tokenizer files and license."
+    },
+    {
+      "record": "models:model-nbailab-nordlyd-asr-qwen1-7b-dec26preview",
+      "sha256": "6b8301129da8f1c76f8233af1d01d045a62da43ab17ac6a32fe2992398e10d2e",
+      "challenge": "Is the December preview a new name for the smaller model, and does the production warning take away commercial rights?",
+      "outcome": "I checked the separate 1.7B weights and demo. The publisher describes reinforcement training and explicitly calls its deployment advice advisory. The beta has its own upload conditions. The public release followed the December 5 upload on December 8. The intermediate tokenizer repository was inaccessible. The released checkpoint includes the library’s tokenizer files and license."
+    },
+    {
+      "record": "models:model-nbailab-nordlyd-forcedaligner-qwen0-6b-dec26preview",
+      "sha256": "3cb8cda594624bc6017d572011c5b5130fbbc029de4be2290a2fba174c1bbc16",
+      "challenge": "Is this the transcription model’s decoder, and does the public aligner demo specifically offer December weights?",
+      "outcome": "I checked the separate December 8 release and the classifier configuration. The model assigns time bins to words already supplied and flags mismatches. It has its own weights. The beta links to a November model, so I counted only the download. The model card advises review use while explicitly publishing Apache terms."
+    },
+    {
+      "record": "models:model-nbailab-nordlyd-translate-gemma4b-nov26preview",
+      "sha256": "a58f7740f7342348d72f8078012ad347e68fadf99af37b63fcb9afac4114b09b",
+      "challenge": "Is this a CC0 model because the library used public-domain parallel texts, and do the parent’s supported inputs apply?",
+      "outcome": "The card and demo name the November preview. I checked the public activity twice. The weights were published October 19 and the card was updated November 19. The card documents text translation only. I verified that the Gemma terms name TranslateGemma in their appendix and cover derivatives. CC0 applies to a training subset."
+    },
+    {
+      "record": "models:model-petlja-qwen3-14b-sr-teaching-assistant-lora",
+      "sha256": "ff146619937aac3c4b752d15840409de34d0cae50d99ae00fbcca322d4cccc9e",
+      "challenge": "Does the foundation release a complete model under the name Qwen3-14B-ft or just test the original Qwen model?",
+      "outcome": "I matched the evaluation alias to the trained adapter, tokenizer and December 23 upload. The download lacks full parent weights. I checked the separate Qwen grant and retained the declaration for the adaptation. The examples require lesson context."
+    },
+    {
+      "record": "models:model-robotsmali-soloni-ic-slot-fintech-v0",
+      "sha256": "5b8f21b82496b4177ee8381891221ae201e70eceb7cd3fba3ae7a97292727451",
+      "challenge": "Does this model execute transactions, transcribe audio or only classify a request? Is the mobile prototype a second distribution?",
+      "outcome": "The decoder returns a scenario, action label and entities. The demonstration consumes these labels separately. I checked the August weight upload against September documentation edits, traced the encoder to Parakeet and kept the application safeguards distinct from the weight grant."
+    },
+    {
+      "record": "models:model-shisa-ai-soku-2-1",
+      "sha256": "72120df1e6dbd6d465d4851c6cbb7edce06f5224847db11cf021cfa87fd43d90",
+      "challenge": "Is Soku 2.1 a December release distinct from DE-2.1, and does the SDK default establish its hosted identifier?",
+      "outcome": "The October 19 upload names DE-2.1. The December changelog confirms the rename and the revision history shows card updates only. I checked the publisher’s API list for the 2.1 identifier because the SDK example defaults to an older name. Its probability readout and the merged update distinguish this release from ordinary generation and DE-2."
+    },
+    {
+      "record": "models:model-sprintml-pii-radar",
+      "sha256": "4dce64fe5721080e5620f542a1df7b4eaa4e1809d95ce1cb7f5daff1b7baf530",
+      "challenge": "Does the model merely label personal data, and does the later browser version represent new training?",
+      "outcome": "I checked the regeneration output and decoder against the separate ONNX card. PII-RADAR generates replacement text in a single pass. The first public release was the December 21 browser export. The publisher made the full checkpoint public on December 22 after a December 13 upload. I counted the formats once. The copy threshold controls editing and carries no maker risk classification."
+    },
+    {
+      "record": "labs:lab-addis-ai",
+      "sha256": "07d0cdc2f0411f0624c1cd89699ad26816a3e9ed3be611f3100498791dc38750",
+      "challenge": "Do the brand, Ethiopian governing law or the work on Ethiopian languages establish headquarters in Ethiopia?",
+      "outcome": "I reopened the service terms, privacy notice and Swiss site terms. All give the same notice location in Orpund. They describe operations across Ethiopia and Europe, so I used the single notice address and kept the operating regions in the note. The API documentation and weight cards identify one publisher."
+    },
+    {
+      "record": "labs:lab-ai-tech-ar",
+      "sha256": "a8cf45bf09ed28af1fb375e8e3ce6f1183b7311e7a7b883470cbf80568ae0f21",
+      "challenge": "Does the single account listed on the Hub represent a private project or a product called AR.T.L.A.S.?",
+      "outcome": "I followed the publisher link from the release to ai-tech.ar. The company identifies its headquarters in Tucumán and names both AR.T.L.A.S. and EdTech SimuLab as its products. Its other technology services support the broader company classification."
+    },
+    {
+      "record": "labs:lab-eqlx",
+      "sha256": "9672917d04789e6e3754f4477ed34fcb8159b9dfd702f6889c91d71b85b64b5f",
+      "challenge": "Does the company only install models for clients, and is Türkiye just the jurisdiction of the website?",
+      "outcome": "The about page and registered office both locate eqlx in Istanbul. I checked the trained classifier and separate finance adapter under its publishing name. Customer deployment controls on its security page do not establish a frontier capability framework."
+    },
+    {
+      "record": "labs:lab-genius-tree",
+      "sha256": "d6def1f8b115e1418e6b3f24470ba4210998341c3196eab89db398928475207e",
+      "challenge": "Does the Hub account represent one contributor repackaging NECTEC models rather than a developer organization?",
+      "outcome": "The company describes its software business and Thai address, and the account links to that site. I checked the copyright notices and training sections. Genius-Tree identifies its own further training and distinguishes the NECTEC parents."
+    },
+    {
+      "record": "labs:lab-iapp-technology",
+      "sha256": "a8161296b13e1bd7233709212813135d810e9daee2d8431105e5b78fa934aca9",
+      "challenge": "Does the earlier OpenThaiGPT name or the launch partnership with AIEAT identify a different developer?",
+      "outcome": "I checked the company site, head office, weight licenses and verified publisher account. The streaming release credits iApp with development and AIEAT with the launch. The service terms expressly separate downloads from the API."
+    },
+    {
+      "record": "labs:lab-ingriid",
+      "sha256": "7ff1c6ca7a46ed028b92ca44bddab180a908b1e7689be5603323c38b2f5de9b9",
+      "challenge": "Is Ingriid a product of Astriid or just the host of a model developed by someone else?",
+      "outcome": "I reopened the rendered company page because a plain text fetch missed the company details. It identifies Ingriid AS in Oslo, describes in-house model training and links to the publisher that released GUDRUN. Astriid is a separate application maker."
+    },
+    {
+      "record": "labs:lab-kaist-mlp-lab",
+      "sha256": "03f29299fe5cd82265d3deb363e65576e35eb63e638cd20044feff8c51f78983",
+      "challenge": "Could KORMo-VL be a separate publisher, or a collection of browser tools from an unaffiliated developer?",
+      "outcome": "The lab page and release credits name KAIST MLP Lab, and the same GitHub organization publishes its browser extension. The institute identifies its main campus in Daejeon and the lab’s own code profile independently lists South Korea."
+    },
+    {
+      "record": "labs:lab-litteraturbanken",
+      "sha256": "8a6077bbe1b6cbbf9279578a9840b9f79d8c6ebcde9aa3b31dc4eb86995d2151",
+      "challenge": "Could this be an individual’s model on a personal account or the work of one of the member universities?",
+      "outcome": "I traced the publisher and credits on Fenrir to the association. Its history identifies a nonprofit with several members. The association’s plan names Gothenburg as its editorial base, while Finland appears in the list of member organizations."
+    },
+    {
+      "record": "labs:lab-map-action",
+      "sha256": "3b322f8aeb9ceb9a59f9f2884a0244a068592a5a20d6d07c8c18e3f68e3b9586",
+      "challenge": "Could Kaicedra Consulting and Map Action be separate labs, and could Bamako be only a site where citizens contribute reports?",
+      "outcome": "The platform terms and privacy notice identify Kaicedra Consulting SAS as the operator and data controller. Its company page lists headquarters in Bamako. The models link to the same reporting platform, whose business extends beyond its models."
+    },
+    {
+      "record": "labs:lab-petlja-foundation",
+      "sha256": "23bb85d11da1e037af01c3d25f1e19c6a6fec697a4fce3eaa20f2fe294969448",
+      "challenge": "Should the model belong to UNICEF or the developer of its Qwen base?",
+      "outcome": "I checked the adapter credits and the project description against the foundation’s terms. They identify Petlja as the developer, locate the foundation in Belgrade and distinguish the UNICEF project from the team that trained the model."
+    },
+    {
+      "record": "labs:lab-robotsmali",
+      "sha256": "7d117c7d493e63346a663ab9e14c5b1b7e9aa1ff8f1ea7ce12390ce56e84701e",
+      "challenge": "Does the name identify a robotics company, a separate speech project or a research group inside the center?",
+      "outcome": "I matched the center’s research team to the two publishing channels via its speech model and its linked training project. The center describes its work in education and research and gives a Bamako address. Map Action separately adapts a RobotsMali checkpoint."
+    },
+    {
+      "record": "labs:lab-shisa-ai",
+      "sha256": "c8bfe3110cd493a7a48658993535c9eb7e2a77b88bbd6601ff06c6ea1d179128",
+      "challenge": "Could Japan refer only to a hosting region and target market, with Shisa operating solely as a reseller?",
+      "outcome": "The company describes itself as based in Tokyo. I matched Shisa Inc. in the terms to the project site and both publishing accounts. The Soku card documents training by Shisa independently of the third-party listings."
+    },
+    {
+      "record": "labs:lab-sprintml",
+      "sha256": "c102467911c1b4b1819aa66da37409c3a28c5445251729c8a49a48cbfa47e49d",
+      "challenge": "Does the name identify a private company or a repository for a single paper?",
+      "outcome": "The group names two professors as its leads and locates the team at CISPA in Saarbrücken. I checked that its code organization links back to the same lab and that the publisher offers the model as well as its demo."
+    },
+    {
+      "record": "labs:lab-tubitak-bilgem",
+      "sha256": "4e347890bdc1d12c776d3623c3a3f656e07aa5c44bb3a0aa45e46b12b774585c",
+      "challenge": "Should the record follow the ministry, the Bilge brand or an individual institute within the center?",
+      "outcome": "The Hub organization credits the center directly. I checked the center’s description of its Gebze presidency and the named provider in its terms. They distinguish the public center from its parent council and from the model brand."
+    }
+  ]
+}

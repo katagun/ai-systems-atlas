@@ -1,0 +1,370 @@
+{
+  "decisions": [
+    {
+      "record": "models:model-boson-ai-higgs-avatar-2",
+      "sha256": "858dfd263b0c4b118c6de8b2c95f09708977e4aa13991ac9869177f6dfd512d5",
+      "challenge": "Is the unversioned higgs-avatar endpoint a separate release, and do LiveKit and offline rendering use different models?",
+      "outcome": "The December 17 announcement and model guide identify Avatar 2 behind both routes, including the unversioned ID. I counted one hosted video model and kept size choices and the client integration within that release."
+    },
+    {
+      "record": "models:model-boson-ai-higgs-realtime-1-5",
+      "sha256": "9542ec646731e8eae23587154596cee2dbb4178609ab66ed991da83876fbd425",
+      "challenge": "Is 1.5 a new name for the original voice session, or a pipeline assembled from the separate transcription and speech APIs?",
+      "outcome": "The model guide retains both IDs and describes native two-way audio with optional transcripts. The December 3 launch confirms Workspace and API access. I recorded the interactive audio model and kept its text stream as an additional output."
+    },
+    {
+      "record": "models:model-boson-ai-higgs-tts-3-1",
+      "sha256": "21e4a11151db2c2a875bb4bb13c3770ee866d4a6d4a36c6cc83384062299604f",
+      "challenge": "Can users download the December 3.1 release through the Higgs TTS 3 repository?",
+      "outcome": "The guide lists separate model IDs for 3.1 and 3. I checked the API and credit terms, including the privacy policy. I checked the December 2 launch against the Hub listings. Voice Studio and the speech API expose 3.1 while the downloadable checkpoint covers version 3."
+    },
+    {
+      "record": "models:model-datalab-to-indra-ocr",
+      "sha256": "5f427498600d6d628d6abfcde3483c2f82b764d567a48b60dd1b3d6850955426",
+      "challenge": "Did the December package update replace the default weights or extend the Apache grant for Tiny to those models?",
+      "outcome": "The version table still identifies 1.2.0 as default. The November 24 model commit and changelog agree on the math and table update. I checked the default license independently, including the conditions on outputs, and excluded the Tiny exception."
+    },
+    {
+      "record": "models:model-datalab-to-indra-tiny",
+      "sha256": "0af01241cedd5e72f38514b00aff102cf1f6d608c3a36a4bf2a966e9ec61a4d0",
+      "challenge": "Is Tiny just a compressed export of the restricted default Indra package?",
+      "outcome": "I checked the six files, the v1 release and both weight licenses. Datalab separates the printed Latin model set from the default readers, omits the math network and expressly grants Apache 2.0 for Tiny. The demo downloads weights and runs locally."
+    },
+    {
+      "record": "models:model-datalab-to-surya-ocr-2-5",
+      "sha256": "365ebba0c0c94382dc7cbb829d25b91e35cb36f60ef87386375116b951526b15",
+      "challenge": "Does the GGUF repository establish a second release, and does the package license remove the restrictions on either format?",
+      "outcome": "The October 29 launch and server instructions describe one network with alternative formats. I used the launch date over the earlier staging commit and verified the separate weight license’s competition ban, financial thresholds and output obligations."
+    },
+    {
+      "record": "models:model-essentialai-rnj-1",
+      "sha256": "10e2def6f48949d444e7132f4152fe5cb24be750e44e06d1c179400e6b8727fb",
+      "challenge": "Checked whether the Gemma architecture implied inherited weights, whether the base was another spelling of Instruct and whether the first empty upload established release.",
+      "outcome": "The lab states it trained Rnj from scratch, publishes Apache terms and distinguishes pretraining from instruction tuning. The base repository contains its own weight shards. Public activity and the first weight commit support December 6."
+    },
+    {
+      "record": "models:model-essentialai-rnj-1-5-instruct",
+      "sha256": "d02b16e1ef286ab2c66a6f1e570a8f77b25da254ffb8d3aecdd72cc6f81fc6e4",
+      "challenge": "Is this just a longer runtime setting on Rnj-1 Instruct? Tested whether the earlier license file and April creation timestamp also established the new grant and launch.",
+      "outcome": "The lab describes additional training and changes to attention. The configuration allows 163,840 positions. Publisher activity dates the release to May 26. Only the base has full terms. The 1.5 card declares Apache, and the linked hosting example names 1.0."
+    },
+    {
+      "record": "models:model-essentialai-rnj-1-instruct",
+      "sha256": "5299b0c01a877bd89d494757b431e2c5f03b2c3db0669ed561a67ed94ecb591a",
+      "challenge": "Compared the pinned inventory date with the public launch and tried to establish a current hosted option from the model card. Checked GGUF for separate training.",
+      "outcome": "Kept the imported December 4 date unchanged. Public release activity is December 6. Together explicitly marks serverless unavailable and the Space code calls Together, so only downloads count. The conversion uses the same model. Rechecked both Apache files."
+    },
+    {
+      "record": "models:model-gyrusai-gyrus-tamil-large",
+      "sha256": "048d8b9dae59bb7681979ce7f23c6e5e41cde9172a250341633b20dda61a4560",
+      "challenge": "Are the greedy and rescored Large downloads distinct models, and does the MIT guide license cover both?",
+      "outcome": "I checked the 32-layer decoder, the shared weights and the two n-gram files. Both settings run the same adaptation. The Large card and Hub parent declare Apache 2.0 alongside OpenAI’s original MIT terms."
+    },
+    {
+      "record": "models:model-gyrusai-gyrus-tamil-large-turbo",
+      "sha256": "f4efe7a9785f87671304a46da0c5b197662ae21e15d201f3b5853e4bed83650a",
+      "challenge": "Is Turbo merely a faster setting of Large that inherits the same Apache declaration?",
+      "outcome": "I found a separate four-layer decoder and vocabulary. Gyrus and the Turbo card declare MIT. I traced Turbo back to Large v3 and retained the earlier Hub Apache declaration separately from the original MIT notice."
+    },
+    {
+      "record": "models:model-gyrusai-gyrus-tamil-medium",
+      "sha256": "62ec59fc0a40f8713811127663e01c85197472306368e5cee2eda42a6ba7be29",
+      "challenge": "Does the MIT file in this repository cover the entire Medium adaptation, or is this an alias for the similarly sized Turbo release?",
+      "outcome": "The MIT file names OpenAI. Gyrus and the Medium Hub parent declare Apache 2.0. The 24-layer encoder and decoder, 10,000 extra tokens and distinct weights separate this release from Turbo."
+    },
+    {
+      "record": "models:model-koellabs-on-device-translate",
+      "sha256": "4a0b5992e5fbf39fffd9355fa81f0e956dbbf004166fb23b6d396e575a9f0276",
+      "challenge": "Could 25 translation directions mean 25 distinct speech models, all under the repository’s Apache license?",
+      "outcome": "I checked the nine adapted networks and the routes through English. The input is text, including transcripts. The notice assigns MPL 2.0 to the full model and its subsets. I checked the Apache grant separately for Koel’s inference code. I counted the downloadable model once because its browser demo runs locally."
+    },
+    {
+      "record": "models:model-koellabs-on-device-tts",
+      "sha256": "53271c44be5b3fcc92b65e072be992d33bb5fdfd4ae26e67eb9efae025b15446",
+      "challenge": "Is this an unchanged integer conversion of Paradee, and does the parent Apache license cover all bundled code?",
+      "outcome": "The notice identifies a changed vocabulary, new delivery predictors and frozen base layers. I checked the parent grant and pronunciation sources, included the MIT runtime notice, and used the January 1 public release event instead of the December 31 repository creation. The browser downloads the model for local use."
+    },
+    {
+      "record": "models:model-llamaindex-ocria-1",
+      "sha256": "32376724e71765771afb2a9025cc2b2257156d26e61c2542737c91ff325a42c3",
+      "challenge": "Challenged an Apache-only label and checked the October release against the later weight upload and newer LlamaParse tiers.",
+      "outcome": "The catalog dates the model to October 22. The November 23 repository release supplies weights. Attachments A and B restrict the derivative and retain Apache terms on Qwen. The separate prompt example works without the optional layout detector. Excluded subsequent tiers and format conversions."
+    },
+    {
+      "record": "models:model-llamaindex-ocria-nano-1-5",
+      "sha256": "1232d6d3a122b0fe883fda5ce6e9f71e9433c0e0e235be3ab14e4e9d8a232610",
+      "challenge": "Does the Apache license of LiteParse cover the weights? Is the unversioned repository a rolling name, or does 1.5 identify a distinct release?",
+      "outcome": "The grant names 1.5 and excludes external runtimes. Attachment B says no third-party weights are included. Rechecked the December 10 launch against the new LayoutNet and dated file history. Kept the 1.5.2 update and integer copies with 1.5."
+    },
+    {
+      "record": "models:model-minnesotanlp-finch-14b",
+      "sha256": "7e78d8a7e3c9fce9ab65475b9df66ebcff2dc63617ed03ba859afc9ca3874d6f",
+      "challenge": "The Hub activity log marks a December 26 publication. Were the 14B weights actually available then, and do the dataset terms also cover the weights?",
+      "outcome": "The initial repository preceded the December 27 commit containing the BF16 file and tokenizer. The card scopes CC BY to the data. The release and Qwen3-14B both supply Apache 2.0 files."
+    },
+    {
+      "record": "models:model-minnesotanlp-finch-27b",
+      "sha256": "c334f6b39b97243d05a1d33cde440158ca97a07fc816a0208fc76d37442b11d6",
+      "challenge": "Could the 27B checkpoint be an image-input variant covered by the original Finch study or an export of its 9B model?",
+      "outcome": "The two-shard December 27 upload follows the empty repository. The card identifies a later Qwen3.5-27B fine-tune, demonstrates text input and excludes this size from the paper’s results. Both weight licenses are Apache 2.0."
+    },
+    {
+      "record": "models:model-nomic-ai-nomic-embed-code",
+      "sha256": "c9245c86351e89524c498f65f1c60ac9e2b46cff8ff249fd53bceac1c3d93b71",
+      "challenge": "Checked whether this is a code generator or a reranker from the same research project. Looked for a grant that covered the adaptation and a named managed endpoint.",
+      "outcome": "The examples return one embedding per input and use pooled vectors. The March 27 post announces the model after the March 24 upload. Verified the Qwen text, retained declared status for the adaptation and excluded a generic marketplace link."
+    },
+    {
+      "record": "models:model-nomic-ai-nomic-embed-text-v1",
+      "sha256": "c132fc944739e19fb135956469b87f650709dcb0c4e94851ef063a9f69589ece",
+      "challenge": "Checked for confusion with the BERT initialization or a generic API alias. Compared the model card with the published tokenizer and task instructions.",
+      "outcome": "The registry and API name v1 separately. Its training adds contrastive retrieval stages to Nomic BERT. The tokenizer grant cannot verify the encoder declaration. Grouped the ONNX copies with the weights."
+    },
+    {
+      "record": "models:model-nomic-ai-nomic-embed-text-v1-5",
+      "sha256": "b5459b756832dcc2cf42c70558153d0c463af4b55ed394050f8464f68217fbcc",
+      "challenge": "Tested whether v1.5 is a dimensionality switch on v1 or a later file conversion. Checked the discrepancy between the imported date and announcement.",
+      "outcome": "The February 14 announcement documents Matryoshka training and the API exposes a separate identifier. Preserved the imported February 10 date. Checked the base and tokenizer, retaining declaration status for the weights and grouping the shorter vectors."
+    },
+    {
+      "record": "models:model-togethercomputer-hybridagent-14b-agentic",
+      "sha256": "18c1bcf50c609983477e0501c49eb3a1add78151b276208e8915666ae1d0760a",
+      "challenge": "Tested whether the larger model is an adapter download for the 8B model and whether the software license verifies the whole release.",
+      "outcome": "The file list contains a distinct 14B backbone and matching adapter. The base is Qwen3-14B-Base. The base grant is present, but the MIT code file does not verify the checkpoint declaration. Public listing was October 11 and the weights followed on October 12. Used the first weight release."
+    },
+    {
+      "record": "models:model-togethercomputer-hybridagent-8b-agentic",
+      "sha256": "0b9a9bff1f04046b4c3ba15634426ef613b348da3725b6a1be591b85851508e4",
+      "challenge": "Checked for an 8B conversion of the larger release and for a separate Apache grant in the 8B base repository.",
+      "outcome": "The file list contains a distinct 8B backbone and matching adapter. The base is Qwen3-8B-Base. Both weight licenses rest on declarations. The 14B base license cannot stand in for the 8B file. Public listing was October 11 and the weights followed on October 12. Used the first weight release."
+    },
+    {
+      "record": "models:model-uchicagobooth-swe-decision-programming-implied-hard-ce",
+      "sha256": "5544f56b5939f078e8f64923a07f430492aaa0cfc7b68bce2e5ea9b4589bbe4d",
+      "challenge": "Could this be another seed of Programming Soft CE or a model that learned from actual test outcomes?",
+      "outcome": "The publisher distributes a distinct set of 48 heads trained on the most probable teacher labels. The schema distinguishes those labels from actual outcomes, and the runner returns probabilities and a selected ID."
+    },
+    {
+      "record": "models:model-uchicagobooth-swe-decision-programming-soft-ce",
+      "sha256": "3398bc29d233fcf47070ea204abc974d0881f2900e149d48e635488b0ee97616",
+      "challenge": "Could the programming release generate code or execute the test it describes?",
+      "outcome": "The dataset pairs an implementation with a test description. The script assigns probabilities to the supplied choices, and Soft CE uses the full teacher distribution. The 48 training variants share one release."
+    },
+    {
+      "record": "models:model-uchicagobooth-swe-decision-routing-implied-hard-ce",
+      "sha256": "72e7fde95bd6925107760c07faf591af35c9a9b6ee518b7798329b0f13f385e7",
+      "challenge": "Does the hard-label version route to the objectively best classifier or simply rename the Soft CE weights?",
+      "outcome": "The separate release trains on labels derived from the ensemble, distinct from measured outcomes and from the soft targets. It still predicts option probabilities. I verified its separate heads, CLM initialization and frozen Qwen encoder."
+    },
+    {
+      "record": "models:model-uchicagobooth-swe-decision-routing-soft-ce",
+      "sha256": "07bdc7ddcf17f52fc2d47ccda456845c926f4770a5ce5573fb1e2afac0740c62",
+      "challenge": "Could the routing checkpoint be an embedding model because it projects frozen vectors?",
+      "outcome": "The script converts state and option vectors to a probability for each classifier and a chosen ID. The routing targets are distributions. The 42 seed and training-size variants stay together."
+    },
+    {
+      "record": "models:model-ucla-vail-dreamstream",
+      "sha256": "0dab8eec0ab7afe3bf4ffdb25b66c92694d0d90dd9ec7b5023eec834e8dda53e",
+      "challenge": "Does the Apache project license also permit commercial use of its driving simulator weights, and do the policy files put it outside the model collection?",
+      "outcome": "The October 30 release lists the video checkpoint separately from policies. The notice restricts those weights and names the required CausVid files. The documented full Wan decoder path removes the optional TinyVAE download. The Hub gate remains in the access boundary."
+    },
+    {
+      "record": "models:model-ucsb-surfi-termigen-32b",
+      "sha256": "e2aac8cd5702db8914d1f72129ef93fe9a9a909d901a03d242047d4388b760a9",
+      "challenge": "Does TermiGen name only a training pipeline or a renamed Qwen endpoint, and can the January uploads establish a public release day?",
+      "outcome": "The authors describe separate fine-tuning and the project serves its own 32B weights with vLLM. The paper and first public project documentation support February at month precision. The Apache grant for Qwen alone cannot verify the new weights."
+    },
+    {
+      "record": "models:model-ucsc-vlaa-alps",
+      "sha256": "5f3ebb3e9ada17ec739c25b922352bfe74daa867ba0fa9d49ee3f7021b122d1e",
+      "challenge": "Does the presence of LIBERO robot policies make ALPS an action model, and does the code license verify all the weights?",
+      "outcome": "The October 22 model card separates the final encoder from the policies and the stage-one checkpoint. The loader returns patch vectors and image and text embeddings. The project grants Apache terms for code, while the weights rely on the card’s declaration."
+    },
+    {
+      "record": "models:model-ucsc-vlaa-openembed-0-8b",
+      "sha256": "39592f7239397a6e736e82879825c4a356830873af97eaa050a2e1f7afd0f05e",
+      "challenge": "Could this be a lower-precision export of the 2B model made public with the November uploads?",
+      "outcome": "The notice identifies a separate 0.8B Qwen base, and the 1,024-dimensional output differs from 2B. The organization published the weights on December 2. The Apache components leave the noncommercial weight restriction in place."
+    },
+    {
+      "record": "models:model-ucsc-vlaa-openembed-2b",
+      "sha256": "474e02c85f7da99cb10e9d8a3d9bda5e5821f9008bf2cd2f2fb35793b31cdd5a",
+      "challenge": "Does the shared WeMM-Embedding-2B tokenizer make this a reissue of Tencent’s model under Apache terms?",
+      "outcome": "The 2B notice separates the Tencent files from a distinct Qwen3.5-2B-Base fine-tune. The December 2 publication includes its own merged weights under CC BY-NC and separate Apache grants for inherited files."
+    },
+    {
+      "record": "models:model-ucsc-vlaa-openembed-4b",
+      "sha256": "83afc512ddf4d62ddbf1d04862eecf2a748900465369780a76937761d43ed152",
+      "challenge": "Do the video scores make the 4B release a video model, and does the November upload establish its launch date?",
+      "outcome": "The 4B card describes a 2,560-dimensional embedding and zero-shot video evaluation. Its documented interface covers text and images. The December 2 publication event follows the November upload, and the notice assigns CC BY-NC to the merged 4B weights."
+    },
+    {
+      "record": "models:model-ucsc-vlaa-openembed-9b",
+      "sha256": "8068f9efae7061cd730277714cab340c3b9de435362bef04cc38f7a57a5c1a6d",
+      "challenge": "Could the 9B repository simply redistribute the 9B teacher, or require those weights for inference?",
+      "outcome": "The notice excludes both teachers and identifies the Qwen3.5-9B-Base derivative. The December 2 artifact contains merged weights with a 4,096-dimensional output, a noncommercial license and separate Apache components."
+    },
+    {
+      "record": "models:model-uw-math-ai-mathleap-octen-8b",
+      "sha256": "c5e9fca65406916b334e03405be43002cd81d90bbab1ecb4d7c34e65bdc36351",
+      "challenge": "Do matching shard sizes, vector widths and a shared Qwen ancestor make the Octen release a duplicate of MathLeap-Qwen?",
+      "outcome": "The May 25 publications have different weight digests. UW describes a separate training run from Octen-Embedding-8B, which itself derives from Qwen3-Embedding-8B. The Octen and UW stages each declare Apache 2.0."
+    },
+    {
+      "record": "models:model-uw-math-ai-mathleap-qwen-8b",
+      "sha256": "def3c950dfaf5614ea30508a276ade4018bd3fec5d51c2d382bfaf1305ef63af",
+      "challenge": "Does the October card edit mark a new generator or weight release, and is the example’s anonymous download mirror the only source?",
+      "outcome": "UW published seven weight shards on May 25. The card specifies text retrieval with 4,096-dimensional vectors. October changed the README. Qwen’s license covers the embedding parent, and the MathLeap weights rely on UW’s declaration."
+    },
+    {
+      "record": "models:model-yale-cultural-heritage-kev-4b-lux-record-class",
+      "sha256": "b541dc465a6524e91ef70ba5d624adaee07e8a7dedf4cdb13f7957cb35d8fdeb",
+      "challenge": "Are g1 and the second round separate releases, or could this be a mirror of the original kev-4b?",
+      "outcome": "Yale describes continued training for six record classes and identifies December 1 as the second round. The older g1 tag stays within that line. I checked the two adapter declarations and the Qwen revision specified by both."
+    },
+    {
+      "record": "models:model-yale-cultural-heritage-manuscript-page-cleaner-qwen-image-lora",
+      "sha256": "46a5c137c0def5fc5c35df236de0da6a4aed10013ba6c02016e57ae60f166fb6",
+      "challenge": "Is this the segmentation release under CC BY-NC, and can it produce a page without a separate base?",
+      "outcome": "The December 21 adapter generates image tiles through Qwen-Image 2.1. The sibling segmenters predict ink probabilities. Yale and Comfy-Org both reference Qwen’s research terms, whose text requires a separate commercial license."
+    },
+    {
+      "record": "models:model-yale-cultural-heritage-qwen3-5-2b-cultural-heritage-eng",
+      "sha256": "ad6e72a1e167bf308a768bd13a67b81d40c3d9c7241f755537f3d8871899eb4a",
+      "challenge": "The metadata calls this an adapter. Must a reader fetch Qwen’s 2B weights separately?",
+      "outcome": "The November 3 revision includes a complete weight file. Yale describes merging changes to the visual encoder and text decoder. Its Apache declaration covers the merged model, while Qwen provides the underlying license text."
+    },
+    {
+      "record": "models:model-yale-cultural-heritage-qwen3-5-4b-cultural-heritage-eng",
+      "sha256": "8534bb2701092ced4489142adc40c192c7f26e0b50fc32c895551ccf0aff2c8b",
+      "challenge": "Is the checkpoint a repackaged general Qwen model or one of the separately listed LightOnOCR models?",
+      "outcome": "The card names Qwen3.5-4B, describes adapting both parts of the network and identifies a separate merged file. It declares Apache 2.0 for this release. The underlying grant alone cannot verify the adaptation."
+    },
+    {
+      "record": "models:model-yale-cultural-heritage-qwen3-5-9b-cultural-heritage-eng",
+      "sha256": "b64739330b5df0c70c489948eb151b64d277b4617673676f5e8b3a1f3fd78cb5",
+      "challenge": "Does the larger model add a separate adapter dependency, and does the base license verify the tuned checkpoint?",
+      "outcome": "The November 3 upload contains one complete weight file. Yale merged a vision and language adapter into Qwen3.5-9B and supplies its own Apache declaration. Only the parent has a license file."
+    },
+    {
+      "record": "labs:lab-boson-ai",
+      "sha256": "5011c945e1e7279cf57b215f565c591ca08fa7ebd08d5884fb87f2e03c9f40b6",
+      "challenge": "Does the Toronto office mean the two countries are coequal headquarters, or is the US entity merely a billing subsidiary?",
+      "outcome": "I checked the actual service terms and company page. Boson AI USA Inc. operates the API and Workspace from the address listed as headquarters. The company labels Toronto specifically as Canadian headquarters and ties all three Higgs launches to its own team."
+    },
+    {
+      "record": "labs:lab-browser-use",
+      "sha256": "debf1b7b9c9ede3b485c21040672e2c6bc1bfc3e08fecd5dbf95f776f2c78d31",
+      "challenge": "Could the cloud service be an unrelated host for the browser-use library, with only a California court clause to locate it?",
+      "outcome": "The verified organization links the product domain and publishes the library. The international-use provision explicitly places headquarters in the US. Checked the project ID and found no reviewed release to join."
+    },
+    {
+      "record": "labs:lab-chicago-booth",
+      "sha256": "df3295b9bc51f8867627a8a3e84cce4925d3d1f8bf041fe6dfe9875342eecfac",
+      "challenge": "Could the school be only an affiliation for individual authors, or the international campuses equally plausible headquarters?",
+      "outcome": "The university publisher links Booth’s Applied AI page, the model cards name University of Chicago researchers and the school lists a coauthor on its faculty. Booth explicitly names its Hyde Park center as global headquarters."
+    },
+    {
+      "record": "labs:lab-crewai",
+      "sha256": "bd0fe7973901eda7c258bb6c9ec88c0b115f9b212a5cb3ec97c32a20f6674645",
+      "challenge": "Checked whether Crews and Flows represent two systems and whether the site names only the operator of a hosted service. A New York court clause would not locate the maker.",
+      "outcome": "The verified US organization links crewai.com and maintains both APIs in one Python framework. The platform names that framework. Joined the single reviewed system and checked for separate developer records."
+    },
+    {
+      "record": "labs:lab-datalab",
+      "sha256": "b0373114cb0003e23250ce987764c2b6c78af64b29e0b71db34e1ca279371f46",
+      "challenge": "Is this the OpenDataLab team behind MinerU, or a hosted service that republishes its weights?",
+      "outcome": "The terms identify Endless Labs, Inc. The US location on the linked GitHub organization, separate datalab-to repositories and named Indra and Surya training work support a distinct AI company and one developer name."
+    },
+    {
+      "record": "labs:lab-essential-ai",
+      "sha256": "a672d5918b5891eff6815332af268fe7d21e3a08b48df5e981b48920c8ff51da",
+      "challenge": "Checked whether Together AI developed Rnj or simply offered inference. Tested the name against unrelated similarly named GitHub accounts and the location against the lab’s own page.",
+      "outcome": "The lab lists San Francisco and describes training Rnj. EssentialAI identifies itself as the publishing team and hosts the checkpoints. Joined the developer name and omitted an unverified lookalike GitHub account."
+    },
+    {
+      "record": "labs:lab-gyrus-ai",
+      "sha256": "f442ae6351a73fb4ccff040b571e816631c1c87654f840bbc2f8866f3cef34d7",
+      "challenge": "Do the Bangalore researchers or a similarly named publisher make this an Indian lab or a different company?",
+      "outcome": "The model organization links to gyrus.ai and the guide identifies the team’s own adaptations. Both the contact page and privacy notice give Saratoga. I kept India as the research location because the company separates it from headquarters."
+    },
+    {
+      "record": "labs:lab-koel-labs",
+      "sha256": "d2c3bd14bd4596bc3042881cddbbe40d193408c1006ce18415172acb6a7fb9ff",
+      "challenge": "Does the student origin make this a university project, or is Koel another name for the existing Koelony entry?",
+      "outcome": "I matched the LLC terms, three founders, Bay Area research profile and KoelLabs accounts linked by the lab. Their speech app and two original releases establish a US company separate from Koelony."
+    },
+    {
+      "record": "labs:lab-letta",
+      "sha256": "b4bd5f62a90cadebda99d236f74c267f41dca15a0e34d554a00bd6bef7df00f1",
+      "challenge": "Tested whether Berkeley should own the coding system and whether a hiring location alone was being taken as the headquarters.",
+      "outcome": "Letta identifies the Berkeley work as the founders’ background. Its linked company profile names San Francisco as headquarters and the verified letta-ai organization publishes Letta Code. No reviewed Letta model supersedes this system join."
+    },
+    {
+      "record": "labs:lab-llamaindex",
+      "sha256": "4f869d762af32d7c9dd5b85c29ace953ae210afb3aa6d8e99379dd60cf37a052",
+      "challenge": "Tested whether the run-llama framework and the OCRia publisher are separate teams and whether a system alone should admit this organization.",
+      "outcome": "The US organization links the same company domain. Its research catalog links both weight repositories, whose grants identify LlamaIndex, Inc. The releases establish admission and the framework adds a separate project join."
+    },
+    {
+      "record": "labs:lab-minnesota-nlp",
+      "sha256": "cdfd2ed5874545f9cac9e9efcdbb1a219186b4d73a081d70bd9975ccc11358cb",
+      "challenge": "Does the multi-institution Finch project belong under Open-Galapagos, which hosts the experiment code?",
+      "outcome": "The project names Minnesota collaborators. The group’s US GitHub profile links its own model publisher, whose accounts carry the Finch weights. The university department confirms the Minneapolis address, and the separate project code account stays off the channel list."
+    },
+    {
+      "record": "labs:lab-nomic-ai",
+      "sha256": "f01adff1999d84d5c14c2f9846d1408d69c1b29f63c352bc1dbb6923c22491b7",
+      "challenge": "Checked if the current design software business was a different company from the publisher of Nomic Embed, or if New York was only a founding location.",
+      "outcome": "The company history connects its original models and current work, explicitly identifies New York City headquarters, and links the research program. Matched the Nomic Embed names to the publisher and checked for other Atlas aliases."
+    },
+    {
+      "record": "labs:lab-openhands",
+      "sha256": "1d6f9d158fe9d1c4953e5967c04a36f8c0e5c515be2b0b59b503d2faf026ad2c",
+      "challenge": "Rechecked the December micro1 announcement for a change of publisher or headquarters. Tested whether the SDK was only a subdirectory of the platform.",
+      "outcome": "The announcement describes a move in future tense, so the note records the plan without assuming a closing. The policy identifies All Hands AI with one US contact address. Both separate repositories remain with OpenHands and resolve to reviewed systems."
+    },
+    {
+      "record": "labs:lab-princeton-language-and-intelligence",
+      "sha256": "95636712c6d5c61a330fd0659ef4bb9793187eca355b6aaba14ef8b453fd2d99",
+      "challenge": "Could Princeton NLP or the PrincetonPLI account be a second developer, with the FP8 export a second release?",
+      "outcome": "Princeton’s announcement and the US GitHub profile identify the initiative. Its proof repository pairs the two precisions, matching the existing Goedel-Prover-V3 review. PrincetonPLI is a publisher profile, so only the GitHub organization is a channel."
+    },
+    {
+      "record": "labs:lab-together-ai",
+      "sha256": "8b0776e9c370d309999a4e17dc71a6b51f8cb55825ebfc4b788c42120062bad3",
+      "challenge": "Challenged admission based on hosting third-party models and checked whether HybridAgent belongs only to the paper’s academic authors. Compared the company identity with the existing service operator.",
+      "outcome": "The research repository lists Together AI among the affiliations and links both of its published checkpoints. The terms identify Together Computer and its US notice address, corroborated by San Francisco headquarters. One name joins the releases and service."
+    },
+    {
+      "record": "labs:lab-ucla-vail",
+      "sha256": "0bc80e485ea4fb63bc083712045b2cc85b98afa7a459c2120ccee621d8c1b849",
+      "challenge": "The publisher names reverse UCLA and VAIL, and Toyota researchers share the paper. Is this a Toyota release or a different group?",
+      "outcome": "UCLA lists Zhou’s lab, its GitHub profile names the US university group and its DreamStream repository links the UCLA-VAIL weights. The project lists Toyota as a collaborating institution."
+    },
+    {
+      "record": "labs:lab-ucsb-surfi",
+      "sha256": "9dc395ddfed69e73c792d35449ac07b8a6458391908e71a13e41e17674bdcc8e",
+      "challenge": "Could ucsb-mlsec and UCSB-SURFI be different groups, with the latter only hosting another developer’s checkpoint?",
+      "outcome": "Guo names SURFI and lists TermiGen author Kaijie Zhu in his group. The US GitHub organization identifies itself as UCSB-SURFI-Lab and its implementation points to the matching Hub weights. The university confirms the department."
+    },
+    {
+      "record": "labs:lab-ucsc-vlaa",
+      "sha256": "75437dfab6e4e14379cbe3c3a8c043ca6a28f8ec9b7657e067a7b5c3ee162352",
+      "challenge": "OpenEmbed also credits researchers at Berkeley and Chapel Hill. Could UCSC-VLAA be a project account shared across campuses?",
+      "outcome": "Xie and Zhou each identify the same UC Santa Cruz lab. Its site links both UCSC-VLAA organizations, and the ALPS and OpenEmbed pages identify the university and distinguish the collaborators."
+    },
+    {
+      "record": "labs:lab-uw-math-ai",
+      "sha256": "d8fcfb8d035d4423d829b40526b0aa0c6ba65651b47a49bd747c16b2ce853559",
+      "challenge": "Could the UW abbreviation identify a different university or a student account independent of Washington’s institute?",
+      "outcome": "The University of Washington lab page links both uw-math-ai accounts. Its US GitHub profile independently identifies the same university and directors and links the model publisher."
+    },
+    {
+      "record": "labs:lab-yale-cultural-heritage",
+      "sha256": "ecce8f075d735a65e865381986fb90e58fc23f2f6595b64d9686b9637604f875",
+      "challenge": "Might Yale merely supply scans to an outside developer, with the Hub owner and code publisher unrelated?",
+      "outcome": "Yale describes its own transcription research and staff. Its US cultural heritage division identifies the university on GitHub, the Hub organization links Yale collections and its LUX release links that division’s software."
+    }
+  ]
+}

@@ -419,6 +419,9 @@ def searchable_text(value) -> str:
     return str(value)
 
 
+SEARCH_ORDER = {"models": "model_order", "systems": "system_order", "labs": "lab_order"}
+
+
 def search_entry(collection: str, record: dict) -> str:
     """Reuse the ordered scalar prefix already on each card.
 
@@ -428,6 +431,10 @@ def search_entry(collection: str, record: dict) -> str:
     still need to travel with the index.
     """
     fields = SEARCH_FIELDS[collection]
+    if collection == "labs":
+        # The lab card also holds the two fields after organization_note.
+        # The positional decoder appends them after expanding the note.
+        fields = fields[: fields.index("organization_note") + 1]
     shared = []
     for field in fields:
         if field not in BOOT_FIELDS[collection] or (
@@ -534,11 +541,26 @@ MODEL_TABLE_FIELDS = {
 }
 
 
+def _model_id_prefix(row: dict) -> str | None:
+    """For standalone reviews, reuse an exact ASCII name slug at the end of the ID."""
+    name = row.get("name")
+    if row["source_id"] is not None or not name or not name.isascii():
+        return None
+    if not re.search(r"[A-Za-z0-9]", name):
+        return None
+    suffix = stable_model_id(name).removeprefix("model-")
+    prefix = row["id"].removesuffix(f"-{suffix}")
+    if prefix != row["id"] and re.fullmatch(r"model-[a-z0-9]+(?:-[a-z0-9]+)*", prefix):
+        return prefix
+    return None
+
+
 def pack_model_payload(payload: dict) -> dict:
     """Share field lists and repeated card values without changing row order.
 
     AppCore.decodeModelPayload can reproduce the importer slug for ASCII
-    source IDs. Keep every other ID, including explicitly mapped exceptions.
+    source IDs or reuse the name suffix of a standalone ID. Keep explicit
+    IDs for mapped exceptions and names that cannot round-trip exactly.
     """
     layouts: dict[tuple[str, ...], int] = {}
     tables: dict[str, list] = {}
@@ -568,6 +590,8 @@ def pack_model_payload(payload: dict) -> dict:
         for key, value in row.items():
             if key == "source_metadata" and value:
                 card.update({f"source_metadata.{k}": v for k, v in value.items()})
+            elif key == "id" and (prefix := _model_id_prefix(row)):
+                card["id_prefix"] = prefix
             elif key != "id" or not derive_id:
                 card[key] = value
         fields = tuple(card)
@@ -659,11 +683,12 @@ def build_payloads(catalog: dict[str, dict]) -> dict[str, str]:
                 }
             )
         index = search_index(collection, records)
-        if collection == "models":
-            # Model search can reuse the IDs in the card request. Reject a
+        if collection in SEARCH_ORDER:
+            # Search can reuse the IDs in the card request. Reject a
             # mismatched pair of cached files even if the row counts agree.
             order = hashlib.sha256(dumps(list(index["runs"])).encode()).hexdigest()
-            envelope["model_order"] = index["model_order"] = order
+            field = SEARCH_ORDER[collection]
+            envelope[field] = index[field] = order
             index["runs"] = list(index["runs"].values())
         payloads[f"app/{collection}.json"] = dumps({**envelope, collection: entries})
         payloads[f"app/search/{collection}.json"] = dumps(index)
